@@ -1,6 +1,6 @@
-/** 工具活动记录：通过 localStorage 保存收藏与最近使用，并用窗口事件同步各 Hook 实例。 */
+/** 工具活动记录：复用资源库的统一收藏引用，保留既有最近使用记录。 */
 import { useEffect, useState } from "react";
-const FAVORITES = "web-box:favorites";
+import { useLibrary, setFavorite } from "../features/resource/repository";
 const RECENT = "web-box:recent-tools";
 /**
  * 读取去重后的工具 ID，保留原始顺序；仅检查字符串类型，不验证 ID 是否存在于 registry。
@@ -35,13 +35,14 @@ function save(key: string, ids: string[]) {
  * @returns 收藏状态、是否存在最近记录及收藏切换函数
  */
 export function useToolActivity(id: string, visited = false) {
-  const [favorites, setFavorites] = useState(() => readToolIds(FAVORITES));
+  const { db } = useLibrary();
+  const favorites = db.favorites.filter(f => f.entityType === 'tool').map(f => f.entityId);
   const [recent, setRecent] = useState(() => readToolIds(RECENT));
+  const [favoriteError, setFavoriteError] = useState('');
   // storage 处理其他文档的变更，自定义事件处理同一窗口内的变更；依赖变化时重新订阅并清理旧监听。
   useEffect(() => {
     // 同步时重新读取存储；若存储不可用，则列表回退为空，无法保证其他 Hook 实例保留内存状态。
     const sync = () => {
-      setFavorites(readToolIds(FAVORITES));
       setRecent(readToolIds(RECENT));
     };
     window.addEventListener("storage", sync);
@@ -60,15 +61,13 @@ export function useToolActivity(id: string, visited = false) {
     };
   }, [id, visited]);
   const toggleFavorite = () => {
-    const next = favorites.includes(id)
-      ? favorites.filter((value) => value !== id)
-      : [...favorites, id];
-    save(FAVORITES, next);
-    setFavorites(next);
+    try { setFavorite('tool', id); setFavoriteError(''); }
+    catch (error) { setFavoriteError(String(error)); }
   };
   return {
     favorite: favorites.includes(id),
     recent: recent.includes(id),
     toggleFavorite,
+    error: favoriteError,
   };
 }

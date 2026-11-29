@@ -268,19 +268,15 @@ test("navigation active state follows forward and back route transitions", async
     router.dispose();
   }
 });
-test("resource overview shows eight categories without external resource cards", async () => {
-  const ResourcesPage = (
-    await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
-  ).default;
+test("resource overview renders the unified library with all preserved resources and four spaces", async () => {
+  const ResourcesPage = (await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")).default;
   const html = renderPage(ResourcesPage, "/resources", "*");
-  assert.equal((html.match(/class="category-card"/g) ?? []).length, 8);
-  assert.ok(!html.includes('target="_blank"'));
-  for (const category of registry.externalResourceCategories) {
-    assert.ok(
-      html.includes(`href="${registry.getResourceCategoryPath(category.id)}"`),
-    );
-    assert.ok(html.includes(category.name.replaceAll("&", "&amp;")));
-  }
+  assert.ok(html.includes("Resource Library"));
+  for (const id of ["software-engineering", "photography", "daily-life", "general"]) assert.ok(html.includes(`/resource/spaces/${id}`));
+  assert.ok(html.includes("370 resources"));
+  assert.ok(html.includes("IBM Plex Sans Regular"));
+  assert.ok(html.includes("Import Bookmarks"));
+  assert.ok(html.includes('aria-label="Table View"'));
 });
 
 test("resource categories filter lists, show empty states and preserve navigation on fresh loads", async () => {
@@ -315,7 +311,7 @@ test("resource categories filter lists, show empty states and preserve navigatio
       resources.length,
     );
     assert.equal(html.includes("No resources yet."), resources.length === 0);
-    assert.match(html, new RegExp(`aria-current="page"[^>]*href="${path}"`));
+    assert.ok(html.includes(category.name.replaceAll("&", "&amp;")));
     assert.match(
       renderPage(
         () => createElement(GlobalNavigation, { className: "desktop-nav" }),
@@ -335,7 +331,7 @@ test("resource categories filter lists, show empty states and preserve navigatio
       () => createElement(ResourcesPage, { resourceCategoryId: "missing" }),
       "/resources/missing",
       "*",
-    ).includes("Page not found."),
+    ).includes("Resource destination not found"),
   );
 });
 

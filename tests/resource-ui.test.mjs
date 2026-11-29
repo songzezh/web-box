@@ -1,0 +1,320 @@
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { createServer } from "vite";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
+let dom, server, root, Library, repository, i18n, activity;
+before(async () => {
+  dom = new JSDOM('<div id="root"></div>', { url: "https://example.com/" });
+  for (const key of [
+    "window",
+    "document",
+    "Node",
+    "HTMLElement",
+    "localStorage",
+    "DOMParser",
+    "FormData",
+  ])
+    globalThis[key] = dom.window[key];
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  dom.window.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  dom.window.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  server = await createServer({
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: "custom",
+  });
+  Library = (
+    await server.ssrLoadModule("/src/features/resource/ResourceLibrary.tsx")
+  ).default;
+  repository = await server.ssrLoadModule(
+    "/src/features/resource/repository.ts",
+  );
+  i18n = (await server.ssrLoadModule("/src/i18n/index.ts")).default;
+  activity = await server.ssrLoadModule("/src/hooks/useToolActivity.ts");
+  root = createRoot(document.getElementById("root"));
+});
+after(async () => {
+  await act(async () => root?.unmount());
+  await server?.close();
+  dom?.window.close();
+});
+const click = (element) =>
+  act(async () => {
+    assert.ok(element, "element exists");
+    element.click();
+  });
+function button(text, parent = document) {
+  return [...parent.querySelectorAll("button")].find(
+    (b) => b.textContent.trim() === text,
+  );
+}
+async function mount(path = "/resource") {
+  await act(async () =>
+    root.render(
+      createElement(
+        MemoryRouter,
+        { key: path, initialEntries: [path] },
+        createElement(Library),
+      ),
+    ),
+  );
+}
+async function fill(input, value) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      dom.window.HTMLInputElement.prototype,
+      "value",
+    ).set.call(input, value);
+    input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  });
+}
+const submit = (form) =>
+  act(async () =>
+    form.dispatchEvent(
+      new dom.window.Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+
+test("resource creation, synchronized favorites, editing, bulk archive and confirmed deletion persist", async () => {
+  await mount();
+  assert.equal(document.querySelectorAll(".rl-results article").length, 370);
+  await click(button("Add Resource"));
+  assert.ok(document.querySelector("dialog[open]"));
+  await fill(document.querySelector("[name=title]"), "Resource UI Test");
+  await fill(
+    document.querySelector("[name=url]"),
+    "https://example.com/resource-ui",
+  );
+  await fill(document.querySelector("[name=tags]"), "ui-test, Reference");
+  await submit(document.querySelector(".rl-modal form"));
+  assert.equal(document.querySelector("dialog.rl-modal"), null);
+  let resource = repository
+    .getLibrary()
+    .resources.find((r) => r.title === "Resource UI Test");
+  assert.ok(resource);
+  let row = [...document.querySelectorAll("article")].find((x) =>
+    x.textContent.includes("Resource UI Test"),
+  );
+  await click(row.querySelector('[aria-label="Add to Favorites"]'));
+  assert.ok(
+    repository.getLibrary().favorites.some((f) => f.entityId === resource.id),
+  );
+  await mount("/resource/favorites");
+  assert.ok(
+    document.querySelector("article").textContent.includes("Resource UI Test"),
+  );
+  row = document.querySelector("article");
+  await click(row.querySelector('[aria-label="More Actions"]'));
+  await click(button("Edit Resource"));
+  await fill(document.querySelector("[name=title]"), "Resource UI Edited");
+  await submit(document.querySelector(".rl-modal form"));
+  assert.equal(
+    repository.getLibrary().resources.find((r) => r.id === resource.id).title,
+    "Resource UI Edited",
+  );
+  await click(document.querySelector("article input[type=checkbox]"));
+  await click(button("Archived"));
+  assert.equal(
+    repository.getLibrary().resources.find((r) => r.id === resource.id).status,
+    "archived",
+  );
+  await mount("/resource/archive");
+  assert.ok(
+    document
+      .querySelector("article")
+      .textContent.includes("Resource UI Edited"),
+  );
+  await click(document.querySelector("article input[type=checkbox]"));
+  await click(button("Delete"));
+  assert.ok(
+    repository.getLibrary().resources.some((r) => r.id === resource.id),
+  );
+  await click(button("Cancel", document.querySelector(".rl-modal")));
+  assert.ok(
+    repository.getLibrary().resources.some((r) => r.id === resource.id),
+  );
+  await click(button("Delete"));
+  await click(button("Confirm", document.querySelector(".rl-modal")));
+  assert.ok(
+    !repository.getLibrary().resources.some((r) => r.id === resource.id),
+  );
+  assert.ok(
+    !JSON.parse(localStorage.getItem(repository.LIBRARY_KEY)).favorites.some(
+      (f) => f.entityId === resource.id,
+    ),
+  );
+});
+test("view preferences, tree expansion, route filters and existing language switching update the library", async () => {
+  await mount("/resource/spaces/photography");
+  assert.ok(document.querySelector("h1").textContent.includes("Photography"));
+  await click(document.querySelector('[aria-label="Grid View"]'));
+  assert.ok(document.querySelector(".rl-grid"));
+  assert.equal(
+    JSON.parse(localStorage.getItem("web-box:resource-view")),
+    "grid",
+  );
+  await click(document.querySelector('[aria-label="Table View"]'));
+  assert.ok(document.querySelector("table"));
+  await mount("/resource/spaces/general/fonts");
+  assert.ok(document.querySelector("table"));
+  assert.equal(document.querySelectorAll("tbody tr").length, 2);
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  assert.equal(document.querySelector("h1").textContent, "字体");
+  assert.ok(button("添加资源"));
+  assert.ok(button("导入书签"));
+  await act(async () => i18n.changeLanguage("en"));
+  await click(
+    document.querySelector('.rl-sidebar button[aria-label="Photography"]'),
+  );
+  assert.ok(
+    JSON.parse(localStorage.getItem("web-box:resource-expanded")).includes(
+      "photography",
+    ),
+  );
+  await mount("/resource?q=nonexistent-resource-999");
+  assert.ok(document.querySelector(".rl-empty"));
+  await click(button("Clear All"));
+  assert.ok(document.querySelector("tbody tr"));
+});
+test("tag and collection managers create, rename, merge and delete organization without deleting resources", async () => {
+  await mount("/resource/manage");
+  const count = repository.getLibrary().resources.length;
+  await click(button("Collections", document.querySelector(".rl-management")));
+  await fill(document.querySelector("form [name=name]"), "UI Collection");
+  await submit(document.querySelector(".rl-modal form"));
+  let collection = repository
+    .getLibrary()
+    .collections.find((c) => c.name === "UI Collection");
+  assert.ok(collection);
+  await click(button("UI Collection0")); // resource count is included in the manager row
+  await fill(document.querySelector("form [name=name]"), "Renamed Collection");
+  await submit(document.querySelector(".rl-modal form"));
+  assert.ok(
+    repository
+      .getLibrary()
+      .collections.some((c) => c.name === "Renamed Collection"),
+  );
+  await click(button("Delete", document.querySelector(".rl-modal")));
+  await click(button("Confirm", document.querySelector(".rl-modal")));
+  assert.ok(
+    !repository.getLibrary().collections.some((c) => c.id === collection.id),
+  );
+  assert.equal(repository.getLibrary().resources.length, count);
+  await click(document.querySelector(".rl-modal [aria-label=Close]"));
+  await click(button("Tags", document.querySelector(".rl-management")));
+  await fill(document.querySelector("form [name=name]"), "UI New Tag");
+  await submit(document.querySelector(".rl-modal form"));
+  assert.ok(
+    repository.getLibrary().tags.some((t) => t.normalizedName === "ui new tag"),
+  );
+  await click(document.querySelector(".rl-modal [aria-label=Close]"));
+});
+test("one favorite repository synchronizes resource library and all existing tool hooks immediately", async () => {
+  function Probe() {
+    const a = activity.useToolActivity("command-cheatsheet");
+    return createElement(
+      "button",
+      { onClick: a.toggleFavorite, "data-favorite": a.favorite },
+      "Probe",
+    );
+  }
+  await act(async () => root.render(createElement(Probe)));
+  await click(button("Probe"));
+  assert.equal(
+    document.querySelector("[data-favorite]").getAttribute("data-favorite"),
+    "true",
+  );
+  await act(async () =>
+    repository.setFavorite("tool", "command-cheatsheet", false),
+  );
+  assert.equal(
+    document.querySelector("[data-favorite]").getAttribute("data-favorite"),
+    "false",
+  );
+});
+test("bookmark import previews counts, supports cancellation and commits only on confirmation", async () => {
+  await mount("/resource");
+  const original = repository.getLibrary().resources.length;
+  await click(button("Import Bookmarks"));
+  const file = {
+    name: "ui-bookmarks.html",
+    size: 300,
+    text: async () =>
+      '<DL><DT><H3>UI Import Folder</H3><DL><DT><A HREF="https://example.com/imported-ui">Imported UI Bookmark</A><DT><A HREF="javascript:alert(1)">Unsafe</A></DL></DL>',
+  };
+  const select = async () => {
+    const input = document.querySelector(".rl-modal input[type=file]");
+    Object.defineProperty(input, "files", {
+      value: [file],
+      configurable: true,
+    });
+    await act(async () =>
+      input.dispatchEvent(new dom.window.Event("change", { bubbles: true })),
+    );
+  };
+  await select();
+  assert.ok(
+    document
+      .querySelector(".rl-stats")
+      .textContent.includes("Original Resources2"),
+  );
+  assert.ok(
+    document
+      .querySelector(".rl-stats")
+      .textContent.includes("Invalid Resources1"),
+  );
+  assert.equal(repository.getLibrary().resources.length, original);
+  await click(button("Cancel", document.querySelector(".rl-modal")));
+  assert.equal(repository.getLibrary().resources.length, original);
+  await click(button("Import Bookmarks"));
+  await select();
+  await click(button("Confirm Import"));
+  assert.equal(repository.getLibrary().resources.length, original + 1);
+  assert.match(
+    document.querySelector(".rl-modal [role=status]").textContent,
+    /1 new resources/,
+  );
+  await click(document.querySelector(".rl-modal [aria-label=Close]"));
+  await click(button("Import Bookmarks"));
+  await select();
+  assert.match(document.querySelector(".rl-stats").textContent, /Duplicates1/);
+  await click(button("Confirm Import"));
+  assert.equal(repository.getLibrary().resources.length, original + 1);
+  await click(document.querySelector(".rl-modal [aria-label=Close]"));
+});
+test("legacy localized descriptions remain available and table name sorting toggles direction", async () => {
+  await mount("/resource/spaces/general/ext-learning");
+  await click(document.querySelector('[aria-label="Grid View"]'));
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  assert.match(
+    document.querySelector(".rl-grid").textContent,
+    /HTML、CSS、JavaScript 和 Web API 的参考文档与指南/,
+  );
+  await act(async () => i18n.changeLanguage("en"));
+  await click(document.querySelector('[aria-label="Table View"]'));
+  await click(button("Name", document.querySelector("thead")));
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  await click(button("Name", document.querySelector("thead")));
+  assert.equal(document.querySelector(".rl-sort select").value, "az");
+});
+test("mobile drawer selection closes the dialog and restores navigation-trigger focus", async () => {
+  await mount("/resource");
+  await click(document.querySelector(".rl-mobile-toggle"));
+  assert.ok(document.querySelector(".rl-drawer").open);
+  await click(
+    document.querySelector('.rl-drawer a[href="/resource/favorites"]'),
+  );
+  assert.equal(document.querySelector(".rl-drawer").open, false);
+  assert.equal(document.querySelector("h1").textContent, "Favorites");
+  assert.equal(
+    document.activeElement,
+    document.querySelector(".rl-mobile-toggle"),
+  );
+});

@@ -122,7 +122,7 @@ test('both languages cover existing routes, resource empty states and local tool
       assert.equal(document.documentElement.lang, language)
       assert.doesNotMatch(document.getElementById('main-content').textContent, /(?:common|resources|categories|tools|navigation):/)
       assert.ok(document.querySelector('h1').textContent.trim())
-      if (path === '/resources/ext-security') assert.match(document.getElementById('main-content').textContent, language === 'en' ? /No resources yet/ : /暂无外部资源/)
+      if (path === '/resources/ext-security') assert.match(document.getElementById('main-content').textContent, language === 'en' ? /No resources yet/ : /暂无资源/)
       if (path === '/not-a-page') assert.equal(document.querySelector('h1').textContent, language === 'en' ? 'Page not found.' : '找不到页面。')
     }
   }

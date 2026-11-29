@@ -1,0 +1,493 @@
+import { useEffect, useState } from "react";
+import {
+  Archive,
+  Bookmark,
+  Copy,
+  File,
+  Globe,
+  MoreHorizontal,
+  Pencil,
+  Star,
+  Trash,
+  Type,
+} from "lucide-react";
+import { useResourceTranslation } from "../useResourceTranslation";
+import type { Library, Resource } from "../types";
+import { loadFile, setFavorite, updateLibrary } from "../repository";
+import { now, reorderResource } from "../domain";
+import { normalizeUrl } from "../bookmarkParser";
+import { Modal } from "./Modal";
+import { resources as legacyResources } from "../../../registry";
+import { fileUrl, openResource } from "../files";
+import { categoryPath } from "../presentation";
+export function FontResourcePreview({
+  resource,
+  close,
+}: {
+  resource: Resource;
+  close: () => void;
+}) {
+  const { t } = useResourceTranslation();
+  const [text, setText] = useState(
+    "The quick brown fox jumps over the lazy dog. 你好，世界。",
+  );
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let disposed = false;
+    let objectUrl: string | undefined;
+    let font: FontFace | undefined;
+    const load = async () => {
+      try {
+        const url = resource.fileRef?.startsWith("builtin:")
+          ? fileUrl(resource.fileRef)
+          : (objectUrl = URL.createObjectURL(
+              await loadFile(resource.fileRef!.slice(4)),
+            ));
+        font = await new FontFace("ResourcePreview", `url("${url}")`).load();
+        if (!disposed) document.fonts.add(font);
+      } catch (e) {
+        setError(String(e));
+      }
+    };
+    void load();
+    return () => {
+      disposed = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      if (font) document.fonts.delete(font);
+    };
+  }, [resource]);
+  return (
+    <Modal title={resource.title} close={close}>
+      <div className="rl-form">
+        <label>
+          {t("lib.previewText")}
+          <input value={text} onChange={(e) => setText(e.target.value)} />
+        </label>
+        <p className="rl-font-preview">{text}</p>
+        <p>
+          {resource.font?.family} · {resource.font?.style} ·{" "}
+          {resource.font?.weight} · {resource.font?.format}
+        </p>
+        <p>{resource.font?.license}</p>
+        {error && <p role="alert">{error}</p>}
+        <button
+          onClick={() =>
+            void openResource(resource).catch((e) => setError(String(e)))
+          }
+        >
+          {t("lib.downloadFile")}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+export function ResourceViews({
+  db,
+  resources,
+  view,
+  selected,
+  onSelect,
+  edit,
+  remove,
+  report,
+  onSort,
+  categoryId,
+  sort,
+}: {
+  db: Library;
+  resources: Resource[];
+  view: string;
+  selected: string[];
+  onSelect: (ids: string[]) => void;
+  edit: (r: Resource) => void;
+  remove: (ids: string[]) => void;
+  report: (message: string) => void;
+  onSort: (sort: string) => void;
+  categoryId?: string;
+  sort?: string;
+}) {
+  const { t, i18n } = useResourceTranslation();
+  const [preview, setPreview] = useState<Resource>();
+  const [details, setDetails] = useState<Resource>();
+  const [menu, setMenu] = useState<string>();
+  const zh = i18n.resolvedLanguage === "zh-CN";
+  const act = (fn: () => void) => {
+    try {
+      fn();
+    } catch (e) {
+      report(String(e));
+    }
+  };
+  const favorite = (r: Resource) =>
+    db.favorites.some(
+      (f) => f.entityType === "resource" && f.entityId === r.id,
+    );
+  const toggleSelect = (id: string) =>
+    onSelect(
+      selected.includes(id)
+        ? selected.filter((x) => x !== id)
+        : [...selected, id],
+    );
+  const visit = (r: Resource) =>
+    act(() =>
+      updateLibrary((next) => {
+        const item = next.resources.find((x) => x.id === r.id)!;
+        item.lastVisitedAt = now();
+        item.visitCount++;
+      }),
+    );
+  const star = (r: Resource) => (
+    <button
+      aria-label={t(favorite(r) ? "lib.unfavorite" : "lib.favorite")}
+      aria-pressed={favorite(r)}
+      onClick={() => act(() => setFavorite("resource", r.id))}
+    >
+      <Star size={16} fill={favorite(r) ? "currentColor" : "none"} />
+    </button>
+  );
+  const actions = (r: Resource) => (
+    <div className="rl-actions">
+      <button
+        aria-label={t("lib.more")}
+        aria-expanded={menu === r.id}
+        onClick={() => setMenu(menu === r.id ? undefined : r.id)}
+      >
+        <MoreHorizontal size={18} />
+      </button>
+      {menu === r.id && (
+        <div
+          className="rl-action-menu"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setMenu(undefined);
+          }}
+        >
+          <button
+            onClick={() => {
+              setDetails(r);
+              setMenu(undefined);
+            }}
+          >
+            {t("lib.details")}
+          </button>
+          <button
+            onClick={() => {
+              edit(r);
+              setMenu(undefined);
+            }}
+          >
+            <Pencil size={14} />
+            {t("lib.edit")}
+          </button>
+          <button
+            onClick={() => {
+              void navigator.clipboard
+                .writeText(r.url ?? r.fileRef ?? "")
+                .then(() => report(t("lib.copied")))
+                .catch((e) => report(String(e)));
+              setMenu(undefined);
+            }}
+          >
+            <Copy size={14} />
+            {t("lib.copy")}
+          </button>
+          <button
+            onClick={() =>
+              act(() => {
+                updateLibrary((next) => {
+                  const item = next.resources.find((x) => x.id === r.id)!;
+                  item.status =
+                    r.status === "read-later" ? "active" : "read-later";
+                  item.updatedAt = now();
+                });
+                setMenu(undefined);
+              })
+            }
+          >
+            <Bookmark size={14} />
+            {t("lib.readLater")}
+          </button>
+          <button
+            onClick={() =>
+              act(() => {
+                updateLibrary((next) => {
+                  const item = next.resources.find((x) => x.id === r.id)!;
+                  item.status = r.status === "archived" ? "active" : "archived";
+                  item.updatedAt = now();
+                });
+                setMenu(undefined);
+              })
+            }
+          >
+            <Archive size={14} />
+            {t(r.status === "archived" ? "lib.restore" : "lib.archive")}
+          </button>
+          <button
+            onClick={() => {
+              remove([r.id]);
+              setMenu(undefined);
+            }}
+          >
+            <Trash size={14} />
+            {t("lib.delete")}
+          </button>
+          {(["up", "down"] as const).map((direction) => (
+            <button
+              key={direction}
+              onClick={() =>
+                act(() => {
+                  updateLibrary((next) =>
+                    reorderResource(
+                      next,
+                      r.id,
+                      resources.map((item) => item.id),
+                      direction,
+                      categoryId,
+                    ),
+                  );
+                  onSort("manual");
+                  setMenu(undefined);
+                })
+              }
+            >
+              {t(direction === "up" ? "lib.moveUp" : "lib.moveDown")}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+  const description = (r: Resource) => {
+    const legacy = legacyResources.find((item) =>
+      db.sources.some(
+        (source) =>
+          source.resourceId === r.id && source.id === "legacy:" + item.id,
+      ),
+    );
+    return legacy && legacy.description === r.description
+      ? t("items." + legacy.id + ".description")
+      : r.description;
+  };
+  const body = (r: Resource) => (
+    <>
+      <span className="rl-resource-icon">
+        {r.type === "font" ? (
+          <Type size={20} />
+        ) : r.type === "file" ? (
+          <File size={20} />
+        ) : (
+          <Globe size={20} />
+        )}
+      </span>
+      <span className="rl-resource-text">
+        <strong>{r.title}</strong>
+        <small>
+          {r.url ? new URL(r.url).hostname : (r.font?.format ?? r.type)}
+        </small>
+        {view === "grid" && r.description && <p>{description(r)}</p>}
+      </span>
+    </>
+  );
+  const link = (r: Resource) =>
+    r.url && normalizeUrl(r.url) && !r.fileRef ? (
+      <a
+        className="rl-resource-link"
+        href={r.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => visit(r)}
+      >
+        {body(r)}
+      </a>
+    ) : (
+      <button
+        className="rl-resource-link"
+        onClick={() => {
+          visit(r);
+          if (r.type === "font") setPreview(r);
+          else void openResource(r).catch((e) => report(String(e)));
+        }}
+      >
+        {body(r)}
+      </button>
+    );
+  const tags = (r: Resource) => (
+    <div className="rl-tags">
+      {db.tagRelations
+        .filter((x) => x.resourceId === r.id)
+        .slice(0, 3)
+        .map((x) => (
+          <span className="rl-tag" key={x.tagId}>
+            {db.tags.find((t) => t.id === x.tagId)?.name}
+          </span>
+        ))}
+    </div>
+  );
+  const category = (r: Resource) =>
+    db.categoryRelations
+      .filter((x) => x.resourceId === r.id)
+      .map((x) => categoryPath(db, x.categoryId, zh))
+      .join("; ");
+  return (
+    <>
+      {view === "table" ? (
+        <div className="rl-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input
+                    aria-label={t("lib.selectAll")}
+                    type="checkbox"
+                    checked={
+                      resources.length > 0 &&
+                      resources.every((r) => selected.includes(r.id))
+                    }
+                    onChange={(e) =>
+                      onSelect(
+                        e.target.checked ? resources.map((r) => r.id) : [],
+                      )
+                    }
+                  />
+                </th>
+                {[
+                  "name",
+                  "url",
+                  "spaces",
+                  "categories",
+                  "tags",
+                  "favorites",
+                  "status",
+                  "added",
+                  "visited",
+                  "actions",
+                ].map((key) => (
+                  <th key={key}>
+                    {["name", "added", "visited"].includes(key) ? (
+                      <button
+                        onClick={() =>
+                          onSort(
+                            key === "name"
+                              ? sort === "az"
+                                ? "za"
+                                : "az"
+                              : key,
+                          )
+                        }
+                      >
+                        {t("lib." + key)}
+                      </button>
+                    ) : (
+                      t("lib." + key)
+                    )}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {resources.map((r) => (
+                <tr key={r.id}>
+                  <td>
+                    <input
+                      aria-label={r.title}
+                      type="checkbox"
+                      checked={selected.includes(r.id)}
+                      onChange={() => toggleSelect(r.id)}
+                    />
+                  </td>
+                  <td>{link(r)}</td>
+                  <td className="rl-url">{r.url ?? r.fileRef}</td>
+                  <td>
+                    {db.spaces
+                      .filter((s) =>
+                        db.categoryRelations.some(
+                          (x) =>
+                            x.resourceId === r.id &&
+                            db.categories.some(
+                              (c) =>
+                                c.id === x.categoryId && c.spaceId === s.id,
+                            ),
+                        ),
+                      )
+                      .map((s) => (zh ? (s.name.zh ?? s.name.en) : s.name.en))
+                      .join("; ")}
+                  </td>
+                  <td>{category(r)}</td>
+                  <td>{tags(r)}</td>
+                  <td>{star(r)}</td>
+                  <td>{t("lib.status." + r.status)}</td>
+                  <td>{r.createdAt.slice(0, 10)}</td>
+                  <td>{r.lastVisitedAt?.slice(0, 10) ?? "—"}</td>
+                  <td>{actions(r)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className={"rl-results rl-" + (view === "grid" ? "grid" : "list")}>
+          {resources.map((r) => (
+            <article key={r.id}>
+              <input
+                type="checkbox"
+                aria-label={r.title}
+                checked={selected.includes(r.id)}
+                onChange={() => toggleSelect(r.id)}
+              />
+              {link(r)}
+              {tags(r)}
+              {r.status !== "active" && (
+                <small>{t("lib.status." + r.status)}</small>
+              )}
+              {star(r)}
+              {actions(r)}
+            </article>
+          ))}
+        </div>
+      )}
+      {preview && (
+        <FontResourcePreview
+          resource={preview}
+          close={() => setPreview(undefined)}
+        />
+      )}
+      {details && (
+        <Modal title={details.title} close={() => setDetails(undefined)}>
+          <div className="rl-form">
+            <p>{description(details)}</p>
+            <p className="rl-url">{details.url ?? details.fileRef}</p>
+            <p>{category(details)}</p>
+            {tags(details)}
+            <p>
+              {t("lib.status." + details.status)} ·{" "}
+              {details.createdAt.slice(0, 10)}
+            </p>
+            <div>
+              {star(details)}
+              <button
+                onClick={() => {
+                  edit(details);
+                  setDetails(undefined);
+                }}
+              >
+                {t("lib.edit")}
+              </button>
+            </div>
+            <h3>{t("lib.source")}</h3>
+            {db.sources
+              .filter((s) => s.resourceId === details.id)
+              .map((s) => (
+                <div key={s.id}>
+                  <strong>
+                    {s.sourceFile ?? t("lib.source." + s.sourceType)}
+                  </strong>
+                  <p>{s.originalTitle}</p>
+                  <p>{s.originalPath?.join(" / ")}</p>
+                  <small>{s.originalAddedAt}</small>
+                </div>
+              ))}
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}

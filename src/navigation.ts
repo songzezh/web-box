@@ -35,7 +35,7 @@ export function getActiveNavigationPath(pathname: string) {
   const category = getRouteCategory(pathname)
   if (category) return getCategoryPath(category.id)
   if (matchPath('/', pathname)) return '/'
-  if (getRouteResourceCategory(pathname) || matchPath('/resources', pathname)) return '/resources'
+  if (getRouteResourceCategory(pathname) || matchPath('/resources', pathname) || /^\/resource(?:\/|$)/.test(pathname)) return '/resources'
   return null
 }
 

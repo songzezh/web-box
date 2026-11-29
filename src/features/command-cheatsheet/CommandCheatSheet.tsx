@@ -58,7 +58,7 @@ function CommandRow({
  * 初始选择首个分类；结果依照 commandCategories 顺序分组，分类数量始终统计原始目录。
  */
 export default function CommandCheatSheet() {
-  const { t, i18n } = useTranslation("tools");
+  const { t, i18n } = useTranslation(["tools", "resources"]);
   const language = i18n.resolvedLanguage === "zh-CN" ? "zh" : "en";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>(commandCategories[0].id);
@@ -168,6 +168,11 @@ export default function CommandCheatSheet() {
                 />
               </button>
             </div>
+            {activity.error && (
+              <p role="alert">
+                {t("resources:lib.operationFailed")} {activity.error}
+              </p>
+            )}
             {!results.length && (
               <div className="empty-state">
                 <div>

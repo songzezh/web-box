@@ -87,8 +87,8 @@ function RouteEffects() {
             "/": t("common:homeTitle"),
             "/about": t("navigation:about"),
             "/privacy": t("navigation:privacy"),
-            "/resources": t("resources:title"),
-          }[location.pathname] ?? t("common:notFoundTitle"));
+            "/resources": t("resources:lib.title"),
+          }[location.pathname] ?? (/^\/resource(?:\/|$)/.test(location.pathname) ? t('resources:lib.title') : t("common:notFoundTitle")));
   // 标题或语言变化时同步浏览器标题、HTML lang 和已有 description meta。
   useEffect(() => {
     document.title = `${title} — Web Box`;
@@ -134,6 +134,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/resource/*" element={<ResourcesPage />} />
           {externalResourceCategories.map((category) => (
             <Route
               key={category.id}

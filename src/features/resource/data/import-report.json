@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "space": "software-engineering",
+      "sourceFile": "software_engineer_chrome_bookmarks_full.html",
+      "folders": 87,
+      "original": 150,
+      "uniqueWithinFile": 140,
+      "newAcrossFiles": 140,
+      "duplicatesAcrossFiles": 10,
+      "invalid": 0
+    },
+    {
+      "space": "photography",
+      "sourceFile": "photographer_chrome_bookmarks.html",
+      "folders": 81,
+      "original": 138,
+      "uniqueWithinFile": 120,
+      "newAcrossFiles": 116,
+      "duplicatesAcrossFiles": 22,
+      "invalid": 0
+    },
+    {
+      "space": "daily-life",
+      "sourceFile": "daily_life_chrome_bookmarks.html",
+      "folders": 72,
+      "original": 120,
+      "uniqueWithinFile": 119,
+      "newAcrossFiles": 106,
+      "duplicatesAcrossFiles": 14,
+      "invalid": 0
+    }
+  ],
+  "original": 408,
+  "uniqueBookmarks": 362,
+  "duplicatesMerged": 46,
+  "legacyResources": 10,
+  "legacyDuplicates": [
+    "regex101",
+    "cyberchef",
+    "photopea",
+    "excalidraw"
+  ],
+  "builtinFonts": 2,
+  "finalResources": 370
+}

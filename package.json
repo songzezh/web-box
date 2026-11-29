@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "vite preview",
-    "build:pages": "tsc -b && vite build --base=/web-box/"
+    "build:pages": "tsc -b && vite build --base=/web-box/",
+    "typecheck": "tsc -b",
+    "resource:seed": "node --experimental-strip-types scripts/convert-bookmarks.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

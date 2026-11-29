@@ -166,7 +166,7 @@ test("copy success, denied and unavailable feedback; details and dangerous warni
 });
 test("favorite persists and global language switch updates UI without changing command syntax", async () => {
   await click(document.querySelector(".command-favorite"));
-  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:favorites")), [
+  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:resource-library:v1")).favorites.filter(f => f.entityType === "tool").map(f => f.entityId), [
     "command-cheatsheet",
   ]);
   assert.equal(
@@ -191,7 +191,7 @@ test("favorite persists and global language switch updates UI without changing c
     /永久丢弃/,
   );
   await click(document.querySelector(".command-favorite"));
-  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:favorites")), []);
+  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:resource-library:v1")).favorites.filter(f => f.entityType === "tool").map(f => f.entityId), []);
 });
 
 test("existing theme control switches themes while command content stays mounted", async () => {

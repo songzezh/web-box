@@ -1,0 +1,4415 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "spaceId": "software-engineering",
+      "file": "software_engineer_chrome_bookmarks_full.html",
+      "children": [
+        {
+          "kind": "folder",
+          "name": "Software Engineer",
+          "addedAt": "2026-11-16T21:43:45.000Z",
+          "modifiedAt": "2026-11-16T21:43:45.000Z",
+          "children": [
+            {
+              "kind": "folder",
+              "name": "00 - 工作台 Workspace",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "每日必用 Daily",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub",
+                      "url": "https://github.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Calendar",
+                      "url": "https://calendar.google.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "当前项目 Projects",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Projects",
+                      "url": "https://github.com/features/issues",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Linear",
+                      "url": "https://linear.app/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "公司内部 Internal",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Confluence",
+                      "url": "https://www.atlassian.com/software/confluence",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GitLab",
+                      "url": "https://gitlab.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "开发环境 Environments",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Codespaces",
+                      "url": "https://github.com/features/codespaces",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "StackBlitz",
+                      "url": "https://stackblitz.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "待读阅读 Read Later",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Instapaper",
+                      "url": "https://www.instapaper.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "01 - 开发技术 Development",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "前端 Frontend",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "MDN Web Docs",
+                      "url": "https://developer.mozilla.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "web.dev",
+                      "url": "https://web.dev/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "后端 Backend",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Node.js Docs",
+                      "url": "https://nodejs.org/en/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Spring Framework",
+                      "url": "https://spring.io/projects/spring-framework",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "全栈 Full Stack",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Next.js Docs",
+                      "url": "https://nextjs.org/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Nuxt Docs",
+                      "url": "https://nuxt.com/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "移动端 Mobile",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Android Developers",
+                      "url": "https://developer.android.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Apple Developer Documentation",
+                      "url": "https://developer.apple.com/documentation/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "桌面端 Desktop",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Electron",
+                      "url": "https://www.electronjs.org/docs/latest/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Tauri",
+                      "url": "https://tauri.app/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "API & SDK",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Postman API Network",
+                      "url": "https://www.postman.com/explore",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenAPI Initiative",
+                      "url": "https://www.openapis.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "开发规范 Standards",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Engineering Practices",
+                      "url": "https://google.github.io/eng-practices/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Conventional Commits",
+                      "url": "https://www.conventionalcommits.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "02 - 技术文档 Documentation",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "编程语言 Languages",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Python Documentation",
+                      "url": "https://docs.python.org/3/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "TypeScript Handbook",
+                      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "框架与库 Frameworks",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "React Docs",
+                      "url": "https://react.dev/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Vue Docs",
+                      "url": "https://vuejs.org/guide/introduction.html",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "数据库 Databases",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PostgreSQL Documentation",
+                      "url": "https://www.postgresql.org/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Redis Documentation",
+                      "url": "https://redis.io/docs/latest/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "API 文档 References",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "DevDocs",
+                      "url": "https://devdocs.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "MDN Web APIs",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "官方规范 Specifications",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "WHATWG HTML Living Standard",
+                      "url": "https://html.spec.whatwg.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "ECMAScript Specification",
+                      "url": "https://tc39.es/ecma262/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Cheat Sheets",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Devhints",
+                      "url": "https://devhints.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "QuickRef.ME",
+                      "url": "https://quickref.me/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "03 - 开发工具 Developer Tools",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "Git & GitHub",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Git Documentation",
+                      "url": "https://git-scm.com/doc",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Docs",
+                      "url": "https://docs.github.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "IDE & Editor",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Visual Studio Code Docs",
+                      "url": "https://code.visualstudio.com/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "JetBrains Guide",
+                      "url": "https://www.jetbrains.com/guide/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "在线开发工具",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "CodeSandbox",
+                      "url": "https://codesandbox.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Replit",
+                      "url": "https://replit.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "API 调试",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Postman",
+                      "url": "https://www.postman.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Hoppscotch",
+                      "url": "https://hoppscotch.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "JSON / Regex / Encoding",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Regex101",
+                      "url": "https://regex101.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "CyberChef",
+                      "url": "https://gchq.github.io/CyberChef/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "性能分析 Profiling",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Chrome DevTools",
+                      "url": "https://developer.chrome.com/docs/devtools/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "PageSpeed Insights",
+                      "url": "https://pagespeed.web.dev/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "在线 Playground",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "TypeScript Playground",
+                      "url": "https://www.typescriptlang.org/play",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "JSFiddle",
+                      "url": "https://jsfiddle.net/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "04 - 云计算与运维 Cloud & DevOps",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "云平台 Cloud Providers",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "AWS Documentation",
+                      "url": "https://docs.aws.amazon.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Cloud Documentation",
+                      "url": "https://cloud.google.com/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Docker & Kubernetes",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Docker Docs",
+                      "url": "https://docs.docker.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Kubernetes Docs",
+                      "url": "https://kubernetes.io/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "CI / CD",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Actions Docs",
+                      "url": "https://docs.github.com/en/actions",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GitLab CI/CD Docs",
+                      "url": "https://docs.gitlab.com/ci/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "IaC 基础设施即代码",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Terraform Docs",
+                      "url": "https://developer.hashicorp.com/terraform/docs",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenTofu Docs",
+                      "url": "https://opentofu.org/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "监控与日志 Observability",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Grafana Docs",
+                      "url": "https://grafana.com/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenTelemetry Docs",
+                      "url": "https://opentelemetry.io/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "网络与安全 Networking",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Cloudflare Learning Center",
+                      "url": "https://www.cloudflare.com/learning/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OWASP Cheat Sheet Series",
+                      "url": "https://cheatsheetseries.owasp.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Serverless",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "AWS Lambda Docs",
+                      "url": "https://docs.aws.amazon.com/lambda/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Cloudflare Workers Docs",
+                      "url": "https://developers.cloudflare.com/workers/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "05 - 架构与系统设计 Architecture",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "系统设计 System Design",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "System Design Primer",
+                      "url": "https://github.com/donnemartin/system-design-primer",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "ByteByteGo",
+                      "url": "https://bytebytego.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "分布式系统 Distributed Systems",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "MIT 6.5840 Distributed Systems",
+                      "url": "https://pdos.csail.mit.edu/6.5840/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Martin Kleppmann",
+                      "url": "https://martin.kleppmann.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "微服务 Microservices",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "microservices.io",
+                      "url": "https://microservices.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Martin Fowler Microservices",
+                      "url": "https://martinfowler.com/microservices/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "设计模式 Design Patterns",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Refactoring.Guru",
+                      "url": "https://refactoring.guru/design-patterns",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Patterns of Enterprise Application Architecture",
+                      "url": "https://martinfowler.com/eaaCatalog/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "高并发与性能",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "High Scalability",
+                      "url": "http://highscalability.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Brendan Gregg",
+                      "url": "https://www.brendangregg.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "消息队列 & 缓存",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Apache Kafka Docs",
+                      "url": "https://kafka.apache.org/documentation/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Redis Docs",
+                      "url": "https://redis.io/docs/latest/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "技术选型与 ADR",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Architecture Decision Records",
+                      "url": "https://adr.github.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Thoughtworks Technology Radar",
+                      "url": "https://www.thoughtworks.com/radar",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "06 - AI & LLM",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "AI 助手 Assistants",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "ChatGPT",
+                      "url": "https://chatgpt.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Claude",
+                      "url": "https://claude.ai/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "LLM 模型与平台",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenAI Platform",
+                      "url": "https://platform.openai.com/docs/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Hugging Face Models",
+                      "url": "https://huggingface.co/models",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Prompt Engineering",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenAI Prompting Guide",
+                      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Prompt Engineering Guide",
+                      "url": "https://www.promptingguide.ai/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "AI Coding",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Copilot",
+                      "url": "https://github.com/features/copilot",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Cursor",
+                      "url": "https://cursor.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Agent & RAG",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "LangChain Documentation",
+                      "url": "https://docs.langchain.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "LlamaIndex Documentation",
+                      "url": "https://docs.llamaindex.ai/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "AI 开源项目",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Hugging Face",
+                      "url": "https://huggingface.co/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Ollama",
+                      "url": "https://ollama.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "机器学习 ML",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PyTorch Docs",
+                      "url": "https://pytorch.org/docs/stable/index.html",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "scikit-learn",
+                      "url": "https://scikit-learn.org/stable/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "07 - 测试与质量 Testing",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "单元测试 Unit Testing",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Jest",
+                      "url": "https://jestjs.io/docs/getting-started",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "pytest",
+                      "url": "https://docs.pytest.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "集成测试 Integration",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Testcontainers",
+                      "url": "https://testcontainers.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Spring Testing",
+                      "url": "https://docs.spring.io/spring-framework/reference/testing.html",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "E2E 测试",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Playwright",
+                      "url": "https://playwright.dev/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Cypress",
+                      "url": "https://www.cypress.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "自动化测试 Automation",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Selenium",
+                      "url": "https://www.selenium.dev/documentation/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Robot Framework",
+                      "url": "https://robotframework.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "性能与压力测试",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "k6",
+                      "url": "https://grafana.com/docs/k6/latest/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Apache JMeter",
+                      "url": "https://jmeter.apache.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "代码质量 & 安全扫描",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "SonarQube",
+                      "url": "https://www.sonarsource.com/products/sonarqube/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OWASP Dependency-Check",
+                      "url": "https://owasp.org/www-project-dependency-check/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "08 - 学习与成长 Learning",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "算法与数据结构",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "LeetCode",
+                      "url": "https://leetcode.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "VisuAlgo",
+                      "url": "https://visualgo.net/en",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "技术课程 Courses",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "MIT OpenCourseWare",
+                      "url": "https://ocw.mit.edu/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "freeCodeCamp",
+                      "url": "https://www.freecodecamp.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "技术博客 Blogs",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Martin Fowler",
+                      "url": "https://martinfowler.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Julia Evans",
+                      "url": "https://jvns.ca/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "开源项目 Open Source",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Trending",
+                      "url": "https://github.com/trending",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Good First Issue",
+                      "url": "https://goodfirstissue.dev/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "技术社区 Communities",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Stack Overflow",
+                      "url": "https://stackoverflow.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "DEV Community",
+                      "url": "https://dev.to/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "面试准备 Interviews",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "LeetCode",
+                      "url": "https://leetcode.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Tech Interview Handbook",
+                      "url": "https://www.techinterviewhandbook.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "书籍 Books",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "The Pragmatic Bookshelf",
+                      "url": "https://pragprog.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "O’Reilly Learning",
+                      "url": "https://www.oreilly.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "09 - 协作与效率 Productivity",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "项目管理 Project Management",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Linear",
+                      "url": "https://linear.app/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Jira",
+                      "url": "https://www.atlassian.com/software/jira",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "知识管理 Knowledge Base",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Notion",
+                      "url": "https://www.notion.so/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Obsidian",
+                      "url": "https://obsidian.md/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "在线协作 Collaboration",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Docs",
+                      "url": "https://docs.google.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Miro",
+                      "url": "https://miro.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "图表与设计 Diagrams",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "diagrams.net",
+                      "url": "https://app.diagrams.net/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Excalidraw",
+                      "url": "https://excalidraw.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "时间管理",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Calendar",
+                      "url": "https://calendar.google.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Todoist",
+                      "url": "https://todoist.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "写作与文档",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Markdown Guide",
+                      "url": "https://www.markdownguide.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Mermaid",
+                      "url": "https://mermaid.js.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "10 - 技术资讯 Tech News",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "技术新闻 News",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Hacker News",
+                      "url": "https://news.ycombinator.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "InfoQ",
+                      "url": "https://www.infoq.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "技术趋势 Trends",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Trending",
+                      "url": "https://github.com/trending",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Thoughtworks Technology Radar",
+                      "url": "https://www.thoughtworks.com/radar",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Weekly Newsletters",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "JavaScript Weekly",
+                      "url": "https://javascriptweekly.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "TLDR Newsletter",
+                      "url": "https://tldr.tech/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "产品与创业",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Product Hunt",
+                      "url": "https://www.producthunt.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Y Combinator",
+                      "url": "https://www.ycombinator.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "开发者大会 Conferences",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google I/O",
+                      "url": "https://io.google/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Microsoft Build",
+                      "url": "https://build.microsoft.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "11 - 临时与归档 Archive",
+              "addedAt": "2026-11-16T21:43:45.000Z",
+              "modifiedAt": "2026-11-16T21:43:45.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "Inbox 待整理",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Stars",
+                      "url": "https://github.com/stars",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "本周阅读",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Feedly",
+                      "url": "https://feedly.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Inoreader",
+                      "url": "https://www.inoreader.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "历史项目",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GitHub Repositories",
+                      "url": "https://github.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GitLab Projects",
+                      "url": "https://gitlab.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "低频资源",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Internet Archive",
+                      "url": "https://archive.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Wayback Machine",
+                      "url": "https://web.archive.org/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "过期待清理",
+                  "addedAt": "2026-11-16T21:43:45.000Z",
+                  "modifiedAt": "2026-11-16T21:43:45.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Bookmark OS",
+                      "url": "https://bookmarkos.com/",
+                      "addedAt": "2026-11-16T21:57:14.000Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "spaceId": "photography",
+      "file": "photographer_chrome_bookmarks.html",
+      "children": [
+        {
+          "kind": "folder",
+          "name": "Photographer",
+          "addedAt": "2026-11-16T22:04:36.000Z",
+          "modifiedAt": "2026-11-16T22:04:36.000Z",
+          "children": [
+            {
+              "kind": "folder",
+              "name": "00 - 工作台 Workspace",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "每日常用 Daily",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Lightroom",
+                      "url": "https://lightroom.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Drive",
+                      "url": "https://drive.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "作品集 Portfolio",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Portfolio",
+                      "url": "https://portfolio.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Behance",
+                      "url": "https://www.behance.net/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "客户交付 Client Delivery",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Pixieset",
+                      "url": "https://pixieset.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Pic-Time",
+                      "url": "https://www.pic-time.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "项目管理 Projects",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Notion",
+                      "url": "https://www.notion.so/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Trello",
+                      "url": "https://trello.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "待阅读 Inbox",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Pocket / Mozilla",
+                      "url": "https://www.mozilla.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "01 - 摄影学习 Photography Learning",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "摄影基础 Fundamentals",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Cambridge in Colour",
+                      "url": "https://www.cambridgeincolour.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Photography Life",
+                      "url": "https://photographylife.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "构图 Composition",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Photography",
+                      "url": "https://www.adobe.com/creativecloud/photography/discover.html",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Digital Photography School",
+                      "url": "https://digital-photography-school.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "光线与曝光 Lighting and Exposure",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Strobist",
+                      "url": "https://strobist.blogspot.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Sekonic",
+                      "url": "https://sekonic.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影课程 Courses",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "CreativeLive",
+                      "url": "https://www.creativelive.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Learn",
+                      "url": "https://www.adobe.com/learn",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影书籍 Books",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Aperture",
+                      "url": "https://aperture.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Thames & Hudson",
+                      "url": "https://thamesandhudson.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "02 - 摄影类型 Genres",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "人像 Portrait",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "The Portrait System",
+                      "url": "https://theportraitsystem.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Lindsay Adler Photography",
+                      "url": "https://www.lindsayadlerphotography.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "风光 Landscape",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Outdoor Photographer",
+                      "url": "https://www.outdoorphotographer.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Nature Photographers Network",
+                      "url": "https://community.naturephotographers.network/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "街头 Street",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Street Photography International",
+                      "url": "https://streetphotographyinternational.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Magnum Photos",
+                      "url": "https://www.magnumphotos.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "婚礼 Wedding",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PetaPixel",
+                      "url": "https://petapixel.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Fearless Photographers",
+                      "url": "https://www.fearlessphotographers.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "建筑与室内 Architecture",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Dezeen",
+                      "url": "https://www.dezeen.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "ArchDaily",
+                      "url": "https://www.archdaily.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "商业与产品 Commercial",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Karl Taylor Education",
+                      "url": "https://visualeducation.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Profoto",
+                      "url": "https://profoto.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "野生动物 Wildlife",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "National Geographic Photography",
+                      "url": "https://www.nationalgeographic.com/photography",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Audubon Photography",
+                      "url": "https://www.audubon.org/photography",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "03 - 摄影器材 Gear",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "相机评测 Camera Reviews",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "DPReview",
+                      "url": "https://www.dpreview.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "RTINGS Cameras",
+                      "url": "https://www.rtings.com/camera",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "镜头测试 Lens Reviews",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "OpticalLimits",
+                      "url": "https://www.opticallimits.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "DXOMARK",
+                      "url": "https://www.dxomark.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "器材品牌 Manufacturers",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Canon",
+                      "url": "https://www.canon-europe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Sony Alpha",
+                      "url": "https://www.sony.com/electronics/interchangeable-lens-cameras",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "灯光设备 Lighting Gear",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Godox",
+                      "url": "https://www.godox.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Profoto",
+                      "url": "https://profoto.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "三脚架与附件 Accessories",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Manfrotto",
+                      "url": "https://www.manfrotto.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Peak Design",
+                      "url": "https://www.peakdesign.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "二手器材 Used Gear",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "MPB",
+                      "url": "https://www.mpb.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "KEH Camera",
+                      "url": "https://www.keh.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "04 - 后期处理 Post Processing",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "Lightroom",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Lightroom Tutorials",
+                      "url": "https://www.adobe.com/learn/lightroom-cc",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Lightroom Academy",
+                      "url": "https://lightroom.adobe.com/learn/tutorial",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Photoshop",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Photoshop Tutorials",
+                      "url": "https://www.adobe.com/learn/photoshop",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "PHLEARN",
+                      "url": "https://phlearn.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "Capture One",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Capture One",
+                      "url": "https://www.captureone.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Capture One Learning",
+                      "url": "https://www.captureone.com/en/get-started",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "调色与胶片模拟 Color Grading",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Color",
+                      "url": "https://color.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Dehancer",
+                      "url": "https://www.dehancer.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "降噪与修复 Retouching",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Topaz Labs",
+                      "url": "https://www.topazlabs.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Retouch4me",
+                      "url": "https://retouch4.me/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "开源后期 Open Source",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "darktable",
+                      "url": "https://www.darktable.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "RawTherapee",
+                      "url": "https://rawtherapee.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "05 - 灵感与作品 Inspiration",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "摄影大师 Masters",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Magnum Photos",
+                      "url": "https://www.magnumphotos.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "International Center of Photography",
+                      "url": "https://www.icp.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影作品集 Galleries",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "500px",
+                      "url": "https://500px.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Behance Photography",
+                      "url": "https://www.behance.net/galleries/photography",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影杂志 Magazines",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Aperture",
+                      "url": "https://aperture.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "British Journal of Photography",
+                      "url": "https://www.1854.photography/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "新闻纪实 Photojournalism",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "World Press Photo",
+                      "url": "https://www.worldpressphoto.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Reuters Pictures",
+                      "url": "https://www.reuters.com/pictures/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "美术馆与展览 Exhibitions",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "The Photographers Gallery",
+                      "url": "https://thephotographersgallery.org.uk/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "International Center of Photography",
+                      "url": "https://www.icp.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "配色与视觉参考 Moodboards",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Pinterest",
+                      "url": "https://www.pinterest.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Color",
+                      "url": "https://color.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "06 - 拍摄策划 Planning",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "天气 Weather",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Met Office",
+                      "url": "https://www.metoffice.gov.uk/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Windy",
+                      "url": "https://www.windy.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "日出日落 Golden Hour",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "The Photographer’s Ephemeris",
+                      "url": "https://photoephemeris.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "SunCalc",
+                      "url": "https://www.suncalc.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "星空与夜景 Astro",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PhotoPills",
+                      "url": "https://www.photopills.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Clear Outside",
+                      "url": "https://clearoutside.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "取景与地图 Locations",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Maps",
+                      "url": "https://maps.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Earth",
+                      "url": "https://earth.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "灵感看板 Moodboards",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Pinterest",
+                      "url": "https://www.pinterest.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Milanote",
+                      "url": "https://milanote.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "场地与模特 Production",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Peerspace",
+                      "url": "https://www.peerspace.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Model Mayhem",
+                      "url": "https://www.modelmayhem.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "07 - 素材与创意资源 Creative Assets",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "免费图库 Free Stock",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Unsplash",
+                      "url": "https://unsplash.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Pexels",
+                      "url": "https://www.pexels.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "商业图库 Stock Agencies",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Stock",
+                      "url": "https://stock.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Shutterstock",
+                      "url": "https://www.shutterstock.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "字体 Typography",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Fonts",
+                      "url": "https://fonts.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Fonts",
+                      "url": "https://fonts.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "设计模板 Templates",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Canva",
+                      "url": "https://www.canva.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Express",
+                      "url": "https://www.adobe.com/express/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "色彩工具 Color Tools",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Coolors",
+                      "url": "https://coolors.co/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Color",
+                      "url": "https://color.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "胶片与 LUT Presets",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "RNI Films",
+                      "url": "https://reallyniceimages.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Mastin Labs",
+                      "url": "https://mastinlabs.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "08 - 客户与商业 Business",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "作品集网站 Portfolio Builders",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Adobe Portfolio",
+                      "url": "https://portfolio.adobe.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Squarespace",
+                      "url": "https://www.squarespace.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "在线选片 Proofing",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Pixieset",
+                      "url": "https://pixieset.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Pic-Time",
+                      "url": "https://www.pic-time.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "预约与合同 Booking",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "HoneyBook",
+                      "url": "https://www.honeybook.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Dubsado",
+                      "url": "https://www.dubsado.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "报价与开票 Invoicing",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Wave",
+                      "url": "https://www.waveapps.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Zoho Invoice",
+                      "url": "https://www.zoho.com/invoice/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "营销与社交 Marketing",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Instagram",
+                      "url": "https://www.instagram.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Pinterest Business",
+                      "url": "https://business.pinterest.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "版权与授权 Licensing",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Creative Commons",
+                      "url": "https://creativecommons.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "PLUS Coalition",
+                      "url": "https://www.useplus.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "09 - 图片管理与输出 Workflow",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "云存储 Cloud Storage",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Drive",
+                      "url": "https://drive.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Dropbox",
+                      "url": "https://www.dropbox.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "备份与归档 Backup",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Backblaze",
+                      "url": "https://www.backblaze.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Synology",
+                      "url": "https://www.synology.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "元数据与版权 Metadata",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "ExifTool",
+                      "url": "https://exiftool.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "IPTC Photo Metadata",
+                      "url": "https://iptc.org/standards/photo-metadata/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "色彩管理 Color Management",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Calibrite",
+                      "url": "https://calibrite.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "EIZO ColorEdge",
+                      "url": "https://www.eizo.com/products/coloredge/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "打印与相册 Printing",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "WhiteWall",
+                      "url": "https://www.whitewall.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Saal Digital",
+                      "url": "https://www.saal-digital.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "文件传输 Delivery",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "WeTransfer",
+                      "url": "https://wetransfer.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Smash",
+                      "url": "https://fromsmash.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "10 - 社区与资讯 Community and News",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "摄影资讯 News",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PetaPixel",
+                      "url": "https://petapixel.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "DPReview",
+                      "url": "https://www.dpreview.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影社区 Forums",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Fred Miranda",
+                      "url": "https://www.fredmiranda.com/forum/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Photography-on-the.net",
+                      "url": "https://photography-on-the.net/forum/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影比赛 Competitions",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Sony World Photography Awards",
+                      "url": "https://www.worldphoto.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "International Photography Awards",
+                      "url": "https://www.photoawards.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "摄影组织 Associations",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Royal Photographic Society",
+                      "url": "https://rps.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "American Society of Media Photographers",
+                      "url": "https://www.asmp.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "视频与播客 Video and Podcasts",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "B&H Explora",
+                      "url": "https://www.bhphotovideo.com/explora/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Adorama TV",
+                      "url": "https://www.adorama.com/alc/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "11 - 归档与待整理 Archive",
+              "addedAt": "2026-11-16T22:04:36.000Z",
+              "modifiedAt": "2026-11-16T22:04:36.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "待整理 Inbox",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Notion",
+                      "url": "https://www.notion.so/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "待读文章 Read Later",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Instapaper",
+                      "url": "https://www.instapaper.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Readwise Reader",
+                      "url": "https://readwise.io/read",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "历史项目 Past Projects",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Drive",
+                      "url": "https://drive.google.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Dropbox",
+                      "url": "https://www.dropbox.com/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "低频参考 Reference",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Internet Archive",
+                      "url": "https://archive.org/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Wikipedia Photography",
+                      "url": "https://en.wikipedia.org/wiki/Photography",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "链接检查与整理 Maintenance",
+                  "addedAt": "2026-11-16T22:04:36.000Z",
+                  "modifiedAt": "2026-11-16T22:04:36.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Chrome Bookmarks Help",
+                      "url": "https://support.google.com/chrome/answer/96816",
+                      "addedAt": "2026-11-16T22:04:36.000Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "spaceId": "daily-life",
+      "file": "daily_life_chrome_bookmarks.html",
+      "children": [
+        {
+          "kind": "folder",
+          "name": "Daily Life",
+          "addedAt": "2026-11-22T09:12:15.000Z",
+          "modifiedAt": "2026-11-22T09:12:15.000Z",
+          "children": [
+            {
+              "kind": "folder",
+              "name": "00 - 日常工作台 Dashboard",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "搜索与导航 Search",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google",
+                      "url": "https://www.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "DuckDuckGo",
+                      "url": "https://duckduckgo.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "邮箱 Email",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Gmail",
+                      "url": "https://mail.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Outlook",
+                      "url": "https://outlook.live.com/mail/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "日历 Calendar",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Calendar",
+                      "url": "https://calendar.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Outlook Calendar",
+                      "url": "https://outlook.live.com/calendar/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "任务清单 Tasks",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Todoist",
+                      "url": "https://www.todoist.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Microsoft To Do",
+                      "url": "https://to-do.office.com/tasks/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "笔记与收藏 Notes",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Keep",
+                      "url": "https://keep.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Notion",
+                      "url": "https://www.notion.so/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "01 - 新闻与信息 News",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "综合新闻 General News",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "BBC News",
+                      "url": "https://www.bbc.com/news",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Reuters",
+                      "url": "https://www.reuters.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "中文新闻 Chinese News",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "BBC 中文",
+                      "url": "https://www.bbc.com/zhongwen/simp",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "联合早报",
+                      "url": "https://www.zaobao.com.sg/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "科技资讯 Technology",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "The Verge",
+                      "url": "https://www.theverge.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Ars Technica",
+                      "url": "https://arstechnica.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "商业与财经 Business",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Financial Times",
+                      "url": "https://www.ft.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "CNBC",
+                      "url": "https://www.cnbc.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "新闻聚合 Aggregators",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google News",
+                      "url": "https://news.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Feedly",
+                      "url": "https://feedly.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "02 - 购物与消费 Shopping",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "综合购物 Marketplaces",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Amazon UK",
+                      "url": "https://www.amazon.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "eBay UK",
+                      "url": "https://www.ebay.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "生活百货 Home & Living",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "IKEA UK",
+                      "url": "https://www.ikea.com/gb/en/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "John Lewis",
+                      "url": "https://www.johnlewis.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "数码电器 Electronics",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Currys",
+                      "url": "https://www.currys.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Argos",
+                      "url": "https://www.argos.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "比价与优惠 Deals",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "PriceRunner UK",
+                      "url": "https://www.pricerunner.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "HotUKDeals",
+                      "url": "https://www.hotukdeals.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "二手与闲置 Secondhand",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Vinted",
+                      "url": "https://www.vinted.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Gumtree",
+                      "url": "https://www.gumtree.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "03 - 财务与账单 Finance",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "理财知识 Personal Finance",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "MoneySavingExpert",
+                      "url": "https://www.moneysavingexpert.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "MoneyHelper",
+                      "url": "https://www.moneyhelper.org.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "市场行情 Markets",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Yahoo Finance",
+                      "url": "https://finance.yahoo.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Finance",
+                      "url": "https://www.google.com/finance/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "汇率与换算 Currency",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "XE Currency",
+                      "url": "https://www.xe.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Wise Currency Converter",
+                      "url": "https://wise.com/gb/currency-converter/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "预算与记账 Budgeting",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "YNAB",
+                      "url": "https://www.ynab.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Goodbudget",
+                      "url": "https://goodbudget.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "税务与公共财务 Taxes",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "HMRC",
+                      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GOV.UK Tax",
+                      "url": "https://www.gov.uk/browse/tax",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "04 - 出行与旅行 Travel",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "地图与路线 Maps",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Maps",
+                      "url": "https://www.google.com/maps",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenStreetMap",
+                      "url": "https://www.openstreetmap.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "公共交通 Transit",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "National Rail",
+                      "url": "https://www.nationalrail.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Citymapper",
+                      "url": "https://citymapper.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "机票搜索 Flights",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Flights",
+                      "url": "https://www.google.com/travel/flights",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Skyscanner",
+                      "url": "https://www.skyscanner.net/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "酒店与住宿 Hotels",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Booking.com",
+                      "url": "https://www.booking.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Airbnb",
+                      "url": "https://www.airbnb.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "旅行攻略 Guides",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Lonely Planet",
+                      "url": "https://www.lonelyplanet.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Wikivoyage",
+                      "url": "https://en.wikivoyage.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "05 - 生活服务 Life Services",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "天气与空气 Weather",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Met Office",
+                      "url": "https://www.metoffice.gov.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "BBC Weather",
+                      "url": "https://www.bbc.co.uk/weather",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "餐饮与食谱 Food",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "BBC Good Food",
+                      "url": "https://www.bbcgoodfood.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Serious Eats",
+                      "url": "https://www.seriouseats.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "本地生活 Local",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Maps Explore",
+                      "url": "https://www.google.com/maps",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Yelp",
+                      "url": "https://www.yelp.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "家居与维修 Home",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Which?",
+                      "url": "https://www.which.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Checkatrade",
+                      "url": "https://www.checkatrade.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "邮寄与快递 Delivery",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Royal Mail",
+                      "url": "https://www.royalmail.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Parcel2Go",
+                      "url": "https://www.parcel2go.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "06 - 学习与阅读 Learning",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "百科与知识 Reference",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Wikipedia",
+                      "url": "https://www.wikipedia.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Britannica",
+                      "url": "https://www.britannica.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "在线课程 Courses",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Coursera",
+                      "url": "https://www.coursera.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "edX",
+                      "url": "https://www.edx.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "语言学习 Languages",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Duolingo",
+                      "url": "https://www.duolingo.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Cambridge Dictionary",
+                      "url": "https://dictionary.cambridge.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "图书与阅读 Books",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Goodreads",
+                      "url": "https://www.goodreads.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Project Gutenberg",
+                      "url": "https://www.gutenberg.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "公开知识 Open Learning",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Khan Academy",
+                      "url": "https://www.khanacademy.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "OpenLearn",
+                      "url": "https://www.open.edu/openlearn/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "07 - 娱乐与兴趣 Entertainment",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "影视 Movies & TV",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "IMDb",
+                      "url": "https://www.imdb.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Letterboxd",
+                      "url": "https://letterboxd.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "视频 Video",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "YouTube",
+                      "url": "https://www.youtube.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Vimeo",
+                      "url": "https://vimeo.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "音乐 Music",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Spotify",
+                      "url": "https://open.spotify.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "SoundCloud",
+                      "url": "https://soundcloud.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "播客 Podcasts",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Apple Podcasts",
+                      "url": "https://podcasts.apple.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Pocket Casts",
+                      "url": "https://pocketcasts.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "游戏 Games",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Steam",
+                      "url": "https://store.steampowered.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "IGN",
+                      "url": "https://www.ign.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "08 - 健康与运动 Health",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "健康资讯 Health Info",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "NHS",
+                      "url": "https://www.nhs.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "MedlinePlus",
+                      "url": "https://medlineplus.gov/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "运动健身 Fitness",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Strava",
+                      "url": "https://www.strava.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Nike Training Club",
+                      "url": "https://www.nike.com/ntc-app",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "心理健康 Wellbeing",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Mind",
+                      "url": "https://www.mind.org.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Mental Health Foundation",
+                      "url": "https://www.mentalhealth.org.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "健康饮食 Nutrition",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "British Nutrition Foundation",
+                      "url": "https://www.nutrition.org.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "NHS Eat Well",
+                      "url": "https://www.nhs.uk/live-well/eat-well/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "户外运动 Outdoors",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "AllTrails",
+                      "url": "https://www.alltrails.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Komoot",
+                      "url": "https://www.komoot.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "09 - 社交与沟通 Communication",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "即时通讯 Messaging",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "WhatsApp Web",
+                      "url": "https://web.whatsapp.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Telegram Web",
+                      "url": "https://web.telegram.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "社交网络 Social Networks",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Instagram",
+                      "url": "https://www.instagram.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Facebook",
+                      "url": "https://www.facebook.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "兴趣社区 Communities",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Reddit",
+                      "url": "https://www.reddit.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Quora",
+                      "url": "https://www.quora.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "远程会议 Video Meetings",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Meet",
+                      "url": "https://meet.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Zoom",
+                      "url": "https://zoom.us/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "专业社交 Professional",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "LinkedIn",
+                      "url": "https://www.linkedin.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Meetup",
+                      "url": "https://www.meetup.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "10 - 实用工具 Utilities",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "文件与云盘 Cloud Storage",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Drive",
+                      "url": "https://drive.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Dropbox",
+                      "url": "https://www.dropbox.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "文档协作 Documents",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Docs",
+                      "url": "https://docs.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Microsoft 365",
+                      "url": "https://www.microsoft365.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "翻译 Translation",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Google Translate",
+                      "url": "https://translate.google.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "DeepL",
+                      "url": "https://www.deepl.com/translator",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "图片与设计 Design",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Canva",
+                      "url": "https://www.canva.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Photopea",
+                      "url": "https://www.photopea.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "安全与隐私 Security",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Have I Been Pwned",
+                      "url": "https://haveibeenpwned.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Bitwarden",
+                      "url": "https://bitwarden.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "11 - 公共服务与归档 Services & Archive",
+              "addedAt": "2026-11-22T09:12:15.000Z",
+              "modifiedAt": "2026-11-22T09:12:15.000Z",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "政府与证件 Government",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "GOV.UK",
+                      "url": "https://www.gov.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "GOV.UK Passport",
+                      "url": "https://www.gov.uk/browse/abroad/passports",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "权益与消费者 Consumer Rights",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Citizens Advice",
+                      "url": "https://www.citizensadvice.org.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Citizens Advice Consumer",
+                      "url": "https://www.citizensadvice.org.uk/consumer/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "求职与职业 Careers",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Indeed UK",
+                      "url": "https://uk.indeed.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Reed",
+                      "url": "https://www.reed.co.uk/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "稍后阅读 Read Later",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Instapaper",
+                      "url": "https://www.instapaper.com/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Raindrop.io",
+                      "url": "https://raindrop.io/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "资料与网页存档 Web Archives",
+                  "addedAt": "2026-11-22T09:12:15.000Z",
+                  "modifiedAt": "2026-11-22T09:12:15.000Z",
+                  "children": [
+                    {
+                      "kind": "bookmark",
+                      "title": "Internet Archive",
+                      "url": "https://archive.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    },
+                    {
+                      "kind": "bookmark",
+                      "title": "Wayback Machine",
+                      "url": "https://web.archive.org/",
+                      "addedAt": "2026-11-22T09:12:15.000Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
