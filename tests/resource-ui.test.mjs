@@ -197,7 +197,7 @@ test("view preferences, tree expansion, route filters and existing language swit
   );
   await mount("/resource?q=nonexistent-resource-999");
   assert.ok(document.querySelector(".rl-empty"));
-  await click(button("Clear All"));
+  await click(button("Clear Search"));
   assert.ok(document.querySelector("tbody tr"));
 });
 test("tag and collection managers create, rename, merge and delete organization without deleting resources", async () => {
@@ -465,4 +465,40 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
   assert.ok(sidebar.querySelector('[aria-label="全部收起"]'));
   assert.ok(sidebar.querySelector('[aria-label="定位当前目录"]'));
   await act(async () => i18n.changeLanguage("en"));
+});
+
+// Query conditions survive tree navigation; reset only clears auxiliary attributes.
+// 查询条件跨目录保留；重置仅清除辅助属性，不影响目录、关键词或排序。
+test("auxiliary filters stay independent of directory navigation, search and sort", async () => {
+  await mount("/resource/spaces/general/fonts?q=font&type=font&sort=za");
+  const panel = document.querySelector(".rl-filters");
+  assert.equal(panel.querySelectorAll("select").length, 6);
+  assert.equal(panel.querySelector("summary").textContent, "Filters (1)");
+  assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Sort"), false);
+  await click(button("Reset Filters", panel));
+  assert.equal(document.querySelector("h1").textContent, "Fonts");
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  assert.equal(document.querySelector(".rl-active-filters"), null);
+  assert.equal(panel.querySelector("summary").textContent, "Filters");
+  const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
+  await click(all);
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  await mount("/resource?category=fonts&space=photography&type=font");
+  assert.equal(document.querySelector("h1").textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-filters select').value, "font");
+  assert.ok([...document.querySelectorAll(".rl-sidebar a")].some((a) => a.getAttribute("href").includes("type=font")));
+});
+
+test("directory selection retains filters and empty results offer scoped recovery", async () => {
+  await mount("/resource/spaces/general/fonts?q=not-a-real-resource&type=article");
+  assert.equal(document.querySelector(".rl-empty h2").textContent, "No matching resources.");
+  await click(button("Clear Search", document.querySelector(".rl-empty")));
+  assert.equal(document.querySelector("h1").textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-filters select').value, "article");
+  const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
+  await click(all);
+  assert.equal(document.querySelector('.rl-filters select').value, "article");
+  assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters (1)");
 });

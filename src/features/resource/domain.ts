@@ -340,11 +340,11 @@ export interface Filters {
 }
 /**
  * Intersect space/category-subtree/type/status/source/favorite/recent/collection/tag
- * filters, then apply one substring query across resource and related labels. Return a
+ * scope, apply substring search, then independent attribute filters. Return a
  * newly sorted array without mutating the library; recent means any recorded visit, not a
  * time window.
  *
- * 对空间、分类子树、类型、状态、来源、收藏、访问、集合及标签取交集，再对资源和关联名称进行一次子串搜索。返回新排序数组，不修改资源库；recent 指存在访问记录，并非时间窗口。
+ * 先限定空间与分类子树，再搜索资源和关联名称，最后按独立属性取交集。返回新排序数组，不修改资源库；recent 指存在访问记录，并非时间窗口。
  */
 export function filterResources(db: Library, f: Filters): Resource[] {
   const cats = f.category ? descendants(db, f.category) : undefined;
@@ -366,6 +366,25 @@ export function filterResources(db: Library, f: Filters): Resource[] {
       )
     )
       return false;
+    // Scope → text search → independent attributes → sorting, without duplicate category passes.
+    // 范围 → 文本搜索 → 独立属性 → 排序；分类仅判断一次，结果数组独立于原始数据。
+    if (f.q?.trim()) {
+      const text = [
+        r.title,
+        r.url,
+        r.description,
+        ...db.categories
+          .filter((c) => categoryIds.includes(c.id))
+          .flatMap((c) => Object.values(c.name)),
+        ...db.tags.filter((t) => tags.includes(t.id)).map((t) => t.name),
+        ...db.collections
+          .filter((c) => collections.includes(c.id))
+          .map((c) => c.name),
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!text.includes(f.q.toLowerCase().trim())) return false;
+    }
     if (
       (f.type && r.type !== f.type) ||
       (f.status && r.status !== f.status) ||
@@ -394,22 +413,7 @@ export function filterResources(db: Library, f: Filters): Resource[] {
         : f.tags.every((t) => tags.includes(t)))
     )
       return false;
-    if (!f.q?.trim()) return true;
-    const text = [
-      r.title,
-      r.url,
-      r.description,
-      ...db.categories
-        .filter((c) => categoryIds.includes(c.id))
-        .flatMap((c) => Object.values(c.name)),
-      ...db.tags.filter((t) => tags.includes(t.id)).map((t) => t.name),
-      ...db.collections
-        .filter((c) => collections.includes(c.id))
-        .map((c) => c.name),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return !f.q || text.includes(f.q.toLowerCase().trim());
+    return true;
   });
   return results.sort((a, b) => {
     switch (f.sort) {

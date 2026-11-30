@@ -50,7 +50,7 @@ export function ResourceSidebar({
     [],
   );
   const [expanded, setExpanded] = expansion ?? localExpansion;
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const target = selectedTo ?? pathname;
   const viewport = useRef<HTMLDivElement>(null);
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -61,7 +61,7 @@ export function ResourceSidebar({
   const scrollTarget = () => {
     const container = viewport.current;
     const node = [...(container?.querySelectorAll<HTMLAnchorElement>("a") ?? [])]
-      .find((a) => a.getAttribute("href") === target);
+      .find((a) => a.getAttribute("href")?.split("?")[0] === target);
     if (!container || !node || node.closest("[inert]")) return;
     if (container.clientHeight === 0) { pendingReveal.current = true; return; }
     pendingReveal.current = false;
@@ -185,7 +185,7 @@ export function ResourceSidebar({
       <div className="rl-sidebar-scroll" ref={viewport} onScroll={handleScroll} tabIndex={0} aria-label={t("lib.navigationScroll")}>
 
         {items.map(([path, Icon, key]) => (
-          <NavLink key={key} end to={"/resource" + path} onClick={onNavigate}>
+          <NavLink key={key} end to={{ pathname: "/resource" + path, search }} onClick={onNavigate}>
             <Icon size={16} />
             <span>{t("lib." + key)}</span>
           </NavLink>
@@ -228,7 +228,7 @@ export function ResourceSidebar({
           .sort((a, b) => a.order - b.order)
           .map((c) => (
             <NavLink
-              to={"/resource/collections/" + c.id}
+              to={{ pathname: "/resource/collections/" + c.id, search }}
               key={c.id}
               onClick={onNavigate}
             >
@@ -253,7 +253,7 @@ export function ResourceSidebar({
           .slice(0, 8)
           .map((tag) => (
             <NavLink
-              to={"/resource/tags/" + encodeURIComponent(tag.id)}
+              to={{ pathname: "/resource/tags/" + encodeURIComponent(tag.id), search }}
               key={tag.id}
               onClick={onNavigate}
             >
@@ -266,7 +266,7 @@ export function ResourceSidebar({
           ))}
         <button onClick={() => onManage("tags")}>{t("lib.browseTags")}</button>
         <h3>{t("lib.management")}</h3>
-        <NavLink to="/resource/manage" onClick={onNavigate}>
+        <NavLink to={{ pathname: "/resource/manage", search }} onClick={onNavigate}>
           <Settings size={16} />
           {t("lib.manage")}
         </NavLink>
@@ -299,6 +299,9 @@ function ResourceTreeNode({
 }) {
   // Per-instance IDs avoid collisions between desktop and mobile navigation.
   // 每个实例独立生成 ID，避免桌面导航与移动抽屉重复。
+  // Navigation changes scope only; filters/search/sort stay in the URL.
+  // 导航仅改变范围；辅助筛选、搜索和排序保留在 URL 中。
+  const navigationSearch = useLocation().search;
   const childrenId = useId();
   const Icon = children ? (expanded ? FolderOpen : Folder) : File;
   return (
@@ -325,7 +328,7 @@ function ResourceTreeNode({
             <Icon size={16} aria-hidden="true" />
           </span>
         )}
-        <NavLink to={to} end={end} onClick={onNavigate} title={label}>
+        <NavLink to={{ pathname: to, search: navigationSearch }} end={end} onClick={onNavigate} title={label}>
           <span>{label}</span>
           <small>{count}</small>
         </NavLink>

@@ -327,7 +327,7 @@ test("resource categories filter lists, show empty states and preserve navigatio
       (html.match(/rel="noopener noreferrer"/g) ?? []).length,
       resources.length,
     );
-    assert.equal(html.includes("No resources yet."), resources.length === 0);
+    assert.equal(html.includes("No resources in this directory."), resources.length === 0);
     assert.ok(html.includes(category.name.replaceAll("&", "&amp;")));
     assert.match(
       renderPage(
@@ -374,11 +374,11 @@ test("resource category history restores the selected category", async () => {
     await router.navigate("/resources/ext-dev");
     assert.ok(html().includes("regex101"));
     await router.navigate("/resources/ext-security");
-    assert.ok(html().includes("No resources yet."));
+    assert.ok(html().includes("No resources in this directory."));
     await router.navigate(-1);
     assert.ok(html().includes("regex101"));
     await router.navigate(1);
-    assert.ok(html().includes("No resources yet."));
+    assert.ok(html().includes("No resources in this directory."));
   } finally {
     router.dispose();
   }

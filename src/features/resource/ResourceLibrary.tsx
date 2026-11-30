@@ -6,7 +6,7 @@
  * 协调共享仓库上的资源路由、URL 筛选、选择及对话框；展示偏好单独持久化。旧分类路由复用相同筛选流程。
  */
 import { useRef, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
 import {
   Grid2X2,
@@ -44,11 +44,11 @@ import { Modal } from "./components/Modal";
 import { download } from "./exporter";
 import "./resource.css";
 /**
- * Compose filters from route, query parameters and preferences; query overrides route
- * defaults, except tags are combined. Selected operations target visible results; dialogs
+ * Compose filters from route, query parameters and preferences; directory routes are the sole scope source; auxiliary query conditions combine with view
+ * defaults, and tags are combined. Selected operations target visible results; dialogs
  * are mounted only while requested. legacyCategory adapts old registry links.
  *
- * 根据路由、查询参数和偏好组合筛选；除标签合并外，查询覆盖路由默认值。批量操作仅针对可见选中结果，对话框按需挂载；legacyCategory 适配旧注册表链接。
+ * 目录路由是分类范围的唯一来源；辅助查询条件与视图默认值组合，标签合并。批量操作仅针对可见选中结果，对话框按需挂载；legacyCategory 适配旧注册表链接。
  */
 export default function ResourceLibrary({
   legacyCategory,
@@ -100,14 +100,14 @@ export default function ResourceLibrary({
   const routeTag = section === "tags" ? parts[2] : undefined;
   const routeCollection = section === "collections" ? parts[2] : undefined;
   /*
-   * Query parameters override route defaults; route tags are added to query tags, and
-   * recent defaults to visited sorting.
-   * 查询参数覆盖路由默认值，路由标签追加到查询标签，最近访问默认按访问时间排序。
+   * Directory scope comes only from the route. Independent attributes use query state;
+   * route tags compose with explicit tags, and recent defaults to visited sorting.
+   * 目录范围仅来自路由；独立属性由查询状态管理，路由标签与显式标签组合，最近访问默认按访问时间排序。
    */
   const filters: Filters = {
     q: params.get("q") ?? "",
-    space: params.get("space") || routeSpace,
-    category: params.get("category") || routeCategory,
+    space: routeSpace,
+    category: routeCategory,
     tags: [
       ...new Set([
         ...(params.get("tags")?.split(",").filter(Boolean) ?? []),
@@ -138,7 +138,29 @@ export default function ResourceLibrary({
   const selectedVisible = selected.filter((id) =>
     results.some((r) => r.id === id),
   );
-  const active = [...params.entries()];
+  // Only explicit auxiliary conditions belong to Filter; route scopes, search and sort do not.
+  // Filter 仅呈现显式辅助条件；目录/系统视图、搜索和排序各自独立。
+  const auxiliaryKeys = ["type", "status", "collection", "source", "tags", "favorite"];
+  const active = [...params.entries()].filter(([key, value]) =>
+    auxiliaryKeys.includes(key) && !!value && (key !== "favorite" || value === "true"),
+  );
+  const chips = active.flatMap(([key, value]) =>
+    key === "tags" ? value.split(",").filter(Boolean).map((id) => [key, id] as const) : [[key, value] as const],
+  );
+  const resetFilters = () => {
+    const next = new URLSearchParams(params);
+    for (const key of [...auxiliaryKeys, "tagMode"]) next.delete(key);
+    setParams(next, { replace: true });
+    setSelected([]);
+  };
+  // Only inspect the unfiltered scope for empty-state diagnosis, never for nonempty results.
+  // 仅在结果为空时检查未筛选范围，避免正常列表重复计算目录范围。
+  const scopeCount = results.length || filterResources(db, {
+    space: routeSpace, category: routeCategory, tags: routeTag ? [routeTag] : [],
+    collection: routeCollection, favorite: section === "favorites",
+    recent: section === "recent",
+    status: section === "archive" ? "archived" : section === "read-later" ? "read-later" : "",
+  }).length;
   const title = routeCategory
     ? categoryPath(db, routeCategory, zh)
     : routeSpace
@@ -301,6 +323,20 @@ export default function ResourceLibrary({
       }}
     />
   );
+  // Historical query directories are replaced once with a canonical tree route. Route wins
+  // on conflicting links; removing obsolete parameters prevents two directory sources.
+  // 历史目录查询一次替换为目录路由；冲突时路由优先，移除旧参数以避免双重目录来源。
+  if (params.has("category") || params.has("space")) {
+    const next = new URLSearchParams(params);
+    const oldCategory = db.categories.find((c) => c.id === params.get("category"));
+    const oldSpace = db.spaces.find((s) => s.id === params.get("space"));
+    next.delete("category");
+    next.delete("space");
+    const destination = routeSpace || routeCategory ? pathname
+      : oldCategory ? `/resource/spaces/${oldCategory.spaceId}/${encodeURIComponent(oldCategory.id)}`
+      : oldSpace ? `/resource/spaces/${oldSpace.id}` : pathname;
+    return <Navigate replace to={{ pathname: destination, search: next.toString() }} />;
+  }
   return (
     <section className={"rl-layout" + (collapsed ? " rl-collapsed" : "")}>
       <aside className="rl-sidebar" hidden={collapsed}>{nav()}</aside>
@@ -462,40 +498,11 @@ export default function ResourceLibrary({
             {t("lib.export")}
           </button>
         </div>
-        {/* URL-backed filters support deep links; route defaults still apply when a query field is absent.
-            URL 筛选支持深链接，查询字段缺失时仍应用路由默认值。 */}
+        {/* Auxiliary attributes compose with the directory route; search and sorting stay independent.
+            辅助属性与目录路由组合；搜索和排序保持独立，重置不会改变浏览范围。 */}
         <details className="rl-filters">
-          <summary>{t("lib.filters")}</summary>
+          <summary>{t("lib.filters")}{active.length > 0 ? ` (${active.length})` : ""}</summary>
           <div className="rl-filter-grid">
-            <label>
-              {t("lib.spaces")}
-              <select
-                value={params.get("space") ?? ""}
-                onChange={(e) => set("space", e.target.value)}
-              >
-                <option value="">{t("lib.any")}</option>
-                {db.spaces.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {label(s.name)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("lib.categories")}
-              <select
-                value={params.get("category") ?? ""}
-                onChange={(e) => set("category", e.target.value)}
-              >
-                <option value="">{t("lib.any")}</option>
-                {db.categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {label(db.spaces.find((s) => s.id === c.spaceId)!.name)} /{" "}
-                    {categoryPath(db, c.id, zh)}
-                  </option>
-                ))}
-              </select>
-            </label>
             <label>
               {t("lib.type")}
               <select
@@ -582,7 +589,7 @@ export default function ResourceLibrary({
                 <option value="or">{t("lib.or")}</option>
               </select>
             </label>
-            <label className="rl-check">
+            {section !== "favorites" && <label className="rl-check">
               <input
                 type="checkbox"
                 checked={params.get("favorite") === "true"}
@@ -591,13 +598,15 @@ export default function ResourceLibrary({
                 }
               />
               {t("lib.favorites")}
-            </label>
+            </label>}
           </div>
+          {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
         </details>
         {active.length > 0 && (
           <div className="rl-active-filters">
-            {active.map(([key, value]) => (
-              <button key={key} onClick={() => set(key, "")}>
+            {chips.map(([key, value]) => (
+              <button key={`${key}:${value}`} onClick={() => set(key, key === "tags"
+                ? (params.get("tags") ?? "").split(",").filter((id) => id !== value).join(",") : "")}>
                 {t("lib.filter." + key, {
                   defaultValue: t("lib." + key, { defaultValue: key }),
                 })}
@@ -605,23 +614,19 @@ export default function ResourceLibrary({
                 {key === "tags"
                   ? value
                       .split(",")
-                      .map((id) => db.tags.find((t) => t.id === id)?.name)
+                      .map((id) => db.tags.find((t) => t.id === id)?.name ?? id)
                       .join(", ")
-                  : (db.spaces.find((s) => s.id === value)?.name &&
-                      label(db.spaces.find((s) => s.id === value)!.name)) ||
-                    (db.categories.find((c) => c.id === value)?.name &&
-                      label(db.categories.find((c) => c.id === value)!.name)) ||
-                    value}
+                  : key === "collection"
+                    ? db.collections.find((c) => c.id === value)?.name ?? value
+                    : key === "favorite" ? t("lib.favorites")
+                    : t(`lib.${key}.${value}`, { defaultValue: value })}
                 <X size={12} />
               </button>
             ))}
             <button
-              onClick={() => {
-                setParams({});
-                setSelected([]);
-              }}
+              onClick={resetFilters}
             >
-              {t("lib.clearAll")}
+              {t("lib.resetFilters")}
             </button>
           </div>
         )}
@@ -764,8 +769,12 @@ export default function ResourceLibrary({
           />
         ) : (
           <div className="rl-empty">
-            <h2>{t(notFound ? "lib.notFound" : "lib.empty")}</h2>
-            <p>{t("lib.emptyHint")}</p>
+            <h2>{t(notFound ? "lib.notFound" : scopeCount === 0 ? "lib.emptyDirectory" : "lib.noMatchingResources")}</h2>
+            {!notFound && scopeCount > 0 && <>
+              <p>{t("lib.noMatchingHint")}</p>
+              {!!filters.q && <button onClick={() => set("q", "")}>{t("lib.clearSearch")}</button>}
+              {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
+            </>}
           </div>
         )}
       </div>
