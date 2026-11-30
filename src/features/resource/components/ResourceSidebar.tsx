@@ -4,11 +4,13 @@
  *
  * 渲染资源系统视图、本地化空间分类树、集合和常用标签；展开偏好独立于导航持久化。
  */
-import { useId, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from "react";
 import { usePreference } from "../usePreference";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   Archive,
+  FoldVertical,
+  LocateFixed,
   Bookmark,
   File,
   FolderOpen,
@@ -33,23 +35,109 @@ export function ResourceSidebar({
   db,
   onNavigate,
   onManage,
+  selectedTo,
+  expansion,
 }: {
+  expansion?: [string[], (value: string[]) => void];
+  selectedTo?: string;
   db: Library;
   onNavigate?: () => void;
   onManage: (section: string) => void;
 }) {
   const { t, i18n } = useResourceTranslation();
-  const [expanded, setExpanded] = usePreference<string[]>(
+  const localExpansion = usePreference<string[]>(
     "web-box:resource-expanded",
     [],
   );
+  const [expanded, setExpanded] = expansion ?? localExpansion;
+  const { pathname } = useLocation();
+  const target = selectedTo ?? pathname;
+  const viewport = useRef<HTMLDivElement>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const validIds = new Set([...db.spaces, ...db.categories].map((node) => node.id));
+
+  const pendingReveal = useRef(false);
+  const scrollTarget = () => {
+    const container = viewport.current;
+    const node = [...(container?.querySelectorAll<HTMLAnchorElement>("a") ?? [])]
+      .find((a) => a.getAttribute("href") === target);
+    if (!container || !node || node.closest("[inert]")) return;
+    if (container.clientHeight === 0) { pendingReveal.current = true; return; }
+    pendingReveal.current = false;
+    const bounds = container.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();
+    const delta = rect.top < bounds.top + 8 ? rect.top - bounds.top - 8
+      : rect.bottom > bounds.bottom - 8 ? rect.bottom - bounds.bottom + 8 : 0;
+    if (delta) container.scrollBy({ top: delta, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  const revealVisible = useEffectEvent(scrollTarget);
+  useEffect(() => {
+    const container = viewport.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+    // Hidden drawers defer route reveal until they actually have a visible viewport.
+    // 隐藏抽屉延迟定位，待视口真正可见后再滚动。
+    const observer = new ResizeObserver(() => {
+      if (pendingReveal.current && container.clientHeight > 0) revealVisible();
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+  // Only scroll this viewport after expansion settles; never scroll page ancestors.
+  // 展开完成后仅滚动本地视口，不触发页面祖先或右侧内容滚动。
+  const reveal = () => {
+    const parts = target.split("/").map((part) => {
+      try { return decodeURIComponent(part); } catch { return part; }
+    });
+    const category = db.categories.find((c) => c.id === parts[4] && c.spaceId === parts[3]);
+    const space = db.spaces.find((s) => s.id === parts[3]);
+    const parents: string[] = [];
+    let current = category;
+    const seen = new Set<string>();
+    while (current && !seen.has(current.id)) {
+      seen.add(current.id);
+      if (current.parentId) parents.push(current.parentId);
+      current = db.categories.find((c) => c.id === current?.parentId && c.spaceId === category?.spaceId);
+    }
+    if (space) parents.push(space.id);
+    const next = [...new Set([...expanded.filter((id) => validIds.has(id)), ...parents])];
+    if (next.join() !== expanded.join()) setExpanded(next);
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    revealTimer.current = setTimeout(
+      scrollTarget,
+      parents.some((id) => !expanded.includes(id)) && !reduced ? 320 : 0,
+    );
+  };
+  const revealRoute = useEffectEvent(reveal);
+  useEffect(() => {
+    revealRoute();
+    return () => { if (revealTimer.current) clearTimeout(revealTimer.current); };
+  }, [target]);
+  useEffect(() => () => {
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+  }, []);
+  // DOM-only activity feedback avoids re-rendering the tree for each native scroll event.
+  // 滚动反馈仅更新 DOM 属性，避免每次原生滚动都重新渲染目录树。
+  const handleScroll = () => {
+    if (viewport.current) viewport.current.dataset.scrolling = "true";
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => {
+      if (viewport.current) viewport.current.dataset.scrolling = "false";
+    }, 700);
+  };
+  const collapseAll = () => {
+    pendingReveal.current = false;
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    setExpanded([]);
+  };
   const name = (v: LocalizedText) =>
     i18n.resolvedLanguage === "zh-CN" ? (v.zh ?? v.en) : v.en;
   const toggle = (id: string) =>
     setExpanded(
       expanded.includes(id)
-        ? expanded.filter((x) => x !== id)
-        : [...expanded, id],
+        ? expanded.filter((x) => x !== id && validIds.has(x))
+        : [...expanded.filter((x) => validIds.has(x)), id],
     );
   /* Keep recursion mounted: parent collapse preserves descendant preferences and animation.
    * 保留递归子节点：父级折叠不清除后代偏好，也不会中断收起动画。 */
@@ -84,93 +172,105 @@ export function ResourceSidebar({
   ] as const;
   return (
     <nav className="rl-navigation" aria-label={t("lib.title")}>
-      <h2>{t("lib.title")}</h2>
-      {items.map(([path, Icon, key]) => (
-        <NavLink key={key} end to={"/resource" + path} onClick={onNavigate}>
-          <Icon size={16} />
-          <span>{t("lib." + key)}</span>
-        </NavLink>
-      ))}
-      <h3>{t("lib.spaces")}</h3>
-      <ul className="rl-resource-tree">
-        {db.spaces
+      <header className="rl-sidebar-header">
+        <h2>{t("lib.title")}</h2>
+        <button type="button" title={t("lib.collapseAll")} aria-label={t("lib.collapseAll")} onClick={(event) => { event.currentTarget.focus(); collapseAll(); }}>
+          <FoldVertical size={16} aria-hidden="true" />
+        </button>
+        <button type="button" title={t("lib.revealSelected")} aria-label={t("lib.revealSelected")}
+          disabled={!target.startsWith("/resource/spaces/")} onClick={reveal}>
+          <LocateFixed size={16} aria-hidden="true" />
+        </button>
+      </header>
+      <div className="rl-sidebar-scroll" ref={viewport} onScroll={handleScroll} tabIndex={0} aria-label={t("lib.navigationScroll")}>
+
+        {items.map(([path, Icon, key]) => (
+          <NavLink key={key} end to={"/resource" + path} onClick={onNavigate}>
+            <Icon size={16} />
+            <span>{t("lib." + key)}</span>
+          </NavLink>
+        ))}
+        <h3>{t("lib.spaces")}</h3>
+        <ul className="rl-resource-tree">
+          {db.spaces
+            .slice()
+            .sort((a, b) => a.order - b.order)
+            .map((s) => (
+              <ResourceTreeNode
+                key={s.id}
+                label={name(s.name)}
+                to={"/resource/spaces/" + s.id}
+                count={filterResources(db, { space: s.id }).length}
+                expanded={expanded.includes(s.id)}
+                onToggle={() => toggle(s.id)}
+                onNavigate={onNavigate}
+                end
+              >
+                {db.categories.some(
+                  (c) => c.spaceId === s.id && c.parentId === null,
+                )
+                  ? tree(s.id, null)
+                  : undefined}
+              </ResourceTreeNode>
+            ))}
+        </ul>
+        <h3>
+          {t("lib.collections")}
+          <button
+            aria-label={t("lib.create")}
+            onClick={() => onManage("collections")}
+          >
+            +
+          </button>
+        </h3>
+        {db.collections
           .slice()
           .sort((a, b) => a.order - b.order)
-          .map((s) => (
-            <ResourceTreeNode
-              key={s.id}
-              label={name(s.name)}
-              to={"/resource/spaces/" + s.id}
-              count={filterResources(db, { space: s.id }).length}
-              expanded={expanded.includes(s.id)}
-              onToggle={() => toggle(s.id)}
-              onNavigate={onNavigate}
-              end
+          .map((c) => (
+            <NavLink
+              to={"/resource/collections/" + c.id}
+              key={c.id}
+              onClick={onNavigate}
             >
-              {db.categories.some(
-                (c) => c.spaceId === s.id && c.parentId === null,
-              )
-                ? tree(s.id, null)
-                : undefined}
-            </ResourceTreeNode>
+              <Folder size={14} />
+              <span>{c.name}</span>
+              <small>
+                {
+                  db.collectionRelations.filter((r) => r.collectionId === c.id)
+                    .length
+                }
+              </small>
+            </NavLink>
           ))}
-      </ul>
-      <h3>
-        {t("lib.collections")}
-        <button
-          aria-label={t("lib.create")}
-          onClick={() => onManage("collections")}
-        >
-          +
-        </button>
-      </h3>
-      {db.collections
-        .slice()
-        .sort((a, b) => a.order - b.order)
-        .map((c) => (
-          <NavLink
-            to={"/resource/collections/" + c.id}
-            key={c.id}
-            onClick={onNavigate}
-          >
-            <Folder size={14} />
-            <span>{c.name}</span>
-            <small>
-              {
-                db.collectionRelations.filter((r) => r.collectionId === c.id)
-                  .length
-              }
-            </small>
-          </NavLink>
-        ))}
-      <h3>{t("lib.tags")}</h3>
-      {db.tags
-        .slice()
-        .sort(
-          (a, b) =>
-            db.tagRelations.filter((r) => r.tagId === b.id).length -
-            db.tagRelations.filter((r) => r.tagId === a.id).length,
-        )
-        .slice(0, 8)
-        .map((tag) => (
-          <NavLink
-            to={"/resource/tags/" + encodeURIComponent(tag.id)}
-            key={tag.id}
-            onClick={onNavigate}
-          >
-            <Tags size={14} />
-            <span>{tag.name}</span>
-            <small>
-              {db.tagRelations.filter((r) => r.tagId === tag.id).length}
-            </small>
-          </NavLink>
-        ))}
-      <button onClick={() => onManage("tags")}>{t("lib.browseTags")}</button>
-      <h3>{t("lib.management")}</h3>
-      <NavLink to="/resource/manage" onClick={onNavigate}>
-        <Settings size={16} />
-        {t("lib.manage")}
-      </NavLink>
+        <h3>{t("lib.tags")}</h3>
+        {db.tags
+          .slice()
+          .sort(
+            (a, b) =>
+              db.tagRelations.filter((r) => r.tagId === b.id).length -
+              db.tagRelations.filter((r) => r.tagId === a.id).length,
+          )
+          .slice(0, 8)
+          .map((tag) => (
+            <NavLink
+              to={"/resource/tags/" + encodeURIComponent(tag.id)}
+              key={tag.id}
+              onClick={onNavigate}
+            >
+              <Tags size={14} />
+              <span>{tag.name}</span>
+              <small>
+                {db.tagRelations.filter((r) => r.tagId === tag.id).length}
+              </small>
+            </NavLink>
+          ))}
+        <button onClick={() => onManage("tags")}>{t("lib.browseTags")}</button>
+        <h3>{t("lib.management")}</h3>
+        <NavLink to="/resource/manage" onClick={onNavigate}>
+          <Settings size={16} />
+          {t("lib.manage")}
+        </NavLink>
+      </div>
     </nav>
   );
 }
@@ -210,7 +310,13 @@ function ResourceTreeNode({
             aria-label={label}
             aria-expanded={expanded}
             aria-controls={childrenId}
-            onClick={onToggle}
+            onClick={(event) => {
+              // Restore descendant focus before the subtree becomes inert.
+              // 子树禁用前将内部焦点恢复至父级按钮。
+              const panel = document.getElementById(childrenId);
+              if (expanded && panel?.contains(document.activeElement)) event.currentTarget.focus();
+              onToggle();
+            }}
           >
             <Icon size={16} aria-hidden="true" />
           </button>

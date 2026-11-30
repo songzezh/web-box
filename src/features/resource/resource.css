@@ -94,19 +94,88 @@
     position: sticky;
     top: var(--app-header-height);
     height: calc(100dvh - var(--app-header-height));
-    overflow: auto;
+    overflow: hidden;
+    min-width: 0;
     border-right: 1px solid var(--cds-border-subtle);
     background: var(--cds-layer-01)
 }
 
 .rl-navigation {
-    padding: 16px 8px 32px
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden
 }
 
 .rl-navigation h2 {
-    padding: 8px 12px 20px;
+    padding: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 16px;
     font-weight: 600
+}
+
+/* Fixed title above a single native viewport, including inside the mobile dialog.
+ * 标题固定在唯一的原生滚动视口上方，移动抽屉复用同一布局。 */
+.rl-sidebar[hidden] { display: none }
+.rl-sidebar-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 20px 8px 12px 20px
+}
+.rl-navigation .rl-sidebar-header button {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 8px;
+    background: transparent
+}
+.rl-navigation .rl-sidebar-header button:hover { background: var(--cds-layer-hover) }
+.rl-sidebar-scroll {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 0 8px 32px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    overflow-anchor: none;
+    --rl-scroll-thumb: color-mix(in srgb, var(--cds-text-secondary) 6%, transparent);
+    --rl-scroll-visible: color-mix(in srgb, var(--cds-text-secondary) 28%, transparent);
+    --rl-scroll-active: color-mix(in srgb, var(--cds-text-secondary) 44%, transparent)
+}
+.rl-sidebar-scroll:hover,
+.rl-sidebar-scroll:focus-within,
+.rl-sidebar-scroll[data-scrolling="true"] { --rl-scroll-thumb: var(--rl-scroll-visible) }
+.rl-sidebar-scroll:active { --rl-scroll-thumb: var(--rl-scroll-active) }
+.rl-sidebar-scroll:focus-visible,
+.rl-sidebar-header button:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: -2px
+}
+/* Standard properties take precedence in modern browsers; WebKit is fallback only.
+ * 现代浏览器优先标准属性，仅在不支持时启用 WebKit 回退。 */
+@supports (scrollbar-width: thin) {
+    .rl-sidebar-scroll { scrollbar-width: thin; scrollbar-color: var(--rl-scroll-thumb) transparent }
+}
+@supports not (scrollbar-width: thin) {
+    .rl-sidebar-scroll::-webkit-scrollbar { width: 5px; height: 5px }
+    .rl-sidebar-scroll::-webkit-scrollbar-track,
+    .rl-sidebar-scroll::-webkit-scrollbar-corner { background: transparent }
+    .rl-sidebar-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0 }
+    .rl-sidebar-scroll::-webkit-scrollbar-thumb { background: var(--rl-scroll-thumb); border-radius: 999px }
+    .rl-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: var(--rl-scroll-active) }
+}
+@media (hover: none), (pointer: coarse) {
+    .rl-sidebar-scroll { --rl-scroll-thumb: var(--rl-scroll-visible) }
+}
+@media (forced-colors: active) {
+    .rl-sidebar-scroll { scrollbar-color: auto }
 }
 
 .rl-navigation h3 {
@@ -808,8 +877,16 @@
     border: 0;
     padding: 8px;
     background: var(--cds-background);
-    color: var(--cds-text-primary)
+    color: var(--cds-text-primary);
+    overflow: hidden
 }
+
+.rl-drawer[open] {
+    display: flex;
+    flex-direction: column
+}
+.rl-drawer > button { align-self: flex-end; flex-shrink: 0 }
+.rl-drawer > .rl-navigation { flex: 1; height: auto }
 
 /*
  * Reduce dense result layouts at the intermediate width while retaining resource actions.

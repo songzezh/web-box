@@ -13,6 +13,7 @@ import {
   List,
   Menu,
   PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   Search,
   Table,
@@ -64,6 +65,9 @@ export default function ResourceLibrary({
     "web-box:resource-collapsed",
     false,
   );
+  // Share preferences between desktop and drawer without subscribing to storage events.
+  // 桌面导航与移动抽屉共享展开偏好，无需依赖存储事件同步。
+  const expansion = usePreference<string[]>("web-box:resource-expanded", []);
   const [sort, setSort] = usePreference("web-box:resource-sort", "az");
   const [selected, setSelected] = useState<string[]>([]);
   const [editor, setEditor] = useState<Resource | "new">();
@@ -275,9 +279,15 @@ export default function ResourceLibrary({
       }
       commitLibrary(next);
     });
+  const sidebarCategory = db.categories.find((c) => c.id === filters.category);
+  const sidebarTarget = sidebarCategory
+    ? "/resource/spaces/" + sidebarCategory.spaceId + "/" + encodeURIComponent(sidebarCategory.id)
+    : filters.space ? "/resource/spaces/" + filters.space : pathname;
   const nav = (mobile = false) => (
     <ResourceSidebar
       db={db}
+      expansion={expansion}
+      selectedTo={sidebarTarget}
       onManage={(s) => {
         setManager(s);
         if (mobile) drawer.current?.close();
@@ -293,7 +303,7 @@ export default function ResourceLibrary({
   );
   return (
     <section className={"rl-layout" + (collapsed ? " rl-collapsed" : "")}>
-      {!collapsed && <aside className="rl-sidebar">{nav()}</aside>}
+      <aside className="rl-sidebar" hidden={collapsed}>{nav()}</aside>
       <dialog
         ref={drawer}
         className="rl-drawer"
@@ -315,11 +325,11 @@ export default function ResourceLibrary({
         <div className="rl-topline">
           <button
             className="rl-desktop-toggle"
-            aria-label={t("lib.collapse")}
+            aria-label={t(collapsed ? "lib.expandSidebar" : "lib.collapse")}
             aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
           >
-            <PanelLeftClose size={18} />
+            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
           </button>
           <button
             ref={trigger}

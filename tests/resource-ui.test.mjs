@@ -187,9 +187,9 @@ test("view preferences, tree expansion, route filters and existing language swit
   assert.ok(button("添加资源"));
   assert.ok(button("导入书签"));
   await act(async () => i18n.changeLanguage("en"));
-  await click(
-    document.querySelector('.rl-sidebar button[aria-label="Photography"]'),
-  );
+  const photographyToggle = document.querySelector('.rl-sidebar button[aria-label="Photography"]');
+  if (photographyToggle.getAttribute("aria-expanded") === "false") await click(photographyToggle);
+
   assert.ok(
     JSON.parse(localStorage.getItem("web-box:resource-expanded")).includes(
       "photography",
@@ -413,4 +413,56 @@ test("resource tree disclosures preserve nested state and keep filtering indepen
     (p) => p.id,
   );
   assert.equal(new Set(ids).size, ids.length);
+});
+
+// Route reveal must scroll only the sidebar, preserve filters, and survive desktop hiding.
+// 路由定位仅滚动侧栏，辅助操作不改变筛选，隐藏桌面侧栏保留原实例。
+test("sidebar route reveal, collapse all, scrolling feedback and desktop restoration", async () => {
+  localStorage.setItem("web-box:resource-collapsed", "false");
+  localStorage.setItem("web-box:resource-expanded", "[]");
+  await mount("/resource/spaces/general/fonts");
+  const sidebar = document.querySelector(".rl-sidebar");
+  const viewport = sidebar.querySelector(".rl-sidebar-scroll");
+  const general = sidebar.querySelector('a[href="/resource/spaces/general"]').parentElement.querySelector("button");
+  const selected = sidebar.querySelector('a[href="/resource/spaces/general/fonts"]');
+  assert.ok(selected);
+  assert.equal(selected.getAttribute("aria-current"), "page");
+  assert.equal(general.getAttribute("aria-expanded"), "true");
+  const heading = document.querySelector("h1").textContent;
+  assert.ok(sidebar.querySelector(".rl-sidebar-header"));
+  assert.equal(viewport.contains(sidebar.querySelector(".rl-sidebar-header")), false);
+  await click(sidebar.querySelector('[aria-label="Collapse All"]'));
+  assert.equal(general.getAttribute("aria-expanded"), "false");
+  assert.equal(selected.getAttribute("aria-current"), "page");
+  assert.equal(document.querySelector("h1").textContent, heading);
+  const scrolls = [];
+  Object.defineProperty(viewport, "clientHeight", { configurable: true, value: 200 });
+  viewport.getBoundingClientRect = () => ({ top: 50, bottom: 250 });
+  selected.getBoundingClientRect = () => ({ top: 300, bottom: 332 });
+  viewport.scrollBy = (options) => scrolls.push(options);
+  await click(sidebar.querySelector('[aria-label="Reveal Selected"]'));
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 350)));
+  assert.equal(general.getAttribute("aria-expanded"), "true");
+  assert.equal(scrolls.length, 1);
+  assert.equal(scrolls[0].top, 90);
+  selected.getBoundingClientRect = () => ({ top: 100, bottom: 132 });
+  await click(sidebar.querySelector('[aria-label="Reveal Selected"]'));
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+  assert.equal(scrolls.length, 1, "already visible target does not scroll");
+  viewport.scrollTop = 84;
+  await act(async () => viewport.dispatchEvent(new dom.window.Event("scroll")));
+  assert.equal(viewport.dataset.scrolling, "true");
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 730)));
+  assert.equal(viewport.dataset.scrolling, "false");
+  await click(document.querySelector(".rl-desktop-toggle"));
+  assert.equal(sidebar.hidden, true);
+  assert.ok(document.querySelector('.rl-desktop-toggle[aria-label="Show Sidebar"]'));
+  await click(document.querySelector(".rl-desktop-toggle"));
+  assert.equal(sidebar.hidden, false);
+  assert.equal(sidebar.querySelector(".rl-sidebar-scroll"), viewport);
+  assert.equal(viewport.scrollTop, 84);
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  assert.ok(sidebar.querySelector('[aria-label="全部收起"]'));
+  assert.ok(sidebar.querySelector('[aria-label="定位当前目录"]'));
+  await act(async () => i18n.changeLanguage("en"));
 });
