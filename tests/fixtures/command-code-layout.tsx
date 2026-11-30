@@ -57,16 +57,18 @@ export default function Preview() {
           <article className="command-row" key={code}>
             <h2>Sample {index + 1}</h2>
             <div className="command-row-body">
-              <CommandCode code={code} size="sm" />
+              <CommandCode code={code} size="md" />
             </div>
           </article>
         ))}
-        <h2>No highlighting</h2>
-        <CommandCode code={samples[0]} highlight={false} size="sm" />
+        <h2>Small type</h2><CommandCode code={samples[0]} size="sm" />
+      <h2>Large type</h2><CommandCode code={samples[0]} size="lg" />
+      <h2>No highlighting</h2>
+        <CommandCode code={samples[0]} highlight={false} size="md" />
         <h2>No copy button</h2>
-        <CommandCode code={samples[2]} copyable={false} size="sm" />
+        <CommandCode code={samples[2]} copyable={false} size="md" />
         <h2>Wrapping</h2>
-        <CommandCode code={samples[3]} wrap size="sm" />
+        <CommandCode code={samples[3]} wrap size="md" />
       </div>
     </main>
   );

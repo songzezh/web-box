@@ -54,7 +54,7 @@ function CommandRow({
       <div className="command-row-body">
         <CommandCode
           code={entry.command}
-          size="sm"
+          size="md"
           highlight
           language={entry.id === "system-stop-win" ? "powershell" : "bash"}
         />

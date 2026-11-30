@@ -1,4 +1,6 @@
 /* Shared Carbon tokens; no business layout dependencies / 共用 Carbon 变量，无业务布局依赖。 */
+/* sm/md share compact spacing; size changes type without inflating list rows.
+ * sm/md 共用紧凑间距，字号提升不额外增加列表留白。 */
 .command-code {
   position: relative;
   display: grid;
@@ -6,27 +8,26 @@
   align-items: first baseline;
   column-gap: 8px;
   font-family: var(--font-mono, 'IBM Plex Mono', Menlo, Consolas, monospace);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.5;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  padding: 12px 16px;
+  padding: 8px 12px;
   border-radius: 2px;
   background: var(--cds-layer-01);
   color: var(--cds-text-primary);
 }
 
 .command-code--sm {
-  padding: 8px 12px;
   font-size: 14px;
 }
 
 .command-code--lg {
   padding: 16px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .command-code--copyable {
