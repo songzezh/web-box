@@ -12,7 +12,7 @@ import { useToolActivity } from "../../hooks/useToolActivity";
 import { commandCategories, commands } from "./data";
 import { filterCommands, shouldFocusSearch } from "./filter";
 import type { CommandEntry } from "./types";
-import CommandCode from "./CommandCode";
+import { CommandCode } from "../../components/ui/CommandCode";
 import CommandDetailsDialog, {
   CommandRiskNotice,
 } from "./CommandDetailsDialog";
@@ -23,6 +23,9 @@ import "./commands.css";
  * restoration.
  *
  * 展示单条命令摘要与风险提示；onDetails 同时上报条目及触发按钮，用于详情关闭后的焦点恢复。
+ * Header owns name/details; Body owns code/description, independently of command width.
+ * 顶部承载名称与详情操作，内容区承载命令及说明，命令宽度不参与顶部布局。
+ * Layout inspired by Uiverse.io by Yaya12085 — https://uiverse.io/Yaya12085
  */
 function CommandRow({
   entry,
@@ -37,27 +40,29 @@ function CommandRow({
     <article className="command-row">
       <div className="command-heading">
         <h3>{entry.name[language]}</h3>
+        <button
+          className="command-details-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`${t("cheatsheet.details")}: ${entry.name[language]}`}
+          title={t("cheatsheet.details")}
+          onClick={(event) => onDetails(entry, event.currentTarget)}
+        >
+          <Info size={18} aria-hidden="true" />
+        </button>
       </div>
-      <CommandCode
-        command={entry.command}
-        variant="compact"
-        highlight
-        language={entry.id === "system-stop-win" ? "powershell" : "bash"}
-        actions={
-          <button
-            className="command-details-trigger"
-            type="button"
-            aria-haspopup="dialog"
-            aria-label={`${t("cheatsheet.details")}: ${entry.name[language]}`}
-            title={t("cheatsheet.details")}
-            onClick={(event) => onDetails(entry, event.currentTarget)}
-          >
-            <Info size={18} aria-hidden="true" />
-          </button>
-        }
-      />
-      <p>{entry.description[language]}</p>
-      <CommandRiskNotice entry={entry} />
+      <div className="command-row-body">
+        <CommandCode
+          code={entry.command}
+          size="sm"
+          highlight
+          language={entry.id === "system-stop-win" ? "powershell" : "bash"}
+        />
+        {entry.description[language] && (
+          <p className="command-description">{entry.description[language]}</p>
+        )}
+        <CommandRiskNotice entry={entry} />
+      </div>
     </article>
   );
 }

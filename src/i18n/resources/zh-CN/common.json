@@ -52,5 +52,9 @@
   "choiceDescription": "主题默认跟随设备外观，直到你手动切换。语言默认为英文，直到你选择其他语言。清除此网站的浏览器存储可移除保存的偏好。",
   "loading": "加载中…",
   "error": "出现错误。",
-  "metaDescription": "Web Box 是一组轻量、注重隐私的浏览器工具和外部资源。"
+  "metaDescription": "Web Box 是一组轻量、注重隐私的浏览器工具和外部资源。",
+  "commandCode.copy": "复制命令",
+  "commandCode.copied": "已复制",
+  "commandCode.failed": "复制失败。剪贴板需要支持的浏览器、安全上下文及权限，请选中命令手动复制。",
+  "commandCode.command": "命令"
 }

@@ -6,8 +6,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
-import CommandCode from "./CommandCode";
-import TerminalCard from "./TerminalCard";
+import { CommandCode } from "../../components/ui/CommandCode";
 import { commandCategories } from "./data";
 import type { CommandEntry } from "./types";
 
@@ -139,7 +138,7 @@ export default function CommandDetailsDialog({
             )
             .join(" / ")}
         </p>
-        <TerminalCard command={entry.command} language={codeLanguage} />
+        <CommandCode code={entry.command} language={codeLanguage} />
         <p id="command-dialog-description" className="command-description">
           {entry.description[language]}
         </p>
@@ -170,8 +169,8 @@ export default function CommandDetailsDialog({
               <div className="command-example" key={example.command}>
                 <p>{example.description[language]}</p>
                 <CommandCode
-                  command={example.command}
-                  variant="expanded"
+                  code={example.command}
+                  size="md"
                   highlight
                   language={codeLanguage}
                 />

@@ -53,5 +53,9 @@
   "choiceDescription": "Your device appearance is followed until you toggle the theme. Language defaults to English until you choose another language. Clear this site’s browser storage to remove saved preferences.",
   "loading": "Loading…",
   "error": "Something went wrong.",
-  "metaDescription": "Web Box is a lightweight, privacy-first collection of browser utilities and external resources."
+  "metaDescription": "Web Box is a lightweight, privacy-first collection of browser utilities and external resources.",
+  "commandCode.copy": "Copy command",
+  "commandCode.copied": "Copied",
+  "commandCode.failed": "Copy failed. Clipboard access requires a supported browser, a secure context and permission. Select the command to copy manually.",
+  "commandCode.command": "Command"
 }

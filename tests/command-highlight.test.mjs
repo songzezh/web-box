@@ -11,7 +11,7 @@ import { createServer } from "vite";
 test("lazy Shiki grammars preserve command whitespace and provide both theme palettes", async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" });
   try {
-    const { highlightCommand } = await server.ssrLoadModule("/src/features/command-cheatsheet/command-highlight.ts");
+    const { highlightCommand } = await server.ssrLoadModule("/src/components/ui/CommandCode/command-highlight.ts");
     const samples = [
       ["bash", 'git commit -m "Initial commit"\n  echo "$HOME" | cat > ./output # comment\n'],
       ["shell", "npm install --save-dev typescript"],

@@ -6,6 +6,7 @@
  * 回归覆盖：目录元数据完整性、双语子串筛选、剪贴板失败及斜杠键输入排除条件。 各测试名称说明具体预期行为。
  */
 import test from "node:test";
+import { copyCommand } from "../src/components/ui/CommandCode/clipboard.ts";
 import assert from "node:assert/strict";
 import {
   commands,
@@ -13,7 +14,6 @@ import {
 } from "../src/features/command-cheatsheet/data.ts";
 import {
   filterCommands,
-  copyCommand,
   shouldFocusSearch,
 } from "../src/features/command-cheatsheet/filter.ts";
 

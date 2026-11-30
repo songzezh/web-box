@@ -1,8 +1,7 @@
 /*
- * Shared command-list/terminal/native-dialog styles; root data-theme selects light/dark
- * token color variables.
+ * Shared command-list/native-dialog styles using existing Carbon theme tokens.
  *
- * 命令列表、终端与原生 dialog 的共享样式；高亮 token 的双主题变量随根元素 data-theme 选择。
+ * 命令列表与原生 dialog 的共享样式，复用现有 Carbon 主题变量。
  */
 .command-page .content-page {
     padding-top: 24px;
@@ -125,170 +124,24 @@
 }
 
 .command-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
     padding: 8px 0;
     border-bottom: 1px solid var(--cds-border-subtle);
     min-width: 0;
 }
 
 .command-heading h3 {
+    flex: 1 1 auto;
+    min-width: 0;
     margin: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
-}
-
-.command-code {
-    --command-font-size: 15px;
-    --command-padding: 14px 18px;
-    --command-prompt: #167339;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    margin: 4px 0;
-    border-radius: 6px;
-    background: var(--cds-layer-01);
-    color: var(--cds-text-primary);
-    box-shadow: -2px 4px 12px rgb(0 0 0 / 8%);
-}
-
-:root[data-theme=dark] .command-code {
-    --command-prompt: #7ee787;
-    background: #111318;
-    box-shadow: -2px 4px 12px rgb(0 0 0 / 4%);
-}
-
-.command-terminal-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    padding: 0 8px 0 18px;
-    border-radius: 6px 6px 0 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--cds-text-primary) 6%, transparent);
-    background: color-mix(in srgb, var(--cds-layer-01) 94%, var(--cds-text-primary));
-}
-
-:root[data-theme=dark] .command-terminal-header {
-    background: #191c22;
-}
-
-.command-terminal-header .terminal-shell {
-    margin-left: auto;
-}
-
-.command-code .terminal-shell {
-    color: var(--cds-text-secondary);
-    font-size: 12px;
-}
-
-.command-code .terminal-dots {
-    display: flex;
-    gap: 7px;
-    flex-shrink: 0;
-}
-
-.command-code .terminal-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.command-code .terminal-dot-red {
-    background: #ff5f57;
-}
-
-.command-code .terminal-dot-yellow {
-    background: #febc2e;
-}
-
-.command-code .terminal-dot-green {
-    background: #28c840;
-}
-
-.command-code--compact {
-    --command-padding: 6px 16px;
-    margin-block: 8px;
-    box-shadow: none;
-}
-
-.command-code--compact .command-terminal-header {
-    min-height: 34px;
-}
-
-.command-code--expanded {
-    --command-font-size: 16px;
-}
-
-.command-code pre {
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    margin: 0;
-    padding: var(--command-padding);
-    font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-    font-size: var(--command-font-size);
-    font-weight: 400;
-    line-height: 1.6;
-    white-space: pre;
-    overflow-wrap: normal;
-    overscroll-behavior-x: contain;
-    tab-size: 4;
-    border-radius: 0 0 6px 6px;
-}
-
-.command-code code,
-.command-code .command-token {
-    font: inherit;
-}
-
-.command-code .terminal-prompt {
-    color: var(--command-prompt);
-    font-weight: 600;
-    user-select: none;
-}
-
-.command-code .command-actions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0;
-    align-self: center;
-}
-
-.command-code .command-actions button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 32px;
-    min-height: 32px;
-    padding: 0;
-    border: 0;
-    border-radius: 4px;
-    flex-shrink: 0;
-    background: transparent;
-    color: var(--cds-text-secondary);
-    cursor: pointer;
-}
-
-.command-code .command-actions button:hover {
-    background: color-mix(in srgb, var(--cds-text-primary) 10%, transparent);
-    color: var(--cds-text-primary);
-}
-
-.command-code .command-actions button[data-copied] {
-    color: var(--command-prompt);
-}
-
-.command-code .command-copy {
-    order: 1;
-}
-
-.command-code :focus-visible {
-    outline: 2px solid var(--cds-focus);
-    outline-offset: -2px;
 }
 
 .command-parameters code {
@@ -297,7 +150,7 @@
     letter-spacing: .16px;
 }
 
-.command-row>p {
+.command-row-body>.command-description {
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
@@ -311,15 +164,6 @@
     border-left: 3px solid var(--cds-text-primary);
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
-}
-
-.command-actions {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 4px;
-    align-self: flex-start;
-    padding: 4px;
 }
 
 .command-dialog {
@@ -545,7 +389,6 @@
  */
 @media(max-width: 671px), (pointer: coarse) {
 
-    .command-code .command-actions button,
     .command-results-bar .command-favorite {
         width: 40px;
         min-height: 40px;
@@ -563,11 +406,6 @@
         grid-template-columns: minmax(0, 1fr);
         margin-top: 8px;
     }
-}
-
-.terminal-card {
-    min-width: 0;
-    margin-top: 16px;
 }
 
 .command-dialog-body section>h3 {
@@ -610,18 +448,6 @@
     color: var(--cds-text-secondary);
 }
 
-.command-dialog .terminal-card {
-    margin-top: 0;
-}
-
-.command-token {
-    color: var(--command-light);
-}
-
-:root[data-theme=dark] .command-token {
-    color: var(--command-dark);
-}
-
 @media (max-width: 671px) {
     .command-dialog-heading {
         padding: 8px 12px;
@@ -631,25 +457,72 @@
         padding: 12px;
     }
 
-    .command-code {
-        --command-font-size: 14px;
-        --command-padding: 12px;
-    }
-
-    .command-code--expanded {
-        --command-font-size: 15px;
-        --command-padding: 12px;
-    }
-
-    .command-row>p {
+    .command-row-body>.command-description {
         font-size: 13px;
     }
 
-    .command-terminal-header {
-        padding-left: 12px;
-    }
+}
+/* Layout inspired by Uiverse.io by Yaya12085 — https://uiverse.io/Yaya12085
+ * Keep title/action sizing independent of code width / 标题与操作尺寸独立于命令内容宽度。
+ */
+.command-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
 
-    .command-code--compact {
-        --command-padding: 6px 12px;
+.command-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.command-row-body>.command-warning {
+    margin-top: 0;
+}
+
+/* Outrank page-wide button defaults / 覆盖页面通用按钮规则，保持图标按钮尺寸稳定。 */
+.command-heading .command-details-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--cds-text-secondary);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.command-heading .command-details-trigger:hover {
+    background: var(--cds-layer-hover);
+    color: var(--cds-text-primary);
+}
+
+.command-heading .command-details-trigger:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: 2px;
+}
+
+@media (max-width: 671px), (pointer: coarse) {
+    .command-heading .command-details-trigger {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .command-heading .command-details-trigger { transition: none; }
 }

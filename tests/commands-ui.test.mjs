@@ -8,6 +8,7 @@
 import { before, after, test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
+import { readFile } from "node:fs/promises";
 import { createServer } from "vite";
 import { createElement, act, StrictMode } from "react";
 import { MemoryRouter } from "react-router-dom";
@@ -311,13 +312,8 @@ test("details dialog preserves filtering, restores focus and scroll, and copies 
   const dialog = document.querySelector(".command-dialog");
   assert.equal(document.querySelectorAll("dialog").length, 1);
   assert.equal(dialog.getAttribute("aria-modal"), "true");
-  const terminal = dialog.querySelector(".terminal-card");
-  assert.equal(dialog.querySelectorAll(".terminal-card").length, 1);
-  assert.equal(terminal.querySelectorAll(".terminal-dot").length, 3);
-  assert.equal(terminal.querySelector(".terminal-dots").getAttribute("aria-hidden"), "true");
-  assert.equal(terminal.querySelector(".terminal-dots button"), null);
-  assert.equal(terminal.querySelector(".terminal-shell").textContent, "bash");
-  assert.equal(terminal.querySelector(".terminal-prompt").textContent, "$ ");
+  const terminal = dialog.querySelector(".command-code");
+  assert.ok(dialog.querySelectorAll(".command-code").length >= 1);
   assert.equal(terminal.querySelector("code").textContent, "git switch -c <branch-name>");
   assert.equal(dialog.querySelector(".command-example .terminal-prompt"), null);
   assert.equal(document.activeElement.id, "command-dialog-title");
@@ -397,8 +393,8 @@ test("StrictMode and delayed native close events do not dismiss an open details 
 });
 
 
-test("shared terminal preserves multiline commands and copies without shell decoration", async () => {
-  const CommandCode = (await server.ssrLoadModule("/src/features/command-cheatsheet/CommandCode.tsx")).default;
+test("shared command component preserves multiline commands and copies without shell decoration", async () => {
+  const CommandCode = (await server.ssrLoadModule("/src/components/ui/CommandCode/CommandCode.tsx")).default;
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
@@ -410,13 +406,11 @@ test("shared terminal preserves multiline commands and copies without shell deco
   });
   try {
     await act(async () => isolatedRoot.render(createElement(CommandCode, {
-      command, language: "powershell", prompt: true, highlight: true,
+      code: command, language: "powershell", highlight: true,
     })));
     assert.equal(host.querySelector("pre code").textContent, command);
-    assert.equal(host.querySelector(".terminal-prompt").textContent, "PS> ");
-    assert.equal(host.querySelector(".terminal-shell").textContent, "powershell");
-    assert.equal(host.querySelectorAll(".terminal-dot").length, 3);
-    assert.ok(host.querySelector(".command-terminal-header .command-copy"));
+    assert.equal(host.querySelector(".command-terminal-header, .terminal-dot, .terminal-prompt"), null);
+    assert.ok(host.querySelector(".command-code > .command-copy"));
     await click(host.querySelector(".command-copy"));
     assert.equal(copied, command);
     assert.ok(host.querySelector(".lucide-check"));
@@ -429,5 +423,81 @@ test("shared terminal preserves multiline commands and copies without shell deco
   } finally {
     await act(async () => isolatedRoot.unmount());
     host.remove();
+  }
+});
+
+
+test("public command API supports density, wrapping, plain text, callbacks and optional copy", async () => {
+  const { CommandCode } = await server.ssrLoadModule("/src/components/ui/CommandCode/index.ts");
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  const code = '<script> & $HOME\r\n\tgit status  ';
+  const writes = [];
+  const callbacks = [];
+  Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async text => writes.push(text) }, configurable: true,
+  });
+  try {
+    await act(async () => root.render(createElement(CommandCode, {
+      code, highlight: false, copyable: false, wrap: true, size: "lg", className: "custom-command",
+    })));
+    assert.equal(host.querySelector("code").textContent, code);
+    assert.equal(host.querySelector("script, button, .command-token"), null);
+    assert.ok(host.querySelector(".command-code--lg.command-code--wrap.custom-command"));
+    await act(async () => root.render(createElement(CommandCode, {
+      code, language: "unsupported", onCopy: text => callbacks.push(text),
+    })));
+    assert.equal(host.querySelector("code").textContent, code);
+    assert.ok(host.querySelector(".command-code--md.command-code--copyable"));
+    await click(host.querySelector("button"));
+    assert.deepEqual(writes, [code]);
+    assert.deepEqual(callbacks, [code]);
+    Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+    await click(host.querySelector("button"));
+    assert.ok(host.querySelector('[role="alert"]'));
+    assert.deepEqual(callbacks, [code]);
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+  }
+});
+
+
+test("all command categories keep details in an independent header and override page button defaults", async () => {
+  const styles = document.createElement("style");
+  styles.textContent = await readFile(new URL("../src/features/command-cheatsheet/commands.css", import.meta.url), "utf8");
+  document.head.append(styles);
+  try {
+    await search("");
+    const categories = document.querySelectorAll(".command-category-list button").length;
+    for (let index = 0; index < categories; index++) {
+      await chooseCategory(index);
+      assert.ok(rows().length > 0);
+      for (const row of rows()) {
+        const header = row.querySelector(":scope > .command-heading");
+        const body = row.querySelector(":scope > .command-row-body");
+        const details = header.querySelector(".command-details-trigger");
+        assert.equal(header.nextElementSibling, body);
+        assert.equal(details.parentElement, header);
+        assert.ok(body.querySelector(":scope > .command-code"));
+        assert.equal(body.querySelector(".command-details-trigger"), null);
+        assert.equal(header.querySelector(".command-copy"), null);
+        assert.equal(details.getAttribute("aria-haspopup"), "dialog");
+        const buttonStyle = window.getComputedStyle(details);
+        assert.equal(buttonStyle.width, "32px");
+        assert.equal(buttonStyle.minHeight, "32px");
+        assert.equal(buttonStyle.padding, "0px");
+        assert.equal(buttonStyle.flexShrink, "0");
+        const titleStyle = window.getComputedStyle(header.querySelector("h3"));
+        assert.equal(titleStyle.minWidth, "0px");
+        assert.equal(titleStyle.flexGrow, "1");
+        assert.equal(window.getComputedStyle(body).minWidth, "0px");
+      }
+    }
+  } finally {
+    styles.remove();
+    await chooseCategory(0);
   }
 });

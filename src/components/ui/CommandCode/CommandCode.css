@@ -1,0 +1,111 @@
+/* Shared Carbon tokens; no business layout dependencies / 共用 Carbon 变量，无业务布局依赖。 */
+.command-code {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 2px;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-primary);
+}
+
+.command-code--sm {
+  padding: 8px 12px;
+}
+
+.command-code--lg {
+  padding: 16px;
+}
+
+.command-code--copyable {
+  min-height: 48px;
+  padding-right: 56px;
+}
+
+.command-code pre {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, Consolas, monospace);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: pre;
+  tab-size: 2;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cds-border-subtle) transparent;
+}
+
+.command-code--sm pre {
+  font-size: 14px;
+}
+
+.command-code--lg pre {
+  font-size: 16px;
+}
+
+.command-code--wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.command-code code,
+.command-code .command-token {
+  font: inherit;
+}
+
+.command-code .command-copy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.command-code .command-copy:hover {
+  background: var(--cds-layer-hover);
+  color: var(--cds-text-primary);
+}
+
+.command-code .command-copy[data-copied] {
+  color: var(--cds-link-primary);
+}
+
+.command-code :focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -2px;
+}
+
+.command-code .command-token {
+  color: var(--command-light);
+}
+
+:root[data-theme=dark] .command-code .command-token {
+  color: var(--command-dark);
+}
+
+.command-code__error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-code .command-copy {
+    transition: none;
+  }
+}
