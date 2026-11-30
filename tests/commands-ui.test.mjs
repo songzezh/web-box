@@ -70,6 +70,8 @@ before(async () => {
   i18n = (await server.ssrLoadModule("/src/i18n/index.ts")).default;
   const { createRoot } = await import("react-dom/client");
   root = createRoot(document.getElementById("root"));
+  // Resolve the route inside act so lazy loading is covered without racing assertions.
+  // 在 act 内等待路由解析，避免懒加载与断言竞争。
   await act(async () =>
     root.render(
       createElement(
@@ -82,6 +84,17 @@ before(async () => {
         ),
       ),
     ),
+  );
+  for (
+    let attempt = 0;
+    !document.querySelector("#command-search") && attempt < 100;
+    attempt++
+  ) {
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
+  }
+  assert.ok(
+    document.querySelector("#command-search"),
+    "lazy command route becomes ready",
   );
 });
 /*
@@ -258,7 +271,10 @@ test("existing theme control switches themes while command content stays mounted
   const body = modal.querySelector(".modal-window-body");
   body.scrollTop = 25;
   assert.equal(modal.querySelectorAll(".modal-dot").length, 3);
-  assert.equal(modal.querySelector(".modal-window-controls").getAttribute("aria-hidden"), "true");
+  assert.equal(
+    modal.querySelector(".modal-window-controls").getAttribute("aria-hidden"),
+    "true",
+  );
   const beforeTheme = document.documentElement.dataset.theme;
   await click(document.querySelector(".theme-toggle:not(.language-toggle)"));
   assert.notEqual(document.documentElement.dataset.theme, beforeTheme);

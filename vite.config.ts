@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -25,7 +26,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
  */
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(),
+    // Opt-in module attribution stays outside dist. / 按需生成模块归属报告，不进入部署目录。
+    process.env.ANALYZE_BUILD === "1" && {
+      name: "build-module-report",
+      apply: "build" as const,
+      generateBundle(_options, bundle) {
+        const report = Object.values(bundle).filter(item => item.type === "chunk").map(chunk => ({
+          file: chunk.fileName,
+          imports: chunk.imports,
+          dynamicImports: chunk.dynamicImports,
+          modules: Object.entries(chunk.modules).map(([id, info]) => ({ id: id.replace(/\\/g, "/"), bytes: info.renderedLength })).sort((a, b) => b.bytes - a.bytes),
+        }));
+        mkdirSync(".build-analysis", { recursive: true });
+        writeFileSync(".build-analysis/modules.json", JSON.stringify(report, null, 2));
+      },
+    },
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

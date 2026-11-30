@@ -46,7 +46,23 @@ after(async () => {
   await server?.close()
   dom?.window.close()
 })
-const mount = () => act(async () => root.render(createElement(HashRouter, null, createElement(App))))
+// Route imports may complete after the initial render. / 路由模块可能在首次渲染后才完成加载。
+async function waitForRoute() {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const title = document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')
+    let visible = Boolean(title)
+    for (let parent = title; parent; parent = parent.parentElement) {
+      if (parent.style.display === 'none') visible = false
+    }
+    if (visible) return
+    await act(async () => new Promise(resolve => setTimeout(resolve, 20)))
+  }
+  assert.fail('route did not become ready')
+}
+const mount = async () => {
+  await act(async () => root.render(createElement(HashRouter, null, createElement(App))))
+  await waitForRoute()
+}
 const click = element => act(async () => element.click())
 const trigger = () => document.querySelector('.language-toggle')
 
@@ -144,6 +160,7 @@ test('both languages cover existing routes, resource empty states and local tool
     const paths = ['/', ...registry.categories.map(c => registry.getCategoryPath(c.id)), ...registry.tools.map(t => t.path), '/resources', ...registry.externalResourceCategories.map(c => registry.getResourceCategoryPath(c.id)), '/about', '/privacy', '/not-a-page']
     for (const path of paths) {
       await act(async () => { window.location.hash = `#${path}`; await new Promise(resolve => window.setTimeout(resolve, 0)) })
+      await waitForRoute()
       assert.equal(document.documentElement.lang, language)
       assert.doesNotMatch(document.getElementById('main-content').textContent, /(?:common|resources|categories|tools|navigation):/)
       assert.ok((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent.trim())

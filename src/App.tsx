@@ -7,7 +7,7 @@
 import "./i18n/index";
 import { useCatalogTranslation } from "./i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -23,11 +23,17 @@ import { ToolPageLayout } from "./components/Tools";
 import Breadcrumbs from "./components/Breadcrumbs";
 import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
-import ResourcesPage from "./pages/ResourcesPage";
 import NotFound from "./pages/NotFoundPage";
 import "./App.css";
-import CommandCheatSheet from "./features/command-cheatsheet/CommandCheatSheet";
-import KeyboardShortcuts from "./features/keyboard-shortcuts/KeyboardShortcuts";
+// Keep searchable datasets and feature dependencies behind their routes; Home stays synchronous.
+// 将可搜索数据及功能依赖保留在对应路由边界内；首页保持同步，避免额外请求。
+const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
+const CommandCheatSheet = lazy(
+  () => import("./features/command-cheatsheet/CommandCheatSheet"),
+);
+const KeyboardShortcuts = lazy(
+  () => import("./features/keyboard-shortcuts/KeyboardShortcuts"),
+);
 
 /**
  * Dispatch implemented tools by route ID; registered placeholders and unknown IDs have
@@ -98,7 +104,10 @@ function RouteEffects() {
             "/about": t("navigation:about"),
             "/privacy": t("navigation:privacy"),
             "/resources": t("resources:lib.title"),
-          }[location.pathname] ?? (/^\/resource(?:\/|$)/.test(location.pathname) ? t('resources:lib.title') : t("common:notFoundTitle")));
+          }[location.pathname] ??
+          (/^\/resource(?:\/|$)/.test(location.pathname)
+            ? t("resources:lib.title")
+            : t("common:notFoundTitle")));
   /*
    * Update browser title, HTML lang and existing description when title or language changes.
    *
@@ -155,52 +164,62 @@ export default function App() {
         <Breadcrumbs />
         {/* Canonical and legacy entries share components; the final wildcard handles unknown paths.
             规范入口与旧入口共用组件，末尾通配路由处理未知路径。 */}
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/resources" element={<ResourcesPage />} />
-          <Route path="/resource/*" element={<ResourcesPage />} />
-          {externalResourceCategories.map((category) => (
+        {/* Reuse existing loading copy and empty-state styling; keep the shell visible.
+            复用已有加载文案和空状态样式，加载期间保留页面壳。 */}
+        <Suspense
+          fallback={
+            <div className="empty-state" role="status">
+              {t("common:loading")}
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/resource/*" element={<ResourcesPage />} />
+            {externalResourceCategories.map((category) => (
+              <Route
+                key={category.id}
+                path={getResourceCategoryPath(category.id)}
+                element={<ResourcesPage resourceCategoryId={category.id} />}
+              />
+            ))}
+            <Route path="/category/:categoryId" element={<CategoryPage />} />
+            <Route path="/:categoryId" element={<CategoryPage />} />
+            <Route path="/tools/:toolId" element={<ToolPage />} />
             <Route
-              key={category.id}
-              path={getResourceCategoryPath(category.id)}
-              element={<ResourcesPage resourceCategoryId={category.id} />}
+              path="/about"
+              element={
+                <ToolPageLayout
+                  title={t("common:aboutTitle")}
+                  description={t("common:aboutDescription")}
+                >
+                  <h2>{t("common:aboutProgressTitle")}</h2>
+                  <p>{t("common:aboutProgress")}</p>
+                  <h2>{t("common:aboutBrowserTitle")}</h2>
+                  <p>{t("common:aboutBrowser")}</p>
+                </ToolPageLayout>
+              }
             />
-          ))}
-          <Route path="/category/:categoryId" element={<CategoryPage />} />
-          <Route path="/:categoryId" element={<CategoryPage />} />
-          <Route path="/tools/:toolId" element={<ToolPage />} />
-          <Route
-            path="/about"
-            element={
-              <ToolPageLayout
-                title={t("common:aboutTitle")}
-                description={t("common:aboutDescription")}
-              >
-                <h2>{t("common:aboutProgressTitle")}</h2>
-                <p>{t("common:aboutProgress")}</p>
-                <h2>{t("common:aboutBrowserTitle")}</h2>
-                <p>{t("common:aboutBrowser")}</p>
-              </ToolPageLayout>
-            }
-          />
-          <Route
-            path="/privacy"
-            element={
-              <ToolPageLayout
-                title={t("common:privacyTitle")}
-                description={t("common:privacyDescription")}
-              >
-                <h2>{t("common:storageTitle")}</h2>
-                <p>{t("common:storageDescription")}</p>
-                <h2>{t("common:choiceTitle")}</h2>
-                <p>{t("common:choiceDescription")}</p>
-                <h2>{t("common:networkTitle")}</h2>
-                <p>{t("common:networkDescription")}</p>
-              </ToolPageLayout>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route
+              path="/privacy"
+              element={
+                <ToolPageLayout
+                  title={t("common:privacyTitle")}
+                  description={t("common:privacyDescription")}
+                >
+                  <h2>{t("common:storageTitle")}</h2>
+                  <p>{t("common:storageDescription")}</p>
+                  <h2>{t("common:choiceTitle")}</h2>
+                  <p>{t("common:choiceDescription")}</p>
+                  <h2>{t("common:networkTitle")}</h2>
+                  <p>{t("common:networkDescription")}</p>
+                </ToolPageLayout>
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <footer>
         <div className="page-grid footer-inner">
