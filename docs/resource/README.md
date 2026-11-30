@@ -24,16 +24,23 @@ The sidebar route is the only directory scope. Space/category query links are re
 with canonical `/resource/spaces/:space/:category` links (an existing directory route
 wins conflicts); category membership and descendant semantics are unchanged. Sidebar
 navigation preserves search, auxiliary conditions and sorting, including All Resources.
-Filter retains independent type, workflow status, collection, provenance, tag AND/OR,
-and favorite attributes. Favorites remains combinable inside a directory; its checkbox
-is hidden in the dedicated Favorites view. View routes (tags, collections, archive,
+Filter retains independent type, workflow status, collection, provenance,
+and favorite attributes. Tags and their unchanged AND/OR mode are controlled only in
+the sidebar. The shared desktop/drawer Tags disclosure starts collapsed on reload;
+its selected count reflects URL-backed tags, independently of disclosure visibility. Favorites remains combinable inside a directory; its checkbox
+is hidden in the dedicated Favorites view. View routes (collections, archive,
 read later, favorites, recent) remain navigation scopes, not removable Filter chips.
-Reset Filters clears explicit auxiliary query fields and tag matching mode only; Clear
+Legacy tag routes remain readable; editing/resetting their tags moves to the all-resources
+route with the effective tags in query state, preserving other query conditions.
+Reset Filters clears auxiliary query fields and tag matching mode; Clear
 Search is separate. Neither changes the route, expansion preferences or sorting.
 
 侧栏路由是唯一目录来源。历史 space/category 查询链接使用 replace 转为标准目录路由，
 已有目录路由优先；分类归属及后代目录语义不变。目录切换（含全部资源）保留搜索、
 辅助筛选和排序。类型、工作流状态、集合、来源、标签 AND/OR、收藏是独立属性。
-收藏可与目录组合，收藏视图内隐藏重复复选框。标签、集合及系统视图路由仍表示浏览范围，
+标签多选与 AND/OR 仅在侧栏操作，桌面与抽屉共享展开状态，刷新后折叠。
+折叠与 URL 标签条件相互独立，标题仅显示已选数量。收藏可与目录组合，
+收藏视图内隐藏重复复选框。集合及系统视图路由仍表示浏览范围，
 不计入 Filter 标签或计数。重置仅清除显式辅助参数及标签匹配模式；清除搜索单独操作，
-均不改变路由、展开偏好和排序。所有资源、收藏及组织数据仍存储在原有仓库中。
+目录视图下均不改变路由、展开状态和排序。历史标签路由仍可访问；编辑或重置时
+转换为查询标签，并保留搜索及其他查询条件。所有资源、收藏及组织数据仍存储在原有仓库中。

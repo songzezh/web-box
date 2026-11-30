@@ -6,7 +6,7 @@
  * 协调共享仓库上的资源路由、URL 筛选、选择及对话框；展示偏好单独持久化。旧分类路由复用相同筛选流程。
  */
 import { useRef, useState } from "react";
-import { Link, Navigate, useLocation, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
 import {
   Grid2X2,
@@ -59,6 +59,10 @@ export default function ResourceLibrary({
   const copy = useCatalogTranslation();
   const { t, i18n } = useResourceTranslation();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // Shared transient disclosure state; reloading collapses Tags without touching URL filters.
+  // 桌面和抽屉共享临时展开状态；刷新折叠 Tags，不影响 URL 标签条件。
+  const [tagsExpanded, setTagsExpanded] = useState(false);
   const [params, setParams] = useSearchParams();
   const [view, setView] = usePreference("web-box:resource-view", "list");
   const [collapsed, setCollapsed] = usePreference(
@@ -138,19 +142,22 @@ export default function ResourceLibrary({
   const selectedVisible = selected.filter((id) =>
     results.some((r) => r.id === id),
   );
-  // Only explicit auxiliary conditions belong to Filter; route scopes, search and sort do not.
-  // Filter 仅呈现显式辅助条件；目录/系统视图、搜索和排序各自独立。
+  // Active conditions include effective route/query tags once; Filter count excludes sidebar tags.
+  // 生效条件仅计算一次路由/查询合并标签；Filter 计数不再包含侧栏标签。
   const auxiliaryKeys = ["type", "status", "collection", "source", "tags", "favorite"];
   const active = [...params.entries()].filter(([key, value]) =>
-    auxiliaryKeys.includes(key) && !!value && (key !== "favorite" || value === "true"),
+    auxiliaryKeys.includes(key) && key !== "tags" && !!value && (key !== "favorite" || value === "true"),
   );
+  if (filters.tags?.length) active.push(["tags", filters.tags.join(",")]);
   const chips = active.flatMap(([key, value]) =>
     key === "tags" ? value.split(",").filter(Boolean).map((id) => [key, id] as const) : [[key, value] as const],
   );
+  const filterCount = active.filter(([key]) => key !== "tags").length;
   const resetFilters = () => {
     const next = new URLSearchParams(params);
     for (const key of [...auxiliaryKeys, "tagMode"]) next.delete(key);
-    setParams(next, { replace: true });
+    if (routeTag) navigate({ pathname: "/resource", search: next.toString() }, { replace: true });
+    else setParams(next, { replace: true });
     setSelected([]);
   };
   // Only inspect the unfiltered scope for empty-state diagnosis, never for nonempty results.
@@ -305,10 +312,26 @@ export default function ResourceLibrary({
   const sidebarTarget = sidebarCategory
     ? "/resource/spaces/" + sidebarCategory.spaceId + "/" + encodeURIComponent(sidebarCategory.id)
     : filters.space ? "/resource/spaces/" + filters.space : pathname;
+  // Route tags are folded into query state on edit, preserving the effective AND/OR set.
+  // 编辑历史标签路由时将有效标签集合写入查询参数，保留原有 AND/OR 规则。
+  const changeTags = (ids: string[]) => {
+    if (!routeTag) { set("tags", ids.join(",")); return; }
+    const next = new URLSearchParams(params);
+    if (ids.length) next.set("tags", ids.join(","));
+    else next.delete("tags");
+    navigate({ pathname: "/resource", search: next.toString() }, { replace: true });
+    setSelected([]);
+  };
   const nav = (mobile = false) => (
     <ResourceSidebar
       db={db}
       expansion={expansion}
+      tagsExpanded={tagsExpanded}
+      onTagsExpandedChange={setTagsExpanded}
+      selectedTags={filters.tags ?? []}
+      onTagsChange={changeTags}
+      tagMode={filters.tagMode ?? "and"}
+      onTagModeChange={(value) => set("tagMode", value)}
       selectedTo={sidebarTarget}
       onManage={(s) => {
         setManager(s);
@@ -501,7 +524,7 @@ export default function ResourceLibrary({
         {/* Auxiliary attributes compose with the directory route; search and sorting stay independent.
             辅助属性与目录路由组合；搜索和排序保持独立，重置不会改变浏览范围。 */}
         <details className="rl-filters">
-          <summary>{t("lib.filters")}{active.length > 0 ? ` (${active.length})` : ""}</summary>
+          <summary>{t("lib.filters")}{filterCount > 0 ? ` (${filterCount})` : ""}</summary>
           <div className="rl-filter-grid">
             <label>
               {t("lib.type")}
@@ -559,36 +582,6 @@ export default function ResourceLibrary({
                 ))}
               </select>
             </label>
-            <label>
-              {t("lib.tags")}
-              <select
-                multiple
-                value={params.get("tags")?.split(",") ?? []}
-                onChange={(e) =>
-                  set(
-                    "tags",
-                    [...e.target.selectedOptions].map((x) => x.value).join(","),
-                  )
-                }
-              >
-                {db.tags.map((tag) => (
-                  <option key={tag.id} value={tag.id}>
-                    {tag.name} (
-                    {db.tagRelations.filter((x) => x.tagId === tag.id).length})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("lib.tagMode")}
-              <select
-                value={filters.tagMode}
-                onChange={(e) => set("tagMode", e.target.value)}
-              >
-                <option value="and">{t("lib.and")}</option>
-                <option value="or">{t("lib.or")}</option>
-              </select>
-            </label>
             {section !== "favorites" && <label className="rl-check">
               <input
                 type="checkbox"
@@ -605,8 +598,8 @@ export default function ResourceLibrary({
         {active.length > 0 && (
           <div className="rl-active-filters">
             {chips.map(([key, value]) => (
-              <button key={`${key}:${value}`} onClick={() => set(key, key === "tags"
-                ? (params.get("tags") ?? "").split(",").filter((id) => id !== value).join(",") : "")}>
+              <button key={`${key}:${value}`} onClick={() => key === "tags"
+                ? changeTags((filters.tags ?? []).filter((id) => id !== value)) : set(key, "")}>
                 {t("lib.filter." + key, {
                   defaultValue: t("lib." + key, { defaultValue: key }),
                 })}

@@ -985,3 +985,30 @@
         grid-template-columns: 1fr
     }
 }
+/* Tags disclosure uses theme tokens and no persisted expansion state.
+ * 标签分组复用主题变量；展开可见性不影响筛选条件。 */
+.rl-sidebar-tags h3 { padding: 12px 0 0 }
+.rl-navigation h3 .rl-tags-trigger {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 8px 12px; background: transparent; color: inherit;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left
+}
+.rl-tags-trigger span { flex: 1 }
+.rl-tags-trigger svg { transition: transform 150ms ease }
+.rl-tags-trigger[aria-expanded="true"] svg { transform: rotate(90deg) }
+.rl-tags-trigger:hover, .rl-tag-option:hover { background: var(--cds-layer-hover) }
+.rl-tags-trigger:focus-visible, .rl-tag-option:focus-within {
+    outline: 2px solid var(--cds-focus); outline-offset: -2px
+}
+.rl-tags-expansion { display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows 150ms ease, visibility 150ms }
+.rl-tags-expansion[data-expanded="true"] { grid-template-rows: 1fr; visibility: visible }
+.rl-tags-clip { min-height: 0; overflow: hidden }
+.rl-tag-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer }
+.rl-tag-option span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.rl-tag-option input { accent-color: var(--cds-link-primary) }
+.rl-tag-mode { display: grid; gap: 4px; padding: 8px 12px; color: var(--cds-text-secondary); font-size: 12px }
+.rl-tag-mode select { width: 100%; min-width: 0 }
+@media (prefers-reduced-motion: reduce) {
+    .rl-tags-trigger svg, .rl-tags-expansion { transition: none }
+}

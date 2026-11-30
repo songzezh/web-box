@@ -19,7 +19,7 @@ import {
   Library as LibraryIcon,
   Settings,
   Star,
-  Tags,
+  ChevronRight,
 } from "lucide-react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, LocalizedText } from "../types";
@@ -37,7 +37,19 @@ export function ResourceSidebar({
   onManage,
   selectedTo,
   expansion,
+  tagsExpanded,
+  onTagsExpandedChange,
+  selectedTags,
+  onTagsChange,
+  tagMode,
+  onTagModeChange,
 }: {
+  tagsExpanded: boolean;
+  onTagsExpandedChange: (expanded: boolean) => void;
+  selectedTags: string[];
+  onTagsChange: (ids: string[]) => void;
+  tagMode: string;
+  onTagModeChange: (mode: string) => void;
   expansion?: [string[], (value: string[]) => void];
   selectedTo?: string;
   db: Library;
@@ -45,6 +57,7 @@ export function ResourceSidebar({
   onManage: (section: string) => void;
 }) {
   const { t, i18n } = useResourceTranslation();
+  const tagsContentId = useId();
   const localExpansion = usePreference<string[]>(
     "web-box:resource-expanded",
     [],
@@ -242,29 +255,50 @@ export function ResourceSidebar({
               </small>
             </NavLink>
           ))}
-        <h3>{t("lib.tags")}</h3>
-        {db.tags
-          .slice()
-          .sort(
-            (a, b) =>
-              db.tagRelations.filter((r) => r.tagId === b.id).length -
-              db.tagRelations.filter((r) => r.tagId === a.id).length,
-          )
-          .slice(0, 8)
-          .map((tag) => (
-            <NavLink
-              to={{ pathname: "/resource/tags/" + encodeURIComponent(tag.id), search }}
-              key={tag.id}
-              onClick={onNavigate}
-            >
-              <Tags size={14} />
-              <span>{tag.name}</span>
-              <small>
-                {db.tagRelations.filter((r) => r.tagId === tag.id).length}
-              </small>
-            </NavLink>
-          ))}
-        <button onClick={() => onManage("tags")}>{t("lib.browseTags")}</button>
+        {/* Visibility is shared separately from URL-backed selection: collapsing never resets tags.
+            可见性与 URL 选中状态独立共享：折叠不会重置标签，也不写入持久化偏好。 */}
+        <section className="rl-sidebar-tags">
+          <h3>
+            <button type="button" className="rl-tags-trigger" aria-expanded={tagsExpanded}
+              aria-controls={tagsContentId} onClick={() => onTagsExpandedChange(!tagsExpanded)}>
+              <ChevronRight size={14} aria-hidden="true" />
+              <span>{t("lib.tags")}</span>
+              {selectedTags.length > 0 && <small>{selectedTags.length}</small>}
+            </button>
+          </h3>
+          <div id={tagsContentId} className="rl-tags-expansion" data-expanded={tagsExpanded}
+            inert={!tagsExpanded} aria-hidden={!tagsExpanded}>
+            <div className="rl-tags-clip">
+              <div className="rl-tag-options">
+                {db.tags.slice().sort((a, b) =>
+                  db.tagRelations.filter((r) => r.tagId === b.id).length -
+                  db.tagRelations.filter((r) => r.tagId === a.id).length,
+                ).map((tag) => (
+                  <label className="rl-tag-option" key={tag.id}>
+                    <input type="checkbox" checked={selectedTags.includes(tag.id)}
+                      onChange={(event) => onTagsChange(event.target.checked
+                        ? [...selectedTags, tag.id] : selectedTags.filter((id) => id !== tag.id))} />
+                    <span>{tag.name}</span>
+                    <small>{db.tagRelations.filter((r) => r.tagId === tag.id).length}</small>
+                  </label>
+                ))}
+                {selectedTags.filter((id) => !db.tags.some((tag) => tag.id === id)).map((id) => (
+                  <label className="rl-tag-option" key={id}>
+                    <input type="checkbox" checked onChange={() => onTagsChange(selectedTags.filter((tag) => tag !== id))} />
+                    <span>{id}</span>
+                  </label>
+                ))}
+              </div>
+              <label className="rl-tag-mode">{t("lib.tagMode")}
+                <select value={tagMode} onChange={(event) => onTagModeChange(event.target.value)}>
+                  <option value="and">{t("lib.and")}</option>
+                  <option value="or">{t("lib.or")}</option>
+                </select>
+              </label>
+              <button onClick={() => onManage("tags")}>{t("lib.browseTags")}</button>
+            </div>
+          </div>
+        </section>
         <h3>{t("lib.management")}</h3>
         <NavLink to={{ pathname: "/resource/manage", search }} onClick={onNavigate}>
           <Settings size={16} />

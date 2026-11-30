@@ -377,7 +377,7 @@ test("resource tree disclosures preserve nested state and keep filtering indepen
       createElement(
         MemoryRouter,
         { key: "tree-regression" },
-        createElement(ResourceSidebar, { db, onManage() {} }),
+        createElement(ResourceSidebar, { db, onManage() {}, selectedTags: [], tagsExpanded: false, onTagsExpandedChange() {}, onTagsChange() {}, tagMode: "and", onTagModeChange() {} }),
       ),
     ),
   );
@@ -472,7 +472,7 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
 test("auxiliary filters stay independent of directory navigation, search and sort", async () => {
   await mount("/resource/spaces/general/fonts?q=font&type=font&sort=za");
   const panel = document.querySelector(".rl-filters");
-  assert.equal(panel.querySelectorAll("select").length, 6);
+  assert.equal(panel.querySelectorAll("select").length, 4);
   assert.equal(panel.querySelector("summary").textContent, "Filters (1)");
   assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Sort"), false);
   await click(button("Reset Filters", panel));
@@ -501,4 +501,59 @@ test("directory selection retains filters and empty results offer scoped recover
   await click(all);
   assert.equal(document.querySelector('.rl-filters select').value, "article");
   assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters (1)");
+});
+
+// Disclosure state is transient and shared; tag state belongs to the URL and composes with scope.
+// 展开状态临时共享；标签条件由 URL 管理，并与目录及其他属性组合。
+test("sidebar tags collapse independently, preserve multi-selection and reset without changing scope", async () => {
+  const db = repository.getLibrary();
+  const first = db.tags[0];
+  const second = db.tags[1];
+  await mount(`/resource/spaces/general/fonts?q=font&type=font&sort=za&tags=${first.id}`);
+  const trigger = () => document.querySelector(".rl-sidebar .rl-tags-trigger");
+  assert.equal(trigger().getAttribute("aria-expanded"), "false");
+  assert.equal(trigger().querySelector("small").textContent, "1");
+  assert.equal(document.querySelectorAll(".rl-filters select").length, 4);
+  assert.equal(document.querySelector(".rl-filters select[multiple]"), null);
+  assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters (1)");
+  await click(trigger());
+  const content = document.getElementById(trigger().getAttribute("aria-controls"));
+  assert.equal(content.getAttribute("aria-hidden"), "false");
+  assert.equal(content.querySelectorAll(".rl-tag-option").length, db.tags.length);
+  const firstInput = [...content.querySelectorAll(".rl-tag-option")].find((label) => label.textContent.includes(first.name)).querySelector("input");
+  assert.equal(firstInput.checked, true);
+  const secondInput = [...content.querySelectorAll(".rl-tag-option")].find((label) => label.textContent.includes(second.name)).querySelector("input");
+  await click(secondInput);
+  assert.equal(trigger().querySelector("small").textContent, "2");
+  const mode = content.querySelector("select");
+  await act(async () => { mode.value = "or"; mode.dispatchEvent(new dom.window.Event("change", { bubbles: true })); });
+  await click(trigger());
+  assert.equal(content.hasAttribute("inert"), true);
+  assert.equal(document.querySelectorAll(".rl-active-filters button").length, 4);
+  assert.equal(document.querySelector(".rl-drawer .rl-tags-trigger").getAttribute("aria-expanded"), "false");
+  await click(trigger());
+  assert.equal(document.querySelector(".rl-drawer .rl-tags-trigger").getAttribute("aria-expanded"), "true");
+  await click(button("Reset Filters", document.querySelector(".rl-filters")));
+  assert.equal(trigger().querySelector("small"), null);
+  assert.equal(trigger().getAttribute("aria-expanded"), "true");
+  assert.equal(document.querySelector("h1").textContent, "Fonts");
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  await mount(`/resource?tags=${first.id}`);
+  assert.equal(trigger().getAttribute("aria-expanded"), "false");
+  assert.equal(trigger().querySelector("small").textContent, "1");
+  assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters");
+});
+
+test("legacy tag routes remain selectable and clearable through the sidebar", async () => {
+  const tag = repository.getLibrary().tags[0];
+  await mount(`/resource/tags/${tag.id}?q=font&sort=za`);
+  const trigger = document.querySelector(".rl-sidebar .rl-tags-trigger");
+  assert.equal(trigger.querySelector("small").textContent, "1");
+  await click(trigger);
+  const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+  await click(panel.querySelector("input:checked"));
+  assert.equal(document.querySelector(".rl-sidebar .rl-tags-trigger small"), null);
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
 });
