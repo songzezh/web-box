@@ -1,6 +1,14 @@
+/**
+ * @file Compile-time i18next augmentation derived from the bundled English resource shape.
+ *
+ * 根据内置英文资源结构扩展 i18next 编译期类型。
+ */
 import 'i18next'
 import type { resources } from './index'
 /**
+ * Augment i18next types with English namespace/key shapes; this declaration emits no
+ * runtime code.
+ *
  * 扩展 i18next 的 TypeScript 类型，以英文资源约束 namespace 和翻译键；不产生运行时代码。
  */
 declare module 'i18next' {

@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Registry counts, unique IDs/paths, category relations and
+ * allowed external URL protocols/credentials. Test names specify individual expected
+ * behaviors.
+ *
+ * 回归覆盖：注册表数量、唯一 ID 与路径、分类关系及外部 URL 的协议与凭据限制。 各测试名称说明具体预期行为。
+ */
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

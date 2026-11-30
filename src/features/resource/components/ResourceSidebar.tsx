@@ -1,3 +1,9 @@
+/**
+ * @file Render resource-system views, localized space/category trees, collections and
+ * popular tags; expansion preferences persist independently of navigation.
+ *
+ * 渲染资源系统视图、本地化空间分类树、集合和常用标签；展开偏好独立于导航持久化。
+ */
 import { usePreference } from "../usePreference";
 import { NavLink } from "react-router-dom";
 import {
@@ -15,6 +21,13 @@ import {
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, LocalizedText } from "../types";
 import { filterResources } from "../domain";
+/**
+ * Render links/counts from db and persistent expansion state. onNavigate optionally lets
+ * the parent close the drawer; onManage opens the requested organization dialog. Counts
+ * include category descendants.
+ *
+ * 根据 db 和持久化展开状态渲染链接及计数。可选 onNavigate 供父级关闭抽屉，onManage 打开指定管理对话框；分类计数包含后代。
+ */
 export function ResourceSidebar({
   db,
   onNavigate,
@@ -37,6 +50,11 @@ export function ResourceSidebar({
         ? expanded.filter((x) => x !== id)
         : [...expanded, id],
     );
+  /*
+   * Recurse within one space in sibling order; expansion hides children and counts include
+   * the complete category subtree.
+   * 在单个空间内按同级顺序递归；展开状态决定子级显示，计数包含完整分类子树。
+   */
   const tree = (
     spaceId: string,
     parentId: string | null,

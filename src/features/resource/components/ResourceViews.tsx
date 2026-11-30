@@ -1,3 +1,10 @@
+/**
+ * @file Share selection/actions across list, grid and table views; native website links
+ * remain separate from local-file/font access. Repository writes report failures to the
+ * parent.
+ *
+ * 列表、网格和表格共用选择与操作；原生网站链接与本地文件及字体访问分别处理。仓库写入失败向父级报告。
+ */
 import { useEffect, useState } from "react";
 import {
   Archive,
@@ -20,6 +27,13 @@ import { Modal } from "./Modal";
 import { resources as legacyResources } from "../../../registry";
 import { fileUrl, openResource } from "../files";
 import { categoryPath } from "../presentation";
+/**
+ * Preview a font resource with editable sample text. Load a FontFace from
+ * bundled/IndexedDB bytes; cleanup releases handles already available at that time and
+ * guard against late font registration. close requests unmount.
+ *
+ * 使用可编辑示例文本预览字体资源。由内置或 IndexedDB 内容加载 FontFace，清理时释放当时已获得的字体及对象 URL，并阻止过时字体注册；close 请求卸载。
+ */
 export function FontResourcePreview({
   resource,
   close,
@@ -32,6 +46,11 @@ export function FontResourcePreview({
     "The quick brown fox jumps over the lazy dog. 你好，世界。",
   );
   const [error, setError] = useState("");
+  /*
+   * Guard late FontFace registration and release available font/object URLs during cleanup;
+   * this does not cancel pending file/font promises.
+   * 阻止过时 FontFace 注册，清理时释放已获得的字体及对象 URL；不会取消待完成的文件或字体 Promise。
+   */
   useEffect(() => {
     let disposed = false;
     let objectUrl: string | undefined;
@@ -81,6 +100,14 @@ export function FontResourcePreview({
     </Modal>
   );
 }
+/**
+ * Render supplied resources in table/grid/list form with controlled selected IDs.
+ * onSelect/edit/remove/report/onSort delegate to the parent; categoryId scopes manual
+ * ordering and sort indicates the current order. Local state owns menus/details/font
+ * previews only.
+ *
+ * 将传入资源按表格、网格或列表展示，选中 ID 受控。onSelect、edit、remove、report、onSort 委托父级，categoryId 限定手动排序范围，sort 表示当前排序。仅菜单、详情及字体预览使用本地状态。
+ */
 export function ResourceViews({
   db,
   resources,
@@ -128,6 +155,11 @@ export function ResourceViews({
         ? selected.filter((x) => x !== id)
         : [...selected, id],
     );
+  /*
+   * Record an attempted view open separately from link/file success; persistence errors are
+   * reported without changing anchor semantics.
+   * 记录视图打开尝试，不依赖链接或文件最终成功；持久化错误上报而不改变链接语义。
+   */
   const visit = (r: Resource) =>
     act(() =>
       updateLibrary((next) => {
@@ -256,6 +288,11 @@ export function ResourceViews({
       )}
     </div>
   );
+  /*
+   * Translate untouched migrated descriptions only; user edits remain literal even when a
+   * legacy source is still attached.
+   * 仅翻译未修改的迁移说明；即使仍有关联旧来源，用户编辑内容也保持原文。
+   */
   const description = (r: Resource) => {
     const legacy = legacyResources.find((item) =>
       db.sources.some(
@@ -329,6 +366,8 @@ export function ResourceViews({
       .join("; ");
   return (
     <>
+      {/* Table and list/grid share the same resource identities, actions and parent-controlled selection.
+          表格与列表网格共用资源标识、操作及父级受控选择。 */}
       {view === "table" ? (
         <div className="rl-table-scroll">
           <table>

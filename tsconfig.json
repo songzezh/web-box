@@ -1,3 +1,8 @@
+/*
+ * TypeScript accepts comments in tsconfig files. This solution references app and Vite
+ * configuration projects without adding root input files.
+ * TypeScript 允许 tsconfig 使用注释。此解决方案引用应用与 Vite 配置子项目，不添加根级输入文件。
+ */
 {
   "files": [],
   "references": [

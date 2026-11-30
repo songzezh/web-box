@@ -1,3 +1,9 @@
+/**
+ * @file Edit resource metadata and replace its association sets; local files are staged
+ * before repository commit and cleaned up on failure.
+ *
+ * 编辑资源元数据并替换其关联集合；本地文件在仓库提交前暂存，失败后清理。
+ */
 import { useState } from "react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import { Modal } from "./Modal";
@@ -6,6 +12,13 @@ import { ensureTag, now, stableId, uid } from "../domain";
 import { normalizeUrl } from "../bookmarkParser";
 import { deleteFile, storeFile, updateLibrary } from "../repository";
 import { categoryPath, resourceTypes } from "../presentation";
+/**
+ * Edit an existing resource or create one when resource is omitted. db supplies current
+ * choices/duplicate checks; close runs after success or cancel. Save replaces
+ * category/tag/collection/favorite membership and uses per-space Inbox when needed.
+ *
+ * resource 省略时新建，否则编辑已有资源。db 提供选项及重复检查，成功或取消后调用 close。保存替换分类、标签、集合及收藏归属，必要时使用各空间收件箱。
+ */
 export function ResourceEditor({
   db,
   resource,
@@ -34,6 +47,12 @@ export function ResourceEditor({
   const [file, setFile] = useState<File>();
   const label = (v: { en: string; zh?: string }) =>
     i18n.resolvedLanguage === "zh-CN" ? (v.zh ?? v.en) : v.en;
+  /*
+   * Validate title/reference/URL uniqueness, stage new file bytes, then replace
+   * metadata/relations in one repository draft. A commit failure removes staged bytes
+   * best-effort.
+   * 验证标题、引用及 URL 唯一性，暂存新文件后在单个仓库草稿中替换元数据与关系；提交失败时尽力移除暂存内容。
+   */
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -97,6 +116,11 @@ export function ResourceEditor({
         const cats = categoryIds.filter((cid) =>
           spaceIds.includes(next.categories.find((c) => c.id === cid)!.spaceId),
         );
+        /*
+         * A space is represented through category membership; create/reuse its Inbox if the user
+         * selects no category in that space.
+         * 空间通过分类归属体现；用户在已选空间内未选择分类时创建或复用收件箱。
+         */
         for (const spaceId of spaceIds)
           if (
             !cats.some(
@@ -165,7 +189,9 @@ export function ResourceEditor({
     } catch (e) {
       if (stagedFile)
         await deleteFile(stagedFile).catch(() => {
-          /* Metadata was not committed; cleanup is best-effort. */
+          /*
+           * Metadata was not committed; cleanup is best-effort. 元数据尚未提交，清理尽力执行。
+           */
         });
       setError(String(e));
     } finally {

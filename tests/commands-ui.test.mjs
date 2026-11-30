@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Mounted command-page interactions, clipboard feedback,
+ * filtering, localization and native-dialog lifecycle including delayed close events.
+ * Test names specify individual expected behaviors.
+ *
+ * 回归覆盖：挂载命令页的交互、复制反馈、筛选、本地化及包含延迟关闭事件的原生对话框生命周期。 各测试名称说明具体预期行为。
+ */
 import { before, after, test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -5,6 +12,11 @@ import { createServer } from "vite";
 import { createElement, act, StrictMode } from "react";
 import { MemoryRouter } from "react-router-dom";
 let server, dom, root, App, i18n;
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM(
     '<html><head></head><body><div id="root"></div></body></html>',
@@ -30,12 +42,20 @@ before(async () => {
     removeEventListener() {},
   });
   window.scrollTo = () => {};
-  // jsdom does not implement the browser's native dialog top layer.
+  /*
+   * jsdom does not implement the browser's native dialog top layer.
+   *
+   * jsdom 未实现浏览器原生对话框顶层机制。
+   */
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () {
     const wasOpen = this.open;
     this.open = false;
-    // Match native close(): the close event is queued, not dispatched inline.
+    /*
+     * Match native close(): the close event is queued, not dispatched inline.
+     *
+     * 模拟原生 close()：关闭事件进入队列，而非同步派发。
+     */
     if (wasOpen) queueMicrotask(() => this.dispatchEvent(new dom.window.Event("close")));
   };
   server = await createServer({
@@ -56,6 +76,11 @@ before(async () => {
     ),
   );
 });
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   await act(async () => root?.unmount());
   await server?.close();
@@ -220,7 +245,11 @@ test("persistent categories filter without a drawer or background scroll lock", 
   assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
   document.body.style.overflow = "scroll";
   await search("verify");
-  await chooseCategory(8); // OpenSSL, generated from the catalog.
+  await chooseCategory(8); /*
+ * OpenSSL, generated from the catalog.
+ *
+ * 从目录生成的 OpenSSL 数量。
+ */
   assert.equal(document.querySelector("#command-search").value, "verify");
   assert.equal(buttons[8].getAttribute("aria-pressed"), "true");
   assert.equal(buttons[0].getAttribute("aria-pressed"), "false");
@@ -297,7 +326,11 @@ test("details dialog preserves filtering, restores focus and scroll, and copies 
   assert.match(dialog.textContent, /<branch-name>/);
   assert.match(document.querySelector("#command-examples-title").textContent, /Examples/);
   assert.match(dialog.textContent, /feature\/login/);
-  assert.deepEqual(copied, []); // Details does not copy.
+  assert.deepEqual(copied, []); /*
+ * Details does not copy.
+ *
+ * 打开详情不会复制命令。
+ */
   await click(dialog.querySelector(".command-copy"));
   await click(dialog.querySelector(".command-example .command-copy"));
   assert.deepEqual(copied, ["git switch -c <branch-name>", "git switch -c feature/login"]);
@@ -348,7 +381,11 @@ test("StrictMode and delayed native close events do not dismiss an open details 
   await act(async () => dialog.dispatchEvent(new dom.window.Event("close")));
   assert.equal(document.querySelector(".command-dialog"), dialog);
   assert.equal(document.body.style.overflow, "hidden");
-  // A genuine native close must still synchronize the page selection state.
+  /*
+   * A genuine native close must still synchronize the page selection state.
+   *
+   * 真正的原生关闭事件仍需同步页面选择状态。
+   */
   await act(async () => dialog.close());
   assert.equal(document.querySelector(".command-dialog"), null);
   assert.equal(document.activeElement, trigger);

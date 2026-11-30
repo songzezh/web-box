@@ -1,4 +1,9 @@
-/** 应用启动入口：先初始化国际化，再以 StrictMode 与 HashRouter 挂载 App；hash 路由不依赖服务端路径回退。 */
+/**
+ * @file Initialize i18n before mounting App in StrictMode/HashRouter; hash routing needs
+ * no server path fallback.
+ *
+ * 应用启动入口：先初始化国际化，再以 StrictMode 与 HashRouter 挂载 App；hash 路由不依赖服务端路径回退。
+ */
 import './i18n'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

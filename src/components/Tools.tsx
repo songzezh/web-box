@@ -1,3 +1,9 @@
+/**
+ * @file Catalog-to-view adapters and a shared page layout; external links are validated
+ * before display.
+ *
+ * 目录到视图的适配组件与共享页面布局；展示外部链接前先验证地址。
+ */
 import "../i18n/index";
 import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
@@ -5,20 +11,26 @@ import { ArrowUpRight } from "lucide-react";
 import { ToolCard as ToolCardView } from "./ToolCard";
 import { getSafeResourceUrl } from "../registry";
 import type { ExternalResource, ToolDefinition } from "../registry";
-// Catalog adapter: translations stay outside the visual card.
 /**
+ * Translate ToolDefinition by stable ID before rendering the visual ToolCard.
+ *
  * 目录适配组件：把 ToolDefinition 的稳定 ID 翻译为文案，再交给纯展示 ToolCard。
  */
 export function ToolCard({ tool }: { tool: ToolDefinition }) {
   const copy = useCatalogTranslation();
-  return <ToolCardView
-    name={copy.tool(tool.id, "name")}
-    description={copy.tool(tool.id, "description")}
-    icon={tool.icon}
-    path={tool.path}
-  />;
+  return (
+    <ToolCardView
+      name={copy.tool(tool.id, "name")}
+      description={copy.tool(tool.id, "description")}
+      icon={tool.icon}
+      path={tool.path}
+    />
+  );
 }
 /**
+ * Render only validated HTTP/HTTPS resources; invalid URLs render nothing and new tabs
+ * isolate the opener.
+ *
  * 展示外部资源，先验证 http/https URL；无效地址不渲染，新窗口链接隔离 opener。
  */
 export function ResourceCard({ resource }: { resource: ExternalResource }) {
@@ -50,6 +62,9 @@ export function ResourceCard({ resource }: { resource: ExternalResource }) {
   );
 }
 /**
+ * Shared tool/information page shell; the caller supplies translated title/description
+ * and page children.
+ *
  * 工具与说明页共用的页面壳；title、description 是已翻译文案，children 是调用方提供的页面内容。
  */
 export function ToolPageLayout({

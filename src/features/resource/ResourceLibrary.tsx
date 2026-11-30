@@ -1,3 +1,10 @@
+/**
+ * @file Coordinate resource routes, URL filters, selection and dialogs against the shared
+ * repository; presentation preferences persist separately. Legacy category routes feed
+ * the same filtering pipeline.
+ *
+ * 协调共享仓库上的资源路由、URL 筛选、选择及对话框；展示偏好单独持久化。旧分类路由复用相同筛选流程。
+ */
 import { useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
@@ -35,6 +42,13 @@ import {
 import { Modal } from "./components/Modal";
 import { download } from "./exporter";
 import "./resource.css";
+/**
+ * Compose filters from route, query parameters and preferences; query overrides route
+ * defaults, except tags are combined. Selected operations target visible results; dialogs
+ * are mounted only while requested. legacyCategory adapts old registry links.
+ *
+ * 根据路由、查询参数和偏好组合筛选；除标签合并外，查询覆盖路由默认值。批量操作仅针对可见选中结果，对话框按需挂载；legacyCategory 适配旧注册表链接。
+ */
 export default function ResourceLibrary({
   legacyCategory,
 }: {
@@ -81,6 +95,11 @@ export default function ResourceLibrary({
     legacyCategory ?? (section === "spaces" ? parts[3] : undefined);
   const routeTag = section === "tags" ? parts[2] : undefined;
   const routeCollection = section === "collections" ? parts[2] : undefined;
+  /*
+   * Query parameters override route defaults; route tags are added to query tags, and
+   * recent defaults to visited sorting.
+   * 查询参数覆盖路由默认值，路由标签追加到查询标签，最近访问默认按访问时间排序。
+   */
   const filters: Filters = {
     q: params.get("q") ?? "",
     space: params.get("space") || routeSpace,
@@ -107,6 +126,11 @@ export default function ResourceLibrary({
     sort: params.get("sort") || (section === "recent" ? "visited" : sort),
   };
   const results = filterResources(db, filters);
+  /*
+   * Intersect selected IDs with current results so hidden items are excluded from bulk
+   * operations and selected export.
+   * 选中 ID 与当前结果取交集，防止隐藏条目参与批量操作及选中导出。
+   */
   const selectedVisible = selected.filter((id) =>
     results.some((r) => r.id === id),
   );
@@ -152,6 +176,11 @@ export default function ResourceLibrary({
       )) ||
     (routeTag && !db.tags.some((t) => t.id === routeTag)) ||
     (routeCollection && !db.collections.some((c) => c.id === routeCollection));
+  /*
+   * Replace query history and clear selection when one explicit filter changes; preserve
+   * unrelated parameters.
+   * 单个显式筛选变化时替换查询历史并清空选择，保留其他参数。
+   */
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
@@ -159,6 +188,11 @@ export default function ResourceLibrary({
     setParams(next, { replace: true });
     setSelected([]);
   };
+  /*
+   * Convert synchronous operation failures into visible status; success messages do not
+   * bypass repository validation.
+   * 将同步操作失败转为可见状态；成功提示不会绕过仓库验证。
+   */
   const run = (fn: () => void) => {
     try {
       fn();
@@ -167,6 +201,11 @@ export default function ResourceLibrary({
       setMessage(t("lib.operationFailed") + " " + String(e));
     }
   };
+  /*
+   * Apply visible selections to one cloned snapshot and commit once; moveCategory replaces
+   * all prior category memberships.
+   * 将可见选中项应用到单个克隆快照后一次提交；moveCategory 替换全部原分类归属。
+   */
   const bulk = (action: string) =>
     run(() => {
       const next = structuredClone(db);
@@ -312,6 +351,8 @@ export default function ResourceLibrary({
         {section === "" && !legacyCategory && (
           <p className="rl-intro">{t("lib.description")}</p>
         )}
+        {/* Storage failures retain raw export access; dismissing a message cannot clear the repository recovery requirement.
+            存储失败时保留原始数据导出入口；关闭消息不能清除仓库恢复要求。 */}
         {(error || message) && (
           <div className="rl-notice" role="status">
             {error ? t("lib.storageError") + " " + error : message}
@@ -411,6 +452,8 @@ export default function ResourceLibrary({
             {t("lib.export")}
           </button>
         </div>
+        {/* URL-backed filters support deep links; route defaults still apply when a query field is absent.
+            URL 筛选支持深链接，查询字段缺失时仍应用路由默认值。 */}
         <details className="rl-filters">
           <summary>{t("lib.filters")}</summary>
           <div className="rl-filter-grid">
@@ -690,6 +733,8 @@ export default function ResourceLibrary({
               ))}
           </div>
         )}
+        {/* Distinguish invalid routes from valid empty results while sharing the same result area.
+            在同一结果区域区分非法路由与有效空结果。 */}
         {!notFound && results.length > 0 ? (
           <ResourceViews
             db={db}
@@ -714,6 +759,8 @@ export default function ResourceLibrary({
           </div>
         )}
       </div>
+      {/* Dialogs are conditional children; closing unmounts them and triggers native-modal cleanup.
+          对话框按条件挂载；关闭会卸载并触发原生模态清理。 */}
       {editor && (
         <ResourceEditor
           db={db}

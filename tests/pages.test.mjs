@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Registry-backed routes, category/tool destinations,
+ * breadcrumbs, history and unified resource compatibility pages. Test names specify
+ * individual expected behaviors.
+ *
+ * 回归覆盖：注册表驱动路由、分类工具入口、面包屑、历史记录及统一资源兼容页面。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
@@ -16,6 +23,11 @@ let HomePage;
 let CategoryPage;
 let ToolCard;
 let registry;
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   server = await createServer({
     server: { middlewareMode: true, hmr: false },
@@ -27,6 +39,11 @@ before(async () => {
   ToolCard = (await server.ssrLoadModule("/src/components/Tools.tsx")).ToolCard;
   registry = await server.ssrLoadModule("/src/registry/index.ts");
 });
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   await server?.close();
 });

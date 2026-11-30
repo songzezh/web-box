@@ -1,4 +1,9 @@
-/* 工具卡片的圆形背景扩张与输入设备适配；减少动态效果和强制配色模式各有覆盖规则。 */
+/*
+ * Tool-card circular reveal and input-device adaptation; reduced motion/forced colors
+ * have dedicated overrides.
+ *
+ * 工具卡片的圆形背景扩张与输入设备适配；减少动态效果和强制配色模式各有覆盖规则。
+ */
 /* From Uiverse.io by Uncannypotato69 */
 .wb-tool-card {
   --wb-circle-radius: 40px;
@@ -16,7 +21,11 @@
   background: var(--cds-layer-01);
   color: var(--cds-text-primary);
   cursor: pointer;
-  /* Own outer shadow remains visible while overflow clips the expanding background. */
+  /*
+   * Own outer shadow remains visible while overflow clips the expanding background.
+   *
+   * overflow 裁剪扩张背景，同时保留卡片自身外阴影。
+   */
   box-shadow: -4px 5px 12px var(--wb-card-shadow-color);
   transition: transform 300ms ease, box-shadow 300ms ease;
 }
@@ -43,7 +52,11 @@
   transition: clip-path 500ms ease;
 }
 
-/* 150% of the normalized diagonal exceeds the full diagonal at any aspect ratio. */
+/*
+ * 150% of the normalized diagonal exceeds the full diagonal at any aspect ratio.
+ *
+ * 归一化对角线的 150% 在任意宽高比下均超过完整对角线。
+ */
 .wb-tool-card:is(:hover, :focus-visible, :active) {
   --wb-circle-radius: 150%;
   color: var(--cds-text-primary);
@@ -119,6 +132,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .wb-tool-card,
   .wb-tool-card__expansion-circle,
   .wb-tool-card__icon,
@@ -126,6 +140,7 @@
   .wb-tool-card__description {
     transition: none;
   }
+
   .wb-tool-card:hover {
     transform: none;
   }
@@ -135,6 +150,7 @@
   .wb-tool-card__expansion-circle {
     display: none;
   }
+
   .wb-tool-card .wb-tool-card__title,
   .wb-tool-card .wb-tool-card__icon,
   .wb-tool-card .wb-tool-card__description {

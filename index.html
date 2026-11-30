@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- Static Vite entry: root hosts React; BASE_URL resolves deployed assets. Runtime i18n updates the initial English metadata.
+     Vite 静态入口：root 挂载 React，BASE_URL 解析部署资源；运行时国际化更新初始英文元信息。 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Web Box is a lightweight, privacy-first collection of browser utilities and external resources." />
     <meta name="theme-color" content="#ffffff" />
+    <!-- Apply saved/system theme before React mounts to select initial CSS tokens; storage failures fall back to matchMedia. Keep the preference key aligned with useTheme.
+         React 挂载前应用保存或系统主题以选择初始 CSS 变量；存储失败时回退 matchMedia，偏好键须与 useTheme 一致。 -->
     <script>try{var t=localStorage.getItem("web-box-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
     <title>Web Box — Simple. Local. Private.</title>
   </head>

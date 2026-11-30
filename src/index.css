@@ -1,5 +1,15 @@
-/* 全局基础样式与主题变量；useTheme 更新根元素 data-theme，组件统一消费 --cds-* 变量。 */
+/*
+ * Global foundations/theme tokens; useTheme updates root data-theme and components
+ * consume shared --cds-* variables.
+ *
+ * 全局基础样式与主题变量；useTheme 更新根元素 data-theme，组件统一消费 --cds-* 变量。
+ */
 @import "tailwindcss";
+/*
+ * Bundled Light/Regular fonts use swap so text remains available during loading; keep OFL
+ * attribution with assets.
+ * 内置 Light/Regular 字体使用 swap 保证加载期间文本可用；字体资源须保留 OFL 署名。
+ */
 @font-face{
   font-family:"IBM Plex Sans";
   src:url("/fonts/IBMPlexSans-Light.woff2") format("woff2");
@@ -12,6 +22,11 @@
   font-weight:400;
   font-display:swap
 }
+/*
+ * Light-theme semantic tokens follow the IBM/Carbon reference; header colors remain
+ * separately defined.
+ * 浅色主题语义变量遵循 IBM/Carbon 参考，页头颜色单独定义。
+ */
 :root{
   --app-header-height:48px;
   --cds-background:#fff;
@@ -31,6 +46,11 @@
   --cds-header-active:#525252;
   color-scheme:light
 }
+/*
+ * Override shared semantic roles rather than per-component colors; color-scheme also
+ * informs native controls.
+ * 覆盖共享语义角色而非逐组件配色；color-scheme 同时告知原生控件配色。
+ */
 :root[data-theme=dark]{
   --cds-background:#161616;
   --cds-layer-01:#262626;
@@ -98,6 +118,11 @@ strong{
   margin-inline:auto;
   padding-inline:32px
 }
+/*
+ * Hide visual content while retaining it for assistive technology; do not replace with
+ * display:none.
+ * 视觉隐藏但保留辅助技术访问，不能替换成 display:none。
+ */
 .sr-only{
   position:absolute;
   width:1px;

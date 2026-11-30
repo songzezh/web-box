@@ -1,21 +1,31 @@
+# Build and publish the static Vite app to GitHub Pages; permissions and job dependencies are part of the deployment contract.
+# 构建 Vite 静态应用并发布到 GitHub Pages；权限及任务依赖属于部署契约。
 name: Deploy Web Box
 
+# Deploy main pushes or manually dispatched runs; there is no pull-request trigger here.
+# main 推送或手动调度时部署；此处没有拉取请求触发条件。
 on:
   push:
     branches:
       - main
   workflow_dispatch:
 
+# Allow source checkout, Pages publishing and deployment identity tokens.
+# 允许检出源码、发布 Pages 及获取部署身份令牌。
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Share one Pages deployment group and cancel superseded in-progress runs.
+# 共用一个 Pages 部署组并取消被后续运行替代的进行中任务。
 concurrency:
   group: github-pages
   cancel-in-progress: true
 
 jobs:
+  # Install locked dependencies on Node 22, build with /web-box/ base, then upload dist for the dependent deploy job.
+  # 在 Node 22 安装锁定依赖，按 /web-box/ 基础路径构建，再上传 dist 供依赖的部署任务使用。
   build:
     runs-on: ubuntu-latest
 
@@ -43,6 +53,8 @@ jobs:
         with:
           path: ./dist
 
+  # Wait for the uploaded build artifact; publish it to the github-pages environment and expose the resulting URL.
+  # 等待构建产物上传完成，发布至 github-pages 环境并输出最终地址。
   deploy:
     environment:
       name: github-pages

@@ -1,10 +1,37 @@
+/**
+ * @file Resource transformations shared by UI/imports: URL identity, folder membership,
+ * tag normalization, filters and ordering. Except importBookmarks, mutation helpers
+ * operate on a caller-provided draft; persistence belongs to repository.ts.
+ *
+ * UI 与导入共用的资源转换：URL 标识、文件夹归属、标签规范化、筛选及排序。除 importBookmarks 外，变更辅助函数操作调用方草稿；持久化由 repository.ts 负责。
+ */
 import { localizedName, normalizeUrl } from "./bookmarkParser.ts";
 import type { Library, ParsedBookmarks, Resource, Tag } from "./types.ts";
+/**
+ * Create a random entity/file ID using browser crypto; requires randomUUID support.
+ *
+ * 通过浏览器 crypto 创建随机实体或文件 ID，需要 randomUUID 支持。
+ */
 export const uid = () => crypto.randomUUID();
+/**
+ * Return the current UTC time in ISO format for persisted timestamps.
+ *
+ * 返回用于持久化时间戳的当前 UTC ISO 时间。
+ */
 export const now = () => new Date().toISOString();
-/** Stable URL/path IDs encode the full identity rather than a collision-prone short hash. */
+/**
+ * Stable URL/path IDs encode the full identity rather than a collision-prone short hash.
+ *
+ * URL 与路径的稳定 ID 编码完整标识，避免使用易碰撞的短哈希。
+ */
 export const stableId = (prefix: string, value: string) =>
   prefix + encodeURIComponent(value);
+/**
+ * Collect a category and all descendants by repeated expansion. The starting ID remains
+ * in the set even if absent; the fixed-point loop terminates once no IDs are added.
+ *
+ * 通过反复扩展收集分类及全部后代。即使起始 ID 不存在也保留它，集合不再增长时结束循环。
+ */
 export function descendants(db: Library, id: string): Set<string> {
   const found = new Set([id]);
   let size = 0;
@@ -16,6 +43,21 @@ export function descendants(db: Library, id: string): Set<string> {
   }
   return found;
 }
+/**
+ * Clone the input library and merge normalized URLs globally across spaces. Reuse
+ * matching sibling folders, optionally strip a recognized single root, preserve
+ * provenance, and attach category relations; skip ignores all associations for duplicate
+ * URLs.
+ * @param input - Snapshot to clone; never mutated. / 要克隆的快照，不会修改。
+ * @param parsed - Parsed folders/bookmarks and source counts. / 解析后的文件夹、书签与来源计数。
+ * @param spaceId - Existing destination space. / 已存在的目标空间。
+ * @param file - Provenance filename, not a filesystem read target. / 来源文件名，不用于读取文件。
+ * @param strategy - Merge associations or skip duplicate URLs. / 合并关联或跳过重复 URL。
+ * @returns A draft library and import counts; persistence is separate. / 草稿资源库与导入计数，持久化另行处理。
+ * @throws Error if the destination space is unknown. / 目标空间未知时抛出 Error。
+ *
+ * 克隆输入资源库，在所有空间中按规范化 URL 合并实体。复用同级同名文件夹，可移除已识别的单个根目录，保留来源并关联分类；skip 策略跳过重复 URL 的所有关联处理。
+ */
 export function importBookmarks(
   input: Library,
   parsed: ParsedBookmarks,
@@ -147,6 +189,12 @@ export function importBookmarks(
   }
   return { db, summary };
 }
+/**
+ * Mutate a draft to remove resources and their memberships, provenance and resource
+ * favorites; binary cleanup occurs only after repository commit.
+ *
+ * 从草稿删除资源及其归属、来源和资源收藏；二进制清理仅在仓库提交后进行。
+ */
 export function removeResources(db: Library, ids: string[]) {
   const set = new Set(ids);
   db.resources = db.resources.filter((r) => !set.has(r.id));
@@ -162,6 +210,12 @@ export function removeResources(db: Library, ids: string[]) {
     (f) => f.entityType !== "resource" || !set.has(f.entityId),
   );
 }
+/**
+ * Remove the selected category subtree and its relations in place; retain resources even
+ * when they become uncategorized.
+ *
+ * 原地删除分类子树及关联；即使资源不再归属任何分类也保留实体。
+ */
 export function removeCategory(db: Library, id: string) {
   const ids = descendants(db, id);
   db.categories = db.categories.filter((c) => !ids.has(c.id));
@@ -169,12 +223,23 @@ export function removeCategory(db: Library, id: string) {
     (r) => !ids.has(r.categoryId),
   );
 }
+/**
+ * Remove collection metadata and memberships from a draft while retaining resource entities.
+ *
+ * 从草稿删除集合元数据及归属关系，保留资源实体。
+ */
 export function removeCollection(db: Library, id: string) {
   db.collections = db.collections.filter((c) => c.id !== id);
   db.collectionRelations = db.collectionRelations.filter(
     (r) => r.collectionId !== id,
   );
 }
+/**
+ * Trim/collapse whitespace and reuse case-insensitive tag identity. Mutate the draft only
+ * when creating a tag; empty names throw Error.
+ *
+ * 去除首尾并合并连续空白，按不区分大小写的标识复用标签。仅新建标签时修改草稿，空名称抛出 Error。
+ */
 export function ensureTag(db: Library, name: string): Tag {
   name = name.trim().replace(/\s+/g, " ");
   if (!name) throw new Error("Empty tag");
@@ -186,6 +251,12 @@ export function ensureTag(db: Library, name: string): Tag {
   }
   return tag;
 }
+/**
+ * Redirect source-tag memberships to an existing target and deduplicate resource/tag
+ * pairs; same IDs or missing targets are no-ops.
+ *
+ * 将源标签关联转向已存在目标并对资源标签对去重；相同 ID 或目标不存在时不处理。
+ */
 export function mergeTags(db: Library, from: string, into: string) {
   if (from === into || !db.tags.some((t) => t.id === into)) return;
   db.tagRelations.forEach((r) => {
@@ -199,20 +270,82 @@ export function mergeTags(db: Library, from: string, into: string) {
   );
   db.tags = db.tags.filter((t) => t.id !== from);
 }
+/**
+ * Optional resource-query constraints; route/query state supplies strings, tags default
+ * to AND unless tagMode is or, and unknown sort values use title order.
+ *
+ * 可选资源查询约束；路由及查询状态提供字符串，标签默认 AND，仅 tagMode 为 or 时取 OR，未知排序值按标题排序。
+ */
 export interface Filters {
+  /**
+   * Trimmed case-insensitive substring query across resource/organization labels.
+   * 针对资源与组织名称去除首尾空白后进行不区分大小写的子串查询。
+   */
   q?: string;
+  /**
+   * Limit to resources associated with any category in this space.
+   * 限定为与此空间任一分类有关联的资源。
+   */
   space?: string;
+  /**
+   * Include this category and all descendants.
+   * 包含此分类及其所有后代。
+   */
   category?: string;
+  /**
+   * Required tag IDs, interpreted using tagMode.
+   * 根据 tagMode 解释的所需标签 ID。
+   */
   tags?: string[];
+  /**
+   * Only or means any tag; every other value requires all selected tags.
+   * 仅 or 表示任一标签，其他值要求全部选中标签。
+   */
   tagMode?: string;
+  /**
+   * Require membership of this collection.
+   * 要求归属此集合。
+   */
   collection?: string;
+  /**
+   * Exact resource-kind match; empty values do not restrict it.
+   * 精确匹配资源种类，空值不限制。
+   */
   type?: string;
+  /**
+   * Exact workflow-state match independent of favorites.
+   * 独立于收藏的精确工作流状态匹配。
+   */
   status?: string;
+  /**
+   * Require at least one provenance record with this sourceType.
+   * 要求至少一条来源记录具有此 sourceType。
+   */
   source?: string;
+  /**
+   * When true, require a resource favorite reference.
+   * 为 true 时要求具有资源收藏引用。
+   */
   favorite?: boolean;
+  /**
+   * When true, require lastVisitedAt; no date cutoff is applied.
+   * 为 true 时要求具有 lastVisitedAt，不设日期截止范围。
+   */
   recent?: boolean;
+  /**
+   * Select title/date/count/manual order; unknown values default to ascending title.
+   * 选择标题、日期、次数或手动顺序，未知值默认按标题升序。
+   */
   sort?: string;
 }
+/**
+ * Intersect space/category-subtree/type/status/source/favorite/recent/collection/tag
+ * filters, then apply one substring query across resource and related labels. Return a
+ * newly sorted array without mutating the library; recent means any recorded visit, not a
+ * time window.
+ *
+ * 对空间、分类子树、类型、状态、来源、收藏、访问、集合及标签取交集，再对资源和关联名称进行一次子串搜索。返回新排序数组，不修改资源库；recent 指存在访问记录，并非时间窗口。
+ */
 export function filterResources(db: Library, f: Filters): Resource[] {
   const cats = f.category ? descendants(db, f.category) : undefined;
   const results = db.resources.filter((r) => {
@@ -306,7 +439,11 @@ export function filterResources(db: Library, f: Filters): Resource[] {
     }
   });
 }
-/** Reorder in the selected category subtree without changing another category's order. */
+/**
+ * Reorder in the selected category subtree without changing another category's order.
+ *
+ * 仅调整所选分类子树的顺序，不改变其他分类顺序。
+ */
 export function reorderResource(
   db: Library,
   id: string,

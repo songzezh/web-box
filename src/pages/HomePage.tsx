@@ -1,3 +1,8 @@
+/**
+ * @file Registry-driven landing directory and availability statistics.
+ *
+ * 注册表驱动的首页目录及可用数量统计。
+ */
 import '../i18n/index'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -6,6 +11,9 @@ import { categories, getCategoryPath, statistics } from '../registry'
 import { CategoryCard } from '../components/CategoryCard'
 
 /**
+ * Home directory: registry totals, internal categories and external-resource entry;
+ * planned/available counts remain distinct.
+ *
  * 首页目录：展示 registry 汇总、内部分类卡片与外部资源入口；规划数与已可用数分别统计。
  */
 export default function HomePage() {
@@ -25,6 +33,8 @@ export default function HomePage() {
           <p className="privacy-note"><ShieldCheck size={20} aria-hidden="true" />{t('common:privacyNote')}</p>
         </div>
       </section>
+      {/* Registry categories link to internal tool lists; availability statistics stay separate from planned counts.
+          注册表分类链接至内部工具列表，可用统计与规划数量分开。 */}
       <section className="page-grid category-directory" aria-labelledby="categories-title">
         <div className="directory-intro">
           <div><p className="eyebrow">{t('common:browseCategory')}</p><h2 id="categories-title">{t('common:directoryTitle')}</h2></div>

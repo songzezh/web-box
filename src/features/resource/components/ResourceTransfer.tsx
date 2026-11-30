@@ -1,3 +1,10 @@
+/**
+ * @file Preview bookmark imports or confirmed backup replacement; export
+ * all/current/favorite/selected resources through local downloads. JSON preserves file
+ * bytes; HTML/CSV do not.
+ *
+ * 预览书签导入或确认后的备份替换；通过本地下载导出全部、当前、收藏或选中资源。JSON 保留文件内容，HTML/CSV 不保留。
+ */
 import { useRef, useState } from "react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, ParsedBookmarks, Resource } from "../types";
@@ -8,6 +15,13 @@ import { createBackup, parseBackup, restoreBackup } from "../backup";
 import type { Backup } from "../backup";
 import { download, exportCsv, exportHtml, subsetLibrary } from "../exporter";
 import { Modal } from "./Modal";
+/**
+ * Preview imports against the supplied snapshot; no write occurs until confirmation. HTML
+ * merges/skips duplicates, while JSON restore replaces metadata after explicit
+ * confirmation and stages binary files. close cancels/unmounts.
+ *
+ * 基于传入快照预览导入，确认前不写入。HTML 合并或跳过重复项，JSON 恢复须显式确认，先暂存二进制文件再替换元数据；close 取消并卸载。
+ */
 export function ResourceImportDialog({
   db,
   close,
@@ -26,6 +40,11 @@ export function ResourceImportDialog({
   const [restore, setRestore] = useState(false);
   const [busy, setBusy] = useState(false);
   const readSequence = useRef(0);
+  /*
+   * Increment the read sequence before awaiting file text so a late result from a
+   * previously selected file cannot replace the current preview.
+   * 等待文件文本前递增读取序号，防止先前所选文件的迟到结果覆盖当前预览。
+   */
   async function select(file: File) {
     const sequence = ++readSequence.current;
     setError("");
@@ -56,6 +75,11 @@ export function ResourceImportDialog({
         setError(t("lib.invalidImport") + " " + String(e));
     }
   }
+  /*
+   * Derive a cloned draft for preview only; the confirmation handler is the persistence
+   * boundary.
+   * 仅派生克隆草稿用于预览，确认处理器才是持久化边界。
+   */
   const preview = parsed
     ? importBookmarks(db, parsed, space, file, strategy)
     : undefined;
@@ -187,6 +211,13 @@ export function ResourceImportDialog({
     </Modal>
   );
 }
+/**
+ * Export all/current/favorite/selected resources from db; current and selected come from
+ * the parent view. JSON includes referenced bytes, while HTML/CSV omit library-only
+ * details; errors remain in the dialog.
+ *
+ * 从 db 导出全部、当前、收藏或选中资源，current 与 selected 来自父级视图。JSON 包含引用文件内容，HTML/CSV 省略资源库专有信息；错误保留在对话框内。
+ */
 export function ResourceExportDialog({
   db,
   current,

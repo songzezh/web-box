@@ -1,6 +1,17 @@
+/**
+ * @file Convert ordered bookmark data between canonical trees, flat parser records and
+ * transient Netscape HTML; preserve source metadata without retaining external HTML
+ * files.
+ *
+ * 在规范树、解析器扁平记录和临时 Netscape HTML 之间转换有序书签数据；保留来源元数据但不保存外部 HTML 文件。
+ */
 import { normalizeUrl } from '../../src/features/resource/bookmarkParser.ts';
 
-/** Canonical, ordered folder/bookmark tree. Original HTML is not retained. */
+/**
+ * Canonical, ordered folder/bookmark tree. Original HTML is not retained.
+ *
+ * 规范化有序文件夹与书签树，不保留原始 HTML。
+ */
 export function sourceFromParsed(spaceId, file, parsed) {
   const source = { spaceId, file, children: [] };
   const folders = new Map([[JSON.stringify([]), source]]);
@@ -20,6 +31,13 @@ export function sourceFromParsed(spaceId, file, parsed) {
   return source;
 }
 
+/**
+ * Validate canonical nodes, dates and safe URLs while flattening folder paths in
+ * traversal order. Reject malformed children and depths beyond 100; output matches the
+ * parser contract.
+ *
+ * 按遍历顺序展开文件夹路径，同时验证规范节点、日期及安全 URL。拒绝非法子节点及超过 100 的深度，输出符合解析器契约。
+ */
 export function flattenSource(source) {
   const result = { folders: [], bookmarks: [], invalid: 0, total: 0 };
   const validDate = value => value === undefined || typeof value === 'string' && Number.isFinite(Date.parse(value));
@@ -43,7 +61,11 @@ export function flattenSource(source) {
   return result;
 }
 
-/** Generate transient Netscape markup so the full parser remains tested. */
+/**
+ * Generate transient Netscape markup so the full parser remains tested.
+ *
+ * 生成临时 Netscape 标记，以持续验证完整解析器。
+ */
 export function renderSourceHtml(source) {
   flattenSource(source);
   const escape = value => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);

@@ -1,15 +1,27 @@
+/*
+ * Browser TypeScript project: strict checking and React JSX transformation; Vite performs
+ * emission, while tsc stores incremental metadata under node_modules/.tmp.
+ * 浏览器 TypeScript 项目：严格检查及 React JSX 转换；Vite 负责输出，tsc 将增量元数据写入 node_modules/.tmp。
+ */
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
+    /*
+     * Include Vite client environment/asset declarations; browser globals come from DOM lib.
+     * 包含 Vite 客户端环境及资源声明；浏览器全局对象由 DOM lib 提供。
+     */
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     "strict": true,
 
-    /* Bundler mode */
+    /*
+     * Module resolution and imports are checked without emitting application/config code.
+     * 检查模块解析及导入，不输出应用或配置代码。
+     */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -17,11 +29,19 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
+    /*
+     * Reject unused bindings and switch fallthrough during type checking.
+     * 类型检查时拒绝未使用绑定及 switch 意外贯穿。
+     */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
+    /*
+     * Keep the @ source alias aligned with vite.config.ts; this is type resolution, not a
+     * runtime rewrite.
+     * @ 源代码别名须与 vite.config.ts 一致；此处仅影响类型解析，不改写运行时路径。
+     */
     "paths": {
       "@/*": ["./src/*"]
     }

@@ -1,6 +1,16 @@
-/** Vim / Vi 静态速查数据：名称随语言选择，主分类、关联分类、模式与兼容性由快捷键页面联合筛选。 */
+/**
+ * @file Static Vim/Vi reference data; select localized names and combine primary/related
+ * categories, mode and compatibility filters.
+ *
+ * Vim / Vi 静态速查数据：名称随语言选择，主分类、关联分类、模式与兼容性由快捷键页面联合筛选。
+ */
 import type { Shortcut } from './shortcut-model'
 
+/**
+ * Maintained display catalog; preserve stable IDs and key spelling/case because parsing
+ * and expansion depend on them. Add localized names, modes and compatibility together.
+ * 人工维护的展示目录；解析与展开依赖稳定 ID 及按键拼写大小写，应同时补齐本地化名称、模式与兼容性。
+ */
 export const vimShortcuts: Shortcut[] = [
   {
     "id": "vim-1",

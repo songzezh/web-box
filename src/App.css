@@ -1,4 +1,9 @@
-/* 全站页面壳与响应式布局；Header 使用共享高度变量，导航、目录和页脚在媒体查询中调整。 */
+/*
+ * Site shell/responsive layout; header uses a shared height token and media queries adapt
+ * navigation/directories/footer.
+ *
+ * 全站页面壳与响应式布局；Header 使用共享高度变量，导航、目录和页脚在媒体查询中调整。
+ */
 .theme-toggle{
   display:grid;
   place-items:center;
@@ -19,6 +24,11 @@
 .theme-toggle:active{
   background:var(--cds-header-active)
 }
+/*
+ * Sticky header uses layer 20; the focused skip link uses layer 30 so it remains above
+ * navigation.
+ * 粘性页头使用层级 20，聚焦跳转链接使用 30，保证位于导航之上。
+ */
 .header{
   position:sticky;
   top:0;
@@ -367,6 +377,10 @@ footer{
     grid-template-columns:repeat(3,minmax(0,1fr))
   }
 }
+/*
+ * Below the 1056px desktop threshold, hide desktop navigation and expose the mobile trigger.
+ * 低于 1056px 桌面阈值时隐藏桌面导航并显示移动触发按钮。
+ */
 @media(max-width:1055px){
   .desktop-nav{
     display:none
@@ -414,6 +428,11 @@ footer{
   .footer-inner nav{margin:0;gap:24px}
   .resource-card{min-height:224px}
 }
+/*
+ * Honor reduced-motion preferences across descendants and pseudo-elements without
+ * changing normal layout.
+ * 在后代及伪元素中遵循减少动态效果偏好，不改变常规布局。
+ */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     scroll-behavior:auto!important;

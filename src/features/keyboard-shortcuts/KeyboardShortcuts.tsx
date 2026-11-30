@@ -1,3 +1,8 @@
+/**
+ * @file Application-specific shortcut reference with filters and exclusive inline details.
+ *
+ * 具有筛选和单项内联详情的应用快捷键参考。
+ */
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToolPageLayout } from '../../components/Tools'
@@ -14,6 +19,10 @@ const combinations = [
   { id: 'paste', key: 'v' }, { id: 'undo', key: 'z' },
 ] as const
 /**
+ * Switch general chords/Vim data using local platform/filter/single-expansion state.
+ * Platform changes only general Ctrl/Cmd; Vim uses ANSI mappings without physical
+ * keyboard listeners.
+ *
  * 快捷键工具：在通用组合键与 Vim 数据间切换，以本地 State 保存平台、筛选条件和唯一展开项。
  * 平台只改变通用组合键的 Ctrl/Cmd；Vim 按键映射始终采用 ANSI 规则，不监听真实键盘输入。
  */
@@ -27,8 +36,17 @@ export default function KeyboardShortcuts() {
   const [compatibility, setCompatibility] = useState('')
   const [query, setQuery] = useState('')
   const language = i18n.resolvedLanguage === 'zh-CN' ? 'zh-CN' : 'en'
-  // 四组条件取交集；分类同时匹配主分类和关联分类，模式同时匹配适用模式与切换目标模式。
-  // 切换应用、平台或筛选条件时清除展开项；筛选 State 本身不会因切换应用而重置。
+  /*
+   * Intersect four filter groups; categories include related categories and modes include
+   * target mode.
+   *
+   * 四组条件取交集；分类同时匹配主分类和关联分类，模式同时匹配适用模式与切换目标模式。
+   */
+  /*
+   * Clear expansion when app/platform/filters change; app changes retain filter state.
+   *
+   * 切换应用、平台或筛选条件时清除展开项；筛选 State 本身不会因切换应用而重置。
+   */
   const visible = vimShortcuts.filter(item => (!category || item.category === category || item.relatedCategories?.some(value => value === category)) && (!mode || item.modes.includes(mode as typeof modes[number]) || item.targetMode === mode) && (!compatibility || item.compatibility === compatibility) && matchesShortcut(item, query))
   return <ToolPageLayout title={t('keyboard-shortcuts.name')} description={t('keyboard-shortcuts.description')}>
     <div className="shortcuts-layout">
@@ -38,6 +56,8 @@ export default function KeyboardShortcuts() {
     <div className="shortcuts-controls">
       <label>{t('keyboard.platform')} <select value={platform} onChange={event => { setPlatform(event.target.value as 'windows' | 'mac'); setExpandedId(null) }}><option value="windows">Windows / Linux</option><option value="mac">macOS</option></select></label>
     </div>
+    {/* Vim-only controls retain their filter state when switching applications; general chords use platform selection only.
+        切换应用时保留 Vim 专属筛选状态；通用组合键仅使用平台选择。 */}
     {app === 'vim' && <>
       <div className="shortcuts-controls shortcuts-filters">
         <label>{t('shortcuts.search')}<input type="search" value={query} onChange={event => { setQuery(event.target.value); setExpandedId(null) }} /></label>

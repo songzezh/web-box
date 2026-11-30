@@ -1,3 +1,10 @@
+/**
+ * @file Resource Library layout, data views, forms and native dialogs reuse Carbon
+ * semantic tokens. Desktop navigation is sticky; responsive rules switch to a modal
+ * drawer and narrower grids.
+ *
+ * 资源库布局、数据视图、表单及原生对话框复用 Carbon 语义变量。桌面导航采用粘性定位，响应式规则切换到模态抽屉及窄屏网格。
+ */
 .rl-layout {
     display: grid;
     grid-template-columns: 256px minmax(0, 1fr);
@@ -79,6 +86,10 @@
     background: var(--cds-link-hover)
 }
 
+/*
+ * Offset sticky navigation by the shared header height and scroll long trees independently.
+ * 按共享页头高度偏移粘性导航，长分类树独立滚动。
+ */
 .rl-sidebar {
     position: sticky;
     top: var(--app-header-height);
@@ -444,6 +455,10 @@
     justify-content: flex-start
 }
 
+/*
+ * Keep wide tabular data horizontally scrollable inside the content column.
+ * 在内容列内部横向滚动宽表格数据。
+ */
 .rl-table-scroll {
     overflow: auto
 }
@@ -535,6 +550,11 @@
     overflow-wrap: anywhere
 }
 
+/*
+ * Native modal dialogs enter the browser top layer; backdrop styling applies to both
+ * editors and the mobile drawer.
+ * 原生模态对话框进入浏览器顶层，背景样式同时用于编辑器及移动抽屉。
+ */
 .rl-modal {
     border: 0;
     padding: 0;
@@ -680,6 +700,10 @@
     color: var(--cds-text-primary)
 }
 
+/*
+ * Reduce dense result layouts at the intermediate width while retaining resource actions.
+ * 在中等宽度缩减密集结果布局，同时保留资源操作。
+ */
 @media(max-width:1055px) {
     .rl-layout {
         grid-template-columns: 240px minmax(0, 1fr)
@@ -704,6 +728,10 @@
     }
 }
 
+/*
+ * Switch to the mobile drawer and single-column forms/results where overridden below.
+ * 切换到移动抽屉，并按下方覆盖规则使用单列表单与结果。
+ */
 @media(max-width:767px) {
     .rl-layout {
         display: block

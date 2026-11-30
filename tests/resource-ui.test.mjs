@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Resource CRUD, bulk actions, preferences, route filters,
+ * shared favorites, import confirmation and drawer focus restoration. Test names specify
+ * individual expected behaviors.
+ *
+ * 回归覆盖：资源增删改查、批量操作、偏好、路由筛选、共享收藏、导入确认及抽屉焦点恢复。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -6,6 +13,11 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 let dom, server, root, Library, repository, i18n, activity;
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', { url: "https://example.com/" });
   for (const key of [
@@ -39,6 +51,11 @@ before(async () => {
   activity = await server.ssrLoadModule("/src/hooks/useToolActivity.ts");
   root = createRoot(document.getElementById("root"));
 });
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   await act(async () => root?.unmount());
   await server?.close();
@@ -193,7 +210,11 @@ test("tag and collection managers create, rename, merge and delete organization 
     .getLibrary()
     .collections.find((c) => c.name === "UI Collection");
   assert.ok(collection);
-  await click(button("UI Collection0")); // resource count is included in the manager row
+  await click(button("UI Collection0")); /*
+ * resource count is included in the manager row
+ *
+ * 管理行包含资源数量。
+ */
   await fill(document.querySelector("form [name=name]"), "Renamed Collection");
   await submit(document.querySelector(".rl-modal form"));
   assert.ok(

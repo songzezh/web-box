@@ -1,3 +1,8 @@
+/**
+ * @file Translate route metadata into accessible navigation hierarchy.
+ *
+ * 将路由元数据翻译为可访问的导航层级。
+ */
 import "../i18n/index";
 import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
@@ -6,6 +11,8 @@ import { getCategoryPath, getToolById } from "../registry";
 import { getRouteCategory, getRouteResourceCategory } from "../navigation";
 
 /**
+ * Build path-based breadcrumbs with tool parents/resource roots; hide them on the home page.
+ *
  * 按当前路径生成面包屑；工具页补充父分类、资源子页补充资源入口，首页隐藏。
  */
 export default function Breadcrumbs() {
@@ -18,7 +25,11 @@ export default function Breadcrumbs() {
     "tools",
   ]);
   const { pathname } = useLocation();
-  // The library supplies its own space/category breadcrumb inside its layout.
+  /*
+   * The library supplies its own space/category breadcrumb inside its layout.
+   *
+   * 资源库在自身布局中提供空间与分类面包屑。
+   */
   if (
     /^\/resource(?:s)?(?:\/|$)/.test(pathname) &&
     !getRouteResourceCategory(pathname)

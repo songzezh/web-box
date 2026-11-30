@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Vim metadata, ANSI mappings, chord/sequence distinctions,
+ * bilingual search and exclusive detail expansion. Test names specify individual expected
+ * behaviors.
+ *
+ * 回归覆盖：Vim 元数据、ANSI 映射、组合与顺序按键区别、双语搜索及单项详情展开。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { JSDOM } from 'jsdom'
@@ -31,6 +38,11 @@ test('sequences, Shift, chords, command terminators and bilingual search remain 
   assert.ok(matchesShortcut(find('v'), 'visual'))
 })
 let dom, server, root, Page, i18n
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', { url: 'https://example.com' })
   for (const name of ['window', 'document', 'Node', 'HTMLElement', 'localStorage']) globalThis[name] = dom.window[name]
@@ -43,6 +55,11 @@ before(async () => {
   Page = (await server.ssrLoadModule('/src/features/keyboard-shortcuts/KeyboardShortcuts.tsx')).default
   root = createRoot(document.getElementById('root'))
 })
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => { await act(async () => root.unmount()); await server.close(); dom.window.close() })
 const change = (element, value) => act(async () => { element.value = value; element.dispatchEvent(new window.Event('change', { bubbles: true })) })
 const row = keys => [...document.querySelectorAll('.shortcut-row')].find(item => item.dataset.shortcutKeys === keys)

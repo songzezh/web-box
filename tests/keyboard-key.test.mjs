@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Keycap rendering, accessibility, dimensions, controlled
+ * states and read-only versus interactive behavior. Test names specify individual
+ * expected behaviors.
+ *
+ * 回归覆盖：键帽渲染、无障碍、尺寸、受控状态及只读与交互行为。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { JSDOM } from 'jsdom'
@@ -6,6 +13,11 @@ import { createElement, act } from 'react'
 import { createRoot } from 'react-dom/client'
 
 let dom, server, root, KeyboardKey
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<div id="root"></div>')
   for (const name of ['window', 'document', 'Node', 'HTMLElement']) globalThis[name] = dom.window[name]
@@ -14,6 +26,11 @@ before(async () => {
   KeyboardKey = (await server.ssrLoadModule('/src/components/keyboard/index.ts')).KeyboardKey
   root = createRoot(document.getElementById('root'))
 })
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => { await act(async () => root.unmount()); await server.close(); dom.window.close() })
 const render = props => act(async () => root.render(createElement(KeyboardKey, props)))
 

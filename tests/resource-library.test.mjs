@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Canonical seeds, inert imports, identity/deduplication,
+ * relation cleanup, persistence, binary backup rollback and scoped ordering. Test names
+ * specify individual expected behaviors.
+ *
+ * 回归覆盖：规范种子、惰性导入、标识去重、关系清理、持久化、二进制备份回滚及范围内排序。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -30,6 +37,11 @@ const seeds = JSON.parse(
   readFileSync("src/features/resource/data/bookmarks.json", "utf8"),
 );
 let server, repository, dom;
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', {
     url: "https://example.com/web-box/",
@@ -49,6 +61,11 @@ before(async () => {
     "/src/features/resource/repository.ts",
   );
 });
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   await server?.close();
   dom?.window.close();

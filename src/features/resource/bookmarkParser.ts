@@ -1,4 +1,18 @@
+/**
+ * @file Parse browser bookmark exports into inert data and validate URL identity; no
+ * imported DOM is mounted. Shared with the Node seed converter through an injected
+ * DOMParser.
+ *
+ * 将浏览器书签导出解析为惰性数据并验证 URL 标识，不挂载导入 DOM。通过注入 DOMParser 与 Node 种子转换器共用。
+ */
 import type { ParsedBookmarks } from "./types.ts";
+/**
+ * Use URL serialization as conservative identity: permit only absolute HTTP/HTTPS without
+ * credentials, retain query/fragment/path case and return undefined for invalid input.
+ * Does not contact the destination.
+ *
+ * 以 URL 序列化作为保守标识：仅允许不含凭据的绝对 HTTP/HTTPS，保留查询、片段及路径大小写，非法输入返回 undefined，不访问目标。
+ */
 export function normalizeUrl(value: string): string | undefined {
   try {
     const url = new URL(value);
@@ -11,9 +25,20 @@ export function normalizeUrl(value: string): string | undefined {
     return undefined;
   }
 }
+/**
+ * Remove numeric folder prefixes, apply explicit seed translations or split supported
+ * Chinese/English labels. Unknown names remain English metadata unchanged after
+ * prefix/whitespace cleanup.
+ *
+ * 移除数字目录前缀，应用显式种子翻译或拆分支持的中英文名称。未知名称仅清理前缀及空白，作为英文元数据保留。
+ */
 export function localizedName(value: string) {
   const name = value.replace(/^\s*\d+\s*[-._、]\s*/, "").trim();
-  // Explicit translations for mixed-language and Chinese-only folders in the supplied seeds.
+  /*
+   * Explicit translations for mixed-language and Chinese-only folders in the supplied seeds.
+   *
+   * 为种子数据中混合语言及纯中文文件夹提供显式翻译。
+   */
   const known: Record<
     string,
     {
@@ -55,13 +80,24 @@ export function localizedName(value: string) {
   );
   return match ? { en: match[2].trim(), zh: match[1].trim() } : { en: name };
 }
+/**
+ * Convert positive Unix seconds within the Date range to ISO; absent, invalid, zero or
+ * out-of-range attributes yield undefined.
+ *
+ * 将 Date 范围内的正 Unix 秒数转换为 ISO；缺失、非法、零或越界属性返回 undefined。
+ */
 function date(value: string | null) {
   const n = Number(value);
   return value && Number.isFinite(n) && n > 0 && n < 8640000000000
     ? new Date(n * 1000).toISOString()
     : undefined;
 }
-/** Parse inert DOM only: scripts, icons and arbitrary markup are never inserted into the live page. */
+/**
+ * Parse inert DOM only: scripts, icons and arbitrary markup are never inserted into the
+ * live page.
+ *
+ * 仅解析惰性 DOM；脚本、图标和任意导入标记均不插入实际页面。
+ */
 export function parseBookmarks(
   html: string,
   Parser: typeof DOMParser = DOMParser,
@@ -71,8 +107,12 @@ export function parseBookmarks(
     "<!doctype html><html><body></body></html>",
     "text/html",
   );
-  // Template contents use an inert owner document: untrusted img/iframe/link
-  // nodes cannot fetch resources while parsing. This fragment is never mounted.
+  /*
+   * Use inert template content so untrusted img/iframe/link elements do not fetch resources
+   * during parsing; never mount this fragment.
+   *
+   * 使用惰性模板内容，使不可信 img、iframe、link 元素在解析时不加载资源；此片段始终不挂载。
+   */
   const template = doc.createElement("template");
   template.innerHTML = html;
   const result: ParsedBookmarks = {
@@ -84,8 +124,12 @@ export function parseBookmarks(
   const stack: string[][] = [];
   let path: string[] = [];
   let pending: string | undefined;
-  // Netscape DT closing tags are optional. A document-order token walk avoids
-  // depending on browser-specific repaired DT nesting.
+  /*
+   * Netscape DT closing tags are optional; traverse document order rather than relying on
+   * browser-specific repaired DT nesting.
+   *
+   * Netscape 的 DT 结束标签可省略，因此按照文档顺序遍历，不依赖浏览器对 DT 嵌套结构的修复。
+   */
   const walk = (node: Element) => {
     if (node.tagName === "H3") {
       pending = node.textContent?.trim() || "Untitled";

@@ -1,3 +1,9 @@
+/**
+ * @file Manage category trees, normalized tags and collections through validated
+ * repository drafts; deleting organization does not delete resource entities.
+ *
+ * 通过经过校验的仓库草稿管理分类树、规范化标签和集合；删除组织结构不删除资源实体。
+ */
 import { useState } from "react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import { Modal } from "./Modal";
@@ -12,6 +18,14 @@ import {
   uid,
 } from "../domain";
 import { updateLibrary } from "../repository";
+/**
+ * Manage the initial organization section against db; all changes pass through
+ * updateLibrary validation. Tag renames may merge normalized identities, and
+ * category/collection deletion removes memberships while preserving resources. close
+ * requests unmount.
+ *
+ * 根据 initial 管理 db 中的组织分区，所有修改通过 updateLibrary 校验。标签重命名可能合并规范化标识，分类或集合删除仅移除归属并保留资源；close 请求卸载。
+ */
 export function ResourceManager({
   db,
   initial,
@@ -60,6 +74,11 @@ export function ResourceManager({
       setError(String(e));
     }
   };
+  /*
+   * Normalize tag identity or update organization metadata through a validated draft;
+   * invalid category parenting is rejected during commit.
+   * 通过验证草稿规范化标签标识或更新组织元数据；非法分类父级在提交时被拒绝。
+   */
   function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);

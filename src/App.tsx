@@ -1,4 +1,9 @@
-/** 应用路由与页面壳；路由元数据依赖 registry 和国际化目录适配层。 */
+/**
+ * @file Application shell and routing; metadata depends on the registry and translated
+ * catalog.
+ *
+ * 应用路由与页面壳；路由元数据依赖 registry 和国际化目录适配层。
+ */
 import "./i18n/index";
 import { useCatalogTranslation } from "./i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
@@ -25,6 +30,9 @@ import CommandCheatSheet from "./features/command-cheatsheet/CommandCheatSheet";
 import KeyboardShortcuts from "./features/keyboard-shortcuts/KeyboardShortcuts";
 
 /**
+ * Dispatch implemented tools by route ID; registered placeholders and unknown IDs have
+ * separate fallbacks.
+ *
  * 根据路由 toolId 分发两个已实现工具；其他已登记工具展示规划占位，未知 ID 展示未找到页。
  */
 function ToolPage() {
@@ -60,6 +68,8 @@ function ToolPage() {
   );
 }
 /**
+ * Synchronize translated metadata and reset scroll/main focus on location changes.
+ *
  * 根据当前路径与语言同步文档元信息，并在 location 变化后复位滚动和主内容焦点。
  */
 function RouteEffects() {
@@ -89,7 +99,11 @@ function RouteEffects() {
             "/privacy": t("navigation:privacy"),
             "/resources": t("resources:lib.title"),
           }[location.pathname] ?? (/^\/resource(?:\/|$)/.test(location.pathname) ? t('resources:lib.title') : t("common:notFoundTitle")));
-  // 标题或语言变化时同步浏览器标题、HTML lang 和已有 description meta。
+  /*
+   * Update browser title, HTML lang and existing description when title or language changes.
+   *
+   * 标题或语言变化时同步浏览器标题、HTML lang 和已有 description meta。
+   */
   useEffect(() => {
     document.title = `${title} — Web Box`;
     document.documentElement.lang = i18n.resolvedLanguage ?? "en";
@@ -97,6 +111,11 @@ function RouteEffects() {
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", t("common:metaDescription"));
   }, [title, t, i18n, i18n.resolvedLanguage]);
+  /*
+   * Run on Router location changes, including query/history changes; language-only
+   * rerenders do not reset page focus.
+   * 在 Router location 变化（含查询及历史变化）时执行；仅语言重渲染不重置页面焦点。
+   */
   useEffect(() => {
     window.scrollTo(0, 0);
     document.getElementById("main-content")?.focus();
@@ -104,6 +123,9 @@ function RouteEffects() {
   return null;
 }
 /**
+ * Compose Header, breadcrumbs, routes inside HashRouter and footer; registry drives
+ * category/resource routes while ToolPage selects tool implementations.
+ *
  * 全站页面壳：组合 Header、面包屑、HashRouter 内的路由内容与页脚。
  * 分类和资源路由由 registry 驱动；工具组件由 ToolPage 显式分发。
  */
@@ -131,6 +153,8 @@ export default function App() {
       <RouteEffects />
       <main id="main-content" tabIndex={-1}>
         <Breadcrumbs />
+        {/* Canonical and legacy entries share components; the final wildcard handles unknown paths.
+            规范入口与旧入口共用组件，末尾通配路由处理未知路径。 */}
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/resources" element={<ResourcesPage />} />

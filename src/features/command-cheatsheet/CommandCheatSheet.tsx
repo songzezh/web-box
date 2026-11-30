@@ -1,3 +1,9 @@
+/**
+ * @file Local command browsing, category filtering and details orchestration; command
+ * text is never executed.
+ *
+ * 本地命令浏览、分类筛选及详情协调；不执行命令文本。
+ */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Info, Star, X } from "lucide-react";
@@ -13,6 +19,9 @@ import CommandDetailsDialog, {
 import "./commands.css";
 
 /**
+ * Render one command summary/risk notice; onDetails supplies entry/trigger for focus
+ * restoration.
+ *
  * 展示单条命令摘要与风险提示；onDetails 同时上报条目及触发按钮，用于详情关闭后的焦点恢复。
  */
 function CommandRow({
@@ -54,6 +63,10 @@ function CommandRow({
 }
 
 /**
+ * Manage local search/category/details state; useToolActivity owns favorites/recent
+ * visits. Initially select the first category; grouping follows catalog order and counts
+ * use unfiltered entries.
+ *
  * 命令速查页：本地 State 管理搜索、分类与详情选择，useToolActivity 管理工具级收藏和访问记录。
  * 初始选择首个分类；结果依照 commandCategories 顺序分组，分类数量始终统计原始目录。
  */
@@ -62,14 +75,24 @@ export default function CommandCheatSheet() {
   const language = i18n.resolvedLanguage === "zh-CN" ? "zh" : "en";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>(commandCategories[0].id);
-  // 保存条目和实际触发元素；置空会卸载 dialog，触发其清理与焦点恢复。
+  /*
+   * Retain entry and actual trigger; clearing selection unmounts the dialog and runs
+   * cleanup/focus restoration.
+   *
+   * 保存条目和实际触发元素；置空会卸载 dialog，触发其清理与焦点恢复。
+   */
   const [selection, setSelection] = useState<{
     entry: CommandEntry;
     trigger: HTMLButtonElement;
   } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const activity = useToolActivity("command-cheatsheet", true);
-  // 详情打开期间不接管斜杠；selection 变化时替换监听器，清理旧闭包。
+  /*
+   * Do not intercept slash while details are open; replace the listener on selection
+   * changes to avoid stale closures.
+   *
+   * 详情打开期间不接管斜杠；selection 变化时替换监听器，清理旧闭包。
+   */
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (
@@ -173,6 +196,8 @@ export default function CommandCheatSheet() {
                 {t("resources:lib.operationFailed")} {activity.error}
               </p>
             )}
+            {/* The empty state reflects both category selection and query filtering.
+                空状态同时反映分类选择及查询筛选。 */}
             {!results.length && (
               <div className="empty-state">
                 <div>
@@ -232,6 +257,8 @@ export default function CommandCheatSheet() {
               ))}
             </nav>
           </aside>
+          {/* Mount details only while selected; retain the triggering button for focus restoration.
+              仅在选中时挂载详情，保留触发按钮用于焦点恢复。 */}
           {selection && (
             <CommandDetailsDialog
               key={selection.entry.id}

@@ -1,4 +1,9 @@
-/* 快捷键工具布局；桌面侧栏与移动 dialog 按断点切换，抽屉层覆盖当前页面。 */
+/*
+ * Shortcut-tool layout: breakpoints switch desktop sidebar/mobile dialog; the drawer
+ * overlays the page.
+ *
+ * 快捷键工具布局；桌面侧栏与移动 dialog 按断点切换，抽屉层覆盖当前页面。
+ */
 .shortcuts-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block: 16px; }
 .shortcuts-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .shortcuts-controls select { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01); border: 0; border-bottom: 1px solid var(--cds-border-subtle); }
@@ -28,6 +33,11 @@
 .application-drawer header button:hover, .application-trigger:hover { background: var(--cds-layer-hover); }
 body:has(.application-drawer[open]) { overflow: hidden; }
 @media (min-width: 768px) and (max-width: 1023px) { .shortcuts-layout { grid-template-columns: 184px minmax(0, 1fr); gap: 24px; } }
+/*
+ * Match the application picker media query: mobile uses the native dialog top layer
+ * instead of sticky sidebar navigation.
+ * 与应用选择器媒体查询保持一致：移动端使用原生对话框顶层替代粘性侧栏。
+ */
 @media (max-width: 767px) {
   .shortcuts-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .application-sidebar { display: none; }

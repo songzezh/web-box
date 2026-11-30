@@ -1,5 +1,12 @@
-/** 工具与资源 registry：集中定义元数据、查询、路径与启动校验，供路由、导航和页面目录共同使用。 */
 /**
+ * @file Central tool/resource metadata, lookup, canonical paths and eager validation
+ * shared by routes/navigation/catalogs.
+ *
+ * 工具与资源 registry：集中定义元数据、查询、路径与启动校验，供路由、导航和页面目录共同使用。
+ */
+/**
+ * Category icon keys aligned with the category-card mapping.
+ *
  * 内部分类允许使用的图标键，与分类卡片的图标映射保持对应。
  */
 export type CategoryIcon =
@@ -11,29 +18,50 @@ export type CategoryIcon =
   | "code"
   | "image";
 /**
+ * Tool icon keys resolved to Lucide components by the presentation layer.
+ *
  * 工具入口图标键，由展示层映射为 lucide-react Component。
  */
 export type ToolIcon = "keyboard" | "terminal" | "text" | "data" | "convert" | "security" | "time" | "regex" | "image";
 /**
+ * Availability distinguishes implemented tools from planned placeholders and drives
+ * statistics.
+ *
  * 工具登记状态：available 为已可用，coming-soon 为规划占位；状态参与可用数统计。
  */
 export type ToolStatus = "available" | "coming-soon";
 /**
+ * Internal category metadata; consumers retain English labels while views translate by ID.
+ *
  * 内部工具分类元数据；英文名称供目录消费者使用，页面通过 ID 读取翻译。
  */
 export interface ToolCategory {
   id: string;
   name: string;
-  /** 主导航所用英文短名；界面显示时按 ID 翻译。 */
+  /**
+   * English navigation short label, translated by ID for display.
+   *
+   * 主导航所用英文短名；界面显示时按 ID 翻译。
+   */
   shortName: string;
   description: string;
-  /** 分类排序值，启动校验要求唯一。 */
+  /**
+   * Category order, required to be unique by startup validation.
+   *
+   * 分类排序值，启动校验要求唯一。
+   */
   order: number;
-  /** 规划工具数，用于统计，不代表实际实现数。 */
+  /**
+   * Planned tool count, distinct from implemented count.
+   *
+   * 规划工具数，用于统计，不代表实际实现数。
+   */
   plannedToolCount: number;
   icon: CategoryIcon;
 }
 /**
+ * Tool contract: path must match /tools/{id} and categoryId references an internal category.
+ *
  * 工具注册项；path 必须为 /tools/{id}，categoryId 关联内部分类。
  */
 export interface ToolDefinition {
@@ -41,15 +69,36 @@ export interface ToolDefinition {
   id: string;
   name: string;
   description: string;
-  /** 所属内部分类的稳定 ID。 */
+  /**
+   * Stable ID of the owning internal category.
+   *
+   * 所属内部分类的稳定 ID。
+   */
   categoryId: string;
-  /** 站内工具路径，须与工具 ID 对应。 */
+  /**
+   * Internal route corresponding to the tool ID.
+   *
+   * 站内工具路径，须与工具 ID 对应。
+   */
   path: string;
-  /** 用于区分可用工具和规划占位并参与统计。 */
+  /**
+   * Availability used for statistics and placeholders.
+   *
+   * 用于区分可用工具和规划占位并参与统计。
+   */
   status: ToolStatus;
-  /** 工具元数据标签，目前目录查询不据此过滤。 */
+  /**
+   * Metadata tags, currently unused by catalog filters.
+   *
+   * 工具元数据标签，目前目录查询不据此过滤。
+   */
   tags: string[];
 }
+/**
+ * Legacy external category IDs retained for compatibility routes and initial library
+ * migration; keep translation keys aligned.
+ * 为兼容路由及初次资源库迁移保留的旧外部分类 ID，翻译键须同步维护。
+ */
 export const externalResourceCategories = [
   {
     id: "ext-dev",
@@ -107,11 +156,26 @@ export const externalResourceCategories = [
   description: string;
   icon: string;
 }[];
-// IDs and translation keys are stable; English metadata remains available to registry consumers.
+/*
+ * IDs and translation keys are stable; English metadata remains available to registry
+ * consumers.
+ *
+ * ID 与翻译键保持稳定，英文元数据仍提供给注册表消费者。
+ */
+/**
+ * One legacy external category derived from the readonly catalog.
+ * 从只读目录推导的单个旧外部分类。
+ */
 export type ExternalResourceCategory =
   (typeof externalResourceCategories)[number];
+/**
+ * Stable external-category ID union used by legacy resource paths.
+ * 旧资源路径使用的稳定外部分类 ID 联合类型。
+ */
 export type ExternalResourceCategoryId = ExternalResourceCategory["id"];
 /**
+ * External resource contract; protocol/credentials are checked before navigation.
+ *
  * 外部资源注册项；url 经过协议与凭据检查后才用于新窗口导航。
  */
 export interface ExternalResource {
@@ -122,24 +186,37 @@ export interface ExternalResource {
   url: string;
 }
 /**
+ * Find an external category by ID; unknown IDs return undefined.
+ *
  * 按 ID 查找外部资源分类；未知 ID 返回 undefined。
  */
 export const getResourceCategoryById = (id: string) =>
   externalResourceCategories.find((c) => c.id === id);
 /**
+ * Build a resource-category route using the constrained ID union.
+ *
  * 生成外部资源分类路径；ID 由 ExternalResourceCategoryId 联合类型约束。
  */
 export const getResourceCategoryPath = (id: ExternalResourceCategoryId) =>
   `/resources/${id}`;
 /**
+ * Filter resources by category in registration order; no matches yield an empty array.
+ *
  * 返回指定外部分类的资源，保留 registry 登记顺序；无资源时为空数组。
  */
 export const getResourcesByCategory = (id: ExternalResourceCategoryId) =>
   resources.filter((r) => r.categoryId === id);
 /**
+ * Accept absolute HTTP/HTTPS URLs without credentials; invalid/disallowed input yields
+ * undefined without testing remote availability.
+ *
  * 解析并限制外部链接为不含用户名、密码的 http/https URL；不会验证远端可达性。
- * @param value - 待解析的绝对地址
- * @returns 可用 URL；解析失败、协议不允许或包含凭据时返回 undefined
+ * @param value - Absolute address to parse.
+ *
+ * 待解析的绝对地址
+ * @returns URL or undefined for parse failures, disallowed protocols or credentials.
+ *
+ * 可用 URL；解析失败、协议不允许或包含凭据时返回 undefined
  */
 export function getSafeResourceUrl(value: string): URL | undefined {
   try {
@@ -154,6 +231,11 @@ export function getSafeResourceUrl(value: string): URL | undefined {
   }
 }
 
+/**
+ * Internal tool categories and planned totals; adding metadata alone does not implement a
+ * tool page.
+ * 内部工具分类与规划数量；仅新增元数据不会实现工具页面。
+ */
 export const categories = (
   [
     {
@@ -222,7 +304,16 @@ export const categories = (
   ] satisfies ToolCategory[]
 ).sort((a, b) => a.order - b.order);
 
-// Initial examples come from the repository README; this is not the full planned catalog.
+/*
+ * Initial examples come from the repository README; this is not the full planned catalog.
+ *
+ * 初始示例来自项目 README，并非完整规划目录。
+ */
+/**
+ * Tool registration drives destinations and availability; implemented IDs must also be
+ * dispatched in App ToolPage.
+ * 工具登记驱动入口与可用状态；已实现 ID 还须由 App 的 ToolPage 分发。
+ */
 export const tools: ToolDefinition[] = [
   {
     id: "keyboard-shortcuts",
@@ -316,7 +407,16 @@ export const tools: ToolDefinition[] = [
     tags: ["color"],
   },
 ];
-// Official resource verification dates are recorded in docs/resources.md.
+/*
+ * Official resource verification dates are recorded in docs/resources.md.
+ *
+ * 官方资源核验日期记录在 docs/resources.md 中。
+ */
+/**
+ * Legacy built-in external links seed the unified library and remain available to
+ * compatibility consumers.
+ * 旧内置外部链接用于初始化统一资源库，并继续提供给兼容消费者。
+ */
 export const resources: ExternalResource[] = [
   {
     id: "mdn",
@@ -390,13 +490,29 @@ export const resources: ExternalResource[] = [
     url: "https://excalidraw.com/",
   },
 ];
+/**
+ * Public repository destination used by the global footer.
+ * 全局页脚使用的公开仓库地址。
+ */
 export const projectUrl = "https://github.com/songzezh/web-box";
 /**
+ * Validate unique IDs/order/paths, category references, status and URLs at module load.
+ * Invalid input throws Error on the first failure; valid input returns void.
+ *
  * 校验目录唯一性、工具分类关联、路径约定、状态与资源地址；模块加载时立即调用。
- * @param cs - 内部分类，顺序值需唯一，规划数量需为非负整数
- * @param ts - 工具登记数据
- * @param rs - 外部资源；分类关联检查使用本模块的固定资源分类
- * @returns 校验通过时无返回值；发现首个非法项时抛出 Error，阻止继续初始化
+ * @param cs - Internal categories with unique order and nonnegative integer planned counts.
+ *
+ * 内部分类，顺序值需唯一，规划数量需为非负整数
+ * @param ts - Registered tool metadata.
+ *
+ * 工具登记数据
+ * @param rs - External resources; category checks use this module fixed category catalog.
+ *
+ * 外部资源；分类关联检查使用本模块的固定资源分类
+ * @returns Void on success; the first invalid item throws Error and interrupts
+ * initialization.
+ *
+ * 校验通过时无返回值；发现首个非法项时抛出 Error，阻止继续初始化
  */
 export function validateRegistry(
   cs: ToolCategory[],
@@ -448,24 +564,36 @@ export function validateRegistry(
 }
 validateRegistry(categories, tools, resources);
 /**
+ * Filter tools by exact category ID, retaining registration order; unknown categories
+ * yield an empty array.
+ *
  * 按分类精确筛选工具，保持登记顺序；未知分类返回空数组。
  */
 export const getToolsByCategory = (id: string) =>
   tools.filter((t) => t.categoryId === id);
 /**
+ * Find a tool by stable ID; absent IDs yield undefined.
+ *
  * 按稳定 ID 查找工具；不存在时返回 undefined。
  */
 export const getToolById = (id: string) => tools.find((t) => t.id === id);
 /**
+ * Find an internal category; absent IDs yield undefined.
+ *
  * 查找内部分类；不存在时返回 undefined。
  */
 export const getCategoryById = (id: string) =>
   categories.find((c) => c.id === id);
 /**
+ * Encode an ID into a canonical category route without checking existence.
+ *
  * 生成规范分类路径；编码 ID 以避免分隔符改变路由层级，不校验 ID 是否存在。
  */
 export const getCategoryPath = (id: string) => "/" + encodeURIComponent(id);
 /**
+ * Initialization-time statistics; planned counts come from category declarations rather
+ * than implemented totals.
+ *
  * 模块初始化时生成的目录统计快照；规划数量来自分类声明，非实际已实现工具数。
  */
 export const statistics = {

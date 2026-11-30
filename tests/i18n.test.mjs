@@ -1,3 +1,10 @@
+/**
+ * @file Regression coverage: Explicit language preferences, key completeness/fallbacks
+ * and live page/metadata updates without route changes. Test names specify individual
+ * expected behaviors.
+ *
+ * 回归覆盖：显式语言偏好、翻译键完整性与回退，以及不改变路由的页面元信息实时更新。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -9,6 +16,11 @@ import { HashRouter } from 'react-router-dom'
 import { readLanguage, persistLanguage } from '../src/i18n/config.ts'
 
 let server, i18n, App, registry, root, dom
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<html><head><meta name="description"></head><body><div id="root"></div></body></html>', { url: 'https://example.com/web-box/#/resources/ext-dev' })
   for (const name of ['window', 'document', 'Node', 'HTMLElement', 'localStorage']) globalThis[name] = dom.window[name]
@@ -24,6 +36,11 @@ before(async () => {
   registry = await server.ssrLoadModule('/src/registry/index.ts')
   root = createRoot(document.getElementById('root'))
 })
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   if (root) await act(async () => root.unmount())
   await server?.close()
@@ -39,7 +56,11 @@ test('language initialization only accepts explicit saved languages and tolerate
   }
   assert.equal(readLanguage({ getItem() { throw Error('restricted') } }), 'en')
   assert.doesNotThrow(() => persistLanguage('zh-CN', { setItem() { throw Error('restricted') } }))
-  assert.equal(i18n.language, 'en') // Browser reports Chinese; first visit remains English.
+  assert.equal(i18n.language, 'en') /*
+ * Browser reports Chinese; first visit remains English.
+ *
+ * 浏览器报告中文，但首次访问仍默认英文。
+ */
 })
 
 test('all catalog entries have English and Chinese copy; counts interpolate and Chinese falls back to English', async () => {
@@ -91,7 +112,11 @@ test('direct language toggle updates live content and metadata without changing 
   assert.equal(document.documentElement.lang, 'zh-CN')
   assert.match(document.querySelector('meta[name="description"]').content, /隐私/)
   assert.equal(localStorage.getItem('web-box:language'), 'zh-CN')
-  assert.equal(readLanguage(), 'zh-CN') // Same saved preference is used on future startup.
+  assert.equal(readLanguage(), 'zh-CN') /*
+ * Same saved preference is used on future startup.
+ *
+ * 后续启动复用同一个已保存的语言偏好。
+ */
   assert.equal(window.location.href, originalUrl)
   assert.equal(document.getElementById('main-content'), main)
   assert.equal(document.activeElement, trigger())

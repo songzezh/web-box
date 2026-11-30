@@ -1,24 +1,44 @@
+/*
+ * Node-side type checking for vite.config.ts only; NodeNext follows module semantics and
+ * emits no JavaScript.
+ * 仅针对 vite.config.ts 的 Node 端类型检查；NodeNext 遵循模块语义且不输出 JavaScript。
+ */
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "es2023",
     "lib": ["ES2023"],
+    /*
+     * Use Node environment declarations rather than browser DOM globals.
+     * 使用 Node 环境声明而非浏览器 DOM 全局对象。
+     */
     "types": ["node"],
     "skipLibCheck": true,
 
-    /* Bundler mode */
+    /*
+     * Module resolution and imports are checked without emitting application/config code.
+     * 检查模块解析及导入，不输出应用或配置代码。
+     */
     "module": "nodenext",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
 
-    /* Linting */
+    /*
+     * Reject unused bindings and switch fallthrough during type checking.
+     * 类型检查时拒绝未使用绑定及 switch 意外贯穿。
+     */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
+    /*
+     * Keep the @ source alias aligned with vite.config.ts; this is type resolution, not a
+     * runtime rewrite.
+     * @ 源代码别名须与 vite.config.ts 一致；此处仅影响类型解析，不改写运行时路径。
+     */
     "paths": {
       "@/*": ["./src/*"]
     }

@@ -1,3 +1,8 @@
+/**
+ * @file Category routing adapter for registered tool lists and legacy URL redirects.
+ *
+ * 已登记工具列表与旧 URL 重定向的分类路由适配层。
+ */
 import '../i18n/index'
 import { useCatalogTranslation } from '../i18n/useCatalogTranslation'
 import { useTranslation } from 'react-i18next'
@@ -7,6 +12,9 @@ import { ToolCard, ToolPageLayout } from '../components/Tools'
 import NotFoundPage from './NotFoundPage'
 
 /**
+ * Show tools/counts for categoryId; unknown IDs render not-found, legacy URLs replace
+ * history with the canonical route.
+ *
  * 按 categoryId 展示登记工具与数量；未知分类显示未找到页，旧路径以 replace 跳转到规范路径。
  */
 export default function CategoryPage() {

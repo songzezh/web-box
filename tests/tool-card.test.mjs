@@ -1,3 +1,9 @@
+/**
+ * @file Regression coverage: Tool-card content, translated copy and router navigation
+ * across the full card surface. Test names specify individual expected behaviors.
+ *
+ * 回归覆盖：工具卡片内容、翻译文案及整个卡片区域的路由导航。 各测试名称说明具体预期行为。
+ */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -11,6 +17,11 @@ let renderKey = 0;
 function RouteProbe() {
   return createElement("output", { "data-route": true }, useLocation().pathname);
 }
+/*
+ * Set up the isolated DOM/module environment used by this file; browser APIs are test
+ * doubles where provided.
+ * 建立此文件使用的隔离 DOM 与模块环境；已提供的浏览器 API 替身仅用于测试。
+ */
 before(async () => {
   dom = new JSDOM('<div id="root"></div>', { url: "https://example.com/" });
   for (const key of [
@@ -31,6 +42,11 @@ before(async () => {
   i18n = (await server.ssrLoadModule("/src/i18n/index.ts")).default;
   root = createRoot(document.getElementById("root"));
 });
+/*
+ * Release mounted roots, Vite resources and DOM handles as implemented below so the test
+ * process can exit.
+ * 按下方实现释放挂载根节点、Vite 资源及 DOM 引用，使测试进程正常退出。
+ */
 after(async () => {
   await act(async () => root.unmount());
   await server.close();

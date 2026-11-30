@@ -1,81 +1,170 @@
-import LanguageSwitcher from './LanguageSwitcher'
-import '../i18n/index'
-import { useTranslation } from 'react-i18next'
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Box, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
-import { useTheme } from '../hooks/useTheme'
-import GlobalNavigation from './GlobalNavigation'
+/**
+ * @file Site header coordinates navigation, local theme and global language controls.
+ *
+ * 全站页头协调导航、本地主题及全局语言控制。
+ */
+import LanguageSwitcher from "./LanguageSwitcher";
+import "../i18n/index";
+import { useTranslation } from "react-i18next";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Box, Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "../hooks/useTheme";
+import GlobalNavigation from "./GlobalNavigation";
 
 /**
+ * Compose navigation, language and theme controls; local state coordinates mobile-menu
+ * visibility and focus restoration.
+ *
  * 全站 Header：组合导航、语言和主题切换，并用本地 State 管理移动菜单与焦点恢复。
  */
 export default function Header() {
-  const { t } = useTranslation(['common', 'navigation', 'categories', 'resources', 'tools'])
-  const { theme, toggleTheme, followSystemTheme, followsSystem } = useTheme()
-  const themeAction = theme === 'light' ? t('common:darkTheme') : t('common:lightTheme')
-  const [open, setOpen] = useState(false)
-  const header = useRef<HTMLElement>(null)
-  const toggle = useRef<HTMLButtonElement>(null)
+  const { t } = useTranslation([
+    "common",
+    "navigation",
+    "categories",
+    "resources",
+    "tools",
+  ]);
+  const { theme, toggleTheme, followSystemTheme, followsSystem } = useTheme();
+  const themeAction =
+    theme === "light" ? t("common:darkTheme") : t("common:lightTheme");
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
+  /*
+   * Close mobile navigation after an internal selection and return focus to its trigger.
+   * 站内入口选择后关闭移动导航并将焦点返回触发按钮。
+   */
   function closeMenu() {
-    setOpen(false)
-    toggle.current?.focus()
+    setOpen(false);
+    toggle.current?.focus();
   }
 
-  // 仅在菜单打开时监听 Escape、外部点击和桌面断点；关闭或卸载时移除监听，避免残留处理器。
+  /*
+   * Listen for Escape, outside pointers and desktop resizing only while open; remove all
+   * listeners on close/unmount.
+   *
+   * 仅在菜单打开时监听 Escape、外部点击和桌面断点；关闭或卸载时移除监听，避免残留处理器。
+   */
   useEffect(() => {
-    if (!open) return
-    const firstLink = header.current?.querySelector<HTMLAnchorElement>('#mobile-navigation a[aria-current]') ?? header.current?.querySelector<HTMLAnchorElement>('#mobile-navigation a')
-    firstLink?.focus()
+    if (!open) return;
+    const firstLink =
+      header.current?.querySelector<HTMLAnchorElement>(
+        "#mobile-navigation a[aria-current]",
+      ) ??
+      header.current?.querySelector<HTMLAnchorElement>("#mobile-navigation a");
+    firstLink?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        setOpen(false)
-        toggle.current?.focus()
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        toggle.current?.focus();
       }
-    }
+    };
     const onResize = () => {
       if (window.innerWidth >= 1056) {
-        const focusInMenu = header.current?.querySelector('#mobile-navigation')?.contains(document.activeElement)
-        setOpen(false)
+        const focusInMenu = header.current
+          ?.querySelector("#mobile-navigation")
+          ?.contains(document.activeElement);
+        setOpen(false);
         if (focusInMenu || document.activeElement === toggle.current) {
-          const desktopLink = header.current?.querySelector<HTMLAnchorElement>('.desktop-nav a[aria-current]') ?? header.current?.querySelector<HTMLAnchorElement>('.brand')
-          desktopLink?.focus()
+          const desktopLink =
+            header.current?.querySelector<HTMLAnchorElement>(
+              ".desktop-nav a[aria-current]",
+            ) ?? header.current?.querySelector<HTMLAnchorElement>(".brand");
+          desktopLink?.focus();
         }
       }
-    }
+    };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !header.current?.contains(event.target)) {
-        setOpen(false)
-        if (header.current?.querySelector('#mobile-navigation')?.contains(document.activeElement)) toggle.current?.focus()
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      ) {
+        setOpen(false);
+        if (
+          header.current
+            ?.querySelector("#mobile-navigation")
+            ?.contains(document.activeElement)
+        )
+          toggle.current?.focus();
       }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
-    window.addEventListener('resize', onResize)
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
     return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [open])
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
 
   return (
     <header className="header" ref={header}>
       <div className="header-inner">
-        <Link className="brand" to="/" onClick={() => setOpen(false)}><Box size={24} strokeWidth={1.5} aria-hidden="true" /><span>Web <strong>Box</strong></span></Link>
+        <Link className="brand" to="/" onClick={() => setOpen(false)}>
+          <Box size={24} strokeWidth={1.5} aria-hidden="true" />
+          <span>
+            Web <strong>Box</strong>
+          </span>
+        </Link>
         <GlobalNavigation className="desktop-nav" />
         <LanguageSwitcher />
-        <button type="button" className="theme-toggle" aria-label={themeAction} title={themeAction} onClick={toggleTheme}>
-          {theme === 'light' ? <Moon size={20} strokeWidth={1.5} aria-hidden="true" /> : <Sun size={20} strokeWidth={1.5} aria-hidden="true" />}
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={themeAction}
+          title={themeAction}
+          onClick={toggleTheme}
+        >
+          {theme === "light" ? (
+            <Moon size={20} strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <Sun size={20} strokeWidth={1.5} aria-hidden="true" />
+          )}
         </button>
-        {!followsSystem && <button type="button" className="theme-toggle" aria-label={t('tools:keyboard.systemTheme')} title={t('tools:keyboard.systemTheme')} onClick={followSystemTheme}><Monitor size={20} strokeWidth={1.5} aria-hidden="true" /></button>}
-        <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? t('common:closeNavigation') : t('common:openNavigation')} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+        {!followsSystem && (
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={t("tools:keyboard.systemTheme")}
+            title={t("tools:keyboard.systemTheme")}
+            onClick={followSystemTheme}
+          >
+            <Monitor size={20} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        )}
+        <button
+          ref={toggle}
+          type="button"
+          className="menu-toggle"
+          aria-label={
+            open ? t("common:closeNavigation") : t("common:openNavigation")
+          }
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
       </div>
-      {open && <GlobalNavigation id="mobile-navigation" className="mobile-nav" onNavigate={closeMenu} onBlur={event => {
-        if (event.relatedTarget !== toggle.current && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
-      }} />}
+      {open && (
+        <GlobalNavigation
+          id="mobile-navigation"
+          className="mobile-nav"
+          onNavigate={closeMenu}
+          onBlur={(event) => {
+            if (
+              event.relatedTarget !== toggle.current &&
+              !event.currentTarget.contains(event.relatedTarget)
+            )
+              setOpen(false);
+          }}
+        />
+      )}
     </header>
-  )
+  );
 }

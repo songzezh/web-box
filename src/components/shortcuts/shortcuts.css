@@ -1,4 +1,9 @@
-/* 快捷键摘要与顺序步骤共用样式；展开区用 0fr/1fr 过渡配合裁剪实现内容高度动画。 */
+/*
+ * Shared shortcut summaries/steps; clipped 0fr/1fr transitions animate expanded content
+ * height.
+ *
+ * 快捷键摘要与顺序步骤共用样式；展开区用 0fr/1fr 过渡配合裁剪实现内容高度动画。
+ */
 .shortcut-row button { min-height: 40px; padding: 8px; border: 0; background: var(--cds-layer-01); color: var(--cds-text-primary); cursor: pointer; }
 .shortcut-row[data-selected] { color: var(--cds-link-primary); outline: 2px solid var(--cds-link-primary); outline-offset: -2px; }
 .shortcut-row { min-width: 0; background: var(--cds-layer-01); border-bottom: 1px solid var(--cds-border-subtle); }
@@ -11,6 +16,11 @@
 .shortcut-row .shortcut-expand { flex: 0 0 40px; display: grid; place-items: center; width: 40px; height: 40px; margin-right: 4px; padding: 0; background: transparent; color: var(--cds-text-secondary); }
 .shortcut-expand svg { transition: transform 200ms ease; }
 .shortcut-expand[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--cds-link-primary); }
+/*
+ * Grid-track expansion animates intrinsic height; the nested clip prevents collapsed
+ * content from overflowing.
+ * 网格轨道展开用于动画化固有高度，内层裁剪防止收起内容溢出。
+ */
 .shortcut-expansion { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 200ms ease, opacity 200ms ease, visibility 0s 200ms; }
 .shortcut-expansion[data-expanded] { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition-delay: 0s; }
 .shortcut-expansion-clip { min-height: 0; overflow: hidden; }

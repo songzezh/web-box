@@ -1,3 +1,9 @@
+/**
+ * @file Regression coverage: Shiki grammar loading, exact whitespace and both theme
+ * palettes. Test names specify individual expected behaviors.
+ *
+ * 回归覆盖：Shiki 语法加载、精确空白保留及双主题配色。 各测试名称说明具体预期行为。
+ */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "vite";

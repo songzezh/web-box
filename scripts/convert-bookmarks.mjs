@@ -1,3 +1,10 @@
+/**
+ * @file Run from the repository root to validate canonical bookmark trees and generate
+ * seeds/audit JSON. Zero arguments read the maintained source; three arguments replace it
+ * from external HTML. This script writes generated data and is not a read-only check.
+ *
+ * 在仓库根目录运行，验证规范书签树并生成种子及审计 JSON。无参数读取维护源，三个参数从外部 HTML 替换维护源。脚本写入生成数据，并非只读检查。
+ */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import assert from 'node:assert/strict';
@@ -16,6 +23,11 @@ if (inputs.length !== 0 && inputs.length !== 3)
   );
 const sourcePath = 'src/features/resource/data/source/bookmarks.source.json';
 const ids = ["software-engineering", "photography", "daily-life"];
+/*
+ * These source-count assertions detect missing records; changing datasets requires
+ * reviewing counts and provenance together.
+ * 这些来源数量断言用于发现记录缺失；更换数据集时须一并审核数量和来源。
+ */
 const expected = [150, 138, 120];
 const output = [];
 const dom = new JSDOM('');
@@ -50,6 +62,11 @@ await writeFile(
   JSON.stringify(output, null, 2) + "\n",
 );
 const seen = new Set();
+/*
+ * Track URL identity across files in input order to separate within-file uniqueness from
+ * cross-file additions.
+ * 按输入顺序跨文件跟踪 URL 标识，区分文件内唯一数与跨文件新增数。
+ */
 const statistics = output.map((seed) => {
   const before = seen.size;
   for (const b of seed.bookmarks) seen.add(normalizeUrl(b.url));

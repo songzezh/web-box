@@ -1,5 +1,17 @@
+/**
+ * @file Local export serialization and downloads. JSON subsets retain reference tables;
+ * Netscape HTML and CSV are lossy interchange formats, not complete backups.
+ *
+ * 本地导出序列化与下载。JSON 子集保留关联表；Netscape HTML 和 CSV 属于有损交换格式，不能替代完整备份。
+ */
 import type { Library, Resource } from "./types.ts";
 import { normalizeUrl } from "./bookmarkParser.ts";
+/**
+ * Escape text and quoted-attribute delimiters before assembling downloadable HTML; not a
+ * general-purpose HTML sanitizer.
+ *
+ * 组装下载 HTML 前转义文本及引号属性分隔符，不是通用 HTML 净化器。
+ */
 export const escapeHtml = (value: string) =>
   value.replace(
     /[&<>"']/g,
@@ -8,6 +20,13 @@ export const escapeHtml = (value: string) =>
         ch
       ]!,
   );
+/**
+ * Serialize selected website resources into ordered space/category folders.
+ * Multi-category resources may appear in multiple folders; unassociated links are
+ * appended at root, local-file bytes and library-only metadata are omitted.
+ *
+ * 将选中网站资源序列化为有序空间分类文件夹。多分类资源可能出现在多个文件夹，未关联链接追加到根目录；省略本地文件内容和资源库专有元数据。
+ */
 export function exportHtml(db: Library, resources: Resource[]) {
   const ids = new Set(resources.map((r) => r.id));
   const exported = new Set<string>();
@@ -50,6 +69,12 @@ export function exportHtml(db: Library, resources: Resource[]) {
     "\n</DL><p>"
   );
 }
+/**
+ * Quote a CSV cell, double embedded quotes and prefix formula-like values with an
+ * apostrophe to reduce spreadsheet interpretation.
+ *
+ * 为 CSV 单元格加引号并双写内部引号，为疑似公式值增加单引号前缀以减少电子表格解释。
+ */
 export function csvCell(value: string) {
   return (
     '"' +
@@ -60,6 +85,12 @@ export function csvCell(value: string) {
     '"'
   );
 }
+/**
+ * Create BOM-prefixed CSV with CRLF rows and flattened category/tag/collection labels.
+ * This is a reporting format, not a restorable library backup.
+ *
+ * 生成含 BOM、CRLF 行及扁平分类标签集合名称的 CSV；这是报表格式，不能用于完整资源库恢复。
+ */
 export function exportCsv(db: Library, resources: Resource[]) {
   return (
     "\uFEFF" +
@@ -106,6 +137,13 @@ export function exportCsv(db: Library, resources: Resource[]) {
       .join("\r\n")
   );
 }
+/**
+ * Return a shallow library subset with resource-linked relations/provenance/favorites
+ * filtered; retain all organization tables and tool favorites. Does not deep-clone
+ * resource objects.
+ *
+ * 返回浅层资源库子集，筛选资源关联、来源及收藏；保留所有组织表和工具收藏，不深拷贝资源对象。
+ */
 export function subsetLibrary(db: Library, resources: Resource[]): Library {
   const ids = new Set(resources.map((r) => r.id));
   return {
@@ -124,6 +162,12 @@ export function subsetLibrary(db: Library, resources: Resource[]): Library {
     ),
   };
 }
+/**
+ * Trigger a browser download of text/Blob through an object URL and revoke it after one
+ * second. Requires document/URL APIs; does not upload content.
+ *
+ * 通过对象 URL 触发文本或 Blob 的浏览器下载，一秒后释放引用。依赖 document 与 URL API，不上传内容。
+ */
 export function download(
   content: Blob | string,
   name: string,
