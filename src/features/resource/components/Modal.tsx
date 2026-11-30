@@ -5,6 +5,7 @@
  * 资源操作共用的原生对话框外壳；父级收到 close 后卸载组件。浏览器对话框语义提供模态焦点约束。
  */
 import { useEffect, useId, useRef } from "react";
+import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import { X } from "lucide-react";
 import { useResourceTranslation } from "../useResourceTranslation";
 /**
@@ -46,20 +47,21 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className="rl-modal"
+      className="rl-modal modal-window"
       aria-labelledby={id}
       onCancel={(e) => {
         e.preventDefault();
         close();
       }}
     >
-      <header>
+      <header className="modal-window-header">
+        <ModalWindowControls />
         <h2 id={id}>{title}</h2>
         <button type="button" onClick={close} aria-label={t("lib.close")}>
           <X size={18} />
         </button>
       </header>
-      {children}
+      <div className="modal-window-body">{children}</div>
     </dialog>
   );
 }

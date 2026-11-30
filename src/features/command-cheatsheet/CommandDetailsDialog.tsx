@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
+import { ModalWindowControls } from "../../components/ui/ModalWindowControls";
 import { CommandCode } from "../../components/ui/CommandCode";
 import { commandCategories } from "./data";
 import type { CommandEntry } from "./types";
@@ -82,7 +83,7 @@ export default function CommandDetailsDialog({
   return (
     <dialog
       ref={dialog}
-      className="command-dialog"
+      className="command-dialog modal-window"
       aria-modal="true"
       aria-labelledby="command-dialog-title"
       aria-describedby="command-dialog-description"
@@ -111,7 +112,8 @@ export default function CommandDetailsDialog({
           onClose();
       }}
     >
-      <header className="command-dialog-heading">
+      <header className="command-dialog-heading modal-window-header">
+        <ModalWindowControls />
         <h2 id="command-dialog-title" ref={title} tabIndex={-1}>
           {entry.name[language]}
         </h2>
@@ -125,7 +127,7 @@ export default function CommandDetailsDialog({
           <X size={20} aria-hidden="true" />
         </button>
       </header>
-      <div className="command-dialog-body">
+      <div className="command-dialog-body modal-window-body">
         <p className="eyebrow">
           {category?.name[language]}
           {category && " · "}

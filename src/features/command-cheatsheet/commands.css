@@ -166,61 +166,7 @@
     color: var(--cds-text-primary);
 }
 
-.command-dialog {
-    position: fixed;
-    inset: 0;
-    width: min(680px, calc(100% - 32px));
-    max-width: none;
-    max-height: min(90dvh, calc(100dvh - 32px));
-    margin: auto;
-    padding: 0;
-    border: 1px solid var(--cds-border-subtle);
-    background: var(--cds-background);
-    color: var(--cds-text-primary);
-    overflow: hidden;
-}
-
-.command-dialog[open] {
-    display: flex;
-    flex-direction: column;
-}
-
-.command-dialog::backdrop {
-    background: color-mix(in srgb, var(--cds-header) 45%, transparent);
-}
-
-.command-dialog-heading {
-    display: flex;
-    flex-shrink: 0;
-    align-items: start;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 16px;
-    border-bottom: 1px solid var(--cds-border-subtle);
-}
-
-.command-dialog-heading h2 {
-    margin: 0;
-    min-width: 0;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-
-.command-dialog-heading .command-dialog-close {
-    width: 48px;
-    padding: 0;
-    flex-shrink: 0;
-    background: transparent;
-}
-
 .command-dialog-body {
-    padding: 16px;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    overflow-wrap: anywhere;
     font-size: 14px;
     line-height: 1.4;
 }
@@ -397,11 +343,6 @@
 
 @media(max-width: 671px) {
 
-    .command-dialog-heading,
-    .command-dialog-body {
-        padding: 12px;
-    }
-
     .command-parameters>div {
         grid-template-columns: minmax(0, 1fr);
         margin-top: 8px;
@@ -419,21 +360,7 @@
  *
  * 详情命令使用独立于紧凑结果行的阅读字号。
  */
-.command-dialog {
-    width: min(960px, calc(100% - 32px));
-}
-
-.command-dialog-heading {
-    align-items: center;
-    padding: 8px 24px;
-}
-
-.command-dialog-heading h2 {
-    font-size: 20px;
-}
-
 .command-dialog-body {
-    padding: 16px 24px 24px;
     line-height: 1.6;
 }
 
@@ -449,19 +376,12 @@
 }
 
 @media (max-width: 671px) {
-    .command-dialog-heading {
-        padding: 8px 12px;
-    }
-
-    .command-dialog-body {
-        padding: 12px;
-    }
-
     .command-row-body>.command-description {
         font-size: 13px;
     }
 
 }
+
 /* Layout inspired by Uiverse.io by Yaya12085 — https://uiverse.io/Yaya12085
  * Keep title/action sizing independent of code width / 标题与操作尺寸独立于命令内容宽度。
  */
@@ -514,7 +434,8 @@
     outline-offset: 2px;
 }
 
-@media (max-width: 671px), (pointer: coarse) {
+@media (max-width: 671px),
+(pointer: coarse) {
     .command-heading .command-details-trigger {
         flex-basis: 40px;
         width: 40px;
@@ -524,5 +445,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .command-heading .command-details-trigger { transition: none; }
+    .command-heading .command-details-trigger {
+        transition: none;
+    }
 }

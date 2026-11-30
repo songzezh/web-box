@@ -725,32 +725,8 @@
  * editors and the mobile drawer.
  * 原生模态对话框进入浏览器顶层，背景样式同时用于编辑器及移动抽屉。
  */
-.rl-modal {
-    border: 0;
-    padding: 0;
-    color: var(--cds-text-primary);
-    background: var(--cds-background);
-    width: min(720px, calc(100% - 32px));
-    max-height: 90dvh;
-    box-shadow: 0 2px 6px rgb(0 0 0 / .3)
-}
-
-.rl-modal::backdrop,
 .rl-drawer::backdrop {
     background: rgb(0 0 0 / .5)
-}
-
-.rl-modal>header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--cds-border-subtle)
-}
-
-.rl-modal h2 {
-    font-size: 20px;
-    font-weight: 400
 }
 
 .rl-form {

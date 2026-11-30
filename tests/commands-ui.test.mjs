@@ -251,15 +251,27 @@ test("favorite persists and global language switch updates UI without changing c
 });
 
 test("existing theme control switches themes while command content stays mounted", async () => {
+  // Theme changes must preserve the open native window and its scroll position.
+  // 主题变化必须保留已打开的原生窗口及其滚动位置。
+  await click(document.querySelector(".command-details-trigger"));
+  const modal = document.querySelector("dialog.command-dialog");
+  const body = modal.querySelector(".modal-window-body");
+  body.scrollTop = 25;
+  assert.equal(modal.querySelectorAll(".modal-dot").length, 3);
+  assert.equal(modal.querySelector(".modal-window-controls").getAttribute("aria-hidden"), "true");
   const beforeTheme = document.documentElement.dataset.theme;
   await click(document.querySelector(".theme-toggle:not(.language-toggle)"));
   assert.notEqual(document.documentElement.dataset.theme, beforeTheme);
+  assert.equal(document.querySelector("dialog.command-dialog"), modal);
+  assert.equal(body.scrollTop, 25);
+  assert.equal(modal.open, true);
   assert.equal(rows().length, 22);
   assert.equal(
     document.querySelector(".command-code code").textContent,
     "git init",
   );
   await click(document.querySelector(".theme-toggle:not(.language-toggle)"));
+  await click(modal.querySelector(".command-dialog-close"));
 });
 
 test("persistent categories filter without a drawer or background scroll lock", async () => {

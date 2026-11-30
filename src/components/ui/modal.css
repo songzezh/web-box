@@ -1,0 +1,192 @@
+/* Shared modal tokens follow root data-theme, including the existing system mode.
+ * 公共变量跟随根主题（含系统模式）；仅容器采用窗口圆角，内部控件保留 Carbon 规范。
+ * Light mode design reference: From Uiverse.io by ozgeozkaraa01
+ * Dark mode design reference: From Uiverse.io by Manish-Tamang */
+:root {
+  --modal-background: #f3f4f6;
+  --modal-foreground: var(--cds-text-primary);
+  --modal-muted-foreground: #525252;
+  --modal-border: transparent;
+  --modal-shadow: 0 24px 64px -12px rgb(0 0 0 / .22), 0 8px 24px -8px rgb(0 0 0 / .12);
+  --modal-overlay: rgb(0 0 0 / .35);
+  --modal-dot-red: #ef4444;
+  --modal-dot-yellow: #facc15;
+  --modal-dot-green: #22c55e;
+  --modal-radius: 10px;
+  --modal-padding: 24px;
+  --modal-section-gap: 16px;
+  --modal-dot-size: 12px;
+  --modal-dot-gap: 8px;
+}
+
+:root[data-theme=dark] {
+  --modal-background: #000;
+  --modal-muted-foreground: #a8a8a8;
+  --modal-border: rgb(255 255 255 / .08);
+  --modal-shadow: 0 24px 64px -12px rgb(0 0 0 / .6), 0 8px 24px -8px rgb(0 0 0 / .4);
+  --modal-overlay: rgb(0 0 0 / .65);
+  --modal-dot-yellow: #eab308;
+}
+
+/* Native top-layer/focus behavior is retained. Never display a closed dialog.
+ * 保留原生顶层及焦点行为；关闭状态不能被 flex 样式意外显示。 */
+dialog.modal-window {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: var(--modal-padding);
+  border: 1px solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  background: var(--modal-background);
+  color: var(--modal-foreground);
+  box-shadow: var(--modal-shadow);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+dialog.modal-window.command-dialog {
+  width: min(960px, calc(100vw - 48px));
+}
+
+dialog.modal-window[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--modal-section-gap);
+}
+
+dialog.modal-window::backdrop {
+  background: var(--modal-overlay);
+}
+
+.modal-window>.modal-window-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 40px;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--modal-section-gap);
+  padding: 0;
+  border: 0;
+}
+
+.modal-window-header>h2 {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.modal-window>.modal-window-header>button {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--modal-muted-foreground);
+}
+
+.modal-window>.modal-window-header>button:hover {
+  background: var(--cds-layer-hover);
+  color: var(--modal-foreground);
+}
+
+.modal-window :focus-visible {
+  outline-offset: -2px;
+}
+
+.modal-window-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--modal-dot-gap);
+  user-select: none;
+}
+
+.modal-dot {
+  width: var(--modal-dot-size);
+  height: var(--modal-dot-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.modal-dot-red {
+  background: var(--modal-dot-red);
+}
+
+.modal-dot-yellow {
+  background: var(--modal-dot-yellow);
+}
+
+.modal-dot-green {
+  background: var(--modal-dot-green);
+}
+
+.modal-window>.modal-window-body {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0;
+}
+
+.modal-window-body img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.modal-window-body pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.modal-window-body>.rl-form {
+  padding: 0;
+}
+
+/* Footer remains in its original form for submit semantics; sticky keeps actions visible.
+ * Footer 保留在原表单中以维持提交语义；粘性定位使长表单操作区持续可见。 */
+.modal-window-body .rl-form footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--modal-background);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-block: 12px 0;
+}
+
+@media(max-width: 640px) {
+  dialog.modal-window {
+    max-width: calc(100vw - 32px);
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 16px;
+  }
+
+  .modal-window>.modal-window-header {
+    gap: 12px;
+  }
+
+  .modal-window-body .rl-form footer {
+    gap: 8px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+  .modal-window,
+  .modal-window::backdrop {
+    animation: none;
+    transition: none;
+  }
+}
