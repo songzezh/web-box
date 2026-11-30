@@ -170,7 +170,7 @@ test("resource creation, synchronized favorites, editing, bulk archive and confi
 });
 test("view preferences, tree expansion, route filters and existing language switching update the library", async () => {
   await mount("/resource/spaces/photography");
-  assert.ok(document.querySelector('.rl-results-bar [aria-current="page"]').textContent.includes("Photography"));
+  assert.ok(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent.includes("Photography"));
   await click(document.querySelector('[aria-label="Grid View"]'));
   assert.ok(document.querySelector(".rl-grid"));
   assert.equal(
@@ -183,7 +183,7 @@ test("view preferences, tree expansion, route filters and existing language swit
   assert.ok(document.querySelector("table"));
   assert.equal(document.querySelectorAll("tbody tr").length, 2);
   await act(async () => i18n.changeLanguage("zh-CN"));
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "字体");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "字体");
   assert.ok(button("添加资源"));
   assert.ok(button("导入书签"));
   await act(async () => i18n.changeLanguage("en"));
@@ -333,7 +333,7 @@ test("mobile drawer selection closes the dialog and restores navigation-trigger 
     document.querySelector('.rl-drawer a[href="/resource/favorites"]'),
   );
   assert.equal(document.querySelector(".rl-drawer").open, false);
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Favorites");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Favorites");
   assert.equal(
     document.activeElement,
     document.querySelector(".rl-mobile-toggle"),
@@ -428,13 +428,13 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
   assert.ok(selected);
   assert.equal(selected.getAttribute("aria-current"), "page");
   assert.equal(general.getAttribute("aria-expanded"), "true");
-  const heading = document.querySelector('.rl-results-bar [aria-current="page"]').textContent;
+  const heading = document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent;
   assert.ok(sidebar.querySelector(".rl-sidebar-header"));
   assert.equal(viewport.contains(sidebar.querySelector(".rl-sidebar-header")), false);
   await click(sidebar.querySelector('[aria-label="Collapse All"]'));
   assert.equal(general.getAttribute("aria-expanded"), "false");
   assert.equal(selected.getAttribute("aria-current"), "page");
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, heading);
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, heading);
   const scrolls = [];
   Object.defineProperty(viewport, "clientHeight", { configurable: true, value: 200 });
   viewport.getBoundingClientRect = () => ({ top: 50, bottom: 250 });
@@ -476,7 +476,7 @@ test("auxiliary filters stay independent of directory navigation, search and sor
   assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
   assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Sort"), false);
   await click(button("Reset Filters", panel));
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   assert.equal(document.querySelector(".rl-active-filters"), null);
@@ -486,7 +486,7 @@ test("auxiliary filters stay independent of directory navigation, search and sor
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   await mount("/resource?category=fonts&space=photography&type=font");
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector('.rl-filters select').value, "font");
   assert.ok([...document.querySelectorAll(".rl-sidebar a")].some((a) => a.getAttribute("href").includes("type=font")));
 });
@@ -495,7 +495,7 @@ test("directory selection retains filters and empty results offer scoped recover
   await mount("/resource/spaces/general/fonts?q=not-a-real-resource&type=article");
   assert.equal(document.querySelector(".rl-empty h2").textContent, "No matching resources.");
   await click(button("Clear Search", document.querySelector(".rl-empty")));
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector('.rl-filters select').value, "article");
   const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
   await click(all);
@@ -536,7 +536,7 @@ test("sidebar tags collapse independently, preserve multi-selection and reset wi
   await click(button("Reset Filters", document.querySelector(".rl-filters")));
   assert.equal(trigger().querySelector("small"), null);
   assert.equal(trigger().getAttribute("aria-expanded"), "true");
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   await mount(`/resource?tags=${first.id}`);
@@ -563,7 +563,7 @@ test("legacy tag routes remain selectable and clearable through the sidebar", as
 test("collection filters and sidebar entries are removed while historical links preserve other conditions", async () => {
   const before = structuredClone(repository.getLibrary());
   await mount("/resource/spaces/general/fonts?collection=missing&q=font&sort=za&type=font");
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "Fonts");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
@@ -576,7 +576,7 @@ test("collection filters and sidebar entries are removed while historical links 
   await mount("/resource/spaces/general/fonts?q=font&sort=za&type=font");
   assert.equal(document.querySelectorAll(".rl-list article, .rl-grid article, tbody tr").length, count);
   await mount("/resource/collections/deleted?collection=missing&q=font&sort=za&type=font");
-  assert.equal(document.querySelector('.rl-results-bar [aria-current="page"]').textContent, "All Resources");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   assert.equal(document.querySelector(".rl-filters select").value, "font");

@@ -382,6 +382,11 @@ export default function ResourceLibrary({
         {nav(true)}
       </dialog>
       <div className="rl-content">
+          <nav className="rl-breadcrumb" aria-label={t("lib.breadcrumb")}>
+            <Link to="/resource">{t("lib.title")}</Link>
+            <span> / </span>
+            <span aria-current="page">{notFound ? t("lib.notFound") : title}</span>
+          </nav>
         {/* Storage failures retain raw export access; dismissing a message cannot clear the repository recovery requirement.
             存储失败时保留原始数据导出入口；关闭消息不能清除仓库恢复要求。 */}
         {(error || message) && (
@@ -590,11 +595,7 @@ export default function ResourceLibrary({
           </div>
         )}
         <div className="rl-results-bar">
-          <nav aria-label={t("lib.breadcrumb")}>
-            <Link to="/resource">{t("lib.title")}</Link>
-            <span> / </span>
-            <span aria-current="page">{notFound ? t("lib.notFound") : title}</span>
-          </nav>
+
 
           <label className="rl-check">
             <input

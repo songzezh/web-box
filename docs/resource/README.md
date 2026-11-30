@@ -58,15 +58,12 @@ Existing text search across collection names remains supported.
 当前项目不在本地持久化集合筛选。集合元数据与归属仍用于既有编辑、批量管理、数据校验和
 导入导出，避免丢失历史数据；搜索集合名称的既有文本检索能力保留。
 
-
 The main resource toolbar combines sidebar access, search, Filters, sorting, view mode,
-import/export and Add Resource. Directory context remains in the compact results-row
-breadcrumb; the separate heading/description block has been removed. Filters opens a
+import/export and Add Resource. Directory context appears in the compact breadcrumb above the toolbar; the separate heading/description block has been removed. Filters opens a
 nonmodal fixed-position portal, dismisses on outside pointer interaction or Escape,
 and restores trigger focus on Escape. Viewport clamping and content-width container
 queries keep controls usable on narrow layouts without shifting the resource list.
 
-统一工具栏整合侧栏开关、搜索、筛选、排序、视图、导入导出与添加资源。目录信息保留在
-列表操作行的紧凑面包屑中，原独立标题与介绍块已移除。筛选使用非模态 fixed Portal
+统一工具栏整合侧栏开关、搜索、筛选、排序、视图、导入导出与添加资源。目录信息显示在工具栏上方的紧凑面包屑中，原独立标题与介绍块已移除。筛选使用非模态 fixed Portal
 浮层，点击外部或 Escape 关闭，Escape 恢复触发按钮焦点；视口坐标约束及按内容宽度
 生效的容器查询处理窄屏布局，展开筛选不推动资源列表。

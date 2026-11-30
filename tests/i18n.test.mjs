@@ -94,7 +94,7 @@ test('direct language toggle updates live content and metadata without changing 
   await mount()
   const originalUrl = window.location.href
   const main = document.getElementById('main-content')
-  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-results-bar [aria-current="page"]')).textContent, 'Development & Engineering')
+  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent, 'Development & Engineering')
   assert.equal(trigger().textContent, '')
   assert.equal(trigger().title, 'Switch to Chinese')
   assert.equal(trigger().getAttribute('aria-label'), 'Switch to Chinese')
@@ -107,7 +107,7 @@ test('direct language toggle updates live content and metadata without changing 
   assert.equal(trigger().title, '切换为英文')
   assert.equal(trigger().getAttribute('aria-label'), '切换为英文')
   assert.equal(document.querySelector('[role="menu"]'), null)
-  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-results-bar [aria-current="page"]')).textContent, '开发与工程')
+  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent, '开发与工程')
   assert.equal(document.title, '开发与工程 — Web Box')
   assert.equal(document.documentElement.lang, 'zh-CN')
   assert.match(document.querySelector('meta[name="description"]').content, /隐私/)
@@ -129,7 +129,7 @@ test('direct language toggle updates live content and metadata without changing 
   assert.equal(trigger().title, 'Switch to Chinese')
   assert.equal(trigger().getAttribute('aria-label'), 'Switch to Chinese')
   assert.equal(localStorage.getItem('web-box:language'), 'en')
-  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-results-bar [aria-current="page"]')).textContent, 'Development & Engineering')
+  assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent, 'Development & Engineering')
   assert.equal(document.documentElement.lang, 'en')
   assert.equal(document.documentElement.dataset.theme, 'dark')
   assert.equal(localStorage.getItem('web-box:favorites'), '["json-formatter"]')
@@ -146,9 +146,9 @@ test('both languages cover existing routes, resource empty states and local tool
       await act(async () => { window.location.hash = `#${path}`; await new Promise(resolve => window.setTimeout(resolve, 0)) })
       assert.equal(document.documentElement.lang, language)
       assert.doesNotMatch(document.getElementById('main-content').textContent, /(?:common|resources|categories|tools|navigation):/)
-      assert.ok((document.querySelector('h1') ?? document.querySelector('.rl-results-bar [aria-current="page"]')).textContent.trim())
+      assert.ok((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent.trim())
       if (path === '/resources/ext-security') assert.match(document.getElementById('main-content').textContent, language === 'en' ? /No resources in this directory/ : /暂无资源/)
-      if (path === '/not-a-page') assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-results-bar [aria-current="page"]')).textContent, language === 'en' ? 'Page not found.' : '找不到页面。')
+      if (path === '/not-a-page') assert.equal((document.querySelector('h1') ?? document.querySelector('.rl-breadcrumb [aria-current="page"]')).textContent, language === 'en' ? 'Page not found.' : '找不到页面。')
     }
   }
 })

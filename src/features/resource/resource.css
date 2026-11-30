@@ -474,7 +474,7 @@
     color: var(--cds-text-secondary)
 }
 
-.rl-results-bar nav { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12px }
+.rl-breadcrumb { min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; color: var(--cds-text-secondary); padding-block: 4px 8px }
 
 .rl-layout .rl-check,
 .rl-filters .rl-check,
