@@ -8,17 +8,12 @@ import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from "react"
 import { usePreference } from "../usePreference";
 import { NavLink, useLocation } from "react-router-dom";
 import {
-  Archive,
   FoldVertical,
   LocateFixed,
-  Bookmark,
   File,
   FolderOpen,
-  Clock,
   Folder,
-  Library as LibraryIcon,
   Settings,
-  Star,
   ChevronRight,
 } from "lucide-react";
 import { useResourceTranslation } from "../useResourceTranslation";
@@ -34,6 +29,7 @@ import { filterResources } from "../domain";
 export function ResourceSidebar({
   db,
   onNavigate,
+  onHome,
   onManage,
   selectedTo,
   expansion,
@@ -44,6 +40,7 @@ export function ResourceSidebar({
   tagMode,
   onTagModeChange,
 }: {
+  onHome: () => void;
   tagsExpanded: boolean;
   onTagsExpandedChange: (expanded: boolean) => void;
   selectedTags: string[];
@@ -176,17 +173,10 @@ export function ResourceSidebar({
           </ResourceTreeNode>
         );
       });
-  const items = [
-    ["", LibraryIcon, "all"],
-    ["/favorites", Star, "favorites"],
-    ["/recent", Clock, "recent"],
-    ["/read-later", Bookmark, "readLater"],
-    ["/archive", Archive, "archive"],
-  ] as const;
   return (
     <nav className="rl-navigation" aria-label={t("lib.title")}>
       <header className="rl-sidebar-header">
-        <h2>{t("lib.title")}</h2>
+        <h2><NavLink className="rl-home-link" end to="/resource" onClick={() => { onHome(); onNavigate?.(); }}>{t("lib.title")}</NavLink></h2>
         <button type="button" title={t("lib.collapseAll")} aria-label={t("lib.collapseAll")} onClick={(event) => { event.currentTarget.focus(); collapseAll(); }}>
           <FoldVertical size={16} aria-hidden="true" />
         </button>
@@ -197,13 +187,6 @@ export function ResourceSidebar({
       </header>
       <div className="rl-sidebar-scroll" ref={viewport} onScroll={handleScroll} tabIndex={0} aria-label={t("lib.navigationScroll")}>
 
-        {items.map(([path, Icon, key]) => (
-          <NavLink key={key} end to={{ pathname: "/resource" + path, search }} onClick={onNavigate}>
-            <Icon size={16} />
-            <span>{t("lib." + key)}</span>
-          </NavLink>
-        ))}
-        <h3>{t("lib.spaces")}</h3>
         <ul className="rl-resource-tree">
           {db.spaces
             .slice()

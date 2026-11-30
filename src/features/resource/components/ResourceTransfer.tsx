@@ -1,9 +1,9 @@
 /**
  * @file Preview bookmark imports or confirmed backup replacement; export
- * all/current/favorite/selected resources through local downloads. JSON preserves file
+ * all/current/selected resources through local downloads. JSON preserves file
  * bytes; HTML/CSV do not.
  *
- * 预览书签导入或确认后的备份替换；通过本地下载导出全部、当前、收藏或选中资源。JSON 保留文件内容，HTML/CSV 不保留。
+ * 预览书签导入或确认后的备份替换；通过本地下载导出全部、当前或选中资源。JSON 保留文件内容，HTML/CSV 不保留。
  */
 import { useRef, useState } from "react";
 import { useResourceTranslation } from "../useResourceTranslation";
@@ -212,11 +212,11 @@ export function ResourceImportDialog({
   );
 }
 /**
- * Export all/current/favorite/selected resources from db; current and selected come from
+ * Export all/current/selected resources from db; current and selected come from
  * the parent view. JSON includes referenced bytes, while HTML/CSV omit library-only
  * details; errors remain in the dialog.
  *
- * 从 db 导出全部、当前、收藏或选中资源，current 与 selected 来自父级视图。JSON 包含引用文件内容，HTML/CSV 省略资源库专有信息；错误保留在对话框内。
+ * 从 db 导出全部、当前或选中资源，current 与 selected 来自父级视图。JSON 包含引用文件内容，HTML/CSV 省略资源库专有信息；错误保留在对话框内。
  */
 export function ResourceExportDialog({
   db,
@@ -238,13 +238,7 @@ export function ResourceExportDialog({
       ? db.resources
       : scope === "current"
         ? current
-        : scope === "favorites"
-          ? db.resources.filter((r) =>
-              db.favorites.some(
-                (f) => f.entityType === "resource" && f.entityId === r.id,
-              ),
-            )
-          : db.resources.filter((r) => selected.includes(r.id));
+        : db.resources.filter((r) => selected.includes(r.id));
   return (
     <Modal title={t("lib.export")} close={close}>
       <div className="rl-form">
@@ -259,7 +253,7 @@ export function ResourceExportDialog({
         <label>
           {t("lib.scope")}
           <select value={scope} onChange={(e) => setScope(e.target.value)}>
-            {["all", "current", "favorites", "selected"].map((x) => (
+            {["all", "current", "selected"].map((x) => (
               <option key={x} value={x}>
                 {t("lib." + x)}
               </option>

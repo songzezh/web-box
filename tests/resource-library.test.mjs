@@ -268,29 +268,34 @@ test("category and collection deletion preserve resource entities; resource dele
   });
   removeCollection(db, "collection");
   assert.equal(db.resources.length, count);
-  db.favorites.push({
-    entityType: "resource",
-    entityId: r.id,
-    createdAt: r.createdAt,
-  });
   removeResources(db, [r.id]);
   assert.ok(db.sources.every((s) => s.resourceId !== r.id));
   assert.ok(!db.favorites.some((f) => f.entityId === r.id));
   repository.validateLibrary(db);
 });
-test("legacy tool favorites migrate once; unified favorites persist and reject unsafe transactions", () => {
+test("legacy tool favorites migrate once; unified favorites persist and reject unsafe transactions", async () => {
   const db = repository.getLibrary();
   assert.deepEqual(
     db.favorites.map((f) => [f.entityType, f.entityId]),
     [["tool", "command-cheatsheet"]],
   );
   const id = db.resources[0].id;
-  repository.setFavorite("resource", id, true);
-  repository.setFavorite("resource", id, true);
-  assert.equal(
-    repository.getLibrary().favorites.filter((f) => f.entityId === id).length,
-    1,
-  );
+  assert.throws(() => repository.setFavorite("resource", id, true));
+  const legacy = structuredClone(db);
+  legacy.favorites.push({ entityType: "resource", entityId: id, createdAt: legacy.resources[0].createdAt });
+  const backupService = await server.ssrLoadModule("/src/features/resource/backup.ts");
+  const restored = backupService.parseBackup(legacy).library;
+  assert.deepEqual(restored.resources, db.resources);
+  assert.deepEqual(restored.favorites, db.favorites);
+  // Reload old localStorage without rewriting unrelated keys or resource records.
+  // 重载历史存储，不改写无关存储键和资源记录。
+  const historical = structuredClone(db);
+  historical.favorites.push({ entityType: "resource", entityId: id, createdAt: db.resources[0].createdAt });
+  localStorage.setItem(repository.LIBRARY_KEY, JSON.stringify(historical));
+  window.dispatchEvent(new window.StorageEvent("storage", { key: repository.LIBRARY_KEY }));
+  assert.deepEqual(repository.getLibrary().resources, db.resources);
+  assert.deepEqual(repository.getLibrary().favorites, db.favorites);
+  assert.equal(JSON.parse(localStorage.getItem(repository.LIBRARY_KEY)).favorites.length, 2);
   repository.setFavorite("tool", "command-cheatsheet", false);
   assert.ok(
     !repository.getLibrary().favorites.some((f) => f.entityType === "tool"),

@@ -103,7 +103,6 @@ export function exportCsv(db: Library, resources: Resource[]) {
         "Categories",
         "Tags",
         "Collections",
-        "Favorite",
         "Added",
         "Last visited",
       ],
@@ -124,11 +123,6 @@ export function exportCsv(db: Library, resources: Resource[]) {
           .filter((x) => x.resourceId === r.id)
           .map((x) => db.collections.find((c) => c.id === x.collectionId)?.name)
           .join("; "),
-        String(
-          db.favorites.some(
-            (f) => f.entityType === "resource" && f.entityId === r.id,
-          ),
-        ),
         r.createdAt,
         r.lastVisitedAt ?? "",
       ]),
@@ -138,11 +132,11 @@ export function exportCsv(db: Library, resources: Resource[]) {
   );
 }
 /**
- * Return a shallow library subset with resource-linked relations/provenance/favorites
+ * Return a shallow library subset with resource-linked relations/provenance
  * filtered; retain all organization tables and tool favorites. Does not deep-clone
  * resource objects.
  *
- * 返回浅层资源库子集，筛选资源关联、来源及收藏；保留所有组织表和工具收藏，不深拷贝资源对象。
+ * 返回浅层资源库子集，筛选资源关联及来源；保留所有组织表和工具收藏，不深拷贝资源对象。
  */
 export function subsetLibrary(db: Library, resources: Resource[]): Library {
   const ids = new Set(resources.map((r) => r.id));
@@ -158,7 +152,7 @@ export function subsetLibrary(db: Library, resources: Resource[]): Library {
     ),
     sources: db.sources.filter((x) => ids.has(x.resourceId)),
     favorites: db.favorites.filter(
-      (x) => x.entityType === "tool" || ids.has(x.entityId),
+      (x) => x.entityType === "tool",
     ),
   };
 }

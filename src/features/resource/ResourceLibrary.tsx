@@ -21,8 +21,6 @@ import {
   Table,
   X,
 } from "lucide-react";
-import { tools } from "../../registry";
-import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
   LIBRARY_KEY,
   commitLibrary,
@@ -59,7 +57,6 @@ export default function ResourceLibrary({
   legacyCategory?: string;
 }) {
   const { db, error } = useLibrary();
-  const copy = useCatalogTranslation();
   const { t, i18n } = useResourceTranslation();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -107,8 +104,8 @@ export default function ResourceLibrary({
   const routeTag = section === "tags" ? parts[2] : undefined;
   /*
    * Directory scope comes only from the route. Independent attributes use query state;
-   * route tags compose with explicit tags, and recent defaults to visited sorting.
-   * 目录范围仅来自路由；独立属性由查询状态管理，路由标签与显式标签组合，最近访问默认按访问时间排序。
+   * route tags compose with explicit tags.
+   * 目录范围仅来自路由；独立属性由查询状态管理，路由标签与显式标签组合。
    */
   const filters: Filters = {
     q: params.get("q") ?? "",
@@ -122,17 +119,9 @@ export default function ResourceLibrary({
     ],
     tagMode: params.get("tagMode") ?? "and",
     type: params.get("type") ?? "",
-    status:
-      params.get("status") ||
-      (section === "archive"
-        ? "archived"
-        : section === "read-later"
-          ? "read-later"
-          : ""),
+    status: params.get("status") ?? "",
     source: params.get("source") ?? "",
-    favorite: section === "favorites" || params.get("favorite") === "true",
-    recent: section === "recent",
-    sort: params.get("sort") || (section === "recent" ? "visited" : sort),
+    sort: params.get("sort") || sort,
   };
   const results = filterResources(db, filters);
   /*
@@ -145,9 +134,9 @@ export default function ResourceLibrary({
   );
   // Active conditions include effective route/query tags once; Filter count excludes sidebar tags.
   // 生效条件仅计算一次路由/查询合并标签；Filter 计数不再包含侧栏标签。
-  const auxiliaryKeys = ["type", "status", "source", "tags", "favorite"];
+  const auxiliaryKeys = ["type", "status", "source", "tags"];
   const active = [...params.entries()].filter(([key, value]) =>
-    auxiliaryKeys.includes(key) && key !== "tags" && !!value && (key !== "favorite" || value === "true"),
+    auxiliaryKeys.includes(key) && key !== "tags" && !!value,
   );
   if (filters.tags?.length) active.push(["tags", filters.tags.join(",")]);
   const chips = active.flatMap(([key, value]) =>
@@ -165,9 +154,6 @@ export default function ResourceLibrary({
   // 仅在结果为空时检查未筛选范围，避免正常列表重复计算目录范围。
   const scopeCount = results.length || filterResources(db, {
     space: routeSpace, category: routeCategory, tags: routeTag ? [routeTag] : [],
-    favorite: section === "favorites",
-    recent: section === "recent",
-    status: section === "archive" ? "archived" : section === "read-later" ? "read-later" : "",
   }).length;
   const title = routeCategory
     ? categoryPath(db, routeCategory, zh)
@@ -178,10 +164,6 @@ export default function ResourceLibrary({
         : t(
             "lib." +
               ({
-                favorites: "favorites",
-                recent: "recent",
-                "read-later": "readLater",
-                archive: "archive",
                 manage: "manage",
               }[section] ?? "all"),
           );
@@ -192,10 +174,6 @@ export default function ResourceLibrary({
         ? parts.length === 3
         : [
             "",
-            "favorites",
-            "recent",
-            "read-later",
-            "archive",
             "manage",
           ].includes(section) && parts.length <= 2;
   const notFound =
@@ -241,17 +219,6 @@ export default function ResourceLibrary({
     run(() => {
       const next = structuredClone(db);
       for (const id of selectedVisible) {
-        if (action === "favorite" || action === "unfavorite") {
-          next.favorites = next.favorites.filter(
-            (f) => f.entityType !== "resource" || f.entityId !== id,
-          );
-          if (action === "favorite")
-            next.favorites.push({
-              entityType: "resource",
-              entityId: id,
-              createdAt: now(),
-            });
-        }
         if (["active", "read-later", "archived"].includes(action)) {
           const r = next.resources.find((r) => r.id === id)!;
           r.status = action as Resource["status"];
@@ -320,9 +287,13 @@ export default function ResourceLibrary({
     navigate({ pathname: "/resource", search: next.toString() }, { replace: true });
     setSelected([]);
   };
+  // Home clears URL-backed conditions and sorting, but preserves directory expansion.
+  // 首页清空 URL 筛选及排序，保留目录展开状态；当前列表没有分页状态。
+  const resetHome = () => { setSort("az"); setSelected([]); };
   const nav = (mobile = false) => (
     <ResourceSidebar
       db={db}
+      onHome={resetHome}
       expansion={expansion}
       tagsExpanded={tagsExpanded}
       onTagsExpandedChange={setTagsExpanded}
@@ -344,6 +315,15 @@ export default function ResourceLibrary({
       }}
     />
   );
+  // Retired shortcuts reset their entire query; obsolete favorite queries are ignored.
+  // 废弃快捷路由清空全部查询条件；旧收藏查询仅移除失效字段。
+  if (["favorites", "recent", "read-later", "archive"].includes(section))
+    return <Navigate replace to="/resource" />;
+  if (params.has("favorite")) {
+    const next = new URLSearchParams(params);
+    next.delete("favorite");
+    return <Navigate replace to={{ pathname, search: next.toString() }} />;
+  }
   // Historical query directories are replaced once with a canonical tree route. Route wins
   // on conflicting links; removing obsolete parameters prevents two directory sources.
   // 历史目录查询一次替换为目录路由；冲突时路由优先，移除旧参数以避免双重目录来源。
@@ -383,7 +363,7 @@ export default function ResourceLibrary({
       </dialog>
       <div className="rl-content">
           <nav className="rl-breadcrumb" aria-label={t("lib.breadcrumb")}>
-            <Link to="/resource">{t("lib.title")}</Link>
+            <Link to="/resource" onClick={resetHome}>{t("lib.title")}</Link>
             <span> / </span>
             <span aria-current="page">{notFound ? t("lib.notFound") : title}</span>
           </nav>
@@ -500,16 +480,6 @@ export default function ResourceLibrary({
                 ))}
               </select>
             </label>
-            {section !== "favorites" && <label className="rl-check">
-              <input
-                type="checkbox"
-                checked={params.get("favorite") === "true"}
-                onChange={(e) =>
-                  set("favorite", e.target.checked ? "true" : "")
-                }
-              />
-              {t("lib.favorites")}
-            </label>}
           </div>
           {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
         </ResourceFilterPopover>
@@ -582,8 +552,7 @@ export default function ResourceLibrary({
                       .split(",")
                       .map((id) => db.tags.find((t) => t.id === id)?.name ?? id)
                       .join(", ")
-                  : key === "favorite" ? t("lib.favorites")
-                    : t(`lib.${key}.${value}`, { defaultValue: value })}
+                  : t(`lib.${key}.${value}`, { defaultValue: value })}
                 <X size={12} />
               </button>
             ))}
@@ -617,8 +586,6 @@ export default function ResourceLibrary({
           <div className="rl-bulk">
             <div className="rl-toolbar">
               {[
-                "favorite",
-                "unfavorite",
                 "read-later",
                 "archived",
                 "active",
@@ -699,19 +666,6 @@ export default function ResourceLibrary({
                 {t("lib.removeCategory")}
               </button>
             </div>
-          </div>
-        )}
-        {section === "favorites" && (
-          <div className="rl-tool-favorites">
-            {db.favorites
-              .filter((f) => f.entityType === "tool")
-              .map((f) => tools.find((t) => t.id === f.entityId))
-              .filter((x) => !!x)
-              .map((tool) => (
-                <Link key={tool.id} to={tool.path}>
-                  {copy.tool(tool.id)}
-                </Link>
-              ))}
           </div>
         )}
         {/* Distinguish invalid routes from valid empty results while sharing the same result area.

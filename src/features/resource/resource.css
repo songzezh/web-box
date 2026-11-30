@@ -841,12 +841,6 @@
     overflow-wrap: anywhere
 }
 
-.rl-tool-favorites {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 16px
-}
-
 .rl-management {
     padding: 16px;
     margin-bottom: 16px;
@@ -979,4 +973,20 @@
 .rl-tag-mode select { width: 100%; min-width: 0 }
 @media (prefers-reduced-motion: reduce) {
     .rl-tags-trigger svg, .rl-tags-expansion { transition: none }
+}
+
+/* Title remains typographic navigation in both themes. / 两种主题均保留标题式导航。 */
+.rl-navigation .rl-sidebar-header .rl-home-link {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none
+}
+.rl-navigation .rl-sidebar-header .rl-home-link:hover { color: var(--cds-link-primary) }
+.rl-navigation .rl-sidebar-header .rl-home-link:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: 3px
 }

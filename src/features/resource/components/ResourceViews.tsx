@@ -14,13 +14,12 @@ import {
   Globe,
   MoreHorizontal,
   Pencil,
-  Star,
   Trash,
   Type,
 } from "lucide-react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, Resource } from "../types";
-import { loadFile, setFavorite, updateLibrary } from "../repository";
+import { loadFile, updateLibrary } from "../repository";
 import { now, reorderResource } from "../domain";
 import { normalizeUrl } from "../bookmarkParser";
 import { Modal } from "./Modal";
@@ -145,10 +144,6 @@ export function ResourceViews({
       report(String(e));
     }
   };
-  const favorite = (r: Resource) =>
-    db.favorites.some(
-      (f) => f.entityType === "resource" && f.entityId === r.id,
-    );
   const toggleSelect = (id: string) =>
     onSelect(
       selected.includes(id)
@@ -168,15 +163,6 @@ export function ResourceViews({
         item.visitCount++;
       }),
     );
-  const star = (r: Resource) => (
-    <button
-      aria-label={t(favorite(r) ? "lib.unfavorite" : "lib.favorite")}
-      aria-pressed={favorite(r)}
-      onClick={() => act(() => setFavorite("resource", r.id))}
-    >
-      <Star size={16} fill={favorite(r) ? "currentColor" : "none"} />
-    </button>
-  );
   const actions = (r: Resource) => (
     <div className="rl-actions">
       <button
@@ -394,7 +380,6 @@ export function ResourceViews({
                   "spaces",
                   "categories",
                   "tags",
-                  "favorites",
                   "status",
                   "added",
                   "visited",
@@ -452,7 +437,6 @@ export function ResourceViews({
                   </td>
                   <td>{category(r)}</td>
                   <td>{tags(r)}</td>
-                  <td>{star(r)}</td>
                   <td>{t("lib.status." + r.status)}</td>
                   <td>{r.createdAt.slice(0, 10)}</td>
                   <td>{r.lastVisitedAt?.slice(0, 10) ?? "—"}</td>
@@ -477,7 +461,6 @@ export function ResourceViews({
               {r.status !== "active" && (
                 <small>{t("lib.status." + r.status)}</small>
               )}
-              {star(r)}
               {actions(r)}
             </article>
           ))}
@@ -501,7 +484,6 @@ export function ResourceViews({
               {details.createdAt.slice(0, 10)}
             </p>
             <div>
-              {star(details)}
               <button
                 onClick={() => {
                   edit(details);

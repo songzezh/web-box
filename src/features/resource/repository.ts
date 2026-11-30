@@ -349,11 +349,9 @@ export function validateLibrary(value: unknown): asserts value is Library {
   for (const f of db.favorites) {
     const key = JSON.stringify([f.entityType, f.entityId]);
     if (
-      !["tool", "resource"].includes(f.entityType) ||
+      f.entityType !== "tool" ||
       !text(f.entityId) ||
-      favorites.has(key) ||
-      (f.entityType === "resource" &&
-        !db.resources.some((r) => r.id === f.entityId))
+      favorites.has(key)
     )
       throw new Error("Invalid favorite");
     favorites.add(key);
@@ -397,6 +395,17 @@ const listeners = new Set<() => void>();
 function emit() {
   listeners.forEach((fn) => fn());
 }
+/** Drop retired references at input boundaries without touching resources or tool favorites.
+ * 输入边界丢弃旧资源收藏引用，不修改资源记录及工具收藏；下次正常提交时持久化清理。
+ */
+export function discardResourceFavorites(value: unknown) {
+  if (!value || typeof value !== "object" || !("favorites" in value)) return;
+  if (Array.isArray(value.favorites))
+    value.favorites = value.favorites.filter((entry: unknown) =>
+      !entry || typeof entry !== "object" || !("entityType" in entry) || entry.entityType !== "resource",
+    );
+}
+
 /**
  * Lazily read/validate metadata or seed an absent library and migrate legacy tool
  * favorites once. Cache the snapshot; failures retain original stored data and expose a
@@ -410,6 +419,7 @@ export function getLibrary(): Library {
     const raw = localStorage.getItem(LIBRARY_KEY);
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
+      discardResourceFavorites(parsed);
       validateLibrary(parsed);
       snapshot = parsed;
       failure = "";
@@ -454,6 +464,7 @@ export function commitLibrary(next: Library, recovery = false) {
   getLibrary();
   if (failure && !recovery)
     throw new Error("Storage recovery required: " + failure);
+  discardResourceFavorites(next);
   validateLibrary(next);
   /*
    * One atomic localStorage write: failures leave the last committed snapshot intact.
@@ -490,16 +501,17 @@ export function updateLibrary(mutate: (db: Library) => void) {
   commitLibrary(next);
 }
 /**
- * Set or toggle a tool/resource favorite in the shared library; omit enabled to invert
- * its current membership. Repository validation checks resource references.
+ * Set or toggle a tool favorite in the shared library; omit enabled to invert
+ * its current membership. Repository validation checks tool identities.
  *
- * 在共享资源库设置或切换工具及资源收藏；省略 enabled 则反转当前状态。仓库验证资源引用。
+ * 在共享资源库设置或切换工具收藏；省略 enabled 则反转当前状态。仓库验证工具标识。
  */
 export function setFavorite(
-  entityType: "tool" | "resource",
+  entityType: "tool",
   entityId: string,
   enabled?: boolean,
 ) {
+  if (entityType !== "tool") throw new Error("Only tool favorites are supported");
   updateLibrary((db) => {
     const exists = db.favorites.some(
       (f) => f.entityType === entityType && f.entityId === entityId,

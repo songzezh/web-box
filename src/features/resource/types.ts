@@ -34,8 +34,8 @@ export type ResourceType =
   | "font"
   | "other";
 /**
- * Workflow state independent of favorites and category membership.
- * 独立于收藏及分类归属的工作流状态。
+ * Workflow state independent of category membership.
+ * 独立于分类归属的工作流状态。
  */
 export type ResourceStatus = "active" | "read-later" | "archived";
 /**
@@ -253,15 +253,15 @@ export interface Collection {
 }
 /**
  * Shared favorite identity: entityType and entityId form the lookup pair for
- * tools/resources.
- * 共享收藏标识：entityType 与 entityId 组成工具及资源查询对。
+ * tools.
+ * 共享工具收藏标识：entityType 与 entityId 组成查询对。
  */
 export interface FavoriteReference {
   /**
-   * Discriminates tool registry IDs from resource entity IDs.
-   * 区分工具注册表 ID 与资源实体 ID。
+   * Identifies tool registry IDs.
+   * 标识工具注册表 ID。
    */
-  entityType: "tool" | "resource";
+  entityType: "tool";
   /**
    * Target identity interpreted according to entityType.
    * 根据 entityType 解释的目标标识。
@@ -426,8 +426,8 @@ export interface Library {
     order: number;
   }[];
   /**
-   * Shared typed tool/resource favorite references.
-   * 工具与资源共用的带类型收藏引用。
+   * Shared tool favorite references.
+   * 共享工具收藏引用。
    */
   favorites: FavoriteReference[];
   /**

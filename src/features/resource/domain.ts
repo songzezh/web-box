@@ -191,9 +191,9 @@ export function importBookmarks(
 }
 /**
  * Mutate a draft to remove resources and their memberships, provenance and resource
- * favorites; binary cleanup occurs only after repository commit.
+ * associations; binary cleanup occurs only after repository commit.
  *
- * 从草稿删除资源及其归属、来源和资源收藏；二进制清理仅在仓库提交后进行。
+ * 从草稿删除资源及其归属、来源；二进制清理仅在仓库提交后进行。
  */
 export function removeResources(db: Library, ids: string[]) {
   const set = new Set(ids);
@@ -206,9 +206,6 @@ export function removeResources(db: Library, ids: string[]) {
     (r) => !set.has(r.resourceId),
   );
   db.sources = db.sources.filter((r) => !set.has(r.resourceId));
-  db.favorites = db.favorites.filter(
-    (f) => f.entityType !== "resource" || !set.has(f.entityId),
-  );
 }
 /**
  * Remove the selected category subtree and its relations in place; retain resources even
@@ -308,8 +305,8 @@ export interface Filters {
    */
   type?: string;
   /**
-   * Exact workflow-state match independent of favorites.
-   * 独立于收藏的精确工作流状态匹配。
+   * Exact workflow-state match.
+   * 精确工作流状态匹配。
    */
   status?: string;
   /**
@@ -318,28 +315,17 @@ export interface Filters {
    */
   source?: string;
   /**
-   * When true, require a resource favorite reference.
-   * 为 true 时要求具有资源收藏引用。
-   */
-  favorite?: boolean;
-  /**
-   * When true, require lastVisitedAt; no date cutoff is applied.
-   * 为 true 时要求具有 lastVisitedAt，不设日期截止范围。
-   */
-  recent?: boolean;
-  /**
    * Select title/date/count/manual order; unknown values default to ascending title.
    * 选择标题、日期、次数或手动顺序，未知值默认按标题升序。
    */
   sort?: string;
 }
 /**
- * Intersect space/category-subtree/type/status/source/favorite/recent/tag
+ * Intersect space/category-subtree/type/status/source/tag
  * scope, apply substring search, then independent attribute filters. Return a
- * newly sorted array without mutating the library; recent means any recorded visit, not a
- * time window.
+ * newly sorted array without mutating the library.
  *
- * 先限定空间与分类子树，再搜索资源和关联名称，最后按独立属性取交集。返回新排序数组，不修改资源库；recent 指存在访问记录，并非时间窗口。
+ * 先限定空间与分类子树，再搜索资源和关联名称，最后按独立属性取交集。返回新排序数组，不修改资源库。
  */
 export function filterResources(db: Library, f: Filters): Resource[] {
   const cats = f.category ? descendants(db, f.category) : undefined;
@@ -384,15 +370,7 @@ export function filterResources(db: Library, f: Filters): Resource[] {
     }
     if (
       (f.type && r.type !== f.type) ||
-      (f.status && r.status !== f.status) ||
-      (f.recent && !r.lastVisitedAt)
-    )
-      return false;
-    if (
-      f.favorite &&
-      !db.favorites.some(
-        (x) => x.entityType === "resource" && x.entityId === r.id,
-      )
+      (f.status && r.status !== f.status)
     )
       return false;
     if (

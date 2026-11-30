@@ -99,7 +99,7 @@ const submit = (form) =>
     ),
   );
 
-test("resource creation, synchronized favorites, editing, bulk archive and confirmed deletion persist", async () => {
+test("resource creation, editing, bulk archive and confirmed deletion persist", async () => {
   await mount();
   assert.equal(document.querySelectorAll(".rl-results article").length, 370);
   await click(button("Add Resource"));
@@ -119,15 +119,7 @@ test("resource creation, synchronized favorites, editing, bulk archive and confi
   let row = [...document.querySelectorAll("article")].find((x) =>
     x.textContent.includes("Resource UI Test"),
   );
-  await click(row.querySelector('[aria-label="Add to Favorites"]'));
-  assert.ok(
-    repository.getLibrary().favorites.some((f) => f.entityId === resource.id),
-  );
-  await mount("/resource/favorites");
-  assert.ok(
-    document.querySelector("article").textContent.includes("Resource UI Test"),
-  );
-  row = document.querySelector("article");
+  assert.equal(row.querySelector('[aria-label="Add to Favorites"]'), null);
   await click(row.querySelector('[aria-label="More Actions"]'));
   await click(button("Edit Resource"));
   await fill(document.querySelector("[name=title]"), "Resource UI Edited");
@@ -136,19 +128,16 @@ test("resource creation, synchronized favorites, editing, bulk archive and confi
     repository.getLibrary().resources.find((r) => r.id === resource.id).title,
     "Resource UI Edited",
   );
-  await click(document.querySelector("article input[type=checkbox]"));
+  await click(row.querySelector("input[type=checkbox]"));
   await click(button("Archived"));
   assert.equal(
     repository.getLibrary().resources.find((r) => r.id === resource.id).status,
     "archived",
   );
-  await mount("/resource/archive");
-  assert.ok(
-    document
-      .querySelector("article")
-      .textContent.includes("Resource UI Edited"),
-  );
-  await click(document.querySelector("article input[type=checkbox]"));
+  await mount("/resource?status=archived");
+  row = [...document.querySelectorAll("article")].find((x) => x.textContent.includes("Resource UI Edited"));
+  assert.ok(row);
+  await click(row.querySelector("input[type=checkbox]"));
   await click(button("Delete"));
   assert.ok(
     repository.getLibrary().resources.some((r) => r.id === resource.id),
@@ -330,10 +319,10 @@ test("mobile drawer selection closes the dialog and restores navigation-trigger 
   await click(document.querySelector(".rl-mobile-toggle"));
   assert.ok(document.querySelector(".rl-drawer").open);
   await click(
-    document.querySelector('.rl-drawer a[href="/resource/favorites"]'),
+    document.querySelector('.rl-drawer .rl-home-link'),
   );
   assert.equal(document.querySelector(".rl-drawer").open, false);
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Favorites");
+  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
   assert.equal(
     document.activeElement,
     document.querySelector(".rl-mobile-toggle"),
@@ -483,8 +472,8 @@ test("auxiliary filters stay independent of directory navigation, search and sor
   assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters");
   const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
   await click(all);
-  assert.equal(document.querySelector(".rl-search input").value, "font");
-  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  assert.equal(document.querySelector(".rl-search input").value, "");
+  assert.equal(document.querySelector(".rl-sort select").value, "az");
   await mount("/resource?category=fonts&space=photography&type=font");
   assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
   assert.equal(document.querySelector('.rl-filters select').value, "font");
@@ -499,8 +488,8 @@ test("directory selection retains filters and empty results offer scoped recover
   assert.equal(document.querySelector('.rl-filters select').value, "article");
   const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
   await click(all);
-  assert.equal(document.querySelector('.rl-filters select').value, "article");
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
+  assert.equal(document.querySelector('.rl-filters select').value, "");
+  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters");
 });
 
 // Disclosure state is transient and shared; tag state belongs to the URL and composes with scope.
@@ -616,4 +605,31 @@ test("unified toolbar owns search, filters, sort, view and add with an accessibl
   await click(add);
   assert.ok(document.querySelector('.rl-modal form'));
   await click(button('Cancel', document.querySelector('.rl-modal')));
+});
+
+// Home resets conditions while preserving tree disclosure. / 首页重置筛选但保留目录展开。
+test("Resource Library title clears all conditions and shortcuts redirect without favorite UI", async () => {
+  await mount("/resource/spaces/general/fonts?q=font&type=font&status=active&source=builtin&tags=missing&sort=za&page=4");
+  const expanded = localStorage.getItem("web-box:resource-expanded");
+  await click(document.querySelector(".rl-sidebar .rl-home-link"));
+  assert.equal(document.querySelector(".rl-search input").value, "");
+  assert.equal(document.querySelector(".rl-sort select").value, "az");
+  assert.equal(document.querySelector(".rl-active-filters"), null);
+  assert.equal(document.querySelector(".rl-resource-tree a.active"), null);
+  assert.equal(localStorage.getItem("web-box:resource-expanded"), expanded);
+  assert.equal(document.querySelector(".rl-sidebar-scroll").firstElementChild.className, "rl-resource-tree");
+  for (const path of ["favorites", "recent", "read-later", "archive"]) {
+    await mount(`/resource/${path}?q=missing&tags=missing&sort=za&category=fonts`);
+    assert.equal(document.querySelector(".rl-search input").value, "");
+    assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
+    assert.equal(document.querySelector(`.rl-sidebar a[href*="/${path}"]`), null);
+  }
+  await mount("/resource?favorite=true");
+  assert.equal(document.querySelector(".rl-active-filters"), null);
+  assert.equal(document.querySelector('[aria-label="Add to Favorites"]'), null);
+  await click(document.querySelector('[aria-label="Table View"]'));
+  assert.equal(document.querySelector("thead").textContent.includes("Favorites"), false);
+  await click(button("Add Resource"));
+  assert.equal(document.querySelector('[name="favorite"]'), null);
+  await click(button("Cancel", document.querySelector(".rl-modal")));
 });

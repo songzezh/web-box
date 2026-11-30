@@ -15,9 +15,9 @@ import { categoryPath, resourceTypes } from "../presentation";
 /**
  * Edit an existing resource or create one when resource is omitted. db supplies current
  * choices/duplicate checks; close runs after success or cancel. Save replaces
- * category/tag/collection/favorite membership and uses per-space Inbox when needed.
+ * category/tag/collection membership and uses per-space Inbox when needed.
  *
- * resource 省略时新建，否则编辑已有资源。db 提供选项及重复检查，成功或取消后调用 close。保存替换分类、标签、集合及收藏归属，必要时使用各空间收件箱。
+ * resource 省略时新建，否则编辑已有资源。db 提供选项及重复检查，成功或取消后调用 close。保存替换分类、标签及集合归属，必要时使用各空间收件箱。
  */
 export function ResourceEditor({
   db,
@@ -168,15 +168,6 @@ export function ResourceEditor({
               order,
             })),
         ];
-        next.favorites = next.favorites.filter(
-          (f) => f.entityType !== "resource" || f.entityId !== id,
-        );
-        if (form.has("favorite"))
-          next.favorites.push({
-            entityType: "resource",
-            entityId: id,
-            createdAt: now(),
-          });
         if (!resource)
           next.sources.push({
             id: uid(),
@@ -351,16 +342,6 @@ export function ResourceEditor({
               </option>
             ))}
           </select>
-        </label>
-        <label className="rl-check">
-          <input
-            name="favorite"
-            type="checkbox"
-            defaultChecked={db.favorites.some(
-              (f) => f.entityType === "resource" && f.entityId === resource?.id,
-            )}
-          />
-          {t("lib.favorites")}
         </label>
         {error && <p role="alert">{error}</p>}
         <footer>

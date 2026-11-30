@@ -11,6 +11,7 @@ import {
   loadFile,
   storeFile,
   validateLibrary,
+  discardResourceFavorites,
 } from "./repository";
 /**
  * Portable version-1 envelope: library metadata plus Base64 bytes/MIME type keyed by full
@@ -86,6 +87,7 @@ export async function createBackup(
 export function parseBackup(value: unknown): Backup {
   if (!value || typeof value !== "object") throw new Error("Invalid backup");
   if (!("format" in value)) {
+    discardResourceFavorites(value);
     validateLibrary(value);
     if (value.resources.some((r) => r.fileRef?.startsWith("idb:")))
       throw new Error("Backup is missing local file data");
@@ -104,6 +106,7 @@ export function parseBackup(value: unknown): Backup {
     typeof backup.files !== "object"
   )
     throw new Error("Invalid backup envelope");
+  discardResourceFavorites(backup.library);
   validateLibrary(backup.library);
   for (const r of backup.library.resources)
     if (r.fileRef?.startsWith("idb:")) {
