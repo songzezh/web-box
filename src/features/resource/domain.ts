@@ -303,11 +303,6 @@ export interface Filters {
    */
   tagMode?: string;
   /**
-   * Require membership of this collection.
-   * 要求归属此集合。
-   */
-  collection?: string;
-  /**
    * Exact resource-kind match; empty values do not restrict it.
    * 精确匹配资源种类，空值不限制。
    */
@@ -339,7 +334,7 @@ export interface Filters {
   sort?: string;
 }
 /**
- * Intersect space/category-subtree/type/status/source/favorite/recent/collection/tag
+ * Intersect space/category-subtree/type/status/source/favorite/recent/tag
  * scope, apply substring search, then independent attribute filters. Return a
  * newly sorted array without mutating the library; recent means any recorded visit, not a
  * time window.
@@ -355,6 +350,8 @@ export function filterResources(db: Library, f: Filters): Resource[] {
     const tags = db.tagRelations
       .filter((x) => x.resourceId === r.id)
       .map((x) => x.tagId);
+    // Collection labels remain searchable metadata for historical data, never a scope predicate.
+    // 集合名称保留为历史数据的可搜索元数据，不再作为范围筛选条件。
     const collections = db.collectionRelations
       .filter((x) => x.resourceId === r.id)
       .map((x) => x.collectionId);
@@ -398,7 +395,6 @@ export function filterResources(db: Library, f: Filters): Resource[] {
       )
     )
       return false;
-    if (f.collection && !collections.includes(f.collection)) return false;
     if (
       f.source &&
       !db.sources.some(

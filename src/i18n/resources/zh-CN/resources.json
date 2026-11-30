@@ -176,7 +176,6 @@
   "lib.source.imported": "导入",
   "lib.source.custom": "自定义",
   "lib.filter.favorite": "收藏",
-  "lib.filter.collection": "集合",
   "lib.descriptionField": "描述",
   "lib.details": "资源详情",
   "lib.exportRaw": "导出原始存储以便恢复",

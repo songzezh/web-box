@@ -1,8 +1,8 @@
 /**
- * @file Render resource-system views, localized space/category trees, collections and
+ * @file Render resource-system views, localized space/category trees and
  * popular tags; expansion preferences persist independently of navigation.
  *
- * 渲染资源系统视图、本地化空间分类树、集合和常用标签；展开偏好独立于导航持久化。
+ * 渲染资源系统视图、本地化空间分类树和标签；展开偏好独立于导航持久化。
  */
 import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from "react";
 import { usePreference } from "../usePreference";
@@ -227,34 +227,6 @@ export function ResourceSidebar({
               </ResourceTreeNode>
             ))}
         </ul>
-        <h3>
-          {t("lib.collections")}
-          <button
-            aria-label={t("lib.create")}
-            onClick={() => onManage("collections")}
-          >
-            +
-          </button>
-        </h3>
-        {db.collections
-          .slice()
-          .sort((a, b) => a.order - b.order)
-          .map((c) => (
-            <NavLink
-              to={{ pathname: "/resource/collections/" + c.id, search }}
-              key={c.id}
-              onClick={onNavigate}
-            >
-              <Folder size={14} />
-              <span>{c.name}</span>
-              <small>
-                {
-                  db.collectionRelations.filter((r) => r.collectionId === c.id)
-                    .length
-                }
-              </small>
-            </NavLink>
-          ))}
         {/* Visibility is shared separately from URL-backed selection: collapsing never resets tags.
             可见性与 URL 选中状态独立共享：折叠不会重置标签，也不写入持久化偏好。 */}
         <section className="rl-sidebar-tags">

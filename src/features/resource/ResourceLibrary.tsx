@@ -102,7 +102,6 @@ export default function ResourceLibrary({
   const routeCategory =
     legacyCategory ?? (section === "spaces" ? parts[3] : undefined);
   const routeTag = section === "tags" ? parts[2] : undefined;
-  const routeCollection = section === "collections" ? parts[2] : undefined;
   /*
    * Directory scope comes only from the route. Independent attributes use query state;
    * route tags compose with explicit tags, and recent defaults to visited sorting.
@@ -119,7 +118,6 @@ export default function ResourceLibrary({
       ]),
     ],
     tagMode: params.get("tagMode") ?? "and",
-    collection: params.get("collection") || routeCollection,
     type: params.get("type") ?? "",
     status:
       params.get("status") ||
@@ -144,7 +142,7 @@ export default function ResourceLibrary({
   );
   // Active conditions include effective route/query tags once; Filter count excludes sidebar tags.
   // 生效条件仅计算一次路由/查询合并标签；Filter 计数不再包含侧栏标签。
-  const auxiliaryKeys = ["type", "status", "collection", "source", "tags", "favorite"];
+  const auxiliaryKeys = ["type", "status", "source", "tags", "favorite"];
   const active = [...params.entries()].filter(([key, value]) =>
     auxiliaryKeys.includes(key) && key !== "tags" && !!value && (key !== "favorite" || value === "true"),
   );
@@ -164,7 +162,7 @@ export default function ResourceLibrary({
   // 仅在结果为空时检查未筛选范围，避免正常列表重复计算目录范围。
   const scopeCount = results.length || filterResources(db, {
     space: routeSpace, category: routeCategory, tags: routeTag ? [routeTag] : [],
-    collection: routeCollection, favorite: section === "favorites",
+    favorite: section === "favorites",
     recent: section === "recent",
     status: section === "archive" ? "archived" : section === "read-later" ? "read-later" : "",
   }).length;
@@ -174,22 +172,20 @@ export default function ResourceLibrary({
       ? label(db.spaces.find((s) => s.id === routeSpace)?.name ?? { en: "" })
       : routeTag
         ? db.tags.find((t) => t.id === routeTag)?.name
-        : routeCollection
-          ? db.collections.find((c) => c.id === routeCollection)?.name
-          : t(
-              "lib." +
-                ({
-                  favorites: "favorites",
-                  recent: "recent",
-                  "read-later": "readLater",
-                  archive: "archive",
-                  manage: "manage",
-                }[section] ?? "all"),
-            );
+        : t(
+            "lib." +
+              ({
+                favorites: "favorites",
+                recent: "recent",
+                "read-later": "readLater",
+                archive: "archive",
+                manage: "manage",
+              }[section] ?? "all"),
+          );
   const validPath =
     section === "spaces"
       ? parts.length >= 3 && parts.length <= 4
-      : ["tags", "collections"].includes(section)
+      : section === "tags"
         ? parts.length === 3
         : [
             "",
@@ -207,8 +203,7 @@ export default function ResourceLibrary({
         (c) =>
           c.id === routeCategory && (!routeSpace || c.spaceId === routeSpace),
       )) ||
-    (routeTag && !db.tags.some((t) => t.id === routeTag)) ||
-    (routeCollection && !db.collections.some((c) => c.id === routeCollection));
+    (routeTag && !db.tags.some((t) => t.id === routeTag));
   /*
    * Replace query history and clear selection when one explicit filter changes; preserve
    * unrelated parameters.
@@ -349,15 +344,18 @@ export default function ResourceLibrary({
   // Historical query directories are replaced once with a canonical tree route. Route wins
   // on conflicting links; removing obsolete parameters prevents two directory sources.
   // 历史目录查询一次替换为目录路由；冲突时路由优先，移除旧参数以避免双重目录来源。
-  if (params.has("category") || params.has("space")) {
+  // Retired collection scopes are stripped before rendering; repository memberships remain intact.
+  // 渲染前清理已停用的集合范围；不读取或修改仓库中的集合归属数据。
+  if (params.has("category") || params.has("space") || params.has("collection") || section === "collections") {
     const next = new URLSearchParams(params);
     const oldCategory = db.categories.find((c) => c.id === params.get("category"));
     const oldSpace = db.spaces.find((s) => s.id === params.get("space"));
     next.delete("category");
     next.delete("space");
+    next.delete("collection");
     const destination = routeSpace || routeCategory ? pathname
       : oldCategory ? `/resource/spaces/${oldCategory.spaceId}/${encodeURIComponent(oldCategory.id)}`
-      : oldSpace ? `/resource/spaces/${oldSpace.id}` : pathname;
+      : oldSpace ? `/resource/spaces/${oldSpace.id}` : section === "collections" ? "/resource" : pathname;
     return <Navigate replace to={{ pathname: destination, search: next.toString() }} />;
   }
   return (
@@ -555,20 +553,6 @@ export default function ResourceLibrary({
               </select>
             </label>
             <label>
-              {t("lib.collections")}
-              <select
-                value={params.get("collection") ?? ""}
-                onChange={(e) => set("collection", e.target.value)}
-              >
-                <option value="">{t("lib.any")}</option>
-                {db.collections.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
               {t("lib.source")}
               <select
                 value={filters.source}
@@ -609,9 +593,7 @@ export default function ResourceLibrary({
                       .split(",")
                       .map((id) => db.tags.find((t) => t.id === id)?.name ?? id)
                       .join(", ")
-                  : key === "collection"
-                    ? db.collections.find((c) => c.id === value)?.name ?? value
-                    : key === "favorite" ? t("lib.favorites")
+                  : key === "favorite" ? t("lib.favorites")
                     : t(`lib.${key}.${value}`, { defaultValue: value })}
                 <X size={12} />
               </button>

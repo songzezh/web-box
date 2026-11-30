@@ -472,7 +472,7 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
 test("auxiliary filters stay independent of directory navigation, search and sort", async () => {
   await mount("/resource/spaces/general/fonts?q=font&type=font&sort=za");
   const panel = document.querySelector(".rl-filters");
-  assert.equal(panel.querySelectorAll("select").length, 4);
+  assert.equal(panel.querySelectorAll("select").length, 3);
   assert.equal(panel.querySelector("summary").textContent, "Filters (1)");
   assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Sort"), false);
   await click(button("Reset Filters", panel));
@@ -513,7 +513,7 @@ test("sidebar tags collapse independently, preserve multi-selection and reset wi
   const trigger = () => document.querySelector(".rl-sidebar .rl-tags-trigger");
   assert.equal(trigger().getAttribute("aria-expanded"), "false");
   assert.equal(trigger().querySelector("small").textContent, "1");
-  assert.equal(document.querySelectorAll(".rl-filters select").length, 4);
+  assert.equal(document.querySelectorAll(".rl-filters select").length, 3);
   assert.equal(document.querySelector(".rl-filters select[multiple]"), null);
   assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters (1)");
   await click(trigger());
@@ -556,4 +556,29 @@ test("legacy tag routes remain selectable and clearable through the sidebar", as
   assert.equal(document.querySelector(".rl-sidebar .rl-tags-trigger small"), null);
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
+});
+
+// Retired collection scopes cannot restrict results or mutate compatible stored metadata.
+// 已停用的集合范围不能限制结果，也不能修改兼容保留的存储元数据。
+test("collection filters and sidebar entries are removed while historical links preserve other conditions", async () => {
+  const before = structuredClone(repository.getLibrary());
+  await mount("/resource/spaces/general/fonts?collection=missing&q=font&sort=za&type=font");
+  assert.equal(document.querySelector("h1").textContent, "Fonts");
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  assert.equal(document.querySelector(".rl-filters summary").textContent, "Filters (1)");
+  assert.equal(document.querySelector(".rl-filters").textContent.includes("Collections"), false);
+  assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Collection"), false);
+  assert.equal(document.querySelector(".rl-sidebar").textContent.includes("Collections"), false);
+  assert.equal(document.querySelector('a[href*="collection="]'), null);
+  assert.equal(document.querySelector(".rl-sidebar .rl-tags-trigger").getAttribute("aria-expanded"), "false");
+  const count = document.querySelector(".rl-heading p").textContent;
+  await mount("/resource/spaces/general/fonts?q=font&sort=za&type=font");
+  assert.equal(document.querySelector(".rl-heading p").textContent, count);
+  await mount("/resource/collections/deleted?collection=missing&q=font&sort=za&type=font");
+  assert.equal(document.querySelector("h1").textContent, "All Resources");
+  assert.equal(document.querySelector(".rl-search input").value, "font");
+  assert.equal(document.querySelector(".rl-sort select").value, "za");
+  assert.equal(document.querySelector(".rl-filters select").value, "font");
+  assert.deepEqual(repository.getLibrary(), before);
 });

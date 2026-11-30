@@ -177,7 +177,6 @@
   "lib.source.imported": "Imported",
   "lib.source.custom": "Custom",
   "lib.filter.favorite": "Favorites",
-  "lib.filter.collection": "Collection",
   "lib.descriptionField": "Description",
   "lib.details": "Resource Details",
   "lib.exportRaw": "Export Stored Data for Recovery",
