@@ -40,7 +40,6 @@
   "lib.navigationScroll": "Resource navigation",
   "lib.expandSidebar": "Show Sidebar",
   "lib.title": "Resource Library",
-  "lib.description": "A personal library for bookmarks, references, files and digital resources.",
   "lib.all": "All Resources",
   "lib.favorites": "Favorites",
   "lib.recent": "Recently Visited",
@@ -79,8 +78,6 @@
   "lib.selected": "Selected Resources",
   "lib.current": "Current Results / Space / Category",
   "lib.selectedCount": "{{count}} selected",
-  "lib.resourceCount": "{{count}} resources",
-  "lib.localFirst": "Local-first · Private by default",
   "lib.collapse": "Toggle sidebar",
   "lib.breadcrumb": "Resource breadcrumb",
   "lib.notFound": "Resource destination not found",
@@ -184,5 +181,6 @@
   "lib.clearSearch": "Clear Search",
   "lib.emptyDirectory": "No resources in this directory.",
   "lib.noMatchingResources": "No matching resources.",
-  "lib.noMatchingHint": "Try adjusting your search or filters."
+  "lib.noMatchingHint": "Try adjusting your search or filters.",
+  "lib.toolbar": "Resource toolbar"
 }

@@ -367,42 +367,6 @@
     min-width: 0
 }
 
-.rl-topline {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    color: var(--cds-text-secondary);
-    font-size: 12px
-}
-
-.rl-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 16px
-}
-
-.rl-heading h1 {
-    font-size: 32px;
-    font-weight: 300;
-    line-height: 1.25;
-    margin-bottom: 8px;
-    overflow-wrap: anywhere
-}
-
-.rl-heading p,
-.rl-intro {
-    color: var(--cds-text-secondary);
-    font-size: 13px
-}
-
-.rl-intro {
-    margin-bottom: 24px;
-    max-width: 760px
-}
-
 .rl-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -434,22 +398,43 @@
 }
 
 .rl-filters {
-    margin-top: 16px;
-    border-bottom: 1px solid var(--cds-border-subtle);
-    padding-bottom: 12px
+    position: fixed; z-index: 100; overflow: auto; padding: 16px;
+    background: var(--cds-layer-01); color: var(--cds-text-primary);
+    border: 1px solid var(--cds-border-subtle); box-shadow: 0 2px 6px rgb(0 0 0 / 15%)
 }
-
-.rl-filters summary {
-    cursor: pointer;
-    width: fit-content;
-    min-height: 32px
+.rl-filters[hidden] { display: none }
+.rl-filters select, .rl-filters button {
+    font: inherit; color: var(--cds-text-primary); background: var(--cds-layer-01);
+    border: 0; min-height: 40px; padding: 8px 12px
+}
+.rl-filters select { border-bottom: 1px solid var(--cds-border-subtle) }
+.rl-filters button { cursor: pointer }
+.rl-filters button:hover { background: var(--cds-layer-hover) }
+.rl-filters :focus-visible { outline: 2px solid var(--cds-focus); outline-offset: -2px }
+.rl-resource-toolbar { padding-block: 8px; min-width: 0 }
+.rl-resource-toolbar .rl-search { flex: 1 1 200px; min-width: 0 }
+.rl-toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; min-width: 0 }
+.rl-toolbar-actions > * { flex-shrink: 0 }
+.rl-toolbar-actions .rl-sort { min-width: 0; max-width: 100% }
+.rl-sort select { max-width: 100%; height: 40px }
+.rl-toolbar-add { margin-inline-start: auto; white-space: nowrap }
+.rl-resource-toolbar button { height: 40px }
+.rl-content { container-type: inline-size }
+.rl-toolbar-secondary-label { display: none }
+@container (max-width: 720px) {
+    .rl-resource-toolbar .rl-search { flex-basis: calc(100% - 48px) }
+    .rl-toolbar-actions { width: 100%; margin-inline-start: 0 }
+}
+@container (max-width: 420px) {
+    .rl-toolbar-add span { display: none }
+    .rl-toolbar-actions { gap: 4px }
 }
 
 .rl-filter-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
-    padding-block: 16px
+    padding-block: 0 12px
 }
 
 .rl-filter-grid label,
@@ -481,13 +466,18 @@
 
 .rl-results-bar {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 0;
+    padding: 8px 0;
     color: var(--cds-text-secondary)
 }
 
+.rl-results-bar nav { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12px }
+
 .rl-layout .rl-check,
+.rl-filters .rl-check,
 .rl-modal .rl-check {
     display: flex;
     flex-direction: row;
@@ -934,30 +924,8 @@
         display: inline-flex !important
     }
 
-    .rl-heading {
-        align-items: flex-start
-    }
-
-    .rl-heading h1 {
-        font-size: 24px
-    }
-
-    .rl-heading .rl-primary {
-        white-space: nowrap;
-        padding-inline: 8px
-    }
-
-    .rl-topline {
-        gap: 8px;
-        margin-bottom: 16px
-    }
-
     .rl-content {
         padding-top: 8px
-    }
-
-    .rl-toolbar .rl-search {
-        flex-basis: 100%
     }
 
     .rl-grid {

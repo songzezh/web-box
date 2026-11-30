@@ -9,6 +9,8 @@ import { useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
 import {
+  Download,
+  Upload,
   Grid2X2,
   List,
   Menu,
@@ -30,6 +32,7 @@ import {
 import { ensureTag, filterResources, now, removeResources } from "./domain";
 import type { Filters } from "./domain";
 import type { Resource } from "./types";
+import { ResourceFilterPopover } from "./components/ResourceFilterPopover";
 import { ResourceSidebar } from "./components/ResourceSidebar";
 import { usePreference } from "./usePreference";
 import { ResourceViews } from "./components/ResourceViews";
@@ -359,7 +362,7 @@ export default function ResourceLibrary({
     return <Navigate replace to={{ pathname: destination, search: next.toString() }} />;
   }
   return (
-    <section className={"rl-layout" + (collapsed ? " rl-collapsed" : "")}>
+    <section aria-label={notFound ? t("lib.notFound") : title} className={"rl-layout" + (collapsed ? " rl-collapsed" : "")}>
       <aside className="rl-sidebar" hidden={collapsed}>{nav()}</aside>
       <dialog
         ref={drawer}
@@ -379,45 +382,6 @@ export default function ResourceLibrary({
         {nav(true)}
       </dialog>
       <div className="rl-content">
-        <div className="rl-topline">
-          <button
-            className="rl-desktop-toggle"
-            aria-label={t(collapsed ? "lib.expandSidebar" : "lib.collapse")}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
-          >
-            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
-          </button>
-          <button
-            ref={trigger}
-            className="rl-mobile-toggle"
-            aria-label={t("lib.title")}
-            onClick={() => drawer.current?.showModal()}
-          >
-            <Menu size={18} />
-          </button>
-          <nav aria-label={t("lib.breadcrumb")}>
-            <Link to="/resource">{t("lib.title")}</Link>
-            <span> / </span>
-            <span aria-current="page">{title}</span>
-          </nav>
-        </div>
-        <header className="rl-heading">
-          <div>
-            <h1>{notFound ? t("lib.notFound") : title}</h1>
-            <p>
-              {t("lib.resourceCount", { count: results.length })} ·{" "}
-              {t("lib.localFirst")}
-            </p>
-          </div>
-          <button className="rl-primary" onClick={() => setEditor("new")}>
-            <Plus size={18} />
-            {t("lib.add")}
-          </button>
-        </header>
-        {section === "" && !legacyCategory && (
-          <p className="rl-intro">{t("lib.description")}</p>
-        )}
         {/* Storage failures retain raw export access; dismissing a message cannot clear the repository recovery requirement.
             存储失败时保留原始数据导出入口；关闭消息不能清除仓库恢复要求。 */}
         {(error || message) && (
@@ -459,7 +423,23 @@ export default function ResourceLibrary({
             <p>{t("lib.manageHint")}</p>
           </div>
         )}
-        <div className="rl-toolbar">
+        <div className="rl-toolbar rl-resource-toolbar" role="group" aria-label={t("lib.toolbar")}>
+          <button
+            className="rl-desktop-toggle"
+            aria-label={t(collapsed ? "lib.expandSidebar" : "lib.collapse")}
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+          </button>
+          <button
+            ref={trigger}
+            className="rl-mobile-toggle"
+            aria-label={t("lib.title")}
+            onClick={() => drawer.current?.showModal()}
+          >
+            <Menu size={18} />
+          </button>
           <label className="rl-search">
             <Search size={18} />
             <input
@@ -470,59 +450,8 @@ export default function ResourceLibrary({
               onChange={(e) => set("q", e.target.value)}
             />
           </label>
-          <label className="rl-sort">
-            <span className="sr-only">{t("lib.sort")}</span>
-            <select
-              value={filters.sort}
-              onChange={(e) => {
-                setSort(e.target.value);
-                set("sort", e.target.value);
-              }}
-            >
-              {[
-                "az",
-                "za",
-                "added",
-                "updated",
-                "visited",
-                "visits",
-                "manual",
-              ].map((x) => (
-                <option value={x} key={x}>
-                  {t("lib.sort." + x)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="rl-view-switch" aria-label={t("lib.view")}>
-            {(
-              [
-                ["list", List],
-                ["grid", Grid2X2],
-                ["table", Table],
-              ] as const
-            ).map(([key, Icon]) => (
-              <button
-                key={key}
-                aria-label={t("lib.view." + key)}
-                aria-pressed={view === key}
-                onClick={() => setView(key)}
-              >
-                <Icon size={18} />
-              </button>
-            ))}
-          </div>
-          <button onClick={() => setTransfer("import")}>
-            {t("lib.import")}
-          </button>
-          <button onClick={() => setTransfer("export")}>
-            {t("lib.export")}
-          </button>
-        </div>
-        {/* Auxiliary attributes compose with the directory route; search and sorting stay independent.
-            辅助属性与目录路由组合；搜索和排序保持独立，重置不会改变浏览范围。 */}
-        <details className="rl-filters">
-          <summary>{t("lib.filters")}{filterCount > 0 ? ` (${filterCount})` : ""}</summary>
+          <div className="rl-toolbar-actions">
+        <ResourceFilterPopover count={filterCount}>
           <div className="rl-filter-grid">
             <label>
               {t("lib.type")}
@@ -578,7 +507,62 @@ export default function ResourceLibrary({
             </label>}
           </div>
           {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
-        </details>
+        </ResourceFilterPopover>
+          <label className="rl-sort">
+            <span className="sr-only">{t("lib.sort")}</span>
+            <select
+              value={filters.sort}
+              onChange={(e) => {
+                setSort(e.target.value);
+                set("sort", e.target.value);
+              }}
+            >
+              {[
+                "az",
+                "za",
+                "added",
+                "updated",
+                "visited",
+                "visits",
+                "manual",
+              ].map((x) => (
+                <option value={x} key={x}>
+                  {t("lib.sort." + x)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="rl-view-switch" aria-label={t("lib.view")}>
+            {(
+              [
+                ["list", List],
+                ["grid", Grid2X2],
+                ["table", Table],
+              ] as const
+            ).map(([key, Icon]) => (
+              <button
+                key={key}
+                aria-label={t("lib.view." + key)}
+                aria-pressed={view === key}
+                onClick={() => setView(key)}
+              >
+                <Icon size={18} />
+              </button>
+            ))}
+          </div>
+          <button title={t("lib.import")} aria-label={t("lib.import")} onClick={() => setTransfer("import")}>
+            <Upload size={18} aria-hidden="true" /><span className="rl-toolbar-secondary-label">{t("lib.import")}</span>
+          </button>
+          <button title={t("lib.export")} aria-label={t("lib.export")} onClick={() => setTransfer("export")}>
+            <Download size={18} aria-hidden="true" /><span className="rl-toolbar-secondary-label">{t("lib.export")}</span>
+          </button>
+          <button className="rl-primary rl-toolbar-add" aria-label={t("lib.add")} title={t("lib.add")} onClick={() => setEditor("new")}>
+            <Plus size={18} aria-hidden="true" /><span>{t("lib.add")}</span>
+          </button>
+          </div>
+        </div>
+        {/* Auxiliary attributes compose with the directory route; search and sorting stay independent.
+            辅助属性与目录路由组合；搜索和排序保持独立，重置不会改变浏览范围。 */}
         {active.length > 0 && (
           <div className="rl-active-filters">
             {chips.map(([key, value]) => (
@@ -606,6 +590,12 @@ export default function ResourceLibrary({
           </div>
         )}
         <div className="rl-results-bar">
+          <nav aria-label={t("lib.breadcrumb")}>
+            <Link to="/resource">{t("lib.title")}</Link>
+            <span> / </span>
+            <span aria-current="page">{notFound ? t("lib.notFound") : title}</span>
+          </nav>
+
           <label className="rl-check">
             <input
               type="checkbox"

@@ -39,7 +39,6 @@
   "lib.navigationScroll": "资源导航",
   "lib.expandSidebar": "显示侧边栏",
   "lib.title": "资源库",
-  "lib.description": "统一管理书签、参考资料、文件及数字资源的个人资源库。",
   "lib.all": "全部资源",
   "lib.favorites": "收藏",
   "lib.recent": "最近访问",
@@ -78,8 +77,6 @@
   "lib.selected": "选中资源",
   "lib.current": "当前结果 / 空间 / 分类",
   "lib.selectedCount": "已选 {{count}} 项",
-  "lib.resourceCount": "{{count}} 项资源",
-  "lib.localFirst": "本地优先 · 默认私密",
   "lib.collapse": "折叠 / 展开侧边栏",
   "lib.breadcrumb": "资源面包屑",
   "lib.notFound": "未找到资源位置",
@@ -183,5 +180,6 @@
   "lib.clearSearch": "清除搜索",
   "lib.emptyDirectory": "当前目录暂无资源。",
   "lib.noMatchingResources": "没有匹配的资源。",
-  "lib.noMatchingHint": "请尝试调整搜索关键词或筛选条件。"
+  "lib.noMatchingHint": "请尝试调整搜索关键词或筛选条件。",
+  "lib.toolbar": "资源工具栏"
 }

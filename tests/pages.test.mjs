@@ -290,7 +290,7 @@ test("resource overview renders the unified library with all preserved resources
   const html = renderPage(ResourcesPage, "/resources", "*");
   assert.ok(html.includes("Resource Library"));
   for (const id of ["software-engineering", "photography", "daily-life", "general"]) assert.ok(html.includes(`/resource/spaces/${id}`));
-  assert.ok(html.includes("370 resources"));
+  assert.equal((html.match(/<article[ >]/g) ?? []).length, 370);
   assert.ok(html.includes("IBM Plex Sans Regular"));
   assert.ok(html.includes("Import Bookmarks"));
   assert.ok(html.includes('aria-label="Table View"'));
