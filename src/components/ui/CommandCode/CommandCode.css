@@ -1,6 +1,14 @@
 /* Shared Carbon tokens; no business layout dependencies / 共用 Carbon 变量，无业务布局依赖。 */
 .command-code {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: first baseline;
+  column-gap: 8px;
+  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, Consolas, monospace);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -13,39 +21,39 @@
 
 .command-code--sm {
   padding: 8px 12px;
+  font-size: 14px;
 }
 
 .command-code--lg {
   padding: 16px;
+  font-size: 16px;
 }
 
 .command-code--copyable {
-  min-height: 48px;
-  padding-right: 56px;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.command-code pre {
+.command-code__content {
   min-width: 0;
   max-width: 100%;
   margin: 0;
+  padding: 0;
   overflow-x: auto;
-  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, Consolas, monospace);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.65;
-  white-space: pre;
-  tab-size: 2;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--cds-border-subtle) transparent;
 }
 
-.command-code--sm pre {
-  font-size: 14px;
-}
-
-.command-code--lg pre {
-  font-size: 16px;
+.command-code pre {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  white-space: pre;
+  tab-size: 2;
+  background: transparent;
+  border: 0;
 }
 
 .command-code--wrap pre {
@@ -55,18 +63,24 @@
 
 .command-code code,
 .command-code .command-token {
+  margin: 0;
+  padding: 0;
   font: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .command-code .command-copy {
-  position: absolute;
-  top: 4px;
-  right: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  box-sizing: border-box;
+  font: inherit;
   padding: 0;
   border: 0;
   border-radius: 2px;
@@ -74,6 +88,21 @@
   color: var(--cds-text-secondary);
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Share the first text baseline with a zero-width line box inside the button.
+ * This aligns the icon with the first line even when wrapping or scrollbars add height.
+ * 按钮内零宽行框共享首行基线，换行或滚动条增加高度时图标仍对齐首行。
+ */
+.command-code .command-copy::before {
+  content: "\200b";
+}
+
+.command-code .command-copy > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .command-code .command-copy:hover {
@@ -98,8 +127,17 @@
   color: var(--command-dark);
 }
 
-.command-code__error {
-  margin: 8px 0 0;
+.command-code .command-code__error {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  right: 0;
+  width: min(100%, 32rem);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--cds-layer-hover);
+  color: var(--cds-text-primary);
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -107,5 +145,12 @@
 @media (prefers-reduced-motion: reduce) {
   .command-code .command-copy {
     transition: none;
+  }
+}
+@media (max-width: 671px), (pointer: coarse) {
+  .command-code .command-copy {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 }

@@ -48,7 +48,9 @@ before(async () => {
    *
    * jsdom 未实现浏览器原生对话框顶层机制。
    */
-  dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  dom.window.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
   dom.window.HTMLDialogElement.prototype.close = function () {
     const wasOpen = this.open;
     this.open = false;
@@ -57,7 +59,8 @@ before(async () => {
      *
      * 模拟原生 close()：关闭事件进入队列，而非同步派发。
      */
-    if (wasOpen) queueMicrotask(() => this.dispatchEvent(new dom.window.Event("close")));
+    if (wasOpen)
+      queueMicrotask(() => this.dispatchEvent(new dom.window.Event("close")));
   };
   server = await createServer({
     server: { middlewareMode: true, hmr: false },
@@ -69,11 +72,15 @@ before(async () => {
   root = createRoot(document.getElementById("root"));
   await act(async () =>
     root.render(
-      createElement(StrictMode, null, createElement(
-        MemoryRouter,
-        { initialEntries: ["/tools/command-cheatsheet"] },
-        createElement(App),
-      )),
+      createElement(
+        StrictMode,
+        null,
+        createElement(
+          MemoryRouter,
+          { initialEntries: ["/tools/command-cheatsheet"] },
+          createElement(App),
+        ),
+      ),
     ),
   );
 });
@@ -89,8 +96,10 @@ after(async () => {
 });
 const click = (element) => act(async () => element.click());
 const rows = () => document.querySelectorAll(".command-row");
-const chooseCategory = async index => {
-  await click(document.querySelectorAll(".command-category-list button")[index]);
+const chooseCategory = async (index) => {
+  await click(
+    document.querySelectorAll(".command-category-list button")[index],
+  );
 };
 const search = async (value) =>
   act(async () => {
@@ -154,8 +163,14 @@ test("copy success, denied and unavailable feedback; details and dangerous warni
   });
   await click(document.querySelector(".command-code button"));
   assert.equal(copied, "git init");
-  assert.equal(document.querySelector(".command-code button").textContent.trim(), "");
-  assert.match(document.querySelector(".command-code button").getAttribute("aria-label"), /Copied/);
+  assert.equal(
+    document.querySelector(".command-code button").textContent.trim(),
+    "",
+  );
+  assert.match(
+    document.querySelector(".command-code button").getAttribute("aria-label"),
+    /Copied/,
+  );
   assert.ok(document.querySelector(".command-code button .lucide-check"));
   Object.defineProperty(navigator, "clipboard", {
     value: {
@@ -177,10 +192,16 @@ test("copy success, denied and unavailable feedback; details and dangerous warni
   await click(document.querySelector(".command-code button"));
   assert.ok(document.querySelector('[role="alert"]'));
   assert.equal(document.querySelector("details"), null);
-  assert.equal(document.querySelectorAll(".command-details-trigger").length, 22);
+  assert.equal(
+    document.querySelectorAll(".command-details-trigger").length,
+    22,
+  );
   await click(document.querySelector(".command-details-trigger"));
   assert.equal(document.querySelector(".command-dialog").open, true);
-  assert.equal(document.querySelector("#command-dialog-title").textContent, "Initialize repository");
+  assert.equal(
+    document.querySelector("#command-dialog-title").textContent,
+    "Initialize repository",
+  );
   assert.equal(document.querySelector("#command-parameters-title"), null);
   assert.equal(document.querySelector("#command-examples-title"), null);
   await click(document.querySelector(".command-dialog-close"));
@@ -192,18 +213,22 @@ test("copy success, denied and unavailable feedback; details and dangerous warni
 });
 test("favorite persists and global language switch updates UI without changing command syntax", async () => {
   await click(document.querySelector(".command-favorite"));
-  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:resource-library:v1")).favorites.filter(f => f.entityType === "tool").map(f => f.entityId), [
-    "command-cheatsheet",
-  ]);
+  assert.deepEqual(
+    JSON.parse(localStorage.getItem("web-box:resource-library:v1"))
+      .favorites.filter((f) => f.entityType === "tool")
+      .map((f) => f.entityId),
+    ["command-cheatsheet"],
+  );
   assert.equal(
-    document
-      .querySelector(".command-favorite")
-      .getAttribute("aria-pressed"),
+    document.querySelector(".command-favorite").getAttribute("aria-pressed"),
     "true",
   );
   await act(async () => i18n.changeLanguage("zh-CN"));
   assert.equal(document.querySelector("h1").textContent, "常用命令速查");
-  assert.match(document.querySelector(".command-favorite").getAttribute("aria-label"), /取消收藏/);
+  assert.match(
+    document.querySelector(".command-favorite").getAttribute("aria-label"),
+    /取消收藏/,
+  );
   assert.equal(
     document.querySelector(".command-code code").textContent,
     "git init",
@@ -217,7 +242,12 @@ test("favorite persists and global language switch updates UI without changing c
     /永久丢弃/,
   );
   await click(document.querySelector(".command-favorite"));
-  assert.deepEqual(JSON.parse(localStorage.getItem("web-box:resource-library:v1")).favorites.filter(f => f.entityType === "tool").map(f => f.entityId), []);
+  assert.deepEqual(
+    JSON.parse(localStorage.getItem("web-box:resource-library:v1"))
+      .favorites.filter((f) => f.entityType === "tool")
+      .map((f) => f.entityId),
+    [],
+  );
 });
 
 test("existing theme control switches themes while command content stays mounted", async () => {
@@ -238,7 +268,10 @@ test("persistent categories filter without a drawer or background scroll lock", 
   assert.equal(document.querySelector(".command-category-trigger"), null);
   const sidebar = document.querySelector(".command-sidebar");
   assert.ok(sidebar);
-  assert.equal(document.querySelector(".command-content").parentElement, sidebar.parentElement);
+  assert.equal(
+    document.querySelector(".command-content").parentElement,
+    sidebar.parentElement,
+  );
   const buttons = sidebar.querySelectorAll("button");
   assert.equal(buttons.length, 10);
   assert.equal(document.querySelector('option[value="all"]'), null);
@@ -247,17 +280,24 @@ test("persistent categories filter without a drawer or background scroll lock", 
   document.body.style.overflow = "scroll";
   await search("verify");
   await chooseCategory(8); /*
- * OpenSSL, generated from the catalog.
- *
- * 从目录生成的 OpenSSL 数量。
- */
+   * OpenSSL, generated from the catalog.
+   *
+   * 从目录生成的 OpenSSL 数量。
+   */
   assert.equal(document.querySelector("#command-search").value, "verify");
   assert.equal(buttons[8].getAttribute("aria-pressed"), "true");
   assert.equal(buttons[0].getAttribute("aria-pressed"), "false");
-  assert.equal(document.querySelector("#command-category-select").value, "openssl");
+  assert.equal(
+    document.querySelector("#command-category-select").value,
+    "openssl",
+  );
   assert.equal(document.body.style.overflow, "scroll");
   assert.ok(rows().length > 0 && rows().length < 40);
-  assert.ok([...document.querySelectorAll(".command-code code")].every(code => code.textContent.startsWith("openssl ")));
+  assert.ok(
+    [...document.querySelectorAll(".command-code code")].every((code) =>
+      code.textContent.startsWith("openssl "),
+    ),
+  );
   await chooseCategory(0);
   await search("");
   document.body.style.overflow = "";
@@ -266,16 +306,30 @@ test("persistent categories filter without a drawer or background scroll lock", 
 test("mobile selection shares category state, search and translated names with the sidebar", async () => {
   await act(async () => i18n.changeLanguage("zh-CN"));
   const select = document.querySelector("#command-category-select");
-  assert.equal(document.querySelector("label[for=command-category-select]").textContent, "分类");
-  assert.equal(document.querySelector(".command-sidebar h2").textContent, "分类");
+  assert.equal(
+    document.querySelector("label[for=command-category-select]").textContent,
+    "分类",
+  );
+  assert.equal(
+    document.querySelector(".command-sidebar h2").textContent,
+    "分类",
+  );
   const buttons = document.querySelectorAll(".command-category-list button");
   assert.equal(select.options.length, buttons.length);
   for (const [index, option] of [...select.options].entries()) {
-    assert.ok(buttons[index].textContent.includes(option.textContent.replace(/ \(\d+\)$/, "")));
+    assert.ok(
+      buttons[index].textContent.includes(
+        option.textContent.replace(/ \(\d+\)$/, ""),
+      ),
+    );
   }
   await search("p12");
   select.focus();
-  await act(async () => select.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "/", bubbles: true })));
+  await act(async () =>
+    select.dispatchEvent(
+      new dom.window.KeyboardEvent("keydown", { key: "/", bubbles: true }),
+    ),
+  );
   assert.equal(document.activeElement, select);
   await act(async () => {
     select.value = "keytool";
@@ -284,12 +338,26 @@ test("mobile selection shares category state, search and translated names with t
   assert.equal(document.querySelector("#command-search").value, "p12");
   assert.equal(buttons[9].getAttribute("aria-pressed"), "true");
   assert.ok(rows().length > 0);
-  assert.ok([...document.querySelectorAll(".command-code code")].every(code => code.textContent.startsWith("keytool ")));
-  assert.match(document.querySelector(".command-code button").getAttribute("aria-label"), /复制命令/);
-  assert.ok([...document.querySelectorAll(".command-code button")].every(button => button.textContent.trim() === ""));
+  assert.ok(
+    [...document.querySelectorAll(".command-code code")].every((code) =>
+      code.textContent.startsWith("keytool "),
+    ),
+  );
+  assert.match(
+    document.querySelector(".command-code button").getAttribute("aria-label"),
+    /复制命令/,
+  );
+  assert.ok(
+    [...document.querySelectorAll(".command-code button")].every(
+      (button) => button.textContent.trim() === "",
+    ),
+  );
   await act(async () => i18n.changeLanguage("en"));
   assert.equal(select.value, "keytool");
-  assert.equal(document.querySelector(".command-sidebar h2").textContent, "Categories");
+  assert.equal(
+    document.querySelector(".command-sidebar h2").textContent,
+    "Categories",
+  );
   assert.match(select.options[0].textContent, /Git/);
   await chooseCategory(0);
   assert.equal(select.value, "git");
@@ -305,7 +373,8 @@ test("details dialog preserves filtering, restores focus and scroll, and copies 
   const scrollPosition = window.scrollY;
   let copied = [];
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: async value => copied.push(value) }, configurable: true,
+    value: { writeText: async (value) => copied.push(value) },
+    configurable: true,
   });
   trigger.focus();
   await click(trigger);
@@ -314,53 +383,103 @@ test("details dialog preserves filtering, restores focus and scroll, and copies 
   assert.equal(dialog.getAttribute("aria-modal"), "true");
   const terminal = dialog.querySelector(".command-code");
   assert.ok(dialog.querySelectorAll(".command-code").length >= 1);
-  assert.equal(terminal.querySelector("code").textContent, "git switch -c <branch-name>");
+  assert.equal(
+    terminal.querySelector("code").textContent,
+    "git switch -c <branch-name>",
+  );
   assert.equal(dialog.querySelector(".command-example .terminal-prompt"), null);
   assert.equal(document.activeElement.id, "command-dialog-title");
   assert.equal(document.body.style.overflow, "hidden");
-  assert.match(document.querySelector("#command-parameters-title").textContent, /Parameters/);
+  assert.match(
+    document.querySelector("#command-parameters-title").textContent,
+    /Parameters/,
+  );
   assert.match(dialog.textContent, /<branch-name>/);
-  assert.match(document.querySelector("#command-examples-title").textContent, /Examples/);
+  assert.match(
+    document.querySelector("#command-examples-title").textContent,
+    /Examples/,
+  );
   assert.match(dialog.textContent, /feature\/login/);
   assert.deepEqual(copied, []); /*
- * Details does not copy.
- *
- * 打开详情不会复制命令。
- */
+   * Details does not copy.
+   *
+   * 打开详情不会复制命令。
+   */
   await click(dialog.querySelector(".command-copy"));
   await click(dialog.querySelector(".command-example .command-copy"));
-  assert.deepEqual(copied, ["git switch -c <branch-name>", "git switch -c feature/login"]);
-  assert.ok(copied.every(value => !value.startsWith("$")));
+  assert.deepEqual(copied, [
+    "git switch -c <branch-name>",
+    "git switch -c feature/login",
+  ]);
+  assert.ok(copied.every((value) => !value.startsWith("$")));
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: async () => { throw Error("denied"); } }, configurable: true,
+    value: {
+      writeText: async () => {
+        throw Error("denied");
+      },
+    },
+    configurable: true,
   });
   await click(terminal.querySelector(".command-copy"));
-  assert.match(terminal.querySelector('[role="alert"]').textContent, /Copy failed/);
+  assert.match(
+    terminal.querySelector('[role="alert"]').textContent,
+    /Copy failed/,
+  );
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: async value => copied.push(value) }, configurable: true,
+    value: { writeText: async (value) => copied.push(value) },
+    configurable: true,
   });
   await click(terminal.querySelector(".command-copy"));
-  await act(async () => dialog.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "/", bubbles: true })));
+  await act(async () =>
+    dialog.dispatchEvent(
+      new dom.window.KeyboardEvent("keydown", { key: "/", bubbles: true }),
+    ),
+  );
   assert.notEqual(document.activeElement.id, "command-search");
   await act(async () => i18n.changeLanguage("zh-CN"));
-  assert.match(document.querySelector("#command-parameters-title").textContent, /参数说明/);
-  assert.equal(document.querySelector(".command-dialog-close").getAttribute("aria-label"), "关闭");
-  assert.match(dialog.querySelector(".command-copy").getAttribute("aria-label"), /已复制/);
-  await act(async () => dialog.dispatchEvent(new dom.window.Event("cancel", { cancelable: true })));
+  assert.match(
+    document.querySelector("#command-parameters-title").textContent,
+    /参数说明/,
+  );
+  assert.equal(
+    document.querySelector(".command-dialog-close").getAttribute("aria-label"),
+    "关闭",
+  );
+  assert.match(
+    dialog.querySelector(".command-copy").getAttribute("aria-label"),
+    /已复制/,
+  );
+  await act(async () =>
+    dialog.dispatchEvent(new dom.window.Event("cancel", { cancelable: true })),
+  );
   assert.equal(document.querySelector(".command-dialog"), null);
   assert.equal(document.body.style.overflow, "scroll");
   assert.equal(document.activeElement, trigger);
   assert.equal(window.scrollY, scrollPosition);
-  assert.equal(document.querySelector("#command-search").value, "git switch -c");
+  assert.equal(
+    document.querySelector("#command-search").value,
+    "git switch -c",
+  );
   assert.equal(document.querySelector("#command-category-select").value, "git");
   await click(trigger);
   const reopened = document.querySelector(".command-dialog");
-  await act(async () => reopened.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, clientX: -1, clientY: -1 })));
+  await act(async () =>
+    reopened.dispatchEvent(
+      new dom.window.MouseEvent("click", {
+        bubbles: true,
+        clientX: -1,
+        clientY: -1,
+      }),
+    ),
+  );
   assert.equal(document.querySelector(".command-dialog"), null);
   assert.equal(document.activeElement, trigger);
   await search("git reset --hard");
   await click(document.querySelector(".command-details-trigger"));
-  assert.match(document.querySelector(".command-dialog .command-warning").textContent, /永久丢弃/);
+  assert.match(
+    document.querySelector(".command-dialog .command-warning").textContent,
+    /永久丢弃/,
+  );
   await click(document.querySelector(".command-dialog-close"));
   await act(async () => i18n.changeLanguage("en"));
   await search("");
@@ -392,30 +511,54 @@ test("StrictMode and delayed native close events do not dismiss an open details 
   assert.equal(document.querySelector(".command-dialog"), null);
 });
 
-
 test("shared command component preserves multiline commands and copies without shell decoration", async () => {
-  const CommandCode = (await server.ssrLoadModule("/src/components/ui/CommandCode/CommandCode.tsx")).default;
+  const CommandCode = (
+    await server.ssrLoadModule("/src/components/ui/CommandCode/CommandCode.tsx")
+  ).default;
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
   const isolatedRoot = createRoot(host);
-  const command = 'Get-ChildItem -Path "$env:USERPROFILE"\n  # preserve indentation\n' + 'x'.repeat(500);
+  const command =
+    'Get-ChildItem -Path "$env:USERPROFILE"\n  # preserve indentation\n' +
+    "x".repeat(500);
   let copied;
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: async value => { copied = value; } }, configurable: true,
+    value: {
+      writeText: async (value) => {
+        copied = value;
+      },
+    },
+    configurable: true,
   });
   try {
-    await act(async () => isolatedRoot.render(createElement(CommandCode, {
-      code: command, language: "powershell", highlight: true,
-    })));
+    await act(async () =>
+      isolatedRoot.render(
+        createElement(CommandCode, {
+          code: command,
+          language: "powershell",
+          highlight: true,
+        }),
+      ),
+    );
     assert.equal(host.querySelector("pre code").textContent, command);
-    assert.equal(host.querySelector(".command-terminal-header, .terminal-dot, .terminal-prompt"), null);
+    assert.equal(
+      host.querySelector(
+        ".command-terminal-header, .terminal-dot, .terminal-prompt",
+      ),
+      null,
+    );
     assert.ok(host.querySelector(".command-code > .command-copy"));
     await click(host.querySelector(".command-copy"));
     assert.equal(copied, command);
     assert.ok(host.querySelector(".lucide-check"));
     Object.defineProperty(navigator, "clipboard", {
-      value: { writeText: async () => { throw Error("denied"); } }, configurable: true,
+      value: {
+        writeText: async () => {
+          throw Error("denied");
+        },
+      },
+      configurable: true,
     });
     await click(host.querySelector(".command-copy"));
     assert.equal(host.querySelector(".lucide-check"), null);
@@ -426,35 +569,57 @@ test("shared command component preserves multiline commands and copies without s
   }
 });
 
-
 test("public command API supports density, wrapping, plain text, callbacks and optional copy", async () => {
-  const { CommandCode } = await server.ssrLoadModule("/src/components/ui/CommandCode/index.ts");
+  const { CommandCode } = await server.ssrLoadModule(
+    "/src/components/ui/CommandCode/index.ts",
+  );
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
-  const code = '<script> & $HOME\r\n\tgit status  ';
+  const code = "<script> & $HOME\r\n\tgit status  ";
   const writes = [];
   const callbacks = [];
   Object.defineProperty(navigator, "clipboard", {
-    value: { writeText: async text => writes.push(text) }, configurable: true,
+    value: { writeText: async (text) => writes.push(text) },
+    configurable: true,
   });
   try {
-    await act(async () => root.render(createElement(CommandCode, {
-      code, highlight: false, copyable: false, wrap: true, size: "lg", className: "custom-command",
-    })));
+    await act(async () =>
+      root.render(
+        createElement(CommandCode, {
+          code,
+          highlight: false,
+          copyable: false,
+          wrap: true,
+          size: "lg",
+          className: "custom-command",
+        }),
+      ),
+    );
     assert.equal(host.querySelector("code").textContent, code);
     assert.equal(host.querySelector("script, button, .command-token"), null);
-    assert.ok(host.querySelector(".command-code--lg.command-code--wrap.custom-command"));
-    await act(async () => root.render(createElement(CommandCode, {
-      code, language: "unsupported", onCopy: text => callbacks.push(text),
-    })));
+    assert.ok(
+      host.querySelector(".command-code--lg.command-code--wrap.custom-command"),
+    );
+    await act(async () =>
+      root.render(
+        createElement(CommandCode, {
+          code,
+          language: "unsupported",
+          onCopy: (text) => callbacks.push(text),
+        }),
+      ),
+    );
     assert.equal(host.querySelector("code").textContent, code);
     assert.ok(host.querySelector(".command-code--md.command-code--copyable"));
     await click(host.querySelector("button"));
     assert.deepEqual(writes, [code]);
     assert.deepEqual(callbacks, [code]);
-    Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
     await click(host.querySelector("button"));
     assert.ok(host.querySelector('[role="alert"]'));
     assert.deepEqual(callbacks, [code]);
@@ -464,14 +629,18 @@ test("public command API supports density, wrapping, plain text, callbacks and o
   }
 });
 
-
 test("all command categories keep details in an independent header and override page button defaults", async () => {
   const styles = document.createElement("style");
-  styles.textContent = await readFile(new URL("../src/features/command-cheatsheet/commands.css", import.meta.url), "utf8");
+  styles.textContent = await readFile(
+    new URL("../src/features/command-cheatsheet/commands.css", import.meta.url),
+    "utf8",
+  );
   document.head.append(styles);
   try {
     await search("");
-    const categories = document.querySelectorAll(".command-category-list button").length;
+    const categories = document.querySelectorAll(
+      ".command-category-list button",
+    ).length;
     for (let index = 0; index < categories; index++) {
       await chooseCategory(index);
       assert.ok(rows().length > 0);
@@ -499,5 +668,90 @@ test("all command categories keep details in an independent header and override 
   } finally {
     styles.remove();
     await chooseCategory(0);
+  }
+});
+
+test("shared command layout resets content and isolates copy geometry from page defaults and feedback", async () => {
+  const { CommandCode } = await server.ssrLoadModule(
+    "/src/components/ui/CommandCode/index.ts",
+  );
+  const { createRoot } = await import("react-dom/client");
+  const styles = document.createElement("style");
+  styles.textContent =
+    (await readFile(
+      new URL(
+        "../src/components/ui/CommandCode/CommandCode.css",
+        import.meta.url,
+      ),
+      "utf8",
+    )) +
+    (await readFile(
+      new URL(
+        "../src/features/command-cheatsheet/commands.css",
+        import.meta.url,
+      ),
+      "utf8",
+    ));
+  document.head.append(styles);
+  const host = document.createElement("div");
+  host.className = "command-sheet";
+  document.body.append(host);
+  const isolated = createRoot(host);
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: async () => {} },
+  });
+  try {
+    await act(async () =>
+      isolated.render(
+        createElement(CommandCode, {
+          code: "git status",
+          size: "sm",
+          highlight: false,
+        }),
+      ),
+    );
+    const container = host.querySelector(".command-code");
+    const content = container.querySelector(".command-code__content");
+    const pre = content.querySelector("pre");
+    const button = container.querySelector("button");
+    const geometry = () => {
+      const style = window.getComputedStyle(button);
+      return [
+        style.position,
+        style.width,
+        style.height,
+        style.minHeight,
+        style.padding,
+      ];
+    };
+    const original = geometry();
+    assert.equal(original[1], "32px");
+    assert.equal(original[3], "32px");
+    assert.notEqual(original[0], "absolute");
+    assert.equal(
+      window.getComputedStyle(container).paddingTop,
+      window.getComputedStyle(container).paddingBottom,
+    );
+    assert.equal(window.getComputedStyle(container).display, "grid");
+    assert.equal(window.getComputedStyle(content).overflowX, "auto");
+    assert.equal(window.getComputedStyle(pre).margin, "0px");
+    assert.equal(window.getComputedStyle(pre).padding, "0px");
+    await click(button);
+    assert.ok(button.querySelector(".lucide-check"));
+    assert.deepEqual(geometry(), original);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    });
+    await click(button);
+    const alert = container.querySelector('[role="alert"]');
+    assert.equal(button.getAttribute("aria-describedby"), alert.id);
+    assert.equal(window.getComputedStyle(alert).position, "absolute");
+    assert.deepEqual(geometry(), original);
+  } finally {
+    await act(async () => isolated.unmount());
+    styles.remove();
+    host.remove();
   }
 });

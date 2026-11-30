@@ -3,7 +3,7 @@
  *
  * 支持按需高亮和 Clipboard API 原文复制的共享命令展示。
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Copy } from "lucide-react";
 import "./CommandCode.css";
@@ -54,12 +54,25 @@ export interface CommandCodeProps {
  */
 /** Display only; never execute commands / 仅展示，绝不执行命令。 */
 export default function CommandCode({
-  code, language = "bash", copyable = true, highlight = true,
-  wrap = false, size = "md", className = "", onCopy,
+  code,
+  language = "bash",
+  copyable = true,
+  highlight = true,
+  wrap = false,
+  size = "md",
+  className = "",
+  onCopy,
 }: CommandCodeProps) {
   const { t } = useTranslation("common");
-  const grammar: CommandLanguage | null = ["bash", "shell", "powershell", "json"].includes(language)
-    ? language as CommandLanguage : null;
+  const errorId = useId();
+  const grammar: CommandLanguage | null = [
+    "bash",
+    "shell",
+    "powershell",
+    "json",
+  ].includes(language)
+    ? (language as CommandLanguage)
+    : null;
   const [feedback, setFeedback] = useState<"copied" | "failed" | null>(null);
   /*
    * Refs hold timer/mount/copy-lock state without rendering; do not write feedback after
@@ -102,18 +115,55 @@ export default function CommandCode({
     }
     if (succeeded) onCopy?.(code);
   };
-  const label = t(feedback === "copied" ? "commandCode.copied" : feedback === "failed" ? "commandCode.failed" : "commandCode.copy");
+  const label = t(
+    feedback === "copied"
+      ? "commandCode.copied"
+      : feedback === "failed"
+        ? "commandCode.failed"
+        : "commandCode.copy",
+  );
   return (
-    <div className={`command-code command-code--${size}${wrap ? " command-code--wrap" : ""}${copyable ? " command-code--copyable" : ""} ${className}`}>
-      <pre tabIndex={0} aria-label={t("commandCode.command")}><code>
-        {highlight && grammar ? <Suspense fallback={code}><HighlightedCommand code={code} language={grammar} /></Suspense> : code}
-      </code></pre>
-      {copyable && <button className="command-copy" data-copied={feedback === "copied" || undefined}
-        type="button" onClick={copy} aria-label={label} title={label}>
-        {feedback === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-      </button>}
-      <span className="sr-only" role="status">{feedback === "copied" ? t("commandCode.copied") : ""}</span>
-      {feedback === "failed" && <p className="command-code__error" role="alert">{t("commandCode.failed")}</p>}
+    <div
+      className={`command-code command-code--${size}${wrap ? " command-code--wrap" : ""}${copyable ? " command-code--copyable" : ""} ${className}`}
+    >
+      <div className="command-code__content">
+        <pre tabIndex={0} aria-label={t("commandCode.command")}>
+          <code>
+            {highlight && grammar ? (
+              <Suspense fallback={code}>
+                <HighlightedCommand code={code} language={grammar} />
+              </Suspense>
+            ) : (
+              code
+            )}
+          </code>
+        </pre>
+      </div>
+      {copyable && (
+        <button
+          className="command-copy"
+          data-copied={feedback === "copied" || undefined}
+          type="button"
+          onClick={copy}
+          aria-label={label}
+          title={label}
+          aria-describedby={feedback === "failed" ? errorId : undefined}
+        >
+          {feedback === "copied" ? (
+            <Check size={16} aria-hidden="true" />
+          ) : (
+            <Copy size={16} aria-hidden="true" />
+          )}
+        </button>
+      )}
+      <span className="sr-only" role="status">
+        {feedback === "copied" ? t("commandCode.copied") : ""}
+      </span>
+      {feedback === "failed" && (
+        <p id={errorId} className="command-code__error" role="alert">
+          {t("commandCode.failed")}
+        </p>
+      )}
     </div>
   );
 }
