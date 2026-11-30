@@ -160,26 +160,137 @@
     color: var(--cds-text-secondary)
 }
 
-.rl-tree-row {
-    display: flex;
-    align-items: center
+/* From Uiverse.io by ashif_6672 */
+.rl-resource-tree,
+.rl-resource-tree-children {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0
 }
 
-.rl-tree-row>button {
-    width: 24px;
-    padding: 0;
-    flex-shrink: 0;
+.rl-resource-tree-item {
+    position: relative;
+    min-width: 0;
+    padding-top: 4px
+}
+
+/* Draw each sibling's vertical segment; the last stops at its row center.
+ * 按同级节点分段画竖线，末节点在行中心结束，避免尾线穿过后代。 */
+.rl-resource-tree-children {
+    margin-left: 15px;
+    padding-left: 8px
+}
+
+.rl-resource-tree-children>.rl-resource-tree-item::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid color-mix(in srgb, var(--cds-border-subtle) 65%, transparent)
+}
+
+.rl-resource-tree-children>.rl-resource-tree-item:last-child::before {
+    bottom: auto;
+    height: 20px
+}
+
+.rl-resource-tree-children>.rl-resource-tree-item::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 20px;
+    width: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--cds-border-subtle) 65%, transparent)
+}
+
+.rl-resource-tree-row {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    min-width: 0;
+    color: var(--cds-text-secondary);
+    transition: background-color 160ms ease-in-out
+}
+
+.rl-resource-tree-row:hover {
+    background: var(--cds-layer-hover)
+}
+
+.rl-resource-tree-row:has(> a.active) {
+    background: var(--cds-selected);
+    color: var(--cds-link-primary)
+}
+
+.rl-navigation .rl-resource-tree-row>button,
+.rl-resource-tree-leaf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 8px;
+    color: inherit;
     background: transparent
 }
 
-.rl-tree-row>a {
+.rl-navigation .rl-resource-tree-row>a {
     flex: 1;
-    padding-inline: 4px 8px
+    min-width: 0;
+    height: 32px;
+    min-height: 32px;
+    padding: 4px 8px 4px 0;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    letter-spacing: .16px;
+    font-weight: 400
 }
 
-.rl-tree-spacer {
-    width: 24px;
+.rl-navigation .rl-resource-tree-row>a.active {
+    font-weight: 500
+}
+
+.rl-resource-tree-row svg {
     flex-shrink: 0
+}
+
+.rl-resource-tree-row small {
+    flex-shrink: 0
+}
+
+.rl-resource-tree-row> :focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: -2px
+}
+
+/* Keep children mounted and inert while clipped; no height guesswork at any depth.
+ * 子节点保持挂载，折叠时禁用焦点；Grid 无需预估各级目录高度。 */
+.rl-resource-tree-expansion {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 280ms ease-in-out
+}
+
+.rl-resource-tree-expansion[data-expanded="true"] {
+    grid-template-rows: 1fr
+}
+
+.rl-resource-tree-clip {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rl-resource-tree-expansion,
+    .rl-resource-tree-row {
+        transition: none
+    }
 }
 
 .rl-content {

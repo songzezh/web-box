@@ -211,10 +211,10 @@ test("tag and collection managers create, rename, merge and delete organization 
     .collections.find((c) => c.name === "UI Collection");
   assert.ok(collection);
   await click(button("UI Collection0")); /*
- * resource count is included in the manager row
- *
- * 管理行包含资源数量。
- */
+   * resource count is included in the manager row
+   *
+   * 管理行包含资源数量。
+   */
   await fill(document.querySelector("form [name=name]"), "Renamed Collection");
   await submit(document.querySelector(".rl-modal form"));
   assert.ok(
@@ -338,4 +338,79 @@ test("mobile drawer selection closes the dialog and restores navigation-trigger 
     document.activeElement,
     document.querySelector(".rl-mobile-toggle"),
   );
+});
+
+// Exercise disclosure independently of route selection, including mounted hidden descendants.
+// 独立验证展开与筛选，确保折叠后仍保留子节点与内部状态。
+test("resource tree disclosures preserve nested state and keep filtering independent", async () => {
+  const { ResourceSidebar } = await server.ssrLoadModule(
+    "/src/features/resource/components/ResourceSidebar.tsx",
+  );
+  const db = structuredClone(repository.getLibrary());
+  const space = db.spaces[0];
+  const template = db.categories[0];
+  db.categories = [
+    {
+      ...template,
+      id: "tree-parent",
+      spaceId: space.id,
+      parentId: null,
+      name: { en: "Tree parent", zh: "父目录" },
+    },
+    {
+      ...template,
+      id: "tree-child",
+      spaceId: space.id,
+      parentId: "tree-parent",
+      name: { en: "Tree child", zh: "子目录" },
+    },
+  ];
+  db.categories.push({
+    ...template,
+    id: "tree-other",
+    spaceId: db.spaces[1].id,
+    parentId: null,
+  });
+  localStorage.setItem("web-box:resource-expanded", "[]");
+  await act(async () =>
+    root.render(
+      createElement(
+        MemoryRouter,
+        { key: "tree-regression" },
+        createElement(ResourceSidebar, { db, onManage() {} }),
+      ),
+    ),
+  );
+  const control = (name) =>
+    document.querySelector(`button[aria-label="${name}"]`);
+  const panel = (button) =>
+    document.getElementById(button.getAttribute("aria-controls"));
+  const spaceName = space.name.en;
+  const spaceButton = control(spaceName);
+  const parent = control("Tree parent");
+  const leaf = document.querySelector('a[href$="/tree-child"]');
+  assert.ok(panel(spaceButton).hasAttribute("inert"));
+  assert.ok(leaf, "collapsed descendants stay mounted for closing animation");
+  await click(spaceButton);
+  assert.equal(panel(spaceButton).hasAttribute("inert"), false);
+  assert.ok(spaceButton.querySelector(".lucide-folder-open"));
+  await click(parent);
+  const otherSpace = control(db.spaces[1].name.en);
+  await click(otherSpace);
+  assert.equal(parent.getAttribute("aria-expanded"), "true");
+  await click(spaceButton);
+  assert.ok(panel(spaceButton).hasAttribute("inert"));
+  assert.equal(parent.getAttribute("aria-expanded"), "true");
+  await click(spaceButton);
+  assert.equal(panel(parent).hasAttribute("inert"), false);
+  await click(leaf);
+  assert.equal(leaf.getAttribute("aria-current"), "page");
+  await click(parent);
+  assert.equal(leaf.getAttribute("aria-current"), "page");
+  assert.ok(panel(parent).hasAttribute("inert"));
+  assert.ok(parent.querySelector(".lucide-folder"));
+  const ids = [...document.querySelectorAll(".rl-resource-tree-expansion")].map(
+    (p) => p.id,
+  );
+  assert.equal(new Set(ids).size, ids.length);
 });

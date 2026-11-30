@@ -4,13 +4,14 @@
  *
  * 渲染资源系统视图、本地化空间分类树、集合和常用标签；展开偏好独立于导航持久化。
  */
+import { useId, type ReactNode } from "react";
 import { usePreference } from "../usePreference";
 import { NavLink } from "react-router-dom";
 import {
   Archive,
   Bookmark,
-  ChevronDown,
-  ChevronRight,
+  File,
+  FolderOpen,
   Clock,
   Folder,
   Library as LibraryIcon,
@@ -50,57 +51,28 @@ export function ResourceSidebar({
         ? expanded.filter((x) => x !== id)
         : [...expanded, id],
     );
-  /*
-   * Recurse within one space in sibling order; expansion hides children and counts include
-   * the complete category subtree.
-   * 在单个空间内按同级顺序递归；展开状态决定子级显示，计数包含完整分类子树。
-   */
-  const tree = (
-    spaceId: string,
-    parentId: string | null,
-    depth = 0,
-  ): React.ReactNode =>
+  /* Keep recursion mounted: parent collapse preserves descendant preferences and animation.
+   * 保留递归子节点：父级折叠不清除后代偏好，也不会中断收起动画。 */
+  const tree = (spaceId: string, parentId: string | null): ReactNode =>
     db.categories
       .filter((c) => c.spaceId === spaceId && c.parentId === parentId)
       .sort((a, b) => a.order - b.order)
       .map((c) => {
-        const children = db.categories.some((x) => x.parentId === c.id);
+        const children = db.categories.some(
+          (x) => x.spaceId === spaceId && x.parentId === c.id,
+        );
         return (
-          <div key={c.id}>
-            <div
-              className="rl-tree-row"
-              style={{ paddingInlineStart: depth * 12 + 8 }}
-            >
-              {children ? (
-                <button
-                  aria-label={name(c.name)}
-                  aria-expanded={expanded.includes(c.id)}
-                  onClick={() => toggle(c.id)}
-                >
-                  {expanded.includes(c.id) ? (
-                    <ChevronDown size={14} />
-                  ) : (
-                    <ChevronRight size={14} />
-                  )}
-                </button>
-              ) : (
-                <span className="rl-tree-spacer" />
-              )}
-              <NavLink
-                to={
-                  "/resource/spaces/" + spaceId + "/" + encodeURIComponent(c.id)
-                }
-                onClick={onNavigate}
-                title={name(c.name)}
-              >
-                <span>{name(c.name)}</span>
-                <small>{filterResources(db, { category: c.id }).length}</small>
-              </NavLink>
-            </div>
-            {children &&
-              expanded.includes(c.id) &&
-              tree(spaceId, c.id, depth + 1)}
-          </div>
+          <ResourceTreeNode
+            key={c.id}
+            label={name(c.name)}
+            to={"/resource/spaces/" + spaceId + "/" + encodeURIComponent(c.id)}
+            count={filterResources(db, { category: c.id }).length}
+            expanded={expanded.includes(c.id)}
+            onToggle={() => toggle(c.id)}
+            onNavigate={onNavigate}
+          >
+            {children ? tree(spaceId, c.id) : undefined}
+          </ResourceTreeNode>
         );
       });
   const items = [
@@ -120,32 +92,29 @@ export function ResourceSidebar({
         </NavLink>
       ))}
       <h3>{t("lib.spaces")}</h3>
-      {db.spaces
-        .slice()
-        .sort((a, b) => a.order - b.order)
-        .map((s) => (
-          <div key={s.id}>
-            <div className="rl-tree-row">
-              <button
-                aria-label={name(s.name)}
-                aria-expanded={expanded.includes(s.id)}
-                onClick={() => toggle(s.id)}
-              >
-                {expanded.includes(s.id) ? (
-                  <ChevronDown size={14} />
-                ) : (
-                  <ChevronRight size={14} />
-                )}
-              </button>
-              <NavLink to={"/resource/spaces/" + s.id} end onClick={onNavigate}>
-                <Folder size={15} />
-                <span title={name(s.name)}>{name(s.name)}</span>
-                <small>{filterResources(db, { space: s.id }).length}</small>
-              </NavLink>
-            </div>
-            {expanded.includes(s.id) && tree(s.id, null)}
-          </div>
-        ))}
+      <ul className="rl-resource-tree">
+        {db.spaces
+          .slice()
+          .sort((a, b) => a.order - b.order)
+          .map((s) => (
+            <ResourceTreeNode
+              key={s.id}
+              label={name(s.name)}
+              to={"/resource/spaces/" + s.id}
+              count={filterResources(db, { space: s.id }).length}
+              expanded={expanded.includes(s.id)}
+              onToggle={() => toggle(s.id)}
+              onNavigate={onNavigate}
+              end
+            >
+              {db.categories.some(
+                (c) => c.spaceId === s.id && c.parentId === null,
+              )
+                ? tree(s.id, null)
+                : undefined}
+            </ResourceTreeNode>
+          ))}
+      </ul>
       <h3>
         {t("lib.collections")}
         <button
@@ -203,5 +172,71 @@ export function ResourceSidebar({
         {t("lib.manage")}
       </NavLink>
     </nav>
+  );
+}
+
+/* From Uiverse.io by ashif_6672 */
+/* Disclosure buttons and route links stay separate so expanding never changes filters.
+ * 展开按钮与路由链接独立，避免展开操作意外改变分类筛选。 */
+function ResourceTreeNode({
+  label,
+  to,
+  count,
+  expanded,
+  onToggle,
+  onNavigate,
+  end = false,
+  children,
+}: {
+  label: string;
+  to: string;
+  count: number;
+  expanded: boolean;
+  onToggle: () => void;
+  onNavigate?: () => void;
+  end?: boolean;
+  children?: ReactNode;
+}) {
+  // Per-instance IDs avoid collisions between desktop and mobile navigation.
+  // 每个实例独立生成 ID，避免桌面导航与移动抽屉重复。
+  const childrenId = useId();
+  const Icon = children ? (expanded ? FolderOpen : Folder) : File;
+  return (
+    <li className="rl-resource-tree-item">
+      <div className="rl-resource-tree-row">
+        {children ? (
+          <button
+            type="button"
+            aria-label={label}
+            aria-expanded={expanded}
+            aria-controls={childrenId}
+            onClick={onToggle}
+          >
+            <Icon size={16} aria-hidden="true" />
+          </button>
+        ) : (
+          <span className="rl-resource-tree-leaf">
+            <Icon size={16} aria-hidden="true" />
+          </span>
+        )}
+        <NavLink to={to} end={end} onClick={onNavigate} title={label}>
+          <span>{label}</span>
+          <small>{count}</small>
+        </NavLink>
+      </div>
+      {children && (
+        <div
+          id={childrenId}
+          className="rl-resource-tree-expansion"
+          data-expanded={expanded}
+          aria-hidden={!expanded}
+          inert={!expanded}
+        >
+          <div className="rl-resource-tree-clip">
+            <ul className="rl-resource-tree-children">{children}</ul>
+          </div>
+        </div>
+      )}
+    </li>
   );
 }
