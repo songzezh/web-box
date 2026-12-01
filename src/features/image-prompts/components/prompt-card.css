@@ -1,0 +1,519 @@
+/* From Uiverse.io by KSAplay. Local gallery exception to the flat Carbon tile:
+ * 参考 Uiverse.io by KSAplay；仅提示词画廊使用轻圆角及偏移阴影，其他控件保持 Carbon。
+ * Surface/text tokens follow the existing root theme; artwork palettes are decorative.
+ * 表面与文字跟随既有主题，插画配色只用于装饰封面。 */
+.ip-card {
+  --prompt-card-surface: var(--cds-background);
+  --prompt-card-text: var(--cds-text-primary);
+  --prompt-card-muted: var(--cds-text-secondary);
+  --prompt-card-radius: 10px;
+  --prompt-card-shadow: -4px 5px 0 rgb(0 0 0 / .045), 0 2px 8px rgb(0 0 0 / .035);
+  --prompt-card-hover-shadow: -5px 7px 0 rgb(0 0 0 / .065), 0 4px 12px rgb(0 0 0 / .06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--prompt-card-radius);
+  color: var(--prompt-card-text);
+  background: var(--prompt-card-surface);
+  box-shadow: var(--prompt-card-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+:root[data-theme=dark] .ip-card {
+  --prompt-card-surface: var(--cds-layer-01);
+  --prompt-card-shadow: -4px 5px 0 rgb(0 0 0 / .18), 0 2px 8px rgb(0 0 0 / .12);
+  --prompt-card-hover-shadow: -5px 7px 0 rgb(0 0 0 / .24), 0 4px 12px rgb(0 0 0 / .16);
+}
+
+.ip-page .ip-card-main,
+.ip-page .ip-card-main:hover {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+}
+
+.ip-card-main:focus-visible {
+  outline-offset: -3px;
+}
+
+.ip-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px 16px 0;
+}
+
+.ip-card h2,
+.ip-card .ip-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.ip-card h2 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+}
+
+.ip-card .ip-preview {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--prompt-card-muted);
+  -webkit-line-clamp: 3;
+}
+
+.ip-card .ip-flow {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--prompt-card-muted);
+  overflow-wrap: anywhere;
+}
+
+.ip-card .ip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ip-card .ip-tags span {
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--cds-layer-01);
+  color: var(--prompt-card-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme=dark] .ip-card .ip-tags span {
+  background: var(--cds-background);
+}
+
+.ip-card .ip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding: 12px 12px 12px 8px;
+}
+
+.ip-page .ip-card .ip-actions>button {
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--cds-link-primary);
+  font-size: 12px;
+}
+
+.ip-page .ip-card .ip-actions>button:hover {
+  background: var(--cds-layer-hover);
+}
+
+.ip-card .ip-view-details {
+  margin-left: auto;
+}
+
+.ip-card .ip-card-more {
+  position: static;
+}
+
+.ip-page .ip-card-more>summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--prompt-card-muted);
+}
+
+.ip-card-more>summary::-webkit-details-marker {
+  display: none;
+}
+
+.ip-page .ip-card-more>summary:hover {
+  background: var(--cds-layer-hover);
+}
+
+/* Keep the menu inside the clipping card; it opens over content, not past the edge.
+ * 菜单向上覆盖内容并保留在卡片内部，避免被 overflow:hidden 裁切。 */
+.ip-card .ip-menu {
+  top: auto;
+  bottom: 58px;
+  right: 12px;
+  min-width: 176px;
+  max-width: calc(100% - 24px);
+}
+
+.ip-card :is(button, summary):focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -3px;
+}
+
+/* Neutral palette is also the image-error fallback. Category palettes never randomize.
+ * 中性色同时用作图片失败回退；分类配色在每次渲染中保持稳定。 */
+.ip-card-cover {
+  --cover-top: #87959e;
+  --cover-bottom: #d8dad2;
+  --cover-light: #f1ead6;
+  --cover-mid: #7d939a;
+  --cover-front: #526e7c;
+  --cover-near: #3c5264;
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(0deg, var(--cover-bottom), var(--cover-top));
+}
+
+.ip-card-cover[data-scene=landscape] {
+  --cover-top: #e96594;
+  --cover-bottom: #f7e157;
+  --cover-light: #f7da96;
+  --cover-mid: #e6b29d;
+  --cover-front: #b77873;
+  --cover-near: #a16773;
+}
+
+.ip-card-cover[data-scene=layers] {
+  --cover-top: #5487b6;
+  --cover-bottom: #9de1dc;
+  --cover-light: #d1f3ee;
+  --cover-mid: #6cbacb;
+  --cover-front: #367a9d;
+  --cover-near: #285d86;
+}
+
+.ip-card-cover[data-scene=analysis] {
+  --cover-top: #357f91;
+  --cover-bottom: #a4d6c3;
+  --cover-light: #c9f1df;
+  --cover-mid: #68bbbf;
+  --cover-front: #2c7491;
+  --cover-near: #234b72;
+}
+
+.ip-card-cover[data-scene=transfer] {
+  --cover-top: #8560b4;
+  --cover-bottom: #dc9cce;
+  --cover-light: #f3cdd8;
+  --cover-mid: #d595d0;
+  --cover-front: #9864a7;
+  --cover-near: #674e96;
+}
+
+.ip-card-cover[data-scene=light] {
+  --cover-top: #334d7f;
+  --cover-bottom: #9aa6c3;
+  --cover-light: #fae1a4;
+  --cover-mid: #c4a96c;
+  --cover-front: #6a7b9c;
+  --cover-near: #294770;
+}
+
+.ip-card-cover[data-scene=design] {
+  --cover-top: #5967a3;
+  --cover-bottom: #9bc9bd;
+  --cover-light: #c7e4d3;
+  --cover-mid: #66aaac;
+  --cover-front: #50658d;
+  --cover-near: #3e4c7c;
+}
+
+.ip-card-cover[data-scene=assets] {
+  --cover-top: #8265b5;
+  --cover-bottom: #e4b18a;
+  --cover-light: #f5d7ad;
+  --cover-mid: #bb8fbb;
+  --cover-front: #88558c;
+  --cover-near: #684771;
+}
+
+.ip-card-cover[data-scene=crop] {
+  --cover-top: #3b8c9c;
+  --cover-bottom: #b7d6d0;
+  --cover-light: #d9ede0;
+  --cover-mid: #7fafbc;
+  --cover-front: #43878c;
+  --cover-near: #356776;
+}
+
+.ip-card-cover[data-scene=restoration] {
+  --cover-top: #758da6;
+  --cover-bottom: #bdd9b6;
+  --cover-light: #e1ead5;
+  --cover-mid: #92bdac;
+  --cover-front: #5a8996;
+  --cover-near: #43697e;
+}
+
+.ip-card-cover[data-scene=illustration] {
+  --cover-top: #8764ae;
+  --cover-bottom: #edbc8e;
+  --cover-light: #ffe0b6;
+  --cover-mid: #ca8db3;
+  --cover-front: #a1689b;
+  --cover-near: #6b4a88;
+}
+
+.ip-card-cover[data-scene=composition] {
+  --cover-top: #ae72a5;
+  --cover-bottom: #f3b192;
+  --cover-light: #f8d4a9;
+  --cover-mid: #ce96b1;
+  --cover-front: #a476a8;
+  --cover-near: #745781;
+}
+
+.ip-cover-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-theme=dark] .ip-cover-artwork {
+  filter: brightness(.78) saturate(.8);
+}
+
+.ip-cover-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ip-cover-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(16 24 40 / .35), transparent 58%);
+}
+
+.ip-cover-metadata {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  pointer-events: none;
+}
+
+.ip-cover-metadata span {
+  max-width: calc(100% - 32px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgb(16 24 40 / .65);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ip-cover-metadata svg {
+  flex: none;
+  margin-top: 5px;
+  filter: drop-shadow(0 1px 2px #0008);
+}
+
+.ip-art-halo {
+  fill: #fff;
+  opacity: .35;
+}
+
+.ip-art-halo-outer {
+  opacity: .12;
+}
+
+.ip-art-sun {
+  fill: #fff;
+  filter: drop-shadow(0 0 9px #fff);
+}
+
+.ip-art-hill-back {
+  fill: var(--cover-mid);
+}
+
+.ip-art-hill-middle {
+  fill: var(--cover-front);
+  opacity: .75;
+}
+
+.ip-art-water {
+  fill: var(--cover-light);
+}
+
+.ip-art-reflection {
+  fill: #fff;
+  opacity: .4;
+}
+
+.ip-art-reflection ellipse {
+  fill: var(--cover-mid);
+}
+
+.ip-art-hill-front,
+.ip-art-tree {
+  fill: var(--cover-front);
+}
+
+.ip-art-hill-near {
+  fill: var(--cover-near);
+}
+
+.ip-art-orbit {
+  fill: none;
+  stroke: var(--cover-light);
+  stroke-width: 1;
+  opacity: .35;
+}
+
+.ip-art-disc {
+  fill: var(--cover-light);
+  opacity: .55;
+}
+
+.ip-art-panel-back {
+  fill: var(--cover-front);
+  opacity: .6;
+}
+
+.ip-art-panel {
+  fill: var(--cover-light);
+  opacity: .9;
+}
+
+.ip-art-mountains {
+  fill: var(--cover-mid);
+}
+
+.ip-art-dot {
+  fill: var(--cover-front);
+  opacity: .7;
+}
+
+.ip-art-grid,
+.ip-art-corners,
+.ip-art-scan {
+  fill: none;
+  stroke: var(--cover-near);
+  stroke-width: 3;
+}
+
+.ip-art-grid {
+  opacity: .25;
+  stroke-width: 1;
+}
+
+.ip-art-corners {
+  stroke-width: 4;
+}
+
+.ip-art-scan {
+  stroke: var(--cover-light);
+  opacity: 0;
+}
+
+.ip-art-spark {
+  fill: var(--cover-light);
+  display: none;
+}
+
+.ip-art-pixels {
+  fill: var(--cover-front);
+  display: none;
+}
+
+.ip-card-cover:not([data-scene=analysis]):not([data-scene=design]) .ip-art-grid {
+  display: none;
+}
+
+.ip-card-cover:not([data-scene=crop]):not([data-scene=analysis]) .ip-art-corners {
+  display: none;
+}
+
+.ip-card-cover[data-scene=analysis] .ip-art-scan {
+  opacity: .95;
+}
+
+.ip-card-cover[data-scene=design] .ip-art-panel {
+  transform: rotate(-8deg);
+  transform-origin: center;
+}
+
+.ip-card-cover[data-scene=transfer] .ip-art-disc {
+  fill: var(--cover-front);
+  opacity: .65;
+}
+
+.ip-card-cover[data-scene=transfer] .ip-art-panel {
+  transform: rotate(18deg);
+  transform-origin: center;
+}
+
+.ip-card-cover[data-scene=assets] .ip-art-panel {
+  transform: rotate(-18deg);
+  transform-origin: center;
+}
+
+.ip-card-cover[data-scene=light] .ip-art-spark {
+  display: block;
+  filter: drop-shadow(0 0 16px var(--cover-light));
+}
+
+.ip-card-cover[data-scene=light] .ip-art-disc {
+  opacity: .2;
+}
+
+.ip-card-cover[data-scene=restoration] .ip-art-pixels {
+  display: block;
+}
+
+.ip-card-cover[data-scene=restoration] .ip-art-panel-back {
+  opacity: .25;
+}
+
+@media (hover:hover) {
+  .ip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--prompt-card-hover-shadow);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ip-card {
+    transition: none;
+  }
+
+  .ip-card:hover {
+    transform: none;
+  }
+}

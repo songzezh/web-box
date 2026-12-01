@@ -64,7 +64,7 @@ Model Agnostic 意味着指令没有平台专用语法，不代表所有模型�
 
 ## 示例与图片 / Examples and media
 
-没有 media 时卡片不保留占位区域；多媒体按角色标注，可展示输入、参考、输出或前后图；无强制对比结构。图片懒加载，详情允许多个媒体水平查看。内置内容默认纯文本，不依赖外网图片。
+卡片采用独立 16:9 视觉封面：有合法媒体时优先选择 output、example、after，再选择 reference、input、before；无图时按既有任务展示共享 SVG/CSS 插画，未知任务或图片加载失败使用中性抽象封面。装饰封面不作为示例结果保存，也不修改提示词数据。详情仍按角色展示全部媒体及说明，无强制对比结构。图片懒加载，详情允许多个媒体水平查看。内置内容默认纯文本，不依赖外网图片。封面主题在 data/coverThemes.ts、样式在 components/prompt-card.css 维护；视觉语言参考 Uiverse.io by KSAplay。
 
 编辑器上传 PNG/JPEG/WebP/GIF，二进制存储在独立 IndexedDB `web-box-image-prompts` 的 `media` store，元数据使用 `idb:<id>`。媒体 JSON 可调整 role、alt、caption 或添加远程 HTTP(S) 图片；相对根路径图片应考虑部署 base。外部图片 URL 仅保存引用，导出不下载远程资源，长期备份可上传原文件。
 

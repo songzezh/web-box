@@ -123,6 +123,7 @@ test("canonical route has correct title, parent navigation, pagination and no Re
   );
   assert.equal(localStorage.getItem("web-box:resource-library:v1"), null);
   assert.equal(document.querySelector(".ip-page aside"), null);
+  assert.equal(document.querySelectorAll(".ip-card-cover").length, 24);
   assert.ok(!document.querySelector(".ip-card .ip-media"));
 });
 test("global search, navigation, filters and progressive rendering combine", async () => {
@@ -154,7 +155,11 @@ test("template preview preserves original text, required variables and clipboard
     document.querySelector(".ip-toolbar input[type=search]"),
     "Universal Text-to-Image Generation",
   );
-  await click(document.querySelector(".ip-card-main"));
+  await click(button("Copy Prompt", document.querySelector(".ip-card")));
+  assert.ok(copied.at(-1).includes("{{subject}}"));
+  assert.ok(copied.at(-1).includes("{{requirements}}"));
+  assert.equal(document.querySelector("dialog"), null);
+  await click(button("View Details", document.querySelector(".ip-card")));
   const dialog = document.querySelector("dialog");
   const fields = [...dialog.querySelectorAll(".ip-field input")];
   assert.equal(fields.length, 8);
@@ -206,17 +211,20 @@ test("create, edit, duplicate and delete persist only the independent overlay", 
   assert.equal(localStorage.getItem("web-box:resource-library:v1"), null);
 });
 test("Chinese UI and theme switch retain original prompt language and local records", async () => {
-  await change(document.querySelector(".ip-toolbar input[type=search]"), "");
+  await change(
+    document.querySelector(".ip-toolbar input[type=search]"),
+    "Universal Text-to-Image Generation",
+  );
   await act(async () => i18n.changeLanguage("zh-CN"));
   assert.equal(document.querySelector(".ip-title").textContent, "图像提示词");
   assert.match(document.title, /图像提示词/);
-  assert.ok(
-    document
-      .querySelector(".ip-preview")
-      .textContent.match(
-        /Create|Analyze|Remove|Visualize|Design|Generate|Isolate|Adapt|Reframe|Repair|Improve|Correct|Reduce|Transform|Change|Translate|Reinterpret|Write|Describe|Read|Transcribe|Use|Add|Replace|Combine|Expand|Modify/,
-      ),
+  assert.match(
+    document.querySelector(".ip-preview").textContent,
+    /明确约束与可复用指令/,
   );
+  await click(document.querySelector(".ip-card-main"));
+  assert.match(document.querySelector("dialog pre").textContent, /Create|Use/);
+  await click(document.querySelector("dialog .modal-window-header button"));
   assert.ok(button("理解") || button("图像理解"));
   const theme = document.querySelector(".theme-toggle");
   await click(theme);
@@ -326,5 +334,217 @@ test("binary backup exports recoverable bytes and restores independent IndexedDB
       deletedIds: [],
     }),
     /missing media bytes/,
+  );
+});
+
+// Covers are presentation-only: exercise fallback and independent actions on real components.
+// 封面仅负责展示：直接挂载组件验证回退和操作事件相互独立。
+test("card cover selects result media, recovers failed images and resets for a new source", async () => {
+  const { PromptCardCover } = await server.ssrLoadModule(
+    "/src/features/image-prompts/components/PromptCardCover.tsx",
+  );
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const cardRoot = createRoot(host);
+  const props = {
+    task: "generation",
+    categoryId: "generation/text-to-image",
+    category: "Generation",
+    media: [
+      {
+        id: "ref",
+        role: "reference",
+        src: "https://example.com/reference.png",
+      },
+      { id: "bad", role: "example", src: "javascript:alert(1)" },
+      {
+        id: "out",
+        role: "output",
+        src: "https://example.com/result.png",
+        alt: "Result preview",
+      },
+    ],
+  };
+  try {
+    await act(async () =>
+      cardRoot.render(createElement(PromptCardCover, props)),
+    );
+    assert.equal(
+      host.querySelector("img").getAttribute("src"),
+      props.media[2].src,
+    );
+    assert.equal(host.querySelector("img").getAttribute("loading"), "lazy");
+    assert.equal(
+      host.querySelector("img").getAttribute("alt"),
+      "Result preview",
+    );
+    assert.equal(
+      host.querySelector(".ip-card-cover").dataset.scene,
+      "landscape",
+    );
+    await act(async () =>
+      host.querySelector("img").dispatchEvent(new dom.window.Event("error")),
+    );
+    assert.equal(host.querySelector("img"), null);
+    assert.equal(
+      host.querySelector(".ip-card-cover").dataset.scene,
+      "abstract",
+    );
+    await act(async () =>
+      cardRoot.render(
+        createElement(PromptCardCover, {
+          ...props,
+          media: [{ ...props.media[2], src: "https://example.com/next.png" }],
+        }),
+      ),
+    );
+    assert.equal(
+      host.querySelector("img").getAttribute("src"),
+      "https://example.com/next.png",
+    );
+    assert.equal(
+      host.querySelector(".ip-card-cover").dataset.scene,
+      "landscape",
+    );
+    await act(async () =>
+      cardRoot.render(
+        createElement(PromptCardCover, {
+          ...props,
+          media: [
+            { id: "invalid", role: "example", src: "javascript:alert(1)" },
+          ],
+        }),
+      ),
+    );
+    assert.equal(host.querySelector("img"), null);
+    assert.equal(
+      host.querySelector(".ip-card-cover").dataset.scene,
+      "landscape",
+    );
+    await act(async () =>
+      cardRoot.render(
+        createElement(PromptCardCover, {
+          ...props,
+          task: "unknown",
+          media: [],
+        }),
+      ),
+    );
+    assert.equal(
+      host.querySelector(".ip-card-cover").dataset.scene,
+      "abstract",
+    );
+    assert.ok(host.querySelector("svg[aria-hidden=true]"));
+  } finally {
+    await act(async () => cardRoot.unmount());
+    host.remove();
+  }
+});
+test("gallery card prefers description, limits tags, escapes text and keeps each action independent", async () => {
+  const { PromptCard } = await server.ssrLoadModule(
+    "/src/features/image-prompts/components/PromptCard.tsx",
+  );
+  const { newPrompt } = await server.ssrLoadModule(
+    "/src/features/image-prompts/newPrompt.ts",
+  );
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const cardRoot = createRoot(host);
+  const actions = { open: 0, copy: 0, edit: 0, duplicate: 0, remove: 0 };
+  const props = {
+    prompt: {
+      ...newPrompt(),
+      title: "A very long title ".repeat(20),
+      description: "<strong>Readable purpose</strong>",
+      prompt: "FULL ORIGINAL\n" + "prompt ".repeat(200),
+      tags: ["one", "two", "three", "four", "five"],
+    },
+    ...Object.fromEntries(
+      Object.keys(actions).map((key) => [key, () => actions[key]++]),
+    ),
+  };
+  try {
+    await act(async () => cardRoot.render(createElement(PromptCard, props)));
+    assert.equal(
+      host.querySelector(".ip-preview").textContent,
+      props.prompt.description,
+    );
+    assert.equal(host.querySelector("strong"), null);
+    assert.deepEqual(
+      [...host.querySelectorAll(".ip-tags span")].map((x) => x.textContent),
+      ["one", "two", "three", "+2"],
+    );
+    assert.equal(
+      host.querySelector("button button,button summary,button a"),
+      null,
+    );
+    await click(button("Copy Prompt", host));
+    assert.equal(actions.copy, 1);
+    assert.equal(actions.open, 0);
+    await click(button("View Details", host));
+    assert.equal(actions.open, 1);
+    await click(host.querySelector(".ip-card-main"));
+    assert.equal(actions.open, 2);
+    for (const key of ["edit", "duplicate", "remove"])
+      await click(
+        button(
+          { edit: "Edit", duplicate: "Duplicate", remove: "Delete" }[key],
+          host,
+        ),
+      );
+    assert.deepEqual(actions, {
+      open: 2,
+      copy: 1,
+      edit: 1,
+      duplicate: 1,
+      remove: 1,
+    });
+    await act(async () =>
+      cardRoot.render(
+        createElement(PromptCard, {
+          ...props,
+          prompt: { ...props.prompt, description: "  " },
+        }),
+      ),
+    );
+    assert.equal(
+      host.querySelector(".ip-preview").textContent,
+      props.prompt.prompt,
+    );
+  } finally {
+    await act(async () => cardRoot.unmount());
+    host.remove();
+  }
+});
+test("all existing tasks have stable cover themes without changing business taxonomy", async () => {
+  const { getCoverTheme } = await server.ssrLoadModule(
+    "/src/features/image-prompts/data/coverThemes.ts",
+  );
+  const { categories } = await server.ssrLoadModule(
+    "/src/features/image-prompts/data/categories.ts",
+  );
+  assert.equal(
+    new Set(categories.map((c) => getCoverTheme(c.id, c.children[0].id).scene))
+      .size,
+    8,
+  );
+  for (const category of categories)
+    assert.deepEqual(
+      getCoverTheme(category.id, category.children[0].id),
+      getCoverTheme(category.id, category.children[0].id),
+    );
+  assert.equal(
+    getCoverTheme("enhancement", "enhancement/image-restoration").scene,
+    "restoration",
+  );
+  assert.equal(
+    getCoverTheme("transformation", "transformation/sketch-to-image").scene,
+    "illustration",
+  );
+  assert.equal(
+    getCoverTheme("editing", "editing/image-composition").scene,
+    "composition",
   );
 });

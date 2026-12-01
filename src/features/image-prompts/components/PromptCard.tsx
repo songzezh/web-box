@@ -3,7 +3,10 @@ import { categories } from "../data/categories";
 import { inputTypes } from "../data/inputTypes";
 import { outputTypes } from "../data/outputTypes";
 import { usePromptTranslation } from "../i18n";
-import { PromptMedia } from "./PromptMedia";
+import { PromptCardCover } from "./PromptCardCover";
+import "./prompt-card.css";
+/** One existing card keeps all business callbacks; cover and content are presentation only.
+ * 复用现有卡片及全部业务回调，封面和内容仅调整展示层。 */
 export function PromptCard({
   prompt: p,
   open,
@@ -20,15 +23,31 @@ export function PromptCard({
   remove: () => void;
 }) {
   const { zh, label, localized } = usePromptTranslation();
-  const category = categories.find((c) => c.id === p.task)!;
+  const category = categories.find((c) => c.id === p.task);
+  const title = zh ? p.titleZh || p.title : p.title;
+  // Descriptions carry purpose; raw prompt text remains the copy/detail source.
+  // 说明表达用途；完整原始正文始终用于复制和详情。
+  const description =
+    (zh ? p.descriptionZh || p.description : p.description)?.trim() || p.prompt;
+  const tags = p.tags.slice(0, 3);
   return (
     <article className="ip-card">
-      <button className="ip-card-main" onClick={open} aria-haspopup="dialog">
-        <PromptMedia media={p.media} />
+      <button
+        type="button"
+        className="ip-card-main"
+        onClick={open}
+        aria-haspopup="dialog"
+        aria-label={`${label("viewDetails")}: ${title}`}
+      >
+        <PromptCardCover
+          task={p.task}
+          categoryId={p.categoryId}
+          category={category ? localized(category) : label("all")}
+          media={p.media}
+        />
         <div className="ip-card-content">
-          <span className="ip-category">{localized(category)}</span>
-          <h2>{zh ? p.titleZh || p.title : p.title}</h2>
-          <p className="ip-preview">{p.prompt}</p>
+          <h2>{title}</h2>
+          <p className="ip-preview">{description}</p>
           <p className="ip-flow">
             {p.inputTypes
               .map((x) => localized(inputTypes.find((v) => v.id === x)!))
@@ -39,24 +58,47 @@ export function PromptCard({
               .join(" / ")}
           </p>
           <div className="ip-tags">
-            {p.tags.map((tag) => (
+            {tags.map((tag) => (
               <span key={tag}>
                 {categories.find((c) => c.id === tag)
                   ? localized(categories.find((c) => c.id === tag)!)
                   : tag}
               </span>
             ))}
+            {p.tags.length > 3 && (
+              <span
+                aria-label={label("moreTags", { count: p.tags.length - 3 })}
+              >
+                +{p.tags.length - 3}
+              </span>
+            )}
           </div>
         </div>
       </button>
       <div className="ip-actions">
-        <button onClick={copy}>{label("copy")}</button>
-        <details>
+        <button type="button" onClick={copy}>
+          {label("copyPrompt")}
+        </button>
+        <button
+          type="button"
+          className="ip-view-details"
+          onClick={open}
+          aria-haspopup="dialog"
+        >
+          {label("viewDetails")}
+        </button>
+        <details className="ip-card-more">
           <summary aria-label={label("more")}>···</summary>
           <div className="ip-menu">
-            <button onClick={edit}>{label("edit")}</button>
-            <button onClick={duplicate}>{label("duplicate")}</button>
-            <button onClick={remove}>{label("delete")}</button>
+            <button type="button" onClick={edit}>
+              {label("edit")}
+            </button>
+            <button type="button" onClick={duplicate}>
+              {label("duplicate")}
+            </button>
+            <button type="button" onClick={remove}>
+              {label("delete")}
+            </button>
           </div>
         </details>
       </div>
