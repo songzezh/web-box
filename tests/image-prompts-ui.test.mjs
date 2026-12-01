@@ -102,7 +102,7 @@ async function change(element, value) {
 }
 const button = (text, scope = document) =>
   [...scope.querySelectorAll("button")].find(
-    (b) => b.textContent.trim() === text,
+    (b) => b.textContent.trim() === text || b.getAttribute("aria-label") === text,
   );
 const cards = () => document.querySelectorAll(".ip-card");
 
@@ -159,7 +159,12 @@ test("template preview preserves original text, required variables and clipboard
   assert.ok(copied.at(-1).includes("{{subject}}"));
   assert.ok(copied.at(-1).includes("{{requirements}}"));
   assert.equal(document.querySelector("dialog"), null);
-  await click(button("View Details", document.querySelector(".ip-card")));
+  assert.match(document.querySelector(".ip-page [role=status]").textContent, /Copied/);
+  assert.equal(document.querySelector(".ip-card-copy").dataset.copied, "true");
+  await act(async () => new Promise(resolve => setTimeout(resolve, 2100)));
+  assert.ok(!document.querySelector(".ip-page [role=status]").textContent.includes("Copied"));
+  assert.equal(document.querySelector(".ip-card-copy").dataset.copied, "false");
+  await click(document.querySelector(".ip-card-main"));
   const dialog = document.querySelector("dialog");
   const fields = [...dialog.querySelectorAll(".ip-field input")];
   assert.equal(fields.length, 8);
@@ -192,7 +197,8 @@ test("create, edit, duplicate and delete persist only the independent overlay", 
     "Local image idea",
   );
   assert.equal(cards().length, 1);
-  await click(button("Edit", document.querySelector(".ip-card")));
+  await click(document.querySelector(".ip-card-main"));
+  await click(button("Edit", document.querySelector("dialog")));
   dialog = document.querySelector("dialog");
   await change(dialog.querySelector("input"), "Local revised idea");
   await click(button("Save", dialog));
@@ -201,9 +207,11 @@ test("create, edit, duplicate and delete persist only the independent overlay", 
     "Local revised idea",
   );
   assert.equal(cards().length, 1);
-  await click(button("Duplicate", document.querySelector(".ip-card")));
+  await click(document.querySelector(".ip-card-main"));
+  await click(button("Duplicate", document.querySelector("dialog")));
   assert.equal(cards().length, 2);
-  await click(button("Delete", document.querySelector(".ip-card")));
+  await click(document.querySelector(".ip-card-main"));
+  await click(button("Delete", document.querySelector("dialog")));
   assert.equal(cards().length, 1);
   const data = JSON.parse(localStorage.getItem("web-box:image-prompts:v2"));
   assert.equal(data.prompts.length, 1);
@@ -441,82 +449,40 @@ test("card cover selects result media, recovers failed images and resets for a n
     host.remove();
   }
 });
-test("gallery card prefers description, limits tags, escapes text and keeps each action independent", async () => {
-  const { PromptCard } = await server.ssrLoadModule(
-    "/src/features/image-prompts/components/PromptCard.tsx",
-  );
-  const { newPrompt } = await server.ssrLoadModule(
-    "/src/features/image-prompts/newPrompt.ts",
-  );
+test("compact card exposes only core content and keeps the full prompt out of its preview", async () => {
+  const { PromptCard } = await server.ssrLoadModule("/src/features/image-prompts/components/PromptCard.tsx");
+  const { newPrompt } = await server.ssrLoadModule("/src/features/image-prompts/newPrompt.ts");
   const { createRoot } = await import("react-dom/client");
-  const host = document.createElement("div");
-  document.body.append(host);
+  const host = document.createElement("div"); document.body.append(host);
   const cardRoot = createRoot(host);
-  const actions = { open: 0, copy: 0, edit: 0, duplicate: 0, remove: 0 };
-  const props = {
-    prompt: {
-      ...newPrompt(),
-      title: "A very long title ".repeat(20),
-      description: "<strong>Readable purpose</strong>",
-      prompt: "FULL ORIGINAL\n" + "prompt ".repeat(200),
-      tags: ["one", "two", "three", "four", "five"],
-    },
-    ...Object.fromEntries(
-      Object.keys(actions).map((key) => [key, () => actions[key]++]),
-    ),
-  };
+  const actions = { open: 0, copy: 0, bubbled: 0 };
+  const bubble = () => actions.bubbled++;
+  document.body.addEventListener("click", bubble);
+  const props = { prompt: { ...newPrompt(), title: "A long title ".repeat(20),
+    description: "<strong>Readable purpose</strong>", prompt: "PRIVATE FULL ORIGINAL\n" + "prompt ".repeat(200),
+    negativePrompt: "PRIVATE NEGATIVE", tags: ["hidden-tag"], models: ["hidden-model"] },
+    open: () => actions.open++, copy: () => actions.copy++ };
   try {
     await act(async () => cardRoot.render(createElement(PromptCard, props)));
-    assert.equal(
-      host.querySelector(".ip-preview").textContent,
-      props.prompt.description,
-    );
+    assert.equal(host.querySelector(".ip-preview").textContent, props.prompt.description);
     assert.equal(host.querySelector("strong"), null);
-    assert.deepEqual(
-      [...host.querySelectorAll(".ip-tags span")].map((x) => x.textContent),
-      ["one", "two", "three", "+2"],
-    );
-    assert.equal(
-      host.querySelector("button button,button summary,button a"),
-      null,
-    );
+    assert.equal(host.querySelector(".ip-card-category").textContent, "Generation");
+    assert.equal(host.querySelectorAll("button").length, 2);
+    assert.equal(host.querySelector("button button, button a, .ip-tags, .ip-flow, .ip-actions, details, footer, .ip-cover-metadata"), null);
+    for (const text of ["PRIVATE FULL ORIGINAL", "PRIVATE NEGATIVE", "hidden-tag", "hidden-model", "View Details"])
+      assert.ok(!host.textContent.includes(text));
+    const trigger = host.querySelector(".ip-card-main");
+    assert.equal(trigger.tagName, "BUTTON");
+    assert.equal(trigger.getAttribute("aria-haspopup"), "dialog");
+    assert.ok(trigger.getAttribute("aria-label").includes(props.prompt.title));
     await click(button("Copy Prompt", host));
-    assert.equal(actions.copy, 1);
-    assert.equal(actions.open, 0);
-    await click(button("View Details", host));
+    assert.deepEqual(actions, { open: 0, copy: 1, bubbled: 0 });
+    await click(trigger);
     assert.equal(actions.open, 1);
-    await click(host.querySelector(".ip-card-main"));
-    assert.equal(actions.open, 2);
-    for (const key of ["edit", "duplicate", "remove"])
-      await click(
-        button(
-          { edit: "Edit", duplicate: "Duplicate", remove: "Delete" }[key],
-          host,
-        ),
-      );
-    assert.deepEqual(actions, {
-      open: 2,
-      copy: 1,
-      edit: 1,
-      duplicate: 1,
-      remove: 1,
-    });
-    await act(async () =>
-      cardRoot.render(
-        createElement(PromptCard, {
-          ...props,
-          prompt: { ...props.prompt, description: "  " },
-        }),
-      ),
-    );
-    assert.equal(
-      host.querySelector(".ip-preview").textContent,
-      props.prompt.prompt,
-    );
-  } finally {
-    await act(async () => cardRoot.unmount());
-    host.remove();
-  }
+    await act(async () => cardRoot.render(createElement(PromptCard, { ...props, prompt: { ...props.prompt, description: "  " } })));
+    assert.equal(host.querySelector(".ip-preview").textContent, "");
+    assert.ok(!host.textContent.includes("PRIVATE FULL ORIGINAL"));
+  } finally { document.body.removeEventListener("click", bubble); await act(async () => cardRoot.unmount()); host.remove(); }
 });
 test("all existing tasks have stable cover themes without changing business taxonomy", async () => {
   const { getCoverTheme } = await server.ssrLoadModule(

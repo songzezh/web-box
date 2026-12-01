@@ -16,10 +16,18 @@ export function PromptDetailModal({
   prompt: p,
   close,
   copy,
+  edit,
+  duplicate,
+  remove,
+  canManage,
 }: {
   prompt: ImagePrompt;
   close: () => void;
   copy: (text: string) => void;
+  edit: () => void;
+  duplicate: () => void;
+  remove: () => void;
+  canManage: boolean;
 }) {
   const { zh, label, localized } = usePromptTranslation();
   const variables = extractVariables(p.prompt, p.variables);
@@ -49,6 +57,13 @@ export function PromptDetailModal({
   return (
     <Modal title={zh ? p.titleZh || p.title : p.title} close={close}>
       <div className="ip-detail">
+        {/* Management lives in details so the gallery has only one compact copy action.
+            管理操作移入详情，画廊卡片只保留紧凑的复制入口。 */}
+        <div className="ip-detail-actions" aria-label={label("more")}>
+          <button type="button" disabled={!canManage} onClick={edit}>{label("edit")}</button>
+          <button type="button" disabled={!canManage} onClick={duplicate}>{label("duplicate")}</button>
+          <button type="button" disabled={!canManage} onClick={remove}>{label("delete")}</button>
+        </div>
         {section(
           "description",
           zh ? p.descriptionZh || p.description : p.description,

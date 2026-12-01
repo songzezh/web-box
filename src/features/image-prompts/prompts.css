@@ -306,3 +306,7 @@
         gap: 4px
     }
 }
+/* Secondary management remains inside the existing detail dialog.
+ * 次要管理操作保留在既有详情对话框内。 */
+.ip-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ip-detail-actions button:disabled { opacity: .5; cursor: default; }

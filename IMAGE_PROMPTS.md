@@ -64,9 +64,19 @@ Model Agnostic 意味着指令没有平台专用语法，不代表所有模型�
 
 ## 示例与图片 / Examples and media
 
-卡片采用独立 16:9 视觉封面：有合法媒体时优先选择 output、example、after，再选择 reference、input、before；无图时按既有任务展示共享 SVG/CSS 插画，未知任务或图片加载失败使用中性抽象封面。装饰封面不作为示例结果保存，也不修改提示词数据。详情仍按角色展示全部媒体及说明，无强制对比结构。图片懒加载，详情允许多个媒体水平查看。内置内容默认纯文本，不依赖外网图片。封面主题在 data/coverThemes.ts、样式在 components/prompt-card.css 维护；视觉语言参考 Uiverse.io by KSAplay。
+卡片采用紧凑的 2:1 视觉封面：有合法媒体时优先选择 output、example、after，再选择 reference、input、before；无图时按既有任务展示共享 SVG/CSS 插画，未知任务或图片加载失败使用中性抽象封面。装饰封面不作为示例结果保存，也不修改提示词数据。详情仍按角色展示全部媒体及说明，无强制对比结构。图片懒加载，详情允许多个媒体水平查看。内置内容默认纯文本，不依赖外网图片。封面主题在 data/coverThemes.ts、样式在 components/prompt-card.css 维护；视觉语言参考 Uiverse.io by KSAplay。
 
 编辑器上传 PNG/JPEG/WebP/GIF，二进制存储在独立 IndexedDB `web-box-image-prompts` 的 `media` store，元数据使用 `idb:<id>`。媒体 JSON 可调整 role、alt、caption 或添加远程 HTTP(S) 图片；相对根路径图片应考虑部署 base。外部图片 URL 仅保存引用，导出不下载远程资源，长期备份可上传原文件。
+
+## 紧凑卡片与详情 / Compact cards and details
+
+卡片只展示标题、最多两行的本地化 description、低权重任务分类及标题右侧复制图标。缺少 description 时不回退显示完整 Prompt；正文仍保留在搜索、导出和详情中。分类只在内容底部出现一次，封面仅保留原有图形与装饰图标。
+
+卡片以铺满区域的原生按钮作为详情入口，复制按钮与其同级，支持 Enter/Space 和可见焦点，不嵌套交互元素。复制按钮阻止冒泡，并复用原有 Clipboard 和反馈状态：成功后图标短暂变为勾号，两秒后复原，不增加独立通知系统。
+
+卡片不再展示 Tags、输入输出摘要、独立 View Details 或管理 Footer。编辑、复制副本和删除移到既有详情模态框，底层数据、搜索筛选、模板和持久化保持不变。封面色彩和分层插画沿用此前设计，阴影与 Hover 进一步减轻；内容统一间距和两行预留区域，避免同排卡片错位。
+
+本次简化验证：TypeScript、Lint、生产构建与 git diff --check 通过；全量 99 项测试通过，模块相关 18 项用例覆盖正文复制、勾号反馈复原、详情内管理及数据保留。本次未执行真实浏览器视觉核验。
 
 ## 持久化、迁移与备份 / Storage and migration
 

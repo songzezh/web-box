@@ -134,11 +134,9 @@ function CoverArtwork({ scene }: { scene: string }) {
 function ResolvedCover({
   media,
   theme,
-  category,
 }: {
   media?: PromptMedia;
   theme: ReturnType<typeof getCoverTheme>;
-  category: string;
 }) {
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
@@ -156,9 +154,8 @@ function ResolvedCover({
         />
       )}
       <div className="ip-cover-overlay" aria-hidden="true" />
-      <div className="ip-cover-metadata">
-        <span>{category}</span>
-        <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+      <div className="ip-cover-mark" aria-hidden="true">
+        <Icon size={19} strokeWidth={1.6} />
       </div>
     </div>
   );
@@ -167,12 +164,10 @@ function ResolvedCover({
 export function PromptCardCover({
   task,
   categoryId,
-  category,
   media,
 }: {
   task: string;
   categoryId: string;
-  category: string;
   media?: PromptMedia[];
 }) {
   const selected = (
@@ -187,7 +182,6 @@ export function PromptCardCover({
       key={selected?.src ?? "artwork"}
       media={selected}
       theme={getCoverTheme(task, categoryId)}
-      category={category}
     />
   );
 }

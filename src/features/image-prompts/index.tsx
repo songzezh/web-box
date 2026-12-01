@@ -40,10 +40,14 @@ export default function ImagePrompts() {
   const [detail, setDetail] = useState<ImagePrompt | null>(null);
   const [editor, setEditor] = useState<ImagePrompt | null>(null);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ promptId?: string } | null>(null);
   const [storageReady, setStorageReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Reuse the existing live feedback, resetting its short lifetime on each copy.
+  // 复用现有即时反馈，每次复制重置短暂显示时间，卸载时清理计时器。
+  useEffect(() => () => clearTimeout(noticeTimer.current), []);
   useEffect(() => {
     let active = true;
     void loadPrompts()
@@ -111,14 +115,32 @@ export default function ImagePrompts() {
         deletedIds: library.deletedIds.filter((id) => id !== p.id),
       });
       setEditor(null);
+      return true;
     } catch {
       setError("error");
+      return false;
     }
   }
-  async function copy(text: string) {
+  function duplicatePrompt(p: ImagePrompt) {
+    const timestamp = new Date().toISOString();
+    if (save({ ...structuredClone(p), id: crypto.randomUUID(),
+      title: p.title + " (copy)", titleZh: p.titleZh ? p.titleZh + "（副本）" : undefined,
+      createdAt: timestamp, updatedAt: timestamp })) setDetail(null);
+  }
+  function removePrompt(p: ImagePrompt) {
+    if (!window.confirm(label("confirmDelete"))) return;
+    try {
+      commit({ ...library, prompts: library.prompts.filter(x => x.id !== p.id),
+        deletedIds: [...new Set([...library.deletedIds, p.id])] });
+      setDetail(null);
+    } catch { setError("error"); }
+  }
+  async function copy(text: string, promptId?: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setNotice("copied");
+      clearTimeout(noticeTimer.current);
+      setNotice({ promptId });
+      noticeTimer.current = setTimeout(() => setNotice(null), 2000);
     } catch {
       setError("error");
     }
@@ -313,7 +335,7 @@ export default function ImagePrompts() {
       )}
       {error && <p role="alert">{label(error)}</p>}
       <p role="status">
-        {notice ? label(notice) + " · " : ""}
+        {notice ? label("copied") + " · " : ""}
         {seeds ? label("count", { count: results.length }) : label("loading")}
       </p>
       <div className="image-prompts-grid">
@@ -322,32 +344,9 @@ export default function ImagePrompts() {
             key={p.id}
             prompt={p}
             open={() => setDetail(p)}
-            copy={() => void copy(p.prompt)}
-            edit={() => {
-              if (storageReady) setEditor(p);
-            }}
-            duplicate={() =>
-              save({
-                ...structuredClone(p),
-                id: crypto.randomUUID(),
-                title: p.title + " (copy)",
-                titleZh: p.titleZh ? p.titleZh + "（副本）" : undefined,
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString(),
-              })
-            }
-            remove={() => {
-              if (window.confirm(label("confirmDelete")))
-                try {
-                  commit({
-                    ...library,
-                    prompts: library.prompts.filter((x) => x.id !== p.id),
-                    deletedIds: [...new Set([...library.deletedIds, p.id])],
-                  });
-                } catch {
-                  setError("error");
-                }
-            }}
+            copy={() => void copy(p.prompt, p.id)}
+            copied={notice?.promptId === p.id}
+
           />
         ))}
       </div>
@@ -363,6 +362,10 @@ export default function ImagePrompts() {
           prompt={detail}
           close={() => setDetail(null)}
           copy={(text) => void copy(text)}
+          canManage={storageReady}
+          edit={() => { setDetail(null); setEditor(detail); }}
+          duplicate={() => duplicatePrompt(detail)}
+          remove={() => removePrompt(detail)}
         />
       )}
       {editor && (
