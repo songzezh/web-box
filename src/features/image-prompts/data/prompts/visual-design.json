@@ -1,0 +1,217 @@
+[
+  {
+    "id": "builtin-minimalist-poster-design",
+    "title": "Minimalist Poster Design",
+    "titleZh": "极简海报设计",
+    "description": "Minimalist Poster Design with explicit constraints and reusable instructions.",
+    "descriptionZh": "极简海报设计，包含明确约束与可复用指令。",
+    "task": "visual-design",
+    "categoryId": "visual-design/poster-design",
+    "useCases": ["Graphic Design"],
+    "styles": [],
+    "tags": ["visual-design"],
+    "inputTypes": ["text"],
+    "outputTypes": ["image"],
+    "prompt": "Create a minimalist poster for {{purpose}} aimed at {{audience}}. Use the exact copy {{content}}, with a clear title, supporting detail and call to action. Apply {{palette}} and a strong alignment grid with generous negative space. Keep text legible; verify spelling manually before production.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "purpose",
+        "label": "purpose",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "content",
+        "label": "content",
+        "required": true
+      },
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-brand-visual-identity",
+    "title": "Brand Visual Identity",
+    "titleZh": "品牌视觉形象",
+    "description": "Brand Visual Identity with explicit constraints and reusable instructions.",
+    "descriptionZh": "品牌视觉形象，包含明确约束与可复用指令。",
+    "task": "visual-design",
+    "categoryId": "visual-design/brand-identity",
+    "useCases": ["Marketing"],
+    "styles": [],
+    "tags": ["visual-design"],
+    "inputTypes": ["text"],
+    "outputTypes": ["multiple-images"],
+    "prompt": "Develop a visual identity concept for {{brand}} serving {{audience}}. Express {{values}} through a coherent palette, typography direction, graphic motif and three sample applications. Explain hierarchy and usage rules. Treat marks as concepts requiring originality and production review.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "brand",
+        "label": "brand",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "values",
+        "label": "values",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-website-interface-concept",
+    "title": "Website Interface Concept",
+    "titleZh": "网站界面概念",
+    "description": "Website Interface Concept with explicit constraints and reusable instructions.",
+    "descriptionZh": "网站界面概念，包含明确约束与可复用指令。",
+    "task": "visual-design",
+    "categoryId": "visual-design/web-design",
+    "useCases": ["Web Design"],
+    "styles": [],
+    "tags": ["visual-design"],
+    "inputTypes": ["text"],
+    "outputTypes": ["multiple-images"],
+    "prompt": "Design a website concept for {{purpose}}. Prioritize {{primary_action}} for {{audience}} with clear navigation and content hierarchy. Use {{visual_style}}, readable type and accessible contrast. Show desktop and mobile adaptations; the deliverable is a visual concept rather than functioning software.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "purpose",
+        "label": "purpose",
+        "required": true
+      },
+      {
+        "key": "primary_action",
+        "label": "primary action",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "visual_style",
+        "label": "visual style",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-educational-infographic",
+    "title": "Educational Infographic",
+    "titleZh": "教育信息图",
+    "description": "Educational Infographic with explicit constraints and reusable instructions.",
+    "descriptionZh": "教育信息图，包含明确约束与可复用指令。",
+    "task": "visual-design",
+    "categoryId": "visual-design/infographic-design",
+    "useCases": ["Education"],
+    "styles": [],
+    "tags": ["visual-design"],
+    "inputTypes": ["structured-data"],
+    "outputTypes": ["image"],
+    "prompt": "Design an infographic explaining {{topic}} for {{audience}} using only these supplied facts: {{facts}}. Organize a clear reading sequence with labeled diagrams, units and source references. Do not invent statistics. Keep typography legible and distinguish data from decorative elements.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "topic",
+        "label": "topic",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "facts",
+        "label": "facts",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-product-packaging-design",
+    "title": "Product Packaging Design",
+    "titleZh": "产品包装设计",
+    "description": "Product Packaging Design with explicit constraints and reusable instructions.",
+    "descriptionZh": "产品包装设计，包含明确约束与可复用指令。",
+    "task": "visual-design",
+    "categoryId": "visual-design/packaging-design",
+    "useCases": ["Product Design"],
+    "styles": [],
+    "tags": ["visual-design"],
+    "inputTypes": ["text"],
+    "outputTypes": ["multiple-images"],
+    "prompt": "Create a packaging concept for {{product}} and {{audience}}. Prioritize {{content}} using {{visual_style}} and {{palette}}. Show front, side and a three-dimensional mockup with consistent hierarchy. Do not invent legal claims; print dielines, dimensions and regulatory copy require separate verification.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "product",
+        "label": "product",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "content",
+        "label": "content",
+        "required": true
+      },
+      {
+        "key": "visual_style",
+        "label": "visual style",
+        "required": true
+      },
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  }
+]

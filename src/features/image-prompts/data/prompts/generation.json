@@ -1,0 +1,266 @@
+[
+  {
+    "id": "builtin-universal-text-to-image-generation",
+    "title": "Universal Text-to-Image Generation",
+    "titleZh": "通用文生图",
+    "description": "Universal Text-to-Image Generation with explicit constraints and reusable instructions.",
+    "descriptionZh": "通用文生图，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/text-to-image",
+    "useCases": ["General Purpose"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["text"],
+    "outputTypes": ["image"],
+    "prompt": "Create an image of {{subject}} in {{environment}}.\nVisual style: {{style}}\nComposition: {{composition}}\nLighting: {{lighting}}\nColor palette: {{color_palette}}\nLevel of detail: {{detail_level}}\nRequirements: {{requirements}}",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "subject",
+        "label": "subject",
+        "required": true
+      },
+      {
+        "key": "environment",
+        "label": "environment",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      },
+      {
+        "key": "composition",
+        "label": "composition",
+        "required": true
+      },
+      {
+        "key": "lighting",
+        "label": "lighting",
+        "required": true
+      },
+      {
+        "key": "color_palette",
+        "label": "color palette",
+        "required": true
+      },
+      {
+        "key": "detail_level",
+        "label": "detail level",
+        "required": true
+      },
+      {
+        "key": "requirements",
+        "label": "requirements",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-reference-based-image-generation",
+    "title": "Reference-Based Image Generation",
+    "titleZh": "参考图像生成",
+    "description": "Reference-Based Image Generation with explicit constraints and reusable instructions.",
+    "descriptionZh": "参考图像生成，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/reference-based-generation",
+    "useCases": ["Digital Art"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["multiple-images"],
+    "outputTypes": ["image"],
+    "prompt": "Use the supplied reference images to create a new {{subject}}. Identify the reference traits to retain: {{reference_traits}}. Develop an original composition in {{environment}}; do not copy incidental text or defects. Keep subject proportions coherent and explain any references that cannot be followed.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "subject",
+        "label": "subject",
+        "required": true
+      },
+      {
+        "key": "reference_traits",
+        "label": "reference traits",
+        "required": true
+      },
+      {
+        "key": "environment",
+        "label": "environment",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-character-concept-generation",
+    "title": "Character Concept Generation",
+    "titleZh": "角色概念生成",
+    "description": "Character Concept Generation with explicit constraints and reusable instructions.",
+    "descriptionZh": "角色概念生成，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/character-generation",
+    "useCases": ["Game Design"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["text"],
+    "outputTypes": ["multiple-images"],
+    "prompt": "Design an original {{character}} for {{setting}}. Show a readable full-body silhouette, distinctive costume construction and a restrained palette. Arrange front, side and rear views on a neutral sheet with consistent anatomy and scale. Do not add unrequested lettering.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "character",
+        "label": "character",
+        "required": true
+      },
+      {
+        "key": "setting",
+        "label": "setting",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-environment-concept-art",
+    "title": "Environment Concept Art",
+    "titleZh": "环境概念艺术",
+    "description": "Environment Concept Art with explicit constraints and reusable instructions.",
+    "descriptionZh": "环境概念艺术，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/scene-generation",
+    "useCases": ["Digital Art"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["text"],
+    "outputTypes": ["image"],
+    "prompt": "Visualize {{environment}} at {{time_of_day}}. Establish foreground, midground and background with a clear focal point and a believable sense of scale. Use {{style}} and consistent lighting; include narrative details that support {{story}} without cluttering the scene.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "environment",
+        "label": "environment",
+        "required": true
+      },
+      {
+        "key": "time_of_day",
+        "label": "time of day",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      },
+      {
+        "key": "story",
+        "label": "story",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-architectural-visualization",
+    "title": "Architectural Visualization",
+    "titleZh": "建筑可视化",
+    "description": "Architectural Visualization with explicit constraints and reusable instructions.",
+    "descriptionZh": "建筑可视化，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/concept-visualization",
+    "useCases": ["Architecture"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["text"],
+    "outputTypes": ["image"],
+    "prompt": "Create a concept visualization of {{building}} in {{site}}. Show material transitions, human scale, an accessible entrance and coherent perspective. Use {{lighting}} and {{materials}}. Present as an exploratory design image; do not imply structural or regulatory verification.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "building",
+        "label": "building",
+        "required": true
+      },
+      {
+        "key": "site",
+        "label": "site",
+        "required": true
+      },
+      {
+        "key": "lighting",
+        "label": "lighting",
+        "required": true
+      },
+      {
+        "key": "materials",
+        "label": "materials",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-product-concept-visualization",
+    "title": "Product Concept Visualization",
+    "titleZh": "产品概念可视化",
+    "description": "Product Concept Visualization with explicit constraints and reusable instructions.",
+    "descriptionZh": "产品概念可视化，包含明确约束与可复用指令。",
+    "task": "generation",
+    "categoryId": "generation/concept-visualization",
+    "useCases": ["Product Design"],
+    "styles": [],
+    "tags": ["generation"],
+    "inputTypes": ["text"],
+    "outputTypes": ["image"],
+    "prompt": "Visualize {{product}} for {{audience}}. Show an understandable form, plausible material joins and the primary interaction. Use a three-quarter composition on a clean background and {{materials}}. Keep this a concept rendering, with no invented certification marks.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "product",
+        "label": "product",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "audience",
+        "required": true
+      },
+      {
+        "key": "materials",
+        "label": "materials",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  }
+]

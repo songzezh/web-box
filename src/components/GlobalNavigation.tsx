@@ -63,6 +63,7 @@ export default function GlobalNavigation({
               active
                 ? !items &&
                   (pathname.startsWith("/tools/") ||
+                    pathname.replace(/\/$/, "") === "/image-prompts" ||
                     (pathname.startsWith("/resources/") && active))
                   ? "location"
                   : "page"

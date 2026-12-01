@@ -1,0 +1,206 @@
+[
+  {
+    "id": "builtin-add-objects-to-image",
+    "title": "Add Objects to Image",
+    "titleZh": "添加图像对象",
+    "description": "Add Objects to Image with explicit constraints and reusable instructions.",
+    "descriptionZh": "添加图像对象，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/object-addition",
+    "useCases": ["General Purpose"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Add {{object}} to {{target_region}} in the supplied image. Match perspective, scale, lighting, contact shadows and grain. Preserve all unrelated subjects, text, framing and background structure. Blend boundaries naturally and avoid global restyling.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "object",
+        "label": "object",
+        "required": true
+      },
+      {
+        "key": "target_region",
+        "label": "target region",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-remove-unwanted-objects",
+    "title": "Remove Unwanted Objects",
+    "titleZh": "移除多余对象",
+    "description": "Remove Unwanted Objects with explicit constraints and reusable instructions.",
+    "descriptionZh": "移除多余对象，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/object-removal",
+    "useCases": ["General Purpose"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Remove {{objects}} from {{target_region}}. Reconstruct only the exposed background using nearby visual evidence. Preserve surrounding geometry, lighting and all other subjects. Do not invent prominent new objects or change the crop.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "objects",
+        "label": "objects",
+        "required": true
+      },
+      {
+        "key": "target_region",
+        "label": "target region",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-replace-background",
+    "title": "Replace Background",
+    "titleZh": "替换背景",
+    "description": "Replace Background with explicit constraints and reusable instructions.",
+    "descriptionZh": "替换背景，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/background-editing",
+    "useCases": ["E-Commerce"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Replace the background with {{background}}. Preserve the foreground subject’s identity, geometry, fine edges and text. Match the new background perspective and light direction, adjusting only integration shadows and edge spill where needed.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "background",
+        "label": "background",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-combine-multiple-images",
+    "title": "Combine Multiple Images",
+    "titleZh": "多图合成",
+    "description": "Combine Multiple Images with explicit constraints and reusable instructions.",
+    "descriptionZh": "多图合成，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/image-composition",
+    "useCases": ["Graphic Design"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["multiple-images"],
+    "outputTypes": ["image"],
+    "prompt": "Combine the provided images into {{composition}}. Use {{source_mapping}} to choose the subject from each reference. Harmonize scale, perspective, lighting and contact shadows while preserving the defining traits of each selected subject. Do not duplicate unintended elements.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "composition",
+        "label": "composition",
+        "required": true
+      },
+      {
+        "key": "source_mapping",
+        "label": "source mapping",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-expand-image-canvas",
+    "title": "Expand Image Canvas",
+    "titleZh": "扩展图像画布",
+    "description": "Expand Image Canvas with explicit constraints and reusable instructions.",
+    "descriptionZh": "扩展图像画布，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/outpainting",
+    "useCases": ["Graphic Design"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Expand the supplied image to {{aspect_ratio}}. Keep the original region unchanged and extend its environment coherently beyond the edges. Continue perspective, textures and light direction. Do not add major subjects or distort the existing image to fill space.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "aspect_ratio",
+        "label": "aspect ratio",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-local-region-modification",
+    "title": "Local Region Modification",
+    "titleZh": "局部区域修改",
+    "description": "Local Region Modification with explicit constraints and reusable instructions.",
+    "descriptionZh": "局部区域修改，包含明确约束与可复用指令。",
+    "task": "editing",
+    "categoryId": "editing/local-editing",
+    "useCases": ["General Purpose"],
+    "styles": [],
+    "tags": ["editing"],
+    "inputTypes": ["mask"],
+    "outputTypes": ["image"],
+    "prompt": "Modify only {{target_region}}. Required changes: {{changes}}. Preserve: {{preserve_elements}}. Constraints: {{constraints}}. Maintain visual consistency between modified and unmodified regions; if a mask is supplied, limit changes to its editable area.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "target_region",
+        "label": "target region",
+        "required": true
+      },
+      {
+        "key": "changes",
+        "label": "changes",
+        "required": true
+      },
+      {
+        "key": "preserve_elements",
+        "label": "preserve elements",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "constraints",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  }
+]

@@ -37,9 +37,12 @@ export default function Breadcrumbs() {
     return null;
   if (pathname === "/") return null;
   const toolMatch = matchPath("/tools/:toolId", pathname);
-  const tool = toolMatch
-    ? getToolById(toolMatch.params.toolId ?? "")
-    : undefined;
+  const tool =
+    pathname.replace(/\/$/, "") === "/image-prompts"
+      ? getToolById("image-prompts")
+      : toolMatch
+        ? getToolById(toolMatch.params.toolId ?? "")
+        : undefined;
   const category = getRouteCategory(pathname);
   const resourceCategory = getRouteResourceCategory(pathname);
   const label =

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "builtin-subject-isolation",
+    "title": "Subject Isolation",
+    "titleZh": "主体分离",
+    "description": "Subject Isolation with explicit constraints and reusable instructions.",
+    "descriptionZh": "主体分离，包含明确约束与可复用指令。",
+    "task": "preparation",
+    "categoryId": "preparation/subject-isolation",
+    "useCases": ["E-Commerce"],
+    "styles": [],
+    "tags": ["preparation"],
+    "inputTypes": ["single-image"],
+    "outputTypes": ["image"],
+    "prompt": "Isolate {{subject}} from the supplied image. Preserve fine hair, translucent edges, internal holes and original subject colors. Remove unrelated surroundings without changing geometry. Use true alpha transparency if supported; otherwise return a clean contrasting matte and disclose that limitation.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "subject",
+        "label": "subject",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-background-removal",
+    "title": "Background Removal",
+    "titleZh": "移除背景",
+    "description": "Background Removal with explicit constraints and reusable instructions.",
+    "descriptionZh": "移除背景，包含明确约束与可复用指令。",
+    "task": "preparation",
+    "categoryId": "preparation/background-removal",
+    "useCases": ["E-Commerce"],
+    "styles": [],
+    "tags": ["preparation"],
+    "inputTypes": ["single-image"],
+    "outputTypes": ["image"],
+    "prompt": "Remove only the background from the supplied image. Retain the complete foreground object, edge detail and transparent materials. Avoid color spill and hard halos. Deliver an alpha channel if supported; a drawn checkerboard is not a transparent background.",
+    "isTemplate": false,
+    "variables": [],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-image-reframing",
+    "title": "Image Reframing",
+    "titleZh": "图像重新取景",
+    "description": "Image Reframing with explicit constraints and reusable instructions.",
+    "descriptionZh": "图像重新取景，包含明确约束与可复用指令。",
+    "task": "preparation",
+    "categoryId": "preparation/image-reframing",
+    "useCases": ["Publishing"],
+    "styles": [],
+    "tags": ["preparation"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Reframe the supplied image around {{subject}} for {{purpose}}. Preserve proportions and all essential content while improving balance and negative space. Use cropping only; do not fabricate new image regions. Describe any important content excluded by the proposed crop.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "subject",
+        "label": "subject",
+        "required": true
+      },
+      {
+        "key": "purpose",
+        "label": "purpose",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "builtin-adapt-image-aspect-ratio",
+    "title": "Adapt Image Aspect Ratio",
+    "titleZh": "适配图像宽高比",
+    "description": "Adapt Image Aspect Ratio with explicit constraints and reusable instructions.",
+    "descriptionZh": "适配图像宽高比，包含明确约束与可复用指令。",
+    "task": "preparation",
+    "categoryId": "preparation/aspect-ratio-adaptation",
+    "useCases": ["Social Media"],
+    "styles": [],
+    "tags": ["preparation"],
+    "inputTypes": ["image-and-text"],
+    "outputTypes": ["image"],
+    "prompt": "Adapt the image to {{aspect_ratio}} for {{placement}}. Preserve {{protected_elements}} and keep the focal subject readable. Prefer crop or padding rather than stretching. If content extension is necessary, identify it explicitly and preserve the original region.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "aspect_ratio",
+        "label": "aspect ratio",
+        "required": true
+      },
+      {
+        "key": "placement",
+        "label": "placement",
+        "required": true
+      },
+      {
+        "key": "protected_elements",
+        "label": "protected elements",
+        "required": true
+      }
+    ],
+    "models": ["Model Agnostic"],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  }
+]

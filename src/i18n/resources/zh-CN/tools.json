@@ -81,5 +81,7 @@
   "shortcut.pressTogether": "同时按下",
   "shortcut.pressNext": "然后按下",
   "shortcut.press": "按下",
-  "shortcuts.generalNote": "实际效果取决于当前应用及其快捷键设置。"
+  "shortcuts.generalNote": "实际效果取决于当前应用及其快捷键设置。",
+  "image-prompts.name": "图像提示词",
+  "image-prompts.description": "用于图像生成、理解、编辑、转换、增强和视觉设计的通用 AI 提示词库。"
 }

@@ -3,8 +3,14 @@
  *
  * 导航映射：依赖 React Router 路径匹配与 registry，供主导航、面包屑和页面标题复用。
  */
-import { matchPath } from 'react-router-dom'
-import { categories, getCategoryById, getCategoryPath, getToolById, getResourceCategoryById } from './registry'
+import { matchPath } from "react-router-dom";
+import {
+  categories,
+  getCategoryById,
+  getCategoryPath,
+  getToolById,
+  getResourceCategoryById,
+} from "./registry";
 
 /**
  * Generate navigation in registry category order; components translate metadata labels.
@@ -12,10 +18,13 @@ import { categories, getCategoryById, getCategoryPath, getToolById, getResourceC
  * 按 registry 的分类顺序生成全站主导航；label 是元数据，实际显示文案由组件翻译。
  */
 export const navigationItems = [
-  { label: 'Home', path: '/' },
-  ...categories.map(category => ({ label: category.shortName, path: getCategoryPath(category.id) })),
-  { label: 'Resources', path: '/resources' },
-]
+  { label: "Home", path: "/" },
+  ...categories.map((category) => ({
+    label: category.shortName,
+    path: getCategoryPath(category.id),
+  })),
+  { label: "Resources", path: "/resources" },
+];
 
 /**
  * Resolve categories and tool parents, including legacy category paths; pathname excludes
@@ -30,13 +39,19 @@ export const navigationItems = [
  * 对应分类；无法匹配或 ID 不存在时为 undefined
  */
 export function getRouteCategory(pathname: string) {
-  const toolMatch = matchPath('/tools/:toolId', pathname)
+  if (pathname.replace(/\/$/, "") === "/image-prompts")
+    return getCategoryById("image-design");
+  const toolMatch = matchPath("/tools/:toolId", pathname);
   if (toolMatch) {
-    const tool = getToolById(toolMatch.params.toolId ?? '')
-    return tool ? getCategoryById(tool.categoryId) : undefined
+    const tool = getToolById(toolMatch.params.toolId ?? "");
+    return tool ? getCategoryById(tool.categoryId) : undefined;
   }
-  const categoryMatch = matchPath('/:categoryId', pathname) ?? matchPath('/category/:categoryId', pathname)
-  return categoryMatch ? getCategoryById(categoryMatch.params.categoryId ?? '') : undefined
+  const categoryMatch =
+    matchPath("/:categoryId", pathname) ??
+    matchPath("/category/:categoryId", pathname);
+  return categoryMatch
+    ? getCategoryById(categoryMatch.params.categoryId ?? "")
+    : undefined;
 }
 
 /**
@@ -51,11 +66,16 @@ export function getRouteCategory(pathname: string) {
  * 主导航路径；无对应入口时返回 null
  */
 export function getActiveNavigationPath(pathname: string) {
-  const category = getRouteCategory(pathname)
-  if (category) return getCategoryPath(category.id)
-  if (matchPath('/', pathname)) return '/'
-  if (getRouteResourceCategory(pathname) || matchPath('/resources', pathname) || /^\/resource(?:\/|$)/.test(pathname)) return '/resources'
-  return null
+  const category = getRouteCategory(pathname);
+  if (category) return getCategoryPath(category.id);
+  if (matchPath("/", pathname)) return "/";
+  if (
+    getRouteResourceCategory(pathname) ||
+    matchPath("/resources", pathname) ||
+    /^\/resource(?:\/|$)/.test(pathname)
+  )
+    return "/resources";
+  return null;
 }
 
 /**
@@ -67,6 +87,8 @@ export function getActiveNavigationPath(pathname: string) {
  * 当前路径
  */
 export function getRouteResourceCategory(pathname: string) {
-  const match = matchPath('/resources/:resourceCategoryId', pathname)
-  return match ? getResourceCategoryById(match.params.resourceCategoryId ?? '') : undefined
+  const match = matchPath("/resources/:resourceCategoryId", pathname);
+  return match
+    ? getResourceCategoryById(match.params.resourceCategoryId ?? "")
+    : undefined;
 }

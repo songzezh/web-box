@@ -81,5 +81,7 @@
   "shortcut.pressTogether": "Press together",
   "shortcut.pressNext": "Then press",
   "shortcut.press": "Press",
-  "shortcuts.generalNote": "Examples depend on the active application and its shortcut settings."
+  "shortcuts.generalNote": "Examples depend on the active application and its shortcut settings.",
+  "image-prompts.name": "Image Prompts",
+  "image-prompts.description": "A general-purpose AI prompt library for image generation, understanding, editing, transformation, enhancement, and visual design."
 }

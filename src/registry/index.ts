@@ -22,7 +22,16 @@ export type CategoryIcon =
  *
  * 工具入口图标键，由展示层映射为 lucide-react Component。
  */
-export type ToolIcon = "keyboard" | "terminal" | "text" | "data" | "convert" | "security" | "time" | "regex" | "image";
+export type ToolIcon =
+  | "keyboard"
+  | "terminal"
+  | "text"
+  | "data"
+  | "convert"
+  | "security"
+  | "time"
+  | "regex"
+  | "image";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -406,6 +415,17 @@ export const tools: ToolDefinition[] = [
     status: "coming-soon",
     tags: ["color"],
   },
+  {
+    id: "image-prompts",
+    icon: "image",
+    name: "Image Prompts",
+    description:
+      "A general-purpose AI prompt library for image generation, understanding, editing, transformation, enhancement, and visual design.",
+    categoryId: "image-design",
+    path: "/image-prompts",
+    status: "available",
+    tags: ["image", "prompts", "design"],
+  },
 ];
 /*
  * Official resource verification dates are recorded in docs/resources.md.
@@ -550,7 +570,10 @@ export function validateRegistry(
   for (const t of ts) {
     if (!cs.some((c) => c.id === t.categoryId))
       throw new Error(`Invalid category: ${t.categoryId}`);
-    if (t.path !== `/tools/${t.id}`)
+    if (
+      t.path !==
+      (t.id === "image-prompts" ? "/image-prompts" : `/tools/${t.id}`)
+    )
       throw new Error(`Invalid tool path: ${t.path}`);
     if (!["available", "coming-soon"].includes(t.status))
       throw new Error(`Invalid status: ${t.id}`);
