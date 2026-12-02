@@ -134,15 +134,15 @@ test("canonical route has correct title, parent navigation, pagination and no Re
     /42 resources/,
   );
   assert.equal(localStorage.getItem("web-box:resource-library:v1"), null);
-  assert.equal(document.querySelector(".ip-page aside"), null);
+  assert.ok(document.querySelector(".ip-page .ip-sidebar"));
   assert.equal(document.querySelectorAll(".ip-card-cover").length, 24);
   assert.ok(!document.querySelector(".ip-card .ip-media"));
 });
 test("global search, navigation, filters and progressive rendering combine", async () => {
-  await click(button("Prompts"));
+  await click(button("Prompt"));
   await click(button("Load more"));
   assert.equal(cards().length, 41);
-  await click(button("Understanding"));
+  await click(button("All · Understanding"));
   assert.equal(cards().length, 6);
   await change(
     document.querySelector(".ip-toolbar input[type=search]"),
@@ -154,14 +154,18 @@ test("global search, navigation, filters and progressive rendering combine", asy
   await click(document.querySelector("dialog .modal-window-header button"));
   assert.equal(document.querySelector("dialog"), null);
   await change(document.querySelector(".ip-toolbar input[type=search]"), "");
-  await click(button("All", document.querySelector(".ip-nav")));
-  const select = [...document.querySelectorAll(".ip-filter-panel label")]
-    .find((l) => l.textContent.startsWith("Output Type"))
-    .querySelector("select");
-  await change(select, "text");
-  assert.equal(cards().length, 4);
-  await click(button("Reset filters"));
+  await click(button("All Categories", document.querySelector(".ip-sidebar")));
+  const tagsToggle = document.querySelector(".ip-tags-toggle");
+  assert.equal(tagsToggle.getAttribute("aria-expanded"), "false");
+  await click(tagsToggle);
+  const tag = document.querySelector(".ip-tag-list button");
+  await click(tag);
+  assert.equal(document.querySelector(".ip-tag-list button[aria-pressed=true]").textContent, tag.textContent);
+  assert.ok(cards().length > 0);
+  await click(button("Clear tags"));
   assert.equal(cards().length, 24);
+  assert.equal(document.querySelector(".ip-filter-panel"), null);
+  assert.equal(document.querySelector(".ip-toolbar select"), null);
 });
 test("template preview preserves original text, required variables and clipboard content", async () => {
   await change(
@@ -203,7 +207,7 @@ test("template preview preserves original text, required variables and clipboard
 });
 test("create, edit, duplicate and delete persist only the independent overlay", async () => {
   await change(document.querySelector(".ip-toolbar input[type=search]"), "");
-  await click(button("+ Add Resource"));
+  await click(button("+ Add"));
   let dialog = document.querySelector("dialog");
   await change(dialog.querySelector("input"), "Local image idea");
   await change(
@@ -245,7 +249,7 @@ test("Chinese UI and theme switch retain original prompt language and local reco
   );
   await act(async () => i18n.changeLanguage("zh-CN"));
   assert.equal(
-    document.querySelector(".ip-title").textContent,
+    document.querySelector(".ip-page").getAttribute("aria-label"),
     "Prompt & Skill",
   );
   assert.match(document.title, /Prompt & Skill/);
@@ -256,7 +260,7 @@ test("Chinese UI and theme switch retain original prompt language and local reco
   await click(document.querySelector(".ip-card-main"));
   assert.match(document.querySelector("dialog pre").textContent, /Create|Use/);
   await click(document.querySelector("dialog .modal-window-header button"));
-  assert.ok(button("理解") || button("图像理解"));
+  assert.ok(button("全部 · 图像理解") || [...document.querySelectorAll(".ip-sidebar summary")].some((node) => node.textContent === "图像理解"));
   const theme = document.querySelector(".theme-toggle");
   await click(theme);
   assert.ok(document.documentElement.dataset.theme);
@@ -584,7 +588,7 @@ test("all existing tasks have stable cover themes without changing business taxo
 
 test("source URL form supports validation, persistence, editing, clearing and bilingual hints without changing cards", async () => {
   await change(document.querySelector(".ip-toolbar input[type=search]"), "");
-  await click(button("+ Add Resource"));
+  await click(button("+ Add"));
   let dialog = document.querySelector("dialog");
   await change(dialog.querySelector("input"), "Source lifecycle record");
   await change(
@@ -750,8 +754,9 @@ test("detail source guard hides missing, malformed and unsafe links before rende
 });
 
 test("skill preview, raw copy, UTF-8 download and source links preserve inert Markdown", async () => {
-  await click(button("Reset filters"));
-  await click(button("Skills"));
+  await change(document.querySelector(".ip-toolbar input[type=search]"), "");
+  await click(button("All", document.querySelector(".ip-type-tabs")));
+  await click(button("Skill"));
   assert.equal(cards().length, 1);
   await click(button("Copy Skill", cards()[0]));
   const raw = copied.at(-1);
@@ -791,11 +796,12 @@ test("skill preview, raw copy, UTF-8 download and source links preserve inert Ma
     dom.window.HTMLAnchorElement.prototype.click = oldClick;
   }
   await click(dialog.querySelector(".modal-window-header button"));
-  await click(button("Reset filters"));
+  await change(document.querySelector(".ip-toolbar input[type=search]"), "");
+  await click(button("All", document.querySelector(".ip-type-tabs")));
 });
 
 test("resource type switching preserves drafts and saves skills with independent semantics", async () => {
-  await click(button("+ Add Resource"));
+  await click(button("+ Add"));
   let dialog = document.querySelector("dialog");
   await change(dialog.querySelector("input"), "Prompt draft");
   await change(
@@ -901,7 +907,7 @@ test("legacy image prompt routes redirect to the canonical resource route", asyn
         );
       assert.equal(pathname, "/image-design/prompt-skill");
       assert.equal(
-        host.querySelector(".ip-title").textContent,
+        host.querySelector(".ip-page").getAttribute("aria-label"),
         "Prompt & Skill",
       );
     }
@@ -1047,5 +1053,67 @@ test("all document types share a fixed management footer and exact raw source", 
   } finally {
     await act(async () => readerRoot.unmount());
     host.remove();
+  }
+});
+
+test("type tabs reconcile categories and tags, keyboard navigation and mobile navigation share state", async () => {
+  const Page = (await server.ssrLoadModule("/src/features/prompt-skill/index.tsx")).default;
+  const { newPrompt } = await server.ssrLoadModule("/src/features/prompt-skill/newPrompt.ts");
+  const { categoriesFor } = await server.ssrLoadModule("/src/features/prompt-skill/config.ts");
+  const key = "web-box:prompt-skill:development:v2";
+  const previous = localStorage.getItem(key);
+  const base = { ...newPrompt(), domain: "development", task: "preparation", title: "Shared dashboard", tags: ["React"], categoryId: categoriesFor("development", "prompt")[0].children[0].id };
+  localStorage.setItem(key, JSON.stringify({ version: 2, seedVersion: 1, deletedIds: [], prompts: [
+    { ...base, id: "nav-prompt", prompt: "dashboard prompt" },
+    { ...base, id: "nav-skill", type: "skill", content: "dashboard skill" },
+    { ...base, id: "nav-design", type: "design", categoryId: categoriesFor("development", "design")[0].children[0].id, content: "dashboard design" },
+  ] }));
+  const host = document.createElement("div");
+  document.body.append(host);
+  const { createRoot } = await import("react-dom/client");
+  const pageRoot = createRoot(host);
+  try {
+    await act(async () => pageRoot.render(createElement(Page, { domain: "development" })));
+    const tab = (text) => [...host.querySelectorAll('[role="tab"]')].find((node) => node.textContent === text);
+    assert.deepEqual([...host.querySelectorAll('[role="tab"]')].map((node) => node.textContent), ["All", "Prompt", "Skill", "Design"]);
+    await change(host.querySelector('input[type="search"]'), "dashboard");
+    await click(tab("Prompt"));
+    await click(button("Code Generation", host));
+    await click(host.querySelector(".ip-tags-toggle"));
+    await click(button("React", host));
+    await click(tab("Skill"));
+    assert.equal(button("Code Generation", host).getAttribute("aria-current"), "true");
+    assert.equal(button("React", host).getAttribute("aria-pressed"), "true");
+    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    await click(tab("Design"));
+    assert.equal(button("All Categories", host).getAttribute("aria-current"), "true");
+    assert.equal(host.querySelector('input[type="search"]').value, "dashboard");
+    assert.equal(button("Code Generation", host), undefined);
+    await click(button("Design System", host));
+    await click(host.querySelector(".ip-primary"));
+    assert.equal(host.querySelector("form select").value, "design");
+    assert.equal([...host.querySelectorAll("form select")].at(-1).value, categoriesFor("development", "design")[0].children[0].id);
+    await click(host.querySelector("dialog .modal-window-header button"));
+    await act(async () => tab("Design").dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
+    assert.equal(tab("Skill").getAttribute("aria-selected"), "true");
+    assert.equal(document.activeElement, tab("Skill"));
+    assert.equal(button("All Categories", host).getAttribute("aria-current"), "true");
+    const trigger = host.querySelector(".ip-navigation-trigger");
+    trigger.focus();
+    await click(trigger);
+    assert.ok(host.querySelector("dialog").open);
+    await click(button("Code Generation", host.querySelector("dialog")));
+    assert.equal(host.querySelector("dialog"), null);
+    assert.equal(document.activeElement, trigger);
+    assert.equal(button("Code Generation", host).getAttribute("aria-current"), "true");
+    await change(host.querySelector('input[type="search"]'), "missing-result");
+    assert.ok(host.querySelector(".ip-empty"));
+    await click(button("Reset filters", host));
+    assert.equal(tab("All").getAttribute("aria-selected"), "true");
+    assert.equal(host.querySelectorAll(".ip-card").length, 3);
+  } finally {
+    await act(async () => pageRoot.unmount());
+    host.remove();
+    if (previous === null) localStorage.removeItem(key); else localStorage.setItem(key, previous);
   }
 });

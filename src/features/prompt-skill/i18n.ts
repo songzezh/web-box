@@ -1,6 +1,10 @@
 import i18n from "../../i18n";
 import { useTranslation } from "react-i18next";
 export const en = {
+  categories: "Categories",
+  allCategories: "All Categories",
+  clearTags: "Clear tags",
+  emptyLibrary: "No resources yet. Add your first resource.",
   replaceContent: "Replace the current Skill content with the template?",
   resourceType: "Resource Type",
   prompts: "Prompts",
@@ -26,7 +30,7 @@ export const en = {
   updated: "Recently updated",
   az: "Title A–Z",
   created: "Newest created",
-  add: "Add Resource",
+  add: "Add",
   more: "More actions",
   all: "All",
   templates: "Templates",
@@ -106,6 +110,10 @@ export const en = {
   example: "Example",
 };
 const zh = {
+  categories: "分类",
+  allCategories: "全部分类",
+  clearTags: "清除标签",
+  emptyLibrary: "暂无资源，添加第一条资源。",
   replaceContent: "使用模板替换当前技能内容？",
   resourceType: "资源类型",
   prompts: "提示词",

@@ -2,18 +2,16 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useId,
   useDeferredValue,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { categoriesFor, domainConfigs } from "./config";
+import { Modal } from "../resource/components/Modal";
+import { ArrowDownWideNarrow, Menu } from "lucide-react";
+import { categoriesFor, domainConfigs, typeConfig } from "./config";
 import type { PromptSkillDomain } from "./types";
-import { useCases } from "./data/useCases";
-import { styles } from "./data/styles";
-import { inputTypes } from "./data/inputTypes";
-import { outputTypes } from "./data/outputTypes";
-import { models } from "./data/models";
 import { loadResources } from "./data/load";
 import {
   resourceContent,
@@ -50,10 +48,14 @@ export default function PromptSkill({
 }
 function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const { label, localized } = usePromptSkillTranslation();
+  const pageId = useId();
   const [seeds, setSeeds] = useState<PromptSkillResource[] | null>(null);
   const [library, setLibrary] = useState<PromptSkillLibrary>(emptyLibrary);
   const [query, setQuery] = useState(emptyQuery);
   const categories = categoriesFor(domain, query.resourceType);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const listViewport = useRef<HTMLDivElement>(null);
   const [sort, setSort] = useState("updated");
   const [limit, setLimit] = useState(24);
   const [detail, setDetail] = useState<PromptSkillResource | null>(null);
@@ -63,6 +65,13 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const [storageReady, setStorageReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const media = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => { if (media.matches) setNavigationOpen(false); };
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -122,6 +131,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const updateQuery = (patch: Partial<typeof query>) => {
     setQuery({ ...query, ...patch });
     setLimit(24);
+    if (listViewport.current) listViewport.current.scrollTop = 0;
   };
   function commit(next: PromptSkillLibrary) {
     if (!storageReady) throw new Error("Storage unavailable");
@@ -221,229 +231,82 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
       if (input.current) input.current.value = "";
     }
   }
-  const options = {
-    useCases,
-    styles,
-    inputTypes,
-    outputTypes,
-    models,
-    tags: [...new Set(all.flatMap((p) => p.tags))].map((id) => ({
-      id,
-      en: id,
-      zh: categories.find((c) => c.id === id)?.zh ?? id,
-    })),
-    language: [
-      ...new Set(all.map((p) => p.language).filter((x): x is string => !!x)),
-    ].map((id) => ({
-      id,
-      en: id === "en" ? label("english") : id,
-      zh: id === "zh-CN" ? label("chinese") : id,
-    })),
+  const tags = useMemo(() => [...new Set(all.filter((p) => query.resourceType === "all" || p.type === query.resourceType).flatMap((p) => p.tags))].sort(), [all, query.resourceType]);
+  const hasFilters = Object.entries(query).some(([key, value]) => value !== emptyQuery()[key as keyof typeof query]);
+  const changeType = (resourceType: string) => {
+    const nextCategories = categoriesFor(domain, resourceType);
+    const validCategory = nextCategories.some((c) => c.children.some((child) => child.id === query.categoryId));
+    const validTask = query.task === "all" || nextCategories.some((c) => c.id === query.task) || (query.task === "templates" && resourceType !== "skill" && resourceType !== "design");
+    const nextItems = all.filter((p) => resourceType === "all" || p.type === resourceType);
+    updateQuery({ resourceType, categoryId: validCategory ? query.categoryId : "", task: validTask && (!query.categoryId || validCategory) ? query.task : "all", tags: nextItems.some((p) => p.tags.includes(query.tags)) ? query.tags : "" });
+  };
+  const add = () => {
+    const type = query.resourceType === "all" ? "prompt" : query.resourceType as "prompt" | "skill" | "design";
+    const groups = categoriesFor(domain, type);
+    const group = groups.find((c) => c.children.some((child) => child.id === query.categoryId)) ?? groups.find((c) => c.id === query.task) ?? groups[0];
+    const base = { ...newPrompt(), domain, task: group.id, categoryId: group.children.some((c) => c.id === query.categoryId) ? query.categoryId : group.children[0].id };
+    setEditor(type === "prompt" ? base : { ...base, type, content: "" });
+  };
+  const navigation = (mobile = false) => {
+    const select = (task: string, categoryId = "") => {
+      updateQuery({ task, categoryId });
+      if (mobile) setNavigationOpen(false);
+    };
+    const item = (id: string, text: string, task: string, child = false) => (
+      <button key={id} className={child ? "ip-category-child" : ""} aria-current={(child ? query.categoryId === id : query.task === task && !query.categoryId) ? "true" : undefined} onClick={() => select(task, child ? id : "")}>
+        <span>{text}</span>
+      </button>
+    );
+    return <nav className="ip-category-navigation" aria-label={label("category")}>
+      <h2>{label("categories")}</h2>
+      {item("all", label("allCategories"), "all")}
+      {categories.map((group) => domain === "development" ? <div key={group.id}>{group.children.map((c) => item(c.id, localized(c), group.id, true))}</div> : <details key={group.id} open>
+        <summary>{localized(group)}</summary>
+        {item(group.id, label("all") + " · " + localized(group), group.id)}
+        {group.children.map((c) => item(c.id, localized(c), group.id, true))}
+      </details>)}
+      {domain === "image-design" && query.resourceType !== "skill" && item("templates", label("templates"), "templates")}
+      <button className="ip-tags-toggle" aria-expanded={tagsOpen} onClick={() => setTagsOpen(!tagsOpen)}>{label("tags")} {query.tags ? "· 1" : ""}<span aria-hidden="true">{tagsOpen ? "⌄" : "›"}</span></button>
+      {tagsOpen && <div className="ip-tag-list">
+        {query.tags && <button onClick={() => updateQuery({ tags: "" })}>{label("clearTags")}</button>}
+        {tags.map((tag) => <button key={tag} aria-pressed={query.tags === tag} onClick={() => updateQuery({ tags: query.tags === tag ? "" : tag })}>{tag}</button>)}
+      </div>}
+    </nav>;
   };
   return (
     <section className="ip-page" aria-label={label("title")}>
-      <h1 className="ip-title">{label("title")}</h1>
+      <aside className="ip-sidebar">{navigation()}</aside>
+      <div className="ip-main">
       <div className="ip-toolbar">
-        <div
-          className="ip-type-filter"
-          role="group"
-          aria-label={label("resourceType")}
-        >
-          {["all", ...domainConfigs[domain].supportedTypes].map((type) => (
-            <button
-              key={type}
-              aria-pressed={query.resourceType === type}
-              onClick={() =>
-                updateQuery({ resourceType: type, task: "all", categoryId: "" })
-              }
-            >
-              {label(type === "all" ? "all" : type + "s")}
-            </button>
-          ))}
+        <button className="ip-navigation-trigger" title={label("categories")} aria-label={label("categories")} aria-haspopup="dialog" onClick={() => setNavigationOpen(true)}><Menu size={18} /></button>
+        <input type="search" aria-label={label("search")} placeholder={label("search")} value={query.search} onChange={(e) => updateQuery({ search: e.target.value })} />
+        <button className="ip-primary" disabled={!storageReady} onClick={add}>+ {label("add")}</button>
+      </div>
+      <div className="ip-tabs-row">
+        <div className="ip-type-tabs" role="tablist" aria-label={label("resourceType")}>
+          {["all", ...domainConfigs[domain].supportedTypes].map((type, index, tabs) => <button key={type} id={`${pageId}-tab-${type}`} role="tab" aria-selected={query.resourceType === type} aria-controls={`${pageId}-results`} tabIndex={query.resourceType === type ? 0 : -1} onClick={() => changeType(type)} onKeyDown={(e) => {
+            const next = e.key === "ArrowRight" ? (index + 1) % tabs.length : e.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+            if (next >= 0) { e.preventDefault(); changeType(tabs[next]); document.getElementById(`${pageId}-tab-${tabs[next]}`)?.focus(); }
+          }}>{type === "all" ? label("all") : typeConfig[type as keyof typeof typeConfig].label}</button>)}
         </div>
-        <input
-          type="search"
-          aria-label={label("search")}
-          placeholder={label("search")}
-          value={query.search}
-          onChange={(e) => updateQuery({ search: e.target.value })}
-        />
-        <details className="ip-filter">
-          <summary>{label("filters")}</summary>
-          <div className="ip-filter-panel">
-            {Object.entries(options).map(([key, values]) => (
-              <label className="ip-field" key={key}>
-                {label(key)}
-                <select
-                  value={query[key as keyof typeof query]}
-                  onChange={(e) => updateQuery({ [key]: e.target.value })}
-                >
-                  <option value="">{label("all")}</option>
-                  {values.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {localized(v)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-            {(["hasExample", "hasVariables"] as const).map((key) => (
-              <label className="ip-field" key={key}>
-                {label(key)}
-                <select
-                  value={query[key]}
-                  onChange={(e) => updateQuery({ [key]: e.target.value })}
-                >
-                  <option value="">{label("all")}</option>
-                  <option value="yes">{label("yes")}</option>
-                  <option value="no">{label("no")}</option>
-                </select>
-              </label>
-            ))}
-            <button
-              onClick={() => {
-                setQuery(emptyQuery());
-                setLimit(24);
-              }}
-            >
-              {label("reset")}
-            </button>
-          </div>
-        </details>
-        <select
-          aria-label={label("sort")}
-          value={sort}
-          onChange={(e) => {
-            setSort(e.target.value);
-            setLimit(24);
-          }}
-        >
-          <option value="updated">{label("updated")}</option>
-          <option value="az">{label("az")}</option>
-          <option value="created">{label("created")}</option>
-        </select>
-        <button
-          className="ip-primary"
-          disabled={!storageReady}
-          onClick={() =>
-            setEditor({
-              ...newPrompt(),
-              domain,
-              ...(domain === "development"
-                ? {
-                    task: "preparation",
-                    categoryId: categoriesFor(domain, "prompt")[0].children[0]
-                      .id,
-                  }
-                : {}),
-            })
-          }
-        >
-          + {label("add")}
-        </button>
-        <details>
-          <summary aria-label={label("more")}>···</summary>
-          <div className="ip-menu">
-            <button
-              disabled={busy || !storageReady || !seeds}
-              onClick={() => input.current?.click()}
-            >
-              {label("import")}
-            </button>
-            <button disabled={busy || !seeds} onClick={() => void exportData()}>
-              {label("export")}
-            </button>
-            <p>{label("importHelp")}</p>
-          </div>
-        </details>
-        <input
-          ref={input}
-          hidden
-          type="file"
-          accept="application/json,.json"
-          onChange={(e) => void importData(e.target.files?.[0])}
-        />
+        <details className="ip-sort-menu"><summary title={label("sort")} aria-label={label("sort")}><ArrowDownWideNarrow size={18} /></summary><div className="ip-menu">
+          {["updated", "az", "created"].map((value) => <button key={value} aria-pressed={sort === value} onClick={(e) => { setSort(value); setLimit(24); e.currentTarget.closest("details")?.removeAttribute("open"); }}>{label(value)}</button>)}
+        </div></details>
+        <details><summary title={label("more")} aria-label={label("more")}>···</summary><div className="ip-menu">
+          <button disabled={busy || !storageReady || !seeds} onClick={() => input.current?.click()}>{label("import")}</button>
+          <button disabled={busy || !seeds} onClick={() => void exportData()}>{label("export")}</button><p>{label("importHelp")}</p>
+        </div></details>
+        <input ref={input} hidden type="file" accept="application/json,.json" onChange={(e) => void importData(e.target.files?.[0])} />
       </div>
-      <nav className="ip-nav" aria-label={label("category")}>
-        {[
-          { id: "all", en: label("all"), zh: label("all") },
-          ...(domain === "image-design" ? categories : []),
-          ...(domain === "image-design"
-            ? [
-                {
-                  id: "templates",
-                  en: label("templates"),
-                  zh: label("templates"),
-                },
-              ]
-            : []),
-        ].map((c) => (
-          <button
-            key={c.id}
-            aria-pressed={query.task === c.id}
-            onClick={() => updateQuery({ task: c.id, categoryId: "" })}
-          >
-            {localized(c)}
-          </button>
-        ))}
-      </nav>
-      {domain === "development" && (
-        <label className="ip-subcategory">
-          {label("category")}
-          <select
-            value={query.categoryId}
-            onChange={(e) => updateQuery({ categoryId: e.target.value })}
-          >
-            <option value="">{label("all")}</option>
-            {categories[0].children.map((c) => (
-              <option key={c.id} value={c.id}>
-                {localized(c)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {domain === "image-design" &&
-        categories.some((c) => c.id === query.task) && (
-          <label className="ip-subcategory">
-            {label("category")}
-            <select
-              value={query.categoryId}
-              onChange={(e) => updateQuery({ categoryId: e.target.value })}
-            >
-              <option value="">{label("all")}</option>
-              {categories
-                .find((c) => c.id === query.task)!
-                .children.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {localized(c)}
-                  </option>
-                ))}
-            </select>
-          </label>
-        )}
+      <div ref={listViewport} className="ip-results" id={`${pageId}-results`} role="tabpanel" aria-labelledby={`${pageId}-tab-${query.resourceType}`}>
       {error && <p role="alert">{label(error)}</p>}
-      <p role="status">
-        {notice ? label("copied") + " · " : ""}
-        {seeds ? label("count", { count: results.length }) : label("loading")}
-      </p>
-      <div className="prompt-skill-grid">
-        {results.slice(0, limit).map((p) => (
-          <PromptSkillCard
-            key={p.id}
-            prompt={p}
-            open={() => setDetail(p)}
-            copy={() => void copy(resourceContent(p), p.id)}
-            copied={notice?.promptId === p.id}
-          />
-        ))}
+      <p role="status">{notice ? label("copied") + " · " : ""}{seeds ? label("count", { count: results.length }) : label("loading")}</p>
+      {!!results.length && <div className="prompt-skill-grid">{results.slice(0, limit).map((p) => <PromptSkillCard key={p.id} prompt={p} open={() => setDetail(p)} copy={() => void copy(resourceContent(p), p.id)} copied={notice?.promptId === p.id} />)}</div>}
+      {seeds && !results.length && <div className="ip-empty"><p>{label(all.length ? "empty" : "emptyLibrary")}</p>{hasFilters ? <button onClick={() => updateQuery(emptyQuery())}>{label("reset")}</button> : !all.length && <button disabled={!storageReady} onClick={add}>{label("add")}</button>}</div>}
+      {results.length > limit && <button onClick={() => setLimit(limit + 24)}>{label("loadMore")}</button>}
       </div>
-      {seeds && !results.length && <p>{label("empty")}</p>}
-      {results.length > limit && (
-        <button onClick={() => setLimit(limit + 24)}>
-          {label("loadMore")}
-        </button>
-      )}
+      </div>
+      {navigationOpen && <Modal title={label("categories")} className="ip-navigation-drawer" close={() => setNavigationOpen(false)}>{navigation(true)}</Modal>}
       {detail && (
         <Suspense fallback={<p>{label("loading")}</p>}>
           <ResourceDetailModal
