@@ -416,13 +416,18 @@ export const tools: ToolDefinition[] = [
     tags: ["color"],
   },
   {
-    id: "prompt-skill",
+    id: "development-prompt-skill", icon: "image", name: "Prompt & Skill",
+    description: "Manage reusable AI prompts, skills, and design specifications for software engineering.",
+    categoryId: "dev-test", path: "/development/prompt-skill", status: "available", tags: ["prompts", "skills", "DESIGN.md"],
+  },
+  {
+    id: "image-design-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
     description:
       "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
     categoryId: "image-design",
-    path: "/prompt-skill",
+    path: "/image-design/prompt-skill",
     status: "available",
     tags: ["image", "prompts", "design"],
   },
@@ -572,7 +577,7 @@ export function validateRegistry(
       throw new Error(`Invalid category: ${t.categoryId}`);
     if (
       t.path !==
-      (t.id === "prompt-skill" ? "/prompt-skill" : `/tools/${t.id}`)
+      (t.id === "image-design-prompt-skill" ? "/image-design/prompt-skill" : t.id === "development-prompt-skill" ? "/development/prompt-skill" : `/tools/${t.id}`)
     )
       throw new Error(`Invalid tool path: ${t.path}`);
     if (!["available", "coming-soon"].includes(t.status))
@@ -599,7 +604,7 @@ export const getToolsByCategory = (id: string) =>
  *
  * 按稳定 ID 查找工具；不存在时返回 undefined。
  */
-export const getToolById = (id: string) => tools.find((t) => t.id === id);
+export const getToolById = (id: string) => tools.find((t) => t.id === (id === "prompt-skill" ? "image-design-prompt-skill" : id));
 /**
  * Find an internal category; absent IDs yield undefined.
  *

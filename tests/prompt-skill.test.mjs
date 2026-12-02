@@ -24,7 +24,7 @@ test("all eight tasks contain useful, valid bilingual seeds and unique IDs", () 
   assert.equal(new Set(seeds.map((p) => p.id)).size, seeds.length);
   for (const c of categories) assert.ok(seeds.some((p) => p.task === c.id));
   for (const p of seeds) {
-    assert.deepEqual(validateResource(p), p);
+    assert.deepEqual(validateResource(p), {...p, domain: "image-design"});
     assert.ok(p.titleZh && p.descriptionZh && p.notesZh);
     assert.ok(p.prompt.length > 130);
     assert.equal(p.isTemplate, extractVariables(p.prompt).length > 0);
@@ -95,7 +95,7 @@ test("versioned backups round-trip optional text, media, parameters, variables a
   };
   assert.deepEqual(
     parseResourceLibrary(JSON.parse(JSON.stringify(data))),
-    data,
+    {...data, prompts: [{...p, domain: "image-design"}]},
   );
 });
 test("rejects invalid and future backups atomically", () => {
@@ -269,7 +269,7 @@ test("legacy resources gain a prompt discriminator idempotently without changing
   const original = structuredClone(legacy);
   for (const snapshot of [[legacy], {version: 1, prompts: [legacy]}, {version: 2, prompts: [legacy]}]) {
     const migrated = parseResourceLibrary(snapshot);
-    assert.deepEqual(migrated.prompts[0], {...legacy, type: "prompt"});
+    assert.deepEqual(migrated.prompts[0], {...legacy, type: "prompt", domain: "image-design"});
     assert.deepEqual(parseResourceLibrary(migrated), migrated);
     assert.equal(migrated.prompts.length, 1);
   }
@@ -293,4 +293,22 @@ test("skill backups preserve exact Markdown and validate optional semantic field
   assert.equal(Object.hasOwn(parsed.prompts[1], "prompt"), false);
   for (const patch of [{content: ""}, {content: 42}, {skillName: []}, {version: 1}, {platforms: [1]}, {dependencies: "shell"}, {references: [{name: "bad", url: "javascript:alert(1)"}]}, {sourceUrl: "file:///a"}, {type: "executable"}])
     assert.throws(() => validateResource({...p, ...patch}));
+});
+
+
+test("development validates domain/type combinations and preserves Design imports", async () => {
+  const {categoriesFor} = await import("../src/features/prompt-skill/config.ts");
+  const {importMarkdown} = await import("../src/features/prompt-skill/markdownFile.ts");
+  const content = "---\r\nname: design\r\n---\r\n# DESIGN.md\r\n```css\r\n:root { --x: red; }\r\n```\r\n";
+  const imported = await importMarkdown({name: "design.markdown", size: 100, text: async () => content});
+  const p = {...skill, ...imported, domain: "development", type: "design", task: "preparation", categoryId: categoriesFor("development", "design")[0].children[0].id};
+  assert.equal(validateResource(p, "development").content, content);
+  assert.equal(parseResourceLibrary({version: 2, prompts: [p]}, "development").prompts[0].fileName, "design.markdown");
+  assert.throws(() => validateResource(p, "image-design"));
+  assert.throws(() => validateResource({...p, domain: "image-design"}));
+  assert.throws(() => validateResource({...p, categoryId: categoriesFor("development", "prompt")[0].children[0].id}));
+  assert.throws(() => validateResource({...p, sourceUrl: "javascript:alert(1)"}));
+  await assert.rejects(importMarkdown({name: "bad.txt", size: 10, text: async () => content}));
+  await assert.rejects(importMarkdown({name: "large.md", size: 3000000, text: async () => content}));
+  await assert.rejects(importMarkdown({name: "empty.md", size: 0, text: async () => ""}));
 });

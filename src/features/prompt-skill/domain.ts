@@ -1,8 +1,15 @@
+import { categoriesFor, domainConfigs } from "./config.ts";
+import type { PromptSkillDomain, DesignResource } from "./types.ts";
 import { isValidSourceUrl } from "./utils/sourceUrl.ts";
-import { categories } from "./data/categories.ts";
 import { inputTypes } from "./data/inputTypes.ts";
 import { outputTypes } from "./data/outputTypes.ts";
-import type { PromptResource, PromptSkillResource, SkillResource, PromptSkillLibrary, PromptVariable } from "./types.ts";
+import type {
+  PromptResource,
+  PromptSkillResource,
+  SkillResource,
+  PromptSkillLibrary,
+  PromptVariable,
+} from "./types.ts";
 export const STORAGE_KEY = "web-box:image-prompts:v2";
 export const emptyLibrary = (): PromptSkillLibrary => ({
   version: 2,
@@ -46,8 +53,36 @@ function strings(value: unknown): value is string[] {
 }
 /** Validate external data before committing. Legacy previewImage becomes example media.
  * 外部数据先校验再提交；旧 previewImage 映射为 example 媒体，不丢失原图。 */
-export function validateResource(value: unknown): PromptSkillResource {
-  if (value && typeof value === "object" && "type" in value && value.type === "skill") return validateSkill(value);
+export function validateResource(
+  value: unknown,
+  expectedDomain?: PromptSkillDomain,
+): PromptSkillResource {
+  if (!value || typeof value !== "object") throw new Error("Invalid resource");
+  const domain =
+    (value as { domain?: PromptSkillDomain }).domain ??
+    expectedDomain ??
+    "image-design";
+  if (!domainConfigs[domain] || (expectedDomain && domain !== expectedDomain))
+    throw new Error("Invalid domain");
+  const type = (value as { type?: string }).type ?? "prompt";
+  if (!domainConfigs[domain].supportedTypes.includes(type as never))
+    throw new Error("Unsupported domain/type");
+  value = { ...value, domain };
+  const fileName = (value as { fileName?: unknown }).fileName;
+  // eslint-disable-next-line no-control-regex
+  if (
+    fileName !== undefined &&
+    (typeof fileName !== "string" || /[\\/\x00-\x1f]/.test(fileName))
+  )
+    throw new Error("Invalid file name");
+
+  if (
+    value &&
+    typeof value === "object" &&
+    "type" in value &&
+    (value.type === "skill" || value.type === "design")
+  )
+    return validateSkill(value);
   if (!value || typeof value !== "object") throw new Error("Invalid prompt");
   const p = structuredClone(value) as PromptResource & {
     previewImage?: string;
@@ -61,9 +96,10 @@ export function validateResource(value: unknown): PromptSkillResource {
     !p.prompt.trim()
   )
     throw new Error("Missing prompt fields");
-  if (p.type !== undefined && p.type !== "prompt") throw new Error("Invalid resource type");
+  if (p.type !== undefined && p.type !== "prompt")
+    throw new Error("Invalid resource type");
   p.type = "prompt";
-  const cat = categories.find((c) => c.id === p.task);
+  const cat = categoriesFor(p.domain, p.type).find((c) => c.id === p.task);
   if (!cat?.children.some((c) => c.id === p.categoryId))
     throw new Error("Invalid category");
   for (const k of [
@@ -195,7 +231,10 @@ export function validateResource(value: unknown): PromptSkillResource {
 }
 /** Accept v1 arrays/snapshots, reject future versions and duplicate IDs atomically.
  * 兼容 v1 数组及快照；原子拒绝未来版本和重复 ID，旧存储始终保留。 */
-export function parseResourceLibrary(value: unknown): PromptSkillLibrary {
+export function parseResourceLibrary(
+  value: unknown,
+  domain?: PromptSkillDomain,
+): PromptSkillLibrary {
   const obj = value as Partial<PromptSkillLibrary>;
   if (
     !Array.isArray(value) &&
@@ -204,7 +243,7 @@ export function parseResourceLibrary(value: unknown): PromptSkillLibrary {
     throw new Error("Unsupported version");
   const entries = Array.isArray(value) ? value : obj.prompts;
   if (!Array.isArray(entries)) throw new Error("Invalid prompts");
-  const prompts = entries.map(validateResource);
+  const prompts = entries.map((p) => validateResource(p, domain));
   if (new Set(prompts.map((p) => p.id)).size !== prompts.length)
     throw new Error("Duplicate IDs");
   if (obj.deletedIds !== undefined && !strings(obj.deletedIds))
@@ -248,7 +287,10 @@ export const emptyQuery = (): ResourceQuery => ({
 });
 /** One predicate combines navigation and advanced filters, including original full text.
  * 单一谓词统一导航与高级筛选，搜索涵盖原始完整正文。 */
-export function filterResources(prompts: PromptSkillResource[], q: ResourceQuery) {
+export function filterResources(
+  prompts: PromptSkillResource[],
+  q: ResourceQuery,
+) {
   const words = q.search
     .toLocaleLowerCase()
     .trim()
@@ -256,9 +298,13 @@ export function filterResources(prompts: PromptSkillResource[], q: ResourceQuery
     .filter(Boolean);
   return prompts.filter(
     (p) =>
-      (!q.resourceType || q.resourceType === "all" || p.type === q.resourceType) &&
+      (!q.resourceType ||
+        q.resourceType === "all" ||
+        p.type === q.resourceType) &&
       (q.task === "all" ||
-        (q.task === "templates" ? (p.type === "prompt" && p.isTemplate) : p.task === q.task)) &&
+        (q.task === "templates"
+          ? p.type === "prompt" && p.isTemplate
+          : p.task === q.task)) &&
       (!q.categoryId || p.categoryId === q.categoryId) &&
       words.every((w) =>
         [
@@ -269,26 +315,22 @@ export function filterResources(prompts: PromptSkillResource[], q: ResourceQuery
           p.type === "prompt" ? p.prompt : p.content,
           p.type === "prompt" ? p.negativePrompt : p.skillName,
           p.notes,
+          p.fileName,
+          p.sourceUrl,
           p.type === "prompt" ? p.exampleOutput : undefined,
           p.task,
           p.categoryId,
           ...p.tags,
           ...p.useCases,
           ...p.styles,
-          ...(p.type === "prompt" ? p.models ?? [] : p.platforms ?? []),
+          ...(p.type === "prompt" ? (p.models ?? []) : (p.platforms ?? [])),
         ]
           .join(" ")
           .toLocaleLowerCase()
           .includes(w),
       ) &&
       (
-        [
-          "useCases",
-          "styles",
-          "inputTypes",
-          "outputTypes",
-          "tags",
-        ] as const
+        ["useCases", "styles", "inputTypes", "outputTypes", "tags"] as const
       ).every((k) => !q[k] || p[k]?.includes(q[k] as never)) &&
       (!q.models || (p.type === "prompt" && p.models?.includes(q.models))) &&
       (!q.language || p.language === q.language) &&
@@ -296,23 +338,62 @@ export function filterResources(prompts: PromptSkillResource[], q: ResourceQuery
         Boolean(p.media?.length || (p.type === "prompt" && p.exampleOutput)) ===
           (q.hasExample === "yes")) &&
       (!q.hasVariables ||
-        Boolean(extractVariables(p.type === "prompt" ? p.prompt : "").length) ===
+        Boolean(
+          extractVariables(p.type === "prompt" ? p.prompt : "").length,
+        ) ===
           (q.hasVariables === "yes")),
   );
 }
 
 /** Validate inert skill data without interpreting YAML or running instructions.
  * 校验静态技能数据，不解释 YAML 或执行指令。 */
-function validateSkill(value: unknown): SkillResource {
-  const p = structuredClone(value) as SkillResource;
-  if (typeof p.content !== "string" || !p.content.trim()) throw new Error("Missing skill content");
-  const { content, skillName, platforms, dependencies, version, references, ...base } = p;
+function validateSkill(value: unknown): SkillResource | DesignResource {
+  const p = structuredClone(value) as SkillResource | DesignResource;
+  if (typeof p.content !== "string" || !p.content.trim())
+    throw new Error("Missing skill content");
+  const {
+    content,
+    skillName,
+    platforms,
+    dependencies,
+    version,
+    references,
+    ...base
+  } = p;
   void content;
-  validateResource({ ...base, type: "prompt", prompt: "validation" });
-  for (const v of [skillName, version]) if (v !== undefined && typeof v !== "string") throw new Error("Invalid skill text");
-  for (const v of [platforms, dependencies]) if (v !== undefined && !strings(v)) throw new Error("Invalid skill list");
-  if (references !== undefined && (!Array.isArray(references) || references.some(r => !r || typeof r.name !== "string" || !isValidSourceUrl(r.url)))) throw new Error("Invalid references");
-  if (p.sourceUrl !== undefined) { p.sourceUrl = p.sourceUrl.trim(); if (!p.sourceUrl) delete p.sourceUrl; }
+  validateResource({
+    ...base,
+    type: "prompt",
+    categoryId:
+      p.type === "design"
+        ? categoriesFor(p.domain, "prompt")[0].children[0].id
+        : p.categoryId,
+    prompt: "validation",
+  });
+  if (
+    !categoriesFor(p.domain, p.type).some(
+      (c) => c.id === p.task && c.children.some((x) => x.id === p.categoryId),
+    )
+  )
+    throw new Error("Invalid category");
+  for (const v of [skillName, version])
+    if (v !== undefined && typeof v !== "string")
+      throw new Error("Invalid skill text");
+  for (const v of [platforms, dependencies])
+    if (v !== undefined && !strings(v)) throw new Error("Invalid skill list");
+  if (
+    references !== undefined &&
+    (!Array.isArray(references) ||
+      references.some(
+        (r) => !r || typeof r.name !== "string" || !isValidSourceUrl(r.url),
+      ))
+  )
+    throw new Error("Invalid references");
+  if (p.sourceUrl !== undefined) {
+    p.sourceUrl = p.sourceUrl.trim();
+    if (!p.sourceUrl) delete p.sourceUrl;
+  }
   return p;
 }
-export const resourceContent = (p: PromptSkillResource) => p.type === "skill" ? p.content : p.prompt;
+export const resourceContent = (p: PromptSkillResource) =>
+  p.type !== "prompt" ? p.content : p.prompt;

@@ -1,5 +1,14 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { categories } from "./data/categories";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useDeferredValue,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { categoriesFor, domainConfigs } from "./config";
+import type { PromptSkillDomain } from "./types";
 import { useCases } from "./data/useCases";
 import { styles } from "./data/styles";
 import { inputTypes } from "./data/inputTypes";
@@ -12,7 +21,6 @@ import {
   emptyQuery,
   filterResources,
   parseResourceLibrary,
-  STORAGE_KEY,
 } from "./domain";
 import {
   exportLibrary,
@@ -23,7 +31,9 @@ import {
 import { usePromptSkillTranslation } from "./i18n";
 import type { PromptSkillResource, PromptSkillLibrary } from "./types";
 import { PromptSkillCard } from "./components/PromptSkillCard";
-const ResourceDetailModal = lazy(() => import("./components/ResourceDetailModal"));
+const ResourceDetailModal = lazy(
+  () => import("./components/ResourceDetailModal"),
+);
 const ResourceForm = lazy(() => import("./components/ResourceForm"));
 import { newPrompt } from "./newPrompt";
 import "./prompts.css";
@@ -31,11 +41,19 @@ import "./prompts.css";
  * 所有维度共享查询状态；不可变内置数据与本地覆盖层合并，避免重复存储种子。
  * Persist before publishing React state, so quota errors never claim a successful save.
  * 写入成功后才更新 React 状态，避免配额错误造成虚假保存。 */
-export default function PromptSkill() {
+export default function PromptSkill({
+  domain = "image-design",
+}: {
+  domain?: PromptSkillDomain;
+}) {
+  return <PromptSkillPage key={domain} domain={domain} />;
+}
+function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const { label, localized } = usePromptSkillTranslation();
   const [seeds, setSeeds] = useState<PromptSkillResource[] | null>(null);
   const [library, setLibrary] = useState<PromptSkillLibrary>(emptyLibrary);
   const [query, setQuery] = useState(emptyQuery);
+  const categories = categoriesFor(domain, query.resourceType);
   const [sort, setSort] = useState("updated");
   const [limit, setLimit] = useState(24);
   const [detail, setDetail] = useState<PromptSkillResource | null>(null);
@@ -45,13 +63,15 @@ export default function PromptSkill() {
   const [storageReady, setStorageReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   // Reuse the existing live feedback, resetting its short lifetime on each copy.
   // 复用现有即时反馈，每次复制重置短暂显示时间，卸载时清理计时器。
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
   useEffect(() => {
     let active = true;
-    void loadResources()
+    void (domain === "image-design" ? loadResources() : Promise.resolve([]))
       .then((data) => {
         if (active) setSeeds(data);
       })
@@ -61,11 +81,11 @@ export default function PromptSkill() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [domain]);
   useEffect(() => {
     const read = () => {
       try {
-        setLibrary(readLibrary());
+        setLibrary(readLibrary(domain));
         setStorageReady(true);
         setError("");
       } catch {
@@ -75,11 +95,11 @@ export default function PromptSkill() {
     };
     read();
     const listener = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY || e.key === null) read();
+      if (e.key === domainConfigs[domain].storageKey || e.key === null) read();
     };
     window.addEventListener("storage", listener);
     return () => window.removeEventListener("storage", listener);
-  }, []);
+  }, [domain]);
   const all = useMemo(() => {
     const overlay = new Map(library.prompts.map((p) => [p.id, p]));
     return [
@@ -87,16 +107,17 @@ export default function PromptSkill() {
       ...library.prompts,
     ].filter((p) => !library.deletedIds.includes(p.id));
   }, [seeds, library]);
+  const deferredQuery = useDeferredValue(query);
   const results = useMemo(
     () =>
-      filterResources(all, query).sort((a, b) =>
+      filterResources(all, deferredQuery).sort((a, b) =>
         sort === "az"
           ? a.title.localeCompare(b.title)
           : sort === "created"
             ? b.createdAt.localeCompare(a.createdAt)
             : b.updatedAt.localeCompare(a.updatedAt),
       ),
-    [all, query, sort],
+    [all, deferredQuery, sort],
   );
   const updateQuery = (patch: Partial<typeof query>) => {
     setQuery({ ...query, ...patch });
@@ -104,7 +125,7 @@ export default function PromptSkill() {
   };
   function commit(next: PromptSkillLibrary) {
     if (!storageReady) throw new Error("Storage unavailable");
-    writeLibrary(next);
+    writeLibrary(next, domain);
     setLibrary(next);
     setError("");
   }
@@ -124,17 +145,30 @@ export default function PromptSkill() {
   }
   function duplicatePrompt(p: PromptSkillResource) {
     const timestamp = new Date().toISOString();
-    if (save({ ...structuredClone(p), id: crypto.randomUUID(),
-      title: p.title + " (copy)", titleZh: p.titleZh ? p.titleZh + "（副本）" : undefined,
-      createdAt: timestamp, updatedAt: timestamp })) setDetail(null);
+    if (
+      save({
+        ...structuredClone(p),
+        id: crypto.randomUUID(),
+        title: p.title + " (copy)",
+        titleZh: p.titleZh ? p.titleZh + "（副本）" : undefined,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      })
+    )
+      setDetail(null);
   }
   function removePrompt(p: PromptSkillResource) {
     if (!window.confirm(label("confirmDelete"))) return;
     try {
-      commit({ ...library, prompts: library.prompts.filter(x => x.id !== p.id),
-        deletedIds: [...new Set([...library.deletedIds, p.id])] });
+      commit({
+        ...library,
+        prompts: library.prompts.filter((x) => x.id !== p.id),
+        deletedIds: [...new Set([...library.deletedIds, p.id])],
+      });
       setDetail(null);
-    } catch { setError("error"); }
+    } catch {
+      setError("error");
+    }
   }
   async function copy(text: string, promptId?: string) {
     try {
@@ -169,7 +203,7 @@ export default function PromptSkill() {
     setBusy(true);
     try {
       const data = await restoreMedia(
-        parseResourceLibrary(JSON.parse(await file.text())),
+        parseResourceLibrary(JSON.parse(await file.text()), domain),
       );
       const merged = new Map(library.prompts.map((p) => [p.id, p]));
       data.prompts.forEach((p) => merged.set(p.id, p));
@@ -210,8 +244,22 @@ export default function PromptSkill() {
     <section className="ip-page" aria-label={label("title")}>
       <h1 className="ip-title">{label("title")}</h1>
       <div className="ip-toolbar">
-        <div className="ip-type-filter" role="group" aria-label={label("resourceType")}>
-          {["all", "prompt", "skill"].map(type => <button key={type} aria-pressed={query.resourceType === type} onClick={() => updateQuery({resourceType: type})}>{label(type === "all" ? "all" : type + "s")}</button>)}
+        <div
+          className="ip-type-filter"
+          role="group"
+          aria-label={label("resourceType")}
+        >
+          {["all", ...domainConfigs[domain].supportedTypes].map((type) => (
+            <button
+              key={type}
+              aria-pressed={query.resourceType === type}
+              onClick={() =>
+                updateQuery({ resourceType: type, task: "all", categoryId: "" })
+              }
+            >
+              {label(type === "all" ? "all" : type + "s")}
+            </button>
+          ))}
         </div>
         <input
           type="search"
@@ -277,7 +325,19 @@ export default function PromptSkill() {
         <button
           className="ip-primary"
           disabled={!storageReady}
-          onClick={() => setEditor(newPrompt())}
+          onClick={() =>
+            setEditor({
+              ...newPrompt(),
+              domain,
+              ...(domain === "development"
+                ? {
+                    task: "preparation",
+                    categoryId: categoriesFor(domain, "prompt")[0].children[0]
+                      .id,
+                  }
+                : {}),
+            })
+          }
         >
           + {label("add")}
         </button>
@@ -307,8 +367,16 @@ export default function PromptSkill() {
       <nav className="ip-nav" aria-label={label("category")}>
         {[
           { id: "all", en: label("all"), zh: label("all") },
-          ...categories,
-          { id: "templates", en: label("templates"), zh: label("templates") },
+          ...(domain === "image-design" ? categories : []),
+          ...(domain === "image-design"
+            ? [
+                {
+                  id: "templates",
+                  en: label("templates"),
+                  zh: label("templates"),
+                },
+              ]
+            : []),
         ].map((c) => (
           <button
             key={c.id}
@@ -319,7 +387,7 @@ export default function PromptSkill() {
           </button>
         ))}
       </nav>
-      {categories.some((c) => c.id === query.task) && (
+      {domain === "development" && (
         <label className="ip-subcategory">
           {label("category")}
           <select
@@ -327,16 +395,33 @@ export default function PromptSkill() {
             onChange={(e) => updateQuery({ categoryId: e.target.value })}
           >
             <option value="">{label("all")}</option>
-            {categories
-              .find((c) => c.id === query.task)!
-              .children.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {localized(c)}
-                </option>
-              ))}
+            {categories[0].children.map((c) => (
+              <option key={c.id} value={c.id}>
+                {localized(c)}
+              </option>
+            ))}
           </select>
         </label>
       )}
+      {domain === "image-design" &&
+        categories.some((c) => c.id === query.task) && (
+          <label className="ip-subcategory">
+            {label("category")}
+            <select
+              value={query.categoryId}
+              onChange={(e) => updateQuery({ categoryId: e.target.value })}
+            >
+              <option value="">{label("all")}</option>
+              {categories
+                .find((c) => c.id === query.task)!
+                .children.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {localized(c)}
+                  </option>
+                ))}
+            </select>
+          </label>
+        )}
       {error && <p role="alert">{label(error)}</p>}
       <p role="status">
         {notice ? label("copied") + " · " : ""}
@@ -350,7 +435,6 @@ export default function PromptSkill() {
             open={() => setDetail(p)}
             copy={() => void copy(resourceContent(p), p.id)}
             copied={notice?.promptId === p.id}
-
           />
         ))}
       </div>
@@ -361,24 +445,31 @@ export default function PromptSkill() {
         </button>
       )}
       {detail && (
-        <Suspense fallback={<p>{label("loading")}</p>}><ResourceDetailModal
-          key={detail.id}
-          prompt={detail}
-          close={() => setDetail(null)}
-          copy={(text) => void copy(text)}
-          canManage={storageReady}
-          edit={() => { setDetail(null); setEditor(detail); }}
-          duplicate={() => duplicatePrompt(detail)}
-          remove={() => removePrompt(detail)}
-        /></Suspense>
+        <Suspense fallback={<p>{label("loading")}</p>}>
+          <ResourceDetailModal
+            key={detail.id}
+            prompt={detail}
+            close={() => setDetail(null)}
+            copy={(text) => void copy(text)}
+            canManage={storageReady}
+            edit={() => {
+              setDetail(null);
+              setEditor(detail);
+            }}
+            duplicate={() => duplicatePrompt(detail)}
+            remove={() => removePrompt(detail)}
+          />
+        </Suspense>
       )}
       {editor && (
-        <Suspense fallback={<p>{label("loading")}</p>}><ResourceForm
-          key={editor.id}
-          prompt={editor}
-          close={() => setEditor(null)}
-          save={save}
-        /></Suspense>
+        <Suspense fallback={<p>{label("loading")}</p>}>
+          <ResourceForm
+            key={editor.id}
+            prompt={editor}
+            close={() => setEditor(null)}
+            save={save}
+          />
+        </Suspense>
       )}
     </section>
   );

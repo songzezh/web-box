@@ -8,7 +8,14 @@ import "./i18n/index";
 import { useCatalogTranslation } from "./i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
 import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import {
+  Navigate,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import {
   getCategoryPath,
@@ -18,7 +25,11 @@ import {
   getResourceCategoryPath,
 } from "./registry";
 import Header from "./components/Header";
-import { getRouteCategory, getRouteResourceCategory } from "./navigation";
+import {
+  getRouteTool,
+  getRouteCategory,
+  getRouteResourceCategory,
+} from "./navigation";
 import { ToolPageLayout } from "./components/Tools";
 import Breadcrumbs from "./components/Breadcrumbs";
 import HomePage from "./pages/HomePage";
@@ -54,7 +65,8 @@ function ToolPage() {
   const { toolId = "" } = useParams();
   const tool = getToolById(toolId);
   if (!tool) return <NotFound />;
-  if (tool.id === "prompt-skill") return <PromptSkill />;
+  if (tool.id.endsWith("prompt-skill"))
+    return <Navigate to={tool.path!} replace />;
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   return (
@@ -93,11 +105,12 @@ function RouteEffects() {
   const resourceCategory = getRouteResourceCategory(location.pathname);
   const category = getRouteCategory(location.pathname);
   const tool =
-    location.pathname.replace(/\/$/, "") === "/prompt-skill"
+    getRouteTool(location.pathname) ??
+    (location.pathname.replace(/\/$/, "") === "/prompt-skill"
       ? getToolById("prompt-skill")
       : location.pathname.startsWith("/tools/")
         ? getToolById(location.pathname.split("/")[2])
-        : undefined;
+        : undefined);
   const title = resourceCategory
     ? copy.resourceCategory(resourceCategory.id)
     : tool
@@ -181,9 +194,30 @@ export default function App() {
         >
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/image-prompts" element={<Navigate to="/prompt-skill" replace />} />
-            <Route path="/tools/image-prompts" element={<Navigate to="/prompt-skill" replace />} />
-            <Route path="/prompt-skill" element={<PromptSkill />} />
+            <Route
+              path="/image-prompts"
+              element={<Navigate to="/prompt-skill" replace />}
+            />
+            <Route
+              path="/tools/image-prompts"
+              element={<Navigate to="/prompt-skill" replace />}
+            />
+            <Route
+              path="/prompt-skill"
+              element={<Navigate to="/image-design/prompt-skill" replace />}
+            />
+            <Route
+              path="/image-design/prompt-skill"
+              element={<PromptSkill domain="image-design" />}
+            />
+            <Route
+              path="/development/prompt-skill"
+              element={<PromptSkill domain="development" />}
+            />
+            <Route
+              path="/tools/prompt-skill"
+              element={<Navigate to="/image-design/prompt-skill" replace />}
+            />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/resource/*" element={<ResourcesPage />} />
             {externalResourceCategories.map((category) => (

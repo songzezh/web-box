@@ -1,5 +1,8 @@
 import { ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+import { download } from "../../resource/exporter";
+import { typeConfig } from "../config";
+const SkillMarkdown = lazy(() => import("./SkillMarkdown"));
 import { Modal } from "../../resource/components/Modal";
 import type { PromptResource } from "../types";
 import { categories } from "../data/categories";
@@ -32,6 +35,7 @@ export function PromptDetail({
   canManage: boolean;
 }) {
   const { zh, label, localized } = usePromptSkillTranslation();
+  const [preview, setPreview] = useState(false);
   const variables = extractVariables(p.prompt, p.variables);
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(variables.map((v) => [v.key, v.defaultValue ?? ""])),
@@ -62,9 +66,15 @@ export function PromptDetail({
         {/* Management lives in details so the gallery has only one compact copy action.
             管理操作移入详情，画廊卡片只保留紧凑的复制入口。 */}
         <div className="ip-detail-actions" aria-label={label("more")}>
-          <button type="button" disabled={!canManage} onClick={edit}>{label("edit")}</button>
-          <button type="button" disabled={!canManage} onClick={duplicate}>{label("duplicate")}</button>
-          <button type="button" disabled={!canManage} onClick={remove}>{label("delete")}</button>
+          <button type="button" disabled={!canManage} onClick={edit}>
+            {label("edit")}
+          </button>
+          <button type="button" disabled={!canManage} onClick={duplicate}>
+            {label("duplicate")}
+          </button>
+          <button type="button" disabled={!canManage} onClick={remove}>
+            {label("delete")}
+          </button>
         </div>
         {section(
           "description",
@@ -89,7 +99,33 @@ export function PromptDetail({
         {section("tags", p.tags.join(", "))}
         {section("inputInstructions", p.inputInstructions)}
         {section("outputInstructions", p.outputInstructions)}
-        {code("prompt", p.prompt)}
+        <div className="ip-row">
+          <button aria-pressed={preview} onClick={() => setPreview(true)}>
+            {label("preview")}
+          </button>
+          <button aria-pressed={!preview} onClick={() => setPreview(false)}>
+            {label("raw")}
+          </button>
+          <button
+            onClick={() =>
+              download(
+                p.prompt,
+                p.fileName || typeConfig.prompt.defaultFileName,
+                "text/markdown;charset=utf-8",
+              )
+            }
+          >
+            Download {p.fileName || typeConfig.prompt.defaultFileName}
+          </button>
+        </div>
+        {section("fileName", p.fileName)}
+        {preview ? (
+          <Suspense fallback={<p>{label("loading")}</p>}>
+            <SkillMarkdown content={p.prompt} />
+          </Suspense>
+        ) : (
+          code("prompt", p.prompt)
+        )}
         {code("negativePrompt", p.negativePrompt)}
         <PromptMedia media={p.media} />
         {code("exampleOutput", p.exampleOutput)}
@@ -131,8 +167,13 @@ export function PromptDetail({
         {isValidSourceUrl(p.sourceUrl) && (
           <section className="ip-source">
             <h3>{label("source")}</h3>
-            <a className="ip-source-link" href={p.sourceUrl.trim()} target="_blank"
-              rel="noopener noreferrer" aria-label={`${label("openSource")}: ${p.sourceUrl.trim()}`}>
+            <a
+              className="ip-source-link"
+              href={p.sourceUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${label("openSource")}: ${p.sourceUrl.trim()}`}
+            >
               <span>{p.sourceUrl.trim()}</span>
               <ExternalLink size={14} aria-hidden="true" />
             </a>

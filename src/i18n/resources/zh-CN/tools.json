@@ -83,5 +83,9 @@
   "shortcut.press": "按下",
   "shortcuts.generalNote": "实际效果取决于当前应用及其快捷键设置。",
   "prompt-skill.description": "记录与复用图像生成、编辑、摄影、视觉设计及自动化工作流的提示词与技能。",
-  "prompt-skill.name": "提示词与技能"
+  "prompt-skill.name": "Prompt & Skill",
+  "image-design-prompt-skill.name": "Prompt & Skill",
+  "image-design-prompt-skill.description": "记录与复用图像生成、编辑、摄影、视觉设计及自动化工作流的提示词与技能。",
+  "development-prompt-skill.name": "Prompt & Skill",
+  "development-prompt-skill.description": "管理软件工程提示词、技能与 DESIGN.md 设计规范。"
 }

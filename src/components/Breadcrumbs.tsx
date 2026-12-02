@@ -8,7 +8,11 @@ import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
 import { Link, matchPath, useLocation } from "react-router-dom";
 import { getCategoryPath, getToolById } from "../registry";
-import { getRouteCategory, getRouteResourceCategory } from "../navigation";
+import {
+  getRouteTool,
+  getRouteCategory,
+  getRouteResourceCategory,
+} from "../navigation";
 
 /**
  * Build path-based breadcrumbs with tool parents/resource roots; hide them on the home page.
@@ -38,11 +42,12 @@ export default function Breadcrumbs() {
   if (pathname === "/") return null;
   const toolMatch = matchPath("/tools/:toolId", pathname);
   const tool =
-    pathname.replace(/\/$/, "") === "/prompt-skill"
+    getRouteTool(pathname) ??
+    (pathname.replace(/\/$/, "") === "/prompt-skill"
       ? getToolById("prompt-skill")
       : toolMatch
         ? getToolById(toolMatch.params.toolId ?? "")
-        : undefined;
+        : undefined);
   const category = getRouteCategory(pathname);
   const resourceCategory = getRouteResourceCategory(pathname);
   const label =

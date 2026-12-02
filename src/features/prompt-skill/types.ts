@@ -47,7 +47,10 @@ export interface PromptParameters {
 }
 /** User text stays in its original language; bilingual seed metadata is optional.
  * 用户正文保持原文；内置双语元数据为可选字段。 */
+export type PromptSkillDomain = "image-design" | "development";
 export interface BaseResource {
+  domain?: PromptSkillDomain;
+  fileName?: string;
   language?: string;
   media?: PromptMedia[];
   id: string;
@@ -72,7 +75,7 @@ export interface BaseResource {
 }
 /** Independent resource semantics; legacy metadata remains lossless.
  * 独立资源语义；完整保留原有元数据。 */
-export type ResourceType = "prompt" | "skill";
+export type ResourceType = "prompt" | "skill" | "design";
 export interface PromptResource extends BaseResource {
   type: "prompt";
   exampleOutput?: string;
@@ -85,9 +88,11 @@ export interface PromptResource extends BaseResource {
   inputInstructions?: string;
   outputInstructions?: string;
   parameters?: PromptParameters;
-
 }
-export interface SkillReference { name: string; url: string }
+export interface SkillReference {
+  name: string;
+  url: string;
+}
 export interface SkillResource extends BaseResource {
   type: "skill";
   content: string;
@@ -97,7 +102,13 @@ export interface SkillResource extends BaseResource {
   version?: string;
   references?: SkillReference[];
 }
-export type PromptSkillResource = PromptResource | SkillResource;
+export interface DesignResource extends Omit<SkillResource, "type"> {
+  type: "design";
+}
+export type PromptSkillResource =
+  | PromptResource
+  | SkillResource
+  | DesignResource;
 /** Overlay stores only user changes and tombstones, never bundled seeds.
  * 覆盖层只保存用户修改及删除标记，不复制内置数据。 */
 export interface PromptSkillLibrary {

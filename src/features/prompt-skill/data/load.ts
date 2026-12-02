@@ -6,7 +6,7 @@ const loaders = import.meta.glob<{
   default: PromptSkillResource[];
 }>(["./prompts/*.json", "./skills/*.json"]);
 export async function loadResources(): Promise<PromptSkillResource[]> {
-  return (
-    await Promise.all(Object.values(loaders).map((load) => load()))
-  ).flatMap((m) => m.default).map(validateResource);
+  return (await Promise.all(Object.values(loaders).map((load) => load())))
+    .flatMap((m) => m.default)
+    .map((p) => validateResource(p, "image-design"));
 }

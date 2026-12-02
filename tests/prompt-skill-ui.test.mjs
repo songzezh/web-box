@@ -237,8 +237,8 @@ test("Chinese UI and theme switch retain original prompt language and local reco
     "Universal Text-to-Image Generation",
   );
   await act(async () => i18n.changeLanguage("zh-CN"));
-  assert.equal(document.querySelector(".ip-title").textContent, "提示词与技能");
-  assert.match(document.title, /提示词与技能/);
+  assert.equal(document.querySelector(".ip-title").textContent, "Prompt & Skill");
+  assert.match(document.title, /Prompt & Skill/);
   assert.match(
     document.querySelector(".ip-preview").textContent,
     /明确约束与可复用指令/,
@@ -821,11 +821,52 @@ test("Markdown escapes HTML, blocks unsafe links and avoids automatic image requ
   const host = document.createElement("div"); document.body.append(host);
   const routeRoot = createRoot(host);
   try {
-    for (const path of ["/image-prompts", "/tools/image-prompts"]) {
+    for (const path of ["/prompt-skill", "/tools/prompt-skill", "/image-prompts", "/tools/image-prompts"]) {
       await act(async () => routeRoot.render(createElement(MemoryRouter, {key: path, initialEntries: [path]}, createElement(LocationProbe), createElement(App))));
       for (let i = 0; i < 150 && !host.querySelector(".ip-card"); i++) await act(async () => new Promise(resolve => setTimeout(resolve, 10)));
-      assert.equal(pathname, "/prompt-skill");
+      assert.equal(pathname, "/image-design/prompt-skill");
       assert.equal(host.querySelector(".ip-title").textContent, "Prompt & Skill");
     }
+  } finally {await act(async () => routeRoot.unmount());host.remove();}
+});
+
+
+test("development route creates and reloads Design while isolating image data and filters", async () => {
+  const {createRoot} = await import("react-dom/client");
+  const host = document.createElement("div"); document.body.append(host);
+  const routeRoot = createRoot(host);
+  const imageBefore = localStorage.getItem("web-box:image-prompts:v2");
+  try {
+    const render = async key => {
+      await act(async () => routeRoot.render(createElement(MemoryRouter, {key, initialEntries: ["/development/prompt-skill"]}, createElement(App))));
+      for (let i=0;i<100 && !host.querySelector(".ip-primary");i++) await act(async () => new Promise(r => setTimeout(r, 10)));
+    };
+    await act(async () => i18n.changeLanguage("en"));
+    await render("create");
+    assert.match(host.querySelector(".breadcrumbs").textContent, /Development.*Prompt & Skill/);
+    assert.ok(button("Design", host));
+    assert.equal(host.querySelectorAll(".ip-card").length, 0);
+    await click(host.querySelector(".ip-primary"));
+    const form = host.querySelector("form");
+    await change(form.querySelector("select"), "design");
+    const fields = form.querySelectorAll('input[type="text"]');
+    await change(fields[0], "Dashboard Design");
+    const category = [...form.querySelectorAll("select")].at(-1);
+    await change(category, category.options[1].value);
+    const content = "# DESIGN.md\n\n```css\n:root { --color: red; }\n```\n";
+    await change(form.querySelector("textarea"), content);
+    await act(async () => form.dispatchEvent(new dom.window.Event("submit", {bubbles:true, cancelable:true})));
+    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    const stored = JSON.parse(localStorage.getItem("web-box:prompt-skill:development:v2"));
+    assert.equal(stored.prompts[0].type, "design");
+    assert.equal(stored.prompts[0].content, content);
+    assert.equal(localStorage.getItem("web-box:image-prompts:v2"), imageBefore);
+    await render("reload");
+    for(let i=0;i<100 && !host.querySelector(".ip-card");i++) await act(async () => new Promise(r=>setTimeout(r,10)));
+    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    await click(button("Prompt", host) ?? button("Prompts", host));
+    assert.equal(host.querySelectorAll(".ip-card").length, 0);
+    await click(button("Design", host));
+    assert.equal(host.querySelectorAll(".ip-card").length, 1);
   } finally {await act(async () => routeRoot.unmount());host.remove();}
 });

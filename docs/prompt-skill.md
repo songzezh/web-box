@@ -1,138 +1,98 @@
-# Prompt & Skill（提示词与技能）维护指南
+# Prompt & Skill 维护指南
 
-## 定位与入口
+## 定位与领域
 
-在 Image & Design 下统一记录图像生成、编辑、分析、摄影、视觉设计、图形处理及自动化工作流资源。Prompt 是可直接提交给模型的指令；Skill 是包含流程、输入输出、工具、约束和质量标准的可复用任务规范。应用只管理、浏览、复制和导出这些数据，不执行或安装技能。
+跨领域 AI 工程资源管理工具，只收集、编辑、预览、复制、导入和导出数据，不执行文档指令，不提供 Agent Runtime。两个领域显示名称（含中文界面）均为 `Prompt & Skill`，不增加 Design 工具或收藏功能。
 
-规范路由为 `/prompt-skill`（HashRouter 中为 `/#/prompt-skill`）。`/image-prompts` 和 `/tools/image-prompts` 使用 replace 重定向；`/tools/prompt-skill` 仍由已有工具路由处理。默认英文，中文资源由路由内字典提供。
+| 领域 | 注册 ID | 规范路由 | 类型 |
+| --- | --- | --- | --- |
+| Image & Design | image-design-prompt-skill | /image-design/prompt-skill | Prompt、Skill |
+| Development（已有分类 dev-test） | development-prompt-skill | /development/prompt-skill | Prompt、Skill、Design |
 
-## 数据位置与模型
+应用使用 HashRouter，实际地址带 `/#/`。此前只有 Image & Design 的 `/prompt-skill` 和 `/tools/:toolId` 通用路由，未存在 Development 实现，也未发生重复注册。继续使用扁平名称路径无法同时确定两个领域，因此规范路径增加模块前缀。React Router 显式路径覆盖动态分类匹配，不新增 Design 子路由。`/prompt-skill`、`/image-prompts`、`/tools/image-prompts`、`/tools/prompt-skill` 兼容 replace 跳转至图像领域；旧工具 ID 在 `getToolById` 中作为别名解析。新 ID 的 `/tools/:toolId` 同样跳转规范地址。
 
-实现位于 `src/features/prompt-skill/`。`types.ts` 定义 `BaseResource`、`PromptResource`、`SkillResource` 和 `PromptSkillResource = PromptResource | SkillResource`，以 `type` 可辨识联合区分正文及专属字段，不与 Resource Library 的 Resource 混用。
+工具在 `src/registry/index.ts` 注册，共用入口卡片、全局搜索、目录与双语元数据。registry 校验 ID 和路径唯一性，并显式校验两个模块路径。`navigation.ts` 的 `getRouteTool` 按注册路径解析工具，页面标题、Breadcrumb 与父模块导航使用同一映射。
 
-共享字段：`id`、`title`、可选 `description`、`titleZh`、`descriptionZh`，以及 `task`、`categoryId`、`tags`、`useCases`、`styles`、`inputTypes`、`outputTypes`、`createdAt`、`updatedAt`。保留原有媒体 `media`、语言 `language`、备注 `notes/notesZh` 及可选 `sourceUrl`，保证旧业务数据不丢失。数组未使用时使用 `[]`；日期使用 ISO 字符串。新建界面为不需填写的兼容字段提供默认值。
+## 共享实现
 
-Prompt 专属：必填 `type: 'prompt'`、`prompt`；可选 `negativePrompt`、`models`、`usage`、`inputInstructions`、`outputInstructions`、`isTemplate`、`variables`、`parameters`、`exampleOutput`。模板仍支持安全的 `{{variable}}` 文本替换。
+所有代码位于 `src/features/prompt-skill/`。`index.tsx` 是共享页面，接收 domain，以 domain 为 key 重建领域内编辑、搜索、筛选和排序状态。复用响应式卡片流、工具栏、样式和明暗主题，不增加侧栏或大标题区域。
 
-Skill 专属：必填 `type: 'skill'`、`content`；可选 `skillName`、`platforms: string[]`、`dependencies: string[]`、`version: string`、`references: { name: string; url: string }[]`。`content` 是原始 Markdown，不从渲染结果反向生成，也不会自动补写 Frontmatter。
+- `components/PromptSkillCard.tsx`：三种类型及两个领域共用，列表不渲染正文。
+- `components/ResourceForm.tsx`：共享模态框和文档编辑表单，图像 Prompt 保留原高级 `PromptForm`。
+- `components/ResourceDetailModal.tsx`：文档详情、Raw / Preview、来源、文件名、复制和 Markdown 下载；图像 Prompt 保留原 `PromptDetail`，并补充共享安全 Markdown 预览与原文导出。
+- `components/SkillMarkdown.tsx`：唯一安全 Markdown 渲染链，详情打开后懒加载。
+- `domain.ts`、`storage.ts`：统一验证、搜索、快照迁移和持久化；没有 DesignRepository 或第二套存储实现。
+- `config.ts`：领域支持类型、持久化 Key、按类型分类列表、类型名称与默认导出文件名。
+- `markdownFile.ts`：共享 Markdown 文件读取验证。
 
-`domain.ts` 中的 `validateResource` 是种子、本地存储、导入及保存的校验边界；`filterResources` 统一组合资源类型、关键词、分类及已有高级筛选。全文检索覆盖标题、双语说明、标签和各自正文。
+Development 的 Prompt / Skill 使用 16 项软件工程分类，Design 使用 14 项设计分类。分类 ID 稳定生成于配置；保留旧 task/categoryId 模型，其中 development 的 task 是兼容分组 `preparation`，实际分类通过 `development/*` 的 categoryId 区分，不将 Design 当作分类。切换类型保留正文和元数据；原分类不适用时清空分类选择并提示重新选择，不静默保存错误组合。Tags 补充技术栈和风格。
 
-## 分类
+## 数据模型与校验
 
-继续复用 `data/categories.ts` 的八组任务及子分类：Generation、Understanding、Editing、Transformation、Enhancement、Visual Design、Asset Generation、Preparation。它们已有图像生成、分析、修复、色彩、摄影和视觉设计等子分类，两类资源共享同一体系，不迁移原有分类 ID。`type` 表示组织形式，`task/categoryId` 表示领域，`tags` 表示细粒度主题。不要把 Prompt、Skill 加入主题分类。
+`types.ts` 使用 `PromptResource | SkillResource | DesignResource` 可辨识联合，共用 `BaseResource`。Design 仅扩展文档类型标识，复用 Skill 的静态 Markdown 字段，无独立仓库。共享字段包括 id、可选 domain/fileName、title/description（含可选双语元数据）、task/categoryId、tags、useCases、styles、inputTypes、outputTypes、sourceUrl、createdAt/updatedAt。保留原 media、language、notes 等字段。
 
-## 新增与编辑
+Prompt 原文继续位于 `prompt`，保留 negativePrompt、模板变量、models、parameters 等历史属性；Skill/Design 原文位于 `content`。Skill 保留 skillName、platforms、dependencies、version 和 references。原文复制及导出不根据 HTML 重建内容。fileName 可选，缺少时分别使用 prompt.md、SKILL.md、DESIGN.md。
 
-页面 Add Resource 先选择 Prompt 或 Skill；两种类型分别保留草稿，切换不会静默清空正文或高级 JSON 字段。共享字段包括标题、说明、分类、标签和来源。Prompt 保留原有完整高级编辑器；Skill 提供 Markdown 多行编辑、平台、依赖、版本和 References JSON。Use Skill Template 提供可选模板；已有内容替换前需要确认。可选字段没有实际内容时，详情中不显示空区域。
+`validateResource(value, expectedDomain)` 验证领域和类型合法组合、分类、文件名、日期和来源；`parseResourceLibrary(snapshot, domain)` 在读取、导入和写入时校验当前领域，不接受跨域快照。缺少 domain 的历史记录仅按其存储所属领域补齐，不根据正文自动推断 Design；缺少 type 的历史记录保持 Prompt。新增领域或类型时扩展类型联合、config、校验分支和种子加载入口，并补充测试，不复制页面。
 
-内置 Prompt 放在 `data/prompts/*.json`；Skill 放在 `data/skills/*.json`。`data/load.ts` 在进入路由后加载这些分包并校验。新增 JSON 文件会自动被 glob 发现；每条记录 ID 必须全局唯一、稳定，不能在更新时重新生成。
+## 持久化与迁移
 
-### 完整 Prompt 示例
+- 图像领域继续使用 `web-box:image-prompts:v2`，回退读取 `web-box:image-prompts:v1`。
+- Development 使用 `web-box:prompt-skill:development:v2`，不读取图像旧 Key。
+- 共用 version 2 的 `{version, seedVersion, prompts, deletedIds}` 信封，prompts 为兼容历史备份保留的混合数组名。
+- 图片 IndexedDB `web-box-image-prompts/media` 仍沿用原实现，不移动或删除旧媒体。
 
-```json
-{
-  "id": "prompt-product-lighting",
-  "type": "prompt",
-  "title": "Product Lighting Study",
-  "description": "Generate a clean product photography lighting study.",
-  "task": "generation",
-  "categoryId": "generation/text-to-image",
-  "tags": ["product", "lighting"],
-  "useCases": [],
-  "styles": [],
-  "inputTypes": ["text"],
-  "outputTypes": ["image"],
-  "prompt": "Create a studio photograph of a ceramic cup with soft side lighting, neutral background, natural shadows and accurate material texture.",
-  "negativePrompt": "No watermark or distorted geometry.",
-  "models": ["Model Agnostic"],
-  "usage": "Describe the product and intended advertising format before use.",
-  "sourceUrl": "https://example.com/product-lighting",
-  "createdAt": "2026-12-02T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:00.000Z"
-}
-```
+迁移支持 v1 数组和 v1/v2 快照，保留 ID、正文、分类、标签、来源、时间和编辑结果；旧 previewImage 映射 example 媒体。迁移幂等、重复 ID 原子拒绝；不删除旧 Key，不清空存储。读取错误时保留原存储并禁用写入；成功写入后才发布 React 状态。内置数据与用户覆盖层按 ID 合并，删除用 tombstone，不重复导入种子。跨标签页监听当前领域 Key。
 
-### 完整 Skill 示例
+## 内容维护、收集与复用
 
-```json
-{
-  "id": "skill-product-lighting-review",
-  "type": "skill",
-  "title": "Product Lighting Review",
-  "description": "Review lighting with a repeatable quality checklist.",
-  "task": "generation",
-  "categoryId": "generation/text-to-image",
-  "tags": ["photography", "quality"],
-  "useCases": [],
-  "styles": [],
-  "inputTypes": ["image-and-text"],
-  "outputTypes": ["text"],
-  "skillName": "product-lighting-review",
-  "content": "---\nname: product-lighting-review\ndescription: Review product lighting.\n---\n\n# Product Lighting Review\n\n## Inputs\n- Source image\n- Intended usage\n\n## Workflow\n1. Assess exposure and shadows.\n2. Inspect texture and reflections.\n3. Recommend improvements.\n\n## Constraints\n- Preserve visual intent.\n- Do not alter the source image.\n\n## Output\nProvide observations, uncertainties and recommendations.\n\n## Quality Checklist\n- [ ] Exposure checked\n- [ ] Reflections checked\n",
-  "platforms": ["AI agents"],
-  "dependencies": [],
-  "version": "1.0",
-  "references": [{"name": "Reference workflow", "url": "https://example.com/workflow"}],
-  "sourceUrl": "https://example.com/skill",
-  "createdAt": "2026-12-02T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:00.000Z"
-}
-```
+图像 Prompt 位于 `data/prompts/*.json`，Skill 位于 `data/skills/*.json`；`data/load.ts` 仅在进入图像领域后请求这些 JSON 分包。Development 默认空库，无虚构来源或自动插入示例。未来 Development 种子应独立组织并仅在对应领域按需加载，使用稳定 ID。
 
-## 存储与迁移
+Prompt 可以直接粘贴工程指令、代码块、Markdown 和模板变量。Skill 可以粘贴完整 SKILL.md，包括 YAML Frontmatter 和任意章节；附属脚本只记录来源/引用，不安装。Design 可以收集任何有效 DESIGN.md 文本，不强制模板，不因代码块或 AI 指令改变类型。
 
-继续使用 localStorage Key `web-box:image-prompts:v2`、version 2 的 `{version, seedVersion, prompts, deletedIds}` 信封；其中 `prompts` 因备份兼容继续作为混合资源数组字段名。IndexedDB `web-box-image-prompts` 的 `media` store 及所有媒体引用不变。没有新的独立数据仓库。
+Development 三种类型及图像 Skill 的共享文档表单支持 `.md` / `.markdown` 文件，大小上限 2 MiB，保留原文件名和完整原文换行，不改写结构。无效扩展名、空内容、NUL、读取失败和过大文件明确报错；导入只更新草稿，保存前不覆盖已存记录。导入后可补充标题、说明、分类、标签和来源。图像 Prompt 高级表单继续支持原 JSON 工作流和粘贴正文。
 
-`readLibrary` 优先读取 v2，再回退 `web-box:image-prompts:v1`。`parseResourceLibrary` 兼容 v1 数组、v1/v2 快照。缺少 `type` 的原记录通过克隆补为 `prompt`，ID、正文、来源、日期及其他有效业务字段不变。原 `previewImage` 按原逻辑转换为 example 媒体。转换幂等，重复 ID 原子拒绝。读取不覆盖旧数据；下一次成功保存时写入带类型的 v2 快照。旧 Key 不删除。读取失败时保留原存储并禁用写入，不以空数据覆盖。
+详情复制完整原文，Download 使用原 fileName 或类型默认名，输出 UTF-8 text/markdown Blob。JSON 备份保留所有字段与媒体，导入按 ID 合并并在成功写入后更新界面。来源通过可选 sourceUrl 管理，支持任意合法 HTTP/HTTPS 地址，不限 GitHub；具体文件原链接可直接保存。本次未添加远程抓取代理。
 
-内置 41 条 Prompt 已显式增加 `type: 'prompt'`，另有一条 Skill 示例。内置数据和本地覆盖层按稳定 ID 合并，删除仍用 tombstone；不会把内置资源重复复制进用户覆盖层。导入按 ID 合并、同 ID 替换，写入成功后才更新界面；跨标签页仍监听同一 Key。
+搜索覆盖标题、双语说明、分类、标签、正文、文件名与来源，使用已有过滤器并延迟计算搜索查询；不建立新索引。类型切换重置分类条件；领域切换重置所有页面状态。排序继续支持更新时间、创建时间与字母顺序。
 
-## Markdown 与来源安全
+## Markdown 安全与性能
 
-仓库检查未发现 Wiki 实现或已有 Markdown 渲染器。新增唯一的 `react-markdown` + `remark-gfm` 渲染链，`SkillMarkdown.tsx` 仅在 Skill 预览时懒加载，详情及表单也分包加载。支持标题、列表、任务清单、表格、代码块、行内代码、引用和链接。Frontmatter 从完整正文中分离为可读文本区；不解析 YAML 对象、标签或别名，因此没有 YAML 代码执行或别名展开风险，原文不变。普通 Markdown 无需符合固定章节，也不宣称通过 Agent Skill 规范验证。
+复用 react-markdown + remark-gfm，skipHtml 禁用原始 HTML，无 rehype-raw、eval、Shell 执行、CSS 注入或工具调用。Frontmatter 只作为文本呈现，不解析 YAML 对象。链接只接受严格校验的 HTTP/HTTPS，拒绝凭据与危险协议，使用 noopener noreferrer。远程图片显示替代文本，不自动请求；Mermaid 以文本代码块展示。采集的设计文档不会修改当前应用主题。
 
-不支持原始 HTML，Markdown 中的脚本不执行。远程图片仅显示替代文本，不自动加载。外部链接只允许通过已有严格 HTTP/HTTPS 校验，拒绝危险协议、无效地址和凭据，并使用 `target="_blank" rel="noopener noreferrer"`。来源只显示在详情；References 同样校验。技能依赖只作为文本元数据，不安装、不运行、不自动访问或下载。
+路由、表单、详情和 Markdown 渲染器继续按需加载；共享组件不静态导入领域种子正文，不引入第三方依赖。卡片列表仅展示简短元数据，正文在详情渲染。
 
-## 复制、导入与导出
+## 验证与实施报告
 
-卡片复制按钮根据类型复制完整 Prompt 正文或 Skill 原始 Markdown，不触发详情。详情 Copy Skill 包括 Frontmatter、换行与代码块；Preview / Raw 切换不会改写内容。Download SKILL.md 复用 Resource Library 的轻量 `download` 工具，以 UTF-8 `text/markdown;charset=utf-8` Blob 下载为 `SKILL.md`，对象 URL 延后释放。复制反馈复用现有模块即时提示。
+修改文件涵盖 App、registry、navigation、Breadcrumbs、GlobalNavigation、双语工具目录、共享 types/domain/storage/index、ResourceForm、ResourceDetailModal、PromptSkillCard、i18n、data/load 与两份模块测试；新增 config.ts 和 markdownFile.ts；更新本指南，不建立独立文档体系。
 
-JSON 导入导出同时覆盖两种资源及所有可选字段，媒体仍可嵌入备份并恢复到原 IndexedDB。导出默认名 `prompt-skill-v2.json`，继续兼容旧快照。目前不实现单独 `.md` 文件导入；可以在表单中粘贴原始 Markdown，保存前检查修改。复杂 Skill 的 scripts/references/assets 通过来源和参考链接记录，不管理文件包、不安装、不执行。
+运行 `npm run typecheck`、`npm run lint`、`npm test`、`npm run build`。新增测试覆盖领域类型约束、跨领域拒绝、Design 原文和文件名往返、文件边界、Development 路由创建与刷新和过滤隔离，继续复用旧迁移、复制导出及安全渲染测试。
 
-## 文件调整
+体积对比使用原工作区已有 dist 基线及本次生产构建，脚本 `scripts/build-metrics.mjs` 输出 `.build-analysis/before-development.json` 与 `after-development.json`。基线首屏 JS 384,666 B / gzip 123,570 B，全部 JS 1,271,231 B / gzip 347,796 B。基线来自本次修改前已有产物，没有重新检出旧提交构建。
 
-- 整体迁移 `src/features/image-prompts/` 至 `src/features/prompt-skill/`，删除旧目录，保留媒体与装饰封面实现。
-- 通用卡片改为 `components/PromptSkillCard.tsx`；新增 `ResourceForm.tsx`、`ResourceDetailModal.tsx`、`SkillMarkdown.tsx` 和 `data/skills/assessment.json`。
-- Prompt 专属部分改为 `PromptForm.tsx`、`PromptDetail.tsx`，共享 `types.ts`、`domain.ts`、`storage.ts`、`data/load.ts`、`i18n.ts` 和样式扩展。
-- 更新 App、registry、navigation、GlobalNavigation、Breadcrumbs、国际化类型和中英文目录。
-- 两个模块测试改为 `tests/prompt-skill*.test.mjs` 并扩展迁移、混合筛选、草稿、复制导出及 Markdown 安全测试。
-- 原模块两份阶段文档合并为本指南，避免继续维护过时说明；package.json/lock 增加唯一 Markdown 依赖链。
+限制：尚未进行真实浏览器桌面/移动端视觉验收；DOM 测试验证交互与主题切换。Development 无内置示例；无远程正文抓取；不支持完整 Skill 文件包或 Mermaid 图形执行。
 
-## 验证与限制
 
-运行 `npm run typecheck`、`npm run lint`、`npm test`、`npm run build`。通过 `node scripts/build-metrics.mjs before-prompt-skill` 和 `node scripts/build-metrics.mjs after-prompt-skill` 比较产物，报告位于被忽略的 `.build-analysis/`。不提高 chunkSizeWarningLimit。具体结果见本次实施报告。
+### 本次构建体积
 
-视觉延续原响应式卡片流、两行说明、低权重类型和分类行、原明暗主题变量；不增加侧栏、收藏或执行功能。自动化 DOM 测试验证两种主题切换；真实浏览器视觉验收需单独进行。
-
-## 本次构建体积实测
-
-同一工作区生产构建，以下为脚本统计的全部 JS 字节（不含 CSS），gzip 使用同一 Node 参数：
-
-| 指标 | 重构前 | 重构后 | 增量 |
+| 指标 | 修改前已有产物 | 修改后 | 增量 |
 | --- | ---: | ---: | ---: |
-| 首屏 JS | 384,329 B | 384,666 B | +337 B |
-| 首屏 JS gzip | 123,411 B | 123,570 B | +159 B |
-| 全部 JS | 1,110,538 B | 1,271,231 B | +160,693 B |
-| 全部 JS gzip | 298,204 B | 347,796 B | +49,592 B |
+| 首屏 JS | 384,666 B | 386,431 B | +1,765 B |
+| 首屏 gzip | 123,570 B | 123,915 B | +345 B |
+| 全部 JS | 1,271,231 B | 1,279,434 B | +8,203 B |
+| 全部 gzip | 347,796 B | 350,228 B | +2,432 B |
 
-超过 500 kB 的 JS 分包：0 → 0。SkillMarkdown 单独分包约 146.56 kB（Vite gzip 43.58 kB），只在 Skill 预览时加载；ResourceForm、ResourceDetailModal 均按需加载。没有新增代码高亮或 YAML 解析依赖，也没有调整构建告警阈值。
+500 kB 以上分包仍为 0。Markdown 渲染器保持约 146.56 kB 的独立懒加载分包，没有提高告警阈值。最终数值以 after-development.json 为准。
 
-## 本次验证结果
 
-- TypeScript：`npm run typecheck` 通过。
-- Lint：`npm run lint` 通过。
-- 全量测试：`npm test`，110/110 通过；模块专项测试 29/29 通过。覆盖旧路由、幂等迁移、来源校验、混合筛选、完整 Markdown 复制与导出、草稿保留及安全渲染。
-- 生产构建：`npm run build` 通过，无超限分包；`git diff --check` 通过。
-- 逐条比较旧版 JSON，41 条 Prompt 除新增 type 外完全一致。
-- 真实浏览器的桌面和移动视觉验收未执行；明暗主题及双语行为已通过 DOM 交互测试。
+### 最终检查结果
+
+- TypeScript：通过。
+- ESLint：通过。
+- 全量测试：112/112 通过。
+- 最终 Prompt & Skill 专项回归（包含最后的 Prompt 预览/导出改动）：31/31 通过。
+- 生产构建：通过，超出 500 kB 的分包为 0。
+- `git diff --check`：通过。
+- 日志位于被忽略的 `.build-analysis/final-tests.log`、`final-prompt-tests.log`、`final-build.log`。
+
+本次没有删除或重建用户存储，没有增加依赖，也没有自动写入其他项目的 DESIGN.md。真实浏览器视觉验收尚未执行；远程导入与完整 Skill 文件包管理不在本次范围内。

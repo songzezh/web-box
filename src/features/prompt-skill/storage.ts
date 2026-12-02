@@ -1,4 +1,6 @@
-import { emptyLibrary, parseResourceLibrary, STORAGE_KEY } from "./domain";
+import { domainConfigs } from "./config";
+import type { PromptSkillDomain } from "./types";
+import { emptyLibrary, parseResourceLibrary } from "./domain";
 import type { PromptSkillResource, PromptSkillLibrary } from "./types";
 /** Independent binary store: no Resource repository or bookmark seeds are imported.
  * 独立二进制存储：不引入资源仓库或书签种子数据。 */
@@ -29,14 +31,25 @@ export async function mediaStore(id: string, blob?: Blob): Promise<Blob> {
     db.close();
   }
 }
-export function readLibrary(): PromptSkillLibrary {
+export function readLibrary(
+  domain: PromptSkillDomain = "image-design",
+): PromptSkillLibrary {
   const raw =
-    localStorage.getItem(STORAGE_KEY) ??
-    localStorage.getItem("web-box:image-prompts:v1");
-  return raw ? parseResourceLibrary(JSON.parse(raw)) : emptyLibrary();
+    localStorage.getItem(domainConfigs[domain].storageKey) ??
+    (domain === "image-design"
+      ? localStorage.getItem("web-box:image-prompts:v1")
+      : null);
+  return raw ? parseResourceLibrary(JSON.parse(raw), domain) : emptyLibrary();
 }
-export function writeLibrary(library: PromptSkillLibrary) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
+export function writeLibrary(
+  library: PromptSkillLibrary,
+  domain: PromptSkillDomain = "image-design",
+) {
+  const validated = parseResourceLibrary(library, domain);
+  localStorage.setItem(
+    domainConfigs[domain].storageKey,
+    JSON.stringify(validated),
+  );
 }
 function toDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {

@@ -5,7 +5,7 @@
  */
 import { matchPath } from "react-router-dom";
 import {
-  categories,
+  categories, tools,
   getCategoryById,
   getCategoryPath,
   getToolById,
@@ -39,6 +39,8 @@ export const navigationItems = [
  * 对应分类；无法匹配或 ID 不存在时为 undefined
  */
 export function getRouteCategory(pathname: string) {
+  const direct = tools.find(t => t.path === pathname.replace(/\/$/, ""));
+  if (direct) return getCategoryById(direct.categoryId);
   if (pathname.replace(/\/$/, "") === "/prompt-skill")
     return getCategoryById("image-design");
   const toolMatch = matchPath("/tools/:toolId", pathname);
@@ -91,4 +93,8 @@ export function getRouteResourceCategory(pathname: string) {
   return match
     ? getResourceCategoryById(match.params.resourceCategoryId ?? "")
     : undefined;
+}
+
+export function getRouteTool(pathname: string) {
+  return tools.find(t => t.path === pathname.replace(/\/$/, "")) ?? (pathname === "/prompt-skill" ? getToolById("image-design-prompt-skill") : undefined);
 }

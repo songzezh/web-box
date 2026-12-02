@@ -83,5 +83,9 @@
   "shortcut.press": "Press",
   "shortcuts.generalNote": "Examples depend on the active application and its shortcut settings.",
   "prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
-  "prompt-skill.name": "Prompt & Skill"
+  "prompt-skill.name": "Prompt & Skill",
+  "image-design-prompt-skill.name": "Prompt & Skill",
+  "image-design-prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
+  "development-prompt-skill.name": "Prompt & Skill",
+  "development-prompt-skill.description": "Manage reusable AI prompts, skills, and design specifications for software engineering."
 }
