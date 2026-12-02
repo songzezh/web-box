@@ -102,7 +102,8 @@ async function change(element, value) {
 }
 const button = (text, scope = document) =>
   [...scope.querySelectorAll("button")].find(
-    (b) => b.textContent.trim() === text || b.getAttribute("aria-label") === text,
+    (b) =>
+      b.textContent.trim() === text || b.getAttribute("aria-label") === text,
   );
 const cards = () => document.querySelectorAll(".ip-card");
 
@@ -159,10 +160,17 @@ test("template preview preserves original text, required variables and clipboard
   assert.ok(copied.at(-1).includes("{{subject}}"));
   assert.ok(copied.at(-1).includes("{{requirements}}"));
   assert.equal(document.querySelector("dialog"), null);
-  assert.match(document.querySelector(".ip-page [role=status]").textContent, /Copied/);
+  assert.match(
+    document.querySelector(".ip-page [role=status]").textContent,
+    /Copied/,
+  );
   assert.equal(document.querySelector(".ip-card-copy").dataset.copied, "true");
-  await act(async () => new Promise(resolve => setTimeout(resolve, 2100)));
-  assert.ok(!document.querySelector(".ip-page [role=status]").textContent.includes("Copied"));
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 2100)));
+  assert.ok(
+    !document
+      .querySelector(".ip-page [role=status]")
+      .textContent.includes("Copied"),
+  );
   assert.equal(document.querySelector(".ip-card-copy").dataset.copied, "false");
   await click(document.querySelector(".ip-card-main"));
   const dialog = document.querySelector("dialog");
@@ -450,26 +458,57 @@ test("card cover selects result media, recovers failed images and resets for a n
   }
 });
 test("compact card exposes only core content and keeps the full prompt out of its preview", async () => {
-  const { PromptCard } = await server.ssrLoadModule("/src/features/image-prompts/components/PromptCard.tsx");
-  const { newPrompt } = await server.ssrLoadModule("/src/features/image-prompts/newPrompt.ts");
+  const { PromptCard } = await server.ssrLoadModule(
+    "/src/features/image-prompts/components/PromptCard.tsx",
+  );
+  const { newPrompt } = await server.ssrLoadModule(
+    "/src/features/image-prompts/newPrompt.ts",
+  );
   const { createRoot } = await import("react-dom/client");
-  const host = document.createElement("div"); document.body.append(host);
+  const host = document.createElement("div");
+  document.body.append(host);
   const cardRoot = createRoot(host);
   const actions = { open: 0, copy: 0, bubbled: 0 };
   const bubble = () => actions.bubbled++;
   document.body.addEventListener("click", bubble);
-  const props = { prompt: { ...newPrompt(), title: "A long title ".repeat(20),
-    description: "<strong>Readable purpose</strong>", prompt: "PRIVATE FULL ORIGINAL\n" + "prompt ".repeat(200),
-    negativePrompt: "PRIVATE NEGATIVE", tags: ["hidden-tag"], models: ["hidden-model"] },
-    open: () => actions.open++, copy: () => actions.copy++ };
+  const props = {
+    prompt: {
+      ...newPrompt(),
+      title: "A long title ".repeat(20),
+      description: "<strong>Readable purpose</strong>",
+      prompt: "PRIVATE FULL ORIGINAL\n" + "prompt ".repeat(200),
+      negativePrompt: "PRIVATE NEGATIVE",
+      tags: ["hidden-tag"],
+      models: ["hidden-model"],
+    },
+    open: () => actions.open++,
+    copy: () => actions.copy++,
+  };
   try {
     await act(async () => cardRoot.render(createElement(PromptCard, props)));
-    assert.equal(host.querySelector(".ip-preview").textContent, props.prompt.description);
+    assert.equal(
+      host.querySelector(".ip-preview").textContent,
+      props.prompt.description,
+    );
     assert.equal(host.querySelector("strong"), null);
-    assert.equal(host.querySelector(".ip-card-category").textContent, "Generation");
+    assert.equal(
+      host.querySelector(".ip-card-category").textContent,
+      "Generation",
+    );
     assert.equal(host.querySelectorAll("button").length, 2);
-    assert.equal(host.querySelector("button button, button a, .ip-tags, .ip-flow, .ip-actions, details, footer, .ip-cover-metadata"), null);
-    for (const text of ["PRIVATE FULL ORIGINAL", "PRIVATE NEGATIVE", "hidden-tag", "hidden-model", "View Details"])
+    assert.equal(
+      host.querySelector(
+        "button button, button a, .ip-tags, .ip-flow, .ip-actions, details, footer, .ip-cover-metadata",
+      ),
+      null,
+    );
+    for (const text of [
+      "PRIVATE FULL ORIGINAL",
+      "PRIVATE NEGATIVE",
+      "hidden-tag",
+      "hidden-model",
+      "View Details",
+    ])
       assert.ok(!host.textContent.includes(text));
     const trigger = host.querySelector(".ip-card-main");
     assert.equal(trigger.tagName, "BUTTON");
@@ -479,10 +518,21 @@ test("compact card exposes only core content and keeps the full prompt out of it
     assert.deepEqual(actions, { open: 0, copy: 1, bubbled: 0 });
     await click(trigger);
     assert.equal(actions.open, 1);
-    await act(async () => cardRoot.render(createElement(PromptCard, { ...props, prompt: { ...props.prompt, description: "  " } })));
+    await act(async () =>
+      cardRoot.render(
+        createElement(PromptCard, {
+          ...props,
+          prompt: { ...props.prompt, description: "  " },
+        }),
+      ),
+    );
     assert.equal(host.querySelector(".ip-preview").textContent, "");
     assert.ok(!host.textContent.includes("PRIVATE FULL ORIGINAL"));
-  } finally { document.body.removeEventListener("click", bubble); await act(async () => cardRoot.unmount()); host.remove(); }
+  } finally {
+    document.body.removeEventListener("click", bubble);
+    await act(async () => cardRoot.unmount());
+    host.remove();
+  }
 });
 test("all existing tasks have stable cover themes without changing business taxonomy", async () => {
   const { getCoverTheme } = await server.ssrLoadModule(
@@ -513,4 +563,171 @@ test("all existing tasks have stable cover themes without changing business taxo
     getCoverTheme("editing", "editing/image-composition").scene,
     "composition",
   );
+});
+
+test("source URL form supports validation, persistence, editing, clearing and bilingual hints without changing cards", async () => {
+  await change(document.querySelector(".ip-toolbar input[type=search]"), "");
+  await click(button("+ Add Prompt"));
+  let dialog = document.querySelector("dialog");
+  await change(dialog.querySelector("input"), "Source lifecycle record");
+  await change(
+    [...dialog.querySelectorAll("textarea")].find((t) => t.required),
+    "Create a reusable visual concept with clear composition.",
+  );
+  let source = dialog.querySelector("input[type=url]");
+  assert.equal(source.required, false);
+  assert.equal(source.placeholder, "https://example.com");
+  assert.match(dialog.textContent, /Source URL/);
+  assert.match(
+    dialog.textContent,
+    /Original source or reference link \(optional\)\./,
+  );
+  for (const invalid of ["https://", "javascript:alert(1)"]) {
+    await change(source, invalid);
+    await click(button("Save", dialog));
+    assert.ok(document.querySelector("dialog"));
+    assert.match(
+      dialog.querySelector("[role=alert]").textContent,
+      /Please enter a valid HTTP or HTTPS URL\./,
+    );
+    assert.equal(source.getAttribute("aria-invalid"), "true");
+  }
+  const original = "https://example.com/reference?x=1&y=two#original";
+  await change(source, "  " + original + "  ");
+  assert.equal(source.value, original);
+  await click(button("Save", dialog));
+  await change(
+    document.querySelector(".ip-toolbar input[type=search]"),
+    "Source lifecycle record",
+  );
+  assert.equal(cards().length, 1);
+  assert.ok(!document.querySelector(".ip-card").textContent.includes(original));
+  assert.equal(document.querySelector(".ip-card a"), null);
+  await click(document.querySelector(".ip-card-main"));
+  dialog = document.querySelector("dialog");
+  let link = dialog.querySelector(".ip-source-link");
+  assert.equal(dialog.querySelector(".ip-source h3").textContent, "Source");
+  assert.equal(link.getAttribute("href"), original);
+  assert.equal(link.target, "_blank");
+  assert.ok(link.rel.split(" ").includes("noopener"));
+  assert.ok(link.rel.split(" ").includes("noreferrer"));
+  assert.match(link.getAttribute("aria-label"), /^Open source:/);
+  assert.ok(link.querySelector("svg[aria-hidden=true]"));
+  await click(button("Edit", dialog));
+  dialog = document.querySelector("dialog");
+  source = dialog.querySelector("input[type=url]");
+  assert.equal(source.value, original);
+  const updated =
+    "http://example.com/" +
+    "long-resource-path/".repeat(60) +
+    "?keep=%2F#section";
+  await change(source, updated);
+  await click(button("Save", dialog));
+  const storage = await server.ssrLoadModule(
+    "/src/features/image-prompts/storage.ts",
+  );
+  const domain = await server.ssrLoadModule(
+    "/src/features/image-prompts/domain.ts",
+  );
+  let record = storage
+    .readLibrary()
+    .prompts.find((p) => p.title === "Source lifecycle record");
+  assert.equal(record.sourceUrl, updated);
+  const backup = await storage.exportLibrary([record], []);
+  assert.equal(
+    domain.parseLibrary(JSON.parse(backup)).prompts[0].sourceUrl,
+    updated,
+  );
+  await click(document.querySelector(".ip-card-main"));
+  dialog = document.querySelector("dialog");
+  assert.equal(
+    dialog.querySelector(".ip-source-link").getAttribute("href"),
+    updated,
+  );
+  await click(button("Edit", dialog));
+  dialog = document.querySelector("dialog");
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  assert.match(dialog.textContent, /来源链接/);
+  assert.match(dialog.textContent, /提示词的原始出处或参考链接（选填）。/);
+  source = dialog.querySelector("input[type=url]");
+  await change(source, "data:text/html,test");
+  await click(button("保存", dialog));
+  assert.match(
+    dialog.querySelector("[role=alert]").textContent,
+    /请输入有效的 HTTP 或 HTTPS 链接。/,
+  );
+  await change(source, "");
+  await click(button("保存", dialog));
+  record = storage
+    .readLibrary()
+    .prompts.find((p) => p.title === "Source lifecycle record");
+  assert.ok(!Object.hasOwn(record, "sourceUrl"));
+  await click(document.querySelector(".ip-card-main"));
+  dialog = document.querySelector("dialog");
+  assert.equal(dialog.querySelector(".ip-source"), null);
+  await click(dialog.querySelector(".modal-window-header button"));
+  await act(async () => i18n.changeLanguage("en"));
+});
+
+test("detail source guard hides missing, malformed and unsafe links before rendering anchors", async () => {
+  const { PromptDetailModal } = await server.ssrLoadModule(
+    "/src/features/image-prompts/components/PromptDetailModal.tsx",
+  );
+  const { newPrompt } = await server.ssrLoadModule(
+    "/src/features/image-prompts/newPrompt.ts",
+  );
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const detailRoot = createRoot(host);
+  const props = {
+    close() {},
+    copy() {},
+    edit() {},
+    duplicate() {},
+    remove() {},
+    canManage: true,
+  };
+  try {
+    for (const sourceUrl of [
+      undefined,
+      "",
+      "  ",
+      "https://",
+      "javascript:alert(1)",
+      "data:text/html,test",
+    ]) {
+      await act(async () =>
+        detailRoot.render(
+          createElement(PromptDetailModal, {
+            ...props,
+            prompt: { ...newPrompt(), title: "Source guard", sourceUrl },
+          }),
+        ),
+      );
+      assert.equal(host.querySelector(".ip-source"), null);
+    }
+    await act(async () =>
+      detailRoot.render(
+        createElement(PromptDetailModal, {
+          ...props,
+          prompt: {
+            ...newPrompt(),
+            title: "Source guard",
+            sourceUrl: "https://example.com/reference",
+          },
+        }),
+      ),
+    );
+    await act(async () => i18n.changeLanguage("zh-CN"));
+    assert.equal(host.querySelector(".ip-source h3").textContent, "来源");
+    assert.match(
+      host.querySelector(".ip-source-link").getAttribute("aria-label"),
+      /^打开来源:/,
+    );
+    await act(async () => i18n.changeLanguage("en"));
+  } finally {
+    await act(async () => detailRoot.unmount());
+    host.remove();
+  }
 });

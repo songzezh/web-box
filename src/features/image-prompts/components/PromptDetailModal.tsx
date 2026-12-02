@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { Modal } from "../../resource/components/Modal";
 import type { ImagePrompt } from "../types";
@@ -9,6 +10,7 @@ import { inputTypes } from "../data/inputTypes";
 import { outputTypes } from "../data/outputTypes";
 import { extractVariables, renderTemplate } from "../domain";
 import { usePromptTranslation } from "../i18n";
+import { isValidSourceUrl } from "../utils/sourceUrl";
 import { PromptMedia } from "./PromptMedia";
 /** Optional sections follow actual data, not a photography-specific layout.
  * 可选区域按实际数据渲染，不假设摄影或前后对比结构。 */
@@ -125,11 +127,13 @@ export function PromptDetailModal({
           p.parameters ? JSON.stringify(p.parameters, null, 2) : undefined,
         )}
         {section("notes", zh ? p.notesZh || p.notes : p.notes)}
-        {p.sourceUrl && (
-          <section>
-            <h3>{label("sourceUrl")}</h3>
-            <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-              {p.sourceUrl}
+        {isValidSourceUrl(p.sourceUrl) && (
+          <section className="ip-source">
+            <h3>{label("source")}</h3>
+            <a className="ip-source-link" href={p.sourceUrl.trim()} target="_blank"
+              rel="noopener noreferrer" aria-label={`${label("openSource")}: ${p.sourceUrl.trim()}`}>
+              <span>{p.sourceUrl.trim()}</span>
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
           </section>
         )}

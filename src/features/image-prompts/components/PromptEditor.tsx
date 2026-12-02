@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Modal } from "../../resource/components/Modal";
 import type { ImagePrompt, ImagePromptTask } from "../types";
 import { categories } from "../data/categories";
@@ -8,6 +8,7 @@ import { models } from "../data/models";
 import { useCases } from "../data/useCases";
 import { styles } from "../data/styles";
 import { validatePrompt, extractVariables } from "../domain";
+import { isValidSourceUrl } from "../utils/sourceUrl";
 import { mediaStore } from "../storage";
 import { usePromptTranslation } from "../i18n";
 /** Structured optional fields preserve imported data and expose the complete schema.
@@ -25,6 +26,9 @@ export function PromptEditor({
   const [p, setP] = useState(prompt);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sourceInvalid, setSourceInvalid] = useState(false);
+  const sourceId = useId();
+  const sourceInput = useRef<HTMLInputElement>(null);
   const [json, setJson] = useState({
     variables: JSON.stringify(prompt.variables ?? [], null, 2),
     parameters: JSON.stringify(prompt.parameters ?? {}, null, 2),
@@ -41,8 +45,7 @@ export function PromptEditor({
       | "inputInstructions"
       | "outputInstructions"
       | "exampleOutput"
-      | "notes"
-      | "sourceUrl",
+      | "notes",
     required = false,
   ) => (
     <label className="ip-field" key={key}>
@@ -66,7 +69,7 @@ export function PromptEditor({
       ) : (
         <input
           required={required}
-          type={key === "sourceUrl" ? "url" : "text"}
+          type="text"
           value={p[key] ?? ""}
           onChange={(e) => setP({ ...p, [key]: e.target.value })}
         />
@@ -103,6 +106,14 @@ export function PromptEditor({
         className="ip-editor"
         onSubmit={(e) => {
           e.preventDefault();
+          // Validate the optional link before generic JSON/schema checks for precise feedback.
+          // 先校验可选来源链接，再校验 JSON 和模型，以提供明确字段错误。
+          if (p.sourceUrl?.trim() && !isValidSourceUrl(p.sourceUrl)) {
+            setSourceInvalid(true);
+            sourceInput.current?.focus();
+            return;
+          }
+          setSourceInvalid(false);
           try {
             const definitions = JSON.parse(json.variables);
             if (!Array.isArray(definitions))
@@ -245,7 +256,41 @@ export function PromptEditor({
         </label>
         {text("exampleOutput")}
         {text("notes")}
-        {text("sourceUrl")}
+        <div className="ip-field">
+          <label htmlFor={sourceId}>{label("sourceUrl")}</label>
+          <input
+            id={sourceId}
+            ref={sourceInput}
+            type="url"
+            inputMode="url"
+            placeholder="https://example.com"
+            value={p.sourceUrl ?? ""}
+            aria-invalid={sourceInvalid || undefined}
+            aria-describedby={`${sourceId}-hint${sourceInvalid ? ` ${sourceId}-error` : ""}`}
+            onChange={(e) => {
+              const sourceUrl = e.target.value.trim();
+              setP({ ...p, sourceUrl });
+              if (!sourceUrl || isValidSourceUrl(sourceUrl))
+                setSourceInvalid(false);
+            }}
+            onBlur={() =>
+              setSourceInvalid(
+                Boolean(p.sourceUrl?.trim() && !isValidSourceUrl(p.sourceUrl)),
+              )
+            }
+            onInvalid={(e) => {
+              e.preventDefault();
+              setSourceInvalid(true);
+              e.currentTarget.focus();
+            }}
+          />
+          <small id={`${sourceId}-hint`}>{label("sourceUrlHint")}</small>
+          {sourceInvalid && (
+            <p id={`${sourceId}-error`} role="alert">
+              {label("invalidSourceUrl")}
+            </p>
+          )}
+        </div>
         {error && <p role="alert">{error}</p>}
         <div className="ip-row">
           <button type="button" onClick={close}>

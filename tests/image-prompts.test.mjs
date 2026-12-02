@@ -181,3 +181,76 @@ test("feature has no dependency on Resource repository or favorites", () => {
     assert.doesNotMatch(source, /favorites|useFavorite/);
   }
 });
+
+test("source URLs are optional, trimmed and preserved through legacy/current snapshots", () => {
+  const original = {
+    ...sample,
+    sourceUrl: "  https://example.com/prompts?q=%E5%9B%BE#section  ",
+  };
+  const validated = validatePrompt(original);
+  assert.equal(validated.sourceUrl, original.sourceUrl.trim());
+  assert.ok(original.sourceUrl.startsWith("  "));
+  for (const version of [1, 2]) {
+    const parsed = parseLibrary({ version, prompts: [original] });
+    assert.equal(
+      parseLibrary(JSON.parse(JSON.stringify(parsed))).prompts[0].sourceUrl,
+      validated.sourceUrl,
+    );
+    assert.ok(
+      !Object.hasOwn(
+        parseLibrary({ version, prompts: [sample] }).prompts[0],
+        "sourceUrl",
+      ),
+    );
+  }
+  for (const sourceUrl of ["", "  ", undefined])
+    assert.ok(
+      !Object.hasOwn(validatePrompt({ ...sample, sourceUrl }), "sourceUrl") ||
+        sourceUrl === undefined,
+    );
+});
+test("source validation rejects unsafe protocols and malformed HTTP addresses at import boundaries", async () => {
+  const { isValidSourceUrl } =
+    await import("../src/features/image-prompts/utils/sourceUrl.ts");
+  for (const value of [
+    "https://github.com/example/prompts",
+    "http://example.com:8080/path?x=1&y=2#part",
+    "https://example.com/" + "long/".repeat(100),
+    "HTTPS://example.com/path",
+    "https://example.com/中文",
+  ]) {
+    assert.equal(isValidSourceUrl(value), true, value);
+    assert.equal(
+      validatePrompt({ ...sample, sourceUrl: value }).sourceUrl,
+      value,
+    );
+  }
+  for (const value of [
+    "javascript:alert(1)",
+    "data:text/html,test",
+    "file:///tmp/a",
+    "ftp://example.com",
+    "//example.com",
+    "example.com",
+    "https://",
+    "https://?query",
+    "https:///example.com",
+    "http:example.com",
+    "https://bad host/path",
+    "https://example.com/line\nbreak",
+    "https://user:pass@example.com",
+    "https://example.com:bad/path",
+  ]) {
+    assert.equal(isValidSourceUrl(value), false, value);
+    assert.throws(
+      () =>
+        parseLibrary({
+          version: 2,
+          prompts: [{ ...sample, sourceUrl: value }],
+        }),
+      /Invalid source/,
+    );
+  }
+  for (const value of [null, 42, {}, []])
+    assert.equal(isValidSourceUrl(value), false);
+});

@@ -1,3 +1,4 @@
+import { isValidSourceUrl } from "./utils/sourceUrl.ts";
 import { categories } from "./data/categories.ts";
 import { inputTypes } from "./data/inputTypes.ts";
 import { outputTypes } from "./data/outputTypes.ts";
@@ -172,8 +173,13 @@ export function validatePrompt(value: unknown): ImagePrompt {
       ))
   )
     throw new Error("Invalid media");
-  if (p.sourceUrl && !/^https?:\/\//i.test(p.sourceUrl))
-    throw new Error("Invalid source");
+  // Missing/cleared sources stay optional; the same guard also protects imported data.
+  // 缺失或清空来源不影响旧记录；相同校验同时保护导入数据。
+  if (p.sourceUrl !== undefined) {
+    p.sourceUrl = p.sourceUrl.trim();
+    if (!p.sourceUrl) delete p.sourceUrl;
+    else if (!isValidSourceUrl(p.sourceUrl)) throw new Error("Invalid source");
+  }
   if (
     typeof p.createdAt !== "string" ||
     !Number.isFinite(Date.parse(p.createdAt)) ||

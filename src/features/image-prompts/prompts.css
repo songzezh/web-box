@@ -306,7 +306,50 @@
         gap: 4px
     }
 }
+
 /* Secondary management remains inside the existing detail dialog.
  * 次要管理操作保留在既有详情对话框内。 */
-.ip-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.ip-detail-actions button:disabled { opacity: .5; cursor: default; }
+.ip-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ip-detail-actions button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Supplementary source links wrap without changing the actual URL or global theme.
+ * 补充来源链接允许换行，不改写实际地址或全局主题。 */
+.ip-source {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ip-source-link {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ip-source-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ip-source-link svg {
+    flex: none;
+}
+
+.ip-source-link:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: 3px;
+}
+
+.ip-editor input[aria-invalid=true] {
+    border-bottom: 2px solid var(--cds-text-primary);
+}

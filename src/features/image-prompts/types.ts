@@ -71,6 +71,8 @@ export interface ImagePrompt {
   parameters?: PromptParameters;
   media?: PromptMedia[];
   exampleOutput?: string;
+  /** Original source or reference URL; optional for original prompts.
+   * 提示词原始出处或参考资源 URL，原创提示词可不填写。 */
   sourceUrl?: string;
   notes?: string;
   notesZh?: string;
