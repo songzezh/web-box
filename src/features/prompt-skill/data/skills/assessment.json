@@ -1,0 +1,28 @@
+[
+  {
+    "id": "skill-image-quality-assessment",
+    "type": "skill",
+    "title": "Image Quality Assessment",
+    "titleZh": "图像质量评估",
+    "description": "A reusable workflow for technical and visual image assessment.",
+    "descriptionZh": "可复用的图像技术质量与视觉质量评估工作流。",
+    "task": "understanding",
+    "categoryId": "understanding/image-description",
+    "tags": [
+      "quality",
+      "workflow"
+    ],
+    "useCases": [],
+    "styles": [],
+    "inputTypes": [
+      "image-and-text"
+    ],
+    "outputTypes": [
+      "text"
+    ],
+    "skillName": "image-quality-assessment",
+    "content": "---\nname: image-quality-assessment\ndescription: Evaluate technical and visual image quality.\n---\n\n# Image Quality Assessment\n\n## Inputs\n- Source image\n- Intended usage\n\n## Workflow\n1. Inspect resolution and sharpness.\n2. Evaluate exposure and dynamic range.\n3. Assess color, contrast and composition.\n4. Identify technical defects and uncertainty.\n5. Provide actionable recommendations.\n\n## Constraints\n- Preserve the original visual intent.\n- Distinguish technical defects from stylistic choices.\n\n## Output\n\n| Area | Assessment | Recommendation |\n| --- | --- | --- |\n| Technical quality | Observations | Next steps |\n| Visual quality | Observations | Next steps |\n\n## Quality Checklist\n- [ ] Exposure evaluated\n- [ ] Sharpness evaluated\n- [ ] Color and composition evaluated\n- [ ] Recommendations provided\n",
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  }
+]

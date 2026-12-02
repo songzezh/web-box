@@ -86,7 +86,7 @@ test("category routes show only their associated tools with registered card dest
       "/:categoryId",
     );
     for (const tool of registry.tools)
-      assert.equal(html.includes(tool.name), tool.categoryId === category.id);
+      assert.equal(html.includes(tool.name.replaceAll("&", "&amp;")), tool.categoryId === category.id);
     for (const tool of registry.getToolsByCategory(category.id)) {
       assert.ok(html.includes('href="' + tool.path + '"'));
     }

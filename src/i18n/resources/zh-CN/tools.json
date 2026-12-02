@@ -82,6 +82,6 @@
   "shortcut.pressNext": "然后按下",
   "shortcut.press": "按下",
   "shortcuts.generalNote": "实际效果取决于当前应用及其快捷键设置。",
-  "image-prompts.name": "图像提示词",
-  "image-prompts.description": "用于图像生成、理解、编辑、转换、增强和视觉设计的通用 AI 提示词库。"
+  "prompt-skill.description": "记录与复用图像生成、编辑、摄影、视觉设计及自动化工作流的提示词与技能。",
+  "prompt-skill.name": "提示词与技能"
 }

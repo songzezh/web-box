@@ -1,0 +1,363 @@
+/* Full-width responsive flow; scoped tokens inherit light/dark themes.
+ * 全宽响应式卡片流；局部样式继承明暗主题变量。 */
+.ip-page {
+    padding: 16px 32px 48px;
+    min-width: 0;
+    width: 100%
+}
+
+.ip-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px
+}
+
+.ip-page button,
+.ip-page select,
+.ip-page input,
+.ip-editor input,
+.ip-editor textarea,
+.ip-editor select,
+.ip-detail input,
+.ip-detail button,
+.ip-editor button {
+    font: inherit;
+    color: var(--cds-text-primary);
+    background: var(--cds-layer-01);
+    border: 0;
+    border-bottom: 1px solid var(--cds-border-subtle);
+    padding: 10px 12px;
+    min-height: 40px;
+    max-width: 100%
+}
+
+.ip-page button,
+.ip-detail button,
+.ip-editor button {
+    cursor: pointer
+}
+
+.ip-page button:hover,
+.ip-detail button:hover {
+    background: var(--cds-layer-hover)
+}
+
+.ip-page button:disabled {
+    opacity: .5;
+    cursor: default
+}
+
+.ip-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px
+}
+
+.ip-toolbar>input[type=search] {
+    flex: 1;
+    min-width: 180px
+}
+
+.ip-page .ip-primary {
+    background: var(--cds-link-primary);
+    color: var(--cds-background)
+}
+
+.ip-page details {
+    position: relative
+}
+
+.ip-page summary {
+    cursor: pointer;
+    min-height: 40px;
+    padding: 8px 12px;
+    background: var(--cds-layer-01);
+    list-style: none
+}
+
+.ip-menu,
+.ip-filter-panel {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    top: 100%;
+    padding: 16px;
+    background: var(--cds-background);
+    border: 1px solid var(--cds-border-subtle);
+    box-shadow: 0 2px 6px #0003;
+    min-width: 200px
+}
+
+.ip-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.ip-menu p {
+    font-size: 12px;
+    max-width: 260px
+}
+
+.ip-filter-panel {
+    width: min(640px, calc(100vw - 48px));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
+}
+
+.ip-filter {
+    position: static !important
+}
+
+.ip-toolbar {
+    position: relative
+}
+
+.ip-filter-panel {
+    top: 48px
+}
+
+.ip-nav {
+    display: flex;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--cds-border-subtle)
+}
+
+.ip-nav button {
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    min-height: 48px
+}
+
+.ip-nav button[aria-pressed=true] {
+    box-shadow: inset 0 -3px var(--cds-link-primary);
+    color: var(--cds-link-primary)
+}
+
+.ip-subcategory {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px
+}
+
+.ip-page>p {
+    margin: 16px 0;
+    color: var(--cds-text-secondary)
+}
+
+.prompt-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+    padding: 4px 5px 10px;
+    align-items: stretch
+}
+
+.ip-media {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    overflow-x: auto
+}
+
+.ip-media figure {
+    margin: 0;
+    min-width: 0;
+    flex: 1
+}
+
+.ip-media img {
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    width: 100%;
+    display: block
+}
+
+.ip-media figcaption {
+    font-size: 12px;
+    padding: 4px 8px;
+    color: var(--cds-text-secondary)
+}
+
+.ip-detail .ip-media figure {
+    min-width: 180px
+}
+
+.ip-detail .ip-media img {
+    object-fit: contain;
+    background: var(--cds-layer-01)
+}
+
+.ip-detail,
+.ip-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 24px
+}
+
+.ip-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.ip-detail h3 {
+    font-size: 16px;
+    font-weight: 400
+}
+
+.ip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center
+}
+
+.ip-detail pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--cds-layer-01);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0
+}
+
+.ip-preserve {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.ip-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    min-width: 0
+}
+
+.ip-editor textarea {
+    resize: vertical;
+    min-width: 0;
+    width: 100%;
+    font: inherit
+}
+
+.ip-editor fieldset {
+    border: 1px solid var(--cds-border-subtle);
+    min-width: 0;
+    padding: 16px
+}
+
+.ip-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px
+}
+
+.ip-checks label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px
+}
+
+.ip-editor input[type=checkbox] {
+    min-height: 0;
+    padding: 0
+}
+
+.ip-editor small {
+    color: var(--cds-text-secondary)
+}
+
+@media(max-width:671px) {
+    .ip-page {
+        padding: 16px
+    }
+
+    .ip-toolbar>input[type=search] {
+        flex-basis: 100%
+    }
+
+    .ip-filter-panel {
+        grid-template-columns: 1fr;
+        max-height: 65dvh;
+        overflow: auto;
+        top: 96px;
+        left: 0
+    }
+
+    .ip-toolbar>select {
+        flex: 1;
+        min-width: 0
+    }
+
+    .ip-subcategory {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px
+    }
+}
+
+/* Secondary management remains inside the existing detail dialog.
+ * 次要管理操作保留在既有详情对话框内。 */
+.ip-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ip-detail-actions button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Supplementary source links wrap without changing the actual URL or global theme.
+ * 补充来源链接允许换行，不改写实际地址或全局主题。 */
+.ip-source {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ip-source-link {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ip-source-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ip-source-link svg {
+    flex: none;
+}
+
+.ip-source-link:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: 3px;
+}
+
+.ip-editor input[aria-invalid=true] {
+    border-bottom: 2px solid var(--cds-text-primary);
+}
+.ip-type-filter { display: flex; gap: 4px; flex-wrap: wrap; }
+.ip-type-filter button[aria-pressed="true"] { background: var(--cds-layer-hover); color: var(--cds-text-primary); outline: 1px solid currentColor; }
+.ip-markdown { line-height: 1.7; overflow-wrap: anywhere; }
+.ip-markdown table { border-collapse: collapse; display: block; overflow-x: auto; }
+.ip-markdown th, .ip-markdown td { padding: 6px 12px; border: 1px solid var(--cds-border-subtle); }
+.ip-markdown blockquote { margin-inline: 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--cds-border-subtle); }
+.ip-markdown code { font-family: monospace; }
+.ip-markdown a { text-decoration: underline; }

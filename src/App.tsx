@@ -8,7 +8,7 @@ import "./i18n/index";
 import { useCatalogTranslation } from "./i18n/useCatalogTranslation";
 import { useTranslation } from "react-i18next";
 import { lazy, Suspense, useEffect } from "react";
-import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Navigate, Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import {
   getCategoryPath,
@@ -27,7 +27,7 @@ import NotFound from "./pages/NotFoundPage";
 import "./App.css";
 // Keep searchable datasets and feature dependencies behind their routes; Home stays synchronous.
 // 将可搜索数据及功能依赖保留在对应路由边界内；首页保持同步，避免额外请求。
-const ImagePrompts = lazy(() => import("./features/image-prompts"));
+const PromptSkill = lazy(() => import("./features/prompt-skill"));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const CommandCheatSheet = lazy(
   () => import("./features/command-cheatsheet/CommandCheatSheet"),
@@ -54,7 +54,7 @@ function ToolPage() {
   const { toolId = "" } = useParams();
   const tool = getToolById(toolId);
   if (!tool) return <NotFound />;
-  if (tool.id === "image-prompts") return <ImagePrompts />;
+  if (tool.id === "prompt-skill") return <PromptSkill />;
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   return (
@@ -93,8 +93,8 @@ function RouteEffects() {
   const resourceCategory = getRouteResourceCategory(location.pathname);
   const category = getRouteCategory(location.pathname);
   const tool =
-    location.pathname.replace(/\/$/, "") === "/image-prompts"
-      ? getToolById("image-prompts")
+    location.pathname.replace(/\/$/, "") === "/prompt-skill"
+      ? getToolById("prompt-skill")
       : location.pathname.startsWith("/tools/")
         ? getToolById(location.pathname.split("/")[2])
         : undefined;
@@ -109,7 +109,7 @@ function RouteEffects() {
             "/about": t("navigation:about"),
             "/privacy": t("navigation:privacy"),
             "/resources": t("resources:lib.title"),
-            "/image-prompts": copy.tool("image-prompts"),
+            "/prompt-skill": copy.tool("prompt-skill"),
           }[location.pathname] ??
           (/^\/resource(?:\/|$)/.test(location.pathname)
             ? t("resources:lib.title")
@@ -181,7 +181,9 @@ export default function App() {
         >
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/image-prompts" element={<ImagePrompts />} />
+            <Route path="/image-prompts" element={<Navigate to="/prompt-skill" replace />} />
+            <Route path="/tools/image-prompts" element={<Navigate to="/prompt-skill" replace />} />
+            <Route path="/prompt-skill" element={<PromptSkill />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/resource/*" element={<ResourcesPage />} />
             {externalResourceCategories.map((category) => (

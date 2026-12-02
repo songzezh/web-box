@@ -39,7 +39,7 @@ export const navigationItems = [
  * 对应分类；无法匹配或 ID 不存在时为 undefined
  */
 export function getRouteCategory(pathname: string) {
-  if (pathname.replace(/\/$/, "") === "/image-prompts")
+  if (pathname.replace(/\/$/, "") === "/prompt-skill")
     return getCategoryById("image-design");
   const toolMatch = matchPath("/tools/:toolId", pathname);
   if (toolMatch) {

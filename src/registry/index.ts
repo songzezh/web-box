@@ -416,13 +416,13 @@ export const tools: ToolDefinition[] = [
     tags: ["color"],
   },
   {
-    id: "image-prompts",
+    id: "prompt-skill",
     icon: "image",
-    name: "Image Prompts",
+    name: "Prompt & Skill",
     description:
-      "A general-purpose AI prompt library for image generation, understanding, editing, transformation, enhancement, and visual design.",
+      "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
     categoryId: "image-design",
-    path: "/image-prompts",
+    path: "/prompt-skill",
     status: "available",
     tags: ["image", "prompts", "design"],
   },
@@ -572,7 +572,7 @@ export function validateRegistry(
       throw new Error(`Invalid category: ${t.categoryId}`);
     if (
       t.path !==
-      (t.id === "image-prompts" ? "/image-prompts" : `/tools/${t.id}`)
+      (t.id === "prompt-skill" ? "/prompt-skill" : `/tools/${t.id}`)
     )
       throw new Error(`Invalid tool path: ${t.path}`);
     if (!["available", "coming-soon"].includes(t.status))

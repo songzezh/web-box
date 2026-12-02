@@ -1,0 +1,138 @@
+[
+  {
+    "id": "builtin-restore-damaged-images",
+    "title": "Restore Damaged Images",
+    "titleZh": "受损图像修复",
+    "description": "Restore Damaged Images with explicit constraints and reusable instructions.",
+    "descriptionZh": "受损图像修复，包含明确约束与可复用指令。",
+    "task": "enhancement",
+    "categoryId": "enhancement/image-restoration",
+    "useCases": [
+      "Photography"
+    ],
+    "styles": [],
+    "tags": [
+      "enhancement"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Repair scratches, stains and small damaged regions in the supplied image. Preserve authentic contours, faces, text and tonal character. Reconstruct only where surrounding evidence is sufficient; avoid invented facial details and disclose irrecoverable areas.",
+    "isTemplate": false,
+    "variables": [],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-enhance-image-details",
+    "title": "Enhance Image Details",
+    "titleZh": "增强图像细节",
+    "description": "Enhance Image Details with explicit constraints and reusable instructions.",
+    "descriptionZh": "增强图像细节，包含明确约束与可复用指令。",
+    "task": "enhancement",
+    "categoryId": "enhancement/detail-enhancement",
+    "useCases": [
+      "General Purpose"
+    ],
+    "styles": [],
+    "tags": [
+      "enhancement"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Improve legibility of existing fine detail with restrained local contrast and sharpening. Preserve geometry, identity, natural texture and original colors. Avoid halos, oversmoothing and invented detail; enhancement cannot recover information absent from the source.",
+    "isTemplate": false,
+    "variables": [],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-remove-compression-artifacts",
+    "title": "Remove Compression Artifacts",
+    "titleZh": "移除压缩伪影",
+    "description": "Remove Compression Artifacts with explicit constraints and reusable instructions.",
+    "descriptionZh": "移除压缩伪影，包含明确约束与可复用指令。",
+    "task": "enhancement",
+    "categoryId": "enhancement/artifact-removal",
+    "useCases": [
+      "General Purpose"
+    ],
+    "styles": [],
+    "tags": [
+      "enhancement"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Reduce blocking, ringing and mosquito noise while preserving legitimate edges and texture. Keep the original composition, colors and subject shapes. Use conservative restoration and avoid plastic surfaces or fabricated high-frequency detail.",
+    "isTemplate": false,
+    "variables": [],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-correct-lighting-and-colors",
+    "title": "Correct Lighting and Colors",
+    "titleZh": "校正光照与颜色",
+    "description": "Correct Lighting and Colors with explicit constraints and reusable instructions.",
+    "descriptionZh": "校正光照与颜色，包含明确约束与可复用指令。",
+    "task": "enhancement",
+    "categoryId": "enhancement/lighting-adjustment",
+    "useCases": [
+      "Photography"
+    ],
+    "styles": [],
+    "tags": [
+      "enhancement"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Correct exposure and unintended color casts while preserving the scene’s intended mood. Recover visible shadow and highlight detail conservatively, maintain natural skin and material colors, and avoid clipped tones, halos or changes to objects.",
+    "isTemplate": false,
+    "variables": [],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  }
+]

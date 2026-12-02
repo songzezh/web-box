@@ -1,0 +1,242 @@
+[
+  {
+    "id": "builtin-consistent-icon-set",
+    "title": "Consistent Icon Set",
+    "titleZh": "一致风格图标集",
+    "description": "Consistent Icon Set with explicit constraints and reusable instructions.",
+    "descriptionZh": "一致风格图标集，包含明确约束与可复用指令。",
+    "task": "asset-generation",
+    "categoryId": "asset-generation/icons",
+    "useCases": [
+      "UI & UX Design"
+    ],
+    "styles": [],
+    "tags": [
+      "asset-generation"
+    ],
+    "inputTypes": [
+      "text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Create icons for {{items}} on a uniform grid. Use consistent stroke weight, corner treatment, optical scale and {{style}}. Keep each symbol readable at small sizes, evenly spaced and free of lettering. Deliver a visual sheet; editable SVG needs a code-capable model.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "items",
+        "label": "items",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-seamless-texture-generation",
+    "title": "Seamless Texture Generation",
+    "titleZh": "无缝纹理生成",
+    "description": "Seamless Texture Generation with explicit constraints and reusable instructions.",
+    "descriptionZh": "无缝纹理生成，包含明确约束与可复用指令。",
+    "task": "asset-generation",
+    "categoryId": "asset-generation/textures",
+    "useCases": [
+      "Game Design"
+    ],
+    "styles": [],
+    "tags": [
+      "asset-generation"
+    ],
+    "inputTypes": [
+      "text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Generate a square texture of {{material}} with {{palette}}. Make opposite edges align for seamless horizontal and vertical repetition. Use even illumination without prominent isolated motifs. Verify tiling in an external repeat preview; do not assume the model guarantees pixel-perfect continuity.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "material",
+        "label": "material",
+        "required": true
+      },
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-game-asset-sprite-sheet",
+    "title": "Game Asset Sprite Sheet",
+    "titleZh": "游戏精灵图集",
+    "description": "Game Asset Sprite Sheet with explicit constraints and reusable instructions.",
+    "descriptionZh": "游戏精灵图集，包含明确约束与可复用指令。",
+    "task": "asset-generation",
+    "categoryId": "asset-generation/sprites",
+    "useCases": [
+      "Game Design"
+    ],
+    "styles": [],
+    "tags": [
+      "asset-generation"
+    ],
+    "inputTypes": [
+      "text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Create a sprite sheet of {{character}} performing {{actions}}. Use {{style}}, identical cell dimensions and consistent scale, baseline, light direction and palette. Specify {{grid}} with clear spacing and no labels. Exact alignment and transparency require tool support and external verification.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "character",
+        "label": "character",
+        "required": true
+      },
+      {
+        "key": "actions",
+        "label": "actions",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      },
+      {
+        "key": "grid",
+        "label": "grid",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-decorative-pattern-generation",
+    "title": "Decorative Pattern Generation",
+    "titleZh": "装饰图案生成",
+    "description": "Decorative Pattern Generation with explicit constraints and reusable instructions.",
+    "descriptionZh": "装饰图案生成，包含明确约束与可复用指令。",
+    "task": "asset-generation",
+    "categoryId": "asset-generation/patterns",
+    "useCases": [
+      "Graphic Design"
+    ],
+    "styles": [],
+    "tags": [
+      "asset-generation"
+    ],
+    "inputTypes": [
+      "text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Create a repeating decorative pattern of {{motifs}} using {{palette}} and {{style}}. Balance motif scale and spacing, maintain consistent line quality and align opposite boundaries. Avoid accidental focal points; test repeat seams before production.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "motifs",
+        "label": "motifs",
+        "required": true
+      },
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-transparent-background-illustration",
+    "title": "Transparent Background Illustration",
+    "titleZh": "透明背景插画",
+    "description": "Transparent Background Illustration with explicit constraints and reusable instructions.",
+    "descriptionZh": "透明背景插画，包含明确约束与可复用指令。",
+    "task": "asset-generation",
+    "categoryId": "asset-generation/illustrations",
+    "useCases": [
+      "Illustration"
+    ],
+    "styles": [],
+    "tags": [
+      "asset-generation"
+    ],
+    "inputTypes": [
+      "text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Create an isolated illustration of {{subject}} in {{style}} with clean complete edges and no ground plane, cast shadow or backdrop. Request an alpha-transparent output only if supported; otherwise use a plain contrasting background for later removal. Do not depict a checkerboard as transparency.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "subject",
+        "label": "subject",
+        "required": true
+      },
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "builtin-convert-sketch-to-illustration",
+    "title": "Convert Sketch to Illustration",
+    "titleZh": "草图转换为插画",
+    "description": "Convert Sketch to Illustration with explicit constraints and reusable instructions.",
+    "descriptionZh": "草图转换为插画，包含明确约束与可复用指令。",
+    "task": "transformation",
+    "categoryId": "transformation/sketch-to-image",
+    "useCases": [
+      "Illustration"
+    ],
+    "styles": [],
+    "tags": [
+      "transformation"
+    ],
+    "inputTypes": [
+      "sketch"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Transform the supplied sketch into a finished {{style}} illustration. Preserve its layout, silhouette, pose and key proportions. Interpret ambiguous marks conservatively. Apply {{palette}} and coherent shading without adding unrelated objects.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      },
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-convert-image-to-vector-style",
+    "title": "Convert Image to Vector Style",
+    "titleZh": "转换为矢量风格",
+    "description": "Convert Image to Vector Style with explicit constraints and reusable instructions.",
+    "descriptionZh": "转换为矢量风格，包含明确约束与可复用指令。",
+    "task": "transformation",
+    "categoryId": "transformation/artistic-conversion",
+    "useCases": [
+      "Graphic Design"
+    ],
+    "styles": [],
+    "tags": [
+      "transformation"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Reinterpret the provided image with clean geometric shapes, flat fills and a limited {{palette}} palette. Preserve the main subject and hierarchy. Remove incidental texture while maintaining recognizability. Deliver a raster vector-style image; actual editable SVG requires a code-capable model.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "palette",
+        "label": "palette",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-convert-illustration-to-photorealistic-style",
+    "title": "Convert Illustration to Photorealistic Style",
+    "titleZh": "插画转换为写实风格",
+    "description": "Convert Illustration to Photorealistic Style with explicit constraints and reusable instructions.",
+    "descriptionZh": "插画转换为写实风格，包含明确约束与可复用指令。",
+    "task": "transformation",
+    "categoryId": "transformation/illustration-to-photo",
+    "useCases": [
+      "Digital Art"
+    ],
+    "styles": [],
+    "tags": [
+      "transformation"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Translate the illustration into a photorealistic visualization. Preserve subject placement, silhouette and intended materials. Replace drawn shading with physically plausible light and texture, retaining the original composition. Do not claim the output documents a real event.",
+    "isTemplate": false,
+    "variables": [],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-material-and-texture-transformation",
+    "title": "Material and Texture Transformation",
+    "titleZh": "材质与纹理转换",
+    "description": "Material and Texture Transformation with explicit constraints and reusable instructions.",
+    "descriptionZh": "材质与纹理转换，包含明确约束与可复用指令。",
+    "task": "transformation",
+    "categoryId": "transformation/material-transformation",
+    "useCases": [
+      "Product Design"
+    ],
+    "styles": [],
+    "tags": [
+      "transformation"
+    ],
+    "inputTypes": [
+      "image-and-text"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Change the material of {{target_object}} to {{material}}. Preserve its geometry, position and surrounding scene. Adapt highlights, surface roughness and fine texture to the new material while maintaining consistent illumination and shadows.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "target_object",
+        "label": "target object",
+        "required": true
+      },
+      {
+        "key": "material",
+        "label": "material",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  },
+  {
+    "id": "builtin-artistic-style-transfer",
+    "title": "Artistic Style Transfer",
+    "titleZh": "艺术风格迁移",
+    "description": "Artistic Style Transfer with explicit constraints and reusable instructions.",
+    "descriptionZh": "艺术风格迁移，包含明确约束与可复用指令。",
+    "task": "transformation",
+    "categoryId": "transformation/style-transfer",
+    "useCases": [
+      "Digital Art"
+    ],
+    "styles": [],
+    "tags": [
+      "transformation"
+    ],
+    "inputTypes": [
+      "single-image"
+    ],
+    "outputTypes": [
+      "image"
+    ],
+    "prompt": "Reinterpret the supplied image in {{style}}. Preserve its subject relationships and composition while changing mark-making, palette and surface treatment. Apply a consistent visual language throughout; retain readable content where practical and report fidelity limitations.",
+    "isTemplate": true,
+    "variables": [
+      {
+        "key": "style",
+        "label": "style",
+        "required": true
+      }
+    ],
+    "models": [
+      "Model Agnostic"
+    ],
+    "language": "en",
+    "notes": "Use a model that supports the specified input and output. Verify generated text, exact geometry and file formats before reuse.",
+    "notesZh": "请使用支持所列输入输出的模型；复用前核对文字、精确几何及文件格式。",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "type": "prompt"
+  }
+]

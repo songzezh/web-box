@@ -38,8 +38,8 @@ export default function Breadcrumbs() {
   if (pathname === "/") return null;
   const toolMatch = matchPath("/tools/:toolId", pathname);
   const tool =
-    pathname.replace(/\/$/, "") === "/image-prompts"
-      ? getToolById("image-prompts")
+    pathname.replace(/\/$/, "") === "/prompt-skill"
+      ? getToolById("prompt-skill")
       : toolMatch
         ? getToolById(toolMatch.params.toolId ?? "")
         : undefined;
