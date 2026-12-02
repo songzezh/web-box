@@ -69,9 +69,9 @@ export function validateResource(
     throw new Error("Unsupported domain/type");
   value = { ...value, domain };
   const fileName = (value as { fileName?: unknown }).fileName;
-  // eslint-disable-next-line no-control-regex
   if (
     fileName !== undefined &&
+    // eslint-disable-next-line no-control-regex
     (typeof fileName !== "string" || /[\\/\x00-\x1f]/.test(fileName))
   )
     throw new Error("Invalid file name");

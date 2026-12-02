@@ -19,8 +19,12 @@ export function Modal({
   title,
   children,
   close,
+  className = "",
+  footer,
 }: {
-  title: string;
+  title: React.ReactNode;
+  className?: string;
+  footer?: React.ReactNode;
   children: React.ReactNode;
   close: () => void;
 }) {
@@ -47,7 +51,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className="rl-modal modal-window"
+      className={`rl-modal modal-window ${className}`}
       aria-labelledby={id}
       onCancel={(e) => {
         e.preventDefault();
@@ -62,6 +66,7 @@ export function Modal({
         </button>
       </header>
       <div className="modal-window-body">{children}</div>
+      {footer}
     </dialog>
   );
 }

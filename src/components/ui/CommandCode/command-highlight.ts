@@ -12,7 +12,15 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
  *
  * 渲染器支持的语言；shell 共用 bash 语法。
  */
-export type CommandLanguage = "bash" | "shell" | "powershell" | "json";
+export type CommandLanguage =
+  | "bash"
+  | "shell"
+  | "powershell"
+  | "json"
+  | "css"
+  | "typescript"
+  | "javascript"
+  | "yaml";
 
 /*
  * The lazy renderer shares one initialization across list rows, examples, StrictMode
@@ -29,6 +37,10 @@ const highlighter = createHighlighterCore({
   engine: createJavaScriptRegexEngine(),
 });
 const loaders = {
+  css: () => import("shiki/langs/css.mjs"),
+  typescript: () => import("shiki/langs/typescript.mjs"),
+  javascript: () => import("shiki/langs/javascript.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
   bash: () => import("shiki/langs/bash.mjs"),
   powershell: () => import("shiki/langs/powershell.mjs"),
   json: () => import("shiki/langs/json.mjs"),

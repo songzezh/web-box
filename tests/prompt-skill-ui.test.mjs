@@ -84,8 +84,15 @@ const click = async (element) => {
   await act(async () => element.click());
   // Lazy detail/editor chunks settle before asserting the mounted workflow.
   // 等待按需加载的详情与编辑组件，再验证挂载后的交互。
-  for (let i = 0; i < 150 && [...document.querySelectorAll(".ip-page p")].some(p => /^Loading prompts…$/.test(p.textContent)); i++)
-    await act(async () => new Promise(resolve => setTimeout(resolve, 10)));
+  for (
+    let i = 0;
+    i < 150 &&
+    [...document.querySelectorAll(".ip-page p")].some((p) =>
+      /^Loading prompts…$/.test(p.textContent),
+    );
+    i++
+  )
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
 };
 async function change(element, value) {
   assert.ok(element);
@@ -237,7 +244,10 @@ test("Chinese UI and theme switch retain original prompt language and local reco
     "Universal Text-to-Image Generation",
   );
   await act(async () => i18n.changeLanguage("zh-CN"));
-  assert.equal(document.querySelector(".ip-title").textContent, "Prompt & Skill");
+  assert.equal(
+    document.querySelector(".ip-title").textContent,
+    "Prompt & Skill",
+  );
   assert.match(document.title, /Prompt & Skill/);
   assert.match(
     document.querySelector(".ip-preview").textContent,
@@ -751,24 +761,33 @@ test("skill preview, raw copy, UTF-8 download and source links preserve inert Ma
   const dialog = document.querySelector("dialog");
   assert.ok(dialog.querySelector(".ip-markdown h1"));
   assert.ok(dialog.querySelector(".ip-markdown table"));
-  assert.ok(dialog.querySelector(".ip-markdown pre").textContent.includes("name:"));
+  assert.ok(
+    dialog.querySelector(".ip-markdown pre").textContent.includes("name:"),
+  );
   await click(button("Raw Markdown", dialog));
   assert.equal(dialog.querySelector(".ip-section pre").textContent, raw);
   await click(button("Copy Skill", dialog));
   assert.equal(copied.at(-1), raw);
-  const oldCreate = URL.createObjectURL, oldRevoke = URL.revokeObjectURL;
+  const oldCreate = URL.createObjectURL,
+    oldRevoke = URL.revokeObjectURL;
   const oldClick = dom.window.HTMLAnchorElement.prototype.click;
   let blob, filename;
-  URL.createObjectURL = value => {blob = value; return "blob:test";};
+  URL.createObjectURL = (value) => {
+    blob = value;
+    return "blob:test";
+  };
   URL.revokeObjectURL = () => {};
-  dom.window.HTMLAnchorElement.prototype.click = function () {filename = this.download;};
+  dom.window.HTMLAnchorElement.prototype.click = function () {
+    filename = this.download;
+  };
   try {
     await click(button("Download SKILL.md", dialog));
     assert.equal(filename, "SKILL.md");
     assert.equal(await blob.text(), raw);
     assert.equal(blob.type, "text/markdown;charset=utf-8");
   } finally {
-    URL.createObjectURL = oldCreate; URL.revokeObjectURL = oldRevoke;
+    URL.createObjectURL = oldCreate;
+    URL.revokeObjectURL = oldRevoke;
     dom.window.HTMLAnchorElement.prototype.click = oldClick;
   }
   await click(dialog.querySelector(".modal-window-header button"));
@@ -779,71 +798,145 @@ test("resource type switching preserves drafts and saves skills with independent
   await click(button("+ Add Resource"));
   let dialog = document.querySelector("dialog");
   await change(dialog.querySelector("input"), "Prompt draft");
-  await change(dialog.querySelector("textarea[required]"), "Keep this prompt draft");
+  await change(
+    dialog.querySelector("textarea[required]"),
+    "Keep this prompt draft",
+  );
   await change(dialog.querySelector("select"), "skill");
-  let form = [...dialog.querySelectorAll("form")].find(f => !f.closest("[hidden]"));
+  let form = [...dialog.querySelectorAll("form")].find(
+    (f) => !f.closest("[hidden]"),
+  );
   await change(form.querySelector("input"), "Skill draft");
-  await change(form.querySelector("textarea[required]"), "# Independent Skill\n\nDo not execute commands.");
+  await change(
+    form.querySelector("textarea[required]"),
+    "# Independent Skill\n\nDo not execute commands.",
+  );
   await change(form.querySelector("select"), "prompt");
   assert.equal(dialog.querySelector("input").value, "Prompt draft");
-  assert.equal(dialog.querySelector("textarea[required]").value, "Keep this prompt draft");
+  assert.equal(
+    dialog.querySelector("textarea[required]").value,
+    "Keep this prompt draft",
+  );
   await change(dialog.querySelector("select"), "skill");
-  form = [...dialog.querySelectorAll("form")].find(f => !f.closest("[hidden]"));
+  form = [...dialog.querySelectorAll("form")].find(
+    (f) => !f.closest("[hidden]"),
+  );
   assert.equal(form.querySelector("input").value, "Skill draft");
   await click(button("Save", form));
   assert.equal(document.querySelector("dialog"), null);
-  const p = JSON.parse(localStorage.getItem("web-box:image-prompts:v2")).prompts.find(p => p.title === "Skill draft");
+  const p = JSON.parse(
+    localStorage.getItem("web-box:image-prompts:v2"),
+  ).prompts.find((p) => p.title === "Skill draft");
   assert.equal(p.type, "skill");
   assert.equal(p.content, "# Independent Skill\n\nDo not execute commands.");
   assert.equal(Object.hasOwn(p, "prompt"), false);
 });
 
 test("Markdown escapes HTML, blocks unsafe links and avoids automatic image requests", async () => {
-  const Markdown = (await server.ssrLoadModule("/src/features/prompt-skill/components/SkillMarkdown.tsx")).default;
-  const {createRoot} = await import("react-dom/client");
-  const host = document.createElement("div"); document.body.append(host);
+  const Markdown = (
+    await server.ssrLoadModule(
+      "/src/features/prompt-skill/components/SkillMarkdown.tsx",
+    )
+  ).default;
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
   const mdRoot = createRoot(host);
   try {
-    await act(async () => mdRoot.render(createElement(Markdown, {content: '# Heading\n\n<script>alert(1)</script>\n\n[bad](javascript:alert%281%29)\n\n[good](https://example.com)\n\n![remote](https://example.com/image.png)\n\n> Quote\n\n1. First\n\n`inline`\n\n```sh\necho test\n```'})));
+    await act(async () =>
+      mdRoot.render(
+        createElement(Markdown, {
+          content:
+            "# Heading\n\n<script>alert(1)</script>\n\n[bad](javascript:alert%281%29)\n\n[good](https://example.com)\n\n![remote](https://example.com/image.png)\n\n> Quote\n\n1. First\n\n`inline`\n\n```sh\necho test\n```",
+        }),
+      ),
+    );
     assert.equal(host.querySelector("script"), null);
     assert.equal(host.querySelector("img"), null);
     assert.equal(host.querySelectorAll("a").length, 1);
-    assert.equal(host.querySelector("a").getAttribute("rel"), "noopener noreferrer");
-    assert.ok(host.querySelector("blockquote")); assert.ok(host.querySelector("ol")); assert.ok(host.querySelector("pre code"));
-  } finally {await act(async () => mdRoot.unmount());host.remove();}
+    assert.equal(
+      host.querySelector("a").getAttribute("rel"),
+      "noopener noreferrer",
+    );
+    assert.ok(host.querySelector("blockquote"));
+    assert.ok(host.querySelector("ol"));
+    assert.ok(host.querySelector("pre code"));
+  } finally {
+    await act(async () => mdRoot.unmount());
+    host.remove();
+  }
 });
 
- test("legacy image prompt routes redirect to the canonical resource route", async () => {
-  const {useLocation} = await import("react-router-dom");
-  const {createRoot} = await import("react-dom/client");
+test("legacy image prompt routes redirect to the canonical resource route", async () => {
+  const { useLocation } = await import("react-router-dom");
+  const { createRoot } = await import("react-dom/client");
   let pathname;
-  function LocationProbe() {pathname = useLocation().pathname; return null;}
-  const host = document.createElement("div"); document.body.append(host);
+  function LocationProbe() {
+    pathname = useLocation().pathname;
+    return null;
+  }
+  const host = document.createElement("div");
+  document.body.append(host);
   const routeRoot = createRoot(host);
   try {
-    for (const path of ["/prompt-skill", "/tools/prompt-skill", "/image-prompts", "/tools/image-prompts"]) {
-      await act(async () => routeRoot.render(createElement(MemoryRouter, {key: path, initialEntries: [path]}, createElement(LocationProbe), createElement(App))));
-      for (let i = 0; i < 150 && !host.querySelector(".ip-card"); i++) await act(async () => new Promise(resolve => setTimeout(resolve, 10)));
+    for (const path of [
+      "/prompt-skill",
+      "/tools/prompt-skill",
+      "/image-prompts",
+      "/tools/image-prompts",
+    ]) {
+      await act(async () =>
+        routeRoot.render(
+          createElement(
+            MemoryRouter,
+            { key: path, initialEntries: [path] },
+            createElement(LocationProbe),
+            createElement(App),
+          ),
+        ),
+      );
+      for (let i = 0; i < 150 && !host.querySelector(".ip-card"); i++)
+        await act(
+          async () => new Promise((resolve) => setTimeout(resolve, 10)),
+        );
       assert.equal(pathname, "/image-design/prompt-skill");
-      assert.equal(host.querySelector(".ip-title").textContent, "Prompt & Skill");
+      assert.equal(
+        host.querySelector(".ip-title").textContent,
+        "Prompt & Skill",
+      );
     }
-  } finally {await act(async () => routeRoot.unmount());host.remove();}
+  } finally {
+    await act(async () => routeRoot.unmount());
+    host.remove();
+  }
 });
 
-
 test("development route creates and reloads Design while isolating image data and filters", async () => {
-  const {createRoot} = await import("react-dom/client");
-  const host = document.createElement("div"); document.body.append(host);
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
   const routeRoot = createRoot(host);
   const imageBefore = localStorage.getItem("web-box:image-prompts:v2");
   try {
-    const render = async key => {
-      await act(async () => routeRoot.render(createElement(MemoryRouter, {key, initialEntries: ["/development/prompt-skill"]}, createElement(App))));
-      for (let i=0;i<100 && !host.querySelector(".ip-primary");i++) await act(async () => new Promise(r => setTimeout(r, 10)));
+    const render = async (key) => {
+      await act(async () =>
+        routeRoot.render(
+          createElement(
+            MemoryRouter,
+            { key, initialEntries: ["/development/prompt-skill"] },
+            createElement(App),
+          ),
+        ),
+      );
+      for (let i = 0; i < 100 && !host.querySelector(".ip-primary"); i++)
+        await act(async () => new Promise((r) => setTimeout(r, 10)));
     };
     await act(async () => i18n.changeLanguage("en"));
     await render("create");
-    assert.match(host.querySelector(".breadcrumbs").textContent, /Development.*Prompt & Skill/);
+    assert.match(
+      host.querySelector(".breadcrumbs").textContent,
+      /Development.*Prompt & Skill/,
+    );
     assert.ok(button("Design", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 0);
     await click(host.querySelector(".ip-primary"));
@@ -855,18 +948,104 @@ test("development route creates and reloads Design while isolating image data an
     await change(category, category.options[1].value);
     const content = "# DESIGN.md\n\n```css\n:root { --color: red; }\n```\n";
     await change(form.querySelector("textarea"), content);
-    await act(async () => form.dispatchEvent(new dom.window.Event("submit", {bubbles:true, cancelable:true})));
+    await act(async () =>
+      form.dispatchEvent(
+        new dom.window.Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
-    const stored = JSON.parse(localStorage.getItem("web-box:prompt-skill:development:v2"));
+    const stored = JSON.parse(
+      localStorage.getItem("web-box:prompt-skill:development:v2"),
+    );
     assert.equal(stored.prompts[0].type, "design");
     assert.equal(stored.prompts[0].content, content);
     assert.equal(localStorage.getItem("web-box:image-prompts:v2"), imageBefore);
     await render("reload");
-    for(let i=0;i<100 && !host.querySelector(".ip-card");i++) await act(async () => new Promise(r=>setTimeout(r,10)));
+    for (let i = 0; i < 100 && !host.querySelector(".ip-card"); i++)
+      await act(async () => new Promise((r) => setTimeout(r, 10)));
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
     await click(button("Prompt", host) ?? button("Prompts", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 0);
     await click(button("Design", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
-  } finally {await act(async () => routeRoot.unmount());host.remove();}
+  } finally {
+    await act(async () => routeRoot.unmount());
+    host.remove();
+  }
+});
+
+test("all document types share a fixed management footer and exact raw source", async () => {
+  const Detail = (
+    await server.ssrLoadModule(
+      "/src/features/prompt-skill/components/ResourceDetailModal.tsx",
+    )
+  ).default;
+  const { newPrompt } = await server.ssrLoadModule(
+    "/src/features/prompt-skill/newPrompt.ts",
+  );
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.append(host);
+  const readerRoot = createRoot(host);
+  const source =
+    "---\nname: example\n---\n# Tokens\n\n```css\n:root { --accent: #2563eb; }\n```\n";
+  let copiedSource;
+  try {
+    for (const type of ["prompt", "skill", "design"]) {
+      await act(async () =>
+        readerRoot.render(
+          createElement(Detail, {
+            key: type,
+            prompt: {
+              ...newPrompt(),
+              type,
+              domain: "development",
+              title: "Document overview",
+              prompt: source,
+              content: source,
+            },
+            close() {},
+            copy(value) {
+              copiedSource = value;
+            },
+            edit() {},
+            duplicate() {},
+            remove() {},
+            canManage: true,
+          }),
+        ),
+      );
+      const dialog = host.querySelector("dialog");
+      assert.ok(dialog.classList.contains("ip-document-modal"));
+      assert.equal(
+        dialog.querySelector(".ip-document-overview h1").textContent,
+        "Document overview",
+      );
+      assert.equal(
+        dialog.querySelector(".ip-document-footer").parentElement,
+        dialog,
+      );
+      assert.ok(
+        !dialog
+          .querySelector(".ip-document-footer")
+          .textContent.includes("Download"),
+      );
+      assert.ok(button("Edit", dialog.querySelector(".ip-document-footer")));
+      await click(button("Raw Markdown", dialog));
+      assert.equal(
+        dialog.querySelector(".ip-document-raw").textContent,
+        source,
+      );
+      await click(
+        button(
+          type === "skill" ? "Copy Skill" : "Copy",
+          dialog.querySelector(".ip-document-toolbar"),
+        ),
+      );
+      assert.equal(copiedSource, source);
+    }
+  } finally {
+    await act(async () => readerRoot.unmount());
+    host.remove();
+  }
 });
