@@ -1,32 +1,24 @@
 /* Shared modal tokens follow root data-theme, including the existing system mode.
- * 公共变量跟随根主题（含系统模式）；仅容器采用窗口圆角，内部控件保留 Carbon 规范。
+ * 公共变量跟随根主题（含系统模式）；窗口与内部控件统一消费项目语义变量。
  * Light mode design reference: From Uiverse.io by ozgeozkaraa01
  * Dark mode design reference: From Uiverse.io by Manish-Tamang */
 :root {
-  --modal-background: #f3f4f6;
+  --modal-background: var(--color-surface);
   --modal-foreground: var(--cds-text-primary);
-  --modal-muted-foreground: #525252;
+  --modal-muted-foreground: var(--color-text-secondary);
   --modal-border: transparent;
-  --modal-shadow: 0 24px 64px -12px rgb(0 0 0 / .22), 0 8px 24px -8px rgb(0 0 0 / .12);
-  --modal-overlay: rgb(0 0 0 / .35);
+  --modal-shadow: var(--shadow-floating);
+  --modal-overlay: var(--color-overlay);
   --modal-dot-red: #ef4444;
   --modal-dot-yellow: #facc15;
   --modal-dot-green: #22c55e;
-  --modal-radius: 10px;
+  --modal-radius: var(--radius-modal);
   --modal-padding: 24px;
   --modal-section-gap: 16px;
   --modal-dot-size: 12px;
   --modal-dot-gap: 8px;
 }
 
-:root[data-theme=dark] {
-  --modal-background: #000;
-  --modal-muted-foreground: #a8a8a8;
-  --modal-border: rgb(255 255 255 / .08);
-  --modal-shadow: 0 24px 64px -12px rgb(0 0 0 / .6), 0 8px 24px -8px rgb(0 0 0 / .4);
-  --modal-overlay: rgb(0 0 0 / .65);
-  --modal-dot-yellow: #eab308;
-}
 
 /* Native top-layer/focus behavior is retained. Never display a closed dialog.
  * 保留原生顶层及焦点行为；关闭状态不能被 flex 样式意外显示。 */

@@ -1,14 +1,11 @@
-/* From Uiverse.io by KSAplay. Local gallery exception to the flat Carbon tile:
- * 参考 Uiverse.io by KSAplay；仅提示词画廊使用轻圆角及偏移阴影，其他控件保持 Carbon。
- * Surface/text tokens follow the existing root theme; artwork palettes are decorative.
- * 表面与文字跟随既有主题，插画配色只用于装饰封面。 */
+/* From Uiverse.io by KSAplay. Flat themed gallery; artwork is content, not UI chrome. */
 .ip-card {
-  --prompt-card-surface: var(--cds-background);
+  --prompt-card-surface: var(--color-background-subtle);
   --prompt-card-text: var(--cds-text-primary);
   --prompt-card-muted: var(--cds-text-secondary);
   --prompt-card-radius: 10px;
-  --prompt-card-shadow: -2px 3px 0 rgb(0 0 0 / .035), 0 1px 5px rgb(0 0 0 / .025);
-  --prompt-card-hover-shadow: -3px 4px 0 rgb(0 0 0 / .045), 0 2px 8px rgb(0 0 0 / .04);
+  --prompt-card-shadow: none;
+  --prompt-card-hover-shadow: none;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -24,11 +21,6 @@
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-:root[data-theme=dark] .ip-card {
-  --prompt-card-surface: var(--cds-layer-01);
-  --prompt-card-shadow: -2px 3px 0 rgb(0 0 0 / .14), 0 1px 5px rgb(0 0 0 / .1);
-  --prompt-card-hover-shadow: -3px 4px 0 rgb(0 0 0 / .18), 0 2px 8px rgb(0 0 0 / .12);
-}
 
 /* A stretched native button keeps the whole card keyboard-accessible. Its sibling
  * copy button sits above it, so pointer and keyboard activation remain independent.

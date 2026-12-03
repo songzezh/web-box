@@ -6,8 +6,12 @@
  */
 .shortcuts-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block: 16px; }
 .shortcuts-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.shortcuts-controls select { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01); border: 0; border-bottom: 1px solid var(--cds-border-subtle); }
-.shortcuts-filters input[type="search"] { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01); border: 0; border-bottom: 1px solid var(--cds-border-subtle); }
+.shortcuts-controls select { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+}
+.shortcuts-filters input[type="search"] { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+}
 .shortcut-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 8px; align-items: start; margin-block: 24px; }
 .shortcut-results > p { grid-column: 1 / -1; margin-block: 0 8px; }
 @media (max-width: 672px) { .shortcuts-filters label { width: 100%; } .shortcuts-filters select, .shortcuts-filters input[type="search"] { width: 100%; } }
@@ -15,7 +19,7 @@
 .shortcuts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
 .shortcuts-content { min-width: 0; }
 .shortcuts-content > h2 { margin: 0; font-size: 24px; font-weight: 400; }
-.application-sidebar { position: sticky; top: calc(var(--app-header-height) + 24px); max-height: calc(100dvh - var(--app-header-height) - 48px); display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--cds-border-subtle); padding-right: 16px; }
+.application-sidebar {  position: sticky; top: calc(var(--app-header-height) + 24px); max-height: calc(100dvh - var(--app-header-height) - 48px); display: flex; flex-direction: column; min-height: 0;  padding-right: 16px;  }
 .application-sidebar h2, .application-drawer h2 { margin: 0; padding: 12px; font-size: 14px; font-weight: 600; }
 .application-list { overflow-y: auto; min-height: 0; }
 .application-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px; border: 0; border-left: 2px solid transparent; background: transparent; color: var(--cds-text-primary); text-align: left; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
@@ -40,7 +44,7 @@ body:has(.application-drawer[open]) { overflow: hidden; }
  */
 @media (max-width: 767px) {
   .shortcuts-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .application-sidebar { display: none; }
+  .application-sidebar {  display: none;  }
   .application-trigger { display: flex; justify-self: start; }
   .shortcuts-content .shortcuts-filters label { width: 100%; }
   .shortcuts-content .shortcuts-filters select, .shortcuts-content .shortcuts-filters input { width: 100%; min-width: 0; }

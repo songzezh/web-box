@@ -22,47 +22,116 @@
   font-weight:400;
   font-display:swap
 }
-/*
- * Light-theme semantic tokens follow the IBM/Carbon reference; header colors remain
- * separately defined.
- * 浅色主题语义变量遵循 IBM/Carbon 参考，页头颜色单独定义。
- */
+/* Primitive palette → semantic roles → existing component aliases. */
 :root{
   --app-header-height:48px;
-  --cds-background:#fff;
-  --cds-layer-01:#f4f4f4;
-  --cds-layer-hover:#e8e8e8;
-  --cds-text-primary:#161616;
-  --cds-text-secondary:#525252;
-  --cds-border-subtle:#c6c6c6;
-  --cds-link-primary:#0f62fe;
-  --cds-link-hover:#0043ce;
-  --cds-focus:#0f62fe;
-  --cds-selected:#edf5ff;
-  --cds-header:#161616;
-  --cds-header-text:#f4f4f4;
-  --cds-header-muted:#c6c6c6;
-  --cds-header-hover:#393939;
-  --cds-header-active:#525252;
-  color-scheme:light
+  --palette-primary:#1c1917;
+  --palette-on-primary:#ffffff;
+  --palette-accent:#fe551b;
+  --palette-accent-tint:#fff6f3;
+  --palette-accent-wash:#fff8f6;
+  --palette-accent-line:#ffddd1;
+  --palette-promo-tint:#faf1ee;
+  --palette-canvas:#ffffff;
+  --palette-canvas-soft:#fafaf9;
+  --palette-surface-muted:#efeeed;
+  --palette-surface-nav-pill:#f4f3f2;
+  --palette-surface-chip:#f5f5f5;
+  --palette-ink:#1c1917;
+  --palette-ink-muted:#57534d;
+  --palette-ink-subtle:#79716b;
+  --palette-hairline:#efeeed;
+  --palette-hairline-strong:#d9d9d9;
+  --palette-input-border:#dddddb;
+  --palette-accent-foreground:#b8380b;
+  --palette-success:#257347;
+  --palette-warning:#865800;
+  --palette-danger:#b4232d;
+  --palette-info:#345e91;
+  --color-background:var(--palette-canvas);
+  --color-background-subtle:var(--palette-canvas-soft);
+  --color-surface:var(--palette-canvas);
+  --color-surface-chip:var(--palette-surface-chip);
+  --color-surface-muted:var(--palette-surface-muted);
+  --color-surface-hover:var(--palette-surface-nav-pill);
+  --color-surface-active:var(--palette-accent-tint);
+  --color-text-primary:var(--palette-ink);
+  --color-text-secondary:var(--palette-ink-muted);
+  --color-text-tertiary:var(--palette-ink-subtle);
+  --color-text-disabled:var(--palette-ink-subtle);
+  --color-primary:var(--palette-primary);
+  --color-on-primary:var(--palette-on-primary);
+  --color-accent:var(--palette-accent);
+  --color-accent-foreground:var(--palette-accent-foreground);
+  --color-accent-subtle:var(--palette-accent-tint);
+  --color-border:var(--palette-hairline);
+  --color-border-strong:var(--palette-hairline-strong);
+  --color-input-border:var(--palette-input-border);
+  --color-focus-ring:var(--palette-accent-foreground);
+  --color-success:var(--palette-success);
+  --color-warning:var(--palette-warning);
+  --color-danger:var(--palette-danger);
+  --color-info:var(--palette-info);
+  --cds-background:var(--color-background);
+  --cds-layer-01:var(--color-background-subtle);
+  --cds-layer-hover:var(--color-surface-hover);
+  --cds-text-primary:var(--color-text-primary);
+  --cds-text-secondary:var(--color-text-secondary);
+  --cds-border-subtle:var(--color-border);
+  --cds-link-primary:var(--color-accent-foreground);
+  --cds-link-hover:var(--color-text-primary);
+  --cds-focus:var(--color-focus-ring);
+  --cds-selected:var(--color-surface-active);
+  --cds-header:var(--color-background);
+  --cds-header-text:var(--color-text-primary);
+  --cds-header-muted:var(--color-text-secondary);
+  --cds-header-hover:var(--color-surface-hover);
+  --cds-header-active:var(--color-surface-active);
+  --cds-support-error:var(--color-danger);
+  --font-mono:"Geist Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --radius-control:8px;
+  --radius-card:12px;
+  --radius-modal:16px;
+  --radius-pill:99px;
+  --shadow-floating:0 12px 36px rgb(28 25 23 / .16);
+  --color-overlay:rgb(28 25 23 / .45);
+  --space-xxs:4px;
+  --space-xs:8px;
+  --space-sm:12px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:32px;
+  --space-xxl:64px;
+  --space-section:120px;
+  color-scheme:light;
 }
-/*
- * Override shared semantic roles rather than per-component colors; color-scheme also
- * informs native controls.
- * 覆盖共享语义角色而非逐组件配色；color-scheme 同时告知原生控件配色。
- */
 :root[data-theme=dark]{
-  --cds-background:#161616;
-  --cds-layer-01:#262626;
-  --cds-layer-hover:#393939;
-  --cds-text-primary:#f4f4f4;
-  --cds-text-secondary:#c6c6c6;
-  --cds-border-subtle:#525252;
-  --cds-link-primary:#78a9ff;
-  --cds-link-hover:#a6c8ff;
-  --cds-focus:#78a9ff;
-  --cds-selected:#002d9c;
-  color-scheme:dark
+  --palette-primary:#e7e5e4;
+  --palette-on-primary:#1c1917;
+  --palette-accent:#fe551b;
+  --palette-accent-tint:#30221c;
+  --palette-accent-wash:#251e1a;
+  --palette-accent-line:#633a2b;
+  --palette-promo-tint:#302520;
+  --palette-canvas:#141311;
+  --palette-canvas-soft:#1a1917;
+  --palette-surface-muted:#252320;
+  --palette-surface-nav-pill:#292724;
+  --palette-surface-chip:#2c2926;
+  --palette-ink:#e7e5e4;
+  --palette-ink-muted:#b8b3ad;
+  --palette-ink-subtle:#a39d96;
+  --palette-hairline:#2a2825;
+  --palette-hairline-strong:#44403c;
+  --palette-input-border:#3d3935;
+  --palette-accent-foreground:#ff986f;
+  --palette-success:#86c99c;
+  --palette-warning:#e4bc70;
+  --palette-danger:#ff949b;
+  --palette-info:#9cbee7;
+  --shadow-floating:0 12px 36px rgb(0 0 0 / .35);
+  --color-overlay:rgb(20 19 17 / .65);
+  color-scheme:dark;
 }
 *{
   box-sizing:border-box
@@ -86,7 +155,7 @@ button,a,select{
   -webkit-tap-highlight-color:transparent
 }
 button,select{
-  border-radius:0
+  border-radius:var(--radius-control)
 }
 a{
   color:var(--cds-link-primary);
@@ -109,8 +178,8 @@ strong{
   font-weight:600
 }
 ::selection{
-  background:var(--cds-link-primary);
-  color:var(--cds-background)
+  background:var(--color-accent-subtle);
+  color:var(--color-text-primary)
 }
 .page-grid{
   max-width:1584px;
@@ -139,3 +208,10 @@ strong{
     padding-inline:16px
   }
 }
+
+/* Shared control geometry; component selectors retain their functional sizing. */
+button { border-radius:var(--radius-pill); }
+input:not([type=checkbox]):not([type=radio]), textarea, select { border-radius:var(--radius-control); }
+h1,h2,h3,h4 { font-weight:500; letter-spacing:-.02em; }
+input::placeholder, textarea::placeholder { color:var(--color-text-tertiary); opacity:1; }
+:where(button,input,select,textarea):disabled { cursor:not-allowed; }

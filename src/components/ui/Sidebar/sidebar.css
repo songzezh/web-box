@@ -18,9 +18,9 @@
     height: calc(100dvh - var(--app-header-height));
     overflow: hidden;
     min-width: 0;
-    border-right: 1px solid var(--cds-border-subtle);
+
     background: var(--cds-layer-01)
-}
+ }
 
 .rl-navigation {
     display: flex;
@@ -330,7 +330,6 @@
     }
 }
 
-
 /* Tags disclosure uses theme tokens and no persisted expansion state.
  * 标签分组复用主题变量；展开可见性不影响筛选条件。 */
 .rl-sidebar-tags h3 {
@@ -479,11 +478,10 @@
     height: auto
 }
 
-
 .rl-sidebar {
     width: var(--sidebar-width);
     flex-shrink: 0;
-}
+ }
 
 .rl-navigation {
     font-size: 14px;
@@ -494,7 +492,7 @@
     font: inherit;
     cursor: pointer;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-control);
     color: var(--cds-text-primary);
 }
 
@@ -510,7 +508,7 @@
     min-height: 32px;
     padding: 4px 8px 4px 0;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-control);
     background: transparent;
     color: inherit;
     font-size: 14px;
@@ -555,7 +553,7 @@
 
 .rl-navigation .rl-resource-tree-row>button {
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-control);
 }
 
 .rl-navigation .rl-tag-option input {
@@ -605,10 +603,11 @@
 @media (max-width:767px) {
     .sidebar-layout>.rl-sidebar {
         display: none;
-    }
+     }
 }
 
 .rl-navigation .rl-tags-trigger {
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-control);
 }
+.rl-navigation a,.rl-resource-tree-row { border-radius:var(--radius-control); }

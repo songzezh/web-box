@@ -7,9 +7,7 @@
 /* From Uiverse.io by Uncannypotato69 */
 .wb-tool-card {
   --wb-circle-radius: 40px;
-  --wb-card-shadow-color: color-mix(in srgb, var(--cds-header) 6%, transparent);
-  --wb-card-shadow-hover-color: color-mix(in srgb, var(--cds-header) 9%, transparent);
-  --wb-card-accent: color-mix(in srgb, var(--cds-link-primary) 18%, var(--cds-layer-01));
+  --wb-card-accent: var(--color-surface-hover);
   position: relative;
   isolation: isolate;
   display: block;
@@ -17,28 +15,20 @@
   padding: 10px 12px;
   overflow: hidden;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   background: var(--cds-layer-01);
   color: var(--cds-text-primary);
   cursor: pointer;
-  /*
-   * Own outer shadow remains visible while overflow clips the expanding background.
-   *
-   * overflow 裁剪扩张背景，同时保留卡片自身外阴影。
-   */
-  box-shadow: -4px 5px 12px var(--wb-card-shadow-color);
+  /* The reveal is clipped to the flat card surface. */
+  box-shadow: none;
   transition: transform 300ms ease, box-shadow 300ms ease;
 }
 
-:root[data-theme="dark"] .wb-tool-card {
-  --wb-card-shadow-color: color-mix(in srgb, var(--cds-header) 24%, transparent);
-  --wb-card-shadow-hover-color: color-mix(in srgb, var(--cds-header) 32%, transparent);
-}
 
 @media (hover: hover) and (pointer: fine) {
   .wb-tool-card:hover {
     transform: translateY(-2px);
-    box-shadow: -6px 8px 18px var(--wb-card-shadow-hover-color);
+    box-shadow: none;
   }
 }
 
@@ -87,7 +77,7 @@
   width: 26px;
   height: 26px;
   flex-shrink: 0;
-  color: var(--cds-link-primary);
+  color: var(--color-text-secondary);
 }
 
 .wb-tool-card__title {

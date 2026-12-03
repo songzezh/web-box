@@ -19,7 +19,7 @@
     color: var(--cds-text-primary);
     background: var(--cds-layer-01);
     border: 0;
-    border-bottom: 1px solid var(--cds-border-subtle);
+
     padding: 10px 12px;
     min-height: 40px;
     max-width: 100%
@@ -55,8 +55,8 @@
 }
 
 .ip-page .ip-primary {
-    background: var(--cds-link-primary);
-    color: var(--cds-background)
+    background: var(--color-primary);
+    color: var(--color-on-primary)
 }
 
 .ip-page details {
@@ -348,8 +348,8 @@
 .ip-tabs-row {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--cds-border-subtle);
-}
+
+ }
 
 .ip-type-tabs {
     display: flex;
@@ -362,14 +362,15 @@
 .ip-type-tabs button {
     flex-shrink: 0;
     border: 0;
-    border-bottom: 2px solid transparent;
+
     background: transparent;
     padding: 10px 2px;
     color: var(--cds-text-secondary);
-}
+ }
 
 .ip-type-tabs button[aria-selected=true] {
-    border-bottom-color: var(--cds-link-primary);
+    background: var(--color-surface-active);
+    font-weight:500;
     color: var(--cds-text-primary);
 }
 
@@ -448,3 +449,7 @@
     font-weight: 600;
     box-shadow: inset 2px 0 var(--cds-link-primary);
 }
+.ip-page :is(input:not([type=checkbox]),select),.ip-editor :is(input:not([type=checkbox]),textarea,select) { border:1px solid var(--color-input-border); border-radius:var(--radius-control); }
+.ip-type-tabs button { padding-inline:12px; border-radius:var(--radius-control); }
+.ip-markdown :is(h1,h2,h3,h4,h5,h6) { border:0; font-weight:500; margin-block:24px 12px; }
+.ip-markdown hr { border:0; border-top:1px solid var(--color-border); margin-block:24px; }
