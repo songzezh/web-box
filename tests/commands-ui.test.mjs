@@ -275,9 +275,9 @@ test("existing theme control switches themes while command content stays mounted
     modal.querySelector(".modal-window-controls").getAttribute("aria-hidden"),
     "true",
   );
-  const beforeTheme = document.documentElement.dataset.theme;
+  const beforeTheme = localStorage.getItem("web-box-theme");
   await click(document.querySelector(".theme-toggle:not(.language-toggle)"));
-  assert.notEqual(document.documentElement.dataset.theme, beforeTheme);
+  assert.notEqual(localStorage.getItem("web-box-theme"), beforeTheme);
   assert.equal(document.querySelector("dialog.command-dialog"), modal);
   assert.equal(body.scrollTop, 25);
   assert.equal(modal.open, true);

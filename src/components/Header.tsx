@@ -1,7 +1,7 @@
 /**
- * @file Site header coordinates navigation, local theme and global language controls.
+ * @file Site header coordinates navigation, shared theme and global language controls.
  *
- * 全站页头协调导航、本地主题及全局语言控制。
+ * 全站页头协调导航、共享主题及全局语言控制。
  */
 import LanguageSwitcher from "./LanguageSwitcher";
 import "../i18n/index";
@@ -26,9 +26,23 @@ export default function Header() {
     "resources",
     "tools",
   ]);
-  const { theme, toggleTheme, followSystemTheme, followsSystem } = useTheme();
-  const themeAction =
-    theme === "light" ? t("common:darkTheme") : t("common:lightTheme");
+  const { preference, toggleTheme } = useTheme();
+  const themeLabels = {
+    light: t("common:themeLight"),
+    dark: t("common:themeDark"),
+    system: t("common:themeSystem"),
+  };
+  const nextPreference =
+    preference === "light"
+      ? "dark"
+      : preference === "dark"
+        ? "system"
+        : "light";
+  const themeAction = t("common:switchTheme", {
+    current: themeLabels[preference],
+    next: themeLabels[nextPreference],
+  });
+  const ThemeIcon = { light: Sun, dark: Moon, system: Monitor }[preference];
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -120,23 +134,8 @@ export default function Header() {
           title={themeAction}
           onClick={toggleTheme}
         >
-          {theme === "light" ? (
-            <Moon size={20} strokeWidth={1.5} aria-hidden="true" />
-          ) : (
-            <Sun size={20} strokeWidth={1.5} aria-hidden="true" />
-          )}
+          <ThemeIcon size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
-        {!followsSystem && (
-          <button
-            type="button"
-            className="theme-toggle"
-            aria-label={t("tools:keyboard.systemTheme")}
-            title={t("tools:keyboard.systemTheme")}
-            onClick={followSystemTheme}
-          >
-            <Monitor size={20} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-        )}
         <button
           ref={toggle}
           type="button"
