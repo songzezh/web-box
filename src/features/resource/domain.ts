@@ -320,12 +320,50 @@ export interface Filters {
    */
   sort?: string;
 }
+/** Count unique memberships once; ancestors and spaces share entities without double-counting.
+ * 一次统计资源归属；同一资源在祖先分类和空间内只计一次，不执行搜索或排序。
+ */
+export function countResourceMemberships(db: Library) {
+  const resources = new Set(db.resources.map((resource) => resource.id));
+  const categories = new Map(
+    db.categories.map((category) => [category.id, category]),
+  );
+  const categoryMembers = new Map(
+    db.categories.map((category) => [category.id, new Set<string>()]),
+  );
+  const spaceMembers = new Map(
+    db.spaces.map((space) => [space.id, new Set<string>()]),
+  );
+  const tags = new Map(db.tags.map((tag) => [tag.id, 0]));
+  for (const relation of db.categoryRelations) {
+    if (!resources.has(relation.resourceId)) continue;
+    let category = categories.get(relation.categoryId);
+    if (category) spaceMembers.get(category.spaceId)?.add(relation.resourceId);
+    while (category) {
+      categoryMembers.get(category.id)?.add(relation.resourceId);
+      category = category.parentId
+        ? categories.get(category.parentId)
+        : undefined;
+    }
+  }
+  for (const relation of db.tagRelations)
+    if (resources.has(relation.resourceId) && tags.has(relation.tagId))
+      tags.set(relation.tagId, tags.get(relation.tagId)! + 1);
+  return {
+    categories: new Map(
+      [...categoryMembers].map(([id, members]) => [id, members.size]),
+    ),
+    spaces: new Map(
+      [...spaceMembers].map(([id, members]) => [id, members.size]),
+    ),
+    tags,
+  };
+}
+
 /**
- * Intersect space/category-subtree/type/status/source/tag
- * scope, apply substring search, then independent attribute filters. Return a
- * newly sorted array without mutating the library.
- *
- * 先限定空间与分类子树，再搜索资源和关联名称，最后按独立属性取交集。返回新排序数组，不修改资源库。
+ * Intersect space/category-subtree/type/status/source/tag scope, apply substring search,
+ * then independent attribute filters. Return a newly sorted array without mutating the library.
+ * 先限定空间与分类子树，再搜索资源和关联名称，最后按独立属性取交集；返回新数组。
  */
 export function filterResources(db: Library, f: Filters): Resource[] {
   const cats = f.category ? descendants(db, f.category) : undefined;
@@ -368,10 +406,7 @@ export function filterResources(db: Library, f: Filters): Resource[] {
         .toLowerCase();
       if (!text.includes(f.q.toLowerCase().trim())) return false;
     }
-    if (
-      (f.type && r.type !== f.type) ||
-      (f.status && r.status !== f.status)
-    )
+    if ((f.type && r.type !== f.type) || (f.status && r.status !== f.status))
       return false;
     if (
       f.source &&

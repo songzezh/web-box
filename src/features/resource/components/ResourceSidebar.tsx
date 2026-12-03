@@ -4,7 +4,7 @@
  *
  * 渲染资源系统视图、本地化空间分类树和标签；展开偏好独立于导航持久化。
  */
-import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, type ReactNode } from "react";
 import {
   SidebarNavigation,
   SidebarHeader,
@@ -18,7 +18,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { FoldVertical, LocateFixed, Settings } from "lucide-react";
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, LocalizedText } from "../types";
-import { filterResources } from "../domain";
+import { countResourceMemberships } from "../domain";
 /**
  * Render links/counts from db and persistent expansion state. onNavigate optionally lets
  * the parent close the drawer; onManage opens the requested organization dialog. Counts
@@ -54,6 +54,7 @@ export function ResourceSidebar({
   onManage: (section: string) => void;
 }) {
   const { t, i18n } = useResourceTranslation();
+  const counts = useMemo(() => countResourceMemberships(db), [db]);
   const localExpansion = usePreference<string[]>(
     "web-box:resource-expanded",
     [],
@@ -181,7 +182,7 @@ export function ResourceSidebar({
             key={c.id}
             label={name(c.name)}
             to={"/resource/spaces/" + spaceId + "/" + encodeURIComponent(c.id)}
-            count={filterResources(db, { category: c.id }).length}
+            count={counts.categories.get(c.id) ?? 0}
             expanded={expanded.includes(c.id)}
             onToggle={() => toggle(c.id)}
             onNavigate={onNavigate}
@@ -237,7 +238,7 @@ export function ResourceSidebar({
                 key={s.id}
                 label={name(s.name)}
                 to={"/resource/spaces/" + s.id}
-                count={filterResources(db, { space: s.id }).length}
+                count={counts.spaces.get(s.id) ?? 0}
                 expanded={expanded.includes(s.id)}
                 onToggle={() => toggle(s.id)}
                 onNavigate={onNavigate}
@@ -264,8 +265,7 @@ export function ResourceSidebar({
               .slice()
               .sort(
                 (a, b) =>
-                  db.tagRelations.filter((r) => r.tagId === b.id).length -
-                  db.tagRelations.filter((r) => r.tagId === a.id).length,
+                  (counts.tags.get(b.id) ?? 0) - (counts.tags.get(a.id) ?? 0),
               )
               .map((tag) => (
                 <SidebarTagOption
@@ -273,7 +273,7 @@ export function ResourceSidebar({
                   label={tag.name}
                   checked={selectedTags.includes(tag.id)}
                   count={
-                    db.tagRelations.filter((r) => r.tagId === tag.id).length
+                    counts.tags.get(tag.id) ?? 0
                   }
                   onChange={(checked) =>
                     onTagsChange(

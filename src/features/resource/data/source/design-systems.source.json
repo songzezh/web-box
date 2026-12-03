@@ -1,0 +1,2678 @@
+{
+  "source": "Awesome Design Systems/README (1).md",
+  "sha256": "1dfca1549059ead1270f3801b1b290c9711c7668e091e6bae2b707a878941c48",
+  "rows": [
+    {
+      "row": 1,
+      "line": 22,
+      "name": "Aalto University",
+      "nameContext": "Aalto University",
+      "primaryUrl": "https://brand.aalto.fi/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 2,
+      "line": 23,
+      "name": "Adobe Spectrum",
+      "nameContext": "Adobe Spectrum",
+      "primaryUrl": "https://spectrum.adobe.com",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/adobe/react-spectrum"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 3,
+      "line": 24,
+      "name": "Adjust Atlas",
+      "nameContext": "Adjust Atlas",
+      "primaryUrl": "https://atlas.adeven.com",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 4,
+      "line": 25,
+      "name": "Alaska Airlines",
+      "nameContext": "Alaska Airlines",
+      "primaryUrl": "https://auro.alaskaair.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/AlaskaAirlines"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 5,
+      "line": 26,
+      "name": "Alibaba Ant Design",
+      "nameContext": "Alibaba Ant Design",
+      "primaryUrl": "https://ant.design",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/ant-design/ant-design/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 6,
+      "line": 27,
+      "name": "Amplify UI",
+      "nameContext": "Amplify UI",
+      "primaryUrl": "https://ui.docs.amplify.aws/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/aws-amplify/amplify-ui/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 7,
+      "line": 28,
+      "name": "Appear Here Styleguide",
+      "nameContext": "Appear Here Styleguide",
+      "primaryUrl": "https://bloom.appearhere.co.uk/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/appearhere/bloom"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 8,
+      "line": 29,
+      "name": "Apple Developer Design Guidelines",
+      "nameContext": "Apple Developer Design Guidelines",
+      "primaryUrl": "https://developer.apple.com/design/",
+      "components": "not-specified",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 9,
+      "line": 30,
+      "name": "Arena by Dravensoft",
+      "nameContext": "Arena by Dravensoft",
+      "primaryUrl": "https://arena.dravensoft.org",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/dravensoft-dev/arena"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 10,
+      "line": 31,
+      "name": "Artsy Palette",
+      "nameContext": "Artsy Palette",
+      "primaryUrl": "https://palette.artsy.net/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/artsy/palette"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 11,
+      "line": 32,
+      "name": "Astro UXDS",
+      "nameContext": "Astro UXDS",
+      "primaryUrl": "https://astrouxds.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/RocketCommunicationsInc/astro"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 12,
+      "line": 33,
+      "name": "AT UIKIT",
+      "nameContext": "AT UIKIT",
+      "primaryUrl": "https://at-ui.github.io/at-ui/#/en",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/at-ui/at-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 13,
+      "line": 34,
+      "name": "Atlassian Design System",
+      "nameContext": "Atlassian Design System",
+      "primaryUrl": "https://atlassian.design",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":space_invader:",
+          "url": "https://bitbucket.org/atlassian/atlassian-frontend-mirror/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":space_invader:"
+    },
+    {
+      "row": 14,
+      "line": 35,
+      "name": "Aurora (Government of Canada)",
+      "nameContext": "Aurora (Government of Canada)",
+      "primaryUrl": "https://design.gccollab.ca/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/gctools-outilsgc/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 15,
+      "line": 36,
+      "name": "AutoGuru Overdrive",
+      "nameContext": "AutoGuru Overdrive",
+      "primaryUrl": "http://overdrive.autoguru.io/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/autoguru-au/overdrive"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 16,
+      "line": 37,
+      "name": "AWS Cloudscape Design System",
+      "nameContext": "AWS Cloudscape Design System",
+      "primaryUrl": "https://cloudscape.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/cloudscape-design/components"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 17,
+      "line": 38,
+      "name": "Backpack (Skyscanner)",
+      "nameContext": "Backpack (Skyscanner)",
+      "primaryUrl": "https://skyscanner.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/skyscanner/backpack"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 18,
+      "line": 39,
+      "name": "Basis Design System",
+      "nameContext": "Basis Design System",
+      "primaryUrl": "https://basis.now.sh",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/moroshko/basis"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 19,
+      "line": 40,
+      "name": "BBC GEL (Global Experience Language)",
+      "nameContext": "BBC GEL (Global Experience Language)",
+      "primaryUrl": "https://www.bbc.co.uk/gel",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 20,
+      "line": 41,
+      "name": "Bento DS",
+      "nameContext": "Bento DS",
+      "primaryUrl": "https://bento-ds.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/buildo/bento-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 21,
+      "line": 42,
+      "name": "BLiP",
+      "nameContext": "BLiP",
+      "primaryUrl": "https://takenet.github.io/blip-ds/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/takenet/blip-ds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 22,
+      "line": 43,
+      "name": "Blueprint",
+      "nameContext": "Blueprint",
+      "primaryUrl": "https://blueprintjs.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/palantir/blueprint"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 23,
+      "line": 44,
+      "name": "Bold (Bridge Design System)",
+      "nameContext": "Bold (Bridge Design System)",
+      "primaryUrl": "https://bold.bridge.ufsc.tech/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/laboratoriobridge/bold"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 24,
+      "line": 45,
+      "name": "Bolt Design System",
+      "nameContext": "Bolt Design System",
+      "primaryUrl": "https://boltdesignsystem.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 25,
+      "line": 46,
+      "name": "Braid Design System",
+      "nameContext": "Braid Design System",
+      "primaryUrl": "https://seek-oss.github.io/braid-design-system/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/seek-oss/braid-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 26,
+      "line": 47,
+      "name": "British Gas Nucleus",
+      "nameContext": "British Gas Nucleus",
+      "primaryUrl": "https://britishgas.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 27,
+      "line": 48,
+      "name": "Buildit Gravity",
+      "nameContext": "Buildit Gravity",
+      "primaryUrl": "http://style.buildit.digital/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/buildit/gravity-ui-web"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 28,
+      "line": 49,
+      "name": "BuzzFeed Solid",
+      "nameContext": "BuzzFeed Solid",
+      "primaryUrl": "https://solid.buzzfeed.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/buzzfeed/solid"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 29,
+      "line": 50,
+      "name": "Buzzvil Design System",
+      "nameContext": "Buzzvil Design System",
+      "primaryUrl": "https://design.buzzvil.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 30,
+      "line": 51,
+      "name": "ByteDance Arco Design",
+      "nameContext": "ByteDance Arco Design",
+      "primaryUrl": "https://arco.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/arco-design/arco-design"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 31,
+      "line": 52,
+      "name": "CA Technologies Mineral UI",
+      "nameContext": "CA Technologies Mineral UI",
+      "primaryUrl": "https://mineral-ui.netlify.app/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mineral-ui/mineral-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 32,
+      "line": 53,
+      "name": "Cedar",
+      "nameContext": "Cedar",
+      "primaryUrl": "https://rei.github.io/rei-cedar-docs/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/rei/rei-cedar"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 33,
+      "line": 54,
+      "name": "Chakra UI",
+      "nameContext": "Chakra UI",
+      "primaryUrl": "https://chakra-ui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/chakra-ui/chakra-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 34,
+      "line": 55,
+      "name": "City of Boston Fleet",
+      "nameContext": "City of Boston Fleet",
+      "primaryUrl": "https://patterns.boston.gov/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/CityOfBoston/digital"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 35,
+      "line": 56,
+      "name": "Cloudflare Kumo",
+      "nameContext": "Cloudflare Kumo",
+      "primaryUrl": "https://kumo-ui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/cloudflare/kumo"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 36,
+      "line": 57,
+      "name": "Co-op Experience Library",
+      "nameContext": "Co-op Experience Library",
+      "primaryUrl": "https://www.coop.co.uk/experience-library/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 37,
+      "line": 58,
+      "name": "Coinbase Design System",
+      "nameContext": "Coinbase Design System",
+      "primaryUrl": "https://cds.coinbase.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/coinbase/cds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 38,
+      "line": 59,
+      "name": "Contentful Forma 36",
+      "nameContext": "Contentful Forma 36",
+      "primaryUrl": "https://f36.contentful.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/contentful/forma-36"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 39,
+      "line": 60,
+      "name": "daisyUI",
+      "nameContext": "daisyUI",
+      "primaryUrl": "https://daisyui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/saadeghi/daisyui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 40,
+      "line": 61,
+      "name": "Decentraland UI",
+      "nameContext": "Decentraland UI",
+      "primaryUrl": "https://ui.decentraland.org/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/decentraland/ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 41,
+      "line": 62,
+      "name": "DHIS2 UI",
+      "nameContext": "DHIS2 UI",
+      "primaryUrl": "https://developers.dhis2.org/design-system/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/dhis2/ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 42,
+      "line": 63,
+      "name": "Duet",
+      "nameContext": "Duet",
+      "primaryUrl": "https://www.duetds.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 43,
+      "line": 64,
+      "name": "eBay Skin",
+      "nameContext": "eBay Skin",
+      "primaryUrl": "https://opensource.ebay.com/evo-web/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/eBay/evo-web"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 44,
+      "line": 65,
+      "name": "Elastic UI Framework",
+      "nameContext": "Elastic UI Framework",
+      "primaryUrl": "https://elastic.github.io/eui/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/elastic/eui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 45,
+      "line": 66,
+      "name": "ENGIE Fluid Design System",
+      "nameContext": "ENGIE Fluid Design System",
+      "primaryUrl": "https://www.engie.design",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 46,
+      "line": 67,
+      "name": "Enel",
+      "nameContext": "Enel",
+      "primaryUrl": "https://dsyui.enelx.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 47,
+      "line": 68,
+      "name": "Estonia Country Design Guidelines",
+      "nameContext": "Estonia Country Design Guidelines",
+      "primaryUrl": "https://brand.estonia.ee",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 48,
+      "line": 69,
+      "name": "Evergreen",
+      "nameContext": "Evergreen",
+      "primaryUrl": "https://evergreen.surge.sh",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/segmentio/evergreen"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 49,
+      "line": 70,
+      "name": "Finland Toolbox",
+      "nameContext": "Finland Toolbox",
+      "primaryUrl": "https://toolbox.finland.fi/",
+      "components": "not-specified",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 50,
+      "line": 71,
+      "name": "Firefox Acorn Design System",
+      "nameContext": "Firefox Acorn Design System",
+      "primaryUrl": "https://acorn.firefox.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 51,
+      "line": 72,
+      "name": "Flowbite Design System",
+      "nameContext": "Flowbite Design System",
+      "primaryUrl": "https://www.figma.com/community/file/1179442320711977498",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/themesberg/flowbite"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 52,
+      "line": 73,
+      "name": "Fluent UI",
+      "nameContext": "Fluent UI",
+      "primaryUrl": "https://developer.microsoft.com/en-us/fluentui#/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/microsoft/fluentui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 53,
+      "line": 74,
+      "name": "Foundation",
+      "nameContext": "Foundation",
+      "primaryUrl": "https://get.foundation/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/foundation/foundation-sites"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 54,
+      "line": 75,
+      "name": "Foyer Design System",
+      "nameContext": "Foyer Design System",
+      "primaryUrl": "https://design.foyer.lu/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "restricted",
+      "sourceCell": ":closed_lock_with_key:"
+    },
+    {
+      "row": 55,
+      "line": 76,
+      "name": "French Government Design System",
+      "nameContext": "French Government Design System",
+      "primaryUrl": "https://www.systeme-de-design.gouv.fr/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/GouvernementFR/dsfr"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 56,
+      "line": 77,
+      "name": "FutureLearn Pattern Library",
+      "nameContext": "FutureLearn Pattern Library",
+      "primaryUrl": "https://www.futurelearn.com/pattern-library",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 57,
+      "line": 78,
+      "name": "GitHub Primer",
+      "nameContext": "GitHub Primer",
+      "primaryUrl": "https://primer.style/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/primer/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 58,
+      "line": 79,
+      "name": "GitLab Design System - Pajamas",
+      "nameContext": "GitLab Design System - Pajamas",
+      "primaryUrl": "https://design.gitlab.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":fox_face:",
+          "url": "https://gitlab.com/gitlab-org/design.gitlab.com"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":fox_face:"
+    },
+    {
+      "row": 59,
+      "line": 80,
+      "name": "GoodBarber Design System",
+      "nameContext": "GoodBarber Design System",
+      "primaryUrl": "https://www.goodbarber.com/uxdesign/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 60,
+      "line": 81,
+      "name": "Google Material Design",
+      "nameContext": "Google Material Design",
+      "primaryUrl": "https://material.io/guidelines/#introduction-goals",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/material-components/material-web"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 61,
+      "line": 82,
+      "name": "GOV.UK Design System",
+      "nameContext": "GOV.UK Design System",
+      "primaryUrl": "https://www.gov.uk/design-system",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/alphagov/govuk-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 62,
+      "line": 83,
+      "name": "Grafana UI",
+      "nameContext": "Grafana UI",
+      "primaryUrl": "https://developers.grafana.com/ui/latest/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/grafana/grafana/tree/main/packages/grafana-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 63,
+      "line": 84,
+      "name": "Gympass Yoga",
+      "nameContext": "Gympass Yoga",
+      "primaryUrl": "https://gympass.github.io/yoga/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/gympass/yoga"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 64,
+      "line": 85,
+      "name": "HashiCorp Helios",
+      "nameContext": "HashiCorp Helios",
+      "primaryUrl": "https://helios.hashicorp.design",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/hashicorp/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 65,
+      "line": 86,
+      "name": "haus",
+      "nameContext": "haus",
+      "primaryUrl": "https://haus.hipuku.dev",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/hipuku/haus"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 66,
+      "line": 87,
+      "name": "Heroku Purple3",
+      "nameContext": "Heroku Purple3",
+      "primaryUrl": "https://design.herokai.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 67,
+      "line": 88,
+      "name": "HeroUI",
+      "nameContext": "HeroUI",
+      "primaryUrl": "https://heroui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/heroui-inc/heroui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 68,
+      "line": 89,
+      "name": "Hewlett Packard grommet",
+      "nameContext": "Hewlett Packard grommet",
+      "primaryUrl": "https://grommet.github.io",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/grommet/grommet"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 69,
+      "line": 90,
+      "name": "IBM Carbon",
+      "nameContext": "IBM Carbon",
+      "primaryUrl": "https://www.carbondesignsystem.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/ibm/carbon-components"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 70,
+      "line": 91,
+      "name": "IBM Design Language",
+      "nameContext": "IBM Design Language",
+      "primaryUrl": "https://www.ibm.com/design/language/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 71,
+      "line": 92,
+      "name": "IBM Northstar",
+      "nameContext": "IBM Northstar",
+      "primaryUrl": "https://www.ibm.com/standards/web/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 72,
+      "line": 93,
+      "name": "Intuit Harmony",
+      "nameContext": "Intuit Harmony",
+      "primaryUrl": "https://designsystem.quickbooks.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 73,
+      "line": 94,
+      "name": "Italia Design System",
+      "nameContext": "Italia Design System",
+      "primaryUrl": "https://designers.italia.it/design-system/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/italia"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 74,
+      "line": 95,
+      "name": "JB Design System",
+      "nameContext": "JB Design System",
+      "primaryUrl": "https://javadbat.github.io/design-system",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://javadbat.github.io/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 75,
+      "line": 96,
+      "name": "JetBrains Ring UI",
+      "nameContext": "JetBrains Ring UI",
+      "primaryUrl": "https://jetbrains.github.io/ring-ui",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/JetBrains/ring-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 76,
+      "line": 97,
+      "name": "Jobber",
+      "nameContext": "Jobber (🔱 Atlantis)",
+      "primaryUrl": "https://atlantis.getjobber.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 77,
+      "line": 98,
+      "name": "Just Eat Takeaway.com PIE Design System",
+      "nameContext": "Just Eat Takeaway.com PIE Design System",
+      "primaryUrl": "https://pie.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/justeattakeaway/pie"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 78,
+      "line": 99,
+      "name": "Kaizen",
+      "nameContext": "Kaizen",
+      "primaryUrl": "https://cultureamp.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/cultureamp/kaizen-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 79,
+      "line": 100,
+      "name": "KoliBri",
+      "nameContext": "KoliBri (Public-UI)",
+      "primaryUrl": "https://public-ui.github.io/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/public-ui/kolibri/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 80,
+      "line": 101,
+      "name": "Kolibri Design System",
+      "nameContext": "Kolibri Design System",
+      "primaryUrl": "https://design-system.learningequality.org/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/learningequality/kolibri-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 81,
+      "line": 102,
+      "name": "Kontur",
+      "nameContext": "Kontur",
+      "primaryUrl": "https://guides.kontur.ru/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/skbkontur/retail-ui/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 82,
+      "line": 103,
+      "name": "Korea Design System",
+      "nameContext": "Korea Design System",
+      "primaryUrl": "https://www.krds.go.kr",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/KRDS-uiux/krds-uiux"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 83,
+      "line": 104,
+      "name": "Mail.ru Group Paradigm",
+      "nameContext": "Mail.ru Group Paradigm",
+      "primaryUrl": "https://design.mail.ru/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 84,
+      "line": 105,
+      "name": "Mailchimp Content Styleguide",
+      "nameContext": "Mailchimp Content Styleguide",
+      "primaryUrl": "https://styleguide.mailchimp.com/",
+      "components": "not-specified",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 85,
+      "line": 106,
+      "name": "Mantine",
+      "nameContext": "Mantine",
+      "primaryUrl": "https://mantine.dev/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mantinedev/mantine"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 86,
+      "line": 107,
+      "name": "Marvel Styleguide",
+      "nameContext": "Marvel Styleguide",
+      "primaryUrl": "https://marvelapp.com/styleguide",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 87,
+      "line": 108,
+      "name": "Material Minimal",
+      "nameContext": "Material Minimal",
+      "primaryUrl": "https://material-minimal.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mdbootstrap/mdb-ui-kit"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 88,
+      "line": 109,
+      "name": "Materialize CSS",
+      "nameContext": "Materialize CSS",
+      "primaryUrl": "https://materializecss.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/Dogfalo/materialize"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 89,
+      "line": 110,
+      "name": "Mesh Design System",
+      "nameContext": "Mesh Design System",
+      "primaryUrl": "https://www.meshdesignsystem.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 90,
+      "line": 111,
+      "name": "Meta Astryx",
+      "nameContext": "Meta Astryx",
+      "primaryUrl": "https://astryx.atmeta.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/facebook/astryx"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 91,
+      "line": 112,
+      "name": "Microsoft Fluent",
+      "nameContext": "Microsoft Fluent",
+      "primaryUrl": "https://www.microsoft.com/design/fluent/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/microsoft/fluentui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 92,
+      "line": 113,
+      "name": "Mixpanel Design System",
+      "nameContext": "Mixpanel Design System",
+      "primaryUrl": "https://design.mixpanel.com",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 93,
+      "line": 114,
+      "name": "MongoDB Design System",
+      "nameContext": "MongoDB Design System",
+      "primaryUrl": "http://mongodb.design",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mongodb/leafygreen-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 94,
+      "line": 115,
+      "name": "Monzo Tone of Voice",
+      "nameContext": "Monzo Tone of Voice",
+      "primaryUrl": "https://monzo.com/tone-of-voice/",
+      "components": "not-specified",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 95,
+      "line": 116,
+      "name": "Morningstar Design System",
+      "nameContext": "Morningstar Design System",
+      "primaryUrl": "http://designsystem.morningstar.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 96,
+      "line": 117,
+      "name": "Mozilla Protocol",
+      "nameContext": "Mozilla Protocol",
+      "primaryUrl": "https://protocol.mozilla.org/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mozilla/protocol"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 97,
+      "line": 118,
+      "name": "MUI: Base UI",
+      "nameContext": "MUI: Base UI",
+      "primaryUrl": "https://base-ui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mui/base-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 98,
+      "line": 119,
+      "name": "MUI: Material UI",
+      "nameContext": "MUI: Material UI",
+      "primaryUrl": "https://mui.com/material-ui/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mui/material-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 99,
+      "line": 120,
+      "name": "NASA Web Design System",
+      "nameContext": "NASA Web Design System",
+      "primaryUrl": "https://nasa.github.io/nasawds-site/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/nasa/nasawds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 100,
+      "line": 121,
+      "name": "NationBuilder Radius",
+      "nameContext": "NationBuilder Radius",
+      "primaryUrl": "https://www.nationbuilder.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 101,
+      "line": 122,
+      "name": "NHS.UK Service Manual",
+      "nameContext": "NHS.UK Service Manual",
+      "primaryUrl": "https://service-manual.nhs.uk/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 102,
+      "line": 123,
+      "name": "Nordhealth",
+      "nameContext": "Nordhealth",
+      "primaryUrl": "https://nordhealth.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 103,
+      "line": 124,
+      "name": "New York State Design System",
+      "nameContext": "New York State Design System",
+      "primaryUrl": "https://designsystem.ny.gov/components/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/ITS-HCD/nysds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 104,
+      "line": 125,
+      "name": "Nordnet",
+      "nameContext": "Nordnet",
+      "primaryUrl": "https://brand.nordnet.se/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 105,
+      "line": 126,
+      "name": "NVIDIA Elements Design System",
+      "nameContext": "NVIDIA Elements Design System",
+      "primaryUrl": "https://nvidia.github.io/elements/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/NVIDIA/elements"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 106,
+      "line": 127,
+      "name": "Okta Odyssey Design System",
+      "nameContext": "Okta Odyssey Design System",
+      "primaryUrl": "https://odyssey-storybook.okta.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/okta/odyssey"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 107,
+      "line": 128,
+      "name": "Ontario Design System",
+      "nameContext": "Ontario Design System",
+      "primaryUrl": "https://designsystem.ontario.ca/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":globe_with_meridians:",
+          "url": "https://designsystem.ontario.ca/docs/documentation/release-notes.html#latest"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":globe_with_meridians:"
+    },
+    {
+      "row": 108,
+      "line": 129,
+      "name": "Oracle Redwood",
+      "nameContext": "Oracle Redwood",
+      "primaryUrl": "https://redwood.oracle.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 109,
+      "line": 130,
+      "name": "Persona Design System",
+      "nameContext": "Persona Design System",
+      "primaryUrl": "https://privy-open-source.github.io/design-system/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/privy-open-source/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 110,
+      "line": 131,
+      "name": "Pharos: JSTOR's Design System",
+      "nameContext": "Pharos: JSTOR's Design System",
+      "primaryUrl": "https://pharos.jstor.org",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/ithaka/pharos"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 111,
+      "line": 132,
+      "name": "Pinterest Gestalt",
+      "nameContext": "Pinterest Gestalt",
+      "primaryUrl": "https://pinterest.github.io/gestalt/#/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/pinterest/gestalt"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 112,
+      "line": 133,
+      "name": "Pivotal",
+      "nameContext": "Pivotal",
+      "primaryUrl": "https://pivotal-cf.github.io/pivotal-ui/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/pivotal-cf/pivotal-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 113,
+      "line": 134,
+      "name": "Pluralsight Design System",
+      "nameContext": "Pluralsight Design System",
+      "primaryUrl": "https://design-system.pluralsight.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 114,
+      "line": 135,
+      "name": "Porsche Design System",
+      "nameContext": "Porsche Design System",
+      "primaryUrl": "https://designsystem.porsche.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/porsche-design-system/porsche-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 115,
+      "line": 136,
+      "name": "Priceline Design System",
+      "nameContext": "Priceline Design System",
+      "primaryUrl": "https://priceline.github.io/design-system/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/priceline/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 116,
+      "line": 137,
+      "name": "Pusher Chameleon",
+      "nameContext": "Pusher Chameleon",
+      "primaryUrl": "https://pusher.github.io/chameleon/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/pusher/chameleon"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 117,
+      "line": 138,
+      "name": "Radix",
+      "nameContext": "Radix",
+      "primaryUrl": "https://www.radix-ui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/radix-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 118,
+      "line": 139,
+      "name": "Rambler",
+      "nameContext": "Rambler",
+      "primaryUrl": "https://rambler-digital-solutions.github.io/rambler-ui/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/rambler-digital-solutions/rambler-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 119,
+      "line": 140,
+      "name": "Red Hat PatternFly",
+      "nameContext": "Red Hat PatternFly",
+      "primaryUrl": "https://www.patternfly.org/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/patternfly/patternfly-react"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 120,
+      "line": 141,
+      "name": "Reshaped",
+      "nameContext": "Reshaped",
+      "primaryUrl": "https://reshaped.so",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 121,
+      "line": 142,
+      "name": "Salesforce Lightning Design System",
+      "nameContext": "Salesforce Lightning Design System",
+      "primaryUrl": "https://www.lightningdesignsystem.com",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 122,
+      "line": 143,
+      "name": "Sage by Kajabi",
+      "nameContext": "Sage by Kajabi",
+      "primaryUrl": "https://sage.kajabi.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/Kajabi/sage-lib"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 123,
+      "line": 144,
+      "name": "SAP Fiori",
+      "nameContext": "SAP Fiori",
+      "primaryUrl": "https://experience.sap.com/fiori-design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 124,
+      "line": 145,
+      "name": "SAP Fundamental",
+      "nameContext": "SAP Fundamental",
+      "primaryUrl": "https://github.com/SAP/fundamental",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/SAP/fundamental"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 125,
+      "line": 146,
+      "name": "SAP OpenUI",
+      "nameContext": "SAP OpenUI",
+      "primaryUrl": "https://github.com/SAP/openui5",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/SAP/openui5"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 126,
+      "line": 147,
+      "name": "SAP UI5 Web Components",
+      "nameContext": "SAP UI5 Web Components",
+      "primaryUrl": "https://ui5.github.io/webcomponents/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/SAP/ui5-webcomponents"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 127,
+      "line": 148,
+      "name": "Scania Digital Design System",
+      "nameContext": "Scania Digital Design System",
+      "primaryUrl": "https://tegel.scania.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/scania-digital-design-system/tegel"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 128,
+      "line": 149,
+      "name": "Seeds",
+      "nameContext": "Seeds",
+      "primaryUrl": "https://sproutsocial.com/seeds",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 129,
+      "line": 150,
+      "name": "Semi Design",
+      "nameContext": "Semi Design",
+      "primaryUrl": "https://semi.design/en-US",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/DouyinFE/semi-design"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 130,
+      "line": 151,
+      "name": "Semrush Intergalactic Design System",
+      "nameContext": "Semrush Intergalactic Design System",
+      "primaryUrl": "https://i.semrush.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/semrush/intergalactic"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 131,
+      "line": 152,
+      "name": "Shoelace",
+      "nameContext": "Shoelace",
+      "primaryUrl": "https://shoelace.style",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/shoelace-style/shoelace"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 132,
+      "line": 153,
+      "name": "Shopify Polaris",
+      "nameContext": "Shopify Polaris",
+      "primaryUrl": "https://polaris.shopify.com",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 133,
+      "line": 154,
+      "name": "Shadcn/ui",
+      "nameContext": "Shadcn/ui",
+      "primaryUrl": "https://ui.shadcn.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/shadcn-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 134,
+      "line": 155,
+      "name": "Siemens iX",
+      "nameContext": "Siemens iX",
+      "primaryUrl": "https://ix.siemens.io/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/siemens/ix"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 135,
+      "line": 156,
+      "name": "Singapore Government Design System",
+      "nameContext": "Singapore Government Design System",
+      "primaryUrl": "https://www.designsystem.tech.gov.sg/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/govtechsg/sgds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 136,
+      "line": 157,
+      "name": "Stacks – Stack Overflow",
+      "nameContext": "Stacks – Stack Overflow",
+      "primaryUrl": "https://stackoverflow.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/StackExchange/Stacks"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 137,
+      "line": 158,
+      "name": "Strapi Design System",
+      "nameContext": "Strapi Design System",
+      "primaryUrl": "https://design-system.strapi.io/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/strapi/design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 138,
+      "line": 159,
+      "name": "Teambition Clarity Design",
+      "nameContext": "Teambition Clarity Design",
+      "primaryUrl": "https://design.teambition.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 139,
+      "line": 160,
+      "name": "Telefónica Mística",
+      "nameContext": "Telefónica Mística",
+      "primaryUrl": "https://brandfactory.telefonica.com/mistica",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/Telefonica/mistica"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 140,
+      "line": 161,
+      "name": "Tencent TDesign",
+      "nameContext": "Tencent TDesign",
+      "primaryUrl": "https://tdesign.tencent.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/Tencent/tdesign-react"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 141,
+      "line": 162,
+      "name": "Twilio Paste",
+      "nameContext": "Twilio Paste",
+      "primaryUrl": "https://paste.twilio.design/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/twilio-labs/paste"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 142,
+      "line": 163,
+      "name": "Uber's Base Web",
+      "nameContext": "Uber's Base Web",
+      "primaryUrl": "https://baseweb.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/uber-web/baseui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 143,
+      "line": 164,
+      "name": "Ubuntu Vanilla framework",
+      "nameContext": "Ubuntu Vanilla framework",
+      "primaryUrl": "https://vanillaframework.io/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/canonical-web-and-design/vanilla-framework"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 144,
+      "line": 165,
+      "name": "Uiverse",
+      "nameContext": "Uiverse",
+      "primaryUrl": "https://uiverse.io",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/uiverse-io/galaxy"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 145,
+      "line": 166,
+      "name": "Untitled UI",
+      "nameContext": "Untitled UI",
+      "primaryUrl": "https://www.untitledui.com/react/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/untitleduico/react/"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 146,
+      "line": 167,
+      "name": "usva.",
+      "nameContext": "usva.",
+      "primaryUrl": "https://usva.build",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/matt-pasek/usva"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 147,
+      "line": 168,
+      "name": "U.S. Web Design Standards",
+      "nameContext": "U.S. Web Design Standards",
+      "primaryUrl": "https://designsystem.digital.gov/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/uswds/uswds"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 148,
+      "line": 169,
+      "name": "U.S. CMS.gov Design System",
+      "nameContext": "U.S. CMS.gov Design System",
+      "primaryUrl": "https://design.cms.gov/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 149,
+      "line": 170,
+      "name": "Vibe",
+      "nameContext": "Vibe",
+      "primaryUrl": "https://style.monday.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/mondaycom/vibe"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 150,
+      "line": 171,
+      "name": "VMware Clarity Design System",
+      "nameContext": "VMware Clarity Design System",
+      "primaryUrl": "https://clarity.design/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/vmware-clarity/ng-clarity"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 151,
+      "line": 172,
+      "name": "VTEX Styleguide",
+      "nameContext": "VTEX Styleguide",
+      "primaryUrl": "https://styleguide.vtex.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "supported",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/vtex/styleguide"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 152,
+      "line": 173,
+      "name": "Vue Design System",
+      "nameContext": "Vue Design System",
+      "primaryUrl": "https://vueds.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/viljamis/vue-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 153,
+      "line": 174,
+      "name": "Ray by WeWork",
+      "nameContext": "Ray by WeWork",
+      "primaryUrl": "https://ray.wework.com",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/wework/ray"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 154,
+      "line": 175,
+      "name": "Welcome UI",
+      "nameContext": "Welcome UI",
+      "primaryUrl": "http://www.welcome-ui.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/WTTJ/welcome-ui"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 155,
+      "line": 176,
+      "name": "West Midlands Network Design System",
+      "nameContext": "West Midlands Network Design System",
+      "primaryUrl": "https://designsystem.wmnetwork.co.uk/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/wmcadigital/wmn-design-system"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 156,
+      "line": 177,
+      "name": "Wix Style React",
+      "nameContext": "Wix Style React",
+      "primaryUrl": "https://www.wix-style-react.com/storybook/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 157,
+      "line": 178,
+      "name": "Vercel",
+      "nameContext": "Vercel",
+      "primaryUrl": "https://vercel.com/geist",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 158,
+      "line": 179,
+      "name": "Workday Canvas",
+      "nameContext": "Workday Canvas",
+      "primaryUrl": "https://design.workday.com/",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/Workday/canvas-kit"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    },
+    {
+      "row": 159,
+      "line": 180,
+      "name": "Yelp Styleguide",
+      "nameContext": "Yelp Styleguide",
+      "primaryUrl": "https://www.yelp.com/styleguide",
+      "components": "supported",
+      "voiceAndTone": "supported",
+      "designerResources": "not-specified",
+      "relatedLinks": [],
+      "sourceAccess": "not-specified",
+      "sourceCell": ""
+    },
+    {
+      "row": 160,
+      "line": 181,
+      "name": "Zendesk Garden",
+      "nameContext": "Zendesk Garden",
+      "primaryUrl": "https://garden.zendesk.com/",
+      "components": "supported",
+      "voiceAndTone": "not-specified",
+      "designerResources": "not-specified",
+      "relatedLinks": [
+        {
+          "label": ":octocat:",
+          "url": "https://github.com/zendeskgarden"
+        }
+      ],
+      "sourceAccess": "linked",
+      "sourceCell": ":octocat:"
+    }
+  ],
+  "excluded": [
+    {
+      "url": "/cover.png",
+      "label": "cover",
+      "reason": "Cover or badge image"
+    },
+    {
+      "url": "https://img.shields.io/badge/Contributions-welcome-blue.svg",
+      "label": "Contributions Welcome",
+      "reason": "Cover or badge image"
+    },
+    {
+      "label": "pull request",
+      "url": "https://github.com/alexpate/awesome-design-systems/pulls",
+      "reason": "README contribution/navigation link"
+    }
+  ]
+}

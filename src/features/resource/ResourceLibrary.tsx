@@ -36,7 +36,7 @@ import {
   commitLibrary,
   useLibrary,
   updateLibrary,
-  upgradeSoftwareResources,
+  upgradeResourceLibrary,
 } from "./repository";
 import { ensureTag, filterResources, now, removeResources } from "./domain";
 import type { Filters } from "./domain";
@@ -91,7 +91,7 @@ export default function ResourceLibrary({
   const [deleting, setDeleting] = useState<string[]>();
   const [message, setMessage] = useState("");
   useEffect(() => {
-    void upgradeSoftwareResources().catch((error) => setMessage(String(error)));
+    void upgradeResourceLibrary().catch((error) => setMessage(String(error)));
   }, []);
   const [bulkTag, setBulkTag] = useState("");
   const [bulkCollection, setBulkCollection] = useState("");

@@ -1,0 +1,3909 @@
+{
+  "preserveProtocol": true,
+  "categoryPaths": [
+    {
+      "id": "ext-design",
+      "spaceId": "general",
+      "path": [
+        "Design & Images"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Productivity%22%2C%22Writing%20%26%20Documents%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Productivity",
+        "Writing & Documents"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Aalto University",
+      "url": "https://brand.aalto.fi/",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Aalto University",
+      "originalUrl": "https://brand.aalto.fi/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://brand.aalto.fi/"
+      ]
+    },
+    {
+      "title": "Adobe Spectrum",
+      "url": "https://spectrum.adobe.com",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/adobe/react-spectrum.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Adobe Spectrum",
+      "originalUrl": "https://spectrum.adobe.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://spectrum.adobe.com",
+        "https://github.com/adobe/react-spectrum"
+      ]
+    },
+    {
+      "title": "Adjust Atlas",
+      "url": "https://atlas.adeven.com",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Adjust Atlas",
+      "originalUrl": "https://atlas.adeven.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://atlas.adeven.com"
+      ]
+    },
+    {
+      "title": "Alaska Airlines Auro Design System",
+      "url": "https://auro.alaskaair.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated organization: https://github.com/AlaskaAirlines.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Alaska Airlines",
+      "originalUrl": "https://auro.alaskaair.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://auro.alaskaair.com/"
+      ]
+    },
+    {
+      "title": "Ant Design",
+      "url": "https://ant.design",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/ant-design/ant-design/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources",
+        "Frontend"
+      ],
+      "originalTitle": "Alibaba Ant Design",
+      "originalUrl": "https://ant.design",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ant.design",
+        "https://github.com/ant-design/ant-design/"
+      ]
+    },
+    {
+      "title": "Amplify UI",
+      "url": "https://ui.docs.amplify.aws/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/aws-amplify/amplify-ui/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Amplify UI",
+      "originalUrl": "https://ui.docs.amplify.aws/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ui.docs.amplify.aws/",
+        "https://github.com/aws-amplify/amplify-ui/"
+      ]
+    },
+    {
+      "title": "Appear Here Styleguide",
+      "url": "https://bloom.appearhere.co.uk/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/appearhere/bloom.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Appear Here Styleguide",
+      "originalUrl": "https://bloom.appearhere.co.uk/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://bloom.appearhere.co.uk/",
+        "https://github.com/appearhere/bloom"
+      ]
+    },
+    {
+      "title": "Apple Developer Design Guidelines",
+      "url": "https://developer.apple.com/design/",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: not specified; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Designer Resources"
+      ],
+      "originalTitle": "Apple Developer Design Guidelines",
+      "originalUrl": "https://developer.apple.com/design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://developer.apple.com/design/"
+      ]
+    },
+    {
+      "title": "Arena by Dravensoft",
+      "url": "https://arena.dravensoft.org",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/dravensoft-dev/arena.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Arena by Dravensoft",
+      "originalUrl": "https://arena.dravensoft.org",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://arena.dravensoft.org",
+        "https://github.com/dravensoft-dev/arena"
+      ]
+    },
+    {
+      "title": "Artsy Palette",
+      "url": "https://palette.artsy.net/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/artsy/palette.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Artsy Palette",
+      "originalUrl": "https://palette.artsy.net/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://palette.artsy.net/",
+        "https://github.com/artsy/palette"
+      ]
+    },
+    {
+      "title": "Astro UXDS",
+      "url": "https://astrouxds.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/RocketCommunicationsInc/astro.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Astro UXDS",
+      "originalUrl": "https://astrouxds.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://astrouxds.com/",
+        "https://github.com/RocketCommunicationsInc/astro"
+      ]
+    },
+    {
+      "title": "AT UIKIT",
+      "url": "https://at-ui.github.io/at-ui/#/en",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/at-ui/at-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "AT UIKIT",
+      "originalUrl": "https://at-ui.github.io/at-ui/#/en",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://at-ui.github.io/at-ui/#/en",
+        "https://github.com/at-ui/at-ui"
+      ]
+    },
+    {
+      "title": "Atlassian Design System",
+      "url": "https://atlassian.design",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://bitbucket.org/atlassian/atlassian-frontend-mirror/.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Atlassian Design System",
+      "originalUrl": "https://atlassian.design",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://atlassian.design"
+      ]
+    },
+    {
+      "title": "Aurora (Government of Canada)",
+      "url": "https://design.gccollab.ca/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/gctools-outilsgc/aurora-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Aurora (Government of Canada)",
+      "originalUrl": "https://design.gccollab.ca/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.gccollab.ca/",
+        "https://github.com/gctools-outilsgc/design-system",
+        "https://github.com/gctools-outilsgc/aurora-design-system"
+      ]
+    },
+    {
+      "title": "AutoGuru Overdrive",
+      "url": "http://overdrive.autoguru.io/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/autoguru-au/overdrive.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "AutoGuru Overdrive",
+      "originalUrl": "http://overdrive.autoguru.io/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "http://overdrive.autoguru.io/",
+        "https://github.com/autoguru-au/overdrive"
+      ]
+    },
+    {
+      "title": "AWS Cloudscape Design System",
+      "url": "https://cloudscape.design/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/cloudscape-design/components.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "AWS Cloudscape Design System",
+      "originalUrl": "https://cloudscape.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://cloudscape.design/",
+        "https://github.com/cloudscape-design/components"
+      ]
+    },
+    {
+      "title": "Backpack (Skyscanner)",
+      "url": "https://www.skyscanner.design/latest",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/skyscanner/backpack (repository archived).",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Backpack (Skyscanner)",
+      "originalUrl": "https://skyscanner.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://skyscanner.design/",
+        "https://github.com/skyscanner/backpack"
+      ]
+    },
+    {
+      "title": "Basis Design System",
+      "url": "https://basis.now.sh",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/LatitudeFinancialOSS/basis.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Basis Design System",
+      "originalUrl": "https://basis.now.sh",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://basis.now.sh",
+        "https://github.com/moroshko/basis",
+        "https://github.com/LatitudeFinancialOSS/basis"
+      ]
+    },
+    {
+      "title": "BBC GEL (Global Experience Language)",
+      "url": "https://www.bbc.co.uk/gel",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "BBC GEL (Global Experience Language)",
+      "originalUrl": "https://www.bbc.co.uk/gel",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.bbc.co.uk/gel"
+      ]
+    },
+    {
+      "title": "Bento DS",
+      "url": "https://bento-ds.com",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/buildo/bento-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Bento DS",
+      "originalUrl": "https://bento-ds.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://bento-ds.com",
+        "https://github.com/buildo/bento-design-system"
+      ]
+    },
+    {
+      "title": "BLiP",
+      "url": "https://takenet.github.io/blip-ds/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/takenet/blip-ds.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "BLiP",
+      "originalUrl": "https://takenet.github.io/blip-ds/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://takenet.github.io/blip-ds/",
+        "https://github.com/takenet/blip-ds"
+      ]
+    },
+    {
+      "title": "Blueprint",
+      "url": "https://blueprintjs.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/palantir/blueprint.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Blueprint",
+      "originalUrl": "https://blueprintjs.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://blueprintjs.com/",
+        "https://github.com/palantir/blueprint"
+      ]
+    },
+    {
+      "title": "Bold (Bridge Design System)",
+      "url": "https://bold.bridge.ufsc.tech/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/laboratoriobridge/bold.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Bold (Bridge Design System)",
+      "originalUrl": "https://bold.bridge.ufsc.tech/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://bold.bridge.ufsc.tech/",
+        "https://github.com/laboratoriobridge/bold"
+      ]
+    },
+    {
+      "title": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Bolt Design System",
+      "originalUrl": "https://boltdesignsystem.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://boltdesignsystem.com/"
+      ]
+    },
+    {
+      "title": "Braid Design System",
+      "url": "https://seek-oss.github.io/braid-design-system/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/seek-oss/braid-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Braid Design System",
+      "originalUrl": "https://seek-oss.github.io/braid-design-system/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://seek-oss.github.io/braid-design-system/",
+        "https://github.com/seek-oss/braid-design-system"
+      ]
+    },
+    {
+      "title": "British Gas Nucleus",
+      "url": "https://britishgas.design/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "British Gas Nucleus",
+      "originalUrl": "https://britishgas.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://britishgas.design/"
+      ]
+    },
+    {
+      "title": "Buildit Gravity",
+      "url": "http://style.buildit.digital/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/buildit/gravity-ui-web.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Buildit Gravity",
+      "originalUrl": "http://style.buildit.digital/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "http://style.buildit.digital/",
+        "https://github.com/buildit/gravity-ui-web"
+      ]
+    },
+    {
+      "title": "BuzzFeed Solid",
+      "url": "https://www.buzzfeed.com/static-assets/solid-docs/index.html",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/buzzfeed/solid.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "BuzzFeed Solid",
+      "originalUrl": "https://solid.buzzfeed.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://solid.buzzfeed.com/",
+        "https://github.com/buzzfeed/solid"
+      ]
+    },
+    {
+      "title": "Buzzvil Design — Workflow and Playbook",
+      "url": "https://design.buzzvil.com/",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nThe current site presents the Buzzvil design workflow and playbook; README capability markers describe the source snapshot.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Buzzvil Design System",
+      "originalUrl": "https://design.buzzvil.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.buzzvil.com/"
+      ]
+    },
+    {
+      "title": "Arco Design",
+      "url": "https://arco.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/arco-design/arco-design.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "ByteDance Arco Design",
+      "originalUrl": "https://arco.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://arco.design/",
+        "https://github.com/arco-design/arco-design"
+      ]
+    },
+    {
+      "title": "CA Technologies Mineral UI",
+      "url": "https://mineral-ui.netlify.app/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/mineral-ui/mineral-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "CA Technologies Mineral UI",
+      "originalUrl": "https://mineral-ui.netlify.app/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://mineral-ui.netlify.app/",
+        "https://github.com/mineral-ui/mineral-ui"
+      ]
+    },
+    {
+      "title": "REI Cedar Design System",
+      "url": "https://rei.github.io/rei-cedar-docs/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/rei/rei-cedar.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Cedar",
+      "originalUrl": "https://rei.github.io/rei-cedar-docs/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://rei.github.io/rei-cedar-docs/",
+        "https://github.com/rei/rei-cedar"
+      ]
+    },
+    {
+      "title": "Chakra UI",
+      "url": "https://chakra-ui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/chakra-ui/chakra-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Chakra UI",
+      "originalUrl": "https://chakra-ui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://chakra-ui.com/",
+        "https://github.com/chakra-ui/chakra-ui"
+      ]
+    },
+    {
+      "title": "City of Boston Fleet",
+      "url": "https://patterns.boston.gov/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/CityOfBoston/digital.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "City of Boston Fleet",
+      "originalUrl": "https://patterns.boston.gov/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://patterns.boston.gov/",
+        "https://github.com/CityOfBoston/digital"
+      ]
+    },
+    {
+      "title": "Cloudflare Kumo",
+      "url": "https://kumo-ui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/cloudflare/kumo.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Cloudflare Kumo",
+      "originalUrl": "https://kumo-ui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://kumo-ui.com/",
+        "https://github.com/cloudflare/kumo"
+      ]
+    },
+    {
+      "title": "Co-op Experience Library",
+      "url": "https://www.coop.co.uk/experience-library/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Co-op Experience Library",
+      "originalUrl": "https://www.coop.co.uk/experience-library/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.coop.co.uk/experience-library/"
+      ]
+    },
+    {
+      "title": "Coinbase Design System",
+      "url": "https://cds.coinbase.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/coinbase/cds.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Coinbase Design System",
+      "originalUrl": "https://cds.coinbase.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://cds.coinbase.com/",
+        "https://github.com/coinbase/cds"
+      ]
+    },
+    {
+      "title": "Contentful Forma 36",
+      "url": "https://f36.contentful.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/contentful/forma-36.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Contentful Forma 36",
+      "originalUrl": "https://f36.contentful.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://f36.contentful.com/",
+        "https://github.com/contentful/forma-36"
+      ]
+    },
+    {
+      "title": "daisyUI",
+      "url": "https://daisyui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/saadeghi/daisyui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "daisyUI",
+      "originalUrl": "https://daisyui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://daisyui.com/",
+        "https://github.com/saadeghi/daisyui"
+      ]
+    },
+    {
+      "title": "Decentraland UI",
+      "url": "https://ui.decentraland.org/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/decentraland/ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Decentraland UI",
+      "originalUrl": "https://ui.decentraland.org/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ui.decentraland.org/",
+        "https://github.com/decentraland/ui"
+      ]
+    },
+    {
+      "title": "DHIS2 UI",
+      "url": "https://developers.dhis2.org/design-system/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/dhis2/ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "DHIS2 UI",
+      "originalUrl": "https://developers.dhis2.org/design-system/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://developers.dhis2.org/design-system/",
+        "https://github.com/dhis2/ui"
+      ]
+    },
+    {
+      "title": "Duet Design System",
+      "url": "https://www.duetds.com",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Duet",
+      "originalUrl": "https://www.duetds.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.duetds.com"
+      ]
+    },
+    {
+      "title": "eBay Skin",
+      "url": "https://opensource.ebay.com/evo-web/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/eBay/evo-web.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "eBay Skin",
+      "originalUrl": "https://opensource.ebay.com/evo-web/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://opensource.ebay.com/evo-web/",
+        "https://github.com/eBay/evo-web"
+      ]
+    },
+    {
+      "title": "Elastic UI Framework",
+      "url": "https://eui.elastic.co/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/elastic/eui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Elastic UI Framework",
+      "originalUrl": "https://elastic.github.io/eui/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://elastic.github.io/eui/",
+        "https://github.com/elastic/eui"
+      ]
+    },
+    {
+      "title": "ENGIE Fluid Design System",
+      "url": "https://www.engie.design",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "ENGIE Fluid Design System",
+      "originalUrl": "https://www.engie.design",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.engie.design"
+      ]
+    },
+    {
+      "title": "Enel",
+      "url": "https://dsyui.enelx.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Enel",
+      "originalUrl": "https://dsyui.enelx.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://dsyui.enelx.com/"
+      ]
+    },
+    {
+      "title": "Estonia Country Design Guidelines",
+      "url": "https://brand.estonia.ee",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Estonia Country Design Guidelines",
+      "originalUrl": "https://brand.estonia.ee",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://brand.estonia.ee"
+      ]
+    },
+    {
+      "title": "Evergreen",
+      "url": "https://evergreen.surge.sh",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/segmentio/evergreen.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Evergreen",
+      "originalUrl": "https://evergreen.surge.sh",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://evergreen.surge.sh",
+        "https://github.com/segmentio/evergreen"
+      ]
+    },
+    {
+      "title": "Finland Toolbox",
+      "url": "https://toolbox.finland.fi/",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: not specified; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Finland Toolbox",
+      "originalUrl": "https://toolbox.finland.fi/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://toolbox.finland.fi/"
+      ]
+    },
+    {
+      "title": "Firefox Acorn Design System",
+      "url": "https://acorn.firefox.com/latest",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Firefox Acorn Design System",
+      "originalUrl": "https://acorn.firefox.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://acorn.firefox.com/"
+      ]
+    },
+    {
+      "title": "Flowbite Design System — Figma Kit",
+      "url": "https://www.figma.com/community/file/1179442320711977498",
+      "description": "A design-system kit hosted in Figma Community.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/themesberg/flowbite.",
+      "type": "website",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Figma",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Flowbite Design System",
+      "originalUrl": "https://www.figma.com/community/file/1179442320711977498",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.figma.com/community/file/1179442320711977498"
+      ]
+    },
+    {
+      "title": "Fluent UI — Component Documentation",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/microsoft/fluentui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Fluent UI",
+      "originalUrl": "https://developer.microsoft.com/en-us/fluentui#/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://developer.microsoft.com/en-us/fluentui#/"
+      ]
+    },
+    {
+      "title": "Foundation",
+      "url": "https://get.foundation/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nHistorical source link (redirect identity unconfirmed): https://github.com/foundation/foundation-sites.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Foundation",
+      "originalUrl": "https://get.foundation/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://get.foundation/"
+      ]
+    },
+    {
+      "title": "Foyer Design System",
+      "url": "https://design.foyer.lu/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nSource-code access is marked restricted in the README; no repository URL is provided.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Foyer Design System",
+      "originalUrl": "https://design.foyer.lu/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.foyer.lu/"
+      ]
+    },
+    {
+      "title": "French Government Design System",
+      "url": "https://www.systeme-de-design.gouv.fr/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/GouvernementFR/dsfr.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "French Government Design System",
+      "originalUrl": "https://www.systeme-de-design.gouv.fr/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.systeme-de-design.gouv.fr/",
+        "https://github.com/GouvernementFR/dsfr"
+      ]
+    },
+    {
+      "title": "FutureLearn Pattern Library",
+      "url": "https://www.futurelearn.com/pattern-library",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "FutureLearn Pattern Library",
+      "originalUrl": "https://www.futurelearn.com/pattern-library",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.futurelearn.com/pattern-library"
+      ]
+    },
+    {
+      "title": "GitHub Primer",
+      "url": "https://primer.style/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated organization: https://github.com/primer/.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "GitHub Primer",
+      "originalUrl": "https://primer.style/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://primer.style/"
+      ]
+    },
+    {
+      "title": "GitLab Pajamas Design System",
+      "url": "https://design.gitlab.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "GitLab Design System - Pajamas",
+      "originalUrl": "https://design.gitlab.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.gitlab.com/",
+        "https://gitlab.com/gitlab-org/design.gitlab.com",
+        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com"
+      ]
+    },
+    {
+      "title": "GoodBarber Design System",
+      "url": "https://www.goodbarber.com/uxdesign/",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components"
+      ],
+      "originalTitle": "GoodBarber Design System",
+      "originalUrl": "https://www.goodbarber.com/uxdesign/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.goodbarber.com/uxdesign/"
+      ]
+    },
+    {
+      "title": "Google Material Design",
+      "url": "https://m2.material.io/guidelines/#introduction-goals",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/material-components/material-web.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Google Material Design",
+      "originalUrl": "https://material.io/guidelines/#introduction-goals",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://material.io/guidelines/#introduction-goals",
+        "https://github.com/material-components/material-web"
+      ]
+    },
+    {
+      "title": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/alphagov/govuk-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "GOV.UK Design System",
+      "originalUrl": "https://www.gov.uk/design-system",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.gov.uk/design-system",
+        "https://github.com/alphagov/govuk-design-system"
+      ]
+    },
+    {
+      "title": "Grafana UI",
+      "url": "https://developers.grafana.com/ui/latest/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated source directory: https://github.com/grafana/grafana/tree/main/packages/grafana-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Grafana UI",
+      "originalUrl": "https://developers.grafana.com/ui/latest/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://developers.grafana.com/ui/latest/"
+      ]
+    },
+    {
+      "title": "Gympass Yoga",
+      "url": "https://gympass.github.io/yoga/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/gympass/yoga.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Gympass Yoga",
+      "originalUrl": "https://gympass.github.io/yoga/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://gympass.github.io/yoga/",
+        "https://github.com/gympass/yoga"
+      ]
+    },
+    {
+      "title": "HashiCorp Helios",
+      "url": "https://helios.hashicorp.design",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/hashicorp/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "HashiCorp Helios",
+      "originalUrl": "https://helios.hashicorp.design",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://helios.hashicorp.design",
+        "https://github.com/hashicorp/design-system"
+      ]
+    },
+    {
+      "title": "haus",
+      "url": "https://haus.hipuku.dev",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/hipuku/haus.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "haus",
+      "originalUrl": "https://haus.hipuku.dev",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://haus.hipuku.dev",
+        "https://github.com/hipuku/haus"
+      ]
+    },
+    {
+      "title": "Heroku Purple3",
+      "url": "https://design.herokai.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Heroku Purple3",
+      "originalUrl": "https://design.herokai.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.herokai.com/"
+      ]
+    },
+    {
+      "title": "HeroUI",
+      "url": "https://heroui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/heroui-inc/heroui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "HeroUI",
+      "originalUrl": "https://heroui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://heroui.com/",
+        "https://github.com/heroui-inc/heroui",
+        "https://nextui.org/",
+        "https://github.com/nextui-org/nextui"
+      ]
+    },
+    {
+      "title": "Hewlett Packard grommet",
+      "url": "https://grommet.github.io",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/grommet/grommet.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Hewlett Packard grommet",
+      "originalUrl": "https://grommet.github.io",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://grommet.github.io",
+        "https://github.com/grommet/grommet"
+      ]
+    },
+    {
+      "title": "IBM Carbon Design System",
+      "url": "https://www.carbondesignsystem.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/carbon-design-system/carbon.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "IBM Carbon",
+      "originalUrl": "https://www.carbondesignsystem.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.carbondesignsystem.com/",
+        "https://github.com/ibm/carbon-components",
+        "https://github.com/carbon-design-system/carbon"
+      ]
+    },
+    {
+      "title": "IBM Design Language",
+      "url": "https://www.ibm.com/design/language/",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "IBM Design Language",
+      "originalUrl": "https://www.ibm.com/design/language/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.ibm.com/design/language/"
+      ]
+    },
+    {
+      "title": "IBM Northstar",
+      "url": "https://www.ibm.com/standards/web",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "IBM Northstar",
+      "originalUrl": "https://www.ibm.com/standards/web/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.ibm.com/standards/web/"
+      ]
+    },
+    {
+      "title": "Italia Design System",
+      "url": "https://designers.italia.it/design-system/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated organization: https://github.com/italia.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Italia Design System",
+      "originalUrl": "https://designers.italia.it/design-system/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designers.italia.it/design-system/"
+      ]
+    },
+    {
+      "title": "JB Design System",
+      "url": "https://javadbat.github.io/design-system",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nThe source-column link is the primary URL.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "JB Design System",
+      "originalUrl": "https://javadbat.github.io/design-system",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://javadbat.github.io/design-system"
+      ]
+    },
+    {
+      "title": "JetBrains Ring UI",
+      "url": "https://jetbrains.github.io/ring-ui/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/JetBrains/ring-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "JetBrains Ring UI",
+      "originalUrl": "https://jetbrains.github.io/ring-ui",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://jetbrains.github.io/ring-ui",
+        "https://github.com/JetBrains/ring-ui"
+      ]
+    },
+    {
+      "title": "Jobber Atlantis Design System",
+      "url": "https://atlantis.getjobber.com",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Jobber",
+      "originalUrl": "https://atlantis.getjobber.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://atlantis.getjobber.com"
+      ]
+    },
+    {
+      "title": "Just Eat Takeaway.com PIE Design System",
+      "url": "https://pie.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/justeattakeaway/pie.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Just Eat Takeaway.com PIE Design System",
+      "originalUrl": "https://pie.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://pie.design/",
+        "https://github.com/justeattakeaway/pie"
+      ]
+    },
+    {
+      "title": "Kaizen",
+      "url": "https://cultureamp.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/cultureamp/kaizen-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Kaizen",
+      "originalUrl": "https://cultureamp.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://cultureamp.design/",
+        "https://github.com/cultureamp/kaizen-design-system"
+      ]
+    },
+    {
+      "title": "KoliBri — Public UI",
+      "url": "https://public-ui.github.io/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/public-ui/kolibri/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "KoliBri",
+      "originalUrl": "https://public-ui.github.io/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://public-ui.github.io/",
+        "https://github.com/public-ui/kolibri/"
+      ]
+    },
+    {
+      "title": "Kolibri Design System — Learning Equality",
+      "url": "https://design-system.learningequality.org/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/learningequality/kolibri-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Kolibri Design System",
+      "originalUrl": "https://design-system.learningequality.org/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design-system.learningequality.org/",
+        "https://github.com/learningequality/kolibri-design-system"
+      ]
+    },
+    {
+      "title": "Kontur",
+      "url": "https://guides.kontur.ru/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/skbkontur/retail-ui/.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Kontur",
+      "originalUrl": "https://guides.kontur.ru/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://guides.kontur.ru/",
+        "https://github.com/skbkontur/retail-ui/"
+      ]
+    },
+    {
+      "title": "Korea Design System",
+      "url": "https://www.krds.go.kr",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/KRDS-uiux/krds-uiux.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Korea Design System",
+      "originalUrl": "https://www.krds.go.kr",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.krds.go.kr",
+        "https://github.com/KRDS-uiux/krds-uiux"
+      ]
+    },
+    {
+      "title": "Mail.ru Group Paradigm",
+      "url": "https://design.mail.ru/",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Mail.ru Group Paradigm",
+      "originalUrl": "https://design.mail.ru/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.mail.ru/"
+      ]
+    },
+    {
+      "title": "Mailchimp Content Styleguide",
+      "url": "https://styleguide.mailchimp.com/",
+      "description": "Content and tone guidance for writing and communication.\n\nREADME attributes — Components: not specified; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Productivity%22%2C%22Writing%20%26%20Documents%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Content Design",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Mailchimp Content Styleguide",
+      "originalUrl": "https://styleguide.mailchimp.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://styleguide.mailchimp.com/"
+      ]
+    },
+    {
+      "title": "Mantine",
+      "url": "https://mantine.dev/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/mantinedev/mantine.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Mantine",
+      "originalUrl": "https://mantine.dev/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://mantine.dev/",
+        "https://github.com/mantinedev/mantine"
+      ]
+    },
+    {
+      "title": "Marvel Styleguide",
+      "url": "https://marvelapp.com/styleguide/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Marvel Styleguide",
+      "originalUrl": "https://marvelapp.com/styleguide",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://marvelapp.com/styleguide"
+      ]
+    },
+    {
+      "title": "Material Minimal",
+      "url": "https://material-minimal.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/mdbootstrap/mdb-ui-kit.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Material Minimal",
+      "originalUrl": "https://material-minimal.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://material-minimal.com/",
+        "https://github.com/mdbootstrap/mdb-ui-kit"
+      ]
+    },
+    {
+      "title": "Materialize CSS",
+      "url": "https://materializecss.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/Dogfalo/materialize.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Materialize CSS",
+      "originalUrl": "https://materializecss.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://materializecss.com/",
+        "https://github.com/Dogfalo/materialize"
+      ]
+    },
+    {
+      "title": "Mesh Design System",
+      "url": "https://www.meshdesignsystem.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Mesh Design System",
+      "originalUrl": "https://www.meshdesignsystem.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.meshdesignsystem.com/"
+      ]
+    },
+    {
+      "title": "Meta Astryx",
+      "url": "https://astryx.atmeta.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/meta/astryx.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Meta Astryx",
+      "originalUrl": "https://astryx.atmeta.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://astryx.atmeta.com/",
+        "https://github.com/facebook/astryx",
+        "https://github.com/meta/astryx"
+      ]
+    },
+    {
+      "title": "Microsoft Fluent 2 Design System",
+      "url": "https://fluent2.microsoft.design/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/microsoft/fluentui.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Microsoft Fluent",
+      "originalUrl": "https://www.microsoft.com/design/fluent/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.microsoft.com/design/fluent/"
+      ]
+    },
+    {
+      "title": "Mixpanel Brand Guidelines",
+      "url": "https://brand.mixpanel.com/",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nThe former design-system URL now provides Mixpanel brand guidelines.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Mixpanel Design System",
+      "originalUrl": "https://design.mixpanel.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.mixpanel.com"
+      ]
+    },
+    {
+      "title": "MongoDB Design System",
+      "url": "http://mongodb.design",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/mongodb/leafygreen-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "MongoDB Design System",
+      "originalUrl": "http://mongodb.design",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "http://mongodb.design",
+        "https://github.com/mongodb/leafygreen-ui"
+      ]
+    },
+    {
+      "title": "Monzo Tone of Voice",
+      "url": "https://monzo.com/tone-of-voice",
+      "description": "Content and tone guidance for writing and communication.\n\nREADME attributes — Components: not specified; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Productivity%22%2C%22Writing%20%26%20Documents%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Content Design",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Monzo Tone of Voice",
+      "originalUrl": "https://monzo.com/tone-of-voice/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://monzo.com/tone-of-voice/"
+      ]
+    },
+    {
+      "title": "Morningstar Design System",
+      "url": "https://designsystem.morningstar.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Morningstar Design System",
+      "originalUrl": "http://designsystem.morningstar.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "http://designsystem.morningstar.com/"
+      ]
+    },
+    {
+      "title": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/mozilla/protocol.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Mozilla Protocol",
+      "originalUrl": "https://protocol.mozilla.org/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://protocol.mozilla.org/",
+        "https://github.com/mozilla/protocol"
+      ]
+    },
+    {
+      "title": "Base UI",
+      "url": "https://base-ui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/mui/base-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "MUI: Base UI",
+      "originalUrl": "https://base-ui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://base-ui.com/",
+        "https://github.com/mui/base-ui"
+      ]
+    },
+    {
+      "title": "MUI Material UI",
+      "url": "https://mui.com/material-ui/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/mui/material-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "MUI: Material UI",
+      "originalUrl": "https://mui.com/material-ui/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://mui.com/material-ui/",
+        "https://github.com/mui/material-ui"
+      ]
+    },
+    {
+      "title": "NASA Web Design System",
+      "url": "https://nasa.github.io/nasawds-site/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/bruffridge/nasawds.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "NASA Web Design System",
+      "originalUrl": "https://nasa.github.io/nasawds-site/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://nasa.github.io/nasawds-site/",
+        "https://github.com/nasa/nasawds",
+        "https://github.com/bruffridge/nasawds"
+      ]
+    },
+    {
+      "title": "NationBuilder Radius",
+      "url": "https://www.nationbuilder.design/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "NationBuilder Radius",
+      "originalUrl": "https://www.nationbuilder.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.nationbuilder.design/"
+      ]
+    },
+    {
+      "title": "NHS.UK Service Manual",
+      "url": "https://service-manual.nhs.uk/",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "NHS.UK Service Manual",
+      "originalUrl": "https://service-manual.nhs.uk/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://service-manual.nhs.uk/"
+      ]
+    },
+    {
+      "title": "Nord Design System",
+      "url": "https://nordhealth.design/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Nordhealth",
+      "originalUrl": "https://nordhealth.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://nordhealth.design/"
+      ]
+    },
+    {
+      "title": "New York State Design System",
+      "url": "https://designsystem.ny.gov/components/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/ITS-HCD/nysds.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "New York State Design System",
+      "originalUrl": "https://designsystem.ny.gov/components/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designsystem.ny.gov/components/",
+        "https://github.com/ITS-HCD/nysds"
+      ]
+    },
+    {
+      "title": "Nordnet",
+      "url": "https://brand.nordnet.se/",
+      "description": "Brand identity guidance and visual design reference.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Brand Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Nordnet",
+      "originalUrl": "https://brand.nordnet.se/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://brand.nordnet.se/"
+      ]
+    },
+    {
+      "title": "NVIDIA Elements Design System",
+      "url": "https://nvidia.github.io/elements/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/NVIDIA/elements.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "NVIDIA Elements Design System",
+      "originalUrl": "https://nvidia.github.io/elements/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://nvidia.github.io/elements/",
+        "https://github.com/NVIDIA/elements"
+      ]
+    },
+    {
+      "title": "Okta Odyssey Design System",
+      "url": "https://odyssey-storybook.okta.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/okta/odyssey.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Okta Odyssey Design System",
+      "originalUrl": "https://odyssey-storybook.okta.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://odyssey-storybook.okta.design/",
+        "https://github.com/okta/odyssey"
+      ]
+    },
+    {
+      "title": "Ontario Design System",
+      "url": "https://designsystem.ontario.ca/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated release notes: https://designsystem.ontario.ca/docs/documentation/release-notes.html#latest.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Ontario Design System",
+      "originalUrl": "https://designsystem.ontario.ca/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designsystem.ontario.ca/"
+      ]
+    },
+    {
+      "title": "Oracle Redwood",
+      "url": "https://redwood.oracle.com",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Oracle Redwood",
+      "originalUrl": "https://redwood.oracle.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://redwood.oracle.com"
+      ]
+    },
+    {
+      "title": "Persona Design System",
+      "url": "https://privy-open-source.github.io/design-system/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/privy-open-source/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Persona Design System",
+      "originalUrl": "https://privy-open-source.github.io/design-system/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://privy-open-source.github.io/design-system/",
+        "https://github.com/privy-open-source/design-system"
+      ]
+    },
+    {
+      "title": "Pharos: JSTOR's Design System",
+      "url": "https://pharos.jstor.org",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/ithaka/pharos.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Pharos: JSTOR's Design System",
+      "originalUrl": "https://pharos.jstor.org",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://pharos.jstor.org",
+        "https://github.com/ithaka/pharos"
+      ]
+    },
+    {
+      "title": "Pinterest Gestalt",
+      "url": "https://pinterest.github.io/gestalt/#/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/pinterest/gestalt.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Pinterest Gestalt",
+      "originalUrl": "https://pinterest.github.io/gestalt/#/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://pinterest.github.io/gestalt/#/",
+        "https://github.com/pinterest/gestalt"
+      ]
+    },
+    {
+      "title": "Pivotal",
+      "url": "https://pivotal-cf.github.io/pivotal-ui/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/pivotal-cf/pivotal-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Pivotal",
+      "originalUrl": "https://pivotal-cf.github.io/pivotal-ui/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://pivotal-cf.github.io/pivotal-ui/",
+        "https://github.com/pivotal-cf/pivotal-ui"
+      ]
+    },
+    {
+      "title": "Pluralsight Design System",
+      "url": "https://design-system.pluralsight.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nThe original URL currently redirects to Pando; the project identity needs further confirmation.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Pluralsight Design System",
+      "originalUrl": "https://design-system.pluralsight.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design-system.pluralsight.com/"
+      ]
+    },
+    {
+      "title": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v4/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/porsche-design-system/porsche-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Porsche Design System",
+      "originalUrl": "https://designsystem.porsche.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designsystem.porsche.com",
+        "https://github.com/porsche-design-system/porsche-design-system"
+      ]
+    },
+    {
+      "title": "Priceline Design System",
+      "url": "https://priceline.github.io/design-system/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/priceline/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Priceline Design System",
+      "originalUrl": "https://priceline.github.io/design-system/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://priceline.github.io/design-system/",
+        "https://github.com/priceline/design-system"
+      ]
+    },
+    {
+      "title": "Pusher Chameleon",
+      "url": "https://pusher.github.io/chameleon/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/pusher/chameleon.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Pusher Chameleon",
+      "originalUrl": "https://pusher.github.io/chameleon/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://pusher.github.io/chameleon/",
+        "https://github.com/pusher/chameleon"
+      ]
+    },
+    {
+      "title": "Radix UI",
+      "url": "https://www.radix-ui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated organization: https://github.com/radix-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Radix",
+      "originalUrl": "https://www.radix-ui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.radix-ui.com/"
+      ]
+    },
+    {
+      "title": "Rambler",
+      "url": "https://ui-kit.rambler.ru/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/rambler-digital-solutions/rambler-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Rambler",
+      "originalUrl": "https://rambler-digital-solutions.github.io/rambler-ui/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://rambler-digital-solutions.github.io/rambler-ui/",
+        "https://github.com/rambler-digital-solutions/rambler-ui"
+      ]
+    },
+    {
+      "title": "Red Hat PatternFly",
+      "url": "https://www.patternfly.org/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/patternfly/patternfly-react.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Red Hat PatternFly",
+      "originalUrl": "https://www.patternfly.org/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.patternfly.org/",
+        "https://github.com/patternfly/patternfly-react"
+      ]
+    },
+    {
+      "title": "Reshaped",
+      "url": "https://www.reshaped.so/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Reshaped",
+      "originalUrl": "https://reshaped.so",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://reshaped.so"
+      ]
+    },
+    {
+      "title": "Salesforce Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/2e1ef8501",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Salesforce Lightning Design System",
+      "originalUrl": "https://www.lightningdesignsystem.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.lightningdesignsystem.com"
+      ]
+    },
+    {
+      "title": "Sage by Kajabi",
+      "url": "https://sage.kajabi.com/pages/index",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/Kajabi/sage-lib.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Sage by Kajabi",
+      "originalUrl": "https://sage.kajabi.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://sage.kajabi.com",
+        "https://github.com/Kajabi/sage-lib"
+      ]
+    },
+    {
+      "title": "SAP Fiori Design Guidelines",
+      "url": "https://www.sap.com/design-system",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "SAP Fiori",
+      "originalUrl": "https://experience.sap.com/fiori-design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://experience.sap.com/fiori-design/"
+      ]
+    },
+    {
+      "title": "SAP Fundamental",
+      "url": "https://github.com/SAP/fundamental",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nThe source-column link is the primary URL.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "SAP Fundamental",
+      "originalUrl": "https://github.com/SAP/fundamental",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://github.com/SAP/fundamental"
+      ]
+    },
+    {
+      "title": "OpenUI5",
+      "url": "https://github.com/UI5/openui5",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nThe source-column link is the primary URL.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "SAP OpenUI",
+      "originalUrl": "https://github.com/SAP/openui5",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://github.com/SAP/openui5"
+      ]
+    },
+    {
+      "title": "SAP UI5 Web Components",
+      "url": "https://ui5.github.io/webcomponents/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/UI5/webcomponents.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "SAP UI5 Web Components",
+      "originalUrl": "https://ui5.github.io/webcomponents/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ui5.github.io/webcomponents/",
+        "https://github.com/SAP/ui5-webcomponents",
+        "https://github.com/UI5/webcomponents"
+      ]
+    },
+    {
+      "title": "Scania Digital Design System",
+      "url": "https://tegel.scania.com",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/scania-digital-design-system/tegel.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Scania Digital Design System",
+      "originalUrl": "https://tegel.scania.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://tegel.scania.com",
+        "https://github.com/scania-digital-design-system/tegel"
+      ]
+    },
+    {
+      "title": "Sprout Social Seeds Design System",
+      "url": "https://sproutsocial.com/seeds",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Seeds",
+      "originalUrl": "https://sproutsocial.com/seeds",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://sproutsocial.com/seeds"
+      ]
+    },
+    {
+      "title": "Semi Design",
+      "url": "https://semi.design/en-US",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/DouyinFE/semi-design.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Semi Design",
+      "originalUrl": "https://semi.design/en-US",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://semi.design/en-US",
+        "https://github.com/DouyinFE/semi-design"
+      ]
+    },
+    {
+      "title": "Semrush Intergalactic Design System",
+      "url": "https://developer.semrush.com/intergalactic/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/semrush/intergalactic.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Semrush Intergalactic Design System",
+      "originalUrl": "https://i.semrush.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://i.semrush.com/",
+        "https://github.com/semrush/intergalactic"
+      ]
+    },
+    {
+      "title": "Shoelace",
+      "url": "https://shoelace.style",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/shoelace-style/shoelace (repository archived).",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Shoelace",
+      "originalUrl": "https://shoelace.style",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://shoelace.style",
+        "https://github.com/shoelace-style/shoelace"
+      ]
+    },
+    {
+      "title": "Shopify Polaris",
+      "url": "https://shopify.dev/docs/api/polaris",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Shopify Polaris",
+      "originalUrl": "https://polaris.shopify.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://polaris.shopify.com"
+      ]
+    },
+    {
+      "title": "shadcn/ui",
+      "url": "https://ui.shadcn.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated organization: https://github.com/shadcn-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Shadcn/ui",
+      "originalUrl": "https://ui.shadcn.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ui.shadcn.com/"
+      ]
+    },
+    {
+      "title": "Siemens iX",
+      "url": "https://ix.siemens.io/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/siemens/ix.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Siemens iX",
+      "originalUrl": "https://ix.siemens.io/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ix.siemens.io/",
+        "https://github.com/siemens/ix"
+      ]
+    },
+    {
+      "title": "Singapore Government Design System",
+      "url": "https://www.designsystem.tech.gov.sg/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/govtechsg/sgds.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Singapore Government Design System",
+      "originalUrl": "https://www.designsystem.tech.gov.sg/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.designsystem.tech.gov.sg/",
+        "https://github.com/govtechsg/sgds"
+      ]
+    },
+    {
+      "title": "Stacks – Stack Overflow",
+      "url": "https://stackoverflow.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/StackExchange/Stacks.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Stacks – Stack Overflow",
+      "originalUrl": "https://stackoverflow.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://stackoverflow.design/",
+        "https://github.com/StackExchange/Stacks"
+      ]
+    },
+    {
+      "title": "Strapi Design System",
+      "url": "https://design-system.strapi.io/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/strapi/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Strapi Design System",
+      "originalUrl": "https://design-system.strapi.io/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design-system.strapi.io/",
+        "https://github.com/strapi/design-system"
+      ]
+    },
+    {
+      "title": "Teambition Clarity Design",
+      "url": "https://design.teambition.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Teambition Clarity Design",
+      "originalUrl": "https://design.teambition.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.teambition.com/"
+      ]
+    },
+    {
+      "title": "Telefónica Mística",
+      "url": "https://brandfactory.telefonica.com/d/iSp7b1DkYygv",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/Telefonica/mistica.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Telefónica Mística",
+      "originalUrl": "https://brandfactory.telefonica.com/mistica",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://brandfactory.telefonica.com/mistica",
+        "https://github.com/Telefonica/mistica"
+      ]
+    },
+    {
+      "title": "Tencent TDesign",
+      "url": "https://tdesign.tencent.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/Tencent/tdesign-react.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Tencent TDesign",
+      "originalUrl": "https://tdesign.tencent.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://tdesign.tencent.com/",
+        "https://github.com/Tencent/tdesign-react"
+      ]
+    },
+    {
+      "title": "Twilio Paste",
+      "url": "https://github.com/twilio-labs/paste",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nThe source-column link is the primary URL.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Twilio Paste",
+      "originalUrl": "https://paste.twilio.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://paste.twilio.design/"
+      ]
+    },
+    {
+      "title": "Uber's Base Web",
+      "url": "https://baseweb.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/uber/baseweb.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Uber's Base Web",
+      "originalUrl": "https://baseweb.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://baseweb.design/",
+        "https://github.com/uber-web/baseui",
+        "https://github.com/uber/baseweb"
+      ]
+    },
+    {
+      "title": "Ubuntu Vanilla framework",
+      "url": "https://vanillaframework.io/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/canonical/vanilla-framework.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "Ubuntu Vanilla framework",
+      "originalUrl": "https://vanillaframework.io/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://vanillaframework.io/",
+        "https://github.com/canonical-web-and-design/vanilla-framework",
+        "https://github.com/canonical/vanilla-framework"
+      ]
+    },
+    {
+      "title": "Untitled UI",
+      "url": "https://www.untitledui.com/react",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/untitleduico/react/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Untitled UI",
+      "originalUrl": "https://www.untitledui.com/react/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.untitledui.com/react/",
+        "https://github.com/untitleduico/react/"
+      ]
+    },
+    {
+      "title": "usva.",
+      "url": "https://usva.build",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/matt-pasek/usva.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "usva.",
+      "originalUrl": "https://usva.build",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://usva.build",
+        "https://github.com/matt-pasek/usva"
+      ]
+    },
+    {
+      "title": "U.S. Web Design System (USWDS)",
+      "url": "https://designsystem.digital.gov/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: supported.\n\nRelated repository: https://github.com/uswds/uswds.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone",
+        "Designer Resources"
+      ],
+      "originalTitle": "U.S. Web Design Standards",
+      "originalUrl": "https://designsystem.digital.gov/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designsystem.digital.gov/",
+        "https://github.com/uswds/uswds"
+      ]
+    },
+    {
+      "title": "U.S. CMS.gov Design System",
+      "url": "https://design.cms.gov/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "U.S. CMS.gov Design System",
+      "originalUrl": "https://design.cms.gov/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.cms.gov/"
+      ]
+    },
+    {
+      "title": "monday.com Vibe Design System",
+      "url": "https://vibe.monday.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/mondaycom/vibe.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "Vibe",
+      "originalUrl": "https://style.monday.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://style.monday.com/",
+        "https://github.com/mondaycom/vibe"
+      ]
+    },
+    {
+      "title": "VMware Clarity Design System",
+      "url": "https://clarity.design/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/vmware-clarity/ng-clarity.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "VMware Clarity Design System",
+      "originalUrl": "https://clarity.design/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://clarity.design/",
+        "https://github.com/vmware-clarity/ng-clarity"
+      ]
+    },
+    {
+      "title": "VTEX Styleguide",
+      "url": "https://styleguide.vtex.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: supported.\n\nRelated repository: https://github.com/vtex/styleguide.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components",
+        "Designer Resources"
+      ],
+      "originalTitle": "VTEX Styleguide",
+      "originalUrl": "https://styleguide.vtex.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://styleguide.vtex.com/",
+        "https://github.com/vtex/styleguide"
+      ]
+    },
+    {
+      "title": "Vue Design System",
+      "url": "https://vueds.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/arielsalminen/vue-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Vue Design System",
+      "originalUrl": "https://vueds.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://vueds.com/",
+        "https://github.com/viljamis/vue-design-system",
+        "https://github.com/arielsalminen/vue-design-system"
+      ]
+    },
+    {
+      "title": "WeWork Ray Design System",
+      "url": "https://ray.wework.com",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/wework/ray.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Ray by WeWork",
+      "originalUrl": "https://ray.wework.com",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://ray.wework.com",
+        "https://github.com/wework/ray"
+      ]
+    },
+    {
+      "title": "Welcome UI",
+      "url": "https://www.welcome-ui.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated repository: https://github.com/WTTJ/welcome-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Welcome UI",
+      "originalUrl": "http://www.welcome-ui.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "http://www.welcome-ui.com/",
+        "https://github.com/WTTJ/welcome-ui"
+      ]
+    },
+    {
+      "title": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/wmcadigital/wmn-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "West Midlands Network Design System",
+      "originalUrl": "https://designsystem.wmnetwork.co.uk/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://designsystem.wmnetwork.co.uk/",
+        "https://github.com/wmcadigital/wmn-design-system"
+      ]
+    },
+    {
+      "title": "Wix Style React",
+      "url": "https://www.wix-style-react.com/storybook/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Wix Style React",
+      "originalUrl": "https://www.wix-style-react.com/storybook/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.wix-style-react.com/storybook/"
+      ]
+    },
+    {
+      "title": "Vercel Geist",
+      "url": "https://vercel.com/geist/introduction",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components"
+      ],
+      "originalTitle": "Vercel",
+      "originalUrl": "https://vercel.com/geist",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://vercel.com/geist"
+      ]
+    },
+    {
+      "title": "Workday Canvas",
+      "url": "https://design.workday.com/",
+      "description": "Design-system documentation for creating consistent digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.\n\nRelated repository: https://github.com/Workday/canvas-kit.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Systems",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Workday Canvas",
+      "originalUrl": "https://design.workday.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://design.workday.com/",
+        "https://github.com/Workday/canvas-kit"
+      ]
+    },
+    {
+      "title": "Yelp Styleguide",
+      "url": "https://www.yelp.com/styleguide",
+      "description": "Design principles and practical guidance for digital products.\n\nREADME attributes — Components: supported; Voice & Tone: supported; Designer resources: not specified.",
+      "type": "documentation",
+      "categoryIds": [
+        "ext-design"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Design Guidelines",
+        "Components",
+        "Voice & Tone"
+      ],
+      "originalTitle": "Yelp Styleguide",
+      "originalUrl": "https://www.yelp.com/styleguide",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://www.yelp.com/styleguide"
+      ]
+    },
+    {
+      "title": "Zendesk Garden",
+      "url": "https://garden.zendesk.com/",
+      "description": "Component documentation and UI implementation references.\n\nREADME attributes — Components: supported; Voice & Tone: not specified; Designer resources: not specified.\n\nRelated organization: https://github.com/zendeskgarden.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Design",
+        "Documentation",
+        "Frontend",
+        "Components"
+      ],
+      "originalTitle": "Zendesk Garden",
+      "originalUrl": "https://garden.zendesk.com/",
+      "originalPath": [
+        "Awesome Design Systems"
+      ],
+      "identityUrls": [
+        "https://garden.zendesk.com/"
+      ]
+    }
+  ]
+}

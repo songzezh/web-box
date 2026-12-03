@@ -21,6 +21,7 @@ import {
   ensureTag,
   mergeTags,
   filterResources,
+  countResourceMemberships,
   removeCategory,
   removeCollection,
   removeResources,
@@ -36,6 +37,7 @@ import {
   renderSourceHtml,
 } from "../scripts/lib/bookmark-source.mjs";
 import { resourceUrlKey } from "../src/features/resource/urlIdentity.ts";
+import { parseDesignSystemReadme } from "../scripts/lib/design-system-source.mjs";
 const source = JSON.parse(
   readFileSync(
     "src/features/resource/data/source/bookmarks.source.json",
@@ -110,6 +112,10 @@ test("software pattern comparison keys retain meaningful distinctions and book e
     resourceUrlKey("https://amazon.com/dp/0134685997"),
   );
   assert.equal(resourceUrlKey("javascript:alert(1)"), undefined);
+  assert.notEqual(
+    resourceUrlKey("http://example.com/a", { preserveProtocol: true }),
+    resourceUrlKey("https://example.com/a", { preserveProtocol: true }),
+  );
 });
 
 test("software patterns append globally, preserve user data and remain idempotent across seed versions", async () => {
@@ -119,9 +125,6 @@ test("software patterns append globally, preserve user data and remain idempoten
   const entries = JSON.parse(
     readFileSync("src/features/resource/data/software-patterns.json"),
   ).resources;
-  const audit = JSON.parse(
-    readFileSync("docs/resource/software-patterns-audit.json"),
-  );
   const db = repository.createLibrary();
   const before = structuredClone(db);
   addSoftwarePatterns(db);
@@ -156,16 +159,21 @@ test("software patterns append globally, preserve user data and remain idempoten
     .filter((r) => r.url)
     .map((r) => resourceUrlKey(r.url));
   assert.equal(keys.length, new Set(keys).size);
-  assert.equal(audit.summary.extractedCandidates, 124);
-  assert.equal(audit.summary.excludedNonResources, 21);
-  assert.equal(audit.summary.duplicatesWithinReadme, 7);
-  assert.equal(
-    audit.summary.extractedCandidates,
-    entries.length +
-      audit.existing.length +
-      audit.omitted.length +
-      audit.duplicates.length,
-  );
+  // Assert the canonical dataset rather than an optional historical report artifact.
+  assert.equal(entries.length, 111);
+  for (const originalTitle of [
+    "Django Design Patterns and Best Practices",
+    "MongoDB Applied Design Patterns",
+    "Design-Patterns-Elements-Reusable-Object-Oriented",
+    "Head-First-Design-Patterns-Brain-Friendly",
+    "Effective-Java-3rd-Joshua-Bloch",
+    "Node.js Design Patterns",
+    "Object Design Style Guide",
+  ])
+    assert.equal(
+      entries.filter((e) => e.originalTitle === originalTitle).length,
+      1,
+    );
   assert.ok(
     entries.every(
       (e) =>
@@ -219,59 +227,106 @@ test("software patterns append globally, preserve user data and remain idempoten
 });
 
 test("incremental organization reuses current IDs, semantic tag aliases and parent folders without recreating a tree", async () => {
-  const { addSoftwarePatterns } = await server.ssrLoadModule('/src/features/resource/softwarePatterns.ts');
-  const seed = JSON.parse(readFileSync('src/features/resource/data/software-patterns.json'));
+  const { addSoftwarePatterns } = await server.ssrLoadModule(
+    "/src/features/resource/softwarePatterns.ts",
+  );
+  const seed = JSON.parse(
+    readFileSync("src/features/resource/data/software-patterns.json"),
+  );
   const original = repository.createLibrary();
-  const patterns = original.categories.find(c => c.name.en === 'Design Patterns');
+  const patterns = original.categories.find(
+    (c) => c.name.en === "Design Patterns",
+  );
   const db = structuredClone(original);
   removeCategory(db, patterns.id);
   // Reimported category with a different ID, same existing path and custom display order.
-  const frontend = db.categories.find(c => c.name.en === 'Frontend');
+  const frontend = db.categories.find((c) => c.name.en === "Frontend");
   const oldId = frontend.id;
-  frontend.id = 'user:frontend';
-  frontend.name = { en: 'Front-End Development', zh: '前端开发' };
+  frontend.id = "user:frontend";
+  frontend.name = { en: "Front-End Development", zh: "前端开发" };
   frontend.order = 999;
-  db.categoryRelations.forEach(r => { if (r.categoryId === oldId) r.categoryId = frontend.id; });
-  const architecture = db.categories.find(c => c.id === patterns.parentId);
+  db.categoryRelations.forEach((r) => {
+    if (r.categoryId === oldId) r.categoryId = frontend.id;
+  });
+  const architecture = db.categories.find((c) => c.id === patterns.parentId);
   const architectureId = architecture.id;
-  architecture.id = 'user:architecture';
-  architecture.name = { en: 'Software Architecture', zh: '软件架构' };
-  db.categories.forEach(c => { if (c.parentId === architectureId) c.parentId = architecture.id; });
-  db.categoryRelations.forEach(r => { if (r.categoryId === architectureId) r.categoryId = architecture.id; });
-  const equivalentTags = ['design_patterns', 'technical-books', 'ML', 'frontend-development', 'cloud', 'node'];
+  architecture.id = "user:architecture";
+  architecture.name = { en: "Software Architecture", zh: "软件架构" };
+  db.categories.forEach((c) => {
+    if (c.parentId === architectureId) c.parentId = architecture.id;
+  });
+  db.categoryRelations.forEach((r) => {
+    if (r.categoryId === architectureId) r.categoryId = architecture.id;
+  });
+  const equivalentTags = [
+    "design_patterns",
+    "technical-books",
+    "ML",
+    "frontend-development",
+    "cloud",
+    "node",
+  ];
   for (const name of equivalentTags) ensureTag(db, name);
   const before = structuredClone(db);
   addSoftwarePatterns(db);
   repository.validateLibrary(db);
   assert.deepEqual(db.categories, before.categories);
   assert.deepEqual(db.spaces, before.spaces);
-  assert.deepEqual(db.resources.slice(0, before.resources.length), before.resources);
-  assert.deepEqual(db.categoryRelations.slice(0, before.categoryRelations.length), before.categoryRelations);
+  assert.deepEqual(
+    db.resources.slice(0, before.resources.length),
+    before.resources,
+  );
+  assert.deepEqual(
+    db.categoryRelations.slice(0, before.categoryRelations.length),
+    before.categoryRelations,
+  );
   assert.deepEqual(db.tags.slice(0, before.tags.length), before.tags);
   assert.equal(db.resources.length - before.resources.length, 111);
-  const general = db.resources.find(r => r.url === seed.resources[0].url);
-  assert.ok(db.categoryRelations.some(r => r.resourceId === general.id && r.categoryId === architecture.id));
-  assert.ok(!db.categories.some(c => c.id === patterns.id));
-  assert.ok(db.categoryRelations.some(r => r.categoryId === 'user:frontend' && !before.categoryRelations.some(x => x.resourceId === r.resourceId)));
-  for (const name of ['Design Patterns', 'Technical Book', 'Machine Learning', 'Cloud Computing', 'Node.js'])
-    assert.ok(!db.tags.some(t => t.name === name), name+' reused its equivalent');
+  const general = db.resources.find((r) => r.url === seed.resources[0].url);
+  assert.ok(
+    db.categoryRelations.some(
+      (r) => r.resourceId === general.id && r.categoryId === architecture.id,
+    ),
+  );
+  assert.ok(!db.categories.some((c) => c.id === patterns.id));
+  assert.ok(
+    db.categoryRelations.some(
+      (r) =>
+        r.categoryId === "user:frontend" &&
+        !before.categoryRelations.some((x) => x.resourceId === r.resourceId),
+    ),
+  );
+  for (const name of [
+    "Design Patterns",
+    "Technical Book",
+    "Machine Learning",
+    "Cloud Computing",
+    "Node.js",
+  ])
+    assert.ok(
+      !db.tags.some((t) => t.name === name),
+      name + " reused its equivalent",
+    );
   const saved = structuredClone(db);
   addSoftwarePatterns(db);
-  assert.deepEqual(db,saved);
+  assert.deepEqual(db, saved);
   const missing = structuredClone(original);
-  for(const c of [...missing.categories].filter(c=>c.spaceId==='software-engineering'&&!c.parentId)) removeCategory(missing,c.id);
-  const missingBefore=structuredClone(missing);
+  for (const c of [...missing.categories].filter(
+    (c) => c.spaceId === "software-engineering" && !c.parentId,
+  ))
+    removeCategory(missing, c.id);
+  const missingBefore = structuredClone(missing);
   addSoftwarePatterns(missing);
-  assert.deepEqual(missing,missingBefore); // No destination: defer, do not create a category or tag.
-  assert.equal(missing.seedVersion,1);
-  missing.categories=structuredClone(original.categories);
+  assert.deepEqual(missing, missingBefore); // No destination: defer, do not create a category or tag.
+  assert.equal(missing.seedVersion, 1);
+  missing.categories = structuredClone(original.categories);
   addSoftwarePatterns(missing);
-  assert.equal(missing.seedVersion,2);
+  assert.equal(missing.seedVersion, 2);
   const alreadyUpgraded = structuredClone(original);
-  alreadyUpgraded.seedVersion=2;
-  const upgradedBefore=structuredClone(alreadyUpgraded);
+  alreadyUpgraded.seedVersion = 2;
+  const upgradedBefore = structuredClone(alreadyUpgraded);
   addSoftwarePatterns(alreadyUpgraded);
-  assert.deepEqual(alreadyUpgraded,upgradedBefore); // No movement of a previous batch.
+  assert.deepEqual(alreadyUpgraded, upgradedBefore); // No movement of a previous batch.
 });
 
 test("software seed upgrade persists once, survives reload and protects stored data on quota failure", async () => {
@@ -315,6 +370,342 @@ test("software seed upgrade persists once, survives reload and protects stored d
   } finally {
     repository.commitLibrary(original);
   }
+});
+
+test("design-system table parser preserves row semantics, unknown attributes and non-repository links", () => {
+  const markdown = `![cover](/cover.png)
+[Contribute](https://example.com/pulls)
+
+| Name | Components | Voice & Tone | Designers Kit | Source code * |
+| --- | --- | --- | --- | --- |
+| [Kit](https://example.com/#/kit) | 👍 | | 👍 | [:octocat:](https://github.com/example) |
+| [Guide](https://example.com/guide) | | 👍 | | :closed_lock_with_key: |
+| [Repo](https://github.com/example/repo) | 👍 | | | [:octocat:](https://github.com/example/repo) |
+| [Notes](https://example.com/docs) | | | | [:globe_with_meridians:](https://example.com/release-notes#latest) |
+`;
+  const parsed = parseDesignSystemReadme(markdown);
+  assert.equal(parsed.rows.length, 4);
+  assert.equal(parsed.excluded.length, 2);
+  assert.equal(parsed.rows[0].primaryUrl, "https://example.com/#/kit");
+  assert.equal(parsed.rows[0].components, "supported");
+  assert.equal(parsed.rows[0].voiceAndTone, "not-specified");
+  assert.equal(
+    parsed.rows[0].relatedLinks[0].url,
+    "https://github.com/example",
+  );
+  assert.equal(parsed.rows[1].sourceAccess, "restricted");
+  assert.deepEqual(parsed.rows[1].relatedLinks, []);
+  assert.equal(
+    parsed.rows[3].relatedLinks[0].url,
+    "https://example.com/release-notes#latest",
+  );
+  assert.throws(
+    () =>
+      parseDesignSystemReadme(
+        markdown.replace("| 👍 | | 👍 |", "| No | | 👍 |"),
+      ),
+    /Unknown attribute/,
+  );
+  const source = JSON.parse(
+    readFileSync(
+      "src/features/resource/data/source/design-systems.source.json",
+    ),
+  );
+  assert.equal(source.rows.length, 160);
+  assert.equal(source.rows.flatMap((r) => r.relatedLinks).length, 115);
+  assert.equal(source.excluded.length, 3);
+  assert.ok(
+    source.rows.every(
+      (r) =>
+        ["supported", "not-specified"].includes(r.components) &&
+        ["supported", "not-specified"].includes(r.voiceAndTone) &&
+        ["supported", "not-specified"].includes(r.designerResources),
+    ),
+  );
+});
+
+test("design systems preserve all existing data, distinct products and single-record related links", async () => {
+  const { addSoftwarePatterns } = await server.ssrLoadModule(
+    "/src/features/resource/softwarePatterns.ts",
+  );
+  const { addDesignSystems } = await server.ssrLoadModule(
+    "/src/features/resource/designSystems.ts",
+  );
+  const seed = JSON.parse(
+    readFileSync("src/features/resource/data/design-systems.json"),
+  );
+  const audit = JSON.parse(
+    readFileSync("docs/resource/design-systems-audit.json"),
+  );
+  const db = repository.createLibrary();
+  addSoftwarePatterns(db);
+  const before = structuredClone(db);
+  const result = addDesignSystems(db);
+  assert.deepEqual(result, { added: 158, duplicates: 0, deferred: 0 });
+  repository.validateLibrary(db);
+  assert.equal(db.seedVersion, 3);
+  assert.equal(db.resources.length, 639);
+  assert.equal(db.tags.length - before.tags.length, 8);
+  for (const key of Object.keys(before).filter((key) =>
+    Array.isArray(before[key]),
+  ))
+    assert.deepEqual(
+      db[key].slice(0, before[key].length),
+      before[key],
+      key + " preserves all historical data",
+    );
+  assert.deepEqual(db.categories, before.categories);
+  assert.deepEqual(db.spaces, before.spaces);
+  assert.equal(
+    new Set(db.resources.filter((r) => r.url).map((r) => resourceUrlKey(r.url)))
+      .size,
+    db.resources.filter((r) => r.url).length,
+  );
+  const saved = structuredClone(db);
+  addDesignSystems(db);
+  assert.deepEqual(db, saved);
+  db.seedVersion = 2;
+  addDesignSystems(db);
+  assert.deepEqual(db, saved);
+  assert.equal(audit.summary.sourceTableRows, 160);
+  assert.equal(
+    seed.resources.length + audit.existing.length + audit.omitted.length,
+    160,
+  );
+  const get = (title) => db.resources.find((r) => r.title === title);
+  for (const [a, b] of [
+    ["KoliBri — Public UI", "Kolibri Design System — Learning Equality"],
+    ["Base UI", "MUI Material UI"],
+    ["Fluent UI — Component Documentation", "Microsoft Fluent 2 Design System"],
+    ["IBM Carbon Design System", "IBM Design Language"],
+    ["IBM Design Language", "IBM Northstar"],
+  ])
+    assert.notEqual(get(a).id, get(b).id);
+  for (const title of ["SAP Fundamental", "OpenUI5", "JB Design System"])
+    assert.equal(db.resources.filter((r) => r.title === title).length, 1);
+  assert.equal(get("JB Design System").type, "documentation");
+  assert.ok(
+    !db.resources.some(
+      (r) => r.url === "https://github.com/microsoft/fluentui",
+    ),
+  );
+  const fluent = seed.resources.filter((r) => r.title.includes("Fluent"));
+  assert.ok(
+    fluent.every((r) =>
+      r.description.includes("https://github.com/microsoft/fluentui"),
+    ),
+  );
+  assert.ok(
+    get("GitHub Primer").description.includes(
+      "Related organization: https://github.com/primer/",
+    ),
+  );
+  assert.ok(
+    get("Ontario Design System").description.includes("Related release notes:"),
+  );
+  assert.ok(get("Foyer Design System").description.includes("restricted"));
+  assert.ok(get("AT UIKIT").url.endsWith("#/en"));
+  assert.ok(get("Pinterest Gestalt").url.endsWith("#/"));
+  assert.ok(seed.resources.every((r) => !r.tags.includes("Open Source")));
+  const uiverse = before.resources.find((r) => r.title === "Uiverse");
+  assert.deepEqual(
+    db.resources.find((r) => r.id === uiverse.id),
+    uiverse,
+  );
+  for (const entry of seed.resources) {
+    const r = db.resources.find((r) => r.url === entry.url);
+    assert.equal(
+      r.id,
+      "url:" +
+        encodeURIComponent(
+          resourceUrlKey(entry.url, { preserveProtocol: true }),
+        ),
+    );
+    assert.ok(
+      filterResources(db, { q: entry.title }).some((x) => x.id === r.id),
+    );
+    assert.ok(
+      filterResources(db, { category: entry.categoryIds[0] }).some(
+        (x) => x.id === r.id,
+      ),
+    );
+    const relation = db.tagRelations.find((x) => x.resourceId === r.id);
+    assert.ok(
+      filterResources(db, { tags: [relation.tagId] }).some(
+        (x) => x.id === r.id,
+      ),
+    );
+  }
+});
+
+test("design project identities match custom repository and legacy URLs without merging organizations or different purposes", async () => {
+  const { addSoftwarePatterns } = await server.ssrLoadModule(
+    "/src/features/resource/softwarePatterns.ts",
+  );
+  const { addDesignSystems } = await server.ssrLoadModule(
+    "/src/features/resource/designSystems.ts",
+  );
+  const db = repository.createLibrary();
+  addSoftwarePatterns(db);
+  const custom = (id, url) => ({
+    ...db.resources[0],
+    id,
+    url,
+    title: "User title " + id,
+    description: "User notes",
+    visitCount: 42,
+  });
+  const ant = custom(
+    "custom-ant",
+    " http://github.com/Ant-Design/Ant-Design.git/?utm_source=bookmark ",
+  );
+  ant.url = ant.url.trim(); // Valid serialized storage may retain noncanonical URL spelling.
+  const oldHero = custom("custom-hero", "https://nextui.org/");
+  const org = custom("custom-org", "https://github.com/primer/");
+  const figmaRepo = custom(
+    "custom-flowbite-repo",
+    "https://github.com/themesberg/flowbite",
+  );
+  const sharedFluentRepo = custom(
+    "custom-fluent-repo",
+    "https://github.com/microsoft/fluentui",
+  );
+  db.resources.push(ant, oldHero, org, figmaRepo, sharedFluentRepo);
+  for (const r of [ant, oldHero, org, figmaRepo, sharedFluentRepo])
+    db.categoryRelations.push({
+      resourceId: r.id,
+      categoryId: "ext-data",
+      order: 900,
+    });
+  ensureTag(db, "design-system");
+  ensureTag(db, "voice-and-tone");
+  ensureTag(db, "designer_resources");
+  const before = structuredClone(db);
+  const result = addDesignSystems(db);
+  assert.equal(result.duplicates, 2);
+  assert.equal(result.added, 156);
+  repository.validateLibrary(db);
+  for (const key of Object.keys(before).filter((key) =>
+    Array.isArray(before[key]),
+  ))
+    assert.deepEqual(db[key].slice(0, before[key].length), before[key]);
+  assert.ok(!db.resources.some((r) => r.title === "Ant Design"));
+  assert.ok(!db.resources.some((r) => r.title === "HeroUI"));
+  assert.ok(db.resources.some((r) => r.title === "GitHub Primer"));
+  assert.ok(
+    db.resources.some((r) => r.title === "Flowbite Design System — Figma Kit"),
+  );
+  assert.ok(
+    db.resources.some((r) => r.title === "Fluent UI — Component Documentation"),
+  );
+  assert.ok(
+    db.resources.some((r) => r.title === "Microsoft Fluent 2 Design System"),
+  );
+  assert.ok(
+    !db.tags.some(
+      (t) =>
+        t.name === "Design Systems" ||
+        t.name === "Voice & Tone" ||
+        t.name === "Designer Resources",
+    ),
+  );
+  const noTargets = repository.createLibrary();
+  addSoftwarePatterns(noTargets);
+  for (const c of [...noTargets.categories].filter((c) => !c.parentId))
+    removeCategory(noTargets, c.id);
+  const empty = structuredClone(noTargets);
+  const deferred = addDesignSystems(noTargets);
+  assert.equal(deferred.deferred, 158);
+  assert.deepEqual(noTargets, empty);
+});
+
+test("ordered design upgrade persists revisions once, survives reload and rolls back quota failures", async () => {
+  const original = structuredClone(repository.getLibrary());
+  try {
+    repository.commitLibrary(repository.createLibrary());
+    await Promise.all([
+      repository.upgradeResourceLibrary(),
+      repository.upgradeResourceLibrary(),
+    ]);
+    const raw = localStorage.getItem(repository.LIBRARY_KEY);
+    assert.equal(JSON.parse(raw).seedVersion, 3);
+    assert.equal(JSON.parse(raw).resources.length, 639);
+    window.dispatchEvent(
+      new window.StorageEvent("storage", { key: repository.LIBRARY_KEY }),
+    );
+    await repository.upgradeResourceLibrary();
+    assert.equal(localStorage.getItem(repository.LIBRARY_KEY), raw);
+    const version2 = repository.createLibrary();
+    const { addSoftwarePatterns } = await server.ssrLoadModule(
+      "/src/features/resource/softwarePatterns.ts",
+    );
+    addSoftwarePatterns(version2);
+    repository.commitLibrary(version2);
+    const stored = localStorage.getItem(repository.LIBRARY_KEY);
+    const descriptor = Object.getOwnPropertyDescriptor(
+      dom.window.Storage.prototype,
+      "setItem",
+    );
+    try {
+      dom.window.Storage.prototype.setItem = () => {
+        throw Error("Quota");
+      };
+      await assert.rejects(repository.upgradeResourceLibrary(), /Quota/);
+      assert.equal(localStorage.getItem(repository.LIBRARY_KEY), stored);
+      assert.equal(repository.getLibrary().seedVersion, 2);
+    } finally {
+      Object.defineProperty(
+        dom.window.Storage.prototype,
+        "setItem",
+        descriptor,
+      );
+    }
+    await repository.upgradeResourceLibrary();
+    assert.equal(repository.getLibrary().seedVersion, 3);
+  } finally {
+    repository.commitLibrary(original);
+  }
+});
+
+test("membership counts equal existing category and space filtering, including shared ancestors and tags", async () => {
+  const db = repository.createLibrary();
+  const { addSoftwarePatterns } = await server.ssrLoadModule(
+    "/src/features/resource/softwarePatterns.ts",
+  );
+  const { addDesignSystems } = await server.ssrLoadModule(
+    "/src/features/resource/designSystems.ts",
+  );
+  addSoftwarePatterns(db);
+  addDesignSystems(db);
+  const counts = countResourceMemberships(db);
+  for (const c of db.categories)
+    assert.equal(
+      counts.categories.get(c.id),
+      filterResources(db, { category: c.id }).length,
+      c.name.en,
+    );
+  for (const s of db.spaces)
+    assert.equal(
+      counts.spaces.get(s.id),
+      filterResources(db, { space: s.id }).length,
+      s.name.en,
+    );
+  for (const t of db.tags)
+    assert.equal(
+      counts.tags.get(t.id),
+      db.tagRelations.filter((r) => r.tagId === t.id).length,
+      t.name,
+    );
+  const shared = db.resources.find(
+    (r) => db.categoryRelations.filter((x) => x.resourceId === r.id).length > 1,
+  );
+  removeResources(db, [shared.id]);
+  const changed = countResourceMemberships(db);
+  for (const s of db.spaces)
+    assert.equal(
+      changed.spaces.get(s.id),
+      filterResources(db, { space: s.id }).length,
+    );
 });
 
 test("all 408 source bookmarks round-trip through Netscape parsing and match generated seeds", () => {

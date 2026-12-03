@@ -27,6 +27,15 @@ export async function upgradeSoftwareResources() {
   if (getLibrary().seedVersion >= 2 || failure) return;
   updateLibrary(addSoftwarePatterns);
 }
+
+/** Apply ordered revisions, loading each dataset only when the stored library needs it. */
+export async function upgradeResourceLibrary() {
+  await upgradeSoftwareResources();
+  if (getLibrary().seedVersion !== 2 || failure) return;
+  const { addDesignSystems } = await import("./designSystems.ts");
+  if (getLibrary().seedVersion !== 2 || failure) return;
+  updateLibrary(addDesignSystems);
+}
 /**
  * Build a fresh library from bundled bookmarks, legacy links, font references and
  * suggested tags. Used only when storage is absent or as a recovery fallback; does not

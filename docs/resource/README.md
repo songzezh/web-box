@@ -14,6 +14,13 @@ Resource manages external references and files. Tools remain browser utilities; 
 - [Migration and recovery](RESOURCE_MIGRATION.md)
 - [Implementation report and verification](DELIVERY.md)
 - [Software and architectural design patterns import](SOFTWARE_PATTERNS_IMPORT.md)
+- [Design systems and UI resource import](DESIGN_SYSTEMS_IMPORT.md)
+
+Seed revision 3 adds 158 design/UI references after the revision 2 software batch.
+Entering Resource loads only missing revisions, deduplicates the entire stored library,
+and preserves existing records and organization. Related repositories and source-table
+capabilities use existing description text; the Resource schema and UI are unchanged.
+No new categories are registered. See the report for retained links and exceptions.
 
 Seed revision 2 adds 111 software/design/architecture references when Resource is opened.
 The batch loads dynamically and merges against the entire stored library, preserving

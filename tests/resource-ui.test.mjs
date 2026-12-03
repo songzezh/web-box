@@ -100,8 +100,12 @@ const submit = (form) =>
   );
 
 test("resource creation, editing, bulk archive and confirmed deletion persist", async () => {
+  await act(async () => repository.upgradeResourceLibrary());
   await mount();
-  assert.equal(document.querySelectorAll(".rl-results article").length, 370);
+  assert.equal(document.querySelectorAll(".rl-results article").length, 639);
+  assert.ok(
+    document.querySelector(".rl-results").textContent.includes("Ant Design"),
+  );
   await click(button("Add Resource"));
   assert.ok(document.querySelector("dialog[open]"));
   await fill(document.querySelector("[name=title]"), "Resource UI Test");
@@ -135,7 +139,9 @@ test("resource creation, editing, bulk archive and confirmed deletion persist", 
     "archived",
   );
   await mount("/resource?status=archived");
-  row = [...document.querySelectorAll("article")].find((x) => x.textContent.includes("Resource UI Edited"));
+  row = [...document.querySelectorAll("article")].find((x) =>
+    x.textContent.includes("Resource UI Edited"),
+  );
   assert.ok(row);
   await click(row.querySelector("input[type=checkbox]"));
   await click(button("Delete"));
@@ -159,7 +165,11 @@ test("resource creation, editing, bulk archive and confirmed deletion persist", 
 });
 test("view preferences, tree expansion, route filters and existing language switching update the library", async () => {
   await mount("/resource/spaces/photography");
-  assert.ok(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent.includes("Photography"));
+  assert.ok(
+    document
+      .querySelector('.rl-breadcrumb [aria-current="page"]')
+      .textContent.includes("Photography"),
+  );
   await click(document.querySelector('[aria-label="Grid View"]'));
   assert.ok(document.querySelector(".rl-grid"));
   assert.equal(
@@ -172,12 +182,18 @@ test("view preferences, tree expansion, route filters and existing language swit
   assert.ok(document.querySelector("table"));
   assert.equal(document.querySelectorAll("tbody tr").length, 2);
   await act(async () => i18n.changeLanguage("zh-CN"));
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "字体");
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "字体",
+  );
   assert.ok(button("添加资源"));
   assert.ok(button("导入书签"));
   await act(async () => i18n.changeLanguage("en"));
-  const photographyToggle = document.querySelector('.rl-sidebar button[aria-label="Photography"]');
-  if (photographyToggle.getAttribute("aria-expanded") === "false") await click(photographyToggle);
+  const photographyToggle = document.querySelector(
+    '.rl-sidebar button[aria-label="Photography"]',
+  );
+  if (photographyToggle.getAttribute("aria-expanded") === "false")
+    await click(photographyToggle);
 
   assert.ok(
     JSON.parse(localStorage.getItem("web-box:resource-expanded")).includes(
@@ -318,11 +334,12 @@ test("mobile drawer selection closes the dialog and restores navigation-trigger 
   await mount("/resource");
   await click(document.querySelector(".rl-mobile-toggle"));
   assert.ok(document.querySelector(".rl-drawer").open);
-  await click(
-    document.querySelector('.rl-drawer .rl-home-link'),
-  );
+  await click(document.querySelector(".rl-drawer .rl-home-link"));
   assert.equal(document.querySelector(".rl-drawer").open, false);
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "All Resources",
+  );
   assert.equal(
     document.activeElement,
     document.querySelector(".rl-mobile-toggle"),
@@ -366,7 +383,16 @@ test("resource tree disclosures preserve nested state and keep filtering indepen
       createElement(
         MemoryRouter,
         { key: "tree-regression" },
-        createElement(ResourceSidebar, { db, onManage() {}, selectedTags: [], tagsExpanded: false, onTagsExpandedChange() {}, onTagsChange() {}, tagMode: "and", onTagModeChange() {} }),
+        createElement(ResourceSidebar, {
+          db,
+          onManage() {},
+          selectedTags: [],
+          tagsExpanded: false,
+          onTagsExpandedChange() {},
+          onTagsChange() {},
+          tagMode: "and",
+          onTagModeChange() {},
+        }),
       ),
     ),
   );
@@ -412,20 +438,35 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
   await mount("/resource/spaces/general/fonts");
   const sidebar = document.querySelector(".rl-sidebar");
   const viewport = sidebar.querySelector(".rl-sidebar-scroll");
-  const general = sidebar.querySelector('a[href="/resource/spaces/general"]').parentElement.querySelector("button");
-  const selected = sidebar.querySelector('a[href="/resource/spaces/general/fonts"]');
+  const general = sidebar
+    .querySelector('a[href="/resource/spaces/general"]')
+    .parentElement.querySelector("button");
+  const selected = sidebar.querySelector(
+    'a[href="/resource/spaces/general/fonts"]',
+  );
   assert.ok(selected);
   assert.equal(selected.getAttribute("aria-current"), "page");
   assert.equal(general.getAttribute("aria-expanded"), "true");
-  const heading = document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent;
+  const heading = document.querySelector(
+    '.rl-breadcrumb [aria-current="page"]',
+  ).textContent;
   assert.ok(sidebar.querySelector(".rl-sidebar-header"));
-  assert.equal(viewport.contains(sidebar.querySelector(".rl-sidebar-header")), false);
+  assert.equal(
+    viewport.contains(sidebar.querySelector(".rl-sidebar-header")),
+    false,
+  );
   await click(sidebar.querySelector('[aria-label="Collapse All"]'));
   assert.equal(general.getAttribute("aria-expanded"), "false");
   assert.equal(selected.getAttribute("aria-current"), "page");
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, heading);
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    heading,
+  );
   const scrolls = [];
-  Object.defineProperty(viewport, "clientHeight", { configurable: true, value: 200 });
+  Object.defineProperty(viewport, "clientHeight", {
+    configurable: true,
+    value: 200,
+  });
   viewport.getBoundingClientRect = () => ({ top: 50, bottom: 250 });
   selected.getBoundingClientRect = () => ({ top: 300, bottom: 332 });
   viewport.scrollBy = (options) => scrolls.push(options);
@@ -445,7 +486,9 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
   assert.equal(viewport.dataset.scrolling, "false");
   await click(document.querySelector(".rl-desktop-toggle"));
   assert.equal(sidebar.hidden, true);
-  assert.ok(document.querySelector('.rl-desktop-toggle[aria-label="Show Sidebar"]'));
+  assert.ok(
+    document.querySelector('.rl-desktop-toggle[aria-label="Show Sidebar"]'),
+  );
   await click(document.querySelector(".rl-desktop-toggle"));
   assert.equal(sidebar.hidden, false);
   assert.equal(sidebar.querySelector(".rl-sidebar-scroll"), viewport);
@@ -462,34 +505,68 @@ test("auxiliary filters stay independent of directory navigation, search and sor
   await mount("/resource/spaces/general/fonts?q=font&type=font&sort=za");
   const panel = document.querySelector(".rl-filters");
   assert.equal(panel.querySelectorAll("select").length, 3);
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
-  assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Sort"), false);
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters (1)",
+  );
+  assert.equal(
+    document.querySelector(".rl-active-filters").textContent.includes("Sort"),
+    false,
+  );
   await click(button("Reset Filters", panel));
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "Fonts",
+  );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   assert.equal(document.querySelector(".rl-active-filters"), null);
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters");
-  const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters",
+  );
+  const all = [...document.querySelectorAll(".rl-sidebar a")].find(
+    (a) => a.getAttribute("href").split("?")[0] === "/resource",
+  );
   await click(all);
   assert.equal(document.querySelector(".rl-search input").value, "");
   assert.equal(document.querySelector(".rl-sort select").value, "az");
   await mount("/resource?category=fonts&space=photography&type=font");
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
-  assert.equal(document.querySelector('.rl-filters select').value, "font");
-  assert.ok([...document.querySelectorAll(".rl-sidebar a")].some((a) => a.getAttribute("href").includes("type=font")));
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "Fonts",
+  );
+  assert.equal(document.querySelector(".rl-filters select").value, "font");
+  assert.ok(
+    [...document.querySelectorAll(".rl-sidebar a")].some((a) =>
+      a.getAttribute("href").includes("type=font"),
+    ),
+  );
 });
 
 test("directory selection retains filters and empty results offer scoped recovery", async () => {
-  await mount("/resource/spaces/general/fonts?q=not-a-real-resource&type=article");
-  assert.equal(document.querySelector(".rl-empty h2").textContent, "No matching resources.");
+  await mount(
+    "/resource/spaces/general/fonts?q=not-a-real-resource&type=article",
+  );
+  assert.equal(
+    document.querySelector(".rl-empty h2").textContent,
+    "No matching resources.",
+  );
   await click(button("Clear Search", document.querySelector(".rl-empty")));
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
-  assert.equal(document.querySelector('.rl-filters select').value, "article");
-  const all = [...document.querySelectorAll(".rl-sidebar a")].find((a) => a.getAttribute("href").split("?")[0] === "/resource");
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "Fonts",
+  );
+  assert.equal(document.querySelector(".rl-filters select").value, "article");
+  const all = [...document.querySelectorAll(".rl-sidebar a")].find(
+    (a) => a.getAttribute("href").split("?")[0] === "/resource",
+  );
   await click(all);
-  assert.equal(document.querySelector('.rl-filters select').value, "");
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters");
+  assert.equal(document.querySelector(".rl-filters select").value, "");
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters",
+  );
 });
 
 // Disclosure state is transient and shared; tag state belongs to the URL and composes with scope.
@@ -498,40 +575,76 @@ test("sidebar tags collapse independently, preserve multi-selection and reset wi
   const db = repository.getLibrary();
   const first = db.tags[0];
   const second = db.tags[1];
-  await mount(`/resource/spaces/general/fonts?q=font&type=font&sort=za&tags=${first.id}`);
+  await mount(
+    `/resource/spaces/general/fonts?q=font&type=font&sort=za&tags=${first.id}`,
+  );
   const trigger = () => document.querySelector(".rl-sidebar .rl-tags-trigger");
   assert.equal(trigger().getAttribute("aria-expanded"), "false");
   assert.equal(trigger().querySelector("small").textContent, "1");
   assert.equal(document.querySelectorAll(".rl-filters select").length, 3);
   assert.equal(document.querySelector(".rl-filters select[multiple]"), null);
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters (1)",
+  );
   await click(trigger());
-  const content = document.getElementById(trigger().getAttribute("aria-controls"));
+  const content = document.getElementById(
+    trigger().getAttribute("aria-controls"),
+  );
   assert.equal(content.getAttribute("aria-hidden"), "false");
-  assert.equal(content.querySelectorAll(".rl-tag-option").length, db.tags.length);
-  const firstInput = [...content.querySelectorAll(".rl-tag-option")].find((label) => label.textContent.includes(first.name)).querySelector("input");
+  assert.equal(
+    content.querySelectorAll(".rl-tag-option").length,
+    db.tags.length,
+  );
+  const firstInput = [...content.querySelectorAll(".rl-tag-option")]
+    .find((label) => label.textContent.includes(first.name))
+    .querySelector("input");
   assert.equal(firstInput.checked, true);
-  const secondInput = [...content.querySelectorAll(".rl-tag-option")].find((label) => label.textContent.includes(second.name)).querySelector("input");
+  const secondInput = [...content.querySelectorAll(".rl-tag-option")]
+    .find((label) => label.textContent.includes(second.name))
+    .querySelector("input");
   await click(secondInput);
   assert.equal(trigger().querySelector("small").textContent, "2");
   const mode = content.querySelector("select");
-  await act(async () => { mode.value = "or"; mode.dispatchEvent(new dom.window.Event("change", { bubbles: true })); });
+  await act(async () => {
+    mode.value = "or";
+    mode.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  });
   await click(trigger());
   assert.equal(content.hasAttribute("inert"), true);
-  assert.equal(document.querySelectorAll(".rl-active-filters button").length, 4);
-  assert.equal(document.querySelector(".rl-drawer .rl-tags-trigger").getAttribute("aria-expanded"), "false");
+  assert.equal(
+    document.querySelectorAll(".rl-active-filters button").length,
+    4,
+  );
+  assert.equal(
+    document
+      .querySelector(".rl-drawer .rl-tags-trigger")
+      .getAttribute("aria-expanded"),
+    "false",
+  );
   await click(trigger());
-  assert.equal(document.querySelector(".rl-drawer .rl-tags-trigger").getAttribute("aria-expanded"), "true");
+  assert.equal(
+    document
+      .querySelector(".rl-drawer .rl-tags-trigger")
+      .getAttribute("aria-expanded"),
+    "true",
+  );
   await click(button("Reset Filters", document.querySelector(".rl-filters")));
   assert.equal(trigger().querySelector("small"), null);
   assert.equal(trigger().getAttribute("aria-expanded"), "true");
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "Fonts",
+  );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   await mount(`/resource?tags=${first.id}`);
   assert.equal(trigger().getAttribute("aria-expanded"), "false");
   assert.equal(trigger().querySelector("small").textContent, "1");
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters");
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters",
+  );
 });
 
 test("legacy tag routes remain selectable and clearable through the sidebar", async () => {
@@ -542,7 +655,10 @@ test("legacy tag routes remain selectable and clearable through the sidebar", as
   await click(trigger);
   const panel = document.getElementById(trigger.getAttribute("aria-controls"));
   await click(panel.querySelector("input:checked"));
-  assert.equal(document.querySelector(".rl-sidebar .rl-tags-trigger small"), null);
+  assert.equal(
+    document.querySelector(".rl-sidebar .rl-tags-trigger small"),
+    null,
+  );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
 });
@@ -551,21 +667,56 @@ test("legacy tag routes remain selectable and clearable through the sidebar", as
 // 已停用的集合范围不能限制结果，也不能修改兼容保留的存储元数据。
 test("collection filters and sidebar entries are removed while historical links preserve other conditions", async () => {
   const before = structuredClone(repository.getLibrary());
-  await mount("/resource/spaces/general/fonts?collection=missing&q=font&sort=za&type=font");
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "Fonts");
+  await mount(
+    "/resource/spaces/general/fonts?collection=missing&q=font&sort=za&type=font",
+  );
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "Fonts",
+  );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
-  assert.equal(document.querySelector(".rl-filter-trigger").textContent, "Filters (1)");
-  assert.equal(document.querySelector(".rl-filters").textContent.includes("Collections"), false);
-  assert.equal(document.querySelector(".rl-active-filters").textContent.includes("Collection"), false);
-  assert.equal(document.querySelector(".rl-sidebar").textContent.includes("Collections"), false);
+  assert.equal(
+    document.querySelector(".rl-filter-trigger").textContent,
+    "Filters (1)",
+  );
+  assert.equal(
+    document.querySelector(".rl-filters").textContent.includes("Collections"),
+    false,
+  );
+  assert.equal(
+    document
+      .querySelector(".rl-active-filters")
+      .textContent.includes("Collection"),
+    false,
+  );
+  assert.equal(
+    document.querySelector(".rl-sidebar").textContent.includes("Collections"),
+    false,
+  );
   assert.equal(document.querySelector('a[href*="collection="]'), null);
-  assert.equal(document.querySelector(".rl-sidebar .rl-tags-trigger").getAttribute("aria-expanded"), "false");
-  const count = document.querySelectorAll(".rl-list article, .rl-grid article, tbody tr").length;
+  assert.equal(
+    document
+      .querySelector(".rl-sidebar .rl-tags-trigger")
+      .getAttribute("aria-expanded"),
+    "false",
+  );
+  const count = document.querySelectorAll(
+    ".rl-list article, .rl-grid article, tbody tr",
+  ).length;
   await mount("/resource/spaces/general/fonts?q=font&sort=za&type=font");
-  assert.equal(document.querySelectorAll(".rl-list article, .rl-grid article, tbody tr").length, count);
-  await mount("/resource/collections/deleted?collection=missing&q=font&sort=za&type=font");
-  assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
+  assert.equal(
+    document.querySelectorAll(".rl-list article, .rl-grid article, tbody tr")
+      .length,
+    count,
+  );
+  await mount(
+    "/resource/collections/deleted?collection=missing&q=font&sort=za&type=font",
+  );
+  assert.equal(
+    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
+    "All Resources",
+  );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
   assert.equal(document.querySelector(".rl-filters select").value, "font");
@@ -579,37 +730,53 @@ test("unified toolbar owns search, filters, sort, view and add with an accessibl
   assert.equal(document.querySelector(".rl-heading"), null);
   assert.equal(document.querySelector(".rl-intro"), null);
   const toolbar = document.querySelector(".rl-resource-toolbar");
-  assert.ok(toolbar.querySelector('.rl-search input'));
-  assert.ok(toolbar.querySelector('.rl-sort select'));
-  assert.ok(toolbar.querySelector('.rl-view-switch'));
-  const add = toolbar.querySelector('.rl-toolbar-add');
-  assert.equal(add, toolbar.querySelector('.rl-toolbar-actions').lastElementChild);
-  assert.equal(document.querySelector('.rl-filters').hidden, true);
-  const trigger = toolbar.querySelector('.rl-filter-trigger');
+  assert.ok(toolbar.querySelector(".rl-search input"));
+  assert.ok(toolbar.querySelector(".rl-sort select"));
+  assert.ok(toolbar.querySelector(".rl-view-switch"));
+  const add = toolbar.querySelector(".rl-toolbar-add");
+  assert.equal(
+    add,
+    toolbar.querySelector(".rl-toolbar-actions").lastElementChild,
+  );
+  assert.equal(document.querySelector(".rl-filters").hidden, true);
+  const trigger = toolbar.querySelector(".rl-filter-trigger");
   await click(trigger);
-  const popup = document.querySelector('.rl-filters');
+  const popup = document.querySelector(".rl-filters");
   assert.equal(popup.parentElement, document.body);
   assert.equal(popup.hidden, false);
-  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
-  assert.equal(document.activeElement, popup.querySelector('select'));
-  const select = popup.querySelector('select');
-  await act(async () => { select.value = 'font'; select.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
-  assert.equal(trigger.textContent.trim(), 'Filters (1)');
-  assert.equal(document.querySelector('.rl-filters').hidden, false);
-  await act(async () => document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  assert.equal(trigger.getAttribute("aria-expanded"), "true");
+  assert.equal(document.activeElement, popup.querySelector("select"));
+  const select = popup.querySelector("select");
+  await act(async () => {
+    select.value = "font";
+    select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  });
+  assert.equal(trigger.textContent.trim(), "Filters (1)");
+  assert.equal(document.querySelector(".rl-filters").hidden, false);
+  await act(async () =>
+    document.dispatchEvent(
+      new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    ),
+  );
   assert.equal(document.activeElement, trigger);
-  assert.equal(document.querySelector('.rl-filters').hidden, true);
+  assert.equal(document.querySelector(".rl-filters").hidden, true);
   await click(trigger);
-  await act(async () => toolbar.querySelector('.rl-search input').dispatchEvent(new dom.window.Event('pointerdown', { bubbles: true })));
-  assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  await act(async () =>
+    toolbar
+      .querySelector(".rl-search input")
+      .dispatchEvent(new dom.window.Event("pointerdown", { bubbles: true })),
+  );
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
   await click(add);
-  assert.ok(document.querySelector('.rl-modal form'));
-  await click(button('Cancel', document.querySelector('.rl-modal')));
+  assert.ok(document.querySelector(".rl-modal form"));
+  await click(button("Cancel", document.querySelector(".rl-modal")));
 });
 
 // Home resets conditions while preserving tree disclosure. / 首页重置筛选但保留目录展开。
 test("Resource Library title clears all conditions and shortcuts redirect without favorite UI", async () => {
-  await mount("/resource/spaces/general/fonts?q=font&type=font&status=active&source=builtin&tags=missing&sort=za&page=4");
+  await mount(
+    "/resource/spaces/general/fonts?q=font&type=font&status=active&source=builtin&tags=missing&sort=za&page=4",
+  );
   const expanded = localStorage.getItem("web-box:resource-expanded");
   await click(document.querySelector(".rl-sidebar .rl-home-link"));
   assert.equal(document.querySelector(".rl-search input").value, "");
@@ -617,18 +784,33 @@ test("Resource Library title clears all conditions and shortcuts redirect withou
   assert.equal(document.querySelector(".rl-active-filters"), null);
   assert.equal(document.querySelector(".rl-resource-tree a.active"), null);
   assert.equal(localStorage.getItem("web-box:resource-expanded"), expanded);
-  assert.equal(document.querySelector(".rl-sidebar-scroll").firstElementChild.className, "rl-resource-tree");
+  assert.equal(
+    document.querySelector(".rl-sidebar-scroll").firstElementChild.className,
+    "rl-resource-tree",
+  );
   for (const path of ["favorites", "recent", "read-later", "archive"]) {
-    await mount(`/resource/${path}?q=missing&tags=missing&sort=za&category=fonts`);
+    await mount(
+      `/resource/${path}?q=missing&tags=missing&sort=za&category=fonts`,
+    );
     assert.equal(document.querySelector(".rl-search input").value, "");
-    assert.equal(document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent, "All Resources");
-    assert.equal(document.querySelector(`.rl-sidebar a[href*="/${path}"]`), null);
+    assert.equal(
+      document.querySelector('.rl-breadcrumb [aria-current="page"]')
+        .textContent,
+      "All Resources",
+    );
+    assert.equal(
+      document.querySelector(`.rl-sidebar a[href*="/${path}"]`),
+      null,
+    );
   }
   await mount("/resource?favorite=true");
   assert.equal(document.querySelector(".rl-active-filters"), null);
   assert.equal(document.querySelector('[aria-label="Add to Favorites"]'), null);
   await click(document.querySelector('[aria-label="Table View"]'));
-  assert.equal(document.querySelector("thead").textContent.includes("Favorites"), false);
+  assert.equal(
+    document.querySelector("thead").textContent.includes("Favorites"),
+    false,
+  );
   await click(button("Add Resource"));
   assert.equal(document.querySelector('[name="favorite"]'), null);
   await click(button("Cancel", document.querySelector(".rl-modal")));

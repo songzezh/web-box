@@ -1,11 +1,17 @@
 import { normalizeUrl } from "./bookmarkParser.ts";
 
 /** Comparison only: never rewrite stored URLs or IDs. Preserve semantic queries/fragments. */
-export function resourceUrlKey(value: string): string | undefined {
+export function resourceUrlKey(
+  value: string,
+  options: { preserveProtocol?: boolean } = {},
+): string | undefined {
   const valid = normalizeUrl(value.trim());
   if (!valid) return undefined;
   const url = new URL(valid);
-  url.protocol = "https:";
+  // New batches can require explicit HTTP→HTTPS redirect evidence. GitHub upgrades
+  // are confirmed; the default retains the existing comparison/ID contract.
+  if (!options.preserveProtocol || url.hostname === "github.com")
+    url.protocol = "https:";
   url.pathname = url.pathname.replace(/\/+$/, "") || "/";
   for (const key of [...url.searchParams.keys()])
     if (/^utm_/i.test(key) || /^(fbclid|gclid|msclkid)$/i.test(key))
