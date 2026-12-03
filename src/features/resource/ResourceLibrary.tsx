@@ -5,6 +5,7 @@
  *
  * 协调共享仓库上的资源路由、URL 筛选、选择及对话框；展示偏好单独持久化。旧分类路由复用相同筛选流程。
  */
+import { SidebarContainer, SidebarDrawerFrame } from "../../components/ui/Sidebar/Sidebar";
 import { useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
@@ -342,11 +343,10 @@ export default function ResourceLibrary({
     return <Navigate replace to={{ pathname: destination, search: next.toString() }} />;
   }
   return (
-    <section aria-label={notFound ? t("lib.notFound") : title} className={"rl-layout" + (collapsed ? " rl-collapsed" : "")}>
-      <aside className="rl-sidebar" hidden={collapsed}>{nav()}</aside>
-      <dialog
+    <section aria-label={notFound ? t("lib.notFound") : title} className={"rl-layout sidebar-layout" + (collapsed ? " rl-collapsed" : "")}>
+      <SidebarContainer hidden={collapsed}>{nav()}</SidebarContainer>
+      <SidebarDrawerFrame
         ref={drawer}
-        className="rl-drawer"
         aria-label={t("lib.title")}
         onCancel={() => trigger.current?.focus()}
       >
@@ -360,7 +360,7 @@ export default function ResourceLibrary({
           <X size={20} />
         </button>
         {nav(true)}
-      </dialog>
+      </SidebarDrawerFrame>
       <div className="rl-content">
           <nav className="rl-breadcrumb" aria-label={t("lib.breadcrumb")}>
             <Link to="/resource" onClick={resetHome}>{t("lib.title")}</Link>

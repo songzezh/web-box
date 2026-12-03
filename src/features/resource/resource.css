@@ -7,7 +7,7 @@
  */
 .rl-layout {
     display: grid;
-    grid-template-columns: 256px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     max-width: 1584px;
     margin: auto;
     min-height: calc(100dvh - 48px);
@@ -86,282 +86,6 @@
     background: var(--cds-link-hover)
 }
 
-/*
- * Offset sticky navigation by the shared header height and scroll long trees independently.
- * 按共享页头高度偏移粘性导航，长分类树独立滚动。
- */
-.rl-sidebar {
-    position: sticky;
-    top: var(--app-header-height);
-    height: calc(100dvh - var(--app-header-height));
-    overflow: hidden;
-    min-width: 0;
-    border-right: 1px solid var(--cds-border-subtle);
-    background: var(--cds-layer-01)
-}
-
-.rl-navigation {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-    min-width: 0;
-    overflow: hidden
-}
-
-.rl-navigation h2 {
-    padding: 0;
-    flex: 1;
-    min-width: 0;
-    font-size: 16px;
-    font-weight: 600
-}
-
-/* Fixed title above a single native viewport, including inside the mobile dialog.
- * 标题固定在唯一的原生滚动视口上方，移动抽屉复用同一布局。 */
-.rl-sidebar[hidden] { display: none }
-.rl-sidebar-header {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 4px;
-    padding: 20px 8px 12px 20px
-}
-.rl-navigation .rl-sidebar-header button {
-    width: 32px;
-    height: 32px;
-    min-height: 32px;
-    padding: 8px;
-    background: transparent
-}
-.rl-navigation .rl-sidebar-header button:hover { background: var(--cds-layer-hover) }
-.rl-sidebar-scroll {
-    flex: 1;
-    min-height: 0;
-    min-width: 0;
-    padding: 0 8px 32px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scrollbar-gutter: stable;
-    overflow-anchor: none;
-    --rl-scroll-thumb: color-mix(in srgb, var(--cds-text-secondary) 6%, transparent);
-    --rl-scroll-visible: color-mix(in srgb, var(--cds-text-secondary) 28%, transparent);
-    --rl-scroll-active: color-mix(in srgb, var(--cds-text-secondary) 44%, transparent)
-}
-.rl-sidebar-scroll:hover,
-.rl-sidebar-scroll:focus-within,
-.rl-sidebar-scroll[data-scrolling="true"] { --rl-scroll-thumb: var(--rl-scroll-visible) }
-.rl-sidebar-scroll:active { --rl-scroll-thumb: var(--rl-scroll-active) }
-.rl-sidebar-scroll:focus-visible,
-.rl-sidebar-header button:focus-visible {
-    outline: 2px solid var(--cds-focus);
-    outline-offset: -2px
-}
-/* Standard properties take precedence in modern browsers; WebKit is fallback only.
- * 现代浏览器优先标准属性，仅在不支持时启用 WebKit 回退。 */
-@supports (scrollbar-width: thin) {
-    .rl-sidebar-scroll { scrollbar-width: thin; scrollbar-color: var(--rl-scroll-thumb) transparent }
-}
-@supports not (scrollbar-width: thin) {
-    .rl-sidebar-scroll::-webkit-scrollbar { width: 5px; height: 5px }
-    .rl-sidebar-scroll::-webkit-scrollbar-track,
-    .rl-sidebar-scroll::-webkit-scrollbar-corner { background: transparent }
-    .rl-sidebar-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0 }
-    .rl-sidebar-scroll::-webkit-scrollbar-thumb { background: var(--rl-scroll-thumb); border-radius: 999px }
-    .rl-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: var(--rl-scroll-active) }
-}
-@media (hover: none), (pointer: coarse) {
-    .rl-sidebar-scroll { --rl-scroll-thumb: var(--rl-scroll-visible) }
-}
-@media (forced-colors: active) {
-    .rl-sidebar-scroll { scrollbar-color: auto }
-}
-
-.rl-navigation h3 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 12px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--cds-text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 1px
-}
-
-.rl-navigation h3 button {
-    min-height: 24px;
-    padding: 0 8px
-}
-
-.rl-navigation a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 8px 12px;
-    color: var(--cds-text-primary);
-    border-left: 2px solid transparent;
-    min-width: 0
-}
-
-.rl-navigation a:hover {
-    background: var(--cds-layer-hover)
-}
-
-.rl-navigation a.active {
-    background: var(--cds-selected);
-    border-left-color: var(--cds-link-primary);
-    color: var(--cds-link-primary)
-}
-
-.rl-navigation a span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1
-}
-
-.rl-navigation small {
-    margin-left: auto;
-    font-size: 11px;
-    color: var(--cds-text-secondary)
-}
-
-/* From Uiverse.io by ashif_6672 */
-.rl-resource-tree,
-.rl-resource-tree-children {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0
-}
-
-.rl-resource-tree-item {
-    position: relative;
-    min-width: 0;
-    padding-top: 4px
-}
-
-/* Draw each sibling's vertical segment; the last stops at its row center.
- * 按同级节点分段画竖线，末节点在行中心结束，避免尾线穿过后代。 */
-.rl-resource-tree-children {
-    margin-left: 15px;
-    padding-left: 8px
-}
-
-.rl-resource-tree-children>.rl-resource-tree-item::before {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: 0;
-    bottom: 0;
-    border-left: 1px solid color-mix(in srgb, var(--cds-border-subtle) 65%, transparent)
-}
-
-.rl-resource-tree-children>.rl-resource-tree-item:last-child::before {
-    bottom: auto;
-    height: 20px
-}
-
-.rl-resource-tree-children>.rl-resource-tree-item::after {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: 20px;
-    width: 8px;
-    border-top: 1px solid color-mix(in srgb, var(--cds-border-subtle) 65%, transparent)
-}
-
-.rl-resource-tree-row {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    min-width: 0;
-    color: var(--cds-text-secondary);
-    transition: background-color 160ms ease-in-out
-}
-
-.rl-resource-tree-row:hover {
-    background: var(--cds-layer-hover)
-}
-
-.rl-resource-tree-row:has(> a.active) {
-    background: var(--cds-selected);
-    color: var(--cds-link-primary)
-}
-
-.rl-navigation .rl-resource-tree-row>button,
-.rl-resource-tree-leaf {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-    min-height: 32px;
-    padding: 8px;
-    color: inherit;
-    background: transparent
-}
-
-.rl-navigation .rl-resource-tree-row>a {
-    flex: 1;
-    min-width: 0;
-    height: 32px;
-    min-height: 32px;
-    padding: 4px 8px 4px 0;
-    border: 0;
-    background: transparent;
-    font-size: 14px;
-    letter-spacing: .16px;
-    font-weight: 400
-}
-
-.rl-navigation .rl-resource-tree-row>a.active {
-    font-weight: 500
-}
-
-.rl-resource-tree-row svg {
-    flex-shrink: 0
-}
-
-.rl-resource-tree-row small {
-    flex-shrink: 0
-}
-
-.rl-resource-tree-row> :focus-visible {
-    outline: 2px solid var(--cds-focus);
-    outline-offset: -2px
-}
-
-/* Keep children mounted and inert while clipped; no height guesswork at any depth.
- * 子节点保持挂载，折叠时禁用焦点；Grid 无需预估各级目录高度。 */
-.rl-resource-tree-expansion {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 280ms ease-in-out
-}
-
-.rl-resource-tree-expansion[data-expanded="true"] {
-    grid-template-rows: 1fr
-}
-
-.rl-resource-tree-clip {
-    min-height: 0;
-    min-width: 0;
-    overflow: hidden
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .rl-resource-tree-expansion,
-    .rl-resource-tree-row {
-        transition: none
-    }
-}
-
 .rl-content {
     padding: 16px 32px 48px;
     min-width: 0
@@ -398,36 +122,116 @@
 }
 
 .rl-filters {
-    position: fixed; z-index: 100; overflow: auto; padding: 16px;
-    background: var(--cds-layer-01); color: var(--cds-text-primary);
-    border: 1px solid var(--cds-border-subtle); box-shadow: 0 2px 6px rgb(0 0 0 / 15%)
+    position: fixed;
+    z-index: 100;
+    overflow: auto;
+    padding: 16px;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    border: 1px solid var(--cds-border-subtle);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 15%)
 }
-.rl-filters[hidden] { display: none }
-.rl-filters select, .rl-filters button {
-    font: inherit; color: var(--cds-text-primary); background: var(--cds-layer-01);
-    border: 0; min-height: 40px; padding: 8px 12px
+
+.rl-filters[hidden] {
+    display: none
 }
-.rl-filters select { border-bottom: 1px solid var(--cds-border-subtle) }
-.rl-filters button { cursor: pointer }
-.rl-filters button:hover { background: var(--cds-layer-hover) }
-.rl-filters :focus-visible { outline: 2px solid var(--cds-focus); outline-offset: -2px }
-.rl-resource-toolbar { padding-block: 8px; min-width: 0 }
-.rl-resource-toolbar .rl-search { flex: 1 1 200px; min-width: 0 }
-.rl-toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; min-width: 0 }
-.rl-toolbar-actions > * { flex-shrink: 0 }
-.rl-toolbar-actions .rl-sort { min-width: 0; max-width: 100% }
-.rl-sort select { max-width: 100%; height: 40px }
-.rl-toolbar-add { margin-inline-start: auto; white-space: nowrap }
-.rl-resource-toolbar button { height: 40px }
-.rl-content { container-type: inline-size }
-.rl-toolbar-secondary-label { display: none }
+
+.rl-filters select,
+.rl-filters button {
+    font: inherit;
+    color: var(--cds-text-primary);
+    background: var(--cds-layer-01);
+    border: 0;
+    min-height: 40px;
+    padding: 8px 12px
+}
+
+.rl-filters select {
+    border-bottom: 1px solid var(--cds-border-subtle)
+}
+
+.rl-filters button {
+    cursor: pointer
+}
+
+.rl-filters button:hover {
+    background: var(--cds-layer-hover)
+}
+
+.rl-filters :focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: -2px
+}
+
+.rl-resource-toolbar {
+    padding-block: 8px;
+    min-width: 0
+}
+
+.rl-resource-toolbar .rl-search {
+    flex: 1 1 200px;
+    min-width: 0
+}
+
+.rl-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: auto;
+    min-width: 0
+}
+
+.rl-toolbar-actions>* {
+    flex-shrink: 0
+}
+
+.rl-toolbar-actions .rl-sort {
+    min-width: 0;
+    max-width: 100%
+}
+
+.rl-sort select {
+    max-width: 100%;
+    height: 40px
+}
+
+.rl-toolbar-add {
+    margin-inline-start: auto;
+    white-space: nowrap
+}
+
+.rl-resource-toolbar button {
+    height: 40px
+}
+
+.rl-content {
+    container-type: inline-size
+}
+
+.rl-toolbar-secondary-label {
+    display: none
+}
+
 @container (max-width: 720px) {
-    .rl-resource-toolbar .rl-search { flex-basis: calc(100% - 48px) }
-    .rl-toolbar-actions { width: 100%; margin-inline-start: 0 }
+    .rl-resource-toolbar .rl-search {
+        flex-basis: calc(100% - 48px)
+    }
+
+    .rl-toolbar-actions {
+        width: 100%;
+        margin-inline-start: 0
+    }
 }
+
 @container (max-width: 420px) {
-    .rl-toolbar-add span { display: none }
-    .rl-toolbar-actions { gap: 4px }
+    .rl-toolbar-add span {
+        display: none
+    }
+
+    .rl-toolbar-actions {
+        gap: 4px
+    }
 }
 
 .rl-filter-grid {
@@ -474,7 +278,14 @@
     color: var(--cds-text-secondary)
 }
 
-.rl-breadcrumb { min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; color: var(--cds-text-secondary); padding-block: 4px 8px }
+.rl-breadcrumb {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cds-text-secondary);
+    padding-block: 4px 8px
+}
 
 .rl-layout .rl-check,
 .rl-filters .rl-check,
@@ -725,10 +536,6 @@
  * editors and the mobile drawer.
  * 原生模态对话框进入浏览器顶层，背景样式同时用于编辑器及移动抽屉。
  */
-.rl-drawer::backdrop {
-    background: rgb(0 0 0 / .5)
-}
-
 .rl-form {
     display: grid;
     gap: 16px;
@@ -827,34 +634,13 @@
     display: none !important
 }
 
-.rl-drawer {
-    position: fixed;
-    inset: 0 auto 0 0;
-    margin: 0;
-    height: 100dvh;
-    max-height: none;
-    width: min(300px, 85vw);
-    border: 0;
-    padding: 8px;
-    background: var(--cds-background);
-    color: var(--cds-text-primary);
-    overflow: hidden
-}
-
-.rl-drawer[open] {
-    display: flex;
-    flex-direction: column
-}
-.rl-drawer > button { align-self: flex-end; flex-shrink: 0 }
-.rl-drawer > .rl-navigation { flex: 1; height: auto }
-
 /*
  * Reduce dense result layouts at the intermediate width while retaining resource actions.
  * 在中等宽度缩减密集结果布局，同时保留资源操作。
  */
 @media(max-width:1055px) {
     .rl-layout {
-        grid-template-columns: 240px minmax(0, 1fr)
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr)
     }
 
     .rl-content {
@@ -922,47 +708,4 @@
     .rl-form-grid {
         grid-template-columns: 1fr
     }
-}
-/* Tags disclosure uses theme tokens and no persisted expansion state.
- * 标签分组复用主题变量；展开可见性不影响筛选条件。 */
-.rl-sidebar-tags h3 { padding: 12px 0 0 }
-.rl-navigation h3 .rl-tags-trigger {
-    display: flex; align-items: center; gap: 8px; width: 100%;
-    padding: 8px 12px; background: transparent; color: inherit;
-    font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left
-}
-.rl-tags-trigger span { flex: 1 }
-.rl-tags-trigger svg { transition: transform 150ms ease }
-.rl-tags-trigger[aria-expanded="true"] svg { transform: rotate(90deg) }
-.rl-tags-trigger:hover, .rl-tag-option:hover { background: var(--cds-layer-hover) }
-.rl-tags-trigger:focus-visible, .rl-tag-option:focus-within {
-    outline: 2px solid var(--cds-focus); outline-offset: -2px
-}
-.rl-tags-expansion { display: grid; grid-template-rows: 0fr; visibility: hidden;
-    transition: grid-template-rows 150ms ease, visibility 150ms }
-.rl-tags-expansion[data-expanded="true"] { grid-template-rows: 1fr; visibility: visible }
-.rl-tags-clip { min-height: 0; overflow: hidden }
-.rl-tag-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer }
-.rl-tag-option span { flex: 1; min-width: 0; overflow-wrap: anywhere }
-.rl-tag-option input { accent-color: var(--cds-link-primary) }
-.rl-tag-mode { display: grid; gap: 4px; padding: 8px 12px; color: var(--cds-text-secondary); font-size: 12px }
-.rl-tag-mode select { width: 100%; min-width: 0 }
-@media (prefers-reduced-motion: reduce) {
-    .rl-tags-trigger svg, .rl-tags-expansion { transition: none }
-}
-
-/* Title remains typographic navigation in both themes. / 两种主题均保留标题式导航。 */
-.rl-navigation .rl-sidebar-header .rl-home-link {
-    display: inline;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-decoration: none
-}
-.rl-navigation .rl-sidebar-header .rl-home-link:hover { color: var(--cds-link-primary) }
-.rl-navigation .rl-sidebar-header .rl-home-link:focus-visible {
-    outline: 2px solid var(--cds-focus);
-    outline-offset: 3px
 }

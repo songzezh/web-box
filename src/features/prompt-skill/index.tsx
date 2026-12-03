@@ -8,7 +8,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { Modal } from "../resource/components/Modal";
+import { SidebarContainer, SidebarDrawer } from "../../components/ui/Sidebar/Sidebar";
+import { PromptSkillSidebar } from "./components/PromptSkillSidebar";
 import { ArrowDownWideNarrow, Menu } from "lucide-react";
 import { categoriesFor, domainConfigs, typeConfig } from "./config";
 import type { PromptSkillDomain } from "./types";
@@ -47,7 +48,7 @@ export default function PromptSkill({
   return <PromptSkillPage key={domain} domain={domain} />;
 }
 function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
-  const { label, localized } = usePromptSkillTranslation();
+  const { label } = usePromptSkillTranslation();
   const pageId = useId();
   const [seeds, setSeeds] = useState<PromptSkillResource[] | null>(null);
   const [library, setLibrary] = useState<PromptSkillLibrary>(emptyLibrary);
@@ -55,6 +56,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const categories = categoriesFor(domain, query.resourceType);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
   const listViewport = useRef<HTMLDivElement>(null);
   const [sort, setSort] = useState("updated");
   const [limit, setLimit] = useState(24);
@@ -247,35 +249,18 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
     const base = { ...newPrompt(), domain, task: group.id, categoryId: group.children.some((c) => c.id === query.categoryId) ? query.categoryId : group.children[0].id };
     setEditor(type === "prompt" ? base : { ...base, type, content: "" });
   };
-  const navigation = (mobile = false) => {
-    const select = (task: string, categoryId = "") => {
+  const navigation = (mobile = false) => <PromptSkillSidebar
+    domain={domain} categories={categories} task={query.task} categoryId={query.categoryId}
+    tags={tags} selectedTag={query.tags} tagsOpen={tagsOpen} onTagsOpen={setTagsOpen}
+    onTag={(tags) => updateQuery({ tags })} collapsedGroups={collapsedGroups} onCollapsedGroups={setCollapsedGroups}
+    showTemplates={domain === "image-design" && query.resourceType !== "skill"}
+    onSelect={(task, categoryId = "") => {
       updateQuery({ task, categoryId });
       if (mobile) setNavigationOpen(false);
-    };
-    const item = (id: string, text: string, task: string, child = false) => (
-      <button key={id} className={child ? "ip-category-child" : ""} aria-current={(child ? query.categoryId === id : query.task === task && !query.categoryId) ? "true" : undefined} onClick={() => select(task, child ? id : "")}>
-        <span>{text}</span>
-      </button>
-    );
-    return <nav className="ip-category-navigation" aria-label={label("category")}>
-      <h2>{label("categories")}</h2>
-      {item("all", label("allCategories"), "all")}
-      {categories.map((group) => domain === "development" ? <div key={group.id}>{group.children.map((c) => item(c.id, localized(c), group.id, true))}</div> : <details key={group.id} open>
-        <summary>{localized(group)}</summary>
-        {item(group.id, label("all") + " · " + localized(group), group.id)}
-        {group.children.map((c) => item(c.id, localized(c), group.id, true))}
-      </details>)}
-      {domain === "image-design" && query.resourceType !== "skill" && item("templates", label("templates"), "templates")}
-      <button className="ip-tags-toggle" aria-expanded={tagsOpen} onClick={() => setTagsOpen(!tagsOpen)}>{label("tags")} {query.tags ? "· 1" : ""}<span aria-hidden="true">{tagsOpen ? "⌄" : "›"}</span></button>
-      {tagsOpen && <div className="ip-tag-list">
-        {query.tags && <button onClick={() => updateQuery({ tags: "" })}>{label("clearTags")}</button>}
-        {tags.map((tag) => <button key={tag} aria-pressed={query.tags === tag} onClick={() => updateQuery({ tags: query.tags === tag ? "" : tag })}>{tag}</button>)}
-      </div>}
-    </nav>;
-  };
+    }} />;
   return (
-    <section className="ip-page" aria-label={label("title")}>
-      <aside className="ip-sidebar">{navigation()}</aside>
+    <section className="ip-page sidebar-layout" aria-label={label("title")}>
+      <SidebarContainer className="ip-sidebar">{navigation()}</SidebarContainer>
       <div className="ip-main">
       <div className="ip-toolbar">
         <button className="ip-navigation-trigger" title={label("categories")} aria-label={label("categories")} aria-haspopup="dialog" onClick={() => setNavigationOpen(true)}><Menu size={18} /></button>
@@ -306,7 +291,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
       {results.length > limit && <button onClick={() => setLimit(limit + 24)}>{label("loadMore")}</button>}
       </div>
       </div>
-      {navigationOpen && <Modal title={label("categories")} className="ip-navigation-drawer" close={() => setNavigationOpen(false)}>{navigation(true)}</Modal>}
+      {navigationOpen && <SidebarDrawer title={label("title")} closeLabel={label("close")} close={() => setNavigationOpen(false)}>{navigation(true)}</SidebarDrawer>}
       {detail && (
         <Suspense fallback={<p>{label("loading")}</p>}>
           <ResourceDetailModal

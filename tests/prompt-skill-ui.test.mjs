@@ -142,8 +142,19 @@ test("global search, navigation, filters and progressive rendering combine", asy
   await click(button("Prompt"));
   await click(button("Load more"));
   assert.equal(cards().length, 41);
-  await click(button("All · Understanding"));
+  await click([...document.querySelectorAll(".sidebar-navigation-item")].find((node) => node.textContent === "Understanding"));
   assert.equal(cards().length, 6);
+  const disclosure = document.querySelector('.ip-sidebar button[aria-label="Understanding"]');
+  const childPanel = document.getElementById(disclosure.getAttribute("aria-controls"));
+  await click(disclosure);
+  assert.equal(disclosure.getAttribute("aria-expanded"), "false");
+  assert.ok(childPanel.hasAttribute("inert"));
+  assert.equal(cards().length, 6, "collapse is independent from category selection");
+  await click(disclosure);
+  assert.equal(childPanel.hasAttribute("inert"), false);
+  const viewport = document.querySelector(".ip-sidebar .rl-sidebar-scroll");
+  await act(async () => viewport.dispatchEvent(new dom.window.Event("scroll")));
+  assert.equal(viewport.dataset.scrolling, "true");
   await change(
     document.querySelector(".ip-toolbar input[type=search]"),
     "without markdown",
@@ -154,13 +165,13 @@ test("global search, navigation, filters and progressive rendering combine", asy
   await click(document.querySelector("dialog .modal-window-header button"));
   assert.equal(document.querySelector("dialog"), null);
   await change(document.querySelector(".ip-toolbar input[type=search]"), "");
-  await click(button("All Categories", document.querySelector(".ip-sidebar")));
-  const tagsToggle = document.querySelector(".ip-tags-toggle");
+  await click(document.querySelector(".ip-sidebar .sidebar-home-action"));
+  const tagsToggle = document.querySelector(".ip-sidebar .rl-tags-trigger");
   assert.equal(tagsToggle.getAttribute("aria-expanded"), "false");
   await click(tagsToggle);
-  const tag = document.querySelector(".ip-tag-list button");
+  const tag = document.querySelector(".ip-sidebar .rl-tag-option input");
   await click(tag);
-  assert.equal(document.querySelector(".ip-tag-list button[aria-pressed=true]").textContent, tag.textContent);
+  assert.equal(document.querySelector(".ip-sidebar .rl-tag-option input:checked"), tag);
   assert.ok(cards().length > 0);
   await click(button("Clear tags"));
   assert.equal(cards().length, 24);
@@ -260,7 +271,7 @@ test("Chinese UI and theme switch retain original prompt language and local reco
   await click(document.querySelector(".ip-card-main"));
   assert.match(document.querySelector("dialog pre").textContent, /Create|Use/);
   await click(document.querySelector("dialog .modal-window-header button"));
-  assert.ok(button("全部 · 图像理解") || [...document.querySelectorAll(".ip-sidebar summary")].some((node) => node.textContent === "图像理解"));
+  assert.ok([...document.querySelectorAll(".ip-sidebar .sidebar-navigation-item")].some((node) => node.textContent === "图像理解"));
   const theme = document.querySelector(".theme-toggle");
   await click(theme);
   assert.ok(document.documentElement.dataset.theme);
@@ -1079,14 +1090,20 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
     await change(host.querySelector('input[type="search"]'), "dashboard");
     await click(tab("Prompt"));
     await click(button("Code Generation", host));
-    await click(host.querySelector(".ip-tags-toggle"));
-    await click(button("React", host));
+    await click(host.querySelector(".ip-sidebar .rl-tags-trigger"));
+    await click(host.querySelector(".rl-tag-option input"));
     await click(tab("Skill"));
     assert.equal(button("Code Generation", host).getAttribute("aria-current"), "true");
-    assert.equal(button("React", host).getAttribute("aria-pressed"), "true");
+    assert.equal(host.querySelector(".rl-tag-option input").checked, true);
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    await click(host.querySelector(".sidebar-home-action"));
+    assert.equal(tab("Skill").getAttribute("aria-selected"), "true");
+    assert.equal(host.querySelector('input[type="search"]').value, "dashboard");
+    assert.equal(host.querySelector(".rl-tag-option input").checked, true);
+    assert.equal(host.querySelector('.sidebar-navigation-item[aria-current="true"]'), null);
+    assert.equal(host.querySelector(".ip-sidebar").textContent.includes("All Categories"), false);
     await click(tab("Design"));
-    assert.equal(button("All Categories", host).getAttribute("aria-current"), "true");
+    assert.equal(host.querySelector(".sidebar-home-action").getAttribute("aria-current"), "true");
     assert.equal(host.querySelector('input[type="search"]').value, "dashboard");
     assert.equal(button("Code Generation", host), undefined);
     await click(button("Design System", host));
@@ -1097,7 +1114,7 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
     await act(async () => tab("Design").dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
     assert.equal(tab("Skill").getAttribute("aria-selected"), "true");
     assert.equal(document.activeElement, tab("Skill"));
-    assert.equal(button("All Categories", host).getAttribute("aria-current"), "true");
+    assert.equal(host.querySelector(".sidebar-home-action").getAttribute("aria-current"), "true");
     const trigger = host.querySelector(".ip-navigation-trigger");
     trigger.focus();
     await click(trigger);

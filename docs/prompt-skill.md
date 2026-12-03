@@ -115,3 +115,38 @@ Development 三种类型及图像 Skill 的共享文档表单支持 `.md` / `.ma
 
 
 本次验证结果：TypeScript（tsc -b）、ESLint、git diff --check 通过；完整测试集使用 `node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs` 串行执行，114/114 通过（包含 18 项 Prompt & Skill UI 测试）。生产构建成功，Prompt & Skill JS 分包约 19.29 kB（gzip 6.96 kB），没有新增大型依赖，编辑器、详情和 Markdown 仍独立分包。本地浏览器预览被浏览器安全策略拒绝，未绕过限制；多尺寸和明暗主题的真实浏览器视觉验收仍未完成。
+
+
+## Resource 侧栏统一（2026-12-03）
+
+本节替代上一轮侧栏的独立尺寸和导航样式实现。顶部 Tabs、卡片、详情、编辑器、筛选函数和数据模型保持原职责。
+
+### 实现分析与差异
+
+Resource 原侧栏使用 256px 宽度，在 1055px 以下为 240px，767px 以下切换左侧原生 Drawer。标题固定，目录和 Tags 位于一个独立滚动区。目录行为是 32px 行高、文件夹展开按钮与路由链接分离，子树保持挂载，通过 Grid 动画及 inert 收起；现有目录图标是 Folder / FolderOpen / File，Tags 才使用旋转 Chevron。子树连接线、15px + 8px 缩进、选中背景和滚动条反馈均由原 resource.css 定义。
+
+此前 Prompt & Skill 使用 232/220px 宽度、独立按钮高亮、原生 details 分类、独立标签按钮及居中 Modal 导航，与 Resource 并非同一实现。
+
+### 共享 UI 与文件职责
+
+- 新增 `src/components/ui/Sidebar/Sidebar.tsx`：SidebarContainer、SidebarNavigation、SidebarHeader、SidebarScrollArea、SidebarTreeNode、SidebarCollapsibleSection、SidebarTagOption、SidebarDrawerFrame 及受控 SidebarDrawer。仅依赖 React 和 lucide-react，不包含路由、Repository、书签或持久化代码。
+- 新增 `src/components/ui/Sidebar/sidebar.css`：迁移 Resource 原侧栏、目录连接线、展开动画、Tags 和 Drawer 样式，保留 rl-* 类名以兼容既有样式选择器与测试。统一 sidebar-width 变量及平板断点，Prompt 的操作型导航节点补充与 Resource 链接节点等效的样式，不使用全局元素覆盖。
+- 修改 `src/features/resource/components/ResourceSidebar.tsx`：通过共享组件渲染原导航；ResourceTreeNode 仅负责 NavLink 和 URL 查询的业务适配。保留分类数量、目录展开偏好、定位选中目录、全部收起、多选 Tags 和 AND/OR 语义。
+- 修改 `src/features/resource/ResourceLibrary.tsx`、`resource.css`：接入共享容器和 DrawerFrame，移出侧栏样式；Resource 业务数据、种子加载和路由逻辑保持原实现。
+- 新增 `src/features/prompt-skill/components/PromptSkillSidebar.tsx`：两个领域共用的业务适配层。图像分类保留配置层级，Development 为一级列表；页面统一管理展开状态、分类和单选标签，桌面与移动端共用。
+- 修改 `src/features/prompt-skill/index.tsx`、`prompts.css`、`i18n.ts`：移除原独立目录渲染、All Categories 入口及其文案、侧栏宽度、按钮、Tags 和滚动条重复样式。仅保留主内容布局及侧栏高度适配。
+- 更新 `tests/prompt-skill-ui.test.mjs`：覆盖共享节点选择、目录展开与筛选分离、滚动反馈、根入口保留 Type/Search/Tags、失效分类回退和移动关闭焦点恢复。
+
+### 最终行为与兼容边界
+
+Prompt & Skill 标题作为唯一根入口，仅清除 task/categoryId；保留当前领域、Type Tab、搜索、标签和排序。移除 Categories + All Categories 的重复结构。Tags 默认折叠，使用 Resource 同款勾选列表，但业务仍是原来的单选，不引入多选模式或标签管理功能。
+
+明暗主题统一使用原有 cds 语义变量；共享目录、连接线、Chevron、Hover、Active、focus-visible、reduced-motion 和滚动条规则。尺寸与断点由共享样式定义，移动端使用与 Resource 同款左侧 Drawer，支持关闭、Escape 和焦点恢复。导航仅一个滚动区，未添加嵌套滚动列表。
+
+Resource 继续保留自身导航链接和查询参数、管理入口及数据操作；Prompt & Skill 不引入 Resource 业务数据、Repository 或书签种子。没有增加依赖或改变模块路由，详情、编辑、Markdown 与种子分包仍懒加载。
+
+### 验证与限制
+
+TypeScript、ESLint、生产构建和 diff 检查已通过。生产输出新增共享 Sidebar JS 约 3.81 kB（gzip 1.39 kB），共享 CSS 约 9.16 kB（gzip 2.07 kB）；没有新增大型 Chunk。相关 UI 回归初次执行 34/34 通过。最终完整测试集串行执行完成：114/114 通过，0 失败，包含本次增强的 Prompt & Skill 导航断言及 Resource 完整 UI 回归。最终生产构建成功，git diff --check 通过。
+
+本次未执行真实浏览器截图验收。此前本地预览访问被浏览器安全策略拒绝，因此不将 DOM 测试或共享 CSS 复用声称为已完成的多尺寸、明暗主题像素级视觉验收。共享 UI 的抽取扩大了复用范围，Resource 回归测试用于防止目录、标签和滚动行为退化。
