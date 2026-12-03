@@ -19,6 +19,14 @@ import type { Library } from "./types.ts";
  * 版本化元数据键；快照内部结构版本与种子版本含义不同。
  */
 export const LIBRARY_KEY = "web-box:resource-library:v1";
+
+/** Load the incremental seed only in Resource. Re-read after await to preserve concurrent edits. */
+export async function upgradeSoftwareResources() {
+  if (getLibrary().seedVersion >= 2 || failure) return;
+  const { addSoftwarePatterns } = await import("./softwarePatterns.ts");
+  if (getLibrary().seedVersion >= 2 || failure) return;
+  updateLibrary(addSoftwarePatterns);
+}
 /**
  * Build a fresh library from bundled bookmarks, legacy links, font references and
  * suggested tags. Used only when storage is absent or as a recovery fallback; does not
@@ -348,11 +356,7 @@ export function validateLibrary(value: unknown): asserts value is Library {
   const favorites = new Set<string>();
   for (const f of db.favorites) {
     const key = JSON.stringify([f.entityType, f.entityId]);
-    if (
-      f.entityType !== "tool" ||
-      !text(f.entityId) ||
-      favorites.has(key)
-    )
+    if (f.entityType !== "tool" || !text(f.entityId) || favorites.has(key))
       throw new Error("Invalid favorite");
     favorites.add(key);
   }
@@ -401,8 +405,12 @@ function emit() {
 export function discardResourceFavorites(value: unknown) {
   if (!value || typeof value !== "object" || !("favorites" in value)) return;
   if (Array.isArray(value.favorites))
-    value.favorites = value.favorites.filter((entry: unknown) =>
-      !entry || typeof entry !== "object" || !("entityType" in entry) || entry.entityType !== "resource",
+    value.favorites = value.favorites.filter(
+      (entry: unknown) =>
+        !entry ||
+        typeof entry !== "object" ||
+        !("entityType" in entry) ||
+        entry.entityType !== "resource",
     );
 }
 
@@ -511,7 +519,8 @@ export function setFavorite(
   entityId: string,
   enabled?: boolean,
 ) {
-  if (entityType !== "tool") throw new Error("Only tool favorites are supported");
+  if (entityType !== "tool")
+    throw new Error("Only tool favorites are supported");
   updateLibrary((db) => {
     const exists = db.favorites.some(
       (f) => f.entityType === entityType && f.entityId === entityId,

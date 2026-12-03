@@ -13,6 +13,16 @@ Resource manages external references and files. Tools remain browser utilities; 
 - [Import, export and backup](BOOKMARK_IMPORT_EXPORT.md)
 - [Migration and recovery](RESOURCE_MIGRATION.md)
 - [Implementation report and verification](DELIVERY.md)
+- [Software and architectural design patterns import](SOFTWARE_PATTERNS_IMPORT.md)
+
+Seed revision 2 adds 111 software/design/architecture references when Resource is opened.
+The batch loads dynamically and merges against the entire stored library, preserving
+existing entities and user edits. Successful upgrades persist once; later refreshes do
+not restore user-deleted entries. See the import report for exact counts and link exceptions.
+Category IDs and the current tree win over seed path hints: missing children fall back
+to an existing ancestor, and entries without a suitable destination wait for a later
+upgrade. No category or space is recreated. Equivalent topic tags reuse existing IDs;
+previously upgraded resources keep all of their existing memberships.
 
 The library is functional local data management, not a mock catalog. It includes list/grid/table views, tree navigation, combined search/filtering, CRUD, read-later/archive, tag and collection management, bulk actions, import preview and backup/restore. All import parsing and file storage happen locally. No remote favicon, preview, link-checking or upload service is used.
 

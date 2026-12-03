@@ -5,9 +5,18 @@
  *
  * 协调共享仓库上的资源路由、URL 筛选、选择及对话框；展示偏好单独持久化。旧分类路由复用相同筛选流程。
  */
-import { SidebarContainer, SidebarDrawerFrame } from "../../components/ui/Sidebar/Sidebar";
-import { useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  SidebarContainer,
+  SidebarDrawerFrame,
+} from "../../components/ui/Sidebar/Sidebar";
+import { useEffect, useRef, useState } from "react";
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import { useResourceTranslation } from "./useResourceTranslation";
 import {
   Download,
@@ -27,6 +36,7 @@ import {
   commitLibrary,
   useLibrary,
   updateLibrary,
+  upgradeSoftwareResources,
 } from "./repository";
 import { ensureTag, filterResources, now, removeResources } from "./domain";
 import type { Filters } from "./domain";
@@ -80,6 +90,9 @@ export default function ResourceLibrary({
   const [transfer, setTransfer] = useState<string>();
   const [deleting, setDeleting] = useState<string[]>();
   const [message, setMessage] = useState("");
+  useEffect(() => {
+    void upgradeSoftwareResources().catch((error) => setMessage(String(error)));
+  }, []);
   const [bulkTag, setBulkTag] = useState("");
   const [bulkCollection, setBulkCollection] = useState("");
   const [bulkCategory, setBulkCategory] = useState("");
@@ -136,26 +149,39 @@ export default function ResourceLibrary({
   // Active conditions include effective route/query tags once; Filter count excludes sidebar tags.
   // 生效条件仅计算一次路由/查询合并标签；Filter 计数不再包含侧栏标签。
   const auxiliaryKeys = ["type", "status", "source", "tags"];
-  const active = [...params.entries()].filter(([key, value]) =>
-    auxiliaryKeys.includes(key) && key !== "tags" && !!value,
+  const active = [...params.entries()].filter(
+    ([key, value]) => auxiliaryKeys.includes(key) && key !== "tags" && !!value,
   );
   if (filters.tags?.length) active.push(["tags", filters.tags.join(",")]);
   const chips = active.flatMap(([key, value]) =>
-    key === "tags" ? value.split(",").filter(Boolean).map((id) => [key, id] as const) : [[key, value] as const],
+    key === "tags"
+      ? value
+          .split(",")
+          .filter(Boolean)
+          .map((id) => [key, id] as const)
+      : [[key, value] as const],
   );
   const filterCount = active.filter(([key]) => key !== "tags").length;
   const resetFilters = () => {
     const next = new URLSearchParams(params);
     for (const key of [...auxiliaryKeys, "tagMode"]) next.delete(key);
-    if (routeTag) navigate({ pathname: "/resource", search: next.toString() }, { replace: true });
+    if (routeTag)
+      navigate(
+        { pathname: "/resource", search: next.toString() },
+        { replace: true },
+      );
     else setParams(next, { replace: true });
     setSelected([]);
   };
   // Only inspect the unfiltered scope for empty-state diagnosis, never for nonempty results.
   // 仅在结果为空时检查未筛选范围，避免正常列表重复计算目录范围。
-  const scopeCount = results.length || filterResources(db, {
-    space: routeSpace, category: routeCategory, tags: routeTag ? [routeTag] : [],
-  }).length;
+  const scopeCount =
+    results.length ||
+    filterResources(db, {
+      space: routeSpace,
+      category: routeCategory,
+      tags: routeTag ? [routeTag] : [],
+    }).length;
   const title = routeCategory
     ? categoryPath(db, routeCategory, zh)
     : routeSpace
@@ -173,10 +199,7 @@ export default function ResourceLibrary({
       ? parts.length >= 3 && parts.length <= 4
       : section === "tags"
         ? parts.length === 3
-        : [
-            "",
-            "manage",
-          ].includes(section) && parts.length <= 2;
+        : ["", "manage"].includes(section) && parts.length <= 2;
   const notFound =
     (!validPath && !legacyCategory) ||
     (routeSpace && !db.spaces.some((s) => s.id === routeSpace)) ||
@@ -276,21 +299,35 @@ export default function ResourceLibrary({
     });
   const sidebarCategory = db.categories.find((c) => c.id === filters.category);
   const sidebarTarget = sidebarCategory
-    ? "/resource/spaces/" + sidebarCategory.spaceId + "/" + encodeURIComponent(sidebarCategory.id)
-    : filters.space ? "/resource/spaces/" + filters.space : pathname;
+    ? "/resource/spaces/" +
+      sidebarCategory.spaceId +
+      "/" +
+      encodeURIComponent(sidebarCategory.id)
+    : filters.space
+      ? "/resource/spaces/" + filters.space
+      : pathname;
   // Route tags are folded into query state on edit, preserving the effective AND/OR set.
   // 编辑历史标签路由时将有效标签集合写入查询参数，保留原有 AND/OR 规则。
   const changeTags = (ids: string[]) => {
-    if (!routeTag) { set("tags", ids.join(",")); return; }
+    if (!routeTag) {
+      set("tags", ids.join(","));
+      return;
+    }
     const next = new URLSearchParams(params);
     if (ids.length) next.set("tags", ids.join(","));
     else next.delete("tags");
-    navigate({ pathname: "/resource", search: next.toString() }, { replace: true });
+    navigate(
+      { pathname: "/resource", search: next.toString() },
+      { replace: true },
+    );
     setSelected([]);
   };
   // Home clears URL-backed conditions and sorting, but preserves directory expansion.
   // 首页清空 URL 筛选及排序，保留目录展开状态；当前列表没有分页状态。
-  const resetHome = () => { setSort("az"); setSelected([]); };
+  const resetHome = () => {
+    setSort("az");
+    setSelected([]);
+  };
   const nav = (mobile = false) => (
     <ResourceSidebar
       db={db}
@@ -330,20 +367,44 @@ export default function ResourceLibrary({
   // 历史目录查询一次替换为目录路由；冲突时路由优先，移除旧参数以避免双重目录来源。
   // Retired collection scopes are stripped before rendering; repository memberships remain intact.
   // 渲染前清理已停用的集合范围；不读取或修改仓库中的集合归属数据。
-  if (params.has("category") || params.has("space") || params.has("collection") || section === "collections") {
+  if (
+    params.has("category") ||
+    params.has("space") ||
+    params.has("collection") ||
+    section === "collections"
+  ) {
     const next = new URLSearchParams(params);
-    const oldCategory = db.categories.find((c) => c.id === params.get("category"));
+    const oldCategory = db.categories.find(
+      (c) => c.id === params.get("category"),
+    );
     const oldSpace = db.spaces.find((s) => s.id === params.get("space"));
     next.delete("category");
     next.delete("space");
     next.delete("collection");
-    const destination = routeSpace || routeCategory ? pathname
-      : oldCategory ? `/resource/spaces/${oldCategory.spaceId}/${encodeURIComponent(oldCategory.id)}`
-      : oldSpace ? `/resource/spaces/${oldSpace.id}` : section === "collections" ? "/resource" : pathname;
-    return <Navigate replace to={{ pathname: destination, search: next.toString() }} />;
+    const destination =
+      routeSpace || routeCategory
+        ? pathname
+        : oldCategory
+          ? `/resource/spaces/${oldCategory.spaceId}/${encodeURIComponent(oldCategory.id)}`
+          : oldSpace
+            ? `/resource/spaces/${oldSpace.id}`
+            : section === "collections"
+              ? "/resource"
+              : pathname;
+    return (
+      <Navigate
+        replace
+        to={{ pathname: destination, search: next.toString() }}
+      />
+    );
   }
   return (
-    <section aria-label={notFound ? t("lib.notFound") : title} className={"rl-layout sidebar-layout" + (collapsed ? " rl-collapsed" : "")}>
+    <section
+      aria-label={notFound ? t("lib.notFound") : title}
+      className={
+        "rl-layout sidebar-layout" + (collapsed ? " rl-collapsed" : "")
+      }
+    >
       <SidebarContainer hidden={collapsed}>{nav()}</SidebarContainer>
       <SidebarDrawerFrame
         ref={drawer}
@@ -362,11 +423,15 @@ export default function ResourceLibrary({
         {nav(true)}
       </SidebarDrawerFrame>
       <div className="rl-content">
-          <nav className="rl-breadcrumb" aria-label={t("lib.breadcrumb")}>
-            <Link to="/resource" onClick={resetHome}>{t("lib.title")}</Link>
-            <span> / </span>
-            <span aria-current="page">{notFound ? t("lib.notFound") : title}</span>
-          </nav>
+        <nav className="rl-breadcrumb" aria-label={t("lib.breadcrumb")}>
+          <Link to="/resource" onClick={resetHome}>
+            {t("lib.title")}
+          </Link>
+          <span> / </span>
+          <span aria-current="page">
+            {notFound ? t("lib.notFound") : title}
+          </span>
+        </nav>
         {/* Storage failures retain raw export access; dismissing a message cannot clear the repository recovery requirement.
             存储失败时保留原始数据导出入口；关闭消息不能清除仓库恢复要求。 */}
         {(error || message) && (
@@ -408,14 +473,22 @@ export default function ResourceLibrary({
             <p>{t("lib.manageHint")}</p>
           </div>
         )}
-        <div className="rl-toolbar rl-resource-toolbar" role="group" aria-label={t("lib.toolbar")}>
+        <div
+          className="rl-toolbar rl-resource-toolbar"
+          role="group"
+          aria-label={t("lib.toolbar")}
+        >
           <button
             className="rl-desktop-toggle"
             aria-label={t(collapsed ? "lib.expandSidebar" : "lib.collapse")}
             aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
           >
-            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            {collapsed ? (
+              <PanelLeftOpen size={18} />
+            ) : (
+              <PanelLeftClose size={18} />
+            )}
           </button>
           <button
             ref={trigger}
@@ -436,104 +509,126 @@ export default function ResourceLibrary({
             />
           </label>
           <div className="rl-toolbar-actions">
-        <ResourceFilterPopover count={filterCount}>
-          <div className="rl-filter-grid">
-            <label>
-              {t("lib.type")}
+            <ResourceFilterPopover count={filterCount}>
+              <div className="rl-filter-grid">
+                <label>
+                  {t("lib.type")}
+                  <select
+                    value={filters.type}
+                    onChange={(e) => set("type", e.target.value)}
+                  >
+                    <option value="">{t("lib.any")}</option>
+                    {resourceTypes.map((x) => (
+                      <option key={x} value={x}>
+                        {t("lib.type." + x)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("lib.status")}
+                  <select
+                    value={params.get("status") ?? ""}
+                    onChange={(e) => set("status", e.target.value)}
+                  >
+                    <option value="">{t("lib.any")}</option>
+                    {["active", "read-later", "archived"].map((x) => (
+                      <option key={x} value={x}>
+                        {t("lib.status." + x)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("lib.source")}
+                  <select
+                    value={filters.source}
+                    onChange={(e) => set("source", e.target.value)}
+                  >
+                    <option value="">{t("lib.any")}</option>
+                    {["builtin", "imported", "custom"].map((x) => (
+                      <option key={x} value={x}>
+                        {t("lib.source." + x)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {active.length > 0 && (
+                <button onClick={resetFilters}>{t("lib.resetFilters")}</button>
+              )}
+            </ResourceFilterPopover>
+            <label className="rl-sort">
+              <span className="sr-only">{t("lib.sort")}</span>
               <select
-                value={filters.type}
-                onChange={(e) => set("type", e.target.value)}
+                value={filters.sort}
+                onChange={(e) => {
+                  setSort(e.target.value);
+                  set("sort", e.target.value);
+                }}
               >
-                <option value="">{t("lib.any")}</option>
-                {resourceTypes.map((x) => (
-                  <option key={x} value={x}>
-                    {t("lib.type." + x)}
+                {[
+                  "az",
+                  "za",
+                  "added",
+                  "updated",
+                  "visited",
+                  "visits",
+                  "manual",
+                ].map((x) => (
+                  <option value={x} key={x}>
+                    {t("lib.sort." + x)}
                   </option>
                 ))}
               </select>
             </label>
-            <label>
-              {t("lib.status")}
-              <select
-                value={params.get("status") ?? ""}
-                onChange={(e) => set("status", e.target.value)}
-              >
-                <option value="">{t("lib.any")}</option>
-                {["active", "read-later", "archived"].map((x) => (
-                  <option key={x} value={x}>
-                    {t("lib.status." + x)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("lib.source")}
-              <select
-                value={filters.source}
-                onChange={(e) => set("source", e.target.value)}
-              >
-                <option value="">{t("lib.any")}</option>
-                {["builtin", "imported", "custom"].map((x) => (
-                  <option key={x} value={x}>
-                    {t("lib.source." + x)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
-        </ResourceFilterPopover>
-          <label className="rl-sort">
-            <span className="sr-only">{t("lib.sort")}</span>
-            <select
-              value={filters.sort}
-              onChange={(e) => {
-                setSort(e.target.value);
-                set("sort", e.target.value);
-              }}
-            >
-              {[
-                "az",
-                "za",
-                "added",
-                "updated",
-                "visited",
-                "visits",
-                "manual",
-              ].map((x) => (
-                <option value={x} key={x}>
-                  {t("lib.sort." + x)}
-                </option>
+            <div className="rl-view-switch" aria-label={t("lib.view")}>
+              {(
+                [
+                  ["list", List],
+                  ["grid", Grid2X2],
+                  ["table", Table],
+                ] as const
+              ).map(([key, Icon]) => (
+                <button
+                  key={key}
+                  aria-label={t("lib.view." + key)}
+                  aria-pressed={view === key}
+                  onClick={() => setView(key)}
+                >
+                  <Icon size={18} />
+                </button>
               ))}
-            </select>
-          </label>
-          <div className="rl-view-switch" aria-label={t("lib.view")}>
-            {(
-              [
-                ["list", List],
-                ["grid", Grid2X2],
-                ["table", Table],
-              ] as const
-            ).map(([key, Icon]) => (
-              <button
-                key={key}
-                aria-label={t("lib.view." + key)}
-                aria-pressed={view === key}
-                onClick={() => setView(key)}
-              >
-                <Icon size={18} />
-              </button>
-            ))}
-          </div>
-          <button title={t("lib.import")} aria-label={t("lib.import")} onClick={() => setTransfer("import")}>
-            <Upload size={18} aria-hidden="true" /><span className="rl-toolbar-secondary-label">{t("lib.import")}</span>
-          </button>
-          <button title={t("lib.export")} aria-label={t("lib.export")} onClick={() => setTransfer("export")}>
-            <Download size={18} aria-hidden="true" /><span className="rl-toolbar-secondary-label">{t("lib.export")}</span>
-          </button>
-          <button className="rl-primary rl-toolbar-add" aria-label={t("lib.add")} title={t("lib.add")} onClick={() => setEditor("new")}>
-            <Plus size={18} aria-hidden="true" /><span>{t("lib.add")}</span>
-          </button>
+            </div>
+            <button
+              title={t("lib.import")}
+              aria-label={t("lib.import")}
+              onClick={() => setTransfer("import")}
+            >
+              <Upload size={18} aria-hidden="true" />
+              <span className="rl-toolbar-secondary-label">
+                {t("lib.import")}
+              </span>
+            </button>
+            <button
+              title={t("lib.export")}
+              aria-label={t("lib.export")}
+              onClick={() => setTransfer("export")}
+            >
+              <Download size={18} aria-hidden="true" />
+              <span className="rl-toolbar-secondary-label">
+                {t("lib.export")}
+              </span>
+            </button>
+            <button
+              className="rl-primary rl-toolbar-add"
+              aria-label={t("lib.add")}
+              title={t("lib.add")}
+              onClick={() => setEditor("new")}
+            >
+              <Plus size={18} aria-hidden="true" />
+              <span>{t("lib.add")}</span>
+            </button>
           </div>
         </div>
         {/* Auxiliary attributes compose with the directory route; search and sorting stay independent.
@@ -541,8 +636,16 @@ export default function ResourceLibrary({
         {active.length > 0 && (
           <div className="rl-active-filters">
             {chips.map(([key, value]) => (
-              <button key={`${key}:${value}`} onClick={() => key === "tags"
-                ? changeTags((filters.tags ?? []).filter((id) => id !== value)) : set(key, "")}>
+              <button
+                key={`${key}:${value}`}
+                onClick={() =>
+                  key === "tags"
+                    ? changeTags(
+                        (filters.tags ?? []).filter((id) => id !== value),
+                      )
+                    : set(key, "")
+                }
+              >
                 {t("lib.filter." + key, {
                   defaultValue: t("lib." + key, { defaultValue: key }),
                 })}
@@ -556,16 +659,10 @@ export default function ResourceLibrary({
                 <X size={12} />
               </button>
             ))}
-            <button
-              onClick={resetFilters}
-            >
-              {t("lib.resetFilters")}
-            </button>
+            <button onClick={resetFilters}>{t("lib.resetFilters")}</button>
           </div>
         )}
         <div className="rl-results-bar">
-
-
           <label className="rl-check">
             <input
               type="checkbox"
@@ -585,11 +682,7 @@ export default function ResourceLibrary({
         {selectedVisible.length > 0 && (
           <div className="rl-bulk">
             <div className="rl-toolbar">
-              {[
-                "read-later",
-                "archived",
-                "active",
-              ].map((x) => (
+              {["read-later", "archived", "active"].map((x) => (
                 <button key={x} onClick={() => bulk(x)}>
                   {t(
                     ["active", "read-later", "archived"].includes(x)
@@ -689,12 +782,30 @@ export default function ResourceLibrary({
           />
         ) : (
           <div className="rl-empty">
-            <h2>{t(notFound ? "lib.notFound" : scopeCount === 0 ? "lib.emptyDirectory" : "lib.noMatchingResources")}</h2>
-            {!notFound && scopeCount > 0 && <>
-              <p>{t("lib.noMatchingHint")}</p>
-              {!!filters.q && <button onClick={() => set("q", "")}>{t("lib.clearSearch")}</button>}
-              {active.length > 0 && <button onClick={resetFilters}>{t("lib.resetFilters")}</button>}
-            </>}
+            <h2>
+              {t(
+                notFound
+                  ? "lib.notFound"
+                  : scopeCount === 0
+                    ? "lib.emptyDirectory"
+                    : "lib.noMatchingResources",
+              )}
+            </h2>
+            {!notFound && scopeCount > 0 && (
+              <>
+                <p>{t("lib.noMatchingHint")}</p>
+                {!!filters.q && (
+                  <button onClick={() => set("q", "")}>
+                    {t("lib.clearSearch")}
+                  </button>
+                )}
+                {active.length > 0 && (
+                  <button onClick={resetFilters}>
+                    {t("lib.resetFilters")}
+                  </button>
+                )}
+              </>
+            )}
           </div>
         )}
       </div>

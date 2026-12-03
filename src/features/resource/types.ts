@@ -337,9 +337,9 @@ export interface Library {
    */
   version: 1;
   /**
-   * Seed-data revision, separate from schema; existing libraries are not automatically
-   * reseeded.
-   * 独立于结构版本的种子数据版本；已有资源库不自动重新初始化。
+   * Seed-data revision, separate from schema; Resource applies incremental upgrades
+   * without replacing existing records.
+   * 独立于结构版本的种子数据版本；Resource 以增量升级保留已有记录。
    */
   seedVersion: number;
   /**

@@ -1,0 +1,2229 @@
+{
+  "categoryPaths": [
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+      "path": [
+        "Architecture",
+        "Design Patterns"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D",
+      "path": [
+        "Learning",
+        "Books"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Cheat%20Sheets%22%5D",
+      "path": [
+        "Documentation",
+        "Cheat Sheets"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22System%20Design%22%5D",
+      "path": [
+        "Architecture",
+        "System Design"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Architecture%22%5D",
+      "path": [
+        "Architecture"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D",
+      "path": [
+        "Cloud & DevOps",
+        "Cloud Providers"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D",
+      "path": [
+        "Cloud & DevOps",
+        "Serverless"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Microservices%22%5D",
+      "path": [
+        "Architecture",
+        "Microservices"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D",
+      "path": [
+        "Architecture",
+        "Distributed Systems"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22AI%20%26%20LLM%22%2C%22ML%22%5D",
+      "path": [
+        "AI & LLM",
+        "ML"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D",
+      "path": [
+        "Documentation",
+        "Databases"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D",
+      "path": [
+        "Cloud & DevOps",
+        "Docker & Kubernetes"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%5D",
+      "path": [
+        "Cloud & DevOps"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22IaC%22%5D",
+      "path": [
+        "Cloud & DevOps",
+        "IaC"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Mobile%22%5D",
+      "path": [
+        "Development",
+        "Mobile"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D",
+      "path": [
+        "Development",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Networking%22%5D",
+      "path": [
+        "Cloud & DevOps",
+        "Networking"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Open%20Source%22%5D",
+      "path": [
+        "Learning",
+        "Open Source"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Testing%22%2C%22Code%20Quality%20%26%20Security%22%5D",
+      "path": [
+        "Testing",
+        "Code Quality & Security"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Software Design Pattern — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+      "description": "A general, reusable solution to a commonly occurring problem within a given context in software design. It is a description or template for how to solve a problem that can be used in many different situations.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Reference"
+      ],
+      "originalTitle": "Software design pattern",
+      "originalUrl": "https://en.wikipedia.org/wiki/Software_design_pattern",
+      "originalPath": [
+        "Introduction"
+      ]
+    },
+    {
+      "title": "AngularJS in Patterns",
+      "url": "https://github.com/mgechev/angularjs-in-patterns",
+      "description": "Design pattern examples and reference material for AngularJS.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "AngularJS",
+        "Open Source"
+      ],
+      "originalTitle": "design patterns",
+      "originalUrl": "https://github.com/mgechev/angularjs-in-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "AngularJS"
+      ]
+    },
+    {
+      "title": "C# Design Patterns Examples",
+      "url": "https://github.com/abishekaditya/DesignPatterns",
+      "description": "Design pattern examples and reference material for C#.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "C#",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/abishekaditya/DesignPatterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "C#"
+      ]
+    },
+    {
+      "title": "C# Design Patterns for Humans",
+      "url": "https://github.com/anupavanm/csharp-design-patterns-for-humans",
+      "description": "ultra simplified explanation to design patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "C#",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns-for-human",
+      "originalUrl": "https://github.com/anupavanm/csharp-design-patterns-for-humans",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "C#"
+      ]
+    },
+    {
+      "title": "C# Design Patterns Library",
+      "url": "https://github.com/nemanjarogic/DesignPatternsLibrary",
+      "description": "Design pattern examples and reference material for C#.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "C#",
+        "Open Source"
+      ],
+      "originalTitle": "Design Patterns Library",
+      "originalUrl": "https://github.com/nemanjarogic/DesignPatternsLibrary",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "C#"
+      ]
+    },
+    {
+      "title": "C++ Design Patterns — Vince Huston",
+      "url": "http://www.vincehuston.org/dp/",
+      "description": "Design pattern examples and reference material for C++.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "C++"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "http://www.vincehuston.org/dp/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "C++"
+      ]
+    },
+    {
+      "title": "Closure Design Patterns",
+      "url": "https://arturoherrero.com/closure-design-patterns/",
+      "description": "Design pattern examples and reference material for closures and first-class functions.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Closures"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://arturoherrero.com/closure-design-patterns/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Closure"
+      ]
+    },
+    {
+      "title": "Go Patterns",
+      "url": "https://github.com/tmrts/go-patterns",
+      "description": "Design pattern examples and reference material for Go.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Go",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/tmrts/go-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Go"
+      ]
+    },
+    {
+      "title": "SourceMaking Design Patterns and Anti-Patterns",
+      "url": "https://sourcemaking.com/design_patterns",
+      "description": "patterns and anti patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java"
+      ],
+      "originalTitle": "sourcemaking",
+      "originalUrl": "https://sourcemaking.com/design_patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Object Oriented Design Pattern Catalog",
+      "url": "https://www.oodesign.com/",
+      "description": "patterns catalog with UML diagrams.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java"
+      ],
+      "originalTitle": "oodesign",
+      "originalUrl": "https://www.oodesign.com/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Java Design Patterns",
+      "url": "https://github.com/iluwatar/java-design-patterns",
+      "description": "Design pattern examples and reference material for Java.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/iluwatar/java-design-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Effective Java, Second Edition — Summary",
+      "url": "https://github.com/HugoMatilla/Effective-JAVA-Summary",
+      "description": "patterns from the Effective Java book.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java",
+        "Open Source"
+      ],
+      "originalTitle": "effective-java patterns",
+      "originalUrl": "https://github.com/HugoMatilla/Effective-JAVA-Summary",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Java Design Patterns — Pattern Catalog",
+      "url": "https://java-design-patterns.com/patterns/",
+      "description": "Design pattern examples and reference material for Java.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java"
+      ],
+      "originalTitle": "Design patterns implemented in Java",
+      "originalUrl": "https://java-design-patterns.com/patterns/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Effective Java, Third Edition",
+      "url": "https://www.amazon.com/Effective-Java-3rd-Joshua-Bloch/dp/0134685997/ref=pd_sim_14_7",
+      "description": "Technical book on Effective Java.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Java",
+        "Technical Book"
+      ],
+      "originalTitle": "Effective-Java-3rd-Joshua-Bloch",
+      "originalUrl": "https://www.amazon.com/Effective-Java-3rd-Joshua-Bloch/dp/0134685997/ref=pd_sim_14_7",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Java"
+      ]
+    },
+    {
+      "title": "Design Patterns and Idioms in ES6",
+      "url": "https://github.com/bugthesystem/design-patterns-and-idioms-in-es6",
+      "description": "Design pattern examples and reference material for JavaScript.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "JavaScript",
+        "Open Source"
+      ],
+      "originalTitle": "es6 design patterns",
+      "originalUrl": "https://github.com/ziyasal/design-patterns-and-idioms-in-es6",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "JavaScript Design Patterns for Humans",
+      "url": "https://github.com/sohamkamani/javascript-design-patterns-for-humans",
+      "description": "ultra simplified explanation to design patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "JavaScript",
+        "Open Source"
+      ],
+      "originalTitle": "humans",
+      "originalUrl": "https://github.com/sohamkamani/javascript-design-patterns-for-humans",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "JavaScript Design Patterns — nnupoor",
+      "url": "https://github.com/nnupoor/js_designpatterns",
+      "description": "Design pattern examples and reference material for JavaScript.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "JavaScript",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/nnupoor/js_designpatterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Learning JavaScript Design Patterns",
+      "url": "https://patterns.addy.ie/",
+      "description": "Technical book on Learning JavaScript Design Patterns.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "JavaScript",
+        "Technical Book"
+      ],
+      "originalTitle": "design patterns by addy osmani",
+      "originalUrl": "https://addyosmani.com/resources/essentialjsdesignpatterns/book",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Design Patterns in Kotlin",
+      "url": "https://github.com/dbacinski/Design-Patterns-In-Kotlin",
+      "description": "Design pattern examples and reference material for Kotlin.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Kotlin",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/dbacinski/Design-Patterns-In-Kotlin",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Kotlin"
+      ]
+    },
+    {
+      "title": "Real World Design Patterns with Node.js",
+      "url": "https://github.com/nimit95/Real-world-Design-Patterns-Node-JS",
+      "description": "Design pattern examples and reference material for Node.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Node.js",
+        "Open Source"
+      ],
+      "originalTitle": "Real world design patterns with Node.js",
+      "originalUrl": "https://github.com/nimit95/Real-world-Design-Patterns-Node-JS",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Node"
+      ]
+    },
+    {
+      "title": "Node.js Design Patterns, Second Edition",
+      "url": "https://www.packtpub.com/web-development/nodejs-design-patterns-second-edition",
+      "description": "Technical book on Node.js Design Patterns.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Node.js",
+        "Technical Book"
+      ],
+      "originalTitle": "Node.js Design Patterns",
+      "originalUrl": "https://www.packtpub.com/web-development/nodejs-design-patterns-second-edition",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Node"
+      ]
+    },
+    {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "url": "https://www.amazon.com/Design-Patterns-Elements-Reusable-Object-Oriented/dp/0201633612/ref=sr_1_4?s=books&ie=UTF8&qid=1528136036&sr=1-4&keywords=design+patterns",
+      "description": "Technical book on Design Patterns: Elements of Reusable Object-Oriented Software.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Object Oriented",
+        "Technical Book"
+      ],
+      "originalTitle": "Design-Patterns-Elements-Reusable-Object-Oriented",
+      "originalUrl": "https://www.amazon.com/Design-Patterns-Elements-Reusable-Object-Oriented/dp/0201633612/ref=sr_1_4?s=books&ie=UTF8&qid=1528136036&sr=1-4&keywords=design+patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Object Oriented"
+      ]
+    },
+    {
+      "title": "Head First Design Patterns, First Edition",
+      "url": "https://www.amazon.com/Head-First-Design-Patterns-Brain-Friendly/dp/0596007124/ref=pd_sim_14_4",
+      "description": "Technical book on Head First Design Patterns.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Object Oriented",
+        "Technical Book"
+      ],
+      "originalTitle": "Head-First-Design-Patterns-Brain-Friendly",
+      "originalUrl": "https://www.amazon.com/Head-First-Design-Patterns-Brain-Friendly/dp/0596007124/ref=pd_sim_14_4",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Object Oriented"
+      ]
+    },
+    {
+      "title": "Object Design Style Guide",
+      "url": "https://www.manning.com/books/object-design-style-guide",
+      "description": "Technical book on Object Design Style Guide.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Object Oriented",
+        "Technical Book"
+      ],
+      "originalTitle": "Object Design Style Guide",
+      "originalUrl": "https://www.manning.com/books/object-design-style-guide",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Object Oriented"
+      ]
+    },
+    {
+      "title": "Design Patterns for Humans — PHP Examples",
+      "url": "https://github.com/nilbuild/design-patterns-for-humans",
+      "description": "ultra simplified explanation to design patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "PHP",
+        "Open Source"
+      ],
+      "originalTitle": "humans",
+      "originalUrl": "https://github.com/kamranahmedse/design-patterns-for-humans",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "PHP"
+      ]
+    },
+    {
+      "title": "DesignPatternsPHP",
+      "url": "https://github.com/DesignPatternsPHP/DesignPatternsPHP",
+      "description": "Design pattern examples and reference material for PHP.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "PHP",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/domnikl/DesignPatternsPHP",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "PHP"
+      ]
+    },
+    {
+      "title": "Python Patterns",
+      "url": "https://github.com/faif/python-patterns",
+      "description": "Design pattern examples and reference material for Python.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Python",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/faif/python-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Python"
+      ]
+    },
+    {
+      "title": "PyPattyrn",
+      "url": "https://github.com/tylerlaberge/PyPattyrn",
+      "description": "A simple library for implementing common design patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Python",
+        "Open Source"
+      ],
+      "originalTitle": "PyPattyrn",
+      "originalUrl": "https://github.com/tylerlaberge/PyPattyrn",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Python"
+      ]
+    },
+    {
+      "title": "Python Design Patterns",
+      "url": "https://python-patterns.guide/",
+      "description": "Design pattern examples and reference material for Python.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Python"
+      ],
+      "originalTitle": "Python Design Patterns",
+      "originalUrl": "https://python-patterns.guide/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Python"
+      ]
+    },
+    {
+      "title": "Design Patterns in Python — Refactoring.Guru",
+      "url": "https://refactoring.guru/design-patterns/python",
+      "description": "Design pattern examples and reference material for Python.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Python"
+      ],
+      "originalTitle": "Design Patterns in Python",
+      "originalUrl": "https://refactoring.guru/design-patterns/python",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Python"
+      ]
+    },
+    {
+      "title": "Django Design Patterns and Best Practices, Second Edition",
+      "url": "https://arunrocks.com/static/book/django-design-patterns-best-practices-2-ed/",
+      "description": "Technical book on Django Design Patterns and Best Practices.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Python",
+        "Technical Book"
+      ],
+      "originalTitle": "Django Design Patterns and Best Practices",
+      "originalUrl": "https://arunrocks.com/static/book/django-design-patterns-best-practices-2-ed",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Python"
+      ]
+    },
+    {
+      "title": "React.js in Patterns",
+      "url": "https://krasimirtsonev.com/blog/article/react-js-in-design-patterns",
+      "description": "Design pattern examples and reference material for React.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "React"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "http://krasimirtsonev.com/blog/article/react-js-in-design-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "React"
+      ]
+    },
+    {
+      "title": "React Bits",
+      "url": "https://github.com/vasanthk/react-bits",
+      "description": "Design pattern examples and reference material for React.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "React",
+        "Open Source"
+      ],
+      "originalTitle": "react-bits",
+      "originalUrl": "https://github.com/vasanthk/react-bits",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "React"
+      ]
+    },
+    {
+      "title": "React Patterns",
+      "url": "https://reactpatterns.com",
+      "description": "Design pattern examples and reference material for React.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "React"
+      ],
+      "originalTitle": "reactpatterns.com",
+      "originalUrl": "https://reactpatterns.com",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "React"
+      ]
+    },
+    {
+      "title": "Design Patterns in Ruby",
+      "url": "https://github.com/davidgf/design-patterns-in-ruby",
+      "description": "Design pattern examples and reference material for Ruby.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Ruby",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/davidgf/design-patterns-in-ruby",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Ruby"
+      ]
+    },
+    {
+      "title": "Rust Design Patterns",
+      "url": "https://rust-unofficial.github.io/patterns/",
+      "description": "Design pattern examples and reference material for Rust.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Rust"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://rust-unofficial.github.io/patterns/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Rust"
+      ]
+    },
+    {
+      "title": "Scala Design Patterns",
+      "url": "https://github.com/josephguan/scala-design-patterns",
+      "description": "Design pattern examples and reference material for Scala.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Scala",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/josephguan/scala-design-patterns",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Scala"
+      ]
+    },
+    {
+      "title": "Design Patterns in Swift",
+      "url": "https://github.com/ochococo/Design-Patterns-In-Swift",
+      "description": "Design pattern examples and reference material for Swift.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Swift",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/ochococo/Design-Patterns-In-Swift",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Swift"
+      ]
+    },
+    {
+      "title": "Design Patterns in TypeScript",
+      "url": "https://github.com/torokmark/design_patterns_in_typescript",
+      "description": "Design pattern examples and reference material for TypeScript.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "TypeScript",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/torokmark/design_patterns_in_typescript",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Design Patterns Quick Reference",
+      "url": "https://mcdonaldland.info/2007/11/28/40/",
+      "description": "Design pattern examples and reference material for UML.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Cheat%20Sheets%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "UML"
+      ],
+      "originalTitle": "design-patterns quick reference",
+      "originalUrl": "http://www.mcdonaldland.info/2007/11/28/40",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "UML"
+      ]
+    },
+    {
+      "title": "Design Patterns Cheat Sheet — UML",
+      "url": "https://www.slideshare.net/hustwj/design-patterns-cheat-sheet",
+      "description": "Design pattern examples and reference material for UML.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Cheat%20Sheets%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "UML"
+      ],
+      "originalTitle": "design-patterns cheat-sheet",
+      "originalUrl": "https://www.slideshare.net/hustwj/design-patterns-cheat-sheet",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "UML"
+      ]
+    },
+    {
+      "title": "Vue Patterns",
+      "url": "https://learn-vuejs.github.io/vue-patterns/",
+      "description": "Useful Vue patterns, techniques, tips and tricks and curated helpful links.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Vue.js"
+      ],
+      "originalTitle": "Vue Patterns",
+      "originalUrl": "https://learn-vuejs.github.io/vue-patterns/",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Vue.js"
+      ]
+    },
+    {
+      "title": "Design Patterns in Elixir",
+      "url": "https://github.com/joshnuss/design-patterns-in-elixir",
+      "description": "Design pattern examples and reference material for Elixir.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Elixir",
+        "Open Source"
+      ],
+      "originalTitle": "design-patterns",
+      "originalUrl": "https://github.com/joshnuss/design-patterns-in-elixir",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Elixir"
+      ]
+    },
+    {
+      "title": "Elixir Design Patterns — The Pipeline",
+      "url": "https://mattpruitt.com/articles/the-pipeline",
+      "description": "The Pipeline is defined by a collection of functions that take a data structure as an argument and return the same type of data structure",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Design%20Patterns%22%5D"
+      ],
+      "tags": [
+        "Design Patterns",
+        "Elixir"
+      ],
+      "originalTitle": "the-pipeline",
+      "originalUrl": "https://mattpruitt.com/articles/the-pipeline",
+      "originalPath": [
+        "Programming Language Design Patterns",
+        "Elixir"
+      ]
+    },
+    {
+      "title": "10 Common Software Architectural Patterns in a Nutshell",
+      "url": "https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013",
+      "description": "General Architecture reference covering 10 Common Software Architectural Patterns in a Nutshell.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22System%20Design%22%5D"
+      ],
+      "tags": [
+        "Software Architecture",
+        "Reference"
+      ],
+      "originalTitle": "10 common architectural patterns",
+      "originalUrl": "https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013",
+      "originalPath": [
+        "General Architecture"
+      ]
+    },
+    {
+      "title": "Reactive Design Patterns — Categories",
+      "url": "https://www.reactivedesignpatterns.com/categories.html",
+      "description": "This website accompanies the book Reactive Design Patterns by Roland Kuhn.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22System%20Design%22%5D"
+      ],
+      "tags": [
+        "Software Architecture",
+        "Reference"
+      ],
+      "originalTitle": "reactive design patterns",
+      "originalUrl": "https://www.reactivedesignpatterns.com/categories.html",
+      "originalPath": [
+        "General Architecture"
+      ]
+    },
+    {
+      "title": "Scalable System Design Patterns",
+      "url": "https://dzone.com/articles/scalable-system-design",
+      "description": "Scalable system design techniques.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22System%20Design%22%5D"
+      ],
+      "tags": [
+        "Software Architecture",
+        "Reference"
+      ],
+      "originalTitle": "scalable System Design Patterns",
+      "originalUrl": "https://dzone.com/articles/scalable-system-design",
+      "originalPath": [
+        "General Architecture"
+      ]
+    },
+    {
+      "title": "Architecting for Reliability — Part 1: Concepts",
+      "url": "https://medium.com/becloudy/architecting-for-reliability-part-1-concepts-17028343089",
+      "description": "Architecting for Reliability Part 1/3.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22System%20Design%22%5D"
+      ],
+      "tags": [
+        "Software Architecture",
+        "Reference"
+      ],
+      "originalTitle": "architecting-for-reliability",
+      "originalUrl": "https://medium.com/becloudy/architecting-for-reliability-part-1-concepts-17028343089",
+      "originalPath": [
+        "General Architecture"
+      ]
+    },
+    {
+      "title": "InnerSource Patterns",
+      "url": "https://patterns.innersourcecommons.org/",
+      "description": "Patterns for implementing InnerSource, the use of open source principles and practices for software development within the confines of an organization.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%5D"
+      ],
+      "tags": [
+        "Software Architecture",
+        "Reference"
+      ],
+      "originalTitle": "InnerSource Patterns",
+      "originalUrl": "https://patterns.innersourcecommons.org/",
+      "originalPath": [
+        "General Architecture"
+      ]
+    },
+    {
+      "title": "Cloud Cost Hacking",
+      "url": "https://hackernoon.com/cloud-cost-hacking-fc35fd19985d",
+      "description": "Patterns for reducing cloud costs.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "Cloud cost hacking",
+      "originalUrl": "https://hackernoon.com/cloud-cost-hacking-fc35fd19985d",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "AWS Cloud Design Patterns",
+      "url": "https://en.clouddesignpattern.org/index.php/Main_Page",
+      "description": "The AWS Cloud Design Patterns (CDP).",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "AWS cloud design patterns",
+      "originalUrl": "http://en.clouddesignpattern.org/index.php/Main_Page",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "Azure Cloud Design Patterns",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+      "description": "Building reliable, scalable, secure applications in the cloud.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "Azure cloud design patterns",
+      "originalUrl": "https://docs.microsoft.com/en-us/azure/architecture/patterns",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "Cloud Computing Patterns",
+      "url": "https://www.cloudcomputingpatterns.org/",
+      "description": "Cloud Architecture reference covering Cloud Computing Patterns.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "cloud computing patterns",
+      "originalUrl": "http://www.cloudcomputingpatterns.org",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "Google Cloud Solutions",
+      "url": "https://gcp.solutions",
+      "description": "Real business cases solutions with diagrams on GCP.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "Google Cloud Solutions",
+      "originalUrl": "https://gcp.solutions",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "SaaS Tenant Isolation Strategies",
+      "url": "https://d1.awsstatic.com/whitepapers/saas-tenant-isolation-strategies.pdf",
+      "description": "Isolating Resources in a Multi-Tenant Environment",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "saas tenant isolation strategies",
+      "originalUrl": "https://d1.awsstatic.com/whitepapers/saas-tenant-isolation-strategies.pdf",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "Architectural Design Patterns for Multi-Tenancy on AWS",
+      "url": "https://www.nagarro.com/en/blog/architectural-design-patterns-aws-multi-tenancy",
+      "description": "Cloud Architecture reference covering Architectural Design Patterns for Multi-Tenancy on AWS.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Cloud%20Providers%22%5D"
+      ],
+      "tags": [
+        "Cloud Computing",
+        "Software Architecture"
+      ],
+      "originalTitle": "design patterns for multi-tenancy",
+      "originalUrl": "https://www.nagarro.com/en/blog/architectural-design-patterns-aws-multi-tenancy",
+      "originalPath": [
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "title": "Serverless Architecture: Five Design Patterns",
+      "url": "https://thenewstack.io/serverless-architecture-five-design-patterns",
+      "description": "Serverless Architecture reference covering Serverless Architecture: Five Design Patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing"
+      ],
+      "originalTitle": "serverless architecture",
+      "originalUrl": "https://thenewstack.io/serverless-architecture-five-design-patterns",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Patterns for Solving Problems in Serverless Architectures",
+      "url": "https://freecontent.manning.com/patterns-for-solving-problems-in-serverless-architectures",
+      "description": "Serverless Architecture reference covering Patterns for Solving Problems in Serverless Architectures.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing"
+      ],
+      "originalTitle": "solving problems in serverless",
+      "originalUrl": "https://freecontent.manning.com/patterns-for-solving-problems-in-serverless-architectures",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Serverless Microservice Patterns for AWS",
+      "url": "https://www.jeremydaly.com/serverless-microservice-patterns-for-aws/",
+      "description": "Serverless Architecture reference covering Serverless Microservice Patterns for AWS.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing"
+      ],
+      "originalTitle": "serverless patterns",
+      "originalUrl": "https://www.jeremydaly.com/serverless-microservice-patterns-for-aws/",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Serverless Reference Architectures — Jeremy Daly",
+      "url": "https://www.jeremydaly.com/serverless-reference-architectures//",
+      "description": "serverless microservice patterns with deployment scripts.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing"
+      ],
+      "originalTitle": "serverless-reference-architectures",
+      "originalUrl": "https://www.jeremydaly.com/serverless-reference-architectures//",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Serverless Patterns Collection",
+      "url": "https://serverlessland.com/patterns",
+      "description": "Serverless Architecture reference covering Serverless Patterns Collection.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing"
+      ],
+      "originalTitle": "serverless-patterns-collection",
+      "originalUrl": "https://serverlessland.com/patterns",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Serverless Design Patterns and Best Practices",
+      "url": "https://www.packtpub.com/free-ebook/serverless-design-patterns-and-best-practices/9781788620642",
+      "description": "Technical book on Serverless Design Patterns and Best Practices.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Serverless%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Serverless",
+        "Cloud Computing",
+        "Technical Book"
+      ],
+      "originalTitle": "serverless-design-patterns-and-best-practices",
+      "originalUrl": "https://www.packtpub.com/free-ebook/serverless-design-patterns-and-best-practices/9781788620642",
+      "originalPath": [
+        "Serverless Architecture"
+      ]
+    },
+    {
+      "title": "Microservices Patterns — microservices.io",
+      "url": "https://microservices.io/patterns/",
+      "description": "A pattern language for microservices.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Microservices%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "microservices",
+      "originalUrl": "http://microservices.io/patterns",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Microservices Antipatterns and Pitfalls",
+      "url": "https://www.oreilly.com/content/microservices-antipatterns-and-pitfalls/",
+      "description": "Micro services & Distributed Systems reference covering Microservices Antipatterns and Pitfalls.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Microservices%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "microservices-anti patterns",
+      "originalUrl": "https://www.oreilly.com/ideas/microservices-antipatterns-and-pitfalls",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net",
+      "description": "The twelve-factor methodology.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Microservices%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "12factor",
+      "originalUrl": "https://12factor.net",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Microservices Patterns: Synchronous vs. Asynchronous",
+      "url": "https://dzone.com/articles/patterns-for-microservices-sync-vs-async",
+      "description": "Microservices patterns, synchronous and asynchronous.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Microservices%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "microservices-sync-vs-async",
+      "originalUrl": "https://dzone.com/articles/patterns-for-microservices-sync-vs-async",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Comparing Message Queue Architectures on AWS",
+      "url": "http://tech.forter.com/comparing-message-queue-architectures-on-aws",
+      "description": "Comparing-message-queue-architectures.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "message-queues",
+      "originalUrl": "http://tech.forter.com/comparing-message-queue-architectures-on-aws",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Enterprise Integration Patterns — Messaging Catalog",
+      "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/toc.html",
+      "description": "Patterns and Best Practices for Enterprise Integration.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "enterprise Integration Patterns",
+      "originalUrl": "http://www.enterpriseintegrationpatterns.com/patterns/messaging/toc.html",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Patterns of Distributed Systems",
+      "url": "https://martinfowler.com/articles/patterns-of-distributed-systems/",
+      "description": "Micro services & Distributed Systems reference covering Patterns of Distributed Systems.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D"
+      ],
+      "tags": [
+        "Distributed Systems",
+        "Microservices"
+      ],
+      "originalTitle": "martinfowler",
+      "originalUrl": "https://martinfowler.com/articles/patterns-of-distributed-systems/",
+      "originalPath": [
+        "Micro services & Distributed Systems"
+      ]
+    },
+    {
+      "title": "Strengths and Weaknesses of IoT Communication Patterns",
+      "url": "https://dzone.com/articles/strengths-and-weaknesses-of-iot-communication-patterns",
+      "description": "Internet of things reference covering Strengths and Weaknesses of IoT Communication Patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%5D"
+      ],
+      "tags": [
+        "IoT",
+        "Software Architecture"
+      ],
+      "originalTitle": "iot-communication-patterns",
+      "originalUrl": "https://dzone.com/articles/strengths-and-weaknesses-of-iot-communication-patterns",
+      "originalPath": [
+        "Internet of things"
+      ]
+    },
+    {
+      "title": "MapReduce Patterns, Algorithms, and Use Cases",
+      "url": "https://highlyscalable.wordpress.com/2012/02/01/mapreduce-patterns/",
+      "description": "Map-reduce patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D"
+      ],
+      "tags": [
+        "Data Engineering"
+      ],
+      "originalTitle": "mapreduce-patterns",
+      "originalUrl": "https://highlyscalable.wordpress.com/2012/02/01/mapreduce-patterns",
+      "originalPath": [
+        "Big Data"
+      ]
+    },
+    {
+      "title": "13 Stream Processing Patterns for Streaming and Realtime Applications",
+      "url": "https://iwringer.wordpress.com/2015/08/03/patterns-for-streaming-realtime-analytics/",
+      "description": "13 Stream Processing Patterns for building Streaming and Realtime Applications.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Architecture%22%2C%22Distributed%20Systems%22%5D"
+      ],
+      "tags": [
+        "Data Engineering"
+      ],
+      "originalTitle": "streaming-realtime-analytics",
+      "originalUrl": "https://iwringer.wordpress.com/2015/08/03/patterns-for-streaming-realtime-analytics",
+      "originalPath": [
+        "Big Data"
+      ]
+    },
+    {
+      "title": "Distributed Machine Learning Patterns",
+      "url": "https://github.com/terrytangyuan/distributed-ml-patterns",
+      "description": "Distributed machine learning system patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22AI%20%26%20LLM%22%2C%22ML%22%5D"
+      ],
+      "tags": [
+        "AI",
+        "Machine Learning",
+        "Open Source"
+      ],
+      "originalTitle": "distributed-ml-patterns",
+      "originalUrl": "https://github.com/terrytangyuan/distributed-ml-patterns",
+      "originalPath": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "title": "Multitenant SaaS Database Tenancy Patterns — Azure SQL",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns?view=azuresql",
+      "description": "Multi-tenant SaaS database tenancy patterns",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "SQL"
+      ],
+      "originalTitle": "database tenancy patterns",
+      "originalUrl": "https://docs.microsoft.com/en-us/azure/sql-database/saas-tenancy-app-design-patterns",
+      "originalPath": [
+        "Databases and Storage",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Table Design Patterns",
+      "url": "http://database-programmer.blogspot.com/2008/01/table-design-patterns.html",
+      "description": "Databases and Storage reference covering Table Design Patterns.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "SQL"
+      ],
+      "originalTitle": "database-programmer",
+      "originalUrl": "http://database-programmer.blogspot.com/2008/01/table-design-patterns.html",
+      "originalPath": [
+        "Databases and Storage",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Five Simple Database Design Errors You Should Avoid",
+      "url": "https://www.red-gate.com/simple-talk/databases/sql-server/database-administration-sql-server/five-simple-database-design-errors-you-should-avoid/",
+      "description": "Databases and Storage reference covering Five Simple Database Design Errors You Should Avoid.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "SQL"
+      ],
+      "originalTitle": "red-gate",
+      "originalUrl": "https://www.red-gate.com/simple-talk/sql/database-administration/five-simple-database-design-errors-you-should-avoid",
+      "originalPath": [
+        "Databases and Storage",
+        "SQL"
+      ]
+    },
+    {
+      "title": "SQLCheck — SQL Anti-Pattern Detection",
+      "url": "https://github.com/jarulraj/sqlcheck",
+      "description": "Anti-patterns in SQL queries.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Testing%22%2C%22Code%20Quality%20%26%20Security%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "SQL",
+        "Open Source"
+      ],
+      "originalTitle": "sqlcheck",
+      "originalUrl": "https://github.com/jarulraj/sqlcheck",
+      "originalPath": [
+        "Databases and Storage",
+        "SQL"
+      ]
+    },
+    {
+      "title": "ETL and ELT Design Patterns for Lake House Architecture — Part 1",
+      "url": "https://aws.amazon.com/blogs/big-data/etl-and-elt-design-patterns-for-lake-house-architecture-using-amazon-redshift-part-1/",
+      "description": "ETL and ELT design patterns for lake house architecture using Amazon Redshift",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "SQL"
+      ],
+      "originalTitle": "Data warehouse patterns",
+      "originalUrl": "https://aws.amazon.com/blogs/big-data/etl-and-elt-design-patterns-for-lake-house-architecture-using-amazon-redshift-part-1/",
+      "originalPath": [
+        "Databases and Storage",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Practical NoSQL Resilience Design Pattern for the Enterprise",
+      "url": "https://innovation.ebayinc.com/stories/practical-nosql-resilience-design-pattern-for-the-enterprise/",
+      "description": "Databases and Storage reference covering Practical NoSQL Resilience Design Pattern for the Enterprise.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL"
+      ],
+      "originalTitle": "nosql resilience patterns",
+      "originalUrl": "https://www.ebayinc.com/stories/blogs/tech/practical-nosql-resilience-design-pattern-for-the-enterprise",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "Introduction to NoSQL Patterns",
+      "url": "https://dzone.com/articles/introduction-nosql-patterns",
+      "description": "Pragmatic Programming Techniques.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL"
+      ],
+      "originalTitle": "nosql-patterns",
+      "originalUrl": "https://dzone.com/articles/introduction-nosql-patterns",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "MongoDB Design Patterns",
+      "url": "https://dzone.com/articles/mongodb-design-patterns",
+      "description": "Databases and Storage reference covering MongoDB Design Patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL"
+      ],
+      "originalTitle": "mongodb",
+      "originalUrl": "https://dzone.com/articles/mongodb-design-patterns",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "MongoDB Applied Design Patterns",
+      "url": "https://www.oreilly.com/library/view/mongodb-applied-design/9781449340056/",
+      "description": "Technical book on MongoDB Applied Design Patterns.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL",
+        "Technical Book"
+      ],
+      "originalTitle": "MongoDB Applied Design Patterns",
+      "originalUrl": "http://shop.oreilly.com/product/0636920027041.do",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "Advanced Design Patterns for Amazon DynamoDB",
+      "url": "https://catalog.workshops.aws/dynamodb-labs/en-US/design-patterns",
+      "description": "Databases and Storage reference covering Advanced Design Patterns for Amazon DynamoDB.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL"
+      ],
+      "originalTitle": "DynamoDB design patterns",
+      "originalUrl": "https://amazon-dynamodb-labs.com/design-patterns.html",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "Redis Applied Design Patterns",
+      "url": "https://redislabs.com/redis-best-practices/introduction/",
+      "description": "Redis Applied Design Patterns book",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "NoSQL",
+        "Technical Book"
+      ],
+      "originalTitle": "Redis applied design patterns",
+      "originalUrl": "https://redislabs.com/redis-best-practices/introduction/",
+      "originalPath": [
+        "Databases and Storage",
+        "NOSQL"
+      ]
+    },
+    {
+      "title": "Comparing On-Premises Storage Patterns with AWS Storage Services",
+      "url": "https://aws.amazon.com/blogs/storage/comparing-your-on-premises-storage-patterns-with-aws-storage-services/",
+      "description": "Comparing your on-premises storage patterns with AWS Storage services",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "Storage"
+      ],
+      "originalTitle": "storage patterns",
+      "originalUrl": "https://aws.amazon.com/blogs/storage/comparing-your-on-premises-storage-patterns-with-aws-storage-services/",
+      "originalPath": [
+        "Databases and Storage",
+        "Storage"
+      ]
+    },
+    {
+      "title": "Amazon S3 Performance Best Practices",
+      "url": "https://d1.awsstatic.com/whitepapers/AmazonS3BestPractices.pdf",
+      "description": "Best Practices Design Patterns: Optimizing Amazon S3 Performance",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Documentation%22%2C%22Databases%22%5D"
+      ],
+      "tags": [
+        "Database Design",
+        "Storage"
+      ],
+      "originalTitle": "S3 Design Patterns",
+      "originalUrl": "https://d1.awsstatic.com/whitepapers/AmazonS3BestPractices.pdf",
+      "originalPath": [
+        "Databases and Storage",
+        "Storage"
+      ]
+    },
+    {
+      "title": "Containers Patterns",
+      "url": "https://l0rd.github.io/containerspatterns/",
+      "description": "There are a Thousand Ways to Use Containers.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D"
+      ],
+      "tags": [
+        "DevOps"
+      ],
+      "originalTitle": "containerspatterns",
+      "originalUrl": "https://l0rd.github.io/containerspatterns",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "Kubernetes Production Patterns",
+      "url": "https://github.com/gravitational/workshop/blob/master/k8sprod.md",
+      "description": "DevOps & containers reference covering Kubernetes Production Patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D"
+      ],
+      "tags": [
+        "DevOps",
+        "Open Source"
+      ],
+      "originalTitle": "kubernetes",
+      "originalUrl": "https://github.com/gravitational/workshop/blob/master/k8sprod.md",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "Container Design Patterns for Kubernetes Pods",
+      "url": "https://vitalflux.com/container-design-patterns-kubernetes-pods-design",
+      "description": "Container Design Patterns for Kubernetes Pods Design.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D"
+      ],
+      "tags": [
+        "DevOps"
+      ],
+      "originalTitle": "container-design-patterns",
+      "originalUrl": "https://vitalflux.com/container-design-patterns-kubernetes-pods-design",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "Design Patterns and Best Practices for Shell Scripts",
+      "url": "https://stackoverflow.com/questions/78497/design-patterns-or-best-practices-for-shell-scripts",
+      "description": "Best practices for shell scripts.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%5D"
+      ],
+      "tags": [
+        "DevOps"
+      ],
+      "originalTitle": "best-practices-for-shell-scripts",
+      "originalUrl": "https://stackoverflow.com/questions/78497/design-patterns-or-best-practices-for-shell-scripts",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "Kubernetes Patterns — Presentation",
+      "url": "https://github.com/ro14nd-talks/kubernetes-patterns",
+      "description": "Presentation around the book kubernetes paterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D"
+      ],
+      "tags": [
+        "DevOps",
+        "Open Source"
+      ],
+      "originalTitle": "kubernetes patterns",
+      "originalUrl": "https://github.com/ro14nd-talks/kubernetes-patterns",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "Kubernetes Patterns — Book",
+      "url": "https://k8spatterns.io/",
+      "description": "Technical book on Kubernetes Patterns — Book.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Docker%20%26%20Kubernetes%22%5D",
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "DevOps",
+        "Technical Book"
+      ],
+      "originalTitle": "kubernetes patterns book",
+      "originalUrl": "https://k8spatterns.io/",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "AWS CDK Patterns",
+      "url": "https://cdkpatterns.com/",
+      "description": "cdk patterns.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22IaC%22%5D"
+      ],
+      "tags": [
+        "DevOps"
+      ],
+      "originalTitle": "cdk patterns",
+      "originalUrl": "https://cdkpatterns.com/",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "AWS CDK Construct Catalog",
+      "url": "https://awscdk.io/",
+      "description": "CDK construct catalog.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22IaC%22%5D"
+      ],
+      "tags": [
+        "DevOps"
+      ],
+      "originalTitle": "CDK Construct Catalog",
+      "originalUrl": "https://awscdk.io/",
+      "originalPath": [
+        "DevOps & containers"
+      ]
+    },
+    {
+      "title": "iOS Architecture Patterns",
+      "url": "https://medium.com/ios-os-x-development/ios-architecture-patterns-ecba4c38de52",
+      "description": "Mobile reference covering iOS Architecture Patterns.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Mobile%22%5D"
+      ],
+      "tags": [
+        "Mobile",
+        "iOS"
+      ],
+      "originalTitle": "ios-architecture-patterns",
+      "originalUrl": "https://medium.com/ios-os-x-development/ios-architecture-patterns-ecba4c38de52",
+      "originalPath": [
+        "Mobile",
+        "IOS"
+      ]
+    },
+    {
+      "title": "Common Design Patterns and App Architectures for Android",
+      "url": "https://www.kodeco.com/18409174-common-design-patterns-and-app-architectures-for-android",
+      "description": "Common Design Patterns for Android.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Mobile%22%5D"
+      ],
+      "tags": [
+        "Mobile",
+        "Android"
+      ],
+      "originalTitle": "design-patterns-for-android",
+      "originalUrl": "https://www.raywenderlich.com/109843/common-design-patterns-for-android",
+      "originalPath": [
+        "Mobile",
+        "Android"
+      ]
+    },
+    {
+      "title": "MVC, MVP, and MVVM on Android",
+      "url": "https://academy.realm.io/posts/eric-maxwell-mvc-mvp-and-mvvm-on-android",
+      "description": "The MVC, MVP, and MVVM Smackdown.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Mobile%22%5D"
+      ],
+      "tags": [
+        "Mobile",
+        "Android"
+      ],
+      "originalTitle": "mvc-mvp-and-mvvm",
+      "originalUrl": "https://academy.realm.io/posts/eric-maxwell-mvc-mvp-and-mvvm-on-android",
+      "originalPath": [
+        "Mobile",
+        "Android"
+      ]
+    },
+    {
+      "title": "UI Patterns — User Interface Design Patterns",
+      "url": "https://ui-patterns.com/",
+      "description": "User Interface Design patterns.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design"
+      ],
+      "originalTitle": "user Interface",
+      "originalUrl": "http://ui-patterns.com",
+      "originalPath": [
+        "Front-End Development"
+      ]
+    },
+    {
+      "title": "OOCSS, ACSS, BEM, SMACSS: What Are They?",
+      "url": "https://intternet.dev/oocss-acss-bem-smacss-what-are-they-what-should-i-use",
+      "description": "OOCSS, ACSS, BEM, SMACSS: what are they? What should I use?",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design"
+      ],
+      "originalTitle": "oocss-acss-bem-smacss",
+      "originalUrl": "http://clubmate.fi/oocss-acss-bem-smacss-what-are-they-what-should-i-use",
+      "originalPath": [
+        "Front-End Development"
+      ]
+    },
+    {
+      "title": "CSS Protips",
+      "url": "https://github.com/AllThingsSmitty/css-protips",
+      "description": "A collection of tips to help take your CSS skills pro.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design",
+        "Open Source"
+      ],
+      "originalTitle": "css-protips",
+      "originalUrl": "https://github.com/AllThingsSmitty/css-protips",
+      "originalPath": [
+        "Front-End Development"
+      ]
+    },
+    {
+      "title": "Responsive Web Design Patterns — Layout",
+      "url": "https://bradfrost.github.io/this-is-responsive/patterns.html#layout",
+      "description": "A collection of patterns and modules for responsive designs.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design"
+      ],
+      "originalTitle": "responsive design patterns",
+      "originalUrl": "https://bradfrost.github.io/this-is-responsive/patterns.html#layout",
+      "originalPath": [
+        "Front-End Development"
+      ]
+    },
+    {
+      "title": "MVC, MVP, MVVM, Clean, VIPER, Redux and MVI — Architecture Abstractions",
+      "url": "https://proandroiddev.com/mvc-mvp-mvvm-clean-viper-redux-mvi-prnsaaspfruicc-building-abstractions-for-the-sake-of-building-18459ab89386",
+      "description": "MVC/MVP/MVVM/CLEAN/VIPER/REDUX/MVI/PRNSAASPFRUICC.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Mobile%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design"
+      ],
+      "originalTitle": "mv*",
+      "originalUrl": "https://proandroiddev.com/mvc-mvp-mvvm-clean-viper-redux-mvi-prnsaaspfruicc-building-abstractions-for-the-sake-of-building-18459ab89386",
+      "originalPath": [
+        "Front-End Development",
+        "front-End Architecture"
+      ]
+    },
+    {
+      "title": "GUI Architectures — Martin Fowler",
+      "url": "https://martinfowler.com/eaaDev/uiArchs.html",
+      "description": "GUI Architectures.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Frontend%22%5D"
+      ],
+      "tags": [
+        "Frontend",
+        "Design"
+      ],
+      "originalTitle": "martinfowler",
+      "originalUrl": "https://martinfowler.com/eaaDev/uiArchs.html",
+      "originalPath": [
+        "Front-End Development",
+        "front-End Architecture"
+      ]
+    },
+    {
+      "title": "The Basics of Web Application Security",
+      "url": "https://www.martinfowler.com/articles/web-security-basics.html",
+      "description": "Web-security-basics.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Networking%22%5D"
+      ],
+      "tags": [
+        "Security"
+      ],
+      "originalTitle": "martinfowler",
+      "originalUrl": "https://www.martinfowler.com/articles/web-security-basics.html",
+      "originalPath": [
+        "Security"
+      ]
+    },
+    {
+      "title": "Introduction to Cloud Security Architecture",
+      "url": "https://www.infoq.com/articles/cloud-security-architecture-intro/",
+      "description": "Cloud security architecture intro.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Networking%22%5D"
+      ],
+      "tags": [
+        "Security"
+      ],
+      "originalTitle": "cloud-security",
+      "originalUrl": "https://www.infoq.com/articles/cloud-security-architecture-intro",
+      "originalPath": [
+        "Security"
+      ]
+    },
+    {
+      "title": "Security by Design Principles — OWASP",
+      "url": "https://wiki.owasp.org/index.php/Security_by_Design_Principles",
+      "description": "Security by Design Principles.",
+      "type": "article",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Networking%22%5D"
+      ],
+      "tags": [
+        "Security"
+      ],
+      "originalTitle": "owasp",
+      "originalUrl": "https://www.owasp.org/index.php/Security_by_Design_Principles",
+      "originalPath": [
+        "Security"
+      ]
+    },
+    {
+      "title": "Azure Security Best Practices and Patterns",
+      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/best-practices-and-patterns",
+      "description": "Security reference covering Azure Security Best Practices and Patterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Cloud%20%26%20DevOps%22%2C%22Networking%22%5D"
+      ],
+      "tags": [
+        "Security"
+      ],
+      "originalTitle": "azure-security",
+      "originalUrl": "https://docs.microsoft.com/en-us/azure/security/security-best-practices-and-patterns",
+      "originalPath": [
+        "Security"
+      ]
+    },
+    {
+      "title": "Game Programming Patterns",
+      "url": "https://github.com/munificent/game-programming-patterns",
+      "description": "Technical book on Game Programming Patterns.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Technical Book",
+        "Open Source"
+      ],
+      "originalTitle": "Game Programming Patterns",
+      "originalUrl": "https://github.com/munificent/game-programming-patterns",
+      "originalPath": [
+        "Books"
+      ]
+    },
+    {
+      "title": "Spring Boot in Practice",
+      "url": "https://www.manning.com/books/spring-boot-in-practice",
+      "description": "Technical book on Spring Boot in Practice.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Technical Book"
+      ],
+      "originalTitle": "Spring Boot in Practice",
+      "originalUrl": "https://www.manning.com/books/spring-boot-in-practice",
+      "originalPath": [
+        "Books"
+      ]
+    },
+    {
+      "title": "Designing Microservices",
+      "url": "https://www.manning.com/books/designing-microservices-cx",
+      "description": "Technical book on Designing Microservices.",
+      "type": "website",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Books%22%5D"
+      ],
+      "tags": [
+        "Technical Book"
+      ],
+      "originalTitle": "Designing Microservices",
+      "originalUrl": "https://www.manning.com/books/designing-microservices",
+      "originalPath": [
+        "Books"
+      ]
+    },
+    {
+      "title": "Awesome — Curated Resource Lists",
+      "url": "https://github.com/sindresorhus/awesome",
+      "description": "list.",
+      "type": "repository",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Learning%22%2C%22Open%20Source%22%5D"
+      ],
+      "tags": [
+        "Open Source",
+        "Reference"
+      ],
+      "originalTitle": "awesome",
+      "originalUrl": "https://github.com/sindresorhus/awesome",
+      "originalPath": [
+        "Other Awesome Lists"
+      ]
+    }
+  ]
+}
