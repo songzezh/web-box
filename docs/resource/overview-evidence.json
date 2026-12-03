@@ -1,0 +1,55 @@
+{
+  "contract": "Resource root overview at 1440x900 and 390x844: retain sidebar, compact typography, inline statistics, actual categories, search to /resource/all, token-based light/dark colors and no new data source.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "partial",
+    "evidence": "DOM integration tests cover labels, headings, form navigation and mobile drawer focus restoration. Browser visual focus and contrast remain untested."
+  },
+  "responsive": {
+    "status": "untested",
+    "evidence": "Responsive CSS uses existing tokens and breakpoints, but both browser preview attempts timed out and external dev-server permission was rejected."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "No independent asynchronous data source; the existing local repository exposes a synchronous snapshot and shared seed upgrades publish new snapshots."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "JSdom test verifies empty-category and empty-library messages and zero statistics; no browser screenshot is available."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "JSdom test verifies overview remains available, the existing raw recovery export exists, and malformed storage stays unchanged."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "The storage-error test retains the existing fallback snapshot and error notice rather than replacing damaged user storage."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "JSdom integration verifies overview, search/list transitions, history, categories/tags and immediate bilingual/live metadata updates."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The overview introduces no runtime permission flow; development preview permission is a validation limitation recorded above."
+    }
+  },
+  "renderedEvidence": [],
+  "limitation": "No real browser rendering was verified. Do not interpret successful code tests as a passed rendered finish gate.",
+  "designContract": {
+    "surface": "Resource Library root overview; retain existing sidebar and list pages",
+    "job": "Understand the current taxonomy and enter a category or global search",
+    "primaryActions": [
+      "Browse an existing category",
+      "Submit a global search",
+      "Open All Resources"
+    ],
+    "hierarchy": "Compact introduction, inline statistics, organization, actual root categories, real resource types, usage",
+    "visualReference": "Existing Resource Library Carbon tokens, sidebar, typography and components",
+    "constraints": "No new data source, schema, dependency, decorative imagery, dashboard cards or removed feature navigation"
+  }
+}

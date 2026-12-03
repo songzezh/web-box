@@ -76,7 +76,11 @@ test("home renders seven category destinations and no individual tool cards", ()
   assert.ok(!html.includes("category-nav"));
   assert.ok(html.includes('href="/resources"'));
   assert.ok(html.includes("<dt>Planned Tools</dt><dd>60</dd>"));
-  assert.ok(html.includes(`<dt>Available Tools</dt><dd>${registry.statistics.available}</dd>`));
+  assert.ok(
+    html.includes(
+      `<dt>Available Tools</dt><dd>${registry.statistics.available}</dd>`,
+    ),
+  );
 });
 test("category routes show only their associated tools with registered card destinations", () => {
   for (const category of registry.categories) {
@@ -86,7 +90,10 @@ test("category routes show only their associated tools with registered card dest
       "/:categoryId",
     );
     for (const tool of registry.tools)
-      assert.equal(html.includes(`href="${tool.path}"`), tool.categoryId === category.id);
+      assert.equal(
+        html.includes(`href="${tool.path}"`),
+        tool.categoryId === category.id,
+      );
     for (const tool of registry.getToolsByCategory(category.id)) {
       assert.ok(html.includes('href="' + tool.path + '"'));
     }
@@ -111,11 +118,7 @@ test("unknown category renders not found and a real empty category renders an em
 test("available tool cards expose their registered destination", () => {
   const tool = { ...registry.tools[0], status: "available" };
   const html = renderToStaticMarkup(
-    createElement(
-      MemoryRouter,
-      null,
-      createElement(ToolCard, { tool }),
-    ),
+    createElement(MemoryRouter, null, createElement(ToolCard, { tool })),
   );
   assert.ok(html.includes(`href="${tool.path}"`));
   assert.ok(!html.includes("Open tool"));
@@ -286,14 +289,24 @@ test("navigation active state follows forward and back route transitions", async
   }
 });
 test("resource overview renders the unified library with all preserved resources and four spaces", async () => {
-  const ResourcesPage = (await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")).default;
+  const ResourcesPage = (
+    await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
+  ).default;
   const html = renderPage(ResourcesPage, "/resources", "*");
   assert.ok(html.includes("Resource Library"));
-  for (const id of ["software-engineering", "photography", "daily-life", "general"]) assert.ok(html.includes(`/resource/spaces/${id}`));
-  assert.equal((html.match(/<article[ >]/g) ?? []).length, 370);
+  for (const id of [
+    "software-engineering",
+    "photography",
+    "daily-life",
+    "general",
+  ])
+    assert.ok(html.includes(`/resource/spaces/${id}`));
+  assert.equal((html.match(/<article[ >]/g) ?? []).length, 0);
+  assert.ok(html.includes('class="rl-overview"'));
+  assert.ok(html.includes('href="/resource/all"'));
   assert.ok(html.includes("IBM Plex Sans Regular"));
-  assert.ok(html.includes("Import Bookmarks"));
-  assert.ok(html.includes('aria-label="Table View"'));
+  assert.ok(html.includes("How Resources Are Organized"));
+  assert.ok(!html.includes('aria-label="Table View"'));
 });
 
 test("resource categories filter lists, show empty states and preserve navigation on fresh loads", async () => {
@@ -327,7 +340,10 @@ test("resource categories filter lists, show empty states and preserve navigatio
       (html.match(/rel="noopener noreferrer"/g) ?? []).length,
       resources.length,
     );
-    assert.equal(html.includes("No resources in this directory."), resources.length === 0);
+    assert.equal(
+      html.includes("No resources in this directory."),
+      resources.length === 0,
+    );
     assert.ok(html.includes(category.name.replaceAll("&", "&amp;")));
     assert.match(
       renderPage(

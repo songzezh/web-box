@@ -11,7 +11,11 @@ import { JSDOM } from "jsdom";
 import { createServer } from "vite";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { MemoryRouter } from "react-router-dom";
+import {
+  MemoryRouter,
+  createMemoryRouter,
+  RouterProvider,
+} from "react-router-dom";
 let dom, server, root, Library, repository, i18n, activity;
 /*
  * Set up the isolated DOM/module environment used by this file; browser APIs are test
@@ -71,7 +75,7 @@ function button(text, parent = document) {
     (b) => b.textContent.trim() === text,
   );
 }
-async function mount(path = "/resource") {
+async function mount(path = "/resource/all") {
   await act(async () =>
     root.render(
       createElement(
@@ -98,6 +102,151 @@ const submit = (form) =>
       new dom.window.Event("submit", { bubbles: true, cancelable: true }),
     ),
   );
+
+test("overview is the default, search and categories preserve history, and data stays live and bilingual", async () => {
+  await act(async () => repository.upgradeResourceLibrary());
+  const router = createMemoryRouter(
+    [{ path: "*", element: createElement(Library) }],
+    { initialEntries: ["/resource"] },
+  );
+  try {
+    await act(async () =>
+      root.render(createElement(RouterProvider, { router })),
+    );
+    assert.equal(
+      document.querySelector(".rl-overview h1").textContent,
+      "Resource Library",
+    );
+    assert.equal(document.querySelector(".rl-results"), null);
+    assert.equal(document.querySelector(".rl-resource-toolbar"), null);
+    assert.equal(document.querySelector(".rl-sort"), null);
+    assert.equal(
+      document.querySelectorAll(".rl-overview-categories > li").length,
+      repository.getLibrary().categories.filter((c) => !c.parentId).length,
+    );
+    const before = JSON.stringify(repository.getLibrary());
+    await fill(
+      document.querySelector(".rl-overview-search input"),
+      "Ant Design",
+    );
+    await submit(document.querySelector(".rl-overview-search"));
+    assert.equal(router.state.location.pathname, "/resource/all");
+    assert.equal(
+      new URLSearchParams(router.state.location.search).get("q"),
+      "Ant Design",
+    );
+    assert.ok(
+      document.querySelector(".rl-results").textContent.includes("Ant Design"),
+    );
+    await act(async () => router.navigate(-1));
+    assert.ok(document.querySelector(".rl-overview"));
+    const category = document.querySelector(".rl-overview-categories a");
+    const destination = category.getAttribute("href");
+    await click(category);
+    assert.equal(router.state.location.pathname, destination);
+    assert.equal(document.querySelector(".rl-overview"), null);
+    await act(async () => router.navigate(-1));
+    await act(async () => router.navigate(1));
+    assert.equal(router.state.location.pathname, destination);
+    await act(async () => router.navigate("/resource"));
+    await click(document.querySelector(".rl-sidebar .rl-tags-trigger"));
+    // Tag controls use existing URL-backed selection; no overview-specific filter is introduced.
+    const tag = document.querySelector(".rl-sidebar .rl-tag-option input");
+    await click(tag);
+    assert.equal(router.state.location.pathname, "/resource/all");
+    await act(async () => router.navigate("/resource"));
+    await act(async () => i18n.changeLanguage("zh-CN"));
+    assert.equal(
+      document.querySelector(".rl-overview h1").textContent,
+      "资源库",
+    );
+    assert.ok(
+      document
+        .querySelector(".rl-overview")
+        .textContent.includes("一个系统化组织的网站"),
+    );
+    assert.equal(JSON.stringify(repository.getLibrary()), before);
+    await act(async () =>
+      repository.updateLibrary((db) =>
+        db.categories.push({
+          id: "overview-live",
+          spaceId: "general",
+          parentId: null,
+          name: { en: "Live topic", zh: "实时主题" },
+          order: 99,
+        }),
+      ),
+    );
+    assert.ok(
+      document.querySelector(".rl-overview").textContent.includes("实时主题"),
+    );
+    await act(async () =>
+      repository.updateLibrary((db) => {
+        db.categories = db.categories.filter((c) => c.id !== "overview-live");
+      }),
+    );
+  } finally {
+    await act(async () => i18n.changeLanguage("en"));
+    router.dispose();
+  }
+});
+
+test("overview handles an empty library and retains raw recovery access on storage errors", async () => {
+  const original = structuredClone(repository.getLibrary());
+  try {
+    const empty = structuredClone(original);
+    for (const key of [
+      "categories",
+      "resources",
+      "tags",
+      "sources",
+      "categoryRelations",
+      "tagRelations",
+      "collectionRelations",
+    ])
+      empty[key] = [];
+    await act(async () => repository.commitLibrary(empty));
+    await mount("/resource");
+    assert.ok(
+      document
+        .querySelector(".rl-overview")
+        .textContent.includes("No categories yet"),
+    );
+    assert.ok(
+      document
+        .querySelector(".rl-overview")
+        .textContent.includes("Your library is ready for its first resource"),
+    );
+    assert.equal(
+      document.querySelectorAll(".rl-overview-categories a").length,
+      0,
+    );
+    assert.ok(
+      [...document.querySelectorAll(".rl-overview-statistics dd")].every(
+        (dd) => dd.textContent === "0",
+      ),
+    );
+    await act(async () => {
+      localStorage.setItem(repository.LIBRARY_KEY, "{invalid-overview-data");
+      window.dispatchEvent(
+        new window.StorageEvent("storage", { key: repository.LIBRARY_KEY }),
+      );
+    });
+    assert.ok(document.querySelector(".rl-overview h1"));
+    assert.ok(
+      button(
+        "Export Stored Data for Recovery",
+        document.querySelector(".rl-notice"),
+      ),
+    );
+    assert.equal(
+      localStorage.getItem(repository.LIBRARY_KEY),
+      "{invalid-overview-data",
+    );
+  } finally {
+    await act(async () => repository.commitLibrary(original, true));
+  }
+});
 
 test("resource creation, editing, bulk archive and confirmed deletion persist", async () => {
   await act(async () => repository.upgradeResourceLibrary());
@@ -266,7 +415,7 @@ test("one favorite repository synchronizes resource library and all existing too
   );
 });
 test("bookmark import previews counts, supports cancellation and commits only on confirmation", async () => {
-  await mount("/resource");
+  await mount("/resource/all");
   const original = repository.getLibrary().resources.length;
   await click(button("Import Bookmarks"));
   const file = {
@@ -331,14 +480,14 @@ test("legacy localized descriptions remain available and table name sorting togg
   assert.equal(document.querySelector(".rl-sort select").value, "az");
 });
 test("mobile drawer selection closes the dialog and restores navigation-trigger focus", async () => {
-  await mount("/resource");
+  await mount("/resource/all");
   await click(document.querySelector(".rl-mobile-toggle"));
   assert.ok(document.querySelector(".rl-drawer").open);
   await click(document.querySelector(".rl-drawer .rl-home-link"));
   assert.equal(document.querySelector(".rl-drawer").open, false);
   assert.equal(
-    document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
-    "All Resources",
+    document.querySelector(".rl-overview h1").textContent,
+    "Resource Library",
   );
   assert.equal(
     document.activeElement,
@@ -529,6 +678,8 @@ test("auxiliary filters stay independent of directory navigation, search and sor
     (a) => a.getAttribute("href").split("?")[0] === "/resource",
   );
   await click(all);
+  assert.ok(document.querySelector(".rl-overview h1"));
+  await click(document.querySelector(".rl-overview-all"));
   assert.equal(document.querySelector(".rl-search input").value, "");
   assert.equal(document.querySelector(".rl-sort select").value, "az");
   await mount("/resource?category=fonts&space=photography&type=font");
@@ -562,6 +713,8 @@ test("directory selection retains filters and empty results offer scoped recover
     (a) => a.getAttribute("href").split("?")[0] === "/resource",
   );
   await click(all);
+  assert.ok(document.querySelector(".rl-overview h1"));
+  await click(document.querySelector(".rl-overview-all"));
   assert.equal(document.querySelector(".rl-filters select").value, "");
   assert.equal(
     document.querySelector(".rl-filter-trigger").textContent,
@@ -780,7 +933,9 @@ test("Resource Library title clears all conditions and shortcuts redirect withou
   const expanded = localStorage.getItem("web-box:resource-expanded");
   await click(document.querySelector(".rl-sidebar .rl-home-link"));
   assert.equal(document.querySelector(".rl-search input").value, "");
-  assert.equal(document.querySelector(".rl-sort select").value, "az");
+  assert.ok(document.querySelector(".rl-overview h1"));
+  assert.equal(document.querySelector(".rl-sort"), null);
+  assert.equal(localStorage.getItem("web-box:resource-sort"), '"az"');
   assert.equal(document.querySelector(".rl-active-filters"), null);
   assert.equal(document.querySelector(".rl-resource-tree a.active"), null);
   assert.equal(localStorage.getItem("web-box:resource-expanded"), expanded);
@@ -794,9 +949,8 @@ test("Resource Library title clears all conditions and shortcuts redirect withou
     );
     assert.equal(document.querySelector(".rl-search input").value, "");
     assert.equal(
-      document.querySelector('.rl-breadcrumb [aria-current="page"]')
-        .textContent,
-      "All Resources",
+      document.querySelector(".rl-overview h1").textContent,
+      "Resource Library",
     );
     assert.equal(
       document.querySelector(`.rl-sidebar a[href*="/${path}"]`),
@@ -806,6 +960,7 @@ test("Resource Library title clears all conditions and shortcuts redirect withou
   await mount("/resource?favorite=true");
   assert.equal(document.querySelector(".rl-active-filters"), null);
   assert.equal(document.querySelector('[aria-label="Add to Favorites"]'), null);
+  await click(document.querySelector(".rl-overview-all"));
   await click(document.querySelector('[aria-label="Table View"]'));
   assert.equal(
     document.querySelector("thead").textContent.includes("Favorites"),

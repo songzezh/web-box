@@ -37,6 +37,7 @@ import {
   renderSourceHtml,
 } from "../scripts/lib/bookmark-source.mjs";
 import { resourceUrlKey } from "../src/features/resource/urlIdentity.ts";
+import { resourceOverview } from "../src/features/resource/overview.ts";
 import { parseDesignSystemReadme } from "../scripts/lib/design-system-source.mjs";
 const source = JSON.parse(
   readFileSync(
@@ -706,6 +707,74 @@ test("membership counts equal existing category and space filtering, including s
       changed.spaces.get(s.id),
       filterResources(db, { space: s.id }).length,
     );
+});
+
+test("overview derives roots, descendants, real types and unique resource totals without mutating data", () => {
+  const db = repository.createLibrary();
+  const before = structuredClone(db);
+  const data = resourceOverview(db);
+  assert.deepEqual(db, before);
+  assert.equal(data.statistics.resources, db.resources.length);
+  assert.equal(
+    data.statistics.categories,
+    db.categories.filter((c) => c.parentId === null).length,
+  );
+  assert.equal(
+    data.statistics.subcategories,
+    db.categories.filter((c) => c.parentId !== null).length,
+  );
+  assert.equal(data.statistics.tags, db.tags.length);
+  assert.deepEqual(
+    new Set(data.groups.flatMap((g) => g.categories.map((c) => c.category.id))),
+    new Set(db.categories.filter((c) => !c.parentId).map((c) => c.id)),
+  );
+  assert.deepEqual(
+    new Set(data.types),
+    new Set(db.resources.map((r) => r.type)),
+  );
+  const category = db.categories.find((c) => !c.parentId);
+  category.name = { en: "Updated root", zh: "更新的分类" };
+  db.categories.push({
+    id: "new-root",
+    spaceId: category.spaceId,
+    parentId: null,
+    name: { en: "New topic" },
+    order: 99,
+  });
+  db.categories.push({
+    id: "new-child",
+    spaceId: category.spaceId,
+    parentId: "new-root",
+    name: { en: "New child" },
+    order: 0,
+  });
+  db.resources.push({
+    ...db.resources[0],
+    id: "new-resource",
+    title: "New reference",
+  });
+  db.categoryRelations.push(
+    { resourceId: "new-resource", categoryId: "new-root", order: 0 },
+    { resourceId: "new-resource", categoryId: "new-child", order: 0 },
+  );
+  const next = resourceOverview(db);
+  assert.equal(next.statistics.resources, data.statistics.resources + 1);
+  assert.equal(next.statistics.categories, data.statistics.categories + 1);
+  assert.equal(
+    next.statistics.subcategories,
+    data.statistics.subcategories + 1,
+  );
+  const root = next.groups
+    .flatMap((g) => g.categories)
+    .find((c) => c.category.id === "new-root");
+  assert.equal(root.count, 1);
+  assert.equal(root.topics[0].en, "New child");
+  assert.equal(
+    next.groups
+      .flatMap((g) => g.categories)
+      .find((c) => c.category.id === category.id).category.name.en,
+    "Updated root",
+  );
 });
 
 test("all 408 source bookmarks round-trip through Netscape parsing and match generated seeds", () => {

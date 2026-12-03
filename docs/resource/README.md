@@ -13,6 +13,7 @@ Resource manages external references and files. Tools remain browser utilities; 
 - [Import, export and backup](BOOKMARK_IMPORT_EXPORT.md)
 - [Migration and recovery](RESOURCE_MIGRATION.md)
 - [Implementation report and verification](DELIVERY.md)
+- [Resource overview entry and navigation](OVERVIEW.md)
 - [Software and architectural design patterns import](SOFTWARE_PATTERNS_IMPORT.md)
 - [Design systems and UI resource import](DESIGN_SYSTEMS_IMPORT.md)
 
@@ -43,7 +44,9 @@ wins conflicts); category membership and descendant semantics are unchanged. Sid
 navigation preserves search, auxiliary conditions and sorting. The Resource Library title
 links to `/resource`, clears all query conditions and selection, and restores A–Z sorting
 without changing tree expansion or the list/grid/table preference. No pagination exists.
-The root route directly lists all resources without a default category or status predicate.
+The root route displays Resource Library Overview; `/resource/all` retains the complete
+resource list without a default category or status predicate. Root search/filter bookmarks
+replace-navigate to `/resource/all` while preserving their query parameters.
 Tags start collapsed; their multi-selection and AND/OR matching remain URL-backed.
 Reset Filters clears auxiliary attributes and tags; search, directory and sorting remain independent.
 
@@ -57,8 +60,8 @@ next normal commit; no storage is cleared. Workflow status and visit metadata re
 through existing resource actions, filters and sorting.
 
 目录切换保留搜索、辅助条件与排序。点击 Resource Library 标题返回首页，清除全部查询条件及
-选择并恢复 A–Z 排序，保留资源树展开状态和展示方式；当前没有分页。首页直接展示全部资源，
-不默认限定分类或状态。Tags 默认折叠，多选与 AND/OR 仍由 URL 管理。
+选择并恢复 A–Z 排序，保留资源树展开状态和展示方式；当前没有分页。首页显示资源库概览，
+`/resource/all` 展示全部资源，保留旧根路径搜索和筛选书签。Tags 默认折叠，多选与 AND/OR 仍由 URL 管理。
 旧收藏、最近访问、稍后阅读和归档快捷路由通过 replace 返回无筛选首页。
 资源收藏 UI、筛选、导出列及范围和写入 API 已删除；读取历史存储或备份时仅丢弃资源收藏引用，
 下次正常提交保存清理结果，不清空存储、不删除资源、文件或工具收藏。
