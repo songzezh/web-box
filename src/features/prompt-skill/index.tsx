@@ -41,7 +41,7 @@ import "./prompts.css";
  * Persist before publishing React state, so quota errors never claim a successful save.
  * 写入成功后才更新 React 状态，避免配额错误造成虚假保存。 */
 export default function PromptSkill({
-  domain = "image-design",
+  domain = "design",
 }: {
   domain?: PromptSkillDomain;
 }) {
@@ -82,7 +82,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
   useEffect(() => {
     let active = true;
-    void (domain === "image-design" ? loadResources() : Promise.resolve([]))
+    void (domain === "design" ? loadResources() : Promise.resolve([]))
       .then((data) => {
         if (active) setSeeds(data);
       })
@@ -253,7 +253,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
     domain={domain} categories={categories} task={query.task} categoryId={query.categoryId}
     tags={tags} selectedTag={query.tags} tagsOpen={tagsOpen} onTagsOpen={setTagsOpen}
     onTag={(tags) => updateQuery({ tags })} collapsedGroups={collapsedGroups} onCollapsedGroups={setCollapsedGroups}
-    showTemplates={domain === "image-design" && query.resourceType !== "skill"}
+    showTemplates={domain === "design" && query.resourceType !== "skill"}
     onSelect={(task, categoryId = "") => {
       updateQuery({ task, categoryId });
       if (mobile) setNavigationOpen(false);

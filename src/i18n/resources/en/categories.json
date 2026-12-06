@@ -17,7 +17,7 @@
   "dev-test.name": "Development & Test",
   "dev-test.description": "Small utilities for your development workflow.",
   "dev-test.shortName": "Dev",
-  "image-design.name": "Image & Design",
-  "image-design.description": "Practical helpers for images and color.",
-  "image-design.shortName": "Image"
+  "design.name": "Design",
+  "design.description": "Practical helpers for design, color, and visuals.",
+  "design.shortName": "Design"
 }

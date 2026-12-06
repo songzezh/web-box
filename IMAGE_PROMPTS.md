@@ -2,7 +2,7 @@
 
 ## 定位与边界 / Purpose
 
-Image & Design 下的通用、模型无关 AI 图像提示词知识库；管理生成、理解、编辑、转换、增强、视觉设计、素材生成和预处理指令。它不执行 AI，不接入 API、不要求密钥、没有后端、收藏、合集或侧边栏。默认英文，支持中文及现有明暗主题。
+Design 下的通用、模型无关 AI 图像提示词知识库；管理生成、理解、编辑、转换、增强、视觉设计、素材生成和预处理指令。它不执行 AI，不接入 API、不要求密钥、没有后端、收藏、合集或侧边栏。默认英文，支持中文及现有明暗主题。
 
 规范路由 `/image-prompts`；项目使用 HashRouter，因此静态部署访问 `/#/image-prompts`，GitHub Pages 则为 `/web-box/#/image-prompts`。兼容 `/tools/image-prompts`。
 

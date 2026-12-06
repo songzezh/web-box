@@ -16,7 +16,7 @@ export type CategoryIcon =
   | "security"
   | "time"
   | "code"
-  | "image";
+  | "design";
 /**
  * Tool icon keys resolved to Lucide components by the presentation layer.
  *
@@ -302,13 +302,13 @@ export const categories = (
       icon: "code",
     },
     {
-      id: "image-design",
-      name: "Image & Design",
-      description: "Practical helpers for images and color.",
-      shortName: "Image",
+      id: "design",
+      name: "Design",
+      description: "Practical helpers for design, color, and visuals.",
+      shortName: "Design",
       order: 7,
       plannedToolCount: 9,
-      icon: "image",
+      icon: "design",
     },
   ] satisfies ToolCategory[]
 ).sort((a, b) => a.order - b.order);
@@ -410,7 +410,7 @@ export const tools: ToolDefinition[] = [
     icon: "image",
     name: "Color converter",
     description: "Convert color values between common formats.",
-    categoryId: "image-design",
+    categoryId: "design",
     path: "/tools/color-converter",
     status: "coming-soon",
     tags: ["color"],
@@ -421,13 +421,13 @@ export const tools: ToolDefinition[] = [
     categoryId: "dev-test", path: "/development/prompt-skill", status: "available", tags: ["prompts", "skills", "DESIGN.md"],
   },
   {
-    id: "image-design-prompt-skill",
+    id: "design-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
     description:
       "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
-    categoryId: "image-design",
-    path: "/image-design/prompt-skill",
+    categoryId: "design",
+    path: "/design/prompt-skill",
     status: "available",
     tags: ["image", "prompts", "design"],
   },
@@ -577,7 +577,11 @@ export function validateRegistry(
       throw new Error(`Invalid category: ${t.categoryId}`);
     if (
       t.path !==
-      (t.id === "image-design-prompt-skill" ? "/image-design/prompt-skill" : t.id === "development-prompt-skill" ? "/development/prompt-skill" : `/tools/${t.id}`)
+      (t.id === "design-prompt-skill"
+        ? "/design/prompt-skill"
+        : t.id === "development-prompt-skill"
+          ? "/development/prompt-skill"
+          : `/tools/${t.id}`)
     )
       throw new Error(`Invalid tool path: ${t.path}`);
     if (!["available", "coming-soon"].includes(t.status))
@@ -604,7 +608,14 @@ export const getToolsByCategory = (id: string) =>
  *
  * 按稳定 ID 查找工具；不存在时返回 undefined。
  */
-export const getToolById = (id: string) => tools.find((t) => t.id === (id === "prompt-skill" ? "image-design-prompt-skill" : id));
+export const getToolById = (id: string) =>
+  tools.find(
+    (t) =>
+      t.id ===
+      (id === "prompt-skill" || id === "image-design-prompt-skill"
+        ? "design-prompt-skill"
+        : id),
+  );
 /**
  * Find an internal category; absent IDs yield undefined.
  *

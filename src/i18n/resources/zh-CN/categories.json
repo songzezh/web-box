@@ -17,7 +17,7 @@
   "dev-test.name": "开发与测试",
   "dev-test.description": "为开发流程准备的小工具。",
   "dev-test.shortName": "开发",
-  "image-design.name": "图像与设计",
-  "image-design.description": "处理图像和颜色的实用助手。",
-  "image-design.shortName": "图像"
+  "design.name": "设计",
+  "design.description": "用于设计、色彩与视觉的实用助手。",
+  "design.shortName": "设计"
 }

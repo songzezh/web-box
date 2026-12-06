@@ -122,11 +122,11 @@ test("canonical route has correct title, parent navigation, pagination and no Re
   assert.match(document.title, /Prompt & Skill/);
   assert.match(
     document.querySelector(".breadcrumbs").textContent,
-    /Image & Design.*Prompt & Skill/,
+    /Design.*Prompt & Skill/,
   );
   assert.equal(
     document.querySelector(".desktop-nav [aria-current=location]").textContent,
-    "Image",
+    "Design",
   );
   assert.equal(cards().length, 24);
   assert.match(
@@ -899,6 +899,8 @@ test("legacy image prompt routes redirect to the canonical resource route", asyn
     for (const path of [
       "/prompt-skill",
       "/tools/prompt-skill",
+      "/tools/image-design-prompt-skill",
+      "/image-design/prompt-skill",
       "/image-prompts",
       "/tools/image-prompts",
     ]) {
@@ -916,11 +918,24 @@ test("legacy image prompt routes redirect to the canonical resource route", asyn
         await act(
           async () => new Promise((resolve) => setTimeout(resolve, 10)),
         );
-      assert.equal(pathname, "/image-design/prompt-skill");
+      assert.equal(pathname, "/design/prompt-skill");
       assert.equal(
         host.querySelector(".ip-page").getAttribute("aria-label"),
         "Prompt & Skill",
       );
+    }
+    for (const path of ["/image-design", "/category/image-design"]) {
+      await act(async () =>
+        routeRoot.render(
+          createElement(
+            MemoryRouter,
+            { key: path, initialEntries: [path] },
+            createElement(LocationProbe),
+            createElement(App),
+          ),
+        ),
+      );
+      assert.equal(pathname, "/design");
     }
   } finally {
     await act(async () => routeRoot.unmount());

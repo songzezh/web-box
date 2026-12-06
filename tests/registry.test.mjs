@@ -31,6 +31,11 @@ test("catalog counts reflect actual metadata and availability", () => {
     tools.length,
   );
   assert.equal(getToolById(tools[0].id), tools[0]);
+  assert.equal(
+    getToolById("image-design-prompt-skill")?.id,
+    "design-prompt-skill",
+  );
+  assert.equal(getToolById("prompt-skill")?.id, "design-prompt-skill");
   assert.equal(getToolById("missing"), undefined);
 });
 test("rejects duplicate IDs and paths", () => {

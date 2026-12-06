@@ -47,7 +47,7 @@ export interface PromptParameters {
 }
 /** User text stays in its original language; bilingual seed metadata is optional.
  * 用户正文保持原文；内置双语元数据为可选字段。 */
-export type PromptSkillDomain = "image-design" | "development";
+export type PromptSkillDomain = "design" | "development";
 export interface BaseResource {
   domain?: PromptSkillDomain;
   fileName?: string;

@@ -32,18 +32,18 @@ export async function mediaStore(id: string, blob?: Blob): Promise<Blob> {
   }
 }
 export function readLibrary(
-  domain: PromptSkillDomain = "image-design",
+  domain: PromptSkillDomain = "design",
 ): PromptSkillLibrary {
   const raw =
     localStorage.getItem(domainConfigs[domain].storageKey) ??
-    (domain === "image-design"
+    (domain === "design"
       ? localStorage.getItem("web-box:image-prompts:v1")
       : null);
   return raw ? parseResourceLibrary(JSON.parse(raw), domain) : emptyLibrary();
 }
 export function writeLibrary(
   library: PromptSkillLibrary,
-  domain: PromptSkillDomain = "image-design",
+  domain: PromptSkillDomain = "design",
 ) {
   const validated = parseResourceLibrary(library, domain);
   localStorage.setItem(

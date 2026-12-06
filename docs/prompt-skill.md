@@ -6,10 +6,10 @@
 
 | 领域 | 注册 ID | 规范路由 | 类型 |
 | --- | --- | --- | --- |
-| Image & Design | image-design-prompt-skill | /image-design/prompt-skill | Prompt、Skill |
+| Design | design-prompt-skill | /design/prompt-skill | Prompt、Skill |
 | Development（已有分类 dev-test） | development-prompt-skill | /development/prompt-skill | Prompt、Skill、Design |
 
-应用使用 HashRouter，实际地址带 `/#/`。此前只有 Image & Design 的 `/prompt-skill` 和 `/tools/:toolId` 通用路由，未存在 Development 实现，也未发生重复注册。继续使用扁平名称路径无法同时确定两个领域，因此规范路径增加模块前缀。React Router 显式路径覆盖动态分类匹配，不新增 Design 子路由。`/prompt-skill`、`/image-prompts`、`/tools/image-prompts`、`/tools/prompt-skill` 兼容 replace 跳转至图像领域；旧工具 ID 在 `getToolById` 中作为别名解析。新 ID 的 `/tools/:toolId` 同样跳转规范地址。
+应用使用 HashRouter，实际地址带 `/#/`。此前只有 Design（原 Image & Design）的 `/prompt-skill` 和 `/tools/:toolId` 通用路由，未存在 Development 实现，也未发生重复注册。继续使用扁平名称路径无法同时确定两个领域，因此规范路径增加模块前缀。React Router 显式路径覆盖动态分类匹配，不新增 Design 子路由。`/image-design/prompt-skill`、`/prompt-skill`、`/image-prompts`、`/tools/image-prompts`、`/tools/prompt-skill`、`/tools/image-design-prompt-skill` 兼容 replace 跳转至 Design 领域；旧工具 ID 在 `getToolById` 中作为别名解析。新 ID 的 `/tools/:toolId` 同样跳转规范地址。
 
 工具在 `src/registry/index.ts` 注册，共用入口卡片、全局搜索、目录与双语元数据。registry 校验 ID 和路径唯一性，并显式校验两个模块路径。`navigation.ts` 的 `getRouteTool` 按注册路径解析工具，页面标题、Breadcrumb 与父模块导航使用同一映射。
 

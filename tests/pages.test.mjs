@@ -198,7 +198,7 @@ test("global navigation has the requested order and shares category-card destina
       "Security",
       "Time",
       "Dev",
-      "Image",
+      "Design",
       "Resources",
     ],
   );

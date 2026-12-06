@@ -196,19 +196,23 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route
               path="/image-prompts"
-              element={<Navigate to="/prompt-skill" replace />}
+              element={<Navigate to="/design/prompt-skill" replace />}
             />
             <Route
               path="/tools/image-prompts"
-              element={<Navigate to="/prompt-skill" replace />}
+              element={<Navigate to="/design/prompt-skill" replace />}
             />
             <Route
               path="/prompt-skill"
-              element={<Navigate to="/image-design/prompt-skill" replace />}
+              element={<Navigate to="/design/prompt-skill" replace />}
             />
             <Route
               path="/image-design/prompt-skill"
-              element={<PromptSkill domain="image-design" />}
+              element={<Navigate to="/design/prompt-skill" replace />}
+            />
+            <Route
+              path="/design/prompt-skill"
+              element={<PromptSkill domain="design" />}
             />
             <Route
               path="/development/prompt-skill"
@@ -216,7 +220,15 @@ export default function App() {
             />
             <Route
               path="/tools/prompt-skill"
-              element={<Navigate to="/image-design/prompt-skill" replace />}
+              element={<Navigate to="/design/prompt-skill" replace />}
+            />
+            <Route
+              path="/image-design"
+              element={<Navigate to="/design" replace />}
+            />
+            <Route
+              path="/category/image-design"
+              element={<Navigate to="/design" replace />}
             />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/resource/*" element={<ResourcesPage />} />

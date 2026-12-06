@@ -6,7 +6,7 @@ The application reuses React, strict TypeScript, Tailwind, HashRouter, IBM Plex 
 
 `src/registry/index.ts` supplies category names, short navigation names, descriptions, icon identifiers, order, and planning counts. `getCategoryPath` is shared by the homepage cards, global navigation, breadcrumbs, and tool return links.
 
-The main navigation is Home / Text / Data / Encode / Security / Time / Dev / Image / Resources. Category routes are `/text-content`, `/data-format`, `/encode-convert`, `/security-random`, `/time-schedule`, `/dev-test`, and `/image-design`. Existing `/category/:categoryId` links redirect to canonical category routes with replacement history. HashRouter is retained for static GitHub Pages hosting, so an actual URL is `/#/text-content`.
+The main navigation is Home / Text / Data / Encode / Security / Time / Dev / Design / Resources. Category routes are `/text-content`, `/data-format`, `/encode-convert`, `/security-random`, `/time-schedule`, `/dev-test`, and `/design`. Existing `/category/:categoryId` and `/image-design` links redirect to canonical category routes with replacement history. HashRouter is retained for static GitHub Pages hosting, so an actual URL is `/#/text-content`.
 
 `src/navigation.ts` derives the active navigation path from the current URL and tool metadata. Direct category pages use `aria-current="page"`; a tool page marks its containing category with `aria-current="location"`. Home and Resources are exact matches. About, Privacy, unknown tools, and other unknown routes have no unrelated selected navigation item. No UI state stores the current page.
 

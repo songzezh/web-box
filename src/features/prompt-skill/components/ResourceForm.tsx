@@ -64,7 +64,7 @@ export default function ResourceForm({
       ? prompt
       : { ...sharedMetadata(prompt), type: "skill", content: "" },
   );
-  const domain = prompt.domain ?? "image-design";
+  const domain = prompt.domain ?? "design";
   const categories = categoriesFor(domain, type);
   const generic = domain === "development" || type !== "prompt";
   const body = type === "prompt" ? promptDraft.prompt : skill.content;
@@ -114,7 +114,7 @@ export default function ResourceForm({
   // 草稿位于模态框上层，切换类型保留已输入内容。
   return (
     <Modal title={label("edit")} close={close}>
-      {domain === "image-design" && (
+      {domain === "design" && (
         <div hidden={generic}>
           <PromptForm
             embedded

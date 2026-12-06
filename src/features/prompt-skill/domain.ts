@@ -58,10 +58,12 @@ export function validateResource(
   expectedDomain?: PromptSkillDomain,
 ): PromptSkillResource {
   if (!value || typeof value !== "object") throw new Error("Invalid resource");
-  const domain =
-    (value as { domain?: PromptSkillDomain }).domain ??
-    expectedDomain ??
-    "image-design";
+  const rawDomain = (value as { domain?: string }).domain;
+  const domain = (
+    rawDomain === "image-design"
+      ? "design"
+      : (rawDomain ?? expectedDomain ?? "design")
+  ) as PromptSkillDomain;
   if (!domainConfigs[domain] || (expectedDomain && domain !== expectedDomain))
     throw new Error("Invalid domain");
   const type = (value as { type?: string }).type ?? "prompt";

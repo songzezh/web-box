@@ -43,7 +43,7 @@ export const domainConfigs: Record<
   PromptSkillDomain,
   { supportedTypes: ResourceType[]; storageKey: string }
 > = {
-  "image-design": {
+  design: {
     supportedTypes: ["prompt", "skill"],
     storageKey: "web-box:image-prompts:v2",
   },
@@ -53,10 +53,10 @@ export const domainConfigs: Record<
   },
 };
 export function categoriesFor(
-  domain: PromptSkillDomain = "image-design",
+  domain: PromptSkillDomain = "design",
   type?: string,
 ) {
-  if (domain === "image-design") return categories;
+  if (domain === "design") return categories;
   const names =
     type === "design"
       ? design

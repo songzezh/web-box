@@ -39,10 +39,16 @@ export const navigationItems = [
  * 对应分类；无法匹配或 ID 不存在时为 undefined
  */
 export function getRouteCategory(pathname: string) {
-  const direct = tools.find(t => t.path === pathname.replace(/\/$/, ""));
+  const normalized = pathname.replace(/\/$/, "");
+  const direct = tools.find((t) => t.path === normalized);
   if (direct) return getCategoryById(direct.categoryId);
-  if (pathname.replace(/\/$/, "") === "/prompt-skill")
-    return getCategoryById("image-design");
+  if (
+    normalized === "/prompt-skill" ||
+    normalized === "/image-design/prompt-skill" ||
+    normalized === "/image-design" ||
+    normalized === "/category/image-design"
+  )
+    return getCategoryById("design");
   const toolMatch = matchPath("/tools/:toolId", pathname);
   if (toolMatch) {
     const tool = getToolById(toolMatch.params.toolId ?? "");
@@ -96,5 +102,12 @@ export function getRouteResourceCategory(pathname: string) {
 }
 
 export function getRouteTool(pathname: string) {
-  return tools.find(t => t.path === pathname.replace(/\/$/, "")) ?? (pathname === "/prompt-skill" ? getToolById("image-design-prompt-skill") : undefined);
+  const normalized = pathname.replace(/\/$/, "");
+  return (
+    tools.find((t) => t.path === normalized) ??
+    (normalized === "/prompt-skill" ||
+    normalized === "/image-design/prompt-skill"
+      ? getToolById("design-prompt-skill")
+      : undefined)
+  );
 }
