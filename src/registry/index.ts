@@ -458,7 +458,7 @@ export const tools: ToolDefinition[] = [
       "Quickly generate, preview, and export design color palettes.",
     categoryId: "design",
     path: "/design/color-palette",
-    status: "coming-soon",
+    status: "available",
     tags: ["color", "palette", "design"],
   },
 ];

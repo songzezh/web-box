@@ -374,7 +374,7 @@ test("opening Prompt & Skill development route first migrates legacy Design.md s
   localStorage.clear();
 });
 
-test("Color Palette route renders compliant placeholder layout, back link and bilingual metadata", async () => {
+test("Color Palette route renders active workspace, design navigation state and bilingual metadata", async () => {
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
@@ -395,8 +395,8 @@ test("Color Palette route renders compliant placeholder layout, back link and bi
 
     assert.equal(host.querySelector("h1").textContent, "配色工具");
     assert.match(document.title, /配色工具/);
-    assert.ok(host.querySelector(".empty-state .tag"));
-    assert.ok(host.querySelector('a[href="/design"]'));
+    assert.ok(host.querySelector(".cp-workspace"));
+    assert.equal(host.querySelectorAll(".cp-swatch-card").length, 5);
     assert.equal(
       host.querySelector(".desktop-nav [aria-current=location]").textContent,
       "设计",

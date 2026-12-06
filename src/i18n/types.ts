@@ -17,6 +17,7 @@ declare module 'i18next' {
     resources: typeof resources.en & {
       promptSkill: typeof import('../features/prompt-skill/i18n').en
       designMd: typeof import('../features/design-md/i18n').en
+      colorPalette: typeof import('../features/color-palette/i18n').en
     }
     keySeparator: false
   }
