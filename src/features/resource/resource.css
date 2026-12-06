@@ -921,6 +921,31 @@
     gap: 16px
 }
 
+.rl-details-meta {
+    display: grid;
+    gap: 10px;
+    margin: 0
+}
+
+.rl-details-meta>div {
+    display: grid;
+    grid-template-columns: minmax(104px, 132px) minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline
+}
+
+.rl-details-meta dt {
+    font-size: 12px;
+    letter-spacing: .32px;
+    color: var(--cds-text-secondary)
+}
+
+.rl-details-meta dd {
+    margin: 0;
+    color: var(--cds-text-primary);
+    overflow-wrap: anywhere
+}
+
 .rl-manager-list {
     max-height: 240px;
     overflow: auto
@@ -1048,6 +1073,11 @@
 
     .rl-form-grid {
         grid-template-columns: 1fr
+    }
+
+    .rl-details-meta>div {
+        grid-template-columns: 1fr;
+        gap: 2px
     }
 }
 

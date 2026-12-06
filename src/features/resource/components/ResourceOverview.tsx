@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { ArrowRight, Folder, Search, Tags } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import type { Library, LocalizedText } from "../types";
+import { resourceTypeLabel } from "../presentation";
 import { resourceOverview } from "../overview";
 import { useResourceTranslation } from "../useResourceTranslation";
 
@@ -104,14 +105,19 @@ export function ResourceOverview({ db }: { db: Library }) {
             </li>
           </ul>
           <dl className="rl-overview-definitions">
-            {(["category", "subcategory", "resource", "tags"] as const).map(
-              (key) => (
-                <div key={key}>
-                  <dt>{t(`overview.${key}`)}</dt>
-                  <dd>{t(`overview.${key}Description`)}</dd>
-                </div>
-              ),
-            )}
+            {(
+              [
+                "category",
+                "subcategory",
+                "resourceType",
+                "tags",
+              ] as const
+            ).map((key) => (
+              <div key={key}>
+                <dt>{t(`overview.${key}`)}</dt>
+                <dd>{t(`overview.${key}Description`)}</dd>
+              </div>
+            ))}
           </dl>
         </div>
         <p className="rl-overview-note">
@@ -171,13 +177,14 @@ export function ResourceOverview({ db }: { db: Library }) {
 
       <section className="rl-overview-section" aria-labelledby="resource-types">
         <h2 id="resource-types">{t("overview.types")}</h2>
+        <p>{t("overview.typesIntro")}</p>
         {data.types.length === 0 ? (
           <p>{t("overview.emptyLibrary")}</p>
         ) : (
           <dl className="rl-overview-types">
             {data.types.map((type) => (
               <div key={type}>
-                <dt>{t(`lib.type.${type}`)}</dt>
+                <dt>{resourceTypeLabel(type, zh)}</dt>
                 <dd>{t(`overview.type.${type}`)}</dd>
               </div>
             ))}

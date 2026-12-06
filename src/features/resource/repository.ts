@@ -11,6 +11,7 @@ import { externalResourceCategories, resources } from "../../registry/index.ts";
 import seeds from "./data/bookmarks.json";
 import { importBookmarks, now, stableId } from "./domain.ts";
 import { normalizeUrl } from "./bookmarkParser.ts";
+import { resourceAccessModes, resourceTypes } from "./presentation.ts";
 import type { Library } from "./types.ts";
 /**
  * Versioned metadata key; schema and seed versions inside the snapshot have separate
@@ -31,10 +32,15 @@ export async function upgradeSoftwareResources() {
 /** Apply ordered revisions, loading each dataset only when the stored library needs it. */
 export async function upgradeResourceLibrary() {
   await upgradeSoftwareResources();
-  if (getLibrary().seedVersion !== 2 || failure) return;
+  if (getLibrary().seedVersion === 2 && !failure) {
   const { addDesignSystems } = await import("./designSystems.ts");
   if (getLibrary().seedVersion !== 2 || failure) return;
   updateLibrary(addDesignSystems);
+  }
+  if (getLibrary().seedVersion !== 3 || failure) return;
+  const { applyTaxonomyRevision } = await import("./taxonomy.ts");
+  if (getLibrary().seedVersion !== 3 || failure) return;
+  updateLibrary(applyTaxonomyRevision);
 }
 /**
  * Build a fresh library from bundled bookmarks, legacy links, font references and
@@ -276,21 +282,11 @@ export function validateLibrary(value: unknown): asserts value is Library {
       parent = p.parentId;
     }
   }
-  const types = [
-    "website",
-    "documentation",
-    "article",
-    "repository",
-    "online-tool",
-    "file",
-    "font",
-    "other",
-  ];
   for (const r of db.resources) {
     if (
       !text(r.title) ||
       !text(r.description) ||
-      !types.includes(r.type) ||
+      !resourceTypes.includes(r.type) ||
       !["active", "read-later", "archived"].includes(r.status) ||
       !Number.isFinite(r.visitCount) ||
       r.visitCount < 0 ||
@@ -318,6 +314,14 @@ export function validateLibrary(value: unknown): asserts value is Library {
         !Number.isFinite(Date.parse(r.lastVisitedAt)))
     )
       throw new Error("Invalid visit date");
+    if (
+      r.accessModes !== undefined &&
+      (!Array.isArray(r.accessModes) ||
+        r.accessModes.length === 0 ||
+        r.accessModes.some((mode) => !resourceAccessModes.includes(mode)) ||
+        new Set(r.accessModes).size !== r.accessModes.length)
+    )
+      throw new Error("Invalid access modes");
     if (
       r.font &&
       (typeof r.font !== "object" ||

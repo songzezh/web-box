@@ -629,8 +629,8 @@ test("ordered design upgrade persists revisions once, survives reload and rolls 
       repository.upgradeResourceLibrary(),
     ]);
     const raw = localStorage.getItem(repository.LIBRARY_KEY);
-    assert.equal(JSON.parse(raw).seedVersion, 3);
-    assert.equal(JSON.parse(raw).resources.length, 639);
+    assert.equal(JSON.parse(raw).seedVersion, 4);
+    assert.equal(JSON.parse(raw).resources.length, 635);
     window.dispatchEvent(
       new window.StorageEvent("storage", { key: repository.LIBRARY_KEY }),
     );
@@ -662,7 +662,7 @@ test("ordered design upgrade persists revisions once, survives reload and rolls 
       );
     }
     await repository.upgradeResourceLibrary();
-    assert.equal(repository.getLibrary().seedVersion, 3);
+    assert.equal(repository.getLibrary().seedVersion, 4);
   } finally {
     repository.commitLibrary(original);
   }

@@ -251,7 +251,7 @@ test("overview handles an empty library and retains raw recovery access on stora
 test("resource creation, editing, bulk archive and confirmed deletion persist", async () => {
   await act(async () => repository.upgradeResourceLibrary());
   await mount();
-  assert.equal(document.querySelectorAll(".rl-results article").length, 639);
+  assert.equal(document.querySelectorAll(".rl-results article").length, 635);
   assert.ok(
     document.querySelector(".rl-results").textContent.includes("Ant Design"),
   );
@@ -653,7 +653,7 @@ test("sidebar route reveal, collapse all, scrolling feedback and desktop restora
 test("auxiliary filters stay independent of directory navigation, search and sort", async () => {
   await mount("/resource/spaces/general/fonts?q=font&type=font&sort=za");
   const panel = document.querySelector(".rl-filters");
-  assert.equal(panel.querySelectorAll("select").length, 3);
+  assert.equal(panel.querySelectorAll("select").length, 2);
   assert.equal(
     document.querySelector(".rl-filter-trigger").textContent,
     "Filters (1)",
@@ -687,7 +687,8 @@ test("auxiliary filters stay independent of directory navigation, search and sor
     document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
     "Fonts",
   );
-  assert.equal(document.querySelector(".rl-filters select").value, "font");
+  assert.equal(document.querySelector(".rl-filters select").value, "");
+  assert.equal(document.querySelector('.rl-filters option[value="desktop-app"]'), null);
   assert.ok(
     [...document.querySelectorAll(".rl-sidebar a")].some((a) =>
       a.getAttribute("href").includes("type=font"),
@@ -708,7 +709,8 @@ test("directory selection retains filters and empty results offer scoped recover
     document.querySelector('.rl-breadcrumb [aria-current="page"]').textContent,
     "Fonts",
   );
-  assert.equal(document.querySelector(".rl-filters select").value, "article");
+  assert.equal(document.querySelector(".rl-filters select").value, "");
+  assert.ok(document.querySelector(".rl-active-filters").textContent.includes("Article"));
   const all = [...document.querySelectorAll(".rl-sidebar a")].find(
     (a) => a.getAttribute("href").split("?")[0] === "/resource",
   );
@@ -734,7 +736,7 @@ test("sidebar tags collapse independently, preserve multi-selection and reset wi
   const trigger = () => document.querySelector(".rl-sidebar .rl-tags-trigger");
   assert.equal(trigger().getAttribute("aria-expanded"), "false");
   assert.equal(trigger().querySelector("small").textContent, "1");
-  assert.equal(document.querySelectorAll(".rl-filters select").length, 3);
+  assert.equal(document.querySelectorAll(".rl-filters select").length, 2);
   assert.equal(document.querySelector(".rl-filters select[multiple]"), null);
   assert.equal(
     document.querySelector(".rl-filter-trigger").textContent,
@@ -872,7 +874,8 @@ test("collection filters and sidebar entries are removed while historical links 
   );
   assert.equal(document.querySelector(".rl-search input").value, "font");
   assert.equal(document.querySelector(".rl-sort select").value, "za");
-  assert.equal(document.querySelector(".rl-filters select").value, "font");
+  assert.equal(document.querySelector(".rl-filters select").value, "");
+  assert.equal(document.querySelector('.rl-filters option[value="desktop-app"]'), null);
   assert.deepEqual(repository.getLibrary(), before);
 });
 
@@ -901,7 +904,7 @@ test("unified toolbar owns search, filters, sort, view and add with an accessibl
   assert.equal(document.activeElement, popup.querySelector("select"));
   const select = popup.querySelector("select");
   await act(async () => {
-    select.value = "font";
+    select.value = "active";
     select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
   });
   assert.equal(trigger.textContent.trim(), "Filters (1)");
@@ -969,4 +972,71 @@ test("Resource Library title clears all conditions and shortcuts redirect withou
   await click(button("Add Resource"));
   assert.equal(document.querySelector('[name="favorite"]'), null);
   await click(button("Cancel", document.querySelector(".rl-modal")));
+});
+
+test("cards, details, editor and overview reflect Resource Type and access modes without adding type filters", async () => {
+  await act(async () => repository.upgradeResourceLibrary());
+  await mount("/resource");
+  const overviewText = document.querySelector(".rl-overview").textContent;
+  assert.ok(overviewText.includes("Resource Type"));
+  assert.ok(overviewText.includes("Desktop App"));
+  assert.ok(overviewText.includes("CLI Tool"));
+
+  await mount("/resource/all?q=Apache%20JMeter");
+  assert.equal(document.querySelector(".rl-filters select[name='type']"), null);
+  assert.equal(document.querySelectorAll(".rl-filters select").length, 2);
+  await click(document.querySelector('[aria-label="List View"]'));
+  const jmeterRow = [...document.querySelectorAll("article")].find((a) =>
+    a.textContent.includes("Apache JMeter"),
+  );
+  assert.ok(jmeterRow);
+  assert.ok(jmeterRow.textContent.includes("Desktop App"));
+  await click(jmeterRow.querySelector('[aria-label="More Actions"]'));
+  await click(button("Resource Details"));
+  const detailsText = document.querySelector(".rl-details-meta").textContent;
+  assert.ok(detailsText.includes("Testing"));
+  assert.ok(detailsText.includes("Performance & Load Testing"));
+  assert.ok(detailsText.includes("Desktop App"));
+  assert.ok(detailsText.includes("Installation, Command line"));
+  assert.ok(detailsText.includes("https://jmeter.apache.org/"));
+  await click(document.querySelector('.rl-modal [aria-label="Close"]'));
+
+  // Bundled font migrated to Asset still preserves font fields in editor and ZH fallback on English-only categories.
+  await mount("/resource/spaces/general/fonts");
+  const fontRow = [...document.querySelectorAll("article")].find((a) =>
+    a.textContent.includes("IBM Plex Sans Light"),
+  );
+  assert.ok(fontRow);
+  assert.ok(fontRow.textContent.includes("Asset"));
+  await click(fontRow.querySelector('[aria-label="More Actions"]'));
+  await click(button("Edit Resource"));
+  assert.ok(document.querySelector('[name="fontFamily"]'));
+  await click(button("Cancel", document.querySelector(".rl-modal")));
+
+  const original = structuredClone(repository.getLibrary());
+  try {
+    await act(async () =>
+      repository.updateLibrary((db) => {
+        db.categories.push({
+          id: "en-only-cat",
+          spaceId: "general",
+          parentId: null,
+          name: { en: "English Only Category" },
+          order: 99,
+        });
+        db.categoryRelations.push({
+          resourceId: "font:ibm-plex-light",
+          categoryId: "en-only-cat",
+          order: 0,
+        });
+      }),
+    );
+    await act(async () => i18n.changeLanguage("zh-CN"));
+    await mount("/resource/spaces/general/en-only-cat");
+    const zhCard = document.querySelector("article");
+    assert.ok(zhCard.textContent.includes("素材 · English Only Category"));
+  } finally {
+    await act(async () => i18n.changeLanguage("en"));
+    await act(async () => repository.commitLibrary(original));
+  }
 });

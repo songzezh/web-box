@@ -11,7 +11,7 @@ import type { Library, Resource, ResourceStatus, ResourceType } from "../types";
 import { ensureTag, now, stableId, uid } from "../domain";
 import { normalizeUrl } from "../bookmarkParser";
 import { deleteFile, storeFile, updateLibrary } from "../repository";
-import { categoryPath, resourceTypes } from "../presentation";
+import { categoryPath, resourceTypes, resourceTypeLabel } from "../presentation";
 /**
  * Edit an existing resource or create one when resource is omitted. db supplies current
  * choices/duplicate checks; close runs after success or cancel. Save replaces
@@ -103,7 +103,7 @@ export function ResourceEditor({
           updatedAt: now(),
           visitCount: resource?.visitCount ?? 0,
         };
-        if (type === "font")
+        if (type === "font" || !!resource?.font)
           r.font = {
             family: String(form.get("fontFamily") || title),
             style: String(form.get("fontStyle") || "normal"),
@@ -213,24 +213,31 @@ export function ResourceEditor({
           >
             {resourceTypes.map((x) => (
               <option key={x} value={x}>
-                {t("lib.type." + x)}
+                {resourceTypeLabel(x, i18n.resolvedLanguage === "zh-CN")}
               </option>
             ))}
           </select>
         </label>
-        {(type === "file" || type === "font") && (
+        {(type === "file" ||
+          type === "font" ||
+          type === "asset" ||
+          !!resource?.fileRef) && (
           <label>
             {t("lib.localFile")}
             <input
               type="file"
-              accept={type === "font" ? ".woff,.woff2,.ttf,.otf" : undefined}
+              accept={
+                type === "font" || !!resource?.font
+                  ? ".woff,.woff2,.ttf,.otf"
+                  : undefined
+              }
               onChange={(e) => setFile(e.target.files?.[0])}
             />
             <small>{t("lib.filePrivacy")}</small>
             {resource?.fileRef && <small>{resource.fileRef}</small>}
           </label>
         )}
-        {type === "font" && (
+        {(type === "font" || !!resource?.font) && (
           <div className="rl-form-grid">
             <label>
               {t("lib.fontFamily")}

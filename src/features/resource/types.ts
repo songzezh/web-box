@@ -21,18 +21,44 @@ export type LocalizedText = {
   zh?: string;
 };
 /**
- * Resource-kind labels for editor/filter presentation, not MIME-type detection.
- * 编辑器与筛选使用的资源种类标签，不检测 MIME 类型。
+ * Resource-kind labels describing what a resource is, independent of category hierarchy.
+ * 描述资源实际形态的资源类型标签，独立于目录分类层级。
  */
 export type ResourceType =
-  | "website"
   | "documentation"
+  | "tutorial"
   | "article"
+  | "platform"
+  | "web-app"
+  | "desktop-app"
+  | "mobile-app"
+  | "cli-tool"
+  | "library"
   | "repository"
+  | "extension"
+  | "asset"
+  | "dataset"
+  | "community"
+  | "directory"
+  | "reference"
+  // Retained for lossless legacy/custom backups, institutional websites, and generic local files.
+  | "website"
   | "online-tool"
   | "file"
   | "font"
   | "other";
+/**
+ * Practical ways a resource can be used or accessed; optional on Resource when a single
+ * entry supports multiple modes beyond its primary ResourceType default.
+ * 资源的实际使用或访问形态；当单个条目除主类型默认形态外支持多种使用方式时可补充记录。
+ */
+export type ResourceAccessMode =
+  | "browser"
+  | "download"
+  | "installation"
+  | "command-line"
+  | "package-manager"
+  | "api";
 /**
  * Workflow state independent of category membership.
  * 独立于分类归属的工作流状态。
@@ -133,10 +159,15 @@ export interface Resource {
    */
   description: string;
   /**
-   * Resource presentation/filter kind, independent of workflow status.
-   * 资源展示与筛选种类，独立于工作流状态。
+   * Resource presentation kind describing what the entry is, independent of category and workflow status.
+   * 描述资源形态的类型标识，独立于目录分类及工作流状态。
    */
   type: ResourceType;
+  /**
+   * Optional explicit access modes for multi-modal resources; falls back to the primary type's default mode.
+   * 可选显式使用形态列表，适用于多形态资源；省略时回退至主类型默认形态。
+   */
+  accessModes?: ResourceAccessMode[];
   /**
    * Active/read-later/archived workflow state; not a deletion marker.
    * 使用中、稍后阅读或归档工作流状态，不表示删除。

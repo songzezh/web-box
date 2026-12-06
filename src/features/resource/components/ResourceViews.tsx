@@ -20,12 +20,16 @@ import {
 import { useResourceTranslation } from "../useResourceTranslation";
 import type { Library, Resource } from "../types";
 import { loadFile, updateLibrary } from "../repository";
-import { now, reorderResource } from "../domain";
+import { descendants, now, reorderResource } from "../domain";
 import { normalizeUrl } from "../bookmarkParser";
 import { Modal } from "./Modal";
 import { resources as legacyResources } from "../../../registry";
 import { fileUrl, openResource } from "../files";
-import { categoryPath } from "../presentation";
+import {
+  categoryPath,
+  resourceAccessModesFor,
+  resourceTypeLabel,
+} from "../presentation";
 /**
  * Preview a font resource with editable sample text. Load a FontFace from
  * bundled/IndexedDB bytes; cleanup releases handles already available at that time and
@@ -290,26 +294,43 @@ export function ResourceViews({
       ? t("items." + legacy.id + ".description")
       : r.description;
   };
-  const body = (r: Resource) => (
-    <>
-      <span className="rl-resource-icon">
-        {r.type === "font" ? (
-          <Type size={20} />
-        ) : r.type === "file" ? (
-          <File size={20} />
-        ) : (
-          <Globe size={20} />
-        )}
-      </span>
-      <span className="rl-resource-text">
-        <strong>{r.title}</strong>
-        <small>
-          {r.url ? new URL(r.url).hostname : (r.font?.format ?? r.type)}
-        </small>
-        {view === "grid" && r.description && <p>{description(r)}</p>}
-      </span>
-    </>
-  );
+  const scopeCategories = categoryId ? descendants(db, categoryId) : undefined;
+  const primaryCategoryLabel = (r: Resource) => {
+    const relations = db.categoryRelations.filter((x) => x.resourceId === r.id);
+    const matched =
+      (scopeCategories
+        ? relations.find((x) => scopeCategories.has(x.categoryId))
+        : undefined) ?? relations[0];
+    const cat = matched
+      ? db.categories.find((c) => c.id === matched.categoryId)
+      : undefined;
+    if (cat) return zh ? (cat.name.zh ?? cat.name.en) : cat.name.en;
+    return r.url ? new URL(r.url).hostname : r.font?.format;
+  };
+  const body = (r: Resource) => {
+    const context = primaryCategoryLabel(r);
+    return (
+      <>
+        <span className="rl-resource-icon">
+          {r.type === "font" || !!r.font ? (
+            <Type size={20} />
+          ) : r.type === "file" ? (
+            <File size={20} />
+          ) : (
+            <Globe size={20} />
+          )}
+        </span>
+        <span className="rl-resource-text">
+          <strong>{r.title}</strong>
+          <small>
+            {resourceTypeLabel(r.type, zh)}
+            {context ? ` · ${context}` : ""}
+          </small>
+          {view === "grid" && r.description && <p>{description(r)}</p>}
+        </span>
+      </>
+    );
+  };
   const link = (r: Resource) =>
     r.url && normalizeUrl(r.url) && !r.fileRef ? (
       <a
@@ -326,7 +347,7 @@ export function ResourceViews({
         className="rl-resource-link"
         onClick={() => {
           visit(r);
-          if (r.type === "font") setPreview(r);
+          if ((r.type === "font" || !!r.font)) setPreview(r);
           else void openResource(r).catch((e) => report(String(e)));
         }}
       >
@@ -472,43 +493,87 @@ export function ResourceViews({
           close={() => setPreview(undefined)}
         />
       )}
-      {details && (
-        <Modal title={details.title} close={() => setDetails(undefined)}>
-          <div className="rl-form">
-            <p>{description(details)}</p>
-            <p className="rl-url">{details.url ?? details.fileRef}</p>
-            <p>{category(details)}</p>
-            {tags(details)}
-            <p>
-              {t("lib.status." + details.status)} ·{" "}
-              {details.createdAt.slice(0, 10)}
-            </p>
-            <div>
-              <button
-                onClick={() => {
-                  edit(details);
-                  setDetails(undefined);
-                }}
-              >
-                {t("lib.edit")}
-              </button>
-            </div>
-            <h3>{t("lib.source")}</h3>
-            {db.sources
-              .filter((s) => s.resourceId === details.id)
-              .map((s) => (
-                <div key={s.id}>
-                  <strong>
-                    {s.sourceFile ?? t("lib.source." + s.sourceType)}
-                  </strong>
-                  <p>{s.originalTitle}</p>
-                  <p>{s.originalPath?.join(" / ")}</p>
-                  <small>{s.originalAddedAt}</small>
+      {details && (() => {
+        const paths = db.categoryRelations
+          .filter((x) => x.resourceId === details.id)
+          .map((x) => categoryPath(db, x.categoryId, zh))
+          .filter(Boolean);
+        const topCategories = [...new Set(paths.map((p) => p.split(" / ")[0]))];
+        const subcategories = [
+          ...new Set(
+            paths
+              .map((p) => p.split(" / ").slice(1).join(" / "))
+              .filter(Boolean),
+          ),
+        ];
+        const accessLabel = resourceAccessModesFor(details)
+          .map((mode) => t("lib.access." + mode))
+          .join(zh ? "、" : ", ");
+        return (
+          <Modal title={details.title} close={() => setDetails(undefined)}>
+            <div className="rl-form">
+              {description(details) && <p>{description(details)}</p>}
+              <dl className="rl-details-meta">
+                {topCategories.length > 0 && (
+                  <div>
+                    <dt>{t("lib.category")}</dt>
+                    <dd>{topCategories.join("; ")}</dd>
+                  </div>
+                )}
+                {subcategories.length > 0 && (
+                  <div>
+                    <dt>{t("lib.subcategory")}</dt>
+                    <dd>{subcategories.join("; ")}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{t("lib.type")}</dt>
+                  <dd>{resourceTypeLabel(details.type, zh)}</dd>
                 </div>
-              ))}
-          </div>
-        </Modal>
-      )}
+                <div>
+                  <dt>{t("lib.accessMode")}</dt>
+                  <dd>{accessLabel}</dd>
+                </div>
+                <div>
+                  <dt>{t(details.url ? "lib.website" : "lib.url")}</dt>
+                  <dd className="rl-url">{details.url ?? details.fileRef}</dd>
+                </div>
+                <div>
+                  <dt>{t("lib.status")}</dt>
+                  <dd>
+                    {t("lib.status." + details.status)} ·{" "}
+                    {details.createdAt.slice(0, 10)}
+                  </dd>
+                </div>
+              </dl>
+              {tags(details)}
+              <div>
+                <button
+                  onClick={() => {
+                    edit(details);
+                    setDetails(undefined);
+                  }}
+                >
+                  {t("lib.edit")}
+                </button>
+              </div>
+              <h3>{t("lib.source")}</h3>
+              {db.sources
+                .filter((s) => s.resourceId === details.id)
+                .map((s) => (
+                  <div key={s.id}>
+                    <strong>
+                      {s.sourceFile ?? t("lib.source." + s.sourceType)}
+                    </strong>
+                    <p>{s.originalTitle}</p>
+                    <p>{s.originalPath?.join(" / ")}</p>
+                    <small>{s.originalAddedAt}</small>
+                  </div>
+                ))}
+            </div>
+          </Modal>
+        );
+      })()}
     </>
   );
 }

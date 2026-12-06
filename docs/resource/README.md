@@ -7,7 +7,6 @@ Resource manages external references and files. Tools remain browser utilities; 
 ## Maintainer guide
 
 - [Architecture](RESOURCE_ARCHITECTURE.md)
-- [Taxonomy and import totals](RESOURCE_TAXONOMY.md)
 - [Data model](RESOURCE_DATA_MODEL.md)
 - [Maintenance](RESOURCE_MAINTENANCE.md)
 - [Import, export and backup](BOOKMARK_IMPORT_EXPORT.md)
@@ -16,6 +15,8 @@ Resource manages external references and files. Tools remain browser utilities; 
 - [Resource overview entry and navigation](OVERVIEW.md)
 - [Software and architectural design patterns import](SOFTWARE_PATTERNS_IMPORT.md)
 - [Design systems and UI resource import](DESIGN_SYSTEMS_IMPORT.md)
+
+Seed revision 4 refines oversized categories (`Frontend`, `Design & Images`, and `Design Patterns`) into purpose-oriented subcategories, renames five ambiguous categories (such as `Documentation` → `Languages & References`), classifies all bundled resources with explicit `ResourceType` values and optional `accessModes`, removes the mismatched `Pocket / Mozilla` bookmark, and merges the three semantically duplicate pairs (`MDN Web Docs`, `Todoist`, `Google Maps`) while preserving every category membership, tag, collection, source record, user edit, custom resource, and bookmarked parent route (639 → 635 unique resources) without adding any Resource Type filter controls.
 
 Seed revision 3 adds 158 design/UI references after the revision 2 software batch.
 Entering Resource loads only missing revisions, deduplicates the entire stored library,

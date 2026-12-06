@@ -47,7 +47,7 @@ import { usePreference } from "./usePreference";
 import { ResourceViews } from "./components/ResourceViews";
 import { ResourceOverview } from "./components/ResourceOverview";
 import { ResourceEditor } from "./components/ResourceEditor";
-import { categoryPath, resourceTypes } from "./presentation";
+import { categoryPath } from "./presentation";
 import { ResourceManager } from "./components/ResourceManager";
 import {
   ResourceExportDialog,
@@ -582,20 +582,6 @@ export default function ResourceLibrary({
               <div className="rl-toolbar-actions">
                 <ResourceFilterPopover count={filterCount}>
                   <div className="rl-filter-grid">
-                    <label>
-                      {t("lib.type")}
-                      <select
-                        value={filters.type}
-                        onChange={(e) => set("type", e.target.value)}
-                      >
-                        <option value="">{t("lib.any")}</option>
-                        {resourceTypes.map((x) => (
-                          <option key={x} value={x}>
-                            {t("lib.type." + x)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
                     <label>
                       {t("lib.status")}
                       <select
