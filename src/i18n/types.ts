@@ -14,7 +14,10 @@ import type { resources } from './index'
 declare module 'i18next' {
   interface CustomTypeOptions {
     defaultNS: 'common'
-    resources: typeof resources.en & { promptSkill: typeof import('../features/prompt-skill/i18n').en }
+    resources: typeof resources.en & {
+      promptSkill: typeof import('../features/prompt-skill/i18n').en
+      designMd: typeof import('../features/design-md/i18n').en
+    }
     keySeparator: false
   }
 }

@@ -3,7 +3,6 @@ import type { PromptSkillDomain, ResourceType } from "./types.ts";
 export const typeConfig = {
   prompt: { label: "Prompt", defaultFileName: "prompt.md" },
   skill: { label: "Skill", defaultFileName: "SKILL.md" },
-  design: { label: "Design", defaultFileName: "DESIGN.md" },
 } as const;
 const engineering = [
   "Code Generation",
@@ -23,22 +22,6 @@ const engineering = [
   "AI & Agent Engineering",
   "Engineering Workflow",
 ];
-const design = [
-  "Design System",
-  "Design Tokens",
-  "UI Guidelines",
-  "UX Guidelines",
-  "Component Guidelines",
-  "Visual Identity",
-  "Typography",
-  "Color & Theme",
-  "Layout & Spacing",
-  "Responsive Design",
-  "Accessibility",
-  "Motion & Interaction",
-  "Application Design",
-  "Design Engineering",
-];
 export const domainConfigs: Record<
   PromptSkillDomain,
   { supportedTypes: ResourceType[]; storageKey: string }
@@ -48,27 +31,22 @@ export const domainConfigs: Record<
     storageKey: "web-box:image-prompts:v2",
   },
   development: {
-    supportedTypes: ["prompt", "skill", "design"],
+    supportedTypes: ["prompt", "skill"],
     storageKey: "web-box:prompt-skill:development:v2",
   },
 };
 export function categoriesFor(
   domain: PromptSkillDomain = "design",
-  type?: string,
+  _type?: string,
 ) {
+  void _type;
   if (domain === "design") return categories;
-  const names =
-    type === "design"
-      ? design
-      : type === "prompt" || type === "skill"
-        ? engineering
-        : [...engineering, ...design];
   return [
     {
       id: "preparation" as const,
       en: "Software Engineering",
       zh: "软件工程",
-      children: names.map((en) => ({
+      children: engineering.map((en) => ({
         id:
           "development/" +
           en

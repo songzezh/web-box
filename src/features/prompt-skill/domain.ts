@@ -1,5 +1,5 @@
 import { categoriesFor, domainConfigs } from "./config.ts";
-import type { PromptSkillDomain, DesignResource } from "./types.ts";
+import type { PromptSkillDomain } from "./types.ts";
 import { isValidSourceUrl } from "./utils/sourceUrl.ts";
 import { inputTypes } from "./data/inputTypes.ts";
 import { outputTypes } from "./data/outputTypes.ts";
@@ -82,7 +82,7 @@ export function validateResource(
     value &&
     typeof value === "object" &&
     "type" in value &&
-    (value.type === "skill" || value.type === "design")
+    value.type === "skill"
   )
     return validateSkill(value);
   if (!value || typeof value !== "object") throw new Error("Invalid prompt");
@@ -349,8 +349,8 @@ export function filterResources(
 
 /** Validate inert skill data without interpreting YAML or running instructions.
  * 校验静态技能数据，不解释 YAML 或执行指令。 */
-function validateSkill(value: unknown): SkillResource | DesignResource {
-  const p = structuredClone(value) as SkillResource | DesignResource;
+function validateSkill(value: unknown): SkillResource {
+  const p = structuredClone(value) as SkillResource;
   if (typeof p.content !== "string" || !p.content.trim())
     throw new Error("Missing skill content");
   const {
@@ -366,10 +366,6 @@ function validateSkill(value: unknown): SkillResource | DesignResource {
   validateResource({
     ...base,
     type: "prompt",
-    categoryId:
-      p.type === "design"
-        ? categoriesFor(p.domain, "prompt")[0].children[0].id
-        : p.categoryId,
     prompt: "validation",
   });
   if (

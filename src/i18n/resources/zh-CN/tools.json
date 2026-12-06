@@ -81,10 +81,14 @@
   "shortcut.pressNext": "然后按下",
   "shortcut.press": "按下",
   "shortcuts.generalNote": "实际效果取决于当前应用及其快捷键设置。",
-  "prompt-skill.description": "记录与复用图像生成、编辑、摄影、视觉设计及自动化工作流的提示词与技能。",
+  "prompt-skill.description": "记录与复用图像生成、编辑、摄影及自动化工作流的提示词与技能。",
   "prompt-skill.name": "Prompt & Skill",
   "design-prompt-skill.name": "Prompt & Skill",
-  "design-prompt-skill.description": "记录与复用图像生成、编辑、摄影、视觉设计及自动化工作流的提示词与技能。",
+  "design-prompt-skill.description": "记录与复用图像生成、编辑、摄影及自动化工作流的提示词与技能。",
   "development-prompt-skill.name": "Prompt & Skill",
-  "development-prompt-skill.description": "管理软件工程提示词、技能与 DESIGN.md 设计规范。"
+  "development-prompt-skill.description": "管理软件工程相关的 AI 提示词与技能。",
+  "design-md.name": "Design.md 生成工具",
+  "design-md.description": "记录、管理并生成规范的 Design.md 设计系统文档。",
+  "color-palette.name": "配色工具",
+  "color-palette.description": "快速生成、预览与导出设计配色方案。"
 }

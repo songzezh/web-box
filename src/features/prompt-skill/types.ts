@@ -6,7 +6,6 @@ export type PromptSkillTask =
   | "editing"
   | "transformation"
   | "enhancement"
-  | "visual-design"
   | "asset-generation"
   | "preparation";
 export type PromptInputType =
@@ -75,7 +74,7 @@ export interface BaseResource {
 }
 /** Independent resource semantics; legacy metadata remains lossless.
  * 独立资源语义；完整保留原有元数据。 */
-export type ResourceType = "prompt" | "skill" | "design";
+export type ResourceType = "prompt" | "skill";
 export interface PromptResource extends BaseResource {
   type: "prompt";
   exampleOutput?: string;
@@ -102,13 +101,7 @@ export interface SkillResource extends BaseResource {
   version?: string;
   references?: SkillReference[];
 }
-export interface DesignResource extends Omit<SkillResource, "type"> {
-  type: "design";
-}
-export type PromptSkillResource =
-  | PromptResource
-  | SkillResource
-  | DesignResource;
+export type PromptSkillResource = PromptResource | SkillResource;
 /** Overlay stores only user changes and tombstones, never bundled seeds.
  * 覆盖层只保存用户修改及删除标记，不复制内置数据。 */
 export interface PromptSkillLibrary {

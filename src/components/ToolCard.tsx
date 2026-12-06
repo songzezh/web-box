@@ -15,11 +15,12 @@ import {
   Clock,
   Regex,
   Palette,
+  FileCode,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
 
-const icons = {
+const icons: Record<ToolIcon, typeof Palette> = {
   keyboard: Keyboard,
   terminal: Terminal,
   text: CaseSensitive,
@@ -29,6 +30,8 @@ const icons = {
   time: Clock,
   regex: Regex,
   image: Palette,
+  palette: Palette,
+  "file-code": FileCode,
 };
 
 /**

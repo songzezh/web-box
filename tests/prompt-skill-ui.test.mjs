@@ -131,7 +131,13 @@ test("canonical route has correct title, parent navigation, pagination and no Re
   assert.equal(cards().length, 24);
   assert.match(
     document.querySelector(".ip-page [role=status]").textContent,
-    /42 resources/,
+    /37 resources/,
+  );
+  assert.equal(
+    [...document.querySelectorAll(".ip-sidebar .sidebar-navigation-item")].some(
+      (node) => node.textContent === "Design",
+    ),
+    false,
   );
   assert.equal(localStorage.getItem("web-box:resource-library:v1"), null);
   assert.ok(document.querySelector(".ip-page .ip-sidebar"));
@@ -141,7 +147,7 @@ test("canonical route has correct title, parent navigation, pagination and no Re
 test("global search, navigation, filters and progressive rendering combine", async () => {
   await click(button("Prompt"));
   await click(button("Load more"));
-  assert.equal(cards().length, 41);
+  assert.equal(cards().length, 36);
   await click([...document.querySelectorAll(".sidebar-navigation-item")].find((node) => node.textContent === "Understanding"));
   assert.equal(cards().length, 6);
   const disclosure = document.querySelector('.ip-sidebar button[aria-label="Understanding"]');
@@ -576,7 +582,7 @@ test("all existing tasks have stable cover themes without changing business taxo
   assert.equal(
     new Set(categories.map((c) => getCoverTheme(c.id, c.children[0].id).scene))
       .size,
-    8,
+    7,
   );
   for (const category of categories)
     assert.deepEqual(
@@ -943,7 +949,7 @@ test("legacy image prompt routes redirect to the canonical resource route", asyn
   }
 });
 
-test("development route creates and reloads Design while isolating image data and filters", async () => {
+test("development route creates and reloads Skill while isolating image data and excluding migrated Design type", async () => {
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
@@ -969,16 +975,16 @@ test("development route creates and reloads Design while isolating image data an
       host.querySelector(".breadcrumbs").textContent,
       /Development.*Prompt & Skill/,
     );
-    assert.ok(button("Design", host));
+    assert.equal(button("Design", host), undefined);
     assert.equal(host.querySelectorAll(".ip-card").length, 0);
     await click(host.querySelector(".ip-primary"));
     const form = host.querySelector("form");
-    await change(form.querySelector("select"), "design");
+    await change(form.querySelector("select"), "skill");
     const fields = form.querySelectorAll('input[type="text"]');
-    await change(fields[0], "Dashboard Design");
+    await change(fields[0], "Code Review Skill");
     const category = [...form.querySelectorAll("select")].at(-1);
     await change(category, category.options[1].value);
-    const content = "# DESIGN.md\n\n```css\n:root { --color: red; }\n```\n";
+    const content = "# SKILL.md\n\nReview changes carefully.\n";
     await change(form.querySelector("textarea"), content);
     await act(async () =>
       form.dispatchEvent(
@@ -989,7 +995,7 @@ test("development route creates and reloads Design while isolating image data an
     const stored = JSON.parse(
       localStorage.getItem("web-box:prompt-skill:development:v2"),
     );
-    assert.equal(stored.prompts[0].type, "design");
+    assert.equal(stored.prompts[0].type, "skill");
     assert.equal(stored.prompts[0].content, content);
     assert.equal(localStorage.getItem("web-box:image-prompts:v2"), imageBefore);
     await render("reload");
@@ -998,7 +1004,7 @@ test("development route creates and reloads Design while isolating image data an
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
     await click(button("Prompt", host) ?? button("Prompts", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 0);
-    await click(button("Design", host));
+    await click(button("Skill", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
   } finally {
     await act(async () => routeRoot.unmount());
@@ -1023,7 +1029,7 @@ test("all document types share a fixed management footer and exact raw source", 
     "---\nname: example\n---\n# Tokens\n\n```css\n:root { --accent: #2563eb; }\n```\n";
   let copiedSource;
   try {
-    for (const type of ["prompt", "skill", "design"]) {
+    for (const type of ["prompt", "skill"]) {
       await act(async () =>
         readerRoot.render(
           createElement(Detail, {
@@ -1092,7 +1098,6 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
   localStorage.setItem(key, JSON.stringify({ version: 2, seedVersion: 1, deletedIds: [], prompts: [
     { ...base, id: "nav-prompt", prompt: "dashboard prompt" },
     { ...base, id: "nav-skill", type: "skill", content: "dashboard skill" },
-    { ...base, id: "nav-design", type: "design", categoryId: categoriesFor("development", "design")[0].children[0].id, content: "dashboard design" },
   ] }));
   const host = document.createElement("div");
   document.body.append(host);
@@ -1101,7 +1106,7 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
   try {
     await act(async () => pageRoot.render(createElement(Page, { domain: "development" })));
     const tab = (text) => [...host.querySelectorAll('[role="tab"]')].find((node) => node.textContent === text);
-    assert.deepEqual([...host.querySelectorAll('[role="tab"]')].map((node) => node.textContent), ["All", "Prompt", "Skill", "Design"]);
+    assert.deepEqual([...host.querySelectorAll('[role="tab"]')].map((node) => node.textContent), ["All", "Prompt", "Skill"]);
     await change(host.querySelector('input[type="search"]'), "dashboard");
     await click(tab("Prompt"));
     await click(button("Code Generation", host));
@@ -1117,19 +1122,9 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
     assert.equal(host.querySelector(".rl-tag-option input").checked, true);
     assert.equal(host.querySelector('.sidebar-navigation-item[aria-current="true"]'), null);
     assert.equal(host.querySelector(".ip-sidebar").textContent.includes("All Categories"), false);
-    await click(tab("Design"));
-    assert.equal(host.querySelector(".sidebar-home-action").getAttribute("aria-current"), "true");
-    assert.equal(host.querySelector('input[type="search"]').value, "dashboard");
-    assert.equal(button("Code Generation", host), undefined);
-    await click(button("Design System", host));
-    await click(host.querySelector(".ip-primary"));
-    assert.equal(host.querySelector("form select").value, "design");
-    assert.equal([...host.querySelectorAll("form select")].at(-1).value, categoriesFor("development", "design")[0].children[0].id);
-    await click(host.querySelector("dialog .modal-window-header button"));
-    await act(async () => tab("Design").dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
-    assert.equal(tab("Skill").getAttribute("aria-selected"), "true");
-    assert.equal(document.activeElement, tab("Skill"));
-    assert.equal(host.querySelector(".sidebar-home-action").getAttribute("aria-current"), "true");
+    await act(async () => tab("Skill").dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
+    assert.equal(tab("Prompt").getAttribute("aria-selected"), "true");
+    assert.equal(document.activeElement, tab("Prompt"));
     const trigger = host.querySelector(".ip-navigation-trigger");
     trigger.focus();
     await click(trigger);
@@ -1142,7 +1137,7 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
     assert.ok(host.querySelector(".ip-empty"));
     await click(button("Reset filters", host));
     assert.equal(tab("All").getAttribute("aria-selected"), "true");
-    assert.equal(host.querySelectorAll(".ip-card").length, 3);
+    assert.equal(host.querySelectorAll(".ip-card").length, 2);
   } finally {
     await act(async () => pageRoot.unmount());
     host.remove();

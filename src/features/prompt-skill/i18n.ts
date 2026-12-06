@@ -215,16 +215,12 @@ const zh = {
   example: "示例",
 };
 Object.assign(en, {
-  design: "Design",
-  designs: "Design",
   fileName: "File Name",
   selectCategory: "Select a category",
   importMarkdown: "Import Markdown",
 });
 Object.assign(zh, {
   title: "Prompt & Skill",
-  design: "Design",
-  designs: "Design",
   fileName: "文件名",
   selectCategory: "请选择分类",
   importMarkdown: "导入 Markdown",

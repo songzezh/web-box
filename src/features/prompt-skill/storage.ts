@@ -2,6 +2,10 @@ import { domainConfigs } from "./config";
 import type { PromptSkillDomain } from "./types";
 import { emptyLibrary, parseResourceLibrary } from "./domain";
 import type { PromptSkillResource, PromptSkillLibrary } from "./types";
+import {
+  extractLegacyDesignEntries,
+  migrateLegacyDesignData,
+} from "../design-md/migration";
 /** Independent binary store: no Resource repository or bookmark seeds are imported.
  * 独立二进制存储：不引入资源仓库或书签种子数据。 */
 function database(): Promise<IDBDatabase> {
@@ -31,15 +35,69 @@ export async function mediaStore(id: string, blob?: Blob): Promise<Blob> {
     db.close();
   }
 }
+function excludeRemovedVisualDesign(prompts: unknown[]) {
+  return prompts.filter(
+    (item) =>
+      !(
+        item &&
+        typeof item === "object" &&
+        (item as { task?: string }).task === "visual-design"
+      ),
+  );
+}
 export function readLibrary(
   domain: PromptSkillDomain = "design",
 ): PromptSkillLibrary {
+  if (domain === "development") migrateLegacyDesignData();
   const raw =
     localStorage.getItem(domainConfigs[domain].storageKey) ??
     (domain === "design"
       ? localStorage.getItem("web-box:image-prompts:v1")
       : null);
-  return raw ? parseResourceLibrary(JSON.parse(raw), domain) : emptyLibrary();
+  if (!raw) return emptyLibrary();
+  const parsed = JSON.parse(raw) as unknown;
+  if (domain === "design") {
+    if (Array.isArray(parsed)) {
+      return parseResourceLibrary(excludeRemovedVisualDesign(parsed), domain);
+    }
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      Array.isArray((parsed as { prompts?: unknown[] }).prompts)
+    ) {
+      const prompts = (parsed as { prompts: unknown[] }).prompts;
+      const filtered = excludeRemovedVisualDesign(prompts);
+      if (filtered.length !== prompts.length) {
+        return parseResourceLibrary(
+          { ...(parsed as Record<string, unknown>), prompts: filtered },
+          domain,
+        );
+      }
+    }
+  }
+  if (domain === "development") {
+    if (Array.isArray(parsed)) {
+      return parseResourceLibrary(
+        extractLegacyDesignEntries(parsed).remainingPrompts,
+        domain,
+      );
+    }
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      Array.isArray((parsed as { prompts?: unknown[] }).prompts)
+    ) {
+      const { remainingPrompts, hadLegacyDesignEntries } =
+        extractLegacyDesignEntries((parsed as { prompts: unknown[] }).prompts);
+      if (hadLegacyDesignEntries) {
+        return parseResourceLibrary(
+          { ...(parsed as Record<string, unknown>), prompts: remainingPrompts },
+          domain,
+        );
+      }
+    }
+  }
+  return parseResourceLibrary(parsed, domain);
 }
 export function writeLibrary(
   library: PromptSkillLibrary,

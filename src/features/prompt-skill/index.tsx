@@ -238,12 +238,12 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   const changeType = (resourceType: string) => {
     const nextCategories = categoriesFor(domain, resourceType);
     const validCategory = nextCategories.some((c) => c.children.some((child) => child.id === query.categoryId));
-    const validTask = query.task === "all" || nextCategories.some((c) => c.id === query.task) || (query.task === "templates" && resourceType !== "skill" && resourceType !== "design");
+    const validTask = query.task === "all" || nextCategories.some((c) => c.id === query.task) || (query.task === "templates" && resourceType !== "skill");
     const nextItems = all.filter((p) => resourceType === "all" || p.type === resourceType);
     updateQuery({ resourceType, categoryId: validCategory ? query.categoryId : "", task: validTask && (!query.categoryId || validCategory) ? query.task : "all", tags: nextItems.some((p) => p.tags.includes(query.tags)) ? query.tags : "" });
   };
   const add = () => {
-    const type = query.resourceType === "all" ? "prompt" : query.resourceType as "prompt" | "skill" | "design";
+    const type = query.resourceType === "all" ? "prompt" : query.resourceType as "prompt" | "skill";
     const groups = categoriesFor(domain, type);
     const group = groups.find((c) => c.children.some((child) => child.id === query.categoryId)) ?? groups.find((c) => c.id === query.task) ?? groups[0];
     const base = { ...newPrompt(), domain, task: group.id, categoryId: group.children.some((c) => c.id === query.categoryId) ? query.categoryId : group.children[0].id };

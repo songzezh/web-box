@@ -39,6 +39,10 @@ import "./App.css";
 // Keep searchable datasets and feature dependencies behind their routes; Home stays synchronous.
 // 将可搜索数据及功能依赖保留在对应路由边界内；首页保持同步，避免额外请求。
 const PromptSkill = lazy(() => import("./features/prompt-skill"));
+const DesignMdGenerator = lazy(() => import("./features/design-md"));
+const ColorPalettePage = lazy(
+  () => import("./features/color-palette/ColorPalettePage"),
+);
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const CommandCheatSheet = lazy(
   () => import("./features/command-cheatsheet/CommandCheatSheet"),
@@ -65,8 +69,8 @@ function ToolPage() {
   const { toolId = "" } = useParams();
   const tool = getToolById(toolId);
   if (!tool) return <NotFound />;
-  if (tool.id.endsWith("prompt-skill"))
-    return <Navigate to={tool.path!} replace />;
+  if (tool.path !== `/tools/${tool.id}`)
+    return <Navigate to={tool.path} replace />;
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   return (
@@ -213,6 +217,14 @@ export default function App() {
             <Route
               path="/design/prompt-skill"
               element={<PromptSkill domain="design" />}
+            />
+            <Route
+              path="/design/design-md"
+              element={<DesignMdGenerator />}
+            />
+            <Route
+              path="/design/color-palette"
+              element={<ColorPalettePage />}
             />
             <Route
               path="/development/prompt-skill"

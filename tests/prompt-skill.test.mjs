@@ -19,8 +19,10 @@ const seeds = readdirSync(path).flatMap((file) =>
 );
 const sample = seeds.find((p) => p.task === "generation");
 
-test("all eight tasks contain useful, valid bilingual seeds and unique IDs", () => {
-  assert.equal(seeds.length, 41);
+test("all seven tasks contain useful, valid bilingual seeds and unique IDs", () => {
+  assert.equal(categories.length, 7);
+  assert.ok(!categories.some((c) => c.id === "visual-design"));
+  assert.equal(seeds.length, 36);
   assert.equal(new Set(seeds.map((p) => p.id)).size, seeds.length);
   for (const c of categories) assert.ok(seeds.some((p) => p.task === c.id));
   for (const p of seeds) {
@@ -29,6 +31,13 @@ test("all eight tasks contain useful, valid bilingual seeds and unique IDs", () 
     assert.ok(p.prompt.length > 130);
     assert.equal(p.isTemplate, extractVariables(p.prompt).length > 0);
   }
+  assert.throws(() =>
+    validateResource({
+      ...sample,
+      task: "visual-design",
+      categoryId: "visual-design/poster-design",
+    }),
+  );
   assert.ok(seeds.some((p) => p.inputTypes.includes("text")));
   assert.ok(
     seeds.some(
@@ -278,9 +287,9 @@ test("legacy resources gain a prompt discriminator idempotently without changing
 
 test("mixed resources combine type, full text, category and tags filters", () => {
   const all = [...seeds, skill];
-  assert.equal(filterResources(all, emptyQuery()).length, 42);
+  assert.equal(filterResources(all, emptyQuery()).length, 37);
   assert.deepEqual(filterResources(all, {...emptyQuery(), resourceType: "skill", search: "sharpness", task: skill.task, categoryId: skill.categoryId, tags: "quality"}), [skill]);
-  assert.equal(filterResources(all, {...emptyQuery(), resourceType: "prompt"}).length, 41);
+  assert.equal(filterResources(all, {...emptyQuery(), resourceType: "prompt"}).length, 36);
   assert.equal(filterResources(all, {...emptyQuery(), resourceType: "skill", task: "generation"}).length, 0);
 });
 
@@ -296,24 +305,33 @@ test("skill backups preserve exact Markdown and validate optional semantic field
 });
 
 
-test("development validates domain/type combinations and preserves Design imports", async () => {
-  const {categoriesFor} = await import("../src/features/prompt-skill/config.ts");
-  const {importMarkdown} = await import("../src/features/prompt-skill/markdownFile.ts");
-  const content = "---\r\nname: design\r\n---\r\n# DESIGN.md\r\n```css\r\n:root { --x: red; }\r\n```\r\n";
-  const imported = await importMarkdown({name: "design.markdown", size: 100, text: async () => content});
-  const p = {...skill, ...imported, domain: "development", type: "design", task: "preparation", categoryId: categoriesFor("development", "design")[0].children[0].id};
-  assert.equal(validateResource(p, "development").content, content);
-  assert.equal(parseResourceLibrary({version: 2, prompts: [p]}, "development").prompts[0].fileName, "design.markdown");
+test("development validates domain/type combinations and rejects migrated Design type", async () => {
+  const { categoriesFor } = await import("../src/features/prompt-skill/config.ts");
+  const { importMarkdown } = await import("../src/features/prompt-skill/markdownFile.ts");
+  const content = "---\r\nname: code-review\r\n---\r\n# Code Review\r\n```ts\r\nexport const ok = true;\r\n```\r\n";
+  const imported = await importMarkdown({ name: "review.markdown", size: 100, text: async () => content });
+  const devSkill = {
+    ...skill,
+    ...imported,
+    domain: "development",
+    type: "skill",
+    task: "preparation",
+    categoryId: categoriesFor("development", "skill")[0].children[0].id,
+  };
+  assert.equal(validateResource(devSkill, "development").content, content);
+  assert.equal(
+    parseResourceLibrary({ version: 2, prompts: [devSkill] }, "development").prompts[0].fileName,
+    "review.markdown",
+  );
   assert.equal(
     validateResource({ ...sample, domain: "image-design" }, "design").domain,
     "design",
   );
   assert.throws(() => validateResource({ ...sample, domain: "image-design" }, "development"));
-  assert.throws(() => validateResource(p, "design"));
-  assert.throws(() => validateResource({...p, domain: "design"}));
-  assert.throws(() => validateResource({...p, categoryId: categoriesFor("development", "prompt")[0].children[0].id}));
-  assert.throws(() => validateResource({...p, sourceUrl: "javascript:alert(1)"}));
-  await assert.rejects(importMarkdown({name: "bad.txt", size: 10, text: async () => content}));
-  await assert.rejects(importMarkdown({name: "large.md", size: 3000000, text: async () => content}));
-  await assert.rejects(importMarkdown({name: "empty.md", size: 0, text: async () => ""}));
+  assert.throws(() => validateResource(devSkill, "design"));
+  assert.throws(() => validateResource({ ...devSkill, type: "design" }, "development"));
+  assert.throws(() => validateResource({ ...devSkill, sourceUrl: "javascript:alert(1)" }));
+  await assert.rejects(importMarkdown({ name: "bad.txt", size: 10, text: async () => content }));
+  await assert.rejects(importMarkdown({ name: "large.md", size: 3000000, text: async () => content }));
+  await assert.rejects(importMarkdown({ name: "empty.md", size: 0, text: async () => "" }));
 });

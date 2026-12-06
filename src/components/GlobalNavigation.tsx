@@ -7,7 +7,11 @@ import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import "../i18n/index";
 import { useTranslation } from "react-i18next";
 import { Link, matchPath, useLocation } from "react-router-dom";
-import { getActiveNavigationPath, navigationItems } from "../navigation";
+import {
+  getActiveNavigationPath,
+  getRouteTool,
+  navigationItems,
+} from "../navigation";
 
 /**
  * Path-driven navigation: default items highlight parents, custom items match their
@@ -42,6 +46,8 @@ export default function GlobalNavigation({
   const copy = useCatalogTranslation();
   const { pathname } = useLocation();
   const activePath = getActiveNavigationPath(pathname);
+  const isToolRoute =
+    pathname.startsWith("/tools/") || Boolean(getRouteTool(pathname));
   return (
     <nav
       id={id}
@@ -62,9 +68,7 @@ export default function GlobalNavigation({
             aria-current={
               active
                 ? !items &&
-                  (pathname.startsWith("/tools/") ||
-                    pathname.endsWith("/prompt-skill") ||
-                    (pathname.startsWith("/resources/") && active))
+                  (isToolRoute || (pathname.startsWith("/resources/") && active))
                   ? "location"
                   : "page"
                 : undefined

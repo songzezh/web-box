@@ -81,10 +81,14 @@
   "shortcut.pressNext": "Then press",
   "shortcut.press": "Press",
   "shortcuts.generalNote": "Examples depend on the active application and its shortcut settings.",
-  "prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
+  "prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography and automation.",
   "prompt-skill.name": "Prompt & Skill",
   "design-prompt-skill.name": "Prompt & Skill",
-  "design-prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
+  "design-prompt-skill.description": "Reusable prompts and skill definitions for image generation, editing, photography and automation.",
   "development-prompt-skill.name": "Prompt & Skill",
-  "development-prompt-skill.description": "Manage reusable AI prompts, skills, and design specifications for software engineering."
+  "development-prompt-skill.description": "Manage reusable AI prompts and skills for software engineering.",
+  "design-md.name": "Design.md Generator",
+  "design-md.description": "Record, manage, and generate standardized Design.md design system specifications.",
+  "color-palette.name": "Color Palette",
+  "color-palette.description": "Quickly generate, preview, and export design color palettes."
 }

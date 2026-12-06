@@ -31,7 +31,9 @@ export type ToolIcon =
   | "security"
   | "time"
   | "regex"
-  | "image";
+  | "image"
+  | "palette"
+  | "file-code";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -416,20 +418,48 @@ export const tools: ToolDefinition[] = [
     tags: ["color"],
   },
   {
-    id: "development-prompt-skill", icon: "image", name: "Prompt & Skill",
-    description: "Manage reusable AI prompts, skills, and design specifications for software engineering.",
-    categoryId: "dev-test", path: "/development/prompt-skill", status: "available", tags: ["prompts", "skills", "DESIGN.md"],
+    id: "development-prompt-skill",
+    icon: "image",
+    name: "Prompt & Skill",
+    description:
+      "Manage reusable AI prompts and skills for software engineering.",
+    categoryId: "dev-test",
+    path: "/development/prompt-skill",
+    status: "available",
+    tags: ["prompts", "skills"],
   },
   {
     id: "design-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
     description:
-      "Reusable prompts and skill definitions for image generation, editing, photography, visual design and automation.",
+      "Reusable prompts and skill definitions for image generation, editing, photography and automation.",
     categoryId: "design",
     path: "/design/prompt-skill",
     status: "available",
     tags: ["image", "prompts", "design"],
+  },
+  {
+    id: "design-md",
+    icon: "file-code",
+    name: "Design.md Generator",
+    description:
+      "Record, manage, and generate standardized Design.md design system specifications.",
+    categoryId: "design",
+    path: "/design/design-md",
+    status: "available",
+    tags: ["design", "design-md", "DESIGN.md", "design-system", "markdown"],
+  },
+  {
+    id: "color-palette",
+    icon: "palette",
+    name: "Color Palette",
+    description:
+      "Quickly generate, preview, and export design color palettes.",
+    categoryId: "design",
+    path: "/design/color-palette",
+    status: "coming-soon",
+    tags: ["color", "palette", "design"],
   },
 ];
 /*
@@ -572,17 +602,17 @@ export function validateRegistry(
     if (!Number.isInteger(c.plannedToolCount) || c.plannedToolCount < 0)
       throw new Error("Invalid planned tool count: " + c.id);
   }
+  const customToolPaths: Record<string, string> = {
+    "design-prompt-skill": "/design/prompt-skill",
+    "development-prompt-skill": "/development/prompt-skill",
+    "design-md": "/design/design-md",
+    "color-palette": "/design/color-palette",
+  };
   for (const t of ts) {
     if (!cs.some((c) => c.id === t.categoryId))
       throw new Error(`Invalid category: ${t.categoryId}`);
-    if (
-      t.path !==
-      (t.id === "design-prompt-skill"
-        ? "/design/prompt-skill"
-        : t.id === "development-prompt-skill"
-          ? "/development/prompt-skill"
-          : `/tools/${t.id}`)
-    )
+    const expectedPath = customToolPaths[t.id] ?? `/tools/${t.id}`;
+    if (t.path !== expectedPath)
       throw new Error(`Invalid tool path: ${t.path}`);
     if (!["available", "coming-soon"].includes(t.status))
       throw new Error(`Invalid status: ${t.id}`);

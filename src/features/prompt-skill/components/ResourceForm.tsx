@@ -5,7 +5,6 @@ import type {
   PromptResource,
   PromptSkillResource,
   SkillResource,
-  DesignResource,
   ResourceType,
 } from "../types";
 import { validateResource } from "../domain";
@@ -59,7 +58,7 @@ export default function ResourceForm({
       ? prompt
       : { ...sharedMetadata(prompt), type: "prompt", prompt: "" },
   );
-  const [skill, setSkill] = useState<SkillResource | DesignResource>(() =>
+  const [skill, setSkill] = useState<SkillResource>(() =>
     prompt.type === "skill"
       ? prompt
       : { ...sharedMetadata(prompt), type: "skill", content: "" },
@@ -72,7 +71,7 @@ export default function ResourceForm({
   const updateDraft = (patch: Partial<typeof draft>) => {
     if (type === "prompt")
       setPromptDraft({ ...promptDraft, ...patch } as PromptResource);
-    else setSkill({ ...skill, ...patch } as SkillResource | DesignResource);
+    else setSkill({ ...skill, ...patch } as SkillResource);
   };
   const [refs, setRefs] = useState(
     JSON.stringify(skill.references ?? [], null, 2),
@@ -267,11 +266,6 @@ export default function ResourceForm({
             <textarea
               required
               rows={18}
-              placeholder={
-                type === "design"
-                  ? "Paste or import the DESIGN.md content here..."
-                  : undefined
-              }
               value={body}
               onChange={(e) =>
                 updateDraft(

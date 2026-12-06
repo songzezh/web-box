@@ -46,21 +46,13 @@ export function PromptSkillCard({
           <button
             type="button"
             className="ip-card-copy"
-            aria-label={label(
-              p.type === "design"
-                ? "copy"
-                : p.type === "skill"
-                  ? "copySkill"
-                  : "copyPrompt",
-            )}
+            aria-label={label(p.type === "skill" ? "copySkill" : "copyPrompt")}
             title={label(
               copied
                 ? "copied"
-                : p.type === "design"
-                  ? "copy"
-                  : p.type === "skill"
-                    ? "copySkill"
-                    : "copyPrompt",
+                : p.type === "skill"
+                  ? "copySkill"
+                  : "copyPrompt",
             )}
             data-copied={copied}
             onClick={(event) => {
