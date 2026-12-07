@@ -108,15 +108,9 @@ export default function ClassicPaletteDetailModal({
     () => ({
       id: palette.id,
       name: title,
-      categoryLabel,
-      description,
       colors: swatchDetails,
-      countLabel: label("imageExportCountLabel", {
-        count: swatchDetails.length,
-      }),
-      brandLabel: "Web Toolbox · Color Palette",
     }),
-    [palette.id, title, categoryLabel, description, swatchDetails, label],
+    [palette.id, title, swatchDetails],
   );
 
   const handleQuickCopyCssVars = () => {
@@ -303,8 +297,6 @@ export default function ClassicPaletteDetailModal({
             baseColor={hexColors[0] ?? DEFAULT_BASE_COLOR}
             paletteId={palette.id}
             paletteName={title}
-            categoryLabel={categoryLabel}
-            description={description}
             swatchDetails={swatchDetails}
             onCopyCode={onCopyExport}
             onDownloadCode={onDownloadExport}

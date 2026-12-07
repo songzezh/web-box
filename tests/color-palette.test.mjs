@@ -52,16 +52,15 @@ import {
   getExportFileMeta,
 } from "../src/features/color-palette/exporters.ts";
 import {
+  PALETTE_ASPECT_RATIOS,
+  PALETTE_LABEL_MODES,
   clampPrimaryColorIndex,
   computePaletteImageLayout,
   copyPaletteImageToClipboard,
-  formatHslLabel,
-  formatRgbLabel,
   getPaletteImageFileName,
   renderPaletteToCanvas,
-  resolveGridColumns,
+  resolveCanvasLogicalSize,
   resolvePrimaryBgTokens,
-  wrapCanvasTextLines,
 } from "../src/features/color-palette/paletteImageExporter.ts";
 
 test("color math converts and parses HEX, RGB, and HSL values accurately", () => {
@@ -412,172 +411,98 @@ test("paletteBuilder helpers slugify IDs, extract batch HEX, validate schema, se
   );
 });
 
-test("paletteImageExporter computes adaptive 3/5/8-swatch Retina layouts, wraps long text, and draws Canvas 2D accurately", async () => {
-  assert.equal(resolveGridColumns(3), 3);
-  assert.equal(resolveGridColumns(5), 5);
-  assert.equal(resolveGridColumns(6), 6);
-  assert.equal(resolveGridColumns(8), 4);
-
+test("paletteImageExporter renders minimalist color bars across 5 aspect ratios, 2 layouts, 3 label modes, and 3/5/8 swatches", async () => {
   assert.equal(
-    getPaletteImageFileName({ id: "forbidden-city-crimson", name: "故宫红墙" }),
-    "forbidden-city-crimson-palette.png",
-  );
-  assert.equal(
-    getPaletteImageFileName({ name: "故宫红墙" }),
-    "故宫红墙-palette.png",
+    getPaletteImageFileName(
+      { id: "forbidden-city-crimson", name: "故宫红墙" },
+      "primary-bg",
+      "9:16",
+    ),
+    "forbidden-city-crimson-primary-bg-9x16.png",
   );
   assert.equal(
-    getPaletteImageFileName({ id: "custom-palette", name: "Custom" }),
-    "custom-palette.png",
+    getPaletteImageFileName(
+      { id: "forbidden-city-crimson", name: "故宫红墙" },
+      "standard",
+      "16:9",
+    ),
+    "forbidden-city-crimson-standard-16x9.png",
   );
-
-  assert.equal(formatRgbLabel("#2A9D8F"), "RGB(42, 157, 143)");
-  assert.equal(formatHslLabel("#2A9D8F"), "HSL(173°, 58%, 39%)");
-
-  // Long CJK + Latin text wraps into at most 2 lines with ellipsis and never exceeds maxWidth
-  const measureFixed = (s) => s.length * 10;
-  const wrappedLong = wrapCanvasTextLines(
-    "这是一段非常非常长的经典色卡描述文本，用于测试在高清画布导出时超长中英文描述是否会正确换行并在第二行末尾自动截断不溢出。",
-    220,
-    2,
-    measureFixed,
+  assert.equal(
+    getPaletteImageFileName({ name: "故宫红墙" }, "standard", "auto"),
+    "故宫红墙-standard-auto.png",
   );
-  assert.equal(wrappedLong.length, 2);
-  assert.ok(wrappedLong[1].endsWith("…"));
-  assert.ok(measureFixed(wrappedLong[0]) <= 220);
-  assert.ok(measureFixed(wrappedLong[1]) <= 220);
+  assert.equal(clampPrimaryColorIndex(10, 5), 4);
+  assert.equal(clampPrimaryColorIndex(-2, 5), 0);
 
-  // Verify 3-color, 5-color (with names), and 8-color (multi-row) layouts have zero overlap & 2x pixel density
-  const layout3 = computePaletteImageLayout(
-    {
-      name: "Minimal Trio",
-      colors: [{ hex: "#111111" }, { hex: "#666666" }, { hex: "#FFFFFF" }],
-    },
-    { showDetails: false },
-  );
-  assert.equal(layout3.columns, 3);
-  assert.equal(layout3.rows, 1);
-  assert.equal(layout3.hasAnyColorName, false);
-  assert.equal(layout3.pixelWidth, 2160);
-  assert.equal(layout3.pixelHeight, layout3.logicalHeight * 2);
+  // Exact 1x logical & 2x Retina pixel sizes for all 5 aspect ratios
+  assert.deepEqual(resolveCanvasLogicalSize("16:9", 5), { width: 1280, height: 720 });
+  assert.deepEqual(resolveCanvasLogicalSize("1:1", 5), { width: 1080, height: 1080 });
+  assert.deepEqual(resolveCanvasLogicalSize("3:4", 5), { width: 1080, height: 1440 });
+  assert.deepEqual(resolveCanvasLogicalSize("9:16", 5), { width: 1080, height: 1920 });
 
-  const layout8 = computePaletteImageLayout({
-    name: "Eight Color Set",
-    description: "Extended 8-color system",
+  const sample8 = {
+    id: "eight-tone",
+    name: "八色极简测试",
     colors: [
       { hex: "#264653", name: "黛青" },
       { hex: "#2A9D8F", name: "石绿" },
-      { hex: "#E9C46A" },
-      { hex: "#F4A261" },
-      { hex: "#E76F51" },
-      { hex: "#6D597A" },
-      { hex: "#B56576" },
+      { hex: "#E9C46A", name: "明黄" },
+      { hex: "#F4A261", name: "杏橙" },
+      { hex: "#E76F51", name: "朱红" },
+      { hex: "#6D597A", name: "紫烟" },
+      { hex: "#B56576", name: "梅红" },
       { hex: "#FFFFFF", name: "月白" },
     ],
-  });
-  assert.equal(layout8.columns, 4);
-  assert.equal(layout8.rows, 2);
-  assert.equal(layout8.hasAnyColorName, true);
-  assert.equal(layout8.swatches.length, 8);
-  assert.ok(layout8.swatches[4].y > layout8.swatches[0].y + layout8.swatches[0].height);
-  assert.ok(layout8.swatches[1].x > layout8.swatches[0].x + layout8.swatches[0].width);
-
-  // Render onto a mocked Canvas 2D context for both light (with details) and dark (compact) themes
-  const createMockCanvas = () => {
-    const drawnTexts = [];
-    const fillColors = [];
-    let strokeRectCalls = 0;
-    const ctx = {
-      font: "",
-      fillStyle: "",
-      strokeStyle: "",
-      lineWidth: 1,
-      textBaseline: "top",
-      textAlign: "left",
-      shadowColor: "",
-      shadowBlur: 0,
-      shadowOffsetY: 0,
-      save() {},
-      restore() {},
-      scale() {},
-      beginPath() {},
-      moveTo() {},
-      lineTo() {},
-      quadraticCurveTo() {},
-      closePath() {},
-      clip() {},
-      fill() {
-        fillColors.push(this.fillStyle);
-      },
-      stroke() {},
-      fillRect() {
-        fillColors.push(this.fillStyle);
-      },
-      strokeRect() {
-        strokeRectCalls += 1;
-      },
-      fillText(text) {
-        drawnTexts.push(String(text));
-      },
-      measureText(text) {
-        return { width: String(text).length * 7.5 };
-      },
-    };
-    const canvas = {
-      width: 0,
-      height: 0,
-      getContext(type) {
-        return type === "2d" ? ctx : null;
-      },
-    };
-    return { canvas, drawnTexts, fillColors, getStrokeRectCalls: () => strokeRectCalls };
   };
 
-  const lightMock = createMockCanvas();
-  renderPaletteToCanvas(
-    {
-      id: "forbidden-city-crimson",
-      name: "故宫红墙",
-      categoryLabel: "中国传统色",
-      description: "朱红宫墙配琉璃瓦黄与月白，呈现东方古典建筑秩序感。",
-      colors: [
-        { hex: "#B22C24", name: "朱砂" },
-        { hex: "#D9A84E", name: "琉璃黄" },
-        { hex: "#FFFFFF", name: "月白" },
-      ],
-      countLabel: "共 3 色",
-    },
-    { theme: "light", showDetails: true, scale: 2 },
-    lightMock.canvas,
-  );
-  assert.equal(lightMock.canvas.width, 2160);
-  assert.ok(lightMock.canvas.height > 600);
-  assert.ok(lightMock.drawnTexts.includes("故宫红墙"));
-  assert.ok(lightMock.drawnTexts.includes("中国传统色"));
-  assert.ok(lightMock.drawnTexts.includes("朱砂"));
-  assert.ok(lightMock.drawnTexts.includes("#B22C24"));
-  assert.ok(lightMock.drawnTexts.includes("RGB(178, 44, 36)"));
-  assert.ok(lightMock.drawnTexts.some((t) => t.startsWith("HSL(")));
-  assert.ok(lightMock.drawnTexts.includes("共 3 色"));
-  // Pure white swatch on light card triggers low-contrast hairline stroke
-  assert.ok(lightMock.getStrokeRectCalls() >= 1);
+  // Exhaustive matrix: 5 ratios x 2 layouts x 3 label modes x (3, 5, 8 colors)
+  for (const count of [3, 5, 8]) {
+    const input = { ...sample8, colors: sample8.colors.slice(0, count) };
+    for (const aspectRatio of PALETTE_ASPECT_RATIOS) {
+      for (const layoutMode of ["standard", "primary-bg"]) {
+        for (const labelMode of PALETTE_LABEL_MODES) {
+          const layout = computePaletteImageLayout(input, {
+            layout: layoutMode,
+            aspectRatio,
+            labelMode,
+            primaryColorIndex: 0,
+            scale: 2,
+          });
+          assert.equal(layout.bars.length, count);
+          assert.equal(layout.pixelWidth, layout.logicalWidth * 2);
+          assert.equal(layout.pixelHeight, layout.logicalHeight * 2);
 
-  const darkCompactMock = createMockCanvas();
-  renderPaletteToCanvas(
-    {
-      name: "Dark Compact",
-      colors: [{ hex: "#18191D" }, { hex: "#3B82F6" }, { hex: "#22D3EE" }],
-    },
-    { theme: "dark", showDetails: false, scale: 2 },
-    darkCompactMock.canvas,
-  );
-  assert.ok(darkCompactMock.fillColors.includes("#111214"));
-  assert.ok(darkCompactMock.drawnTexts.includes("#3B82F6"));
-  assert.equal(
-    darkCompactMock.drawnTexts.some((t) => t.startsWith("RGB(")),
-    false,
-  );
-  assert.ok(darkCompactMock.getStrokeRectCalls() >= 1);
+          // Bars must stay strictly inside canvas with breathing margins and never overlap each other
+          for (let i = 0; i < layout.bars.length; i += 1) {
+            const bar = layout.bars[i];
+            assert.ok(bar.x > 0 && bar.x + bar.width < layout.logicalWidth);
+            assert.ok(bar.y > 0 && bar.y + bar.height < layout.logicalHeight);
+            if (layout.orientation === "vertical-bars") {
+              // Labels sit strictly BELOW bars (never overlaid on swatch interior)
+              assert.ok(bar.labelY > bar.y + bar.height);
+              if (i > 0) {
+                assert.ok(bar.x > layout.bars[i - 1].x + layout.bars[i - 1].width);
+              }
+            } else {
+              // Labels sit strictly TO THE RIGHT of horizontal strips when enabled
+              if (labelMode !== "none") {
+                assert.ok(bar.labelX > bar.x + bar.width);
+              }
+              if (i > 0) {
+                assert.ok(bar.y > layout.bars[i - 1].y + layout.bars[i - 1].height);
+              }
+            }
+          }
+
+          // 9:16 mobile wallpaper preserves spacious top clock-safe region
+          if (aspectRatio === "9:16") {
+            assert.ok(layout.bars[0].y >= 980);
+          }
+        }
+      }
+    }
+  }
 
   // Without ClipboardItem in Node, copyPaletteImageToClipboard degrades gracefully to "unsupported"
   const copyRes = await copyPaletteImageToClipboard({
@@ -587,78 +512,26 @@ test("paletteImageExporter computes adaptive 3/5/8-swatch Retina layouts, wraps 
   assert.equal(copyRes, "unsupported");
 });
 
-test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, guards active swatch visibility, and aligns 3/5/8 colors", () => {
-  // Filename distinguishes primary-bg layout cleanly
-  assert.equal(
-    getPaletteImageFileName(
-      { id: "forbidden-city-crimson", name: "故宫红墙" },
-      "primary-bg",
-    ),
-    "forbidden-city-crimson-primary-palette.png",
-  );
-  assert.equal(clampPrimaryColorIndex(10, 5), 4);
-  assert.equal(clampPrimaryColorIndex(-2, 5), 0);
-
-  // Ultra-light primaries (#FFFFFF, #F5F5DC) -> dark foreground ink & crisp dark borders
+test("primary-bg minimalist canvas adapts contrast on ultra-light/ultra-dark primaries, guards active bar, and respects label modes", () => {
   for (const lightHex of ["#FFFFFF", "#F5F5DC"]) {
     const tokens = resolvePrimaryBgTokens(lightHex);
     assert.equal(tokens.isDark, false);
-    assert.equal(tokens.titleColor, "#141413");
-    assert.equal(tokens.bgChipText, "#FFFFFF");
+    assert.ok(tokens.hexColor.startsWith("rgba(20, 20, 19"));
+    assert.ok(tokens.primaryBarStroke.startsWith("rgba(20, 20, 19"));
   }
 
-  // Ultra-dark primaries (#000000, #1A1A2E) -> pure white foreground ink & crisp light borders
   for (const darkHex of ["#000000", "#1A1A2E"]) {
     const tokens = resolvePrimaryBgTokens(darkHex);
     assert.equal(tokens.isDark, true);
-    assert.equal(tokens.titleColor, "#FFFFFF");
-    assert.equal(tokens.bgChipText, "#141413");
+    assert.ok(tokens.hexColor.startsWith("rgba(255, 255, 255"));
+    assert.ok(tokens.primaryBarStroke.startsWith("rgba(255, 255, 255"));
   }
 
-  // Geometry check for 3, 5, and 8 colors in primary-bg layout (both details on and off)
-  const layout3Compact = computePaletteImageLayout(
-    {
-      name: "Trio Primary",
-      colors: [{ hex: "#FFFFFF" }, { hex: "#1A1A2E" }, { hex: "#E9C46A" }],
-    },
-    { layout: "primary-bg", primaryColorIndex: 0, showDetails: false },
-  );
-  assert.equal(layout3Compact.layoutMode, "primary-bg");
-  assert.equal(layout3Compact.columns, 3);
-  assert.equal(layout3Compact.rows, 1);
-  assert.equal(layout3Compact.pixelWidth, 2160);
-
-  const layout8Details = computePaletteImageLayout(
-    {
-      name: "Eight Primary",
-      categoryLabel: "Modern UI",
-      description: "Extended 8-swatch palette on a deep primary canvas.",
-      colors: [
-        { hex: "#1A1A2E", name: "Midnight" },
-        { hex: "#16213E", name: "Deep Sea" },
-        { hex: "#0F3460" },
-        { hex: "#E94560" },
-        { hex: "#F5F5DC" },
-        { hex: "#FFFFFF" },
-        { hex: "#2A9D8F" },
-        { hex: "#E9C46A" },
-      ],
-    },
-    { layout: "primary-bg", primaryColorIndex: 0, showDetails: true },
-  );
-  assert.equal(layout8Details.columns, 4);
-  assert.equal(layout8Details.rows, 2);
-  assert.ok(
-    layout8Details.swatches[4].y >
-      layout8Details.swatches[0].y + layout8Details.swatches[0].height,
-  );
-  assert.ok(layout8Details.logicalHeight > layout3Compact.logicalHeight);
-
-  // Canvas draw verification for ultra-light (#FFFFFF) & ultra-dark (#000000) primaries
-  const runDraw = (primaryIndex, showDetails) => {
+  const runDraw = (options) => {
     const texts = [];
     const strokes = [];
     const fillColors = [];
+    let arcCalls = 0;
     const ctx = {
       font: "",
       fillStyle: "",
@@ -666,9 +539,6 @@ test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, gua
       lineWidth: 1,
       textBaseline: "top",
       textAlign: "left",
-      shadowColor: "",
-      shadowBlur: 0,
-      shadowOffsetY: 0,
       save() {},
       restore() {},
       scale() {},
@@ -676,8 +546,10 @@ test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, gua
       moveTo() {},
       lineTo() {},
       quadraticCurveTo() {},
+      arc() {
+        arcCalls += 1;
+      },
       closePath() {},
-      clip() {},
       fill() {
         fillColors.push(this.fillStyle);
       },
@@ -687,12 +559,11 @@ test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, gua
       fillRect() {
         fillColors.push(this.fillStyle);
       },
-      strokeRect() {},
       fillText(t) {
         texts.push(String(t));
       },
       measureText(t) {
-        return { width: String(t).length * 7.5 };
+        return { width: String(t).length * 7 };
       },
     };
     const canvas = {
@@ -706,9 +577,6 @@ test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, gua
       {
         id: "contrast-edge",
         name: "极浅与极深测试",
-        categoryLabel: "测试分类",
-        description: "验证纯白与纯黑主色背景下的对比度与同色防融合描边。",
-        primaryBadgeLabel: "主色",
         colors: [
           { hex: "#FFFFFF", name: "纯白" },
           { hex: "#000000", name: "玄黑" },
@@ -717,40 +585,70 @@ test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, gua
           { hex: "#E94560", name: "绯红" },
         ],
       },
-      { layout: "primary-bg", primaryColorIndex: primaryIndex, showDetails },
+      options,
       canvas,
     );
-    return { canvas, texts, strokes, fillColors };
+    return { canvas, texts, strokes, fillColors, arcCalls };
   };
 
-  // Pure white background (#FFFFFF)
-  const whiteBgDraw = runDraw(0, true);
-  assert.equal(whiteBgDraw.canvas.width, 2160);
-  assert.equal(whiteBgDraw.fillColors[0], "#FFFFFF");
-  assert.ok(whiteBgDraw.texts.includes("主色"));
-  assert.ok(whiteBgDraw.texts.includes("极浅与极深测试"));
-  assert.ok(whiteBgDraw.texts.includes("RGB(255, 255, 255)"));
-  // Active swatch receives 1.75px contrast stroke so #FFFFFF swatch does not vanish on #FFFFFF canvas
-  assert.ok(
-    whiteBgDraw.strokes.some(
-      (s) => s.width === 1.75 && s.style === "rgba(20, 20, 19, 0.76)",
-    ),
-  );
-
-  // Pure black background (#000000) with details off
-  const blackBgDraw = runDraw(1, false);
-  assert.equal(blackBgDraw.fillColors[0], "#000000");
-  assert.ok(blackBgDraw.texts.includes("#000000"));
-  assert.ok(blackBgDraw.texts.includes("主色"));
+  // Pure white primary background (9:16 wallpaper, hex-name mode): anti-blend stroke + dot, NO RGB/HSL clutter
+  const whiteWallpaper = runDraw({
+    layout: "primary-bg",
+    primaryColorIndex: 0,
+    aspectRatio: "9:16",
+    labelMode: "hex-name",
+    scale: 2,
+  });
+  assert.equal(whiteWallpaper.canvas.width, 2160);
+  assert.equal(whiteWallpaper.canvas.height, 3840);
+  assert.equal(whiteWallpaper.fillColors[0], "#FFFFFF");
+  assert.ok(whiteWallpaper.texts.includes("#FFFFFF"));
+  assert.ok(whiteWallpaper.texts.includes("纯白"));
+  assert.ok(whiteWallpaper.texts.includes("极浅与极深测试"));
   assert.equal(
-    blackBgDraw.texts.some((t) => t.startsWith("HSL(")),
+    whiteWallpaper.texts.some((t) => t.startsWith("RGB(") || t.startsWith("HSL(")),
     false,
   );
   assert.ok(
-    blackBgDraw.strokes.some(
-      (s) => s.width === 1.75 && s.style === "rgba(255, 255, 255, 0.9)",
+    whiteWallpaper.strokes.some(
+      (s) => s.width === 1.25 && s.style === "rgba(20, 20, 19, 0.58)",
     ),
   );
+  assert.equal(whiteWallpaper.arcCalls, 1);
+
+  // Pure black primary background (16:9 widescreen, pure "none" mode): zero text drawn anywhere, white anti-blend stroke intact
+  const blackPure = runDraw({
+    layout: "primary-bg",
+    primaryColorIndex: 1,
+    aspectRatio: "16:9",
+    labelMode: "none",
+    scale: 2,
+  });
+  assert.equal(blackPure.canvas.width, 2560);
+  assert.equal(blackPure.canvas.height, 1440);
+  assert.equal(blackPure.fillColors[0], "#000000");
+  assert.deepEqual(blackPure.texts, []);
+  assert.ok(
+    blackPure.strokes.some(
+      (s) => s.width === 1.25 && s.style === "rgba(255, 255, 255, 0.72)",
+    ),
+  );
+  assert.equal(blackPure.arcCalls, 1);
+
+  // Minimalist standard light mode (hex only): shows HEX + title, omits color names
+  const standardHex = runDraw({
+    layout: "standard",
+    theme: "light",
+    aspectRatio: "1:1",
+    labelMode: "hex",
+    scale: 2,
+  });
+  assert.equal(standardHex.canvas.width, 2160);
+  assert.equal(standardHex.canvas.height, 2160);
+  assert.equal(standardHex.fillColors[0], "#FAFAFA");
+  assert.ok(standardHex.texts.includes("#E94560"));
+  assert.equal(standardHex.texts.includes("绯红"), false);
+  assert.ok(standardHex.strokes.length >= 1);
 });
 
 let dom;
@@ -927,12 +825,17 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
       ),
       false,
     );
-    const mainDetailToggle = mainImgExport.querySelector(
-      '.cp-img-detail-toggle input[type="checkbox"]',
+    // Switch aspect ratio to 9:16 and label mode to Pure (none)
+    const ratio916Btn = [...mainImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.trim() === "9:16",
     );
-    assert.equal(mainDetailToggle.checked, true);
-    await act(async () => mainDetailToggle.click());
-    assert.equal(mainDetailToggle.checked, false);
+    await act(async () => ratio916Btn.click());
+    assert.equal(ratio916Btn.getAttribute("aria-pressed"), "true");
+    const pureLabelBtn = [...mainImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.trim() === "Pure",
+    );
+    await act(async () => pureLabelBtn.click());
+    assert.equal(pureLabelBtn.getAttribute("aria-pressed"), "true");
 
     // Strictly verify zero localStorage persistence from the color palette tool
     assert.equal(localStorage.length, 0);
@@ -1032,7 +935,7 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     );
     await act(async () => darkThemeBtn.click());
     assert.equal(darkThemeBtn.getAttribute("aria-pressed"), "true");
-    // Switch popover layout to Primary BG and pick 3rd color dot
+    // Switch popover layout to Primary BG, pick 3rd color dot, switch to 16:9 & HEX + Name
     const popoverPrimaryBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
       (btn) => btn.textContent.includes("Primary BG"),
     );
@@ -1041,6 +944,16 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(popoverDots.length, 5);
     await act(async () => popoverDots[2].click());
     assert.equal(popoverDots[2].getAttribute("aria-pressed"), "true");
+    const popover169Btn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.trim() === "16:9",
+    );
+    await act(async () => popover169Btn.click());
+    assert.equal(popover169Btn.getAttribute("aria-pressed"), "true");
+    const popoverHexNameBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("HEX + Name"),
+    );
+    await act(async () => popoverHexNameBtn.click());
+    assert.equal(popoverHexNameBtn.getAttribute("aria-pressed"), "true");
     assert.ok(
       [...imgPopover.querySelectorAll("button")].some((b) =>
         b.textContent.includes("Download PNG"),

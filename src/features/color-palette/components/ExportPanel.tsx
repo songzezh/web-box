@@ -27,8 +27,6 @@ interface ExportPanelProps {
   baseColor: string;
   paletteId?: string;
   paletteName?: string;
-  categoryLabel?: string;
-  description?: string;
   swatchDetails?: readonly PaletteImageColor[];
   onCopyCode: (code: string, formatLabel: string) => void;
   onDownloadCode: (code: string, fileName: string, mimeType: string) => void;
@@ -40,8 +38,6 @@ export default function ExportPanel({
   baseColor,
   paletteId,
   paletteName,
-  categoryLabel,
-  description,
   swatchDetails,
   onCopyCode,
   onDownloadCode,
@@ -67,34 +63,12 @@ export default function ExportPanel({
           }))
         : colors.map((hex) => ({ hex }));
 
-    const harmonyLabel = label(`harmony.${harmony}`);
     return {
       id: paletteId,
       name: paletteName?.trim() || label("imageExportDefaultName"),
-      categoryLabel: categoryLabel || harmonyLabel,
-      description:
-        description?.trim() ||
-        label("imageExportHarmonyDesc", {
-          harmony: harmonyLabel,
-          base: baseColor.toUpperCase(),
-        }),
       colors: resolvedColors,
-      countLabel: label("imageExportCountLabel", {
-        count: resolvedColors.length,
-      }),
-      brandLabel: "Web Toolbox · Color Palette",
     };
-  }, [
-    swatchDetails,
-    colors,
-    paletteId,
-    paletteName,
-    categoryLabel,
-    description,
-    harmony,
-    baseColor,
-    label,
-  ]);
+  }, [swatchDetails, colors, paletteId, paletteName, label]);
 
   return (
     <section className="cp-section cp-card" aria-labelledby="cp-export-heading">

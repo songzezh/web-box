@@ -517,7 +517,6 @@ export default function ColorPalettePage() {
               baseColor={baseColor}
               paletteId={activePaletteMeta?.id}
               paletteName={activePaletteName || undefined}
-              description={activePaletteMeta?.description}
               swatchDetails={
                 activePaletteMeta &&
                 activePaletteMeta.swatchNames.length === swatches.length

@@ -2273,28 +2273,28 @@ dialog.modal-window.cp-detail-dialog {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 290px;
   padding: 12px;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
   background: var(--color-background-subtle);
+  overflow: hidden;
 }
 
 .cp-img-export.is-compact .cp-img-export-preview {
+  height: 204px;
   padding: 8px;
 }
 
 .cp-img-export-thumb {
   display: block;
-  width: 100%;
-  max-width: 720px;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
+  object-fit: contain;
   border-radius: 6px;
   box-shadow: var(--shadow-sm);
-}
-
-.cp-img-export.is-compact .cp-img-export-thumb {
-  max-height: 220px;
-  object-fit: contain;
 }
 
 .cp-img-export-fallback {
@@ -2306,27 +2306,30 @@ dialog.modal-window.cp-detail-dialog {
   font-size: 12.5px;
 }
 
-.cp-img-export-controls {
+.cp-img-options-stack {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.cp-img-export-controls .cp-seg-btn,
-.cp-img-export-subcontrols .cp-seg-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.cp-img-export-subcontrols {
+.cp-img-option-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.cp-img-option-row .cp-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cp-img-option-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
 }
 
 .cp-img-primary-picker {
@@ -2334,12 +2337,6 @@ dialog.modal-window.cp-detail-dialog {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.cp-img-primary-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
 }
 
 .cp-img-primary-dots {
@@ -2413,7 +2410,7 @@ dialog.modal-window.cp-detail-dialog {
   bottom: calc(100% + 10px);
   right: 0;
   z-index: 30;
-  width: min(420px, calc(100vw - 64px));
+  width: min(460px, calc(100vw - 64px));
   padding: 12px;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-border-strong);
