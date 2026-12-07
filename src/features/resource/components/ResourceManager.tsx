@@ -133,8 +133,12 @@ export function ResourceManager({
   }
   const selectedCategory = db.categories.find((c) => c.id === selected);
   return (
-    <Modal title={t("lib.manage")} close={close}>
-      <div className="rl-form">
+    <Modal
+      title={t("lib.manage")}
+      close={close}
+      fixedHeight
+      scrollResetKey={section}
+      subHeader={
         <div className="rl-toolbar">
           {["categories", "tags", "collections"].map((s) => (
             <button
@@ -151,6 +155,9 @@ export function ResourceManager({
             </button>
           ))}
         </div>
+      }
+    >
+      <div className="rl-form">
         <input
           type="search"
           aria-label={t("lib.search")}

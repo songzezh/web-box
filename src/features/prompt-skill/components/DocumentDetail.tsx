@@ -40,6 +40,9 @@ export function DocumentDetail({
   return (
     <Modal
       className="ip-document-modal"
+      size="wide"
+      fixedHeight
+      scrollResetKey={raw}
       close={props.close}
       title={
         <span className="ip-document-window-title">

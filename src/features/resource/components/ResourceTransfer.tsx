@@ -84,7 +84,12 @@ export function ResourceImportDialog({
     ? importBookmarks(db, parsed, space, file, strategy)
     : undefined;
   return (
-    <Modal title={t("lib.import")} close={close}>
+    <Modal
+      title={t("lib.import")}
+      close={close}
+      fixedHeight
+      scrollResetKey={file}
+    >
       <div className="rl-form">
         <label>
           {t("lib.selectFile")}

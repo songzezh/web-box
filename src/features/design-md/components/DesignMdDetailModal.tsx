@@ -62,6 +62,9 @@ export default function DesignMdDetailModal({
   return (
     <Modal
       className="ip-document-modal"
+      size="wide"
+      fixedHeight
+      scrollResetKey={raw}
       close={close}
       title={
         <span className="ip-document-window-title">

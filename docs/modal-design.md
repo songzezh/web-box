@@ -7,7 +7,17 @@ The live application uses native `dialog.showModal()`, not the unused root `@/co
 
 Modal background uses `--color-surface`, text uses primary/secondary semantic roles, radius is 16px, and elevation uses the single `--shadow-floating` token. The overlay follows `--color-overlay`. Window traffic lights retain their recognizable semantic colors and original attribution. Padding remains 24px (mobile 16px), section gap 16px. Resource width 720px and command width 960px preserve existing proportions, constrained by the viewport. Headers, toolbars and footers use spacing instead of divider lines; body scrolling and sticky form actions remain intact.
 
-Adapted workflows / 覆盖范围: resource create/edit/details, font preview, AI prompt create/edit/details, tag/category/collection management, import/export, deletion confirmation, command details and examples. No separate AlertDialog or tools-settings modal exists in the active application.
+Adapted workflows / 覆盖范围: resource create/edit/details, font preview, AI prompt create/edit/details, Design.md preview/edit, color palette detail tabs, tag/category/collection management, import/export, deletion confirmation, command details and examples. No separate AlertDialog or tools-settings modal exists in the active application.
+
+## 尺寸恒定与防抖动规范（Zero Layout Shift）
+
+1. **核心原则**：凡包含 Tab 切换、多视图切换（如预览/源文）、步骤流或复杂预览的模态框，在打开期间其外框宽度、高度与居中位置必须保持绝对稳定，严禁因内容高度变化导致弹窗缩放或跳动。
+2. **禁止项**：禁止仅设 `max-height` 放任多视图弹窗自由伸缩；禁止滚动条显隐导致内容水平位移；禁止外层与内容区嵌套双滚动条。
+3. **标准实现（复用 `Modal` 与 `modal.css`）**：
+   - 固定外框尺寸：为 `Modal` 传入 `fixedHeight`（对应 `.modal-window-fixed`，桌面端锁定 `height: min(720px, 80vh / 80dvh)` 或按尺寸预设锁定，移动端锁定 `width: 95vw; height: 88vh / 88dvh`）。
+   - 标准 Flex 内部滚动骨架：外框 `display: flex; flex-direction: column; overflow: hidden;`；页头、可选 `subHeader`（Tab 栏/子工具栏）与 `footer` 固定 `flex-shrink: 0;`；唯一滚动区 `.modal-window-body` 配置 `flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable;`，子项限制 `min-width: 0; max-width: 100%;`。
+   - 切换重置：通过 `scrollResetKey` 在 Tab/视图/步骤切换时自动将滚动容器 `scrollTop` 重置为 `0`。
+4. **适用边界**：仅轻量确认弹窗（删除确认等）或极简单步输入/导出弹窗允许高度随内容自适应。
 
 ## Original light reference (unchanged)
 

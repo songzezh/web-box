@@ -962,8 +962,9 @@
 }
 
 .rl-manager-list {
-    max-height: 240px;
-    overflow: auto
+    display: flex;
+    flex-direction: column;
+    gap: 2px
 }
 
 .rl-manager-list button {
@@ -993,8 +994,6 @@
 }
 
 .rl-import-tree {
-    max-height: 240px;
-    overflow: auto;
     list-style: none;
     padding: 0
 }

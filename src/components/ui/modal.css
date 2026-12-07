@@ -43,6 +43,28 @@ dialog.modal-window.command-dialog {
   width: min(960px, calc(100vw - 48px));
 }
 
+/* Fixed-dimension mode for multi-tab, multi-view, step-flow and complex preview modals.
+ * 多 Tab / 多视图 / 步骤流 / 复杂预览弹窗的固定视口尺寸模式，消除切换抖动。 */
+dialog.modal-window.modal-window-fixed {
+  width: min(768px, 90vw);
+  max-width: min(768px, 90vw);
+  height: min(720px, 80vh);
+  height: min(720px, 80dvh);
+  max-height: min(720px, 80vh);
+  max-height: min(720px, 80dvh);
+  overflow: hidden;
+}
+
+dialog.modal-window.modal-window-lg {
+  width: min(860px, 90vw);
+  max-width: min(860px, 90vw);
+}
+
+dialog.modal-window.modal-window-wide {
+  width: min(1000px, 90vw);
+  max-width: min(1000px, 90vw);
+}
+
 dialog.modal-window[open] {
   display: flex;
   flex-direction: column;
@@ -119,14 +141,27 @@ dialog.modal-window::backdrop {
   background: var(--modal-dot-green);
 }
 
+.modal-window>.modal-window-subheader,
+.modal-window>footer {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
 .modal-window>.modal-window-body {
   min-width: 0;
   min-height: 0;
-  flex: 1 1 auto;
-  overflow: auto;
+  flex: 1 1 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   padding: 0;
+}
+
+.modal-window>.modal-window-body>* {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .modal-window-body img {
@@ -163,6 +198,15 @@ dialog.modal-window::backdrop {
     width: calc(100vw - 32px);
     max-height: calc(100dvh - 32px);
     padding: 16px;
+  }
+
+  dialog.modal-window.modal-window-fixed {
+    width: 95vw;
+    max-width: 95vw;
+    height: 88vh;
+    height: 88dvh;
+    max-height: 88vh;
+    max-height: 88dvh;
   }
 
   .modal-window>.modal-window-header {

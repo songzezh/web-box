@@ -1,8 +1,13 @@
-/* Scoped reader styles: shared forms, cards and other dialogs retain their appearance. */
+/* Scoped reader styles: locked viewport height prevents Preview/Raw layout shift. */
 dialog.ip-document-modal {
-  width: min(1000px, calc(100vw - 48px));
-  max-height: min(88dvh, 1000px);
+  width: min(1000px, 90vw);
+  max-width: min(1000px, 90vw);
+  height: min(84vh, 860px);
+  height: min(84dvh, 860px);
+  max-height: min(84vh, 860px);
+  max-height: min(84dvh, 860px);
   padding: 0;
+  overflow: hidden;
 }
 
 dialog.ip-document-modal[open] {
@@ -343,9 +348,12 @@ dialog.ip-document-modal[open] {
 
 @media(max-width: 640px) {
   dialog.ip-document-modal {
-    width: calc(100vw - 16px);
-    max-width: calc(100vw - 16px);
-    max-height: calc(100dvh - 16px);
+    width: 95vw;
+    max-width: 95vw;
+    height: 88vh;
+    height: 88dvh;
+    max-height: 88vh;
+    max-height: 88dvh;
   }
 
   .ip-document-modal>.modal-window-header {

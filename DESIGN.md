@@ -425,6 +425,26 @@ For utility and workbench web applications (such as Web Box), **content-first vi
    - **Compact In-Tool Toolbar**: When a page needs a local heading, mode switch, filter, or primary actions, merge them into a **single-row Compact Toolbar** with disciplined height (recommended `≤ 40px–48px`) and body-aligned label typography (`14px–16px`).
    - **On-Demand Help Disclosure**: Fold tool usage guides, keyboard shortcuts, and feature descriptions into a `?` help icon button (Tooltip / Popover / Dialog) aligned to the right side of the toolbar so users inspect it on demand without consuming default viewport height.
 
+### Modal & Dialog Layout Standards (Fixed Dimensions / Zero Layout Shift)
+
+All complex dialogs—especially those containing **multiple tabs, view switches, multi-step flows, or rich previews**—must enforce constant outer geometry:
+
+1. **Core Principle (Fixed Dimensions / Zero Layout Shift)**
+   - While a multi-tab, multi-view, step-flow, or complex preview modal is open, its outer **width, height, and centered viewport position must remain strictly constant**. Switching views must never cause the dialog frame to resize, expand, collapse, or jump vertically/horizontally.
+2. **Prohibited Patterns (Anti-Patterns)**
+   - **Never** set only `max-height` without an explicit `height` on multi-tab or multi-view modals, allowing the outer frame to grow or shrink with tab content.
+   - **Never** let scrollbars appearing or disappearing cause horizontal layout shift of modal content.
+   - **Never** nest double scrollbars (an outer scrolling dialog wrapping another independently scrolling body container).
+3. **Standard Implementation Constraints**
+   - **Locked Outer Frame**: Declare explicit responsive viewport dimensions on desktop and mobile (e.g., desktop `width: min(768px–860px, 90vw); height: min(720px–760px, 80vh–84vh)` with `dvh` enhancement; mobile `width: 95vw; height: 88vh` + `88dvh` override).
+   - **Flex Internal Scroll Skeleton**:
+     - Outer dialog: `display: flex; flex-direction: column; overflow: hidden;`
+     - Fixed chrome (header, sub-header/tab bar, and optional footer): `flex-shrink: 0;`
+     - Scrollable body: `flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;` so all height variance between views is absorbed internally.
+   - **Anti-Jitter & Anti-Overflow**: Apply `scrollbar-gutter: stable` to the scroll container; constrain direct children with `min-width: 0; max-width: 100%`; reset body `scrollTop = 0` whenever the active tab or view changes.
+4. **Exception Boundary**
+   - Only lightweight confirmation dialogs (Alert / Confirm) or ultra-simple single-step input modals may use content-adaptive height. All other interactive or multi-view dialogs must obey this fixed-dimension standard.
+
 ### Whitespace Philosophy
 
 - **Functional density**: Favor productive density over expansive whitespace.
@@ -488,6 +508,11 @@ matters.
   browser title, and `sr-only` `<h1>`; merge local controls into a single-row
   compact toolbar (`≤ 40px–48px`, `14px–16px` text); tuck help/descriptions
   behind a `?` toolbar icon
+- Lock outer width and height on all multi-tab, multi-view, step-flow, and
+  preview modals using a Flex internal-scroll skeleton (`overflow: hidden`
+  shell, `flex-shrink: 0` header/tabs/footer, `flex: 1; min-height: 0;
+  overflow-y: auto; scrollbar-gutter: stable` body) and reset `scrollTop = 0`
+  on tab/view switch
 
 ### Don't
 
@@ -495,6 +520,9 @@ matters.
   introductory blocks at the top of any module or tool page
 - Don't waste above-the-fold height with oversized top padding/margin above the
   core workspace
+- Don't rely solely on `max-height` on multi-tab/multi-view modals, allow
+  scrollbar appearance to shift content horizontally, or nest double scrollbars
+  inside modals
 - Don't round button corners — 0px radius is the Carbon identity
 - Don't use shadows on cards or tiles — flatness is the point
 - Don't introduce additional accent colors — IBM's system is monochromatic +
@@ -596,4 +624,8 @@ matters.
 7. Use `--cds-` prefix for token naming to stay Carbon-compatible
 8. Keep interactive controls within a disciplined `40px–48px` height and never
    add oversized visual page titles or hero headers above tool workspaces
+9. Multi-tab, multi-view, step-flow, and preview modals must lock explicit
+   viewport width/height with a single internal Flex scroll body,
+   `scrollbar-gutter: stable`, `min-width: 0`/`max-width: 100%` guards, and
+   `scrollTop = 0` reset on view switch
 designkit·an open registry for DESIGN.md kits
