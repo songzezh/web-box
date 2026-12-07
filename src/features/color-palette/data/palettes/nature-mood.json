@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema.json",
+  "palettes": [
+    {
+      "id": "forest-morning-mist",
+      "name": {
+        "zh": "森林晨雾",
+        "en": "Forest Morning Mist"
+      },
+      "category": "nature-mood",
+      "tags": ["森林", "自然", "护眼", "有机", "forest", "organic"],
+      "description": {
+        "zh": "冷杉与苔原深绿融于山岚晨雾，搭配树皮暖褐，自然静谧。",
+        "en": "Deep pine and mossy greens dissolving into cool morning mist with warm bark accents."
+      },
+      "colors": [
+        { "hex": "#1F3A32", "name": { "zh": "冷杉绿", "en": "Fir Green" } },
+        { "hex": "#4A6B5D", "name": { "zh": "苔原绿", "en": "Moss Green" } },
+        { "hex": "#8CA89C", "name": { "zh": "晨雾绿", "en": "Misty Sage" } },
+        { "hex": "#CBD6D1", "name": { "zh": "山岚灰", "en": "Valley Fog" } },
+        { "hex": "#5C493E", "name": { "zh": "树皮褐", "en": "Bark Brown" } }
+      ]
+    },
+    {
+      "id": "sunset-afterglow",
+      "name": {
+        "zh": "日落余晖",
+        "en": "Sunset Afterglow"
+      },
+      "category": "nature-mood",
+      "tags": ["日落", "暖色", "渐变", "氛围", "sunset", "warm"],
+      "description": {
+        "zh": "从晚霞深紫过渡到落日橙与熔金黄，充满温度与视觉感染力。",
+        "en": "A glowing dusk gradient sweeping from twilight plum through coral orange to molten gold."
+      },
+      "colors": [
+        { "hex": "#4A306D", "name": { "zh": "晚霞紫", "en": "Twilight Plum" } },
+        { "hex": "#A33B6B", "name": { "zh": "暮色玫", "en": "Dusk Rose" } },
+        { "hex": "#E86A42", "name": { "zh": "落日橙", "en": "Sunset Coral" } },
+        { "hex": "#F6B042", "name": { "zh": "熔金黄", "en": "Molten Gold" } },
+        { "hex": "#FCD5CE", "name": { "zh": "霞光粉", "en": "Horizon Blush" } }
+      ]
+    },
+    {
+      "id": "aurora-night-sky",
+      "name": {
+        "zh": "极光夜空",
+        "en": "Aurora Night Sky"
+      },
+      "category": "nature-mood",
+      "tags": ["极光", "星空", "冷色", "梦幻", "aurora", "night"],
+      "description": {
+        "zh": "极夜深蓝天幕中跃动的极光青绿与星云紫，神秘冷冽而富层次。",
+        "en": "Luminous polar greens and glacial cyan ribbons dancing across an arctic night sky."
+      },
+      "colors": [
+        { "hex": "#0D1B2A", "name": { "zh": "极夜黑", "en": "Polar Night" } },
+        { "hex": "#1B3A57", "name": { "zh": "深空靛", "en": "Arctic Indigo" } },
+        { "hex": "#2EC4B6", "name": { "zh": "极光绿", "en": "Aurora Teal" } },
+        { "hex": "#72EFDD", "name": { "zh": "冰晶青", "en": "Glacial Mint" } },
+        { "hex": "#7400B8", "name": { "zh": "星云紫", "en": "Nebula Violet" } }
+      ]
+    },
+    {
+      "id": "desert-warm-sun",
+      "name": {
+        "zh": "沙漠暖阳",
+        "en": "Desert Warm Sun"
+      },
+      "category": "nature-mood",
+      "tags": ["沙漠", "大地色", "赤陶", "温暖", "desert", "terracotta"],
+      "description": {
+        "zh": "赤陶红、沙丘橙与暖沙金构成大地色系，以一抹仙人掌绿平衡燥热。",
+        "en": "Sun-baked terracotta and dune ochre cooled by a grounded cactus green accent."
+      },
+      "colors": [
+        { "hex": "#B85038", "name": { "zh": "赤陶红", "en": "Terracotta" } },
+        { "hex": "#D9824B", "name": { "zh": "沙丘橙", "en": "Dune Ochre" } },
+        { "hex": "#E8BC7D", "name": { "zh": "暖沙金", "en": "Warm Sand" } },
+        { "hex": "#F3E1C7", "name": { "zh": "戈壁米", "en": "Desert Cream" } },
+        { "hex": "#4B644A", "name": { "zh": "仙人掌绿", "en": "Cactus Green" } }
+      ]
+    },
+    {
+      "id": "coastal-breeze",
+      "name": {
+        "zh": "海岸微风",
+        "en": "Coastal Breeze"
+      },
+      "category": "nature-mood",
+      "tags": ["海洋", "清爽", "夏日", "度假", "coastal", "ocean"],
+      "description": {
+        "zh": "深海青与浪涛蓝交融暖阳杏色，清爽明朗且具活力。",
+        "en": "Refreshing ocean teal and surf blue warmed by sunlit coral and sea-salt white."
+      },
+      "colors": [
+        { "hex": "#1D5B79", "name": { "zh": "深海青", "en": "Deep Ocean" } },
+        { "hex": "#468B97", "name": { "zh": "浪涛蓝", "en": "Surf Teal" } },
+        { "hex": "#F3AA60", "name": { "zh": "贝壳金", "en": "Shell Amber" } },
+        { "hex": "#EF6262", "name": { "zh": "暖阳红", "en": "Sunlit Coral" } },
+        { "hex": "#F7F9F9", "name": { "zh": "海盐白", "en": "Sea Salt" } }
+      ]
+    }
+  ]
+}

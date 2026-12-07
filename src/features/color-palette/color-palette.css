@@ -860,3 +860,385 @@
     align-items: stretch;
   }
 }
+
+/* Workspace view switcher */
+.cp-view-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cp-view-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  background: var(--color-background-subtle);
+  border-radius: var(--radius-card);
+}
+
+.cp-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cp-view-tab:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.cp-view-tab.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+}
+
+.cp-local-notice {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.cp-active-preset-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Classic Color Palettes Gallery */
+.cp-classics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cp-classics-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--color-background-subtle);
+  border-radius: var(--radius-card);
+}
+
+.cp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 520px;
+}
+
+.cp-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+}
+
+.cp-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.cp-search-clear {
+  position: absolute;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.cp-search-clear:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.cp-classics-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cp-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cp-category-pills .cp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp-pill-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.cp-pill-btn.is-active .cp-pill-count,
+.cp-view-tab.is-active .cp-pill-count {
+  background: color-mix(in srgb, var(--color-accent-foreground) 16%, transparent);
+  color: var(--color-accent-foreground);
+}
+
+.cp-classics-total {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.cp-classics-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 48px 24px;
+  background: var(--color-background-subtle);
+  border-radius: var(--radius-card);
+}
+
+.cp-classics-empty h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.cp-classics-empty p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.cp-classics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 1360px) {
+  .cp-classics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1055px) {
+  .cp-classics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 671px) {
+  .cp-classics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cp-classic-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.cp-classic-strip {
+  display: flex;
+  height: 112px;
+  width: 100%;
+}
+
+.cp-classic-swatch {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: flex-grow 0.2s ease;
+}
+
+.cp-classic-swatch:hover,
+.cp-classic-swatch:focus-visible {
+  flex-grow: 2.35;
+}
+
+.cp-classic-swatch-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgb(128 128 128 / 0.18);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  max-width: 100%;
+}
+
+.cp-classic-swatch:hover .cp-classic-swatch-info,
+.cp-classic-swatch:focus-visible .cp-classic-swatch-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cp-classic-swatch-name {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cp-classic-swatch-hex {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cp-classic-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  flex: 1;
+}
+
+.cp-classic-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cp-classic-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.cp-classic-category-tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.cp-classic-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.cp-classic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.cp-classic-tag {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.cp-classic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.cp-btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.cp-export-dialog .cp-section.cp-card {
+  padding: 0;
+  background: transparent;
+}
+
+.cp-classic-source {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+}
+
+/* Loading skeleton for async JSON palette catalog */
+.cp-classic-skeleton {
+  pointer-events: none;
+}
+
+.cp-skeleton-strip {
+  height: 112px;
+  background: var(--color-surface-muted);
+}
+
+.cp-skeleton-line {
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+}
+
+.cp-skeleton-title {
+  height: 18px;
+  width: 58%;
+}
+
+.cp-skeleton-desc {
+  height: 36px;
+  width: 100%;
+}
+
+.cp-skeleton-actions {
+  height: 32px;
+  width: 72%;
+  margin-top: 6px;
+}

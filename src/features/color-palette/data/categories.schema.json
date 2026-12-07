@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://web-box.local/schemas/color-palette-categories.schema.json",
+  "title": "Color Palette Categories",
+  "description": "Schema for classic color palette category metadata in categories.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["categories"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this JSON Schema file."
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "order"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Unique kebab-case category identifier."
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText",
+          "description": "Bilingual category display name."
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText",
+          "description": "Short bilingual category overview."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Display sort order (ascending)."
+        }
+      }
+    }
+  }
+}

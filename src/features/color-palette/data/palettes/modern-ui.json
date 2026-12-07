@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema.json",
+  "palettes": [
+    {
+      "id": "nordic-minimal",
+      "name": {
+        "zh": "北欧极简",
+        "en": "Nordic Minimal"
+      },
+      "category": "modern-ui",
+      "tags": ["极简", "SaaS", "北欧", "干净", "nordic", "clean"],
+      "description": {
+        "zh": "冷净中性灰白搭配峡湾蓝与深杉墨，适合现代效率工具与企业级界面。",
+        "en": "Crisp Scandinavian neutrals paired with fjord blue for calm, focused interfaces."
+      },
+      "colors": [
+        { "hex": "#2E5266", "name": { "zh": "峡湾蓝", "en": "Fjord Blue" } },
+        { "hex": "#1E293B", "name": { "zh": "深杉墨", "en": "Slate Ink" } },
+        { "hex": "#64748B", "name": { "zh": "冷岩灰", "en": "Cool Stone" } },
+        { "hex": "#E2E8F0", "name": { "zh": "云石灰", "en": "Cloud Gray" } },
+        { "hex": "#F7F8FA", "name": { "zh": "冰川白", "en": "Glacier White" } }
+      ]
+    },
+    {
+      "id": "retro-cyberpunk",
+      "name": {
+        "zh": "复古赛博",
+        "en": "Retro Cyberpunk"
+      },
+      "category": "modern-ui",
+      "tags": ["赛博朋克", "霓虹", "暗黑", "电竞", "cyberpunk", "neon"],
+      "description": {
+        "zh": "深空暗底与霓虹洋红、赛博青强烈发光对比，凸显未来科技感。",
+        "en": "High-voltage neon magenta and cyan highlights set over a deep synthwave night base."
+      },
+      "colors": [
+        { "hex": "#FF2A85", "name": { "zh": "霓虹粉", "en": "Neon Magenta" } },
+        { "hex": "#00E5FF", "name": { "zh": "赛博青", "en": "Cyber Cyan" } },
+        { "hex": "#7B2CBF", "name": { "zh": "电光紫", "en": "Synth Violet" } },
+        { "hex": "#121026", "name": { "zh": "深空蓝", "en": "Deep Space" } },
+        { "hex": "#FFE66D", "name": { "zh": "微光黄", "en": "Laser Yellow" } }
+      ]
+    },
+    {
+      "id": "deep-sea-tech",
+      "name": {
+        "zh": "深海科技",
+        "en": "Deep Sea Tech"
+      },
+      "category": "modern-ui",
+      "tags": ["科技", "数据可视化", "深蓝", "专业", "tech", "dashboard"],
+      "description": {
+        "zh": "沉稳的深潜蓝阶梯配以信号青高亮，适合仪表盘、云平台与技术文档。",
+        "en": "Layered ocean navy surfaces paired with crisp signal teal for technical dashboards."
+      },
+      "colors": [
+        { "hex": "#0B132B", "name": { "zh": "深潜蓝", "en": "Abyss Navy" } },
+        { "hex": "#1C2541", "name": { "zh": "海军蓝", "en": "Midnight Steel" } },
+        { "hex": "#3A506B", "name": { "zh": "量子蓝", "en": "Quantum Slate" } },
+        { "hex": "#5BC0BE", "name": { "zh": "信号青", "en": "Signal Teal" } },
+        { "hex": "#EBF5F5", "name": { "zh": "极光白", "en": "Ice White" } }
+      ]
+    },
+    {
+      "id": "soft-macaron",
+      "name": {
+        "zh": "柔和马卡龙",
+        "en": "Soft Macaron"
+      },
+      "category": "modern-ui",
+      "tags": ["马卡龙", "甜美", "粉彩", "轻量", "macaron", "pastel"],
+      "description": {
+        "zh": "轻盈明快的低压力糖果粉彩色板，适合生活应用、社交卡片与插画配图。",
+        "en": "Airy, approachable candy pastels tailored for lifestyle products and friendly illustrations."
+      },
+      "colors": [
+        { "hex": "#F9BEC7", "name": { "zh": "草莓奶", "en": "Strawberry Milk" } },
+        { "hex": "#FDE4CF", "name": { "zh": "香草黄", "en": "Vanilla Cream" } },
+        { "hex": "#B9FBC0", "name": { "zh": "薄荷糖", "en": "Mint Sorbet" } },
+        { "hex": "#A3C4F3", "name": { "zh": "天蓝霜", "en": "Sky Frost" } },
+        { "hex": "#CFBAF0", "name": { "zh": "薰衣草", "en": "Soft Lavender" } }
+      ]
+    },
+    {
+      "id": "swiss-editorial",
+      "name": {
+        "zh": "瑞士网格刊物",
+        "en": "Swiss Editorial"
+      },
+      "category": "modern-ui",
+      "tags": ["瑞士风格", "排版", "杂志", "黑白红", "editorial", "swiss"],
+      "description": {
+        "zh": "极致黑白灰排版层次配单一瑞士红强调，清晰锐利、可读性出众。",
+        "en": "High-contrast typographic monochrome punctuated by a single decisive Swiss red accent."
+      },
+      "source": "瑞士国际主义平面风格",
+      "colors": [
+        { "hex": "#E11D48", "name": { "zh": "瑞士红", "en": "Swiss Red" } },
+        { "hex": "#18181B", "name": { "zh": "铅字黑", "en": "Typeface Ink" } },
+        { "hex": "#52525B", "name": { "zh": "石墨灰", "en": "Graphite" } },
+        { "hex": "#F4F3F0", "name": { "zh": "暖纸灰", "en": "Editorial Paper" } },
+        { "hex": "#FFFFFF", "name": { "zh": "纯白", "en": "Pure White" } }
+      ]
+    }
+  ]
+}

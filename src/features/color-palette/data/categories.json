@@ -1,0 +1,65 @@
+{
+  "$schema": "./categories.schema.json",
+  "categories": [
+    {
+      "id": "chinese-traditional",
+      "name": {
+        "zh": "中国传统色",
+        "en": "Chinese Traditional"
+      },
+      "description": {
+        "zh": "源自故宫建筑、青绿山水、敦煌壁画与宋瓷器物的东方传统色系。",
+        "en": "Traditional Chinese palettes drawn from architecture, ink-wash landscapes, murals, and ceramics."
+      },
+      "order": 1
+    },
+    {
+      "id": "art-masters",
+      "name": {
+        "zh": "艺术大师与流派",
+        "en": "Art & Movements"
+      },
+      "description": {
+        "zh": "致敬莫兰迪、包豪斯、孟菲斯、梵高与莫奈等经典绘画与现代设计流派。",
+        "en": "Palettes inspired by Morandi, Bauhaus, Memphis, Van Gogh, and Monet."
+      },
+      "order": 2
+    },
+    {
+      "id": "japanese-style",
+      "name": {
+        "zh": "日式和风 / 浮世绘",
+        "en": "Japanese & Ukiyo-e"
+      },
+      "description": {
+        "zh": "融合京都秋枫、抹茶茶道、浮世绘版画与江户蓝染的和风美学。",
+        "en": "Japanese seasonal, tea-house, woodblock print, and indigo dyeing aesthetics."
+      },
+      "order": 3
+    },
+    {
+      "id": "modern-ui",
+      "name": {
+        "zh": "现代 UI 与极简",
+        "en": "Modern UI & Minimal"
+      },
+      "description": {
+        "zh": "适用于数字产品、仪表盘、编辑排版与潮流界面的现代实用色板。",
+        "en": "Contemporary digital palettes tailored for SaaS interfaces, dashboards, and editorial systems."
+      },
+      "order": 4
+    },
+    {
+      "id": "nature-mood",
+      "name": {
+        "zh": "自然与氛围",
+        "en": "Nature & Atmosphere"
+      },
+      "description": {
+        "zh": "捕捉森林晨雾、日落余晖、极光夜空、沙漠暖阳与海岸微风的自然光色。",
+        "en": "Organic palettes capturing forest mist, dusk skies, polar auroras, deserts, and coastlines."
+      },
+      "order": 5
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema.json",
+  "palettes": [
+    {
+      "id": "kyoto-autumn-maple",
+      "name": {
+        "zh": "京都秋枫",
+        "en": "Kyoto Autumn Maple"
+      },
+      "category": "japanese-style",
+      "tags": ["和风", "京都", "红叶", "暖秋", "kyoto", "autumn"],
+      "description": {
+        "zh": "红枫与银杏落映于苔藓庭院和纸窗前，温暖醇厚的日式秋日氛围。",
+        "en": "Crimson maple leaves and ginkgo gold set against temple moss and warm washi paper."
+      },
+      "source": "京都古寺秋景传统配色",
+      "colors": [
+        { "hex": "#B83B2A", "name": { "zh": "枫叶红", "en": "Maple Red" } },
+        { "hex": "#D46A43", "name": { "zh": "茜色", "en": "Madder Orange" } },
+        { "hex": "#E6B450", "name": { "zh": "银杏黄", "en": "Ginkgo Gold" } },
+        { "hex": "#4E6245", "name": { "zh": "苔藓绿", "en": "Temple Moss" } },
+        { "hex": "#F2E9DC", "name": { "zh": "和纸米", "en": "Washi Cream" } }
+      ]
+    },
+    {
+      "id": "arashiyama-matcha",
+      "name": {
+        "zh": "抹茶岚山",
+        "en": "Arashiyama Matcha"
+      },
+      "category": "japanese-style",
+      "tags": ["抹茶", "竹林", "禅意", "茶室", "matcha", "zen"],
+      "description": {
+        "zh": "层次丰富的抹茶与若竹绿意，搭配竹炭深灰与白练，清净治愈。",
+        "en": "Layered ceremonial matcha and young bamboo greens grounded by charcoal and raw silk."
+      },
+      "source": "日式茶室与岚山竹林",
+      "colors": [
+        { "hex": "#3A5438", "name": { "zh": "浓茶", "en": "Deep Matcha" } },
+        { "hex": "#76935E", "name": { "zh": "抹茶", "en": "Matcha Green" } },
+        { "hex": "#A5BD8A", "name": { "zh": "若竹", "en": "Young Bamboo" } },
+        { "hex": "#2D312C", "name": { "zh": "竹炭", "en": "Bamboo Charcoal" } },
+        { "hex": "#F1EFE7", "name": { "zh": "白练", "en": "Bleached Silk" } }
+      ]
+    },
+    {
+      "id": "great-wave-kanagawa",
+      "name": {
+        "zh": "神奈川冲浪",
+        "en": "The Great Wave"
+      },
+      "category": "japanese-style",
+      "tags": ["浮世绘", "葛饰北斋", "普鲁士蓝", "海浪", "ukiyo-e", "wave"],
+      "description": {
+        "zh": "浮世绘经典普鲁士蓝海浪与泛黄版画纸底形成鲜明的视觉张力。",
+        "en": "Hokusai's iconic Prussian blue swells paired with seafoam white and aged woodblock paper."
+      },
+      "source": "葛饰北斋《神奈川冲浪里》",
+      "colors": [
+        { "hex": "#1A365D", "name": { "zh": "普鲁士蓝", "en": "Prussian Blue" } },
+        { "hex": "#3B6D8C", "name": { "zh": "浪花青", "en": "Wave Cerulean" } },
+        { "hex": "#EEF3F6", "name": { "zh": "海沫白", "en": "Seafoam White" } },
+        { "hex": "#DFC8A2", "name": { "zh": "浮世米", "en": "Woodblock Sand" } },
+        { "hex": "#4A5568", "name": { "zh": "远山黛", "en": "Mount Fuji Slate" } }
+      ]
+    },
+    {
+      "id": "sakura-washi",
+      "name": {
+        "zh": "樱吹雪和纸",
+        "en": "Sakura Washi"
+      },
+      "category": "japanese-style",
+      "tags": ["樱花", "春日", "柔粉", "清新", "sakura", "spring"],
+      "description": {
+        "zh": "淡樱与薄红轻洒在温润和纸底色上，柔和浪漫且不失东方留白。",
+        "en": "Delicate cherry blossom pinks softened with dusty plum and pale willow tea green."
+      },
+      "source": "日本传统春色袭色目",
+      "colors": [
+        { "hex": "#F4C2C2", "name": { "zh": "樱色", "en": "Sakura Pink" } },
+        { "hex": "#E38D9B", "name": { "zh": "薄红", "en": "Light Crimson" } },
+        { "hex": "#9C7A82", "name": { "zh": "梅鼠", "en": "Plum Gray" } },
+        { "hex": "#8E9B7B", "name": { "zh": "柳茶", "en": "Willow Tea" } },
+        { "hex": "#FAF6F2", "name": { "zh": "胡粉白", "en": "Shell White" } }
+      ]
+    },
+    {
+      "id": "edo-indigo",
+      "name": {
+        "zh": "江户蓝染",
+        "en": "Edo Indigo"
+      },
+      "category": "japanese-style",
+      "tags": ["蓝染", "绀青", "匠艺", "复古", "indigo", "aizome"],
+      "description": {
+        "zh": "传统植物蓝染由浅葱至胜色的深浅韵律，以一抹金茶提亮层次。",
+        "en": "Traditional Japanese aizome indigo gradients lifted by a crisp golden-tea accent."
+      },
+      "source": "江户时代蓝染工艺色阶",
+      "colors": [
+        { "hex": "#182436", "name": { "zh": "胜色", "en": "Kachi Indigo" } },
+        { "hex": "#24426B", "name": { "zh": "绀青", "en": "Konjo Navy" } },
+        { "hex": "#4B839B", "name": { "zh": "浅葱", "en": "Asagi Teal" } },
+        { "hex": "#CFD6DC", "name": { "zh": "白鼠", "en": "Silver Mouse" } },
+        { "hex": "#C98A3A", "name": { "zh": "金茶", "en": "Golden Tea" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema.json",
+  "palettes": [
+    {
+      "id": "forbidden-city-crimson",
+      "name": {
+        "zh": "故宫红墙",
+        "en": "Forbidden City Crimson"
+      },
+      "category": "chinese-traditional",
+      "tags": ["国风", "故宫", "宫廷", "红金", "imperial", "chinese"],
+      "description": {
+        "zh": "朱红宫墙与琉璃金瓦相映，衬以汉白玉与松柏黛蓝的庄重雅致。",
+        "en": "Imperial vermilion walls and glazed tile gold balanced with marble white and pine indigo."
+      },
+      "source": "北京故宫建筑色彩",
+      "colors": [
+        { "hex": "#B22C24", "name": { "zh": "朱砂", "en": "Cinnabar" } },
+        { "hex": "#E0A33A", "name": { "zh": "琉璃黄", "en": "Glazed Gold" } },
+        { "hex": "#F2EFE9", "name": { "zh": "汉白玉", "en": "Marble White" } },
+        { "hex": "#25374B", "name": { "zh": "黛蓝", "en": "Deep Indigo" } },
+        { "hex": "#2E5B46", "name": { "zh": "松柏绿", "en": "Pine Green" } }
+      ]
+    },
+    {
+      "id": "thousand-li-rivers",
+      "name": {
+        "zh": "千里江山",
+        "en": "A Thousand Li of Rivers"
+      },
+      "category": "chinese-traditional",
+      "tags": ["青绿山水", "王希孟", "国画", "山水", "landscape", "mineral"],
+      "description": {
+        "zh": "取自北宋青绿山水画卷，石青石绿层叠过渡，赭石泥金点染山峦。",
+        "en": "Inspired by Northern Song blue-green landscape painting with azurite, malachite, and ochre."
+      },
+      "source": "北宋·王希孟《千里江山图》",
+      "colors": [
+        { "hex": "#2B5B6C", "name": { "zh": "石青", "en": "Azurite" } },
+        { "hex": "#4F8A6D", "name": { "zh": "石绿", "en": "Malachite" } },
+        { "hex": "#9E5B3A", "name": { "zh": "赭石", "en": "Ochre" } },
+        { "hex": "#D4A95B", "name": { "zh": "泥金", "en": "Gilded Sand" } },
+        { "hex": "#EDE6D6", "name": { "zh": "绢素", "en": "Raw Silk" } }
+      ]
+    },
+    {
+      "id": "blue-white-porcelain",
+      "name": {
+        "zh": "青花瓷韵",
+        "en": "Blue & White Porcelain"
+      },
+      "category": "chinese-traditional",
+      "tags": ["青花", "瓷器", "典雅", "蓝白", "porcelain", "ceramic"],
+      "description": {
+        "zh": "苏麻离青与钴蓝在莹润月白釉面上晕染出清雅克制的东方气韵。",
+        "en": "Cobalt blue glazes diffusing across crisp moon-white porcelain surfaces."
+      },
+      "source": "元明景德镇青花瓷",
+      "colors": [
+        { "hex": "#1B3B6F", "name": { "zh": "苏麻离青", "en": "Sumali Blue" } },
+        { "hex": "#315C9C", "name": { "zh": "钴蓝", "en": "Cobalt" } },
+        { "hex": "#7DA2C8", "name": { "zh": "天青", "en": "Sky Celadon" } },
+        { "hex": "#C9D8E6", "name": { "zh": "影青", "en": "Mist Porcelain" } },
+        { "hex": "#F4F7FA", "name": { "zh": "月白", "en": "Moon White" } }
+      ]
+    },
+    {
+      "id": "dunhuang-feitian",
+      "name": {
+        "zh": "敦煌飞天",
+        "en": "Dunhuang Flying Apsaras"
+      },
+      "category": "chinese-traditional",
+      "tags": ["敦煌", "壁画", "丝路", "复古", "mural", "silk-road"],
+      "description": {
+        "zh": "莫高窟矿物颜料历经岁月沉淀，土红、雄黄与石绿交织华美厚重。",
+        "en": "Weathered Mogao mineral pigments uniting terracotta red, realgar amber, and lapis blue."
+      },
+      "source": "敦煌莫高窟壁画",
+      "colors": [
+        { "hex": "#B5493A", "name": { "zh": "土红", "en": "Earth Red" } },
+        { "hex": "#E09843", "name": { "zh": "雄黄", "en": "Realgar Gold" } },
+        { "hex": "#4D7C6B", "name": { "zh": "石绿", "en": "Mineral Green" } },
+        { "hex": "#2A4D77", "name": { "zh": "青金", "en": "Lapis Blue" } },
+        { "hex": "#F3E7D3", "name": { "zh": "胡粉", "en": "Chalk Cream" } }
+      ]
+    },
+    {
+      "id": "song-celadon",
+      "name": {
+        "zh": "宋瓷天青",
+        "en": "Song Dynasty Celadon"
+      },
+      "category": "chinese-traditional",
+      "tags": ["汝窑", "宋瓷", "低饱和", "雅致", "celadon", "minimal"],
+      "description": {
+        "zh": "雨过天青云破处，温润内敛的青釉灰调适合克制高级的视觉设计。",
+        "en": "Quiet celadon glazes with soft gray-green undertones inspired by Ru ware."
+      },
+      "source": "北宋汝窑天青釉瓷器",
+      "colors": [
+        { "hex": "#678A7C", "name": { "zh": "梅子青", "en": "Plum Celadon" } },
+        { "hex": "#9AB7B0", "name": { "zh": "天青", "en": "Azure Celadon" } },
+        { "hex": "#B8CEC6", "name": { "zh": "粉青", "en": "Powder Celadon" } },
+        { "hex": "#4F5D51", "name": { "zh": "蟹壳青", "en": "Crab-Shell Gray" } },
+        { "hex": "#E7DFCE", "name": { "zh": "米黄", "en": "Warm Rice" } }
+      ]
+    }
+  ]
+}

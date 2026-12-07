@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema.json",
+  "palettes": [
+    {
+      "id": "morandi-muted",
+      "name": {
+        "zh": "莫兰迪高级灰",
+        "en": "Morandi Muted Tones"
+      },
+      "category": "art-masters",
+      "tags": ["莫兰迪", "低饱和", "高级灰", "静物", "muted", "soft"],
+      "description": {
+        "zh": "在色相中融入柔和灰调，舒缓克制、百搭且富有油画静物般的质感。",
+        "en": "Desaturated painterly neutrals inspired by Giorgio Morandi's tranquil still lifes."
+      },
+      "source": "乔治·莫兰迪静物画系列",
+      "colors": [
+        { "hex": "#C7B1A8", "name": { "zh": "灰粉", "en": "Dusty Rose" } },
+        { "hex": "#91A1AD", "name": { "zh": "烟蓝", "en": "Smoky Blue" } },
+        { "hex": "#A68E86", "name": { "zh": "豆沙灰", "en": "Muted Mauve" } },
+        { "hex": "#D7CFC4", "name": { "zh": "燕麦灰", "en": "Oat Gray" } },
+        { "hex": "#6F655E", "name": { "zh": "暖褐灰", "en": "Warm Umber" } }
+      ]
+    },
+    {
+      "id": "bauhaus-primary",
+      "name": {
+        "zh": "包豪斯经典",
+        "en": "Bauhaus Classic"
+      },
+      "category": "art-masters",
+      "tags": ["包豪斯", "现代主义", "三原色", "几何", "bauhaus", "geometric"],
+      "description": {
+        "zh": "红黄蓝三原色与图纸白、工业黑的理性构成，极具现代主义张力。",
+        "en": "Rationalist primary red, yellow, and blue anchored by drafting paper white and ink black."
+      },
+      "source": "包豪斯设计学院三原色构成",
+      "colors": [
+        { "hex": "#D62828", "name": { "zh": "构成红", "en": "Bauhaus Red" } },
+        { "hex": "#F2B705", "name": { "zh": "几何黄", "en": "Cadmium Yellow" } },
+        { "hex": "#1D4E89", "name": { "zh": "结构蓝", "en": "Structural Blue" } },
+        { "hex": "#F4F1EA", "name": { "zh": "图纸白", "en": "Draft White" } },
+        { "hex": "#1C1C1C", "name": { "zh": "工业黑", "en": "Carbon Black" } }
+      ]
+    },
+    {
+      "id": "memphis-pop",
+      "name": {
+        "zh": "孟菲斯撞色",
+        "en": "Memphis Pop"
+      },
+      "category": "art-masters",
+      "tags": ["孟菲斯", "撞色", "波普", "活力", "memphis", "playful"],
+      "description": {
+        "zh": "高饱和明快几何撞色组合，适用于创意活动页、潮流品牌与插画。",
+        "en": "Bold high-contrast postmodern accents full of playful 1980s graphic energy."
+      },
+      "source": "1980s 孟菲斯设计流派",
+      "colors": [
+        { "hex": "#FF5E99", "name": { "zh": "电光粉", "en": "Electric Pink" } },
+        { "hex": "#FFE14D", "name": { "zh": "柠檬黄", "en": "Lemon Pop" } },
+        { "hex": "#3CD6C2", "name": { "zh": "薄荷青", "en": "Mint Cyan" } },
+        { "hex": "#6B5BFF", "name": { "zh": "电光紫", "en": "Vivid Violet" } },
+        { "hex": "#1E1E24", "name": { "zh": "炭墨", "en": "Graphite" } }
+      ]
+    },
+    {
+      "id": "van-gogh-starry-night",
+      "name": {
+        "zh": "梵高《星月夜》",
+        "en": "Van Gogh Starry Night"
+      },
+      "category": "art-masters",
+      "tags": ["梵高", "油画", "夜空", "蓝黄", "van-gogh", "impressionism"],
+      "description": {
+        "zh": "深邃旋转夜空蓝与炙热星芒金黄强烈对比，传递浪漫而炽热的情感。",
+        "en": "Swirling midnight cobalt blues electrified by luminous starlight yellow and amber."
+      },
+      "source": "文森特·梵高《星月夜》(1889)",
+      "colors": [
+        { "hex": "#1B2A4A", "name": { "zh": "夜空蓝", "en": "Midnight Blue" } },
+        { "hex": "#2F5D9F", "name": { "zh": "旋涡钴", "en": "Swirl Cobalt" } },
+        { "hex": "#F4D35E", "name": { "zh": "星芒黄", "en": "Starlight Yellow" } },
+        { "hex": "#EE964B", "name": { "zh": "月晕金", "en": "Lunar Amber" } },
+        { "hex": "#1C3128", "name": { "zh": "柏树影", "en": "Cypress Shadow" } }
+      ]
+    },
+    {
+      "id": "monet-water-lilies",
+      "name": {
+        "zh": "莫奈《睡莲》",
+        "en": "Monet Water Lilies"
+      },
+      "category": "art-masters",
+      "tags": ["莫奈", "印象派", "柔和", "水彩", "monet", "pastel"],
+      "description": {
+        "zh": "印象派光影下的池水蓝绿、柔粉莲瓣与淡紫倒影，轻盈梦幻。",
+        "en": "Impressionist pond reflections blending water blue, lily pink, lavender, and sage."
+      },
+      "source": "克劳德·莫奈《睡莲》系列",
+      "colors": [
+        { "hex": "#5C8EA8", "name": { "zh": "池水蓝", "en": "Pond Blue" } },
+        { "hex": "#6D6A8F", "name": { "zh": "莲影紫", "en": "Reflection Violet" } },
+        { "hex": "#E6A9B3", "name": { "zh": "睡莲粉", "en": "Water Lily Pink" } },
+        { "hex": "#7EA172", "name": { "zh": "浮萍绿", "en": "Lily Pad Green" } },
+        { "hex": "#DCE6E2", "name": { "zh": "晨光雾", "en": "Morning Mist" } }
+      ]
+    }
+  ]
+}

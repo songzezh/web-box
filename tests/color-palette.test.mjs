@@ -7,10 +7,15 @@
  */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
 import { act, createElement } from "react";
 import { MemoryRouter } from "react-router-dom";
+import {
+  buildPaletteCatalog,
+  filterClassicPalettes,
+} from "../src/features/color-palette/paletteCatalog.ts";
 import {
   HARMONY_RULES,
   applyHarmonyWithLocks,
@@ -122,6 +127,125 @@ test("exporters produce valid CSS, Tailwind, SCSS, and JSON outputs", () => {
   assert.equal(parsed.name, "Ocean Breeze");
   assert.equal(parsed.colors.length, 3);
   assert.equal(parsed.colors[1].hex, "#3B82F6");
+});
+
+test("JSON palette files and schemas validate cleanly with 5 categories, 25 palettes, and resilient runtime checks", () => {
+  const dataDir = new URL("../src/features/color-palette/data/", import.meta.url);
+  const palettesDir = new URL("./palettes/", dataDir);
+
+  const schema = JSON.parse(readFileSync(new URL("./schema.json", dataDir), "utf8"));
+  const categoriesSchema = JSON.parse(
+    readFileSync(new URL("./categories.schema.json", dataDir), "utf8"),
+  );
+  assert.equal(schema.type, "object");
+  assert.equal(categoriesSchema.type, "object");
+
+  const rawCategories = JSON.parse(
+    readFileSync(new URL("./categories.json", dataDir), "utf8"),
+  );
+  assert.equal(rawCategories.$schema, "./categories.schema.json");
+
+  const paletteFiles = readdirSync(palettesDir)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  assert.equal(paletteFiles.length, 5);
+
+  const rawCollections = paletteFiles.map((file) => {
+    const parsed = JSON.parse(readFileSync(new URL(file, palettesDir), "utf8"));
+    assert.equal(parsed.$schema, "../schema.json", `${file} missing $schema`);
+    return parsed;
+  });
+
+  const catalog = buildPaletteCatalog(rawCategories, rawCollections);
+  assert.deepEqual(catalog.warnings, []);
+  assert.equal(catalog.categories.length, 5);
+  assert.equal(catalog.palettes.length, 25);
+  assert.equal(new Set(catalog.palettes.map((p) => p.id)).size, 25);
+
+  for (const cat of catalog.categories) {
+    const items = filterClassicPalettes(catalog.palettes, cat.id, "");
+    assert.equal(items.length, 5, `category ${cat.id} should have 5 palettes`);
+  }
+
+  for (const palette of catalog.palettes) {
+    assert.ok(palette.name.zh.trim() && palette.name.en.trim());
+    assert.ok(palette.colors.length >= 3 && palette.colors.length <= 6);
+    for (const color of palette.colors) {
+      assert.match(color.hex, /^#[0-9A-F]{6}$/);
+      if (palette.category === "chinese-traditional") {
+        assert.ok(color.name?.zh.trim(), `${palette.id} missing traditional name`);
+      }
+    }
+  }
+
+  assert.equal(
+    filterClassicPalettes(catalog.palettes, "all", "朱砂")[0]?.id,
+    "forbidden-city-crimson",
+  );
+  assert.equal(
+    filterClassicPalettes(catalog.palettes, "all", "morandi")[0]?.id,
+    "morandi-muted",
+  );
+  assert.equal(
+    filterClassicPalettes(catalog.palettes, "japanese-style", "浮世绘")[0]?.id,
+    "great-wave-kanagawa",
+  );
+  assert.equal(
+    filterClassicPalettes(catalog.palettes, "all", "no-such-palette-xyz").length,
+    0,
+  );
+
+  // Runtime validation filters invalid HEX, unknown category, wrong swatch count, and duplicate IDs
+  const resilient = buildPaletteCatalog(
+    {
+      categories: [
+        { id: "demo", name: { zh: "示例", en: "Demo" }, description: { zh: "描述", en: "Desc" }, order: 1 },
+        { id: "demo", name: { zh: "重复", en: "Dup" }, description: { zh: "描述", en: "Desc" }, order: 2 },
+      ],
+    },
+    [
+      {
+        palettes: [
+          {
+            id: "valid-one",
+            name: { zh: "有效", en: "Valid" },
+            category: "demo",
+            tags: ["ok"],
+            description: { zh: "描述", en: "Desc" },
+            colors: [{ hex: "#f0a" }, { hex: "#112233" }, { hex: "#445566" }],
+          },
+          {
+            id: "valid-one",
+            name: { zh: "重复", en: "Dup" },
+            category: "demo",
+            tags: ["dup"],
+            description: { zh: "描述", en: "Desc" },
+            colors: [{ hex: "#000000" }, { hex: "#111111" }, { hex: "#222222" }],
+          },
+          {
+            id: "bad-hex",
+            name: { zh: "坏色", en: "Bad" },
+            category: "demo",
+            tags: ["bad"],
+            description: { zh: "描述", en: "Desc" },
+            colors: [{ hex: "#GGGGGG" }, { hex: "#111111" }, { hex: "#222222" }],
+          },
+          {
+            id: "unknown-cat",
+            name: { zh: "未知分类", en: "Unknown" },
+            category: "missing-cat",
+            tags: ["bad"],
+            description: { zh: "描述", en: "Desc" },
+            colors: [{ hex: "#000000" }, { hex: "#111111" }, { hex: "#222222" }],
+          },
+        ],
+      },
+    ],
+  );
+  assert.equal(resilient.categories.length, 1);
+  assert.equal(resilient.palettes.length, 1);
+  assert.equal(resilient.palettes[0].colors[0].hex, "#FF00AA");
+  assert.equal(resilient.warnings.length, 4);
 });
 
 let dom;
@@ -273,6 +397,82 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(copied[0], firstHexBefore);
 
     // Strictly verify zero localStorage persistence from the color palette tool
+    assert.equal(localStorage.length, 0);
+
+    // Switch to Classic Palettes tab and wait for async JSON repository to load
+    const classicsTab = host.querySelector(
+      '.cp-view-tabs [role="tab"][aria-selected="false"]',
+    );
+    await act(async () => classicsTab.click());
+    for (
+      let i = 0;
+      i < 100 && host.querySelectorAll(".cp-classic-card:not(.cp-classic-skeleton)").length === 0;
+      i++
+    ) {
+      await act(async () => new Promise((r) => setTimeout(r, 20)));
+    }
+    assert.equal(
+      host.querySelectorAll(".cp-classic-card:not(.cp-classic-skeleton)").length,
+      25,
+    );
+
+    // Filter by category (Chinese Traditional)
+    const chineseFilter = [...host.querySelectorAll(".cp-category-pills button")].find(
+      (btn) => btn.textContent.includes("Chinese Traditional"),
+    );
+    await act(async () => chineseFilter.click());
+    assert.equal(host.querySelectorAll(".cp-classic-card").length, 5);
+
+    // Click first swatch of Forbidden City Crimson to copy HEX
+    const firstClassicSwatch = host.querySelector(
+      '[data-classic-id="forbidden-city-crimson"] .cp-classic-swatch',
+    );
+    await act(async () => firstClassicSwatch.click());
+    assert.equal(copied.at(-1), "#B22C24");
+
+    // Copy CSS directly from classic card
+    const copyCssBtn = [
+      ...host.querySelectorAll(
+        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
+      ),
+    ].find((btn) => btn.textContent.includes("Copy CSS"));
+    await act(async () => copyCssBtn.click());
+    assert.ok(copied.at(-1).includes(":root {"));
+    assert.ok(copied.at(-1).includes("#B22C24"));
+
+    // Open and close quick export dialog
+    const quickExportBtn = [
+      ...host.querySelectorAll(
+        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
+      ),
+    ].find((btn) => btn.textContent.includes("Export"));
+    await act(async () => quickExportBtn.click());
+    assert.ok(host.querySelector("dialog.cp-export-dialog"));
+    const closeDialogBtn = host.querySelector(
+      'dialog.cp-export-dialog button[aria-label="Close dialog"]',
+    );
+    await act(async () => closeDialogBtn.click());
+    assert.equal(host.querySelector("dialog.cp-export-dialog"), null);
+
+    // Apply Forbidden City Crimson into main editor
+    const applyBtn = [
+      ...host.querySelectorAll(
+        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
+      ),
+    ].find((btn) => btn.textContent.includes("Apply to Editor"));
+    await act(async () => applyBtn.click());
+
+    // Switched back to generator tab with applied colors
+    assert.equal(host.querySelectorAll(".cp-swatch-card").length, 5);
+    assert.equal(
+      host.querySelector('[data-swatch-index="0"] .cp-swatch-hex-hero')
+        .textContent,
+      "#B22C24",
+    );
+    assert.equal(
+      host.querySelector(".cp-active-preset-badge").textContent,
+      "Forbidden City Crimson",
+    );
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

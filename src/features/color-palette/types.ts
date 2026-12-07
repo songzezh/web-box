@@ -1,7 +1,7 @@
 /**
  * @file Type definitions for the Color Palette tool under the Design category.
  *
- * 配色工具的类型定义：涵盖色彩模型、配色算法、色块状态、WCAG 对比度与导出格式；工具纯内存运行，不持久化数据。
+ * 配色工具的类型定义：涵盖色彩模型、配色算法、色块状态、WCAG 对比度、导出格式及基于 JSON Schema 的经典色卡契约；工具纯内存运行，不持久化数据。
  */
 
 export interface RgbColor {
@@ -31,6 +31,42 @@ export type ColorFormat = "hex" | "rgb" | "hsl";
 export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
 export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
+
+export type PaletteWorkspaceTab = "generator" | "classics";
+
+export interface LocalizedText {
+  zh: string;
+  en: string;
+}
+
+export interface ClassicPaletteCategoryMeta {
+  id: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  order: number;
+}
+
+export interface ClassicPaletteColor {
+  hex: string;
+  name?: LocalizedText;
+}
+
+export interface ClassicPalette {
+  id: string;
+  name: LocalizedText;
+  category: string;
+  tags: string[];
+  description: LocalizedText;
+  source?: string;
+  author?: string;
+  colors: ClassicPaletteColor[];
+}
+
+export interface PaletteCatalog {
+  categories: ClassicPaletteCategoryMeta[];
+  palettes: ClassicPalette[];
+  warnings: string[];
+}
 
 export interface PaletteSwatch {
   id: string;
