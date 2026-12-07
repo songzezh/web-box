@@ -14,7 +14,10 @@ import {
   createEmptyRequest,
   normalizeHttpMethod,
 } from "../utils/id";
-import { materializeRequest } from "../utils/requestExecutor";
+import {
+  generateCurlCommand,
+  type CurlGenerateOptions,
+} from "../exporters/curlGenerator";
 import { syncParamsFromUrl } from "../utils/urlParams";
 import type { VariableScope } from "../utils/variables";
 
@@ -407,7 +410,7 @@ export function parseCurlCommand(input: string): ApiRequest {
     }
   }
 
-  let requestName = "Imported cURL";
+  let requestName: string;
   try {
     const parsedUrl = new URL(finalUrl);
     requestName = `${method} ${parsedUrl.pathname === "/" ? parsedUrl.hostname : parsedUrl.pathname}`;
@@ -426,62 +429,21 @@ export function parseCurlCommand(input: string): ApiRequest {
   });
 }
 
-function shellEscapeSingle(value: string): string {
-  return `'${value.replace(/'/g, "'\\''")}'`;
-}
-
 /**
- * Convert an ApiRequest into a formatted cURL command with resolved variables
- * and optional sensitive header / secret variable masking.
+ * Convert an ApiRequest into a formatted cURL command.
+ * Delegates to the multi-dialect curlGenerator engine (defaults to Bash/POSIX).
  */
 export function serializeRequestToCurl(
   request: ApiRequest,
   scope: VariableScope,
-  options?: { maskSecrets?: boolean },
+  options?: Partial<CurlGenerateOptions>,
 ): string {
-  const maskSecrets = options?.maskSecrets ?? true;
-  const materialized = materializeRequest(request, scope, { maskSecrets });
-  const lines: string[] = [
-    `curl --location --request ${materialized.method} ${shellEscapeSingle(materialized.url || "https://example.com")}`,
-  ];
-
-  for (const h of materialized.headers) {
-    if (
-      materialized.bodyMode === "form-data" &&
-      h.key.toLowerCase() === "content-type"
-    ) {
-      continue;
-    }
-    lines.push(`  --header ${shellEscapeSingle(`${h.key}: ${h.value}`)}`);
-  }
-
-  if (materialized.bodyMode === "json" || materialized.bodyMode === "raw") {
-    if (materialized.bodyPreview.length > 0) {
-      lines.push(`  --data-raw ${shellEscapeSingle(materialized.bodyPreview)}`);
-    }
-  } else if (materialized.bodyMode === "urlencoded") {
-    if (materialized.bodyPreview.length > 0) {
-      lines.push(`  --data ${shellEscapeSingle(materialized.bodyPreview)}`);
-    }
-  } else if (materialized.bodyMode === "form-data") {
-    for (const row of request.body.formData) {
-      if (!row.enabled || !row.key.trim()) continue;
-      if (row.type === "file") {
-        const name = row.file?.name || row.fileName || "file";
-        lines.push(
-          `  --form ${shellEscapeSingle(`${row.key.trim()}=@${name}`)}`,
-        );
-      } else {
-        const lineMatch = materialized.bodyPreview
-          .split("\n")
-          .find((l) => l.startsWith(`${row.key.trim()}: `));
-        const val = lineMatch
-          ? lineMatch.slice(row.key.trim().length + 2)
-          : row.value;
-        lines.push(`  --form ${shellEscapeSingle(`${row.key.trim()}=${val}`)}`);
-      }
-    }
-  }
-
-  return lines.join(" \\\n");
+  return generateCurlCommand(request, scope, {
+    target: options?.target ?? "bash",
+    multiline: options?.multiline,
+    useLongFlags: options?.useLongFlags,
+    resolveVariables: options?.resolveVariables,
+    maskSecrets: options?.maskSecrets ?? true,
+    followRedirects: options?.followRedirects,
+  });
 }

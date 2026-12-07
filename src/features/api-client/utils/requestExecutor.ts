@@ -12,20 +12,27 @@ import type {
   ExecutedRequestSnapshot,
   ResponseBodyKind,
   ResponseHeader,
-} from "../types";
+} from "../types.ts";
 import {
   appendQueryParam,
   ensureUrlProtocol,
   isMixedContentUrl,
   splitUrlParts,
   syncUrlFromParams,
-} from "./urlParams";
+} from "./urlParams.ts";
 import {
   isSensitiveHeaderKey,
   maskSecretValuesInText,
   resolveVariables,
   type VariableScope,
-} from "./variables";
+} from "./variables.ts";
+
+export interface MaterializedFormDataEntry {
+  key: string;
+  type: "text" | "file";
+  value: string;
+  fileName: string;
+}
 
 export interface MaterializedRequest {
   method: ApiRequest["method"];
@@ -33,6 +40,8 @@ export interface MaterializedRequest {
   headers: ResponseHeader[];
   bodyMode: BodyMode;
   bodyPreview: string;
+  urlencodedRows: ResponseHeader[];
+  formDataRows: MaterializedFormDataEntry[];
   fetchBody: BodyInit | undefined;
   unresolvedVariables: string[];
 }
@@ -57,12 +66,14 @@ function encodeBase64Utf8(input: string): string {
 export function materializeRequest(
   request: ApiRequest,
   scope: VariableScope,
-  options?: { maskSecrets?: boolean },
+  options?: { maskSecrets?: boolean; resolveVariables?: boolean },
 ): MaterializedRequest {
   const maskSecrets = options?.maskSecrets ?? false;
+  const shouldResolveVars = options?.resolveVariables ?? true;
   const unresolvedSet = new Set<string>();
 
   const resolve = (value: string): string => {
+    if (!shouldResolveVars) return value;
     const res = resolveVariables(value, scope, { maskSecrets });
     for (const name of res.unresolvedNames) unresolvedSet.add(name);
     return res.text;
@@ -150,7 +161,7 @@ export function materializeRequest(
     }
   }
 
-  if (maskSecrets) {
+  if (maskSecrets && shouldResolveVars) {
     resolvedUrl = maskSecretValuesInText(resolvedUrl, scope.secretValues);
   }
 
@@ -158,22 +169,26 @@ export function materializeRequest(
   const canHaveBody = request.method !== "GET" && request.method !== "HEAD";
   let fetchBody: BodyInit | undefined;
   let bodyPreview = "";
+  const urlencodedRows: ResponseHeader[] = [];
+  const formDataRows: MaterializedFormDataEntry[] = [];
   const bodyMode = canHaveBody ? request.body.mode : "none";
 
   if (canHaveBody) {
     if (bodyMode === "json") {
       const resolvedJson = resolve(request.body.json);
-      const maskedJson = maskSecrets
-        ? maskSecretValuesInText(resolvedJson, scope.secretValues)
-        : resolvedJson;
+      const maskedJson =
+        maskSecrets && shouldResolveVars
+          ? maskSecretValuesInText(resolvedJson, scope.secretValues)
+          : resolvedJson;
       bodyPreview = maskedJson;
       fetchBody = resolvedJson;
       setHeaderIfAbsent("Content-Type", "application/json");
     } else if (bodyMode === "raw") {
       const resolvedRaw = resolve(request.body.raw);
-      const maskedRaw = maskSecrets
-        ? maskSecretValuesInText(resolvedRaw, scope.secretValues)
-        : resolvedRaw;
+      const maskedRaw =
+        maskSecrets && shouldResolveVars
+          ? maskSecretValuesInText(resolvedRaw, scope.secretValues)
+          : resolvedRaw;
       bodyPreview = maskedRaw;
       fetchBody = resolvedRaw;
       const defaultMime =
@@ -190,10 +205,12 @@ export function materializeRequest(
         const k = resolve(row.key).trim();
         if (!k) continue;
         const v = resolve(row.value);
-        params.append(
-          k,
-          maskSecrets ? maskSecretValuesInText(v, scope.secretValues) : v,
-        );
+        const safeVal =
+          maskSecrets && shouldResolveVars
+            ? maskSecretValuesInText(v, scope.secretValues)
+            : v;
+        urlencodedRows.push({ key: k, value: safeVal });
+        params.append(k, safeVal);
       }
       bodyPreview = params.toString();
       fetchBody = params;
@@ -206,6 +223,13 @@ export function materializeRequest(
         const k = resolve(row.key).trim();
         if (!k) continue;
         if (row.type === "file") {
+          const resolvedFileName = row.file?.name || row.fileName || "";
+          formDataRows.push({
+            key: k,
+            type: "file",
+            value: "",
+            fileName: resolvedFileName,
+          });
           if (row.file) {
             fd.append(k, row.file, row.file.name);
             previewLines.push(
@@ -216,9 +240,16 @@ export function materializeRequest(
           }
         } else {
           const v = resolve(row.value);
-          const safeVal = maskSecrets
-            ? maskSecretValuesInText(v, scope.secretValues)
-            : v;
+          const safeVal =
+            maskSecrets && shouldResolveVars
+              ? maskSecretValuesInText(v, scope.secretValues)
+              : v;
+          formDataRows.push({
+            key: k,
+            type: "text",
+            value: safeVal,
+            fileName: "",
+          });
           fd.append(k, v);
           previewLines.push(`${k}: ${safeVal}`);
         }
@@ -235,6 +266,8 @@ export function materializeRequest(
     headers,
     bodyMode,
     bodyPreview,
+    urlencodedRows,
+    formDataRows,
     fetchBody,
     unresolvedVariables: Array.from(unresolvedSet),
   };

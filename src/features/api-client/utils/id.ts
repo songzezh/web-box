@@ -13,7 +13,7 @@ import type {
   HttpMethod,
   KeyValueRow,
   VariableItem,
-} from "../types";
+} from "../types.ts";
 
 let counter = 0;
 

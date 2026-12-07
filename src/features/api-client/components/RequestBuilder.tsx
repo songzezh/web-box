@@ -6,11 +6,15 @@
  * 右上区请求构造区：紧凑环境切换与导出栏、请求行（方法/URL/超时/发送取消）、
  * {{var}} 实时解析预览条、混合内容提示及 Params/Headers/Auth/Body 配置页签。
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  Copy,
   Download,
+  FileJson2,
+  FileText,
   FileUp,
   FolderPlus,
   Loader2,
@@ -21,16 +25,19 @@ import {
   SlidersHorizontal,
   Sparkles,
   Square,
+  Terminal,
   Trash2,
   X,
 } from "lucide-react";
 import { PageHelpButton } from "../../../components/PageHelpButton";
+import type { CurlTarget } from "../exporters/curlGenerator";
 import {
   HTTP_METHODS,
   type ApiEnvironment,
   type ApiRequest,
   type AuthType,
   type BodyMode,
+  type ExportModalTab,
   type FormDataRow,
   type HttpMethod,
   type RawBodyLanguage,
@@ -72,7 +79,9 @@ export interface RequestBuilderProps {
   onSaveToCollection: () => void;
   onSelectEnvironment: (envId: string | null) => void;
   onOpenEnvModal: () => void;
-  onOpenExportModal: () => void;
+  curlTarget: CurlTarget;
+  onQuickCopyCurl: () => void;
+  onOpenExportModal: (tab: ExportModalTab) => void;
   onChangeTimeoutSec: (sec: number) => void;
   onSend: () => void;
   onCancel: () => void;
@@ -95,6 +104,8 @@ export default function RequestBuilder({
   onSaveToCollection,
   onSelectEnvironment,
   onOpenEnvModal,
+  curlTarget,
+  onQuickCopyCurl,
   onOpenExportModal,
   onChangeTimeoutSec,
   onSend,
@@ -103,6 +114,38 @@ export default function RequestBuilder({
 }: RequestBuilderProps) {
   const { t } = useApiClientTranslation();
   const [activeTab, setActiveTab] = useState<RequestTab>("params");
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!exportMenuOpen) return undefined;
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        e.target instanceof Node &&
+        !exportMenuRef.current?.contains(e.target)
+      ) {
+        setExportMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExportMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [exportMenuOpen]);
+
+  const currentDialectLabel =
+    curlTarget === "cmd"
+      ? t("exportCurlTargetCmd")
+      : curlTarget === "powershell"
+        ? t("exportCurlTargetPowershell")
+        : t("exportCurlTargetBash");
 
   const urlSegments = useMemo(
     () => splitPreviewSegments(request.url, scope),
@@ -279,15 +322,90 @@ export default function RequestBuilder({
           </button>
         </div>
 
-        <button
-          type="button"
-          className="ac-btn ac-btn--ghost ac-btn--sm"
-          onClick={onOpenExportModal}
-          title={t("exportMenu")}
-        >
-          <Download size={14} aria-hidden="true" />
-          <span className="ac-hide-sm">{t("exportMenu")}</span>
-        </button>
+        <div className="ac-export-menu-wrap" ref={exportMenuRef}>
+          <button
+            type="button"
+            className="ac-btn ac-btn--ghost ac-btn--sm"
+            onClick={() => setExportMenuOpen((v) => !v)}
+            aria-expanded={exportMenuOpen}
+            aria-haspopup="menu"
+            title={t("exportMenu")}
+          >
+            <Download size={14} aria-hidden="true" />
+            <span className="ac-hide-sm">{t("exportMenu")}</span>
+            <ChevronDown size={12} aria-hidden="true" />
+          </button>
+
+          {exportMenuOpen && (
+            <div className="ac-export-dropdown" role="menu">
+              <button
+                type="button"
+                role="menuitem"
+                className="ac-dropdown-item ac-dropdown-item--accent"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onQuickCopyCurl();
+                }}
+              >
+                <Copy size={13} aria-hidden="true" />
+                <span>
+                  {t("exportMenuQuickCopyCurl", {
+                    dialect: currentDialectLabel,
+                  })}
+                </span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="ac-dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onOpenExportModal("curl");
+                }}
+              >
+                <Terminal size={13} aria-hidden="true" />
+                <span>{t("exportMenuOpenCurl")}</span>
+              </button>
+              <div className="ac-dropdown-sep" role="separator" />
+              <button
+                type="button"
+                role="menuitem"
+                className="ac-dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onOpenExportModal("report");
+                }}
+              >
+                <FileText size={13} aria-hidden="true" />
+                <span>{t("exportMenuOpenReport")}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="ac-dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onOpenExportModal("collection");
+                }}
+              >
+                <FileJson2 size={13} aria-hidden="true" />
+                <span>{t("exportMenuOpenCollection")}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="ac-dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onOpenExportModal("environment");
+                }}
+              >
+                <SlidersHorizontal size={13} aria-hidden="true" />
+                <span>{t("exportMenuOpenEnvironment")}</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         <PageHelpButton title={t("helpTitle")} description={t("helpDesc")}>
           <p className="page-help-desc">{t("helpShortcutSend")}</p>

@@ -225,19 +225,17 @@ function parsePostmanUrl(rawUrl: unknown): {
     url = `${prefix}${host}${portPart}${pathPart}`;
   }
 
-  let params: KeyValueRow[] = [];
-  if (Array.isArray(obj.query) && obj.query.length > 0) {
-    params = (obj.query as RawPostmanQueryItem[]).map((q) =>
-      createEmptyKeyValueRow({
-        key: asString(q?.key),
-        value: asString(q?.value),
-        enabled: !q?.disabled,
-        description: extractDescription(q?.description),
-      }),
-    );
-  } else {
-    params = syncParamsFromUrl(url, []);
-  }
+  const params: KeyValueRow[] =
+    Array.isArray(obj.query) && obj.query.length > 0
+      ? (obj.query as RawPostmanQueryItem[]).map((q) =>
+          createEmptyKeyValueRow({
+            key: asString(q?.key),
+            value: asString(q?.value),
+            enabled: !q?.disabled,
+            description: extractDescription(q?.description),
+          }),
+        )
+      : syncParamsFromUrl(url, []);
 
   return { url, params };
 }

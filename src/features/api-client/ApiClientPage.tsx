@@ -25,6 +25,11 @@ import ImportModal from "./components/ImportModal";
 import RequestBuilder from "./components/RequestBuilder";
 import ResponseViewer from "./components/ResponseViewer";
 import WorkbenchSidebar from "./components/WorkbenchSidebar";
+import {
+  DEFAULT_CURL_OPTIONS,
+  generateCurlCommand,
+  type CurlGenerateOptions,
+} from "./exporters/curlGenerator";
 import { buildRawResponseFilename } from "./exporters/reportExporter";
 import { useApiClientTranslation } from "./i18n";
 import { parseImportedText } from "./parsers/importDetector";
@@ -99,6 +104,10 @@ export default function ApiClientPage() {
   } | null>(null);
   const [exportModalTab, setExportModalTab] = useState<ExportModalTab | null>(
     null,
+  );
+  // In-memory session preference for cURL dialect & formatting options (zero persistence)
+  const [curlOptions, setCurlOptions] = useState<Required<CurlGenerateOptions>>(
+    () => ({ ...DEFAULT_CURL_OPTIONS }),
   );
 
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -560,6 +569,22 @@ export default function ApiClientPage() {
     toast.success(t("exportDownloaded", { filename }));
   };
 
+  const handleQuickCopyCurl = async () => {
+    const cmd = generateCurlCommand(request, variableScope, curlOptions);
+    const ok = await copyToClipboard(cmd);
+    if (ok) {
+      const dialect =
+        curlOptions.target === "cmd"
+          ? t("exportCurlTargetCmd")
+          : curlOptions.target === "powershell"
+            ? t("exportCurlTargetPowershell")
+            : t("exportCurlTargetBash");
+      toast.success(t("exportCurlCopiedDialect", { dialect }));
+    } else {
+      toast.error(t("exportCopyFailed"));
+    }
+  };
+
   // Draggable vertical splitter between Request Builder and Response Viewer
   const handleSplitterPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -649,7 +674,9 @@ export default function ApiClientPage() {
               onSaveToCollection={handleSaveScratchToCollection}
               onSelectEnvironment={setActiveEnvId}
               onOpenEnvModal={() => setEnvModalState({ tab: "environments" })}
-              onOpenExportModal={() => setExportModalTab("report")}
+              curlTarget={curlOptions.target}
+              onQuickCopyCurl={() => void handleQuickCopyCurl()}
+              onOpenExportModal={(tabKey) => setExportModalTab(tabKey)}
               onChangeTimeoutSec={setTimeoutSec}
               onSend={() => void handleSend()}
               onCancel={handleCancel}
@@ -732,14 +759,18 @@ export default function ApiClientPage() {
           environments={environments}
           activeEnvId={activeEnvId}
           scope={variableScope}
+          curlOptions={curlOptions}
+          onChangeCurlOptions={(patch) =>
+            setCurlOptions((prev) => ({ ...prev, ...patch }))
+          }
           onExported={(kind, filename) => {
             if (kind === "collection" || kind === "environment") {
               setHasUnexportedChanges(false);
             }
             toast.success(t("exportDownloaded", { filename }));
           }}
-          onCopied={(ok) => {
-            if (ok) toast.success(t("exportCopied"));
+          onCopied={(ok, customMessage) => {
+            if (ok) toast.success(customMessage ?? t("exportCopied"));
             else toast.error(t("exportCopyFailed"));
           }}
           onClose={() => setExportModalTab(null)}

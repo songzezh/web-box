@@ -9,7 +9,7 @@ import type {
   ApiEnvironment,
   VariableResolutionResult,
   VariableTokenInfo,
-} from "../types";
+} from "../types.ts";
 
 export const VARIABLE_TOKEN_REGEX = /\{\{\s*([^{}\s][^{}]*?)\s*\}\}/g;
 

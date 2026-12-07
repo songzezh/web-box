@@ -4,8 +4,8 @@
  *
  * URL 与查询参数双向同步、协议补全、混合内容检测及浏览器受限请求头检查。
  */
-import type { KeyValueRow } from "../types";
-import { createEmptyKeyValueRow } from "./id";
+import type { KeyValueRow } from "../types.ts";
+import { createEmptyKeyValueRow } from "./id.ts";
 
 export const COMMON_HEADER_NAMES: readonly string[] = [
   "Accept",
