@@ -6,7 +6,7 @@
  * 配色工具主页面：提供「配色生成 / 经典色卡」双视图切换，支持色彩理论搭配生成、JSON 驱动的经典色卡浏览与详情弹窗、空格键随机刷新、色块锁定与 HSL 微调、实时 UI 预览、WCAG 对比度检查及多格式导出；纯内存运行，不写入 localStorage。
  */
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import { Minus, Palette, Plus, Shuffle, Sparkles } from "lucide-react";
+import { FilePlus2, Minus, Palette, Plus, Shuffle, Sparkles } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { useTheme } from "../../hooks/useTheme";
@@ -27,6 +27,7 @@ import {
 import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.tsx";
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
+import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
@@ -333,6 +334,16 @@ export default function ColorPalettePage() {
               <Sparkles size={15} aria-hidden="true" />
               <span>{label("tabClassics")}</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "builder"}
+              className={`cp-view-tab${activeTab === "builder" ? " is-active" : ""}`}
+              onClick={() => setActiveTab("builder")}
+            >
+              <FilePlus2 size={15} aria-hidden="true" />
+              <span>{label("tabBuilder")}</span>
+            </button>
           </div>
           <span className="cp-local-notice">{label("localNotice")}</span>
         </div>
@@ -493,9 +504,19 @@ export default function ColorPalettePage() {
               onDownloadCode={handleDownloadExport}
             />
           </>
-        ) : (
+        ) : activeTab === "classics" ? (
           <ClassicPalettesPanel
             onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+            onOpenDetail={(palette, categoryLabel) =>
+              setDetailTarget({ palette, categoryLabel })
+            }
+          />
+        ) : (
+          <PaletteDataBuilderPanel
+            editorColors={swatches.map((s) => s.hex)}
+            onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+            onCopyJson={handleCopyCssSnippet}
+            onDownloadJson={handleDownloadExport}
             onOpenDetail={(palette, categoryLabel) =>
               setDetailTarget({ palette, categoryLabel })
             }

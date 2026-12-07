@@ -15,7 +15,19 @@ import { MemoryRouter } from "react-router-dom";
 import {
   buildPaletteCatalog,
   filterClassicPalettes,
+  validatePalette,
 } from "../src/features/color-palette/paletteCatalog.ts";
+import {
+  CUSTOM_CATEGORY_VALUE,
+  PALETTE_COLLECTION_SCHEMA_REF,
+  createInitialBuilderDraft,
+  extractHexColorsFromText,
+  getBuilderDownloadFileName,
+  parseImportedPaletteFile,
+  serializePaletteExportJson,
+  slugifyPaletteId,
+  validateBuilderDraft,
+} from "../src/features/color-palette/paletteBuilder.ts";
 import {
   HARMONY_RULES,
   applyHarmonyWithLocks,
@@ -286,6 +298,108 @@ test("JSON palette files and schemas validate cleanly with 5 categories, 25 pale
   assert.equal(resilient.warnings.length, 4);
 });
 
+test("paletteBuilder helpers slugify IDs, extract batch HEX, validate schema, serialize and round-trip JSON", () => {
+  assert.equal(slugifyPaletteId("  Forbidden City Crimson! "), "forbidden-city-crimson");
+  assert.equal(slugifyPaletteId("Café Crème 2026"), "cafe-creme-2026");
+
+  assert.deepEqual(
+    extractHexColorsFromText("#264653, #2a9d8f | #f0a #e9c46a #f4a261 #e76f51 #111111"),
+    ["#264653", "#2A9D8F", "#FF00AA", "#E9C46A", "#F4A261", "#E76F51"],
+  );
+  assert.deepEqual(extractHexColorsFromText("no hex colors here"), []);
+
+  const draft = createInitialBuilderDraft("chinese-traditional", [
+    "#B22C24",
+    "#D9A84E",
+    "#264653",
+  ]);
+  const emptyCheck = validateBuilderDraft(draft, new Set(["forbidden-city-crimson"]));
+  assert.equal(emptyCheck.hasErrors, true);
+  assert.equal(emptyCheck.palette, null);
+  assert.equal(emptyCheck.errors.id, "required");
+  assert.equal(emptyCheck.errors.nameZh, "required");
+  assert.equal(emptyCheck.errors.tags, "required");
+
+  // Fill valid fields and check duplicate ID warning + schema compatibility
+  const validDraft = {
+    ...draft,
+    id: "bamboo-ink-mist",
+    idTouched: true,
+    nameZh: "竹影墨雾",
+    nameEn: "Bamboo Ink Mist",
+    tags: ["水墨", "国风"],
+    descriptionZh: "清雅竹青与宣纸素白的传统东方配色。",
+    descriptionEn: "Refined bamboo teal paired with ink wash tones.",
+    source: "宋代文人画",
+    author: "Demo Author",
+    colors: [
+      { key: "c1", hex: "#2f4f4f", nameZh: "墨青", nameEn: "Ink Teal" },
+      { key: "c2", hex: "#73937e", nameZh: "竹青", nameEn: "" },
+      { key: "c3", hex: "#f2efe9", nameZh: "", nameEn: "" },
+    ],
+  };
+
+  const dupResult = validateBuilderDraft(validDraft, new Set(["bamboo-ink-mist"]));
+  assert.equal(dupResult.hasErrors, false);
+  assert.equal(dupResult.isDuplicateId, true);
+  assert.ok(dupResult.palette);
+  assert.deepEqual(dupResult.palette.colors[1].name, { zh: "竹青", en: "竹青" });
+  assert.equal(dupResult.palette.colors[2].name, undefined);
+
+  // Must pass catalog runtime validator cleanly
+  assert.ok(validatePalette(dupResult.palette));
+
+  const collectionJson = serializePaletteExportJson("collection", dupResult.palette, []);
+  const parsedCollection = JSON.parse(collectionJson);
+  assert.equal(parsedCollection.$schema, PALETTE_COLLECTION_SCHEMA_REF);
+  assert.equal(parsedCollection.palettes.length, 1);
+  assert.equal(parsedCollection.palettes[0].id, "bamboo-ink-mist");
+
+  const singleJson = serializePaletteExportJson("single", dupResult.palette, []);
+  const parsedSingle = JSON.parse(singleJson);
+  assert.equal(parsedSingle.id, "bamboo-ink-mist");
+  assert.equal(parsedSingle.$schema, undefined);
+
+  // Validate against buildPaletteCatalog using actual categories.json
+  const rawCategories = JSON.parse(
+    readFileSync(
+      new URL("../src/features/color-palette/data/categories.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const loaded = buildPaletteCatalog(rawCategories, [parsedCollection]);
+  assert.deepEqual(loaded.warnings, []);
+  assert.equal(loaded.palettes.length, 1);
+
+  // Round-trip import from serialized collection & single JSON, plus invalid input rejection
+  const importedCol = parseImportedPaletteFile(collectionJson);
+  assert.equal(importedCol.error, false);
+  assert.equal(importedCol.palettes.length, 1);
+  assert.equal(importedCol.palettes[0].id, "bamboo-ink-mist");
+
+  const importedSingle = parseImportedPaletteFile(singleJson);
+  assert.equal(importedSingle.error, false);
+  assert.equal(importedSingle.palettes.length, 1);
+
+  assert.equal(parseImportedPaletteFile("not json").error, true);
+  assert.equal(parseImportedPaletteFile('{"palettes": []}').error, true);
+
+  // Custom category & filename derivation
+  const customDraft = {
+    ...validDraft,
+    category: CUSTOM_CATEGORY_VALUE,
+    customCategory: "seasonal-pastel",
+  };
+  assert.equal(
+    getBuilderDownloadFileName("collection", customDraft, []),
+    "seasonal-pastel.json",
+  );
+  assert.equal(
+    getBuilderDownloadFileName("single", customDraft, []),
+    "bamboo-ink-mist.json",
+  );
+});
+
 let dom;
 let server;
 let App;
@@ -302,6 +416,7 @@ before(async () => {
     "Node",
     "HTMLElement",
     "HTMLInputElement",
+    "HTMLSelectElement",
     "HTMLButtonElement",
     "KeyboardEvent",
     "Event",
@@ -438,8 +553,8 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(localStorage.length, 0);
 
     // Switch to Classic Palettes tab and wait for async JSON repository to load
-    const classicsTab = host.querySelector(
-      '.cp-view-tabs [role="tab"][aria-selected="false"]',
+    const classicsTab = [...host.querySelectorAll('.cp-view-tabs [role="tab"]')].find(
+      (btn) => btn.textContent.includes("Classic Palettes"),
     );
     await act(async () => classicsTab.click());
     for (
@@ -549,6 +664,88 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
       host.querySelector(".cp-active-preset-badge").textContent,
       "Forbidden City Crimson",
     );
+    assert.equal(localStorage.length, 0);
+
+    // Switch to Data Builder tab and verify compact viewport-first layout + JSON export flow
+    const builderTab = [...host.querySelectorAll('.cp-view-tabs [role="tab"]')].find(
+      (btn) => btn.textContent.includes("Data Builder"),
+    );
+    await act(async () => builderTab.click());
+    assert.ok(host.querySelector(".cp-builder-grid"));
+    assert.equal(host.querySelector(".cp-builder h1"), null);
+    assert.ok(host.querySelector(".cp-builder-preview-col .cp-classic-card"));
+
+    // Toggle Batch Paste HEX and extract 4 colors
+    const batchToggleBtn = [...host.querySelectorAll(".cp-builder-toolbar button")].find(
+      (btn) => btn.textContent.includes("Batch Paste HEX"),
+    );
+    await act(async () => batchToggleBtn.click());
+    const batchInput = host.querySelector(".cp-batch-box input");
+    const setNativeValue = (el, val) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      ).set;
+      setter.call(el, val);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    await act(async () => {
+      setNativeValue(batchInput, "#264653, #2a9d8f, #e9c46a, #f4a261");
+    });
+    const extractBtn = host.querySelector(".cp-batch-box button");
+    await act(async () => extractBtn.click());
+    assert.equal(host.querySelectorAll(".cp-builder-color-row").length, 4);
+
+    // Fill required metadata fields
+    const findLabeledInput = (labelPrefix) =>
+      [...host.querySelectorAll(".cp-builder-form label.cp-control-group")].find((lbl) =>
+        lbl.textContent.includes(labelPrefix),
+      )?.querySelector("input");
+
+    await act(async () => {
+      setNativeValue(findLabeledInput("Chinese name"), "江南烟雨");
+      setNativeValue(findLabeledInput("English name"), "Jiangnan Mist");
+      setNativeValue(findLabeledInput("Chinese description"), "江南水乡黛瓦青烟。");
+      setNativeValue(findLabeledInput("English description"), "Misty canal roofs in Jiangnan.");
+    });
+
+    // Auto-generated slug should match English name
+    assert.equal(findLabeledInput("Unique ID").value, "jiangnan-mist");
+
+    // Add a style tag via Enter key
+    const tagInput = host.querySelector("#cp-builder-tags");
+    await act(async () => {
+      setNativeValue(tagInput, "国风");
+    });
+    await act(async () => {
+      tagInput.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    assert.equal(host.querySelectorAll(".cp-tag-chip").length, 1);
+
+    // Schema-valid status badge should now appear
+    assert.ok(host.querySelector(".cp-builder-ready-status"));
+
+    // Copy JSON and verify it parses cleanly and passes buildPaletteCatalog
+    const copyBuilderJsonBtn = [
+      ...host.querySelectorAll(".cp-builder-export-actions button"),
+    ].find((btn) => btn.textContent.includes("Copy JSON"));
+    await act(async () => copyBuilderJsonBtn.click());
+    const copiedBuilderPayload = JSON.parse(copied.at(-1));
+    assert.equal(copiedBuilderPayload.$schema, "../schema.json");
+    assert.equal(copiedBuilderPayload.palettes.length, 1);
+    assert.equal(copiedBuilderPayload.palettes[0].id, "jiangnan-mist");
+    assert.equal(copiedBuilderPayload.palettes[0].colors.length, 4);
+
+    // Add to export queue and verify staged item renders
+    const addQueueBtn = [...host.querySelectorAll(".cp-builder-queue-bar button")].find(
+      (btn) => btn.textContent.includes("Add to Export Queue"),
+    );
+    await act(async () => addQueueBtn.click());
+    assert.equal(host.querySelectorAll(".cp-builder-staged-item").length, 1);
+
+    // Strictly verify zero localStorage persistence across all tabs including Data Builder
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

@@ -32,7 +32,7 @@ export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
 export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
-export type PaletteWorkspaceTab = "generator" | "classics";
+export type PaletteWorkspaceTab = "generator" | "classics" | "builder";
 
 export type ClassicDetailTab = "swatches" | "gradients" | "preview" | "export";
 
