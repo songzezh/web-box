@@ -226,6 +226,12 @@ export const en = {
   imageExportCountLabel: "{{count}} Colors",
   imageExportDefaultName: "Custom Color Palette",
   imageExportHarmonyDesc: "Generated with {{harmony}} color harmony · Base {{base}}",
+  imageExportLayoutLabel: "Card layout",
+  imageExportLayoutStandard: "Standard Card",
+  imageExportLayoutPrimaryBg: "Primary BG",
+  imageExportPrimaryColorLabel: "Background",
+  imageExportPrimaryBadge: "BG",
+  imageExportSelectPrimary: "Use {{color}} as background",
 };
 
 export const zh: typeof en = {
@@ -443,6 +449,12 @@ export const zh: typeof en = {
   imageExportCountLabel: "共 {{count}} 色",
   imageExportDefaultName: "自定义配色方案",
   imageExportHarmonyDesc: "基于{{harmony}}配色规则生成 · 主色 {{base}}",
+  imageExportLayoutLabel: "导出版式",
+  imageExportLayoutStandard: "标准信息卡",
+  imageExportLayoutPrimaryBg: "主色背景",
+  imageExportPrimaryColorLabel: "背景主色",
+  imageExportPrimaryBadge: "主色",
+  imageExportSelectPrimary: "设 {{color}} 为画布主背景",
 };
 
 i18n.addResourceBundle("en", "colorPalette", en);

@@ -52,6 +52,7 @@ import {
   getExportFileMeta,
 } from "../src/features/color-palette/exporters.ts";
 import {
+  clampPrimaryColorIndex,
   computePaletteImageLayout,
   copyPaletteImageToClipboard,
   formatHslLabel,
@@ -59,6 +60,7 @@ import {
   getPaletteImageFileName,
   renderPaletteToCanvas,
   resolveGridColumns,
+  resolvePrimaryBgTokens,
   wrapCanvasTextLines,
 } from "../src/features/color-palette/paletteImageExporter.ts";
 
@@ -585,6 +587,172 @@ test("paletteImageExporter computes adaptive 3/5/8-swatch Retina layouts, wraps 
   assert.equal(copyRes, "unsupported");
 });
 
+test("primary-bg layout adapts contrast on ultra-light/ultra-dark primaries, guards active swatch visibility, and aligns 3/5/8 colors", () => {
+  // Filename distinguishes primary-bg layout cleanly
+  assert.equal(
+    getPaletteImageFileName(
+      { id: "forbidden-city-crimson", name: "故宫红墙" },
+      "primary-bg",
+    ),
+    "forbidden-city-crimson-primary-palette.png",
+  );
+  assert.equal(clampPrimaryColorIndex(10, 5), 4);
+  assert.equal(clampPrimaryColorIndex(-2, 5), 0);
+
+  // Ultra-light primaries (#FFFFFF, #F5F5DC) -> dark foreground ink & crisp dark borders
+  for (const lightHex of ["#FFFFFF", "#F5F5DC"]) {
+    const tokens = resolvePrimaryBgTokens(lightHex);
+    assert.equal(tokens.isDark, false);
+    assert.equal(tokens.titleColor, "#141413");
+    assert.equal(tokens.bgChipText, "#FFFFFF");
+  }
+
+  // Ultra-dark primaries (#000000, #1A1A2E) -> pure white foreground ink & crisp light borders
+  for (const darkHex of ["#000000", "#1A1A2E"]) {
+    const tokens = resolvePrimaryBgTokens(darkHex);
+    assert.equal(tokens.isDark, true);
+    assert.equal(tokens.titleColor, "#FFFFFF");
+    assert.equal(tokens.bgChipText, "#141413");
+  }
+
+  // Geometry check for 3, 5, and 8 colors in primary-bg layout (both details on and off)
+  const layout3Compact = computePaletteImageLayout(
+    {
+      name: "Trio Primary",
+      colors: [{ hex: "#FFFFFF" }, { hex: "#1A1A2E" }, { hex: "#E9C46A" }],
+    },
+    { layout: "primary-bg", primaryColorIndex: 0, showDetails: false },
+  );
+  assert.equal(layout3Compact.layoutMode, "primary-bg");
+  assert.equal(layout3Compact.columns, 3);
+  assert.equal(layout3Compact.rows, 1);
+  assert.equal(layout3Compact.pixelWidth, 2160);
+
+  const layout8Details = computePaletteImageLayout(
+    {
+      name: "Eight Primary",
+      categoryLabel: "Modern UI",
+      description: "Extended 8-swatch palette on a deep primary canvas.",
+      colors: [
+        { hex: "#1A1A2E", name: "Midnight" },
+        { hex: "#16213E", name: "Deep Sea" },
+        { hex: "#0F3460" },
+        { hex: "#E94560" },
+        { hex: "#F5F5DC" },
+        { hex: "#FFFFFF" },
+        { hex: "#2A9D8F" },
+        { hex: "#E9C46A" },
+      ],
+    },
+    { layout: "primary-bg", primaryColorIndex: 0, showDetails: true },
+  );
+  assert.equal(layout8Details.columns, 4);
+  assert.equal(layout8Details.rows, 2);
+  assert.ok(
+    layout8Details.swatches[4].y >
+      layout8Details.swatches[0].y + layout8Details.swatches[0].height,
+  );
+  assert.ok(layout8Details.logicalHeight > layout3Compact.logicalHeight);
+
+  // Canvas draw verification for ultra-light (#FFFFFF) & ultra-dark (#000000) primaries
+  const runDraw = (primaryIndex, showDetails) => {
+    const texts = [];
+    const strokes = [];
+    const fillColors = [];
+    const ctx = {
+      font: "",
+      fillStyle: "",
+      strokeStyle: "",
+      lineWidth: 1,
+      textBaseline: "top",
+      textAlign: "left",
+      shadowColor: "",
+      shadowBlur: 0,
+      shadowOffsetY: 0,
+      save() {},
+      restore() {},
+      scale() {},
+      beginPath() {},
+      moveTo() {},
+      lineTo() {},
+      quadraticCurveTo() {},
+      closePath() {},
+      clip() {},
+      fill() {
+        fillColors.push(this.fillStyle);
+      },
+      stroke() {
+        strokes.push({ style: this.strokeStyle, width: this.lineWidth });
+      },
+      fillRect() {
+        fillColors.push(this.fillStyle);
+      },
+      strokeRect() {},
+      fillText(t) {
+        texts.push(String(t));
+      },
+      measureText(t) {
+        return { width: String(t).length * 7.5 };
+      },
+    };
+    const canvas = {
+      width: 0,
+      height: 0,
+      getContext(type) {
+        return type === "2d" ? ctx : null;
+      },
+    };
+    renderPaletteToCanvas(
+      {
+        id: "contrast-edge",
+        name: "极浅与极深测试",
+        categoryLabel: "测试分类",
+        description: "验证纯白与纯黑主色背景下的对比度与同色防融合描边。",
+        primaryBadgeLabel: "主色",
+        colors: [
+          { hex: "#FFFFFF", name: "纯白" },
+          { hex: "#000000", name: "玄黑" },
+          { hex: "#F5F5DC", name: "米白" },
+          { hex: "#1A1A2E", name: "夜蓝" },
+          { hex: "#E94560", name: "绯红" },
+        ],
+      },
+      { layout: "primary-bg", primaryColorIndex: primaryIndex, showDetails },
+      canvas,
+    );
+    return { canvas, texts, strokes, fillColors };
+  };
+
+  // Pure white background (#FFFFFF)
+  const whiteBgDraw = runDraw(0, true);
+  assert.equal(whiteBgDraw.canvas.width, 2160);
+  assert.equal(whiteBgDraw.fillColors[0], "#FFFFFF");
+  assert.ok(whiteBgDraw.texts.includes("主色"));
+  assert.ok(whiteBgDraw.texts.includes("极浅与极深测试"));
+  assert.ok(whiteBgDraw.texts.includes("RGB(255, 255, 255)"));
+  // Active swatch receives 1.75px contrast stroke so #FFFFFF swatch does not vanish on #FFFFFF canvas
+  assert.ok(
+    whiteBgDraw.strokes.some(
+      (s) => s.width === 1.75 && s.style === "rgba(20, 20, 19, 0.76)",
+    ),
+  );
+
+  // Pure black background (#000000) with details off
+  const blackBgDraw = runDraw(1, false);
+  assert.equal(blackBgDraw.fillColors[0], "#000000");
+  assert.ok(blackBgDraw.texts.includes("#000000"));
+  assert.ok(blackBgDraw.texts.includes("主色"));
+  assert.equal(
+    blackBgDraw.texts.some((t) => t.startsWith("HSL(")),
+    false,
+  );
+  assert.ok(
+    blackBgDraw.strokes.some(
+      (s) => s.width === 1.75 && s.style === "rgba(255, 255, 255, 0.9)",
+    ),
+  );
+});
+
 let dom;
 let server;
 let App;
@@ -734,14 +902,32 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => copyHexBtn.click());
     assert.equal(copied[0], firstHexBefore);
 
-    // Main editor ExportPanel supports switching to PNG Image tab with theme/details toggles
+    // Main editor ExportPanel supports switching to PNG Image tab with Standard/Primary BG layouts
     const mainExportImgTab = [
       ...host.querySelectorAll('.cp-tabs [role="tab"]'),
     ].find((btn) => btn.textContent.includes("PNG Image"));
     assert.ok(mainExportImgTab);
     await act(async () => mainExportImgTab.click());
-    assert.ok(host.querySelector(".cp-img-export"));
-    const mainDetailToggle = host.querySelector(
+    const mainImgExport = host.querySelector(".cp-img-export");
+    assert.ok(mainImgExport);
+    const mainPrimaryBgBtn = [...mainImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("Primary BG"),
+    );
+    await act(async () => mainPrimaryBgBtn.click());
+    assert.equal(mainPrimaryBgBtn.getAttribute("aria-pressed"), "true");
+    // Primary color dot picker appears & Light/Dark toggle hides to prevent conflicting options
+    const mainPrimaryDots = mainImgExport.querySelectorAll(".cp-img-primary-dot");
+    assert.equal(mainPrimaryDots.length, 4);
+    assert.equal(mainPrimaryDots[0].getAttribute("aria-pressed"), "true");
+    await act(async () => mainPrimaryDots[1].click());
+    assert.equal(mainPrimaryDots[1].getAttribute("aria-pressed"), "true");
+    assert.equal(
+      [...mainImgExport.querySelectorAll(".cp-seg-btn")].some((b) =>
+        b.textContent.includes("Light"),
+      ),
+      false,
+    );
+    const mainDetailToggle = mainImgExport.querySelector(
       '.cp-img-detail-toggle input[type="checkbox"]',
     );
     assert.equal(mainDetailToggle.checked, true);
@@ -846,6 +1032,15 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     );
     await act(async () => darkThemeBtn.click());
     assert.equal(darkThemeBtn.getAttribute("aria-pressed"), "true");
+    // Switch popover layout to Primary BG and pick 3rd color dot
+    const popoverPrimaryBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("Primary BG"),
+    );
+    await act(async () => popoverPrimaryBtn.click());
+    const popoverDots = imgPopover.querySelectorAll(".cp-img-primary-dot");
+    assert.equal(popoverDots.length, 5);
+    await act(async () => popoverDots[2].click());
+    assert.equal(popoverDots[2].getAttribute("aria-pressed"), "true");
     assert.ok(
       [...imgPopover.querySelectorAll("button")].some((b) =>
         b.textContent.includes("Download PNG"),

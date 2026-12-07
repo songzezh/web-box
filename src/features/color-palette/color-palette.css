@@ -2314,10 +2314,60 @@ dialog.modal-window.cp-detail-dialog {
   gap: 10px;
 }
 
-.cp-img-export-controls .cp-seg-btn {
+.cp-img-export-controls .cp-seg-btn,
+.cp-img-export-subcontrols .cp-seg-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.cp-img-export-subcontrols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cp-img-primary-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp-img-primary-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.cp-img-primary-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.cp-img-primary-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cp-img-primary-dot:hover {
+  transform: scale(1.1);
+}
+
+.cp-img-primary-dot.is-selected {
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4px var(--color-accent-foreground);
+  transform: scale(1.06);
 }
 
 .cp-img-detail-toggle {
@@ -2343,7 +2393,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 8px;
 }
 
-.cp-img-export.is-compact .cp-img-export-actions > .cp-btn {
+.cp-img-export.is-compact .cp-img-export-actions>.cp-btn {
   flex: 1 1 0;
   justify-content: center;
 }
