@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { getCategoryById, getCategoryPath, getToolsByCategory } from '../registry'
 import { ToolCard, ToolPageLayout } from '../components/Tools'
+import { PageHelpButton } from '../components/PageHelpButton'
 import NotFoundPage from './NotFoundPage'
 
 /**
@@ -30,11 +31,19 @@ export default function CategoryPage() {
 
   return (
     <ToolPageLayout title={copy.category(category.id, 'name')} description={copy.category(category.id, 'description')}>
-      <dl className="stats category-stats">
-        <div><dt>{t('common:plannedTools')}</dt><dd>{category.plannedToolCount}</dd></div>
-        <div><dt>{t('common:registeredTools')}</dt><dd>{tools.length}</dd></div>
-        <div><dt>{t('common:availableTools')}</dt><dd>{available}</dd></div>
-      </dl>
+      <div className="compact-toolbar category-toolbar">
+        <dl className="stats compact-stats category-stats">
+          <div><dt>{t('common:plannedTools')}</dt><dd>{category.plannedToolCount}</dd></div>
+          <div><dt>{t('common:registeredTools')}</dt><dd>{tools.length}</dd></div>
+          <div><dt>{t('common:availableTools')}</dt><dd>{available}</dd></div>
+        </dl>
+        <div className="compact-toolbar-actions">
+          <PageHelpButton
+            title={copy.category(category.id, 'name')}
+            description={copy.category(category.id, 'description')}
+          />
+        </div>
+      </div>
       <section aria-label={t('common:toolsLabel', { name: copy.category(category.id) })}>
         {tools.length ? <div className="tool-grid">{tools.map(tool => <ToolCard key={tool.id} tool={tool} />)}</div> : (
           <div className="empty-state"><div><h2>{t('common:emptyToolsTitle')}</h2><p>{t('common:emptyToolsDescription')}</p></div></div>

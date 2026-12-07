@@ -11,6 +11,7 @@ import {
 import { SidebarContainer, SidebarDrawer } from "../../components/ui/Sidebar/Sidebar";
 import { PromptSkillSidebar } from "./components/PromptSkillSidebar";
 import { ArrowDownWideNarrow, Menu } from "lucide-react";
+import { PageHelpButton } from "../../components/PageHelpButton";
 import { categoriesFor, domainConfigs, typeConfig } from "./config";
 import type { PromptSkillDomain } from "./types";
 import { loadResources } from "./data/load";
@@ -281,6 +282,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
           <button disabled={busy || !storageReady || !seeds} onClick={() => input.current?.click()}>{label("import")}</button>
           <button disabled={busy || !seeds} onClick={() => void exportData()}>{label("export")}</button><p>{label("importHelp")}</p>
         </div></details>
+        <PageHelpButton title={label("title")} description={label("importHelp")} />
         <input ref={input} hidden type="file" accept="application/json,.json" onChange={(e) => void importData(e.target.files?.[0])} />
       </div>
       <div ref={listViewport} className="ip-results" id={`${pageId}-results`} role="tabpanel" aria-labelledby={`${pageId}-tab-${query.resourceType}`}>

@@ -59,5 +59,6 @@
   "commandCode.copy": "Copy command",
   "commandCode.copied": "Copied",
   "commandCode.failed": "Copy failed. Clipboard access requires a supported browser, a secure context and permission. Select the command to copy manually.",
-  "commandCode.command": "Command"
+  "commandCode.command": "Command",
+  "pageHelp": "Page info & help"
 }

@@ -81,7 +81,8 @@ function ToolPage() {
       <div className="empty-state">
         <div>
           <span className="tag">{t("common:comingSoon")}</span>
-          <h2>{t("common:plannedTitle")}</h2>
+          <h2>{copy.tool(tool.id, "name")} — {t("common:plannedTitle")}</h2>
+          <p>{copy.tool(tool.id, "description")}</p>
           <p>{t("common:plannedDescription")}</p>
           <Link to={getCategoryPath(tool.categoryId)}>
             {t("common:backCategory", { name: copy.category(tool.categoryId) })}
@@ -260,7 +261,16 @@ export default function App() {
                 <ToolPageLayout
                   title={t("common:aboutTitle")}
                   description={t("common:aboutDescription")}
+                  className="info-page"
                 >
+                  <div className="compact-toolbar">
+                    <span className="compact-toolbar-title">
+                      {t("common:aboutTitle")}
+                    </span>
+                    <span className="compact-toolbar-meta">
+                      {t("common:aboutDescription")}
+                    </span>
+                  </div>
                   <h2>{t("common:aboutProgressTitle")}</h2>
                   <p>{t("common:aboutProgress")}</p>
                   <h2>{t("common:aboutBrowserTitle")}</h2>
@@ -274,7 +284,16 @@ export default function App() {
                 <ToolPageLayout
                   title={t("common:privacyTitle")}
                   description={t("common:privacyDescription")}
+                  className="info-page"
                 >
+                  <div className="compact-toolbar">
+                    <span className="compact-toolbar-title">
+                      {t("common:privacyTitle")}
+                    </span>
+                    <span className="compact-toolbar-meta">
+                      {t("common:privacyDescription")}
+                    </span>
+                  </div>
                   <h2>{t("common:storageTitle")}</h2>
                   <p>{t("common:storageDescription")}</p>
                   <h2>{t("common:choiceTitle")}</h2>

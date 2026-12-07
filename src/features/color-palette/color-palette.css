@@ -6,8 +6,8 @@
 .cp-workspace {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-top: 24px;
+  gap: 16px;
+  margin-top: 0;
 }
 
 .cp-mono {
@@ -25,9 +25,9 @@
 .cp-toolbar {
   display: grid;
   grid-template-columns: minmax(220px, 1.1fr) minmax(260px, 1.5fr) auto auto;
-  gap: 16px;
+  gap: 12px;
   align-items: end;
-  padding: 20px;
+  padding: 12px 16px;
   background: var(--color-background-subtle);
   border-radius: var(--radius-card);
 }
@@ -867,7 +867,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
+  min-height: 40px;
+}
+
+.cp-view-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
 }
 
 .cp-view-tabs {

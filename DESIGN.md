@@ -411,16 +411,31 @@ systematic foundation — the design equivalent of a well-typed API.
 - Content typically spans 8-12 columns for readable line lengths
 - Full-bleed sections alternate with contained content
 
+### Page Layout & Viewport Priority (Content-First / Viewport-First)
+
+For utility and workbench web applications (such as Web Box), **content-first viewport priority overrides marketing hero patterns**:
+
+1. **Core Principle (Content-First / Viewport-First)**
+   - The primary goal of a tool-oriented web application is high-efficiency task execution. **Above-the-fold browser viewport space must be yielded to the core workspace and active content**, minimizing dead whitespace and unnecessary vertical scrolling.
+2. **Prohibited Patterns (Anti-Patterns)**
+   - **Never** place oversized page titles (e.g., large visual `h1`, Hero Banners, `text-2xl`/`text-3xl`+ display headings, or tall module/tool title blocks) at the top of any module or tool page.
+   - **Never** keep multi-line tool descriptions, decorative subtitles, or excessive top `padding`/`margin` permanently stacked above the workspace.
+3. **Recommended Alternatives**
+   - **Page Identity**: Communicate the current module and tool consistently through the top global navigation bar active state, compact breadcrumb (`Breadcrumb`), sidebar active item, and browser tab `<title>`, plus an accessible `sr-only` `<h1>` / `aria-label` — never repeat a large visual heading inside the content canvas.
+   - **Compact In-Tool Toolbar**: When a page needs a local heading, mode switch, filter, or primary actions, merge them into a **single-row Compact Toolbar** with disciplined height (recommended `≤ 40px–48px`) and body-aligned label typography (`14px–16px`).
+   - **On-Demand Help Disclosure**: Fold tool usage guides, keyboard shortcuts, and feature descriptions into a `?` help icon button (Tooltip / Popover / Dialog) aligned to the right side of the toolbar so users inspect it on demand without consuming default viewport height.
+
 ### Whitespace Philosophy
 
-- **Functional density**: Carbon favors productive density over expansive
-  whitespace. Sections are tightly packed compared to consumer design systems —
-  this reflects IBM's enterprise DNA.
-- **Background-color zoning**: Instead of massive padding between sections, IBM
-  uses alternating background colors (white → gray 10 → white) to create visual
-  separation with minimal vertical space.
-- **Consistent 48px rhythm**: Major section transitions use 48px vertical
-  spacing. Hero sections may use 80px–96px.
+- **Functional density**: Favor productive density over expansive whitespace.
+  Keep top container spacing compact (`8px–16px`) so core workspaces (swatch
+  walls, editors, cheat sheets, directories) appear immediately above the fold.
+- **Background-color zoning**: Instead of massive padding between sections, use
+  subtle surface layering to create visual separation with minimal vertical
+  space.
+- **Disciplined vertical rhythm**: Keep toolbar-to-content gaps at `12px–16px`
+  and section transitions at `20px–32px`. Do not apply marketing hero spacing
+  (`80px–96px`) to tool or module pages.
 
 ### Border Radius Scale
 
@@ -468,9 +483,18 @@ matters.
 - Maintain the 48px default button height and asymmetric padding for icon
   accommodation
 - Apply Blue 60 (`#0f62fe`) as the sole accent — one blue to rule them all
+- Enforce Content-First / Viewport-First layout on all module and tool pages:
+  identify pages via global nav, compact breadcrumbs, sidebar active state,
+  browser title, and `sr-only` `<h1>`; merge local controls into a single-row
+  compact toolbar (`≤ 40px–48px`, `14px–16px` text); tuck help/descriptions
+  behind a `?` toolbar icon
 
 ### Don't
 
+- Don't place oversized visual `h1` headings, Hero Banners, or multi-line
+  introductory blocks at the top of any module or tool page
+- Don't waste above-the-fold height with oversized top padding/margin above the
+  core workspace
 - Don't round button corners — 0px radius is the Carbon identity
 - Don't use shadows on cards or tiles — flatness is the point
 - Don't introduce additional accent colors — IBM's system is monochromatic +
@@ -539,11 +563,11 @@ matters.
 
 ### Example Component Prompts
 
-- "Create a hero section on white background. Headline at 60px IBM Plex Sans
-  weight 300, line-height 1.17, color #161616. Subtitle at 16px weight 400,
-  line-height 1.50, color #525252, max-width 640px. Blue CTA button (#0f62fe
-  background, #ffffff text, 0px border-radius, 48px height, 14px 63px 14px 15px
-  padding)."
+- "Build a Content-First tool workspace: omit any visual Hero or large `h1`
+  (keep an `sr-only` `<h1>` for semantics). Place mode tabs, filters, and
+  primary actions in a single-row compact toolbar (`≤ 44px` height, `14px`
+  labels) with a right-aligned `?` help popover button for usage notes and
+  shortcuts, followed immediately (`12px–16px` gap) by the main content area."
 - "Design a card tile: #f4f4f4 background, 0px border-radius, 16px padding.
   Title at 20px IBM Plex Sans weight 600, line-height 1.40, color #161616. Body
   at 14px weight 400, letter-spacing 0.16px, line-height 1.29, color #525252.
@@ -570,5 +594,6 @@ matters.
    shadows
 6. Inputs have bottom-border only, never fully boxed
 7. Use `--cds-` prefix for token naming to stay Carbon-compatible
-8. 48px is the universal interactive element height
+8. Keep interactive controls within a disciplined `40px–48px` height and never
+   add oversized visual page titles or hero headers above tool workspaces
 designkit·an open registry for DESIGN.md kits

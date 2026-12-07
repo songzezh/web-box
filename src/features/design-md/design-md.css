@@ -7,12 +7,6 @@
   font-weight: 600;
 }
 
-.dm-mode-summary {
-  margin: 4px 0 8px;
-  font-size: 13px;
-  color: var(--cds-text-secondary);
-}
-
 .dm-content-actions {
   display: flex;
   flex-wrap: wrap;

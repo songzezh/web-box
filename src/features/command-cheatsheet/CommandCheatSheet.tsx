@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Info, Star, X } from "lucide-react";
 import { ToolPageLayout } from "../../components/Tools";
+import { PageHelpButton } from "../../components/PageHelpButton";
 import { useToolActivity } from "../../hooks/useToolActivity";
 import { commandCategories, commands } from "./data";
 import { filterCommands, shouldFocusSearch } from "./filter";
@@ -128,30 +129,65 @@ export default function CommandCheatSheet() {
       >
         <div className="command-sheet command-layout">
           <div className="command-content">
-            <label htmlFor="command-search">{t("cheatsheet.search")}</label>
-            <div className="command-search">
-              <input
-                id="command-search"
-                ref={input}
-                type="search"
-                placeholder={t("cheatsheet.search")}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                aria-keyshortcuts="/"
-              />
-              <button
-                className="command-clear"
-                type="button"
-                aria-label={t("cheatsheet.clear")}
-                title={t("cheatsheet.clear")}
-                disabled={!query}
-                onClick={() => {
-                  setQuery("");
-                  input.current?.focus();
-                }}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
+            <div className="command-toolbar">
+              <label htmlFor="command-search" className="sr-only">
+                {t("cheatsheet.search")}
+              </label>
+              <div className="command-search">
+                <input
+                  id="command-search"
+                  ref={input}
+                  type="search"
+                  placeholder={t("cheatsheet.search")}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  aria-keyshortcuts="/"
+                />
+                <button
+                  className="command-clear"
+                  type="button"
+                  aria-label={t("cheatsheet.clear")}
+                  title={t("cheatsheet.clear")}
+                  disabled={!query}
+                  onClick={() => {
+                    setQuery("");
+                    input.current?.focus();
+                  }}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="command-results-bar">
+                <p className="command-count" role="status">
+                  {t("cheatsheet.count", { count: results.length })}
+                </p>
+                <button
+                  className="command-favorite"
+                  type="button"
+                  aria-pressed={activity.favorite}
+                  aria-label={t(
+                    activity.favorite
+                      ? "cheatsheet.unfavorite"
+                      : "cheatsheet.favorite",
+                  )}
+                  title={t(
+                    activity.favorite
+                      ? "cheatsheet.unfavorite"
+                      : "cheatsheet.favorite",
+                  )}
+                  onClick={activity.toggleFavorite}
+                >
+                  <Star
+                    size={16}
+                    fill={activity.favorite ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
+                </button>
+                <PageHelpButton
+                  title={t("command-cheatsheet.name")}
+                  description={t("command-cheatsheet.description")}
+                />
+              </div>
             </div>
             <div className="command-mobile-categories">
               <label htmlFor="command-category-select">
@@ -168,33 +204,6 @@ export default function CommandCheatSheet() {
                   </option>
                 ))}
               </select>
-            </div>
-            <div className="command-results-bar">
-              <p className="command-count" role="status">
-                {t("cheatsheet.count", { count: results.length })}
-              </p>
-              <button
-                className="command-favorite"
-                type="button"
-                aria-pressed={activity.favorite}
-                aria-label={t(
-                  activity.favorite
-                    ? "cheatsheet.unfavorite"
-                    : "cheatsheet.favorite",
-                )}
-                title={t(
-                  activity.favorite
-                    ? "cheatsheet.unfavorite"
-                    : "cheatsheet.favorite",
-                )}
-                onClick={activity.toggleFavorite}
-              >
-                <Star
-                  size={16}
-                  fill={activity.favorite ? "currentColor" : "none"}
-                  aria-hidden="true"
-                />
-              </button>
             </div>
             {activity.error && (
               <p role="alert">

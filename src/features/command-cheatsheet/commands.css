@@ -4,23 +4,26 @@
  * 命令列表与原生 dialog 的共享样式，复用现有 Carbon 主题变量。
  */
 .command-page .content-page {
-    padding-top: 24px;
-}
-
-.command-page .lead {
-    margin-top: 12px;
-    font-size: 16px;
-    max-width: 1120px;
+    padding-top: 8px;
 }
 
 .command-sheet {
     min-width: 0;
-    margin-top: 16px;
+    margin-top: 0;
+}
+
+.command-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 40px;
+    margin-bottom: 8px;
 }
 
 .command-sheet button {
-    min-height: 48px;
-    padding: 8px 16px;
+    min-height: 40px;
+    padding: 6px 14px;
     border: 0;
     background: var(--color-surface-muted);
     color: var(--color-text-primary);
@@ -29,6 +32,20 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+}
+
+.command-sheet .page-help-trigger {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+}
+
+.command-sheet .page-help-trigger:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
 }
 
 .command-sheet button:hover {
@@ -48,6 +65,7 @@
 
 .command-search {
     display: flex;
+    flex: 1 1 240px;
     min-width: 0;
     gap: 4px;
 }
@@ -55,14 +73,15 @@
 .command-search input {
     min-width: 0;
     flex: 1;
-    height: 48px;
+    height: 40px;
 
     border: 1px solid var(--color-input-border);
 
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
-    padding: 0 16px;
+    padding: 0 12px;
     font: inherit;
+    font-size: 14px;
 
     border-radius: var(--radius-control);
 }
@@ -72,7 +91,7 @@
 }
 
 .command-search .command-clear {
-    width: 48px;
+    width: 40px;
     padding: 0;
     flex-shrink: 0;
 }
@@ -80,24 +99,26 @@
 .command-results-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
     min-height: 40px;
+    margin-left: auto;
  }
 
 .command-count {
     color: var(--cds-text-secondary);
-    font-size: 14px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 .command-results-bar .command-favorite {
-    width: 40px;
-    min-height: 40px;
+    width: 36px;
+    min-height: 36px;
     padding: 0;
     background: transparent;
 }
 
 .command-group {
-    margin: 16px 0 0;
+    margin: 8px 0 0;
 }
 
 .command-results-bar+.command-group {

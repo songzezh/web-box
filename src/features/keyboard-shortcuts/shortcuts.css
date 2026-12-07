@@ -4,21 +4,24 @@
  *
  * 快捷键工具布局；桌面侧栏与移动 dialog 按断点切换，抽屉层覆盖当前页面。
  */
-.shortcuts-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block: 16px; }
-.shortcuts-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.shortcuts-controls select { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
+.shortcuts-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 40px; margin-bottom: 10px; }
+.shortcuts-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+.shortcuts-platform-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--cds-text-secondary); }
+.shortcuts-toolbar select { min-height: 36px; padding: 6px 12px; font-size: 13px; color: var(--cds-text-primary); background: var(--cds-layer-01); border: 1px solid var(--color-input-border); border-radius: var(--radius-control); }
+.shortcuts-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-block: 8px; }
+.shortcuts-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.shortcuts-controls select { min-height: 36px; padding: 6px 12px; font-size: 13px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
     border-radius: var(--radius-control);
 }
-.shortcuts-filters input[type="search"] { min-height: 40px; padding: 8px 16px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
+.shortcuts-filters input[type="search"] { min-height: 36px; padding: 6px 12px; font-size: 13px; color: var(--cds-text-primary); background: var(--cds-layer-01);  border: 1px solid var(--color-input-border);
     border-radius: var(--radius-control);
 }
-.shortcut-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 8px; align-items: start; margin-block: 24px; }
-.shortcut-results > p { grid-column: 1 / -1; margin-block: 0 8px; }
+.shortcut-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 8px; align-items: start; margin-block: 12px; }
+.shortcut-results > p { grid-column: 1 / -1; margin-block: 0 4px; font-size: 13px; color: var(--cds-text-secondary); }
 @media (max-width: 672px) { .shortcuts-filters label { width: 100%; } .shortcuts-filters select, .shortcuts-filters input[type="search"] { width: 100%; } }
-.shortcuts-help { color: var(--cds-text-secondary); font-size: 14px; margin-block: 16px; }
-.shortcuts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+.shortcuts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
 .shortcuts-content { min-width: 0; }
-.shortcuts-content > h2 { margin: 0; font-size: 24px; font-weight: 400; }
+.shortcuts-toolbar > h2 { margin: 0; font-size: 15px; font-weight: 600; }
 .application-sidebar {  position: sticky; top: calc(var(--app-header-height) + 24px); max-height: calc(100dvh - var(--app-header-height) - 48px); display: flex; flex-direction: column; min-height: 0;  padding-right: 16px;  }
 .application-sidebar h2, .application-drawer h2 { margin: 0; padding: 12px; font-size: 14px; font-weight: 600; }
 .application-list { overflow-y: auto; min-height: 0; }

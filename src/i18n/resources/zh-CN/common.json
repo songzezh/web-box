@@ -58,5 +58,6 @@
   "commandCode.copy": "复制命令",
   "commandCode.copied": "已复制",
   "commandCode.failed": "复制失败。剪贴板需要支持的浏览器、安全上下文及权限，请选中命令手动复制。",
-  "commandCode.command": "命令"
+  "commandCode.command": "命令",
+  "pageHelp": "页面说明与帮助"
 }

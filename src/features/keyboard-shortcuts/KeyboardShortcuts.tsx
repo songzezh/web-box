@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToolPageLayout } from '../../components/Tools'
+import { PageHelpButton } from '../../components/PageHelpButton'
 import { ShortcutItem } from '../../components/shortcuts'
 import { vimShortcuts } from './vim-data'
 import { categories, modes, matchesShortcut, shortcutSteps } from './shortcut-model'
@@ -52,21 +53,28 @@ export default function KeyboardShortcuts() {
     <div className="shortcuts-layout">
     <ApplicationSidebar selected={app} onSelect={value => { setApp(value); setExpandedId(null) }} />
     <section className="shortcuts-content" aria-labelledby="shortcut-application-title">
-    <h2 id="shortcut-application-title">{t(applicationNameKey(app))}</h2>
-    <div className="shortcuts-controls">
-      <label>{t('keyboard.platform')} <select value={platform} onChange={event => { setPlatform(event.target.value as 'windows' | 'mac'); setExpandedId(null) }}><option value="windows">Windows / Linux</option><option value="mac">macOS</option></select></label>
+    <div className="shortcuts-toolbar">
+      <h2 id="shortcut-application-title">{t(applicationNameKey(app))}</h2>
+      <div className="shortcuts-toolbar-actions">
+        <label className="shortcuts-platform-label">{t('keyboard.platform')} <select value={platform} onChange={event => { setPlatform(event.target.value as 'windows' | 'mac'); setExpandedId(null) }}><option value="windows">Windows / Linux</option><option value="mac">macOS</option></select></label>
+        <PageHelpButton
+          title={t('keyboard-shortcuts.name')}
+          description={t('keyboard-shortcuts.description')}
+        >
+          {app === 'vim' && <p className="page-help-desc">{t('shortcuts.instructions')}</p>}
+        </PageHelpButton>
+      </div>
     </div>
     {/* Vim-only controls retain their filter state when switching applications; general chords use platform selection only.
         切换应用时保留 Vim 专属筛选状态；通用组合键仅使用平台选择。 */}
-    {app === 'vim' && <>
+    {app === 'vim' && (
       <div className="shortcuts-controls shortcuts-filters">
         <label>{t('shortcuts.search')}<input type="search" value={query} onChange={event => { setQuery(event.target.value); setExpandedId(null) }} /></label>
         <label>{t('shortcuts.category')}<select value={category} onChange={event => { setCategory(event.target.value); setExpandedId(null) }}><option value="">{t('cheatsheet.all')}</option>{categories.map(value => <option key={value} value={value}>{t(`shortcuts.category.${value}`)}</option>)}</select></label>
         <label>{t('shortcuts.mode')}<select value={mode} onChange={event => { setMode(event.target.value); setExpandedId(null) }}><option value="">{t('cheatsheet.all')}</option>{modes.map(value => <option key={value}>{value}</option>)}</select></label>
         <label>{t('shortcuts.compatibility')}<select value={compatibility} onChange={event => { setCompatibility(event.target.value); setExpandedId(null) }}><option value="">{t('cheatsheet.all')}</option>{(['vi-vim', 'vim', 'conditional'] as const).map(value => <option key={value} value={value}>{t(`shortcuts.compatibility.${value}`)}</option>)}</select></label>
       </div>
-      <p className="shortcuts-help">{t('shortcuts.instructions')}</p>
-    </>}
+    )}
     <div className="shortcut-results">
       <p role="status">{t('shortcuts.count', { count: app === 'general' ? combinations.length : visible.length })}</p>
       {app === 'general' ? combinations.map(combo => {

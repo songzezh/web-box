@@ -89,47 +89,58 @@
 }
 
 .rl-content {
-    padding: 16px 32px 48px;
+    padding: 12px 24px 32px;
     min-width: 0
 }
 
-/* Reading-first landing page: existing semantic tokens, no independent theme or cards.
- * 文档式首页复用主题变量；分类为轻量整行链接，窄屏保持清晰的阅读顺序。 */
+/* Content-First landing page: compact toolbar + inline stats, existing semantic tokens.
+ * 内容优先首页：单行紧凑工具栏与内联统计，复用主题变量。 */
 .rl-overview {
     max-width: 1120px;
     margin-inline: auto;
-    padding-top: 12px;
+    padding-top: 0;
+}
+
+.rl-overview-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 40px;
 }
 
 .rl-overview-navigation {
     display: flex;
-    min-height: 40px;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
 }
 
-.rl-overview h1 {
-    font-size: clamp(28px, 3vw, 36px);
-    line-height: 1.2;
-    font-weight: 400;
-    margin: 0 0 16px;
-    letter-spacing: -.025em;
+.rl-layout .page-help-trigger {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+}
+
+.rl-layout .page-help-trigger:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
 }
 
 .rl-overview h2 {
-    font-size: 22px;
+    font-size: 16px;
     line-height: 1.35;
-    font-weight: 400;
-    margin: 0 0 12px;
+    font-weight: 600;
+    margin: 0 0 8px;
 }
 
 .rl-overview p {
     color: var(--cds-text-secondary);
-    line-height: 1.65;
+    line-height: 1.6;
     margin: 0;
-}
-
-.rl-overview-intro>p {
-    max-width: 72ch;
-    font-size: 16px;
 }
 
 .rl-overview a {
@@ -146,14 +157,15 @@
 .rl-overview-statistics {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px 44px;
-    margin: 28px 0;
+    gap: 10px 24px;
+    margin: 12px 0 4px;
 }
 
 .rl-overview-statistics>div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 4px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
 }
 
 .rl-overview-statistics dt {
@@ -164,16 +176,19 @@
 
 .rl-overview-statistics dd {
     margin: 0;
-    font-size: 24px;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
 }
 
 .rl-overview-search {
     display: flex;
+    flex: 1 1 260px;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    min-width: 0;
 }
 
 .rl-overview-search .rl-search {
@@ -189,15 +204,15 @@
 .rl-overview-all {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 8px;
-    min-height: 44px;
+    gap: 6px;
+    padding: 6px 8px;
+    min-height: 36px;
+    white-space: nowrap;
 }
 
 .rl-overview-section {
-
-    margin-top: 36px;
-    padding-top: 28px;
+    margin-top: 20px;
+    padding-top: 16px;
 }
 
 .rl-overview-organization {

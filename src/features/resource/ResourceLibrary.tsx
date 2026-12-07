@@ -513,35 +513,39 @@ export default function ResourceLibrary({
           </div>
         )}
         {isOverview ? (
-          <>
-            <div
-              className="rl-overview-navigation"
-              role="group"
-              aria-label={t("lib.navigationScroll")}
-            >
-              <button
-                className="rl-desktop-toggle"
-                aria-label={t(collapsed ? "lib.expandSidebar" : "lib.collapse")}
-                aria-expanded={!collapsed}
-                onClick={() => setCollapsed(!collapsed)}
+          <ResourceOverview
+            db={db}
+            leadingActions={
+              <div
+                className="rl-overview-navigation"
+                role="group"
+                aria-label={t("lib.navigationScroll")}
               >
-                {collapsed ? (
-                  <PanelLeftOpen size={18} />
-                ) : (
-                  <PanelLeftClose size={18} />
-                )}
-              </button>
-              <button
-                ref={trigger}
-                className="rl-mobile-toggle"
-                aria-label={t("lib.title")}
-                onClick={() => drawer.current?.showModal()}
-              >
-                <Menu size={18} />
-              </button>
-            </div>
-            <ResourceOverview db={db} />
-          </>
+                <button
+                  className="rl-desktop-toggle"
+                  aria-label={t(
+                    collapsed ? "lib.expandSidebar" : "lib.collapse",
+                  )}
+                  aria-expanded={!collapsed}
+                  onClick={() => setCollapsed(!collapsed)}
+                >
+                  {collapsed ? (
+                    <PanelLeftOpen size={18} />
+                  ) : (
+                    <PanelLeftClose size={18} />
+                  )}
+                </button>
+                <button
+                  ref={trigger}
+                  className="rl-mobile-toggle"
+                  aria-label={t("lib.title")}
+                  onClick={() => drawer.current?.showModal()}
+                >
+                  <Menu size={18} />
+                </button>
+              </div>
+            }
+          />
         ) : (
           <>
             <div

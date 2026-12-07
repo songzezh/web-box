@@ -312,7 +312,7 @@
 .ip-page {
     display: flex;
     gap: 24px;
-    height: calc(100dvh - var(--app-header-height) - 56px);
+    height: calc(100dvh - var(--app-header-height) - 36px);
     padding: 0;
     min-height: 360px;
 }
@@ -323,12 +323,26 @@
 }
 
 .ip-main {
-    padding: 16px 24px 16px 0;
+    padding: 10px 24px 12px 0;
     flex: 1;
     min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+.ip-page .page-help-trigger {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+}
+
+.ip-page .page-help-trigger:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
 }
 
 .ip-toolbar {

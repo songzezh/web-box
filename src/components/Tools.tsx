@@ -62,24 +62,32 @@ export function ResourceCard({ resource }: { resource: ExternalResource }) {
   );
 }
 /**
- * Shared tool/information page shell; the caller supplies translated title/description
- * and page children.
+ * Shared Content-First tool/information page shell; renders a visually hidden semantic
+ * <h1> for accessibility while keeping above-the-fold viewport space for workspace content.
  *
- * 工具与说明页共用的页面壳；title、description 是已翻译文案，children 是调用方提供的页面内容。
+ * 内容优先的工具与说明页共用容器；保留 sr-only 语义 <h1> 满足无障碍与焦点管理，
+ * 不在正文顶部堆砌大号视觉标题或长介绍区块，最大化首屏工作区空间。
  */
 export function ToolPageLayout({
   title,
   description,
+  className,
   children,
 }: {
   title: string;
-  description: string;
+  description?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="page-grid content-page">
-      <h1>{title}</h1>
-      <p className="lead">{description}</p>
+    <section
+      className={`page-grid content-page${className ? ` ${className}` : ""}`}
+      aria-label={title}
+    >
+      <h1 className="sr-only" tabIndex={-1}>
+        {title}
+      </h1>
+      {description && <p className="sr-only">{description}</p>}
       {children}
     </section>
   );

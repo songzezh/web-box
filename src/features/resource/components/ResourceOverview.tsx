@@ -1,15 +1,22 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { ArrowRight, Folder, Search, Tags } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import type { Library, LocalizedText } from "../types";
 import { resourceTypeLabel } from "../presentation";
 import { resourceOverview } from "../overview";
 import { useResourceTranslation } from "../useResourceTranslation";
+import { PageHelpButton } from "../../../components/PageHelpButton";
 
-/** A reading-first entry into the existing library. Search submits to the list route.
- * 阅读与发现优先的统一入口；搜索提交后进入既有列表，标签不作为目录树层级。
+/** A Content-First entry into the existing library. Search submits to the list route.
+ * 内容优先的统一资源库入口；移除大号标题与常驻介绍，搜索提交后进入既有列表。
  */
-export function ResourceOverview({ db }: { db: Library }) {
+export function ResourceOverview({
+  db,
+  leadingActions,
+}: {
+  db: Library;
+  leadingActions?: ReactNode;
+}) {
   const { t, i18n } = useResourceTranslation();
   const navigate = useNavigate();
   const data = useMemo(() => resourceOverview(db), [db]);
@@ -23,20 +30,9 @@ export function ResourceOverview({ db }: { db: Library }) {
   const number = new Intl.NumberFormat(zh ? "zh-CN" : "en");
   return (
     <div className="rl-overview">
-      <header className="rl-overview-intro">
-        <h1>{t("lib.title")}</h1>
-        <p>{t("overview.description")}</p>
-        <dl
-          className="rl-overview-statistics"
-          aria-label={t("overview.glance")}
-        >
-          {Object.entries(data.statistics).map(([key, count]) => (
-            <div key={key}>
-              <dt>{t(`overview.stat.${key}`)}</dt>
-              <dd>{number.format(count)}</dd>
-            </div>
-          ))}
-        </dl>
+      <h1 className="sr-only">{t("lib.title")}</h1>
+      <div className="rl-overview-toolbar">
+        {leadingActions}
         <form
           className="rl-overview-search"
           role="search"
@@ -51,7 +47,7 @@ export function ResourceOverview({ db }: { db: Library }) {
           }}
         >
           <label className="rl-search">
-            <Search size={18} aria-hidden="true" />
+            <Search size={16} aria-hidden="true" />
             <input
               name="q"
               type="search"
@@ -64,10 +60,26 @@ export function ResourceOverview({ db }: { db: Library }) {
           </button>
           <Link to="/resource/all" className="rl-overview-all">
             {t("lib.all")}
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </form>
-      </header>
+        <PageHelpButton
+          title={t("lib.title")}
+          description={t("overview.description")}
+          keepMounted
+        />
+      </div>
+      <dl
+        className="rl-overview-statistics"
+        aria-label={t("overview.glance")}
+      >
+        {Object.entries(data.statistics).map(([key, count]) => (
+          <div key={key}>
+            <dt>{t(`overview.stat.${key}`)}</dt>
+            <dd>{number.format(count)}</dd>
+          </div>
+        ))}
+      </dl>
 
       <section
         className="rl-overview-section"

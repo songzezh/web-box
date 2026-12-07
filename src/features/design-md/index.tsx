@@ -17,6 +17,7 @@ import {
   useState,
 } from "react";
 import { ArrowDownWideNarrow, Menu } from "lucide-react";
+import { PageHelpButton } from "../../components/PageHelpButton";
 import {
   SidebarContainer,
   SidebarDrawer,
@@ -447,6 +448,11 @@ export default function DesignMdGenerator() {
             </div>
           </details>
 
+          <PageHelpButton
+            title={label("title")}
+            description={activeModeDescription}
+          />
+
           <input
             ref={fileInput}
             hidden
@@ -455,8 +461,6 @@ export default function DesignMdGenerator() {
             onChange={(e) => void importData(e.target.files?.[0])}
           />
         </div>
-
-        <p className="dm-mode-summary">{activeModeDescription}</p>
 
         <div
           ref={listViewport}

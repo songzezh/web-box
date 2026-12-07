@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { FilePlus2, Minus, Palette, Plus, Shuffle, Sparkles } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
+import { PageHelpButton } from "../../components/PageHelpButton";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
@@ -361,7 +362,22 @@ export default function ColorPalettePage() {
               <span>{label("tabBuilder")}</span>
             </button>
           </div>
-          <span className="cp-local-notice">{label("localNotice")}</span>
+          <div className="cp-view-bar-right">
+            {activeTab === "generator" && activePaletteName && (
+              <span className="cp-active-preset-badge">
+                {activePaletteName}
+              </span>
+            )}
+            <span className="cp-local-notice">{label("localNotice")}</span>
+            <PageHelpButton
+              title={copy.tool("color-palette", "name")}
+              description={copy.tool("color-palette", "description")}
+            >
+              <p className="page-help-desc">
+                <kbd className="cp-kbd">Space</kbd> {label("spaceHint")}
+              </p>
+            </PageHelpButton>
+          </div>
         </div>
 
         {activeTab === "generator" ? (
@@ -468,17 +484,6 @@ export default function ColorPalettePage() {
                 </button>
               </div>
             </section>
-
-            <div className="cp-toolbar-meta">
-              <span>
-                <kbd className="cp-kbd">Space</kbd> {label("spaceHint")}
-              </span>
-              {activePaletteName && (
-                <span className="cp-active-preset-badge">
-                  {activePaletteName}
-                </span>
-              )}
-            </div>
 
             <section
               className="cp-swatch-grid"

@@ -15,5 +15,15 @@ import { ToolPageLayout } from '../components/Tools'
  */
 export default function NotFoundPage() {
   const { t } = useTranslation(['common', 'navigation', 'categories', 'resources', 'tools'])
-  return <ToolPageLayout title={t('common:notFoundTitle')} description={t('common:notFoundDescription')}><Link className="text-link" to="/">{t('common:returnCategories')}</Link></ToolPageLayout>
+  return (
+    <ToolPageLayout title={t('common:notFoundTitle')} description={t('common:notFoundDescription')}>
+      <div className="empty-state">
+        <div>
+          <h2>{t('common:notFoundTitle')}</h2>
+          <p>{t('common:notFoundDescription')}</p>
+          <Link className="text-link" to="/">{t('common:returnCategories')}</Link>
+        </div>
+      </div>
+    </ToolPageLayout>
+  )
 }
