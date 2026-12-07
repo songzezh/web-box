@@ -50,6 +50,7 @@ const CommandCheatSheet = lazy(
 const KeyboardShortcuts = lazy(
   () => import("./features/keyboard-shortcuts/KeyboardShortcuts"),
 );
+const ApiClientPage = lazy(() => import("./features/api-client/ApiClientPage"));
 
 /**
  * Dispatch implemented tools by route ID; registered placeholders and unknown IDs have
@@ -81,7 +82,9 @@ function ToolPage() {
       <div className="empty-state">
         <div>
           <span className="tag">{t("common:comingSoon")}</span>
-          <h2>{copy.tool(tool.id, "name")} — {t("common:plannedTitle")}</h2>
+          <h2>
+            {copy.tool(tool.id, "name")} — {t("common:plannedTitle")}
+          </h2>
           <p>{copy.tool(tool.id, "description")}</p>
           <p>{t("common:plannedDescription")}</p>
           <Link to={getCategoryPath(tool.categoryId)}>
@@ -219,10 +222,7 @@ export default function App() {
               path="/design/prompt-skill"
               element={<PromptSkill domain="design" />}
             />
-            <Route
-              path="/design/design-md"
-              element={<DesignMdGenerator />}
-            />
+            <Route path="/design/design-md" element={<DesignMdGenerator />} />
             <Route
               path="/design/color-palette"
               element={<ColorPalettePage />}
@@ -231,6 +231,7 @@ export default function App() {
               path="/development/prompt-skill"
               element={<PromptSkill domain="development" />}
             />
+            <Route path="/dev/api-client" element={<ApiClientPage />} />
             <Route
               path="/tools/prompt-skill"
               element={<Navigate to="/design/prompt-skill" replace />}

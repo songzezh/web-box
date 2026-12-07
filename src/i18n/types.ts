@@ -18,6 +18,7 @@ declare module 'i18next' {
       promptSkill: typeof import('../features/prompt-skill/i18n').en
       designMd: typeof import('../features/design-md/i18n').en
       colorPalette: typeof import('../features/color-palette/i18n').en
+      apiClient: typeof import('../features/api-client/i18n').en
     }
     keySeparator: false
   }

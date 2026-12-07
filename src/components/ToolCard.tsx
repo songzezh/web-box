@@ -16,6 +16,7 @@ import {
   Regex,
   Palette,
   FileCode,
+  Send,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -32,6 +33,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   image: Palette,
   palette: Palette,
   "file-code": FileCode,
+  send: Send,
 };
 
 /**

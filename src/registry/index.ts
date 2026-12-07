@@ -33,7 +33,8 @@ export type ToolIcon =
   | "regex"
   | "image"
   | "palette"
-  | "file-code";
+  | "file-code"
+  | "send";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -429,6 +430,17 @@ export const tools: ToolDefinition[] = [
     tags: ["prompts", "skills"],
   },
   {
+    id: "api-client",
+    icon: "send",
+    name: "API Client",
+    description:
+      "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export.",
+    categoryId: "dev-test",
+    path: "/dev/api-client",
+    status: "available",
+    tags: ["api", "rest", "http", "postman", "curl"],
+  },
+  {
     id: "design-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
@@ -607,6 +619,7 @@ export function validateRegistry(
     "development-prompt-skill": "/development/prompt-skill",
     "design-md": "/design/design-md",
     "color-palette": "/design/color-palette",
+    "api-client": "/dev/api-client",
   };
   for (const t of ts) {
     if (!cs.some((c) => c.id === t.categoryId))

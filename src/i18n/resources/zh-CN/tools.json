@@ -90,5 +90,7 @@
   "design-md.name": "Design.md 生成工具",
   "design-md.description": "记录、管理并生成规范的 Design.md 设计系统文档。",
   "color-palette.name": "配色工具",
-  "color-palette.description": "快速生成、预览与导出设计配色方案。"
+  "color-palette.description": "快速生成、预览与导出设计配色方案。",
+  "api-client.name": "RESTful API 调试工具",
+  "api-client.description": "轻量级纯内存 RESTful API 调试工具，支持 Postman 集合与环境导入导出及结果导出。"
 }
