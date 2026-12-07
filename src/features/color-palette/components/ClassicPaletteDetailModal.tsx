@@ -67,6 +67,7 @@ export default function ClassicPaletteDetailModal({
 }: ClassicPaletteDetailModalProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<ClassicDetailTab>("swatches");
 
   useEffect(() => {
@@ -85,6 +86,13 @@ export default function ClassicPaletteDetailModal({
       }
     };
   }, [palette.id]);
+
+  // Reset internal body scroll position whenever activeTab or palette changes
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [activeTab, palette.id]);
 
   const title = resolveLocalizedText(palette.name, isZh);
   const description = resolveLocalizedText(palette.description, isZh);
@@ -177,7 +185,7 @@ export default function ClassicPaletteDetailModal({
         </div>
       </div>
 
-      <div className="modal-window-body cp-detail-body">
+      <div ref={bodyRef} className="modal-window-body cp-detail-body">
         {activeTab === "swatches" && (
           <>
             <div className="cp-detail-hero-strip">

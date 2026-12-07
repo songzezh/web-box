@@ -884,11 +884,15 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     );
     assert.equal(detailDialog.querySelectorAll(".cp-detail-swatch-row").length, 5);
 
-    // Switch to Gradients & Transitions tab
+    // Switch to Gradients & Transitions tab and verify internal scroll container resets to top
+    const detailBody = detailDialog.querySelector(".cp-detail-body");
+    assert.ok(detailBody);
+    detailBody.scrollTop = 180;
     const gradientsTab = [
       ...detailDialog.querySelectorAll('.cp-detail-tabs [role="tab"]'),
     ].find((btn) => btn.textContent.includes("Gradients"));
     await act(async () => gradientsTab.click());
+    assert.equal(detailBody.scrollTop, 0);
     assert.ok(detailDialog.querySelector(".cp-grad-canvas"));
     assert.equal(detailDialog.querySelectorAll(".cp-trans-step-btn").length, 7);
 
