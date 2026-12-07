@@ -922,54 +922,16 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(copied.at(-1).includes("background-color:"));
     assert.ok(copied.at(-1).includes("color:"));
 
-    // Open sticky footer Export Image popover inside detail modal and toggle theme/details
-    const footerImageBtn = [
-      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
-    ].find((btn) => btn.textContent.includes("Export Image"));
-    assert.ok(footerImageBtn);
-    await act(async () => footerImageBtn.click());
-    const imgPopover = detailDialog.querySelector(".cp-detail-img-popover");
-    assert.ok(imgPopover);
-    const darkThemeBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
-      (btn) => btn.textContent.includes("Dark"),
-    );
-    await act(async () => darkThemeBtn.click());
-    assert.equal(darkThemeBtn.getAttribute("aria-pressed"), "true");
-    // Switch popover layout to Primary BG, pick 3rd color dot, switch to 16:9 & HEX + Name
-    const popoverPrimaryBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
-      (btn) => btn.textContent.includes("Primary BG"),
-    );
-    await act(async () => popoverPrimaryBtn.click());
-    const popoverDots = imgPopover.querySelectorAll(".cp-img-primary-dot");
-    assert.equal(popoverDots.length, 5);
-    await act(async () => popoverDots[2].click());
-    assert.equal(popoverDots[2].getAttribute("aria-pressed"), "true");
-    const popover169Btn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
-      (btn) => btn.textContent.trim() === "16:9",
-    );
-    await act(async () => popover169Btn.click());
-    assert.equal(popover169Btn.getAttribute("aria-pressed"), "true");
-    const popoverHexNameBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
-      (btn) => btn.textContent.includes("HEX + Name"),
-    );
-    await act(async () => popoverHexNameBtn.click());
-    assert.equal(popoverHexNameBtn.getAttribute("aria-pressed"), "true");
-    assert.ok(
-      [...imgPopover.querySelectorAll("button")].some((b) =>
-        b.textContent.includes("Download PNG"),
-      ),
-    );
-    assert.ok(
-      [...imgPopover.querySelectorAll("button")].some((b) =>
-        b.textContent.includes("Copy Image"),
-      ),
-    );
+    // Redundant footer bar has been removed; Apply to Editor lives inline beside detail tabs
+    assert.equal(detailDialog.querySelector(".cp-detail-footer"), null);
+    assert.ok(detailDialog.querySelector(".cp-detail-nav-row .cp-detail-apply-btn"));
 
-    // Use sticky footer "Export Code" button to switch to Export tab and copy CSS variables
-    const footerExportBtn = [
-      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
-    ].find((btn) => btn.textContent.includes("Export Code"));
-    await act(async () => footerExportBtn.click());
+    // Switch to Export tab directly to copy CSS variables and verify built-in PNG Image exporter
+    const detailExportTab = [
+      ...detailDialog.querySelectorAll('.cp-detail-tabs [role="tab"]'),
+    ].find((btn) => btn.textContent.trim() === "Export");
+    assert.ok(detailExportTab);
+    await act(async () => detailExportTab.click());
     const copyCodeBtn = [
       ...detailDialog.querySelectorAll("button"),
     ].find((btn) => btn.textContent.includes("Copy code"));
@@ -977,10 +939,53 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(copied.at(-1).includes(":root {"));
     assert.ok(copied.at(-1).includes("#B22C24"));
 
-    // Apply Forbidden City Crimson into main editor from sticky footer
-    const applyBtn = [
-      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
-    ].find((btn) => btn.textContent.includes("Apply to Editor"));
+    // Verify PNG Image tab inside modal Export tab works with Dark/Primary BG/16:9/HEX + Name
+    const modalPngTab = [
+      ...detailDialog.querySelectorAll('.cp-tabs [role="tab"]'),
+    ].find((btn) => btn.textContent.includes("PNG Image"));
+    assert.ok(modalPngTab);
+    await act(async () => modalPngTab.click());
+    const modalImgExport = detailDialog.querySelector(".cp-img-export");
+    assert.ok(modalImgExport);
+    const darkThemeBtn = [...modalImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("Dark"),
+    );
+    await act(async () => darkThemeBtn.click());
+    assert.equal(darkThemeBtn.getAttribute("aria-pressed"), "true");
+    const modalPrimaryBtn = [...modalImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("Primary BG"),
+    );
+    await act(async () => modalPrimaryBtn.click());
+    const modalDots = modalImgExport.querySelectorAll(".cp-img-primary-dot");
+    assert.equal(modalDots.length, 5);
+    await act(async () => modalDots[2].click());
+    assert.equal(modalDots[2].getAttribute("aria-pressed"), "true");
+    const modal169Btn = [...modalImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.trim() === "16:9",
+    );
+    await act(async () => modal169Btn.click());
+    assert.equal(modal169Btn.getAttribute("aria-pressed"), "true");
+    const modalHexNameBtn = [...modalImgExport.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("HEX + Name"),
+    );
+    await act(async () => modalHexNameBtn.click());
+    assert.equal(modalHexNameBtn.getAttribute("aria-pressed"), "true");
+    assert.ok(
+      [...modalImgExport.querySelectorAll("button")].some((b) =>
+        b.textContent.includes("Download PNG"),
+      ),
+    );
+    assert.ok(
+      [...modalImgExport.querySelectorAll("button")].some((b) =>
+        b.textContent.includes("Copy Image"),
+      ),
+    );
+
+    // Apply Forbidden City Crimson into main editor from inline header/tab CTA
+    const applyBtn = detailDialog.querySelector(
+      ".cp-detail-nav-row .cp-detail-apply-btn",
+    );
+    assert.ok(applyBtn);
     await act(async () => applyBtn.click());
 
     // Modal closed and switched back to generator tab with applied colors

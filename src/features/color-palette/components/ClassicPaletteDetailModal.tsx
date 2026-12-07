@@ -1,12 +1,13 @@
 /**
- * @file Upgraded native detail modal for a classic color palette: widened layout with
- * fixed header, metadata overview, 4 grouped tabs (Color Values, Gradients & Transitions,
- * Pairings & UI Preview, Export), independent scrollable body, and sticky action footer.
+ * @file Native detail modal for a classic color palette: widened layout with fixed
+ * header & metadata overview, compact tab bar integrated with the "Apply to Editor"
+ * primary CTA, and independent scrollable body extending cleanly to the dialog bottom
+ * (no redundant footer bar; strictly in-memory with zero persistence).
  *
- * 经典色卡详情模态框：支持宽屏布局、固定页头与常驻底部操作栏、独立主体滚动，并提供「色值详情 / 过渡与渐变 / 组合与预览 / 导出代码」四组 Tab 切换（严格纯内存无持久化）。
+ * 经典色卡详情模态框：宽屏布局、固定页头与元信息区、Tab 导航栏右侧整合「载入编辑」主按钮、独立主体滚动区顺延至弹窗底部（无冗余底栏，纯内存无持久化）。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Code2, Copy, Image as ImageIcon, X } from "lucide-react";
+import { ArrowUpRight, Copy, X } from "lucide-react";
 import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import {
   DEFAULT_BASE_COLOR,
@@ -14,12 +15,8 @@ import {
   formatRgb,
   getReadableTextColor,
 } from "../colorMath.ts";
-import { formatPaletteExport } from "../exporters.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
-import type {
-  PaletteImageColor,
-  PaletteImageInput,
-} from "../paletteImageExporter.ts";
+import type { PaletteImageColor } from "../paletteImageExporter.ts";
 import { resolveLocalizedText } from "../paletteRepository.ts";
 import type {
   ClassicDetailTab,
@@ -30,7 +27,6 @@ import type {
 import ExportPanel from "./ExportPanel.tsx";
 import PaletteCombinationPreviewTab from "./PaletteCombinationPreviewTab.tsx";
 import PaletteGradientsTab from "./PaletteGradientsTab.tsx";
-import PaletteImageExportCard from "./PaletteImageExportCard.tsx";
 
 interface ClassicPaletteDetailModalProps {
   palette: ClassicPalette;
@@ -72,7 +68,6 @@ export default function ClassicPaletteDetailModal({
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<ClassicDetailTab>("swatches");
-  const [showImagePopover, setShowImagePopover] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -103,28 +98,6 @@ export default function ClassicPaletteDetailModal({
       })),
     [palette.colors, isZh],
   );
-
-  const imageInput = useMemo<PaletteImageInput>(
-    () => ({
-      id: palette.id,
-      name: title,
-      colors: swatchDetails,
-    }),
-    [palette.id, title, swatchDetails],
-  );
-
-  const handleQuickCopyCssVars = () => {
-    const css = formatPaletteExport(
-      {
-        name: title,
-        harmony,
-        baseColor: hexColors[0] ?? DEFAULT_BASE_COLOR,
-        colors: hexColors,
-      },
-      "css",
-    );
-    onCopyExport(css, label("export.css"));
-  };
 
   return (
     <dialog
@@ -174,19 +147,33 @@ export default function ClassicPaletteDetailModal({
           </div>
         </div>
 
-        <div className="cp-detail-tabs" role="tablist" aria-label={title}>
-          {DETAIL_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              className={`cp-tab${activeTab === tab.id ? " is-active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {label(tab.labelKey)}
-            </button>
-          ))}
+        <div className="cp-detail-nav-row">
+          <div className="cp-detail-tabs" role="tablist" aria-label={title}>
+            {DETAIL_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={`cp-tab${activeTab === tab.id ? " is-active" : ""}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {label(tab.labelKey)}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="cp-btn cp-btn-primary cp-btn-sm cp-detail-apply-btn"
+            onClick={() => {
+              onApplyPalette(palette);
+              onClose();
+            }}
+          >
+            <ArrowUpRight size={14} aria-hidden="true" />
+            <span>{label("classicsApply")}</span>
+          </button>
         </div>
       </div>
 
@@ -303,77 +290,6 @@ export default function ClassicPaletteDetailModal({
           />
         )}
       </div>
-
-      <footer className="cp-detail-footer">
-        <button
-          type="button"
-          className="cp-btn cp-btn-primary"
-          onClick={() => {
-            onApplyPalette(palette);
-            onClose();
-          }}
-        >
-          <ArrowUpRight size={15} aria-hidden="true" />
-          <span>{label("classicsApply")}</span>
-        </button>
-        <div className="cp-detail-footer-secondary">
-          <div className="cp-detail-img-popover-anchor">
-            <button
-              type="button"
-              className={`cp-btn cp-btn-secondary${showImagePopover ? " is-active-btn" : ""}`}
-              aria-expanded={showImagePopover}
-              onClick={() => setShowImagePopover((prev) => !prev)}
-            >
-              <ImageIcon size={14} aria-hidden="true" />
-              <span>{label("imageExportBtn")}</span>
-            </button>
-            {showImagePopover && (
-              <div
-                className="cp-detail-img-popover"
-                role="region"
-                aria-label={label("imageExportTitle")}
-              >
-                <div className="cp-detail-img-popover-head">
-                  <span className="cp-detail-img-popover-title">
-                    {label("imageExportTitle")}
-                  </span>
-                  <button
-                    type="button"
-                    className="cp-icon-mini-btn"
-                    onClick={() => setShowImagePopover(false)}
-                    aria-label={label("classicsCloseDialog")}
-                  >
-                    <X size={13} aria-hidden="true" />
-                  </button>
-                </div>
-                <PaletteImageExportCard
-                  imageInput={imageInput}
-                  compact
-                />
-              </div>
-            )}
-          </div>
-          <button
-            type="button"
-            className="cp-btn cp-btn-secondary"
-            onClick={handleQuickCopyCssVars}
-          >
-            <Copy size={14} aria-hidden="true" />
-            <span>{label("classicsCopyCss")}</span>
-          </button>
-          <button
-            type="button"
-            className={`cp-btn cp-btn-secondary${activeTab === "export" ? " is-active-btn" : ""}`}
-            onClick={() => {
-              setShowImagePopover(false);
-              setActiveTab("export");
-            }}
-          >
-            <Code2 size={14} aria-hidden="true" />
-            <span>{label("detailQuickExportBtn")}</span>
-          </button>
-        </div>
-      </footer>
     </dialog>
   );
 }

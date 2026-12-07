@@ -1257,10 +1257,23 @@ dialog.modal-window.cp-detail-dialog {
   border-bottom: 1px solid var(--color-border);
 }
 
+.cp-detail-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .cp-detail-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.cp-detail-apply-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .cp-detail-body {
@@ -1268,23 +1281,6 @@ dialog.modal-window.cp-detail-dialog {
   flex-direction: column;
   gap: 20px;
   padding-right: 4px;
-}
-
-.cp-detail-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-shrink: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border);
-}
-
-.cp-detail-footer-secondary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .cp-btn-secondary.is-active-btn {
@@ -1680,15 +1676,6 @@ dialog.modal-window.cp-detail-dialog {
   .cp-mini-ui-grid,
   .cp-pairings-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cp-detail-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cp-detail-footer-secondary {
-    justify-content: space-between;
   }
 }
 
@@ -2367,23 +2354,6 @@ dialog.modal-window.cp-detail-dialog {
   transform: scale(1.06);
 }
 
-.cp-img-detail-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  user-select: none;
-}
-
-.cp-img-detail-toggle input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--color-accent-foreground);
-  cursor: pointer;
-}
-
 .cp-img-export-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2393,56 +2363,4 @@ dialog.modal-window.cp-detail-dialog {
 .cp-img-export.is-compact .cp-img-export-actions>.cp-btn {
   flex: 1 1 0;
   justify-content: center;
-}
-
-/* Detail Modal Footer Image Export Popover */
-.cp-detail-footer {
-  position: relative;
-}
-
-.cp-detail-img-popover-anchor {
-  position: relative;
-  display: inline-flex;
-}
-
-.cp-detail-img-popover {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  right: 0;
-  z-index: 30;
-  width: min(460px, calc(100vw - 64px));
-  padding: 12px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.cp-detail-img-popover-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.cp-detail-img-popover-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-@media (max-width: 671px) {
-  .cp-detail-img-popover-anchor {
-    position: static;
-  }
-
-  .cp-detail-img-popover {
-    left: 0;
-    right: 0;
-    width: auto;
-    bottom: calc(100% + 8px);
-  }
 }
