@@ -19,14 +19,17 @@ import {
 import {
   HARMONY_RULES,
   applyHarmonyWithLocks,
+  buildGradientCss,
   evaluateWcag,
   formatHsl,
   formatRgb,
+  generateColorPairings,
   generateHarmonyColors,
   getContrastRatio,
   hexToHsl,
   hexToRgb,
   hslToHex,
+  interpolateHexColors,
   parseColorInput,
   resizeSwatches,
   rgbToHex,
@@ -102,6 +105,41 @@ test("WCAG 2.1 contrast calculation classifies AAA, AA, AA-Large and Fail accura
   const largeOnly = evaluateWcag("#949494", "#FFFFFF");
   assert.ok(largeOnly.ratio >= 3 && largeOnly.ratio < 4.5);
   assert.equal(largeOnly.level, "AA-Large");
+});
+
+test("gradient builder, color interpolation, and pairwise contrast generator behave accurately", () => {
+  assert.equal(
+    buildGradientCss(["#111111", "#FFFFFF"], "135deg", false),
+    "background: linear-gradient(135deg, #111111, #FFFFFF);",
+  );
+  assert.equal(
+    buildGradientCss(["#111111", "#FFFFFF"], "radial", true),
+    "background: radial-gradient(circle, #FFFFFF, #111111);",
+  );
+
+  const rgbSteps = interpolateHexColors("#000000", "#FFFFFF", 5, "rgb");
+  assert.equal(rgbSteps.length, 5);
+  assert.equal(rgbSteps[0], "#000000");
+  assert.equal(rgbSteps[2], "#808080");
+  assert.equal(rgbSteps[4], "#FFFFFF");
+
+  const hslSteps = interpolateHexColors("#FF0000", "#0000FF", 7, "hsl");
+  assert.equal(hslSteps.length, 7);
+  assert.equal(hslSteps[0], "#FF0000");
+  assert.equal(hslSteps[6], "#0000FF");
+  for (const hex of hslSteps) {
+    assert.match(hex, /^#[0-9A-F]{6}$/);
+  }
+
+  const pairings = generateColorPairings([
+    { hex: "#000000", name: "Black" },
+    { hex: "#FFFFFF", name: "White" },
+    { hex: "#777777", name: "Gray" },
+  ]);
+  assert.equal(pairings.length, 6);
+  assert.equal(pairings[0].contrast.ratio, 21);
+  assert.ok(pairings[0].cssSnippet.includes("background-color:"));
+  assert.ok(pairings[0].cssSnippet.includes("color:"));
 });
 
 test("exporters produce valid CSS, Tailwind, SCSS, and JSON outputs", () => {
@@ -443,7 +481,49 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     );
     assert.equal(detailDialog.querySelectorAll(".cp-detail-swatch-row").length, 5);
 
-    // Copy CSS snippet inside detail modal
+    // Switch to Gradients & Transitions tab
+    const gradientsTab = [
+      ...detailDialog.querySelectorAll('.cp-detail-tabs [role="tab"]'),
+    ].find((btn) => btn.textContent.includes("Gradients"));
+    await act(async () => gradientsTab.click());
+    assert.ok(detailDialog.querySelector(".cp-grad-canvas"));
+    assert.equal(detailDialog.querySelectorAll(".cp-trans-step-btn").length, 7);
+
+    // Click an intermediate transition swatch to copy HEX
+    const midStepBtn = detailDialog.querySelectorAll(".cp-trans-step-btn")[3];
+    await act(async () => midStepBtn.click());
+    assert.match(copied.at(-1), /^#[0-9A-F]{6}$/);
+
+    // Copy full gradient CSS
+    const copyGradBtn = [
+      ...detailDialog.querySelectorAll("button"),
+    ].find((btn) => btn.textContent.trim() === "Copy CSS");
+    await act(async () => copyGradBtn.click());
+    assert.ok(copied.at(-1).startsWith("background: linear-gradient("));
+
+    // Switch to Pairings & UI Preview tab
+    const previewTab = [
+      ...detailDialog.querySelectorAll('.cp-detail-tabs [role="tab"]'),
+    ].find((btn) => btn.textContent.includes("Pairings"));
+    await act(async () => previewTab.click());
+    assert.ok(detailDialog.querySelector(".cp-mini-banner"));
+    const allPairCards = detailDialog.querySelectorAll(".cp-pairing-card");
+    assert.equal(allPairCards.length, 20);
+
+    // Toggle AA+ filter and click a pairing card to copy background/color CSS
+    const aaCheckbox = detailDialog.querySelector('.cp-aa-filter-toggle input[type="checkbox"]');
+    await act(async () => aaCheckbox.click());
+    const passPairCards = detailDialog.querySelectorAll(".cp-pairing-card");
+    assert.ok(passPairCards.length > 0 && passPairCards.length < 20);
+    await act(async () => passPairCards[0].click());
+    assert.ok(copied.at(-1).includes("background-color:"));
+    assert.ok(copied.at(-1).includes("color:"));
+
+    // Use sticky footer "Export Code" button to switch to Export tab and copy CSS variables
+    const footerExportBtn = [
+      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
+    ].find((btn) => btn.textContent.includes("Export Code"));
+    await act(async () => footerExportBtn.click());
     const copyCodeBtn = [
       ...detailDialog.querySelectorAll("button"),
     ].find((btn) => btn.textContent.includes("Copy code"));
@@ -451,9 +531,9 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(copied.at(-1).includes(":root {"));
     assert.ok(copied.at(-1).includes("#B22C24"));
 
-    // Apply Forbidden City Crimson into main editor from detail modal
+    // Apply Forbidden City Crimson into main editor from sticky footer
     const applyBtn = [
-      ...detailDialog.querySelectorAll("button"),
+      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
     ].find((btn) => btn.textContent.includes("Apply to Editor"));
     await act(async () => applyBtn.click());
 

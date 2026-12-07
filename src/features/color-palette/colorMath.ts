@@ -5,13 +5,22 @@
  * 纯函数色彩计算工具：支持 HEX/RGB/HSL 互转与解析、五种色彩理论配色算法、锁定色块保持及 WCAG 2.1 对比度计算。
  */
 import type {
+  ColorPairing,
   ContrastResult,
+  GradientDirection,
   HarmonyRule,
   HslColor,
   PaletteSwatch,
   RgbColor,
   WcagLevel,
 } from "./types.ts";
+
+export const GRADIENT_DIRECTIONS: readonly GradientDirection[] = [
+  "90deg",
+  "135deg",
+  "180deg",
+  "radial",
+] as const;
 
 export const MIN_SWATCH_COUNT = 3;
 export const MAX_SWATCH_COUNT = 6;
@@ -491,4 +500,112 @@ export function resizeSwatches(
     });
   }
   return next;
+}
+
+/**
+ * Build a CSS gradient value (linear or radial) for an ordered list of HEX colors.
+ *
+ * 根据颜色列表、方向/类型及是否反转，生成 CSS `linear-gradient` 或 `radial-gradient` 表达式。
+ */
+export function buildGradientValue(
+  colors: readonly string[],
+  direction: GradientDirection = "135deg",
+  reversed = false,
+): string {
+  const ordered = reversed ? [...colors].reverse() : [...colors];
+  const stops = ordered.length > 0 ? ordered : [DEFAULT_BASE_COLOR];
+  if (stops.length === 1) return stops[0];
+  if (direction === "radial") {
+    return `radial-gradient(circle, ${stops.join(", ")})`;
+  }
+  return `linear-gradient(${direction}, ${stops.join(", ")})`;
+}
+
+export function buildGradientCss(
+  colors: readonly string[],
+  direction: GradientDirection = "135deg",
+  reversed = false,
+): string {
+  return `background: ${buildGradientValue(colors, direction, reversed)};`;
+}
+
+/**
+ * Interpolate `steps` discrete HEX colors between `startHex` and `endHex` (clamped 2..12).
+ * Uses smooth sRGB linear interpolation or shortest-arc HSL interpolation.
+ *
+ * 在起止色之间生成指定阶数的离散过渡色（默认 sRGB 线性插值，可选最短弧 HSL 插值）。
+ */
+export function interpolateHexColors(
+  startHex: string,
+  endHex: string,
+  steps = 7,
+  mode: "rgb" | "hsl" = "rgb",
+): string[] {
+  const count = clamp(Math.round(steps), 2, 12);
+  const startNorm = normalizeHex(startHex) ?? DEFAULT_BASE_COLOR;
+  const endNorm = normalizeHex(endHex) ?? DEFAULT_BASE_COLOR;
+
+  if (mode === "hsl") {
+    const a = hexToHsl(startNorm);
+    const b = hexToHsl(endNorm);
+    let deltaH = b.h - a.h;
+    if (deltaH > 180) deltaH -= 360;
+    if (deltaH < -180) deltaH += 360;
+
+    return Array.from({ length: count }, (_, idx) => {
+      if (idx === 0) return startNorm;
+      if (idx === count - 1) return endNorm;
+      const t = idx / (count - 1);
+      return hslToHex({
+        h: normalizeHue(a.h + deltaH * t),
+        s: a.s + (b.s - a.s) * t,
+        l: a.l + (b.l - a.l) * t,
+      });
+    });
+  }
+
+  const a = hexToRgb(startNorm);
+  const b = hexToRgb(endNorm);
+  return Array.from({ length: count }, (_, idx) => {
+    if (idx === 0) return startNorm;
+    if (idx === count - 1) return endNorm;
+    const t = idx / (count - 1);
+    return rgbToHex({
+      r: a.r + (b.r - a.r) * t,
+      g: a.g + (b.g - a.g) * t,
+      b: a.b + (b.b - a.b) * t,
+    });
+  });
+}
+
+/**
+ * Generate all ordered foreground/background pairings within a palette, evaluated with
+ * WCAG 2.1 contrast and sorted from highest contrast ratio to lowest.
+ *
+ * 枚举色板内全部两两前景/背景组合并计算 WCAG 2.1 对比度，按对比度从高到低排序。
+ */
+export function generateColorPairings(
+  colors: readonly { hex: string; name?: string }[],
+): ColorPairing[] {
+  const normalized = colors.map((item) => ({
+    hex: normalizeHex(item.hex) ?? DEFAULT_BASE_COLOR,
+    name: item.name,
+  }));
+  const pairings: ColorPairing[] = [];
+  for (let bgIdx = 0; bgIdx < normalized.length; bgIdx++) {
+    for (let fgIdx = 0; fgIdx < normalized.length; fgIdx++) {
+      if (bgIdx === fgIdx) continue;
+      const bg = normalized[bgIdx];
+      const fg = normalized[fgIdx];
+      pairings.push({
+        fg: fg.hex,
+        bg: bg.hex,
+        fgName: fg.name,
+        bgName: bg.name,
+        contrast: evaluateWcag(fg.hex, bg.hex),
+        cssSnippet: `background-color: ${bg.hex};\ncolor: ${fg.hex};`,
+      });
+    }
+  }
+  return pairings.sort((a, b) => b.contrast.ratio - a.contrast.ratio);
 }

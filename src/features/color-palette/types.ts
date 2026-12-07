@@ -34,6 +34,19 @@ export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
 export type PaletteWorkspaceTab = "generator" | "classics";
 
+export type ClassicDetailTab = "swatches" | "gradients" | "preview" | "export";
+
+export type GradientDirection = "90deg" | "135deg" | "180deg" | "radial";
+
+export interface ColorPairing {
+  fg: string;
+  bg: string;
+  fgName?: string;
+  bgName?: string;
+  contrast: ContrastResult;
+  cssSnippet: string;
+}
+
 export interface LocalizedText {
   zh: string;
   en: string;

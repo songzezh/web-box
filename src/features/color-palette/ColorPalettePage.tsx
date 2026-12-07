@@ -247,6 +247,15 @@ export default function ColorPalettePage() {
     }
   };
 
+  const handleCopyCssSnippet = async (css: string, toastMessage: string) => {
+    const ok = await copyTextToClipboard(css);
+    if (ok) {
+      toast.success(toastMessage);
+    } else {
+      toast.error(label("copyFailed"));
+    }
+  };
+
   const handleDownloadExport = (
     code: string,
     fileName: string,
@@ -501,6 +510,7 @@ export default function ColorPalettePage() {
           harmony={harmony}
           onClose={() => setDetailTarget(null)}
           onCopyColor={handleCopyColor}
+          onCopyCssSnippet={handleCopyCssSnippet}
           onApplyPalette={handleApplyClassicPalette}
           onCopyExport={handleCopyExport}
           onDownloadExport={handleDownloadExport}

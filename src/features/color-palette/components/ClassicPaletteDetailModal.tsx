@@ -1,12 +1,12 @@
 /**
- * @file Native detail modal for a classic color palette: shows full metadata, tags,
- * source attribution, per-swatch HEX/RGB/HSL copy actions, apply-to-editor, and
- * multi-format export.
+ * @file Upgraded native detail modal for a classic color palette: widened layout with
+ * fixed header, metadata overview, 4 grouped tabs (Color Values, Gradients & Transitions,
+ * Pairings & UI Preview, Export), independent scrollable body, and sticky action footer.
  *
- * 经典色卡详情模态框：展示完整元信息、出处与标签、逐色块 HEX/RGB/HSL 一键复制、载入主画板编辑及多格式代码导出（纯内存，不持久化）。
+ * 经典色卡详情模态框：支持宽屏布局、固定页头与常驻底部操作栏、独立主体滚动，并提供「色值详情 / 过渡与渐变 / 组合与预览 / 导出代码」四组 Tab 切换（严格纯内存无持久化）。
  */
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, Copy, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Code2, Copy, X } from "lucide-react";
 import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import {
   DEFAULT_BASE_COLOR,
@@ -14,10 +14,18 @@ import {
   formatRgb,
   getReadableTextColor,
 } from "../colorMath.ts";
+import { formatPaletteExport } from "../exporters.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import { resolveLocalizedText } from "../paletteRepository.ts";
-import type { ClassicPalette, ColorFormat, HarmonyRule } from "../types.ts";
+import type {
+  ClassicDetailTab,
+  ClassicPalette,
+  ColorFormat,
+  HarmonyRule,
+} from "../types.ts";
 import ExportPanel from "./ExportPanel.tsx";
+import PaletteCombinationPreviewTab from "./PaletteCombinationPreviewTab.tsx";
+import PaletteGradientsTab from "./PaletteGradientsTab.tsx";
 
 interface ClassicPaletteDetailModalProps {
   palette: ClassicPalette;
@@ -25,10 +33,25 @@ interface ClassicPaletteDetailModalProps {
   harmony: HarmonyRule;
   onClose: () => void;
   onCopyColor: (value: string, format?: ColorFormat) => void;
+  onCopyCssSnippet: (css: string, toastMessage: string) => void;
   onApplyPalette: (palette: ClassicPalette) => void;
   onCopyExport: (code: string, formatLabel: string) => void;
   onDownloadExport: (code: string, fileName: string, mimeType: string) => void;
 }
+
+const DETAIL_TABS: readonly {
+  id: ClassicDetailTab;
+  labelKey:
+    | "detailTabSwatches"
+    | "detailTabGradients"
+    | "detailTabPreview"
+    | "detailTabExport";
+}[] = [
+  { id: "swatches", labelKey: "detailTabSwatches" },
+  { id: "gradients", labelKey: "detailTabGradients" },
+  { id: "preview", labelKey: "detailTabPreview" },
+  { id: "export", labelKey: "detailTabExport" },
+];
 
 export default function ClassicPaletteDetailModal({
   palette,
@@ -36,12 +59,14 @@ export default function ClassicPaletteDetailModal({
   harmony,
   onClose,
   onCopyColor,
+  onCopyCssSnippet,
   onApplyPalette,
   onCopyExport,
   onDownloadExport,
 }: ClassicPaletteDetailModalProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [activeTab, setActiveTab] = useState<ClassicDetailTab>("swatches");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -63,6 +88,19 @@ export default function ClassicPaletteDetailModal({
   const title = resolveLocalizedText(palette.name, isZh);
   const description = resolveLocalizedText(palette.description, isZh);
   const hexColors = palette.colors.map((c) => c.hex.toUpperCase());
+
+  const handleQuickCopyCssVars = () => {
+    const css = formatPaletteExport(
+      {
+        name: title,
+        harmony,
+        baseColor: hexColors[0] ?? DEFAULT_BASE_COLOR,
+        colors: hexColors,
+      },
+      "css",
+    );
+    onCopyExport(css, label("export.css"));
+  };
 
   return (
     <dialog
@@ -92,29 +130,7 @@ export default function ClassicPaletteDetailModal({
         </button>
       </div>
 
-      <div className="modal-window-body cp-detail-body">
-        <div className="cp-detail-hero-strip">
-          {palette.colors.map((swatch, idx) => {
-            const ink = getReadableTextColor(swatch.hex);
-            const swatchName = resolveLocalizedText(swatch.name, isZh);
-            return (
-              <button
-                key={`${palette.id}-hero-${swatch.hex}-${idx}`}
-                type="button"
-                className="cp-detail-hero-swatch"
-                style={{ backgroundColor: swatch.hex, color: ink }}
-                onClick={() => onCopyColor(swatch.hex, "hex")}
-                aria-label={`${swatchName ? `${swatchName} ` : ""}${swatch.hex} — ${label("copyHex")}`}
-              >
-                <span className="cp-detail-hero-label">
-                  {swatchName && <strong>{swatchName}</strong>}
-                  <span className="cp-mono">{swatch.hex}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
+      <div className="cp-detail-subheader">
         <div className="cp-detail-meta">
           <div className="cp-detail-meta-top">
             <span className="cp-classic-category-tag">{categoryLabel}</span>
@@ -132,84 +148,167 @@ export default function ClassicPaletteDetailModal({
               </span>
             ))}
           </div>
-          <div className="cp-detail-primary-actions">
+        </div>
+
+        <div className="cp-detail-tabs" role="tablist" aria-label={title}>
+          {DETAIL_TABS.map((tab) => (
             <button
+              key={tab.id}
               type="button"
-              className="cp-btn cp-btn-primary"
-              onClick={() => {
-                onApplyPalette(palette);
-                onClose();
-              }}
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`cp-tab${activeTab === tab.id ? " is-active" : ""}`}
+              onClick={() => setActiveTab(tab.id)}
             >
-              <ArrowUpRight size={15} aria-hidden="true" />
-              <span>{label("classicsApply")}</span>
+              {label(tab.labelKey)}
             </button>
-          </div>
+          ))}
         </div>
-
-        <div className="cp-detail-swatches">
-          <h3 className="cp-sub-heading">{label("classicsSwatchesHeading")}</h3>
-          <ul className="cp-detail-swatch-list">
-            {palette.colors.map((swatch, idx) => {
-              const swatchName = resolveLocalizedText(swatch.name, isZh);
-              const rgb = formatRgb(swatch.hex);
-              const hsl = formatHsl(swatch.hex);
-              return (
-                <li
-                  key={`${palette.id}-row-${swatch.hex}-${idx}`}
-                  className="cp-detail-swatch-row"
-                >
-                  <div className="cp-detail-swatch-id">
-                    <span
-                      className="cp-detail-dot"
-                      style={{ backgroundColor: swatch.hex }}
-                      aria-hidden="true"
-                    />
-                    <span className="cp-detail-swatch-title">
-                      {swatchName || `#${idx + 1}`}
-                    </span>
-                  </div>
-                  <div className="cp-detail-swatch-copies">
-                    <button
-                      type="button"
-                      className="cp-detail-copy-chip cp-mono"
-                      onClick={() => onCopyColor(swatch.hex, "hex")}
-                    >
-                      <span>{swatch.hex}</span>
-                      <Copy size={12} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="cp-detail-copy-chip cp-mono"
-                      onClick={() => onCopyColor(rgb, "rgb")}
-                    >
-                      <span>{rgb}</span>
-                      <Copy size={12} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="cp-detail-copy-chip cp-mono"
-                      onClick={() => onCopyColor(hsl, "hsl")}
-                    >
-                      <span>{hsl}</span>
-                      <Copy size={12} aria-hidden="true" />
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <ExportPanel
-          colors={hexColors}
-          harmony={harmony}
-          baseColor={hexColors[0] ?? DEFAULT_BASE_COLOR}
-          paletteName={title}
-          onCopyCode={onCopyExport}
-          onDownloadCode={onDownloadExport}
-        />
       </div>
+
+      <div className="modal-window-body cp-detail-body">
+        {activeTab === "swatches" && (
+          <>
+            <div className="cp-detail-hero-strip">
+              {palette.colors.map((swatch, idx) => {
+                const ink = getReadableTextColor(swatch.hex);
+                const swatchName = resolveLocalizedText(swatch.name, isZh);
+                return (
+                  <button
+                    key={`${palette.id}-hero-${swatch.hex}-${idx}`}
+                    type="button"
+                    className="cp-detail-hero-swatch"
+                    style={{ backgroundColor: swatch.hex, color: ink }}
+                    onClick={() => onCopyColor(swatch.hex, "hex")}
+                    aria-label={`${swatchName ? `${swatchName} ` : ""}${swatch.hex} — ${label("copyHex")}`}
+                  >
+                    <span className="cp-detail-hero-label">
+                      {swatchName && <strong>{swatchName}</strong>}
+                      <span className="cp-mono">{swatch.hex}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="cp-detail-swatches">
+              <h3 className="cp-sub-heading">
+                {label("classicsSwatchesHeading")}
+              </h3>
+              <ul className="cp-detail-swatch-list">
+                {palette.colors.map((swatch, idx) => {
+                  const swatchName = resolveLocalizedText(swatch.name, isZh);
+                  const rgb = formatRgb(swatch.hex);
+                  const hsl = formatHsl(swatch.hex);
+                  return (
+                    <li
+                      key={`${palette.id}-row-${swatch.hex}-${idx}`}
+                      className="cp-detail-swatch-row"
+                    >
+                      <div className="cp-detail-swatch-id">
+                        <span
+                          className="cp-detail-dot"
+                          style={{ backgroundColor: swatch.hex }}
+                          aria-hidden="true"
+                        />
+                        <span className="cp-detail-swatch-title">
+                          {swatchName || `#${idx + 1}`}
+                        </span>
+                      </div>
+                      <div className="cp-detail-swatch-copies">
+                        <button
+                          type="button"
+                          className="cp-detail-copy-chip cp-mono"
+                          onClick={() => onCopyColor(swatch.hex, "hex")}
+                        >
+                          <span>{swatch.hex}</span>
+                          <Copy size={12} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          className="cp-detail-copy-chip cp-mono"
+                          onClick={() => onCopyColor(rgb, "rgb")}
+                        >
+                          <span>{rgb}</span>
+                          <Copy size={12} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          className="cp-detail-copy-chip cp-mono"
+                          onClick={() => onCopyColor(hsl, "hsl")}
+                        >
+                          <span>{hsl}</span>
+                          <Copy size={12} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </>
+        )}
+
+        {activeTab === "gradients" && (
+          <PaletteGradientsTab
+            key={`${palette.id}-gradients`}
+            colors={palette.colors}
+            onCopyHex={(hex) => onCopyColor(hex, "hex")}
+            onCopyCssSnippet={onCopyCssSnippet}
+          />
+        )}
+
+        {activeTab === "preview" && (
+          <PaletteCombinationPreviewTab
+            key={`${palette.id}-preview`}
+            colors={palette.colors}
+            onCopyCssSnippet={onCopyCssSnippet}
+          />
+        )}
+
+        {activeTab === "export" && (
+          <ExportPanel
+            colors={hexColors}
+            harmony={harmony}
+            baseColor={hexColors[0] ?? DEFAULT_BASE_COLOR}
+            paletteName={title}
+            onCopyCode={onCopyExport}
+            onDownloadCode={onDownloadExport}
+          />
+        )}
+      </div>
+
+      <footer className="cp-detail-footer">
+        <button
+          type="button"
+          className="cp-btn cp-btn-primary"
+          onClick={() => {
+            onApplyPalette(palette);
+            onClose();
+          }}
+        >
+          <ArrowUpRight size={15} aria-hidden="true" />
+          <span>{label("classicsApply")}</span>
+        </button>
+        <div className="cp-detail-footer-secondary">
+          <button
+            type="button"
+            className="cp-btn cp-btn-secondary"
+            onClick={handleQuickCopyCssVars}
+          >
+            <Copy size={14} aria-hidden="true" />
+            <span>{label("classicsCopyCss")}</span>
+          </button>
+          <button
+            type="button"
+            className={`cp-btn cp-btn-secondary${activeTab === "export" ? " is-active-btn" : ""}`}
+            onClick={() => setActiveTab("export")}
+          >
+            <Code2 size={14} aria-hidden="true" />
+            <span>{label("detailQuickExportBtn")}</span>
+          </button>
+        </div>
+      </footer>
     </dialog>
   );
 }
