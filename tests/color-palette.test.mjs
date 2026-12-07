@@ -51,6 +51,16 @@ import {
   formatPaletteExport,
   getExportFileMeta,
 } from "../src/features/color-palette/exporters.ts";
+import {
+  computePaletteImageLayout,
+  copyPaletteImageToClipboard,
+  formatHslLabel,
+  formatRgbLabel,
+  getPaletteImageFileName,
+  renderPaletteToCanvas,
+  resolveGridColumns,
+  wrapCanvasTextLines,
+} from "../src/features/color-palette/paletteImageExporter.ts";
 
 test("color math converts and parses HEX, RGB, and HSL values accurately", () => {
   assert.deepEqual(hexToRgb("#3B82F6"), { r: 59, g: 130, b: 246 });
@@ -400,6 +410,181 @@ test("paletteBuilder helpers slugify IDs, extract batch HEX, validate schema, se
   );
 });
 
+test("paletteImageExporter computes adaptive 3/5/8-swatch Retina layouts, wraps long text, and draws Canvas 2D accurately", async () => {
+  assert.equal(resolveGridColumns(3), 3);
+  assert.equal(resolveGridColumns(5), 5);
+  assert.equal(resolveGridColumns(6), 6);
+  assert.equal(resolveGridColumns(8), 4);
+
+  assert.equal(
+    getPaletteImageFileName({ id: "forbidden-city-crimson", name: "故宫红墙" }),
+    "forbidden-city-crimson-palette.png",
+  );
+  assert.equal(
+    getPaletteImageFileName({ name: "故宫红墙" }),
+    "故宫红墙-palette.png",
+  );
+  assert.equal(
+    getPaletteImageFileName({ id: "custom-palette", name: "Custom" }),
+    "custom-palette.png",
+  );
+
+  assert.equal(formatRgbLabel("#2A9D8F"), "RGB(42, 157, 143)");
+  assert.equal(formatHslLabel("#2A9D8F"), "HSL(173°, 58%, 39%)");
+
+  // Long CJK + Latin text wraps into at most 2 lines with ellipsis and never exceeds maxWidth
+  const measureFixed = (s) => s.length * 10;
+  const wrappedLong = wrapCanvasTextLines(
+    "这是一段非常非常长的经典色卡描述文本，用于测试在高清画布导出时超长中英文描述是否会正确换行并在第二行末尾自动截断不溢出。",
+    220,
+    2,
+    measureFixed,
+  );
+  assert.equal(wrappedLong.length, 2);
+  assert.ok(wrappedLong[1].endsWith("…"));
+  assert.ok(measureFixed(wrappedLong[0]) <= 220);
+  assert.ok(measureFixed(wrappedLong[1]) <= 220);
+
+  // Verify 3-color, 5-color (with names), and 8-color (multi-row) layouts have zero overlap & 2x pixel density
+  const layout3 = computePaletteImageLayout(
+    {
+      name: "Minimal Trio",
+      colors: [{ hex: "#111111" }, { hex: "#666666" }, { hex: "#FFFFFF" }],
+    },
+    { showDetails: false },
+  );
+  assert.equal(layout3.columns, 3);
+  assert.equal(layout3.rows, 1);
+  assert.equal(layout3.hasAnyColorName, false);
+  assert.equal(layout3.pixelWidth, 2160);
+  assert.equal(layout3.pixelHeight, layout3.logicalHeight * 2);
+
+  const layout8 = computePaletteImageLayout({
+    name: "Eight Color Set",
+    description: "Extended 8-color system",
+    colors: [
+      { hex: "#264653", name: "黛青" },
+      { hex: "#2A9D8F", name: "石绿" },
+      { hex: "#E9C46A" },
+      { hex: "#F4A261" },
+      { hex: "#E76F51" },
+      { hex: "#6D597A" },
+      { hex: "#B56576" },
+      { hex: "#FFFFFF", name: "月白" },
+    ],
+  });
+  assert.equal(layout8.columns, 4);
+  assert.equal(layout8.rows, 2);
+  assert.equal(layout8.hasAnyColorName, true);
+  assert.equal(layout8.swatches.length, 8);
+  assert.ok(layout8.swatches[4].y > layout8.swatches[0].y + layout8.swatches[0].height);
+  assert.ok(layout8.swatches[1].x > layout8.swatches[0].x + layout8.swatches[0].width);
+
+  // Render onto a mocked Canvas 2D context for both light (with details) and dark (compact) themes
+  const createMockCanvas = () => {
+    const drawnTexts = [];
+    const fillColors = [];
+    let strokeRectCalls = 0;
+    const ctx = {
+      font: "",
+      fillStyle: "",
+      strokeStyle: "",
+      lineWidth: 1,
+      textBaseline: "top",
+      textAlign: "left",
+      shadowColor: "",
+      shadowBlur: 0,
+      shadowOffsetY: 0,
+      save() {},
+      restore() {},
+      scale() {},
+      beginPath() {},
+      moveTo() {},
+      lineTo() {},
+      quadraticCurveTo() {},
+      closePath() {},
+      clip() {},
+      fill() {
+        fillColors.push(this.fillStyle);
+      },
+      stroke() {},
+      fillRect() {
+        fillColors.push(this.fillStyle);
+      },
+      strokeRect() {
+        strokeRectCalls += 1;
+      },
+      fillText(text) {
+        drawnTexts.push(String(text));
+      },
+      measureText(text) {
+        return { width: String(text).length * 7.5 };
+      },
+    };
+    const canvas = {
+      width: 0,
+      height: 0,
+      getContext(type) {
+        return type === "2d" ? ctx : null;
+      },
+    };
+    return { canvas, drawnTexts, fillColors, getStrokeRectCalls: () => strokeRectCalls };
+  };
+
+  const lightMock = createMockCanvas();
+  renderPaletteToCanvas(
+    {
+      id: "forbidden-city-crimson",
+      name: "故宫红墙",
+      categoryLabel: "中国传统色",
+      description: "朱红宫墙配琉璃瓦黄与月白，呈现东方古典建筑秩序感。",
+      colors: [
+        { hex: "#B22C24", name: "朱砂" },
+        { hex: "#D9A84E", name: "琉璃黄" },
+        { hex: "#FFFFFF", name: "月白" },
+      ],
+      countLabel: "共 3 色",
+    },
+    { theme: "light", showDetails: true, scale: 2 },
+    lightMock.canvas,
+  );
+  assert.equal(lightMock.canvas.width, 2160);
+  assert.ok(lightMock.canvas.height > 600);
+  assert.ok(lightMock.drawnTexts.includes("故宫红墙"));
+  assert.ok(lightMock.drawnTexts.includes("中国传统色"));
+  assert.ok(lightMock.drawnTexts.includes("朱砂"));
+  assert.ok(lightMock.drawnTexts.includes("#B22C24"));
+  assert.ok(lightMock.drawnTexts.includes("RGB(178, 44, 36)"));
+  assert.ok(lightMock.drawnTexts.some((t) => t.startsWith("HSL(")));
+  assert.ok(lightMock.drawnTexts.includes("共 3 色"));
+  // Pure white swatch on light card triggers low-contrast hairline stroke
+  assert.ok(lightMock.getStrokeRectCalls() >= 1);
+
+  const darkCompactMock = createMockCanvas();
+  renderPaletteToCanvas(
+    {
+      name: "Dark Compact",
+      colors: [{ hex: "#18191D" }, { hex: "#3B82F6" }, { hex: "#22D3EE" }],
+    },
+    { theme: "dark", showDetails: false, scale: 2 },
+    darkCompactMock.canvas,
+  );
+  assert.ok(darkCompactMock.fillColors.includes("#111214"));
+  assert.ok(darkCompactMock.drawnTexts.includes("#3B82F6"));
+  assert.equal(
+    darkCompactMock.drawnTexts.some((t) => t.startsWith("RGB(")),
+    false,
+  );
+  assert.ok(darkCompactMock.getStrokeRectCalls() >= 1);
+
+  // Without ClipboardItem in Node, copyPaletteImageToClipboard degrades gracefully to "unsupported"
+  const copyRes = await copyPaletteImageToClipboard({
+    name: "Fallback Check",
+    colors: [{ hex: "#264653" }, { hex: "#2A9D8F" }, { hex: "#E9C46A" }],
+  });
+  assert.equal(copyRes, "unsupported");
+});
+
 let dom;
 let server;
 let App;
@@ -549,6 +734,20 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => copyHexBtn.click());
     assert.equal(copied[0], firstHexBefore);
 
+    // Main editor ExportPanel supports switching to PNG Image tab with theme/details toggles
+    const mainExportImgTab = [
+      ...host.querySelectorAll('.cp-tabs [role="tab"]'),
+    ].find((btn) => btn.textContent.includes("PNG Image"));
+    assert.ok(mainExportImgTab);
+    await act(async () => mainExportImgTab.click());
+    assert.ok(host.querySelector(".cp-img-export"));
+    const mainDetailToggle = host.querySelector(
+      '.cp-img-detail-toggle input[type="checkbox"]',
+    );
+    assert.equal(mainDetailToggle.checked, true);
+    await act(async () => mainDetailToggle.click());
+    assert.equal(mainDetailToggle.checked, false);
+
     // Strictly verify zero localStorage persistence from the color palette tool
     assert.equal(localStorage.length, 0);
 
@@ -633,6 +832,30 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => passPairCards[0].click());
     assert.ok(copied.at(-1).includes("background-color:"));
     assert.ok(copied.at(-1).includes("color:"));
+
+    // Open sticky footer Export Image popover inside detail modal and toggle theme/details
+    const footerImageBtn = [
+      ...detailDialog.querySelectorAll(".cp-detail-footer button"),
+    ].find((btn) => btn.textContent.includes("Export Image"));
+    assert.ok(footerImageBtn);
+    await act(async () => footerImageBtn.click());
+    const imgPopover = detailDialog.querySelector(".cp-detail-img-popover");
+    assert.ok(imgPopover);
+    const darkThemeBtn = [...imgPopover.querySelectorAll(".cp-seg-btn")].find(
+      (btn) => btn.textContent.includes("Dark"),
+    );
+    await act(async () => darkThemeBtn.click());
+    assert.equal(darkThemeBtn.getAttribute("aria-pressed"), "true");
+    assert.ok(
+      [...imgPopover.querySelectorAll("button")].some((b) =>
+        b.textContent.includes("Download PNG"),
+      ),
+    );
+    assert.ok(
+      [...imgPopover.querySelectorAll("button")].some((b) =>
+        b.textContent.includes("Copy Image"),
+      ),
+    );
 
     // Use sticky footer "Export Code" button to switch to Export tab and copy CSS variables
     const footerExportBtn = [

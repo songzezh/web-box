@@ -96,6 +96,11 @@ export default function ColorPalettePage() {
 
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
   const [activePaletteName, setActivePaletteName] = useState<string>("");
+  const [activePaletteMeta, setActivePaletteMeta] = useState<{
+    id: string;
+    description: string;
+    swatchNames: (string | undefined)[];
+  } | null>(null);
   const [detailTarget, setDetailTarget] = useState<{
     palette: ClassicPalette;
     categoryLabel: string;
@@ -138,6 +143,7 @@ export default function ColorPalettePage() {
       setBaseColor(nextHex);
       setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
       setActivePaletteName("");
+      setActivePaletteMeta(null);
       setSwatches((prev) =>
         applyHarmonyWithLocks(nextHex, rule, prev, prev.length),
       );
@@ -148,6 +154,7 @@ export default function ColorPalettePage() {
   const handleHarmonyChange = (nextRule: HarmonyRule) => {
     setHarmony(nextRule);
     setActivePaletteName("");
+    setActivePaletteMeta(null);
     setSwatches((prev) =>
       applyHarmonyWithLocks(baseColor, nextRule, prev, prev.length),
     );
@@ -158,6 +165,7 @@ export default function ColorPalettePage() {
     setBaseColor(nextHex);
     setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
     setActivePaletteName("");
+    setActivePaletteMeta(null);
     setSwatches((prev) =>
       applyHarmonyWithLocks(nextHex, harmony, prev, prev.length),
     );
@@ -184,6 +192,7 @@ export default function ColorPalettePage() {
       setBaseColor(parsed);
       setBaseInput({ sourceHex: parsed, value: raw, invalid: false });
       setActivePaletteName("");
+      setActivePaletteMeta(null);
       setSwatches((prev) =>
         applyHarmonyWithLocks(parsed, harmony, prev, prev.length),
       );
@@ -288,6 +297,13 @@ export default function ColorPalettePage() {
     setBaseColor(primary);
     setBaseInput({ sourceHex: primary, value: primary, invalid: false });
     setActivePaletteName(displayName);
+    setActivePaletteMeta({
+      id: palette.id,
+      description: resolveLocalizedText(palette.description, isZh),
+      swatchNames: palette.colors
+        .slice(0, MAX_SWATCH_COUNT)
+        .map((item) => resolveLocalizedText(item.name, isZh) || undefined),
+    });
     setSwatches(
       nextColors.map((hex, idx) => ({
         id: createSwatchId(idx),
@@ -499,7 +515,18 @@ export default function ColorPalettePage() {
               colors={swatches.map((s) => s.hex)}
               harmony={harmony}
               baseColor={baseColor}
+              paletteId={activePaletteMeta?.id}
               paletteName={activePaletteName || undefined}
+              description={activePaletteMeta?.description}
+              swatchDetails={
+                activePaletteMeta &&
+                activePaletteMeta.swatchNames.length === swatches.length
+                  ? swatches.map((s, idx) => ({
+                      hex: s.hex,
+                      name: activePaletteMeta.swatchNames[idx],
+                    }))
+                  : undefined
+              }
               onCopyCode={handleCopyExport}
               onDownloadCode={handleDownloadExport}
             />

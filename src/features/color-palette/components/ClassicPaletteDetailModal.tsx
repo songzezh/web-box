@@ -5,8 +5,8 @@
  *
  * 经典色卡详情模态框：支持宽屏布局、固定页头与常驻底部操作栏、独立主体滚动，并提供「色值详情 / 过渡与渐变 / 组合与预览 / 导出代码」四组 Tab 切换（严格纯内存无持久化）。
  */
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Code2, Copy, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, Code2, Copy, Image as ImageIcon, X } from "lucide-react";
 import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import {
   DEFAULT_BASE_COLOR,
@@ -16,6 +16,10 @@ import {
 } from "../colorMath.ts";
 import { formatPaletteExport } from "../exporters.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
+import type {
+  PaletteImageColor,
+  PaletteImageInput,
+} from "../paletteImageExporter.ts";
 import { resolveLocalizedText } from "../paletteRepository.ts";
 import type {
   ClassicDetailTab,
@@ -26,6 +30,7 @@ import type {
 import ExportPanel from "./ExportPanel.tsx";
 import PaletteCombinationPreviewTab from "./PaletteCombinationPreviewTab.tsx";
 import PaletteGradientsTab from "./PaletteGradientsTab.tsx";
+import PaletteImageExportCard from "./PaletteImageExportCard.tsx";
 
 interface ClassicPaletteDetailModalProps {
   palette: ClassicPalette;
@@ -67,6 +72,7 @@ export default function ClassicPaletteDetailModal({
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<ClassicDetailTab>("swatches");
+  const [showImagePopover, setShowImagePopover] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -88,6 +94,30 @@ export default function ClassicPaletteDetailModal({
   const title = resolveLocalizedText(palette.name, isZh);
   const description = resolveLocalizedText(palette.description, isZh);
   const hexColors = palette.colors.map((c) => c.hex.toUpperCase());
+
+  const swatchDetails = useMemo<PaletteImageColor[]>(
+    () =>
+      palette.colors.map((c) => ({
+        hex: c.hex.toUpperCase(),
+        name: resolveLocalizedText(c.name, isZh) || undefined,
+      })),
+    [palette.colors, isZh],
+  );
+
+  const imageInput = useMemo<PaletteImageInput>(
+    () => ({
+      id: palette.id,
+      name: title,
+      categoryLabel,
+      description,
+      colors: swatchDetails,
+      countLabel: label("imageExportCountLabel", {
+        count: swatchDetails.length,
+      }),
+      brandLabel: "Web Toolbox · Color Palette",
+    }),
+    [palette.id, title, categoryLabel, description, swatchDetails, label],
+  );
 
   const handleQuickCopyCssVars = () => {
     const css = formatPaletteExport(
@@ -271,7 +301,11 @@ export default function ClassicPaletteDetailModal({
             colors={hexColors}
             harmony={harmony}
             baseColor={hexColors[0] ?? DEFAULT_BASE_COLOR}
+            paletteId={palette.id}
             paletteName={title}
+            categoryLabel={categoryLabel}
+            description={description}
+            swatchDetails={swatchDetails}
             onCopyCode={onCopyExport}
             onDownloadCode={onDownloadExport}
           />
@@ -291,6 +325,42 @@ export default function ClassicPaletteDetailModal({
           <span>{label("classicsApply")}</span>
         </button>
         <div className="cp-detail-footer-secondary">
+          <div className="cp-detail-img-popover-anchor">
+            <button
+              type="button"
+              className={`cp-btn cp-btn-secondary${showImagePopover ? " is-active-btn" : ""}`}
+              aria-expanded={showImagePopover}
+              onClick={() => setShowImagePopover((prev) => !prev)}
+            >
+              <ImageIcon size={14} aria-hidden="true" />
+              <span>{label("imageExportBtn")}</span>
+            </button>
+            {showImagePopover && (
+              <div
+                className="cp-detail-img-popover"
+                role="region"
+                aria-label={label("imageExportTitle")}
+              >
+                <div className="cp-detail-img-popover-head">
+                  <span className="cp-detail-img-popover-title">
+                    {label("imageExportTitle")}
+                  </span>
+                  <button
+                    type="button"
+                    className="cp-icon-mini-btn"
+                    onClick={() => setShowImagePopover(false)}
+                    aria-label={label("classicsCloseDialog")}
+                  >
+                    <X size={13} aria-hidden="true" />
+                  </button>
+                </div>
+                <PaletteImageExportCard
+                  imageInput={imageInput}
+                  compact
+                />
+              </div>
+            )}
+          </div>
           <button
             type="button"
             className="cp-btn cp-btn-secondary"
@@ -302,7 +372,10 @@ export default function ClassicPaletteDetailModal({
           <button
             type="button"
             className={`cp-btn cp-btn-secondary${activeTab === "export" ? " is-active-btn" : ""}`}
-            onClick={() => setActiveTab("export")}
+            onClick={() => {
+              setShowImagePopover(false);
+              setActiveTab("export");
+            }}
           >
             <Code2 size={14} aria-hidden="true" />
             <span>{label("detailQuickExportBtn")}</span>

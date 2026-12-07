@@ -207,6 +207,25 @@ export const en = {
   builderErrColorsCount: "Requires 3 to 6 valid HEX colors.",
   builderErrColorsHex: "Fix highlighted invalid HEX values.",
   builderReadyStatus: "Schema valid · Ready to export",
+  "export.image": "PNG Image",
+  imageExportBtn: "Export Image",
+  imageExportTitle: "Export Palette PNG",
+  imageExportPreviewAlt: "{{name}} high-resolution palette preview",
+  imageExportPreviewFallback: "PNG preview ready for download",
+  imageExportThemeLabel: "Canvas background",
+  imageExportThemeLight: "Light",
+  imageExportThemeDark: "Dark",
+  imageExportShowDetails: "Show RGB / HSL",
+  imageExportDownloadBtn: "Download PNG",
+  imageExportCopyBtn: "Copy Image",
+  imageExportDownloaded: "Exported {{fileName}}",
+  imageExportCopied: "Copied PNG image to clipboard",
+  imageExportCopyUnsupported:
+    "Your browser does not support copying images directly. Please download the PNG instead.",
+  imageExportFailed: "Failed to generate PNG image. Please try again.",
+  imageExportCountLabel: "{{count}} Colors",
+  imageExportDefaultName: "Custom Color Palette",
+  imageExportHarmonyDesc: "Generated with {{harmony}} color harmony · Base {{base}}",
 };
 
 export const zh: typeof en = {
@@ -405,6 +424,25 @@ export const zh: typeof en = {
   builderErrColorsCount: "需要 3～6 个合法 HEX 色值",
   builderErrColorsHex: "请修正高亮的非法 HEX 色值",
   builderReadyStatus: "符合 schema.json 规范 · 可直接导出",
+  "export.image": "PNG 图片",
+  imageExportBtn: "导出图片",
+  imageExportTitle: "导出色卡图片",
+  imageExportPreviewAlt: "{{name}} 高清色卡图片预览",
+  imageExportPreviewFallback: "色卡 PNG 已就绪，可点击下载",
+  imageExportThemeLabel: "画布底色",
+  imageExportThemeLight: "亮色白底",
+  imageExportThemeDark: "暗色深底",
+  imageExportShowDetails: "显示 RGB / HSL",
+  imageExportDownloadBtn: "下载 PNG",
+  imageExportCopyBtn: "复制图片",
+  imageExportDownloaded: "已导出 {{fileName}}",
+  imageExportCopied: "已复制色卡 PNG 图片到剪贴板",
+  imageExportCopyUnsupported:
+    "当前浏览器不支持直接复制图片到剪贴板，请使用「下载 PNG」保存。",
+  imageExportFailed: "色卡图片生成失败，请重试。",
+  imageExportCountLabel: "共 {{count}} 色",
+  imageExportDefaultName: "自定义配色方案",
+  imageExportHarmonyDesc: "基于{{harmony}}配色规则生成 · 主色 {{base}}",
 };
 
 i18n.addResourceBundle("en", "colorPalette", en);
