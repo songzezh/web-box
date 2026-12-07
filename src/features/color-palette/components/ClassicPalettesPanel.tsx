@@ -1,16 +1,14 @@
 /**
- * @file Classic Color Palettes gallery backed by the JSON palette repository, featuring
- * loading skeletons, error retry, category filtering, fuzzy search, swatch hover copy,
- * apply-to-editor, and quick export actions.
+ * @file Classic Color Palettes gallery inspired by compact color-dominant swatch cards:
+ * smooth hover expansion per color, one-click HEX copy, and a bottom stats bar whose
+ * title or "..." trigger opens the full palette detail modal.
  *
- * 经典配色色卡面板：通过数据访问层读取 JSON 色卡目录，支持加载骨架屏、失败重试、动态分类筛选、关键词模糊搜索、色块悬停复制、一键载入主画板与快捷导出。
+ * 经典配色色卡面板：采用高占比色带与底部精简信息栏设计（小圆角、响应式网格、明暗主题适配）；悬停展开色块显示高对比色值与色名，点击色块直接复制 HEX，点击底部标题或「...」打开详情模态框。
  */
 import { useMemo, useState } from "react";
 import {
   AlertCircle,
-  ArrowUpRight,
-  Code2,
-  Copy,
+  MoreHorizontal,
   RotateCcw,
   Search,
   X,
@@ -26,18 +24,14 @@ import type { ClassicPalette } from "../types.ts";
 
 interface ClassicPalettesPanelProps {
   onCopyHex: (hex: string) => void;
-  onApplyPalette: (palette: ClassicPalette) => void;
-  onCopyCss: (palette: ClassicPalette) => void;
-  onOpenExport: (palette: ClassicPalette) => void;
+  onOpenDetail: (palette: ClassicPalette, categoryLabel: string) => void;
 }
 
-const SKELETON_COUNT = 6;
+const SKELETON_COUNT = 8;
 
 export default function ClassicPalettesPanel({
   onCopyHex,
-  onApplyPalette,
-  onCopyCss,
-  onOpenExport,
+  onOpenDetail,
 }: ClassicPalettesPanelProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const { status, categories, palettes, retry } = useClassicPalettes();
@@ -47,10 +41,7 @@ export default function ClassicPalettesPanel({
   const categoryNameMap = useMemo(
     () =>
       new Map(
-        categories.map((cat) => [
-          cat.id,
-          resolveLocalizedText(cat.name, isZh),
-        ]),
+        categories.map((cat) => [cat.id, resolveLocalizedText(cat.name, isZh)]),
       ),
     [categories, isZh],
   );
@@ -87,10 +78,9 @@ export default function ClassicPalettesPanel({
           {Array.from({ length: SKELETON_COUNT }, (_, idx) => (
             <div key={idx} className="cp-classic-card cp-classic-skeleton">
               <div className="cp-skeleton-strip" />
-              <div className="cp-classic-body">
-                <div className="cp-skeleton-line cp-skeleton-title" />
-                <div className="cp-skeleton-line cp-skeleton-desc" />
-                <div className="cp-skeleton-line cp-skeleton-actions" />
+              <div className="cp-classic-stats">
+                <span className="cp-skeleton-line cp-skeleton-title" />
+                <span className="cp-skeleton-line cp-skeleton-more" />
               </div>
             </div>
           ))}
@@ -109,11 +99,7 @@ export default function ClassicPalettesPanel({
         <AlertCircle size={24} aria-hidden="true" />
         <h3>{label("classicsLoadErrorTitle")}</h3>
         <p>{label("classicsLoadErrorBody")}</p>
-        <button
-          type="button"
-          className="cp-btn cp-btn-primary"
-          onClick={retry}
-        >
+        <button type="button" className="cp-btn cp-btn-primary" onClick={retry}>
           <RotateCcw size={14} aria-hidden="true" />
           <span>{label("classicsRetry")}</span>
         </button>
@@ -200,10 +186,8 @@ export default function ClassicPalettesPanel({
         <div className="cp-classics-grid">
           {filtered.map((palette) => {
             const title = resolveLocalizedText(palette.name, isZh);
-            const description = resolveLocalizedText(palette.description, isZh);
             const categoryLabel =
               categoryNameMap.get(palette.category) ?? palette.category;
-            const visibleTags = palette.tags.slice(0, 3);
 
             return (
               <article
@@ -236,69 +220,40 @@ export default function ClassicPalettesPanel({
                         }
                       >
                         <span className="cp-classic-swatch-info">
+                          <span className="cp-classic-swatch-hex">
+                            {swatch.hex}
+                          </span>
                           {swatchName && (
                             <span className="cp-classic-swatch-name">
                               {swatchName}
                             </span>
                           )}
-                          <span className="cp-classic-swatch-hex">
-                            {swatch.hex}
-                          </span>
                         </span>
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="cp-classic-body">
-                  <div className="cp-classic-head">
-                    <h3 className="cp-classic-title">{title}</h3>
-                    <span className="cp-classic-category-tag">
+                <div className="cp-classic-stats">
+                  <button
+                    type="button"
+                    className="cp-classic-stats-trigger"
+                    onClick={() => onOpenDetail(palette, categoryLabel)}
+                  >
+                    <span className="cp-classic-title">{title}</span>
+                    <span className="cp-classic-category-inline">
                       {categoryLabel}
                     </span>
-                  </div>
-
-                  <p className="cp-classic-desc">{description}</p>
-
-                  {palette.source && (
-                    <p className="cp-classic-source">{palette.source}</p>
-                  )}
-
-                  <div className="cp-classic-tags" aria-hidden="true">
-                    {visibleTags.map((tag) => (
-                      <span key={tag} className="cp-classic-tag">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="cp-classic-actions">
-                    <button
-                      type="button"
-                      className="cp-btn cp-btn-primary cp-btn-sm"
-                      onClick={() => onApplyPalette(palette)}
-                    >
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                      <span>{label("classicsApply")}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cp-btn cp-btn-secondary cp-btn-sm"
-                      onClick={() => onCopyCss(palette)}
-                    >
-                      <Copy size={13} aria-hidden="true" />
-                      <span>{label("classicsCopyCss")}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="cp-btn cp-btn-secondary cp-btn-sm"
-                      onClick={() => onOpenExport(palette)}
-                      aria-label={`${label("classicsQuickExport")} ${title}`}
-                    >
-                      <Code2 size={13} aria-hidden="true" />
-                      <span>{label("classicsQuickExport")}</span>
-                    </button>
-                  </div>
+                  </button>
+                  <button
+                    type="button"
+                    className="cp-classic-more-btn"
+                    onClick={() => onOpenDetail(palette, categoryLabel)}
+                    aria-label={`${label("classicsViewDetails")} ${title}`}
+                    title={label("classicsViewDetails")}
+                  >
+                    <MoreHorizontal size={18} aria-hidden="true" />
+                  </button>
                 </div>
               </article>
             );

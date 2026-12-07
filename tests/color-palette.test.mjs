@@ -423,46 +423,42 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => chineseFilter.click());
     assert.equal(host.querySelectorAll(".cp-classic-card").length, 5);
 
-    // Click first swatch of Forbidden City Crimson to copy HEX
+    // Click first swatch of Forbidden City Crimson directly on compact card to copy HEX
     const firstClassicSwatch = host.querySelector(
       '[data-classic-id="forbidden-city-crimson"] .cp-classic-swatch',
     );
     await act(async () => firstClassicSwatch.click());
     assert.equal(copied.at(-1), "#B22C24");
 
-    // Copy CSS directly from classic card
-    const copyCssBtn = [
-      ...host.querySelectorAll(
-        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
-      ),
-    ].find((btn) => btn.textContent.includes("Copy CSS"));
-    await act(async () => copyCssBtn.click());
+    // Click bottom "..." button to open Classic Palette Detail Modal
+    const moreBtn = host.querySelector(
+      '[data-classic-id="forbidden-city-crimson"] .cp-classic-more-btn',
+    );
+    await act(async () => moreBtn.click());
+    const detailDialog = host.querySelector("dialog.cp-detail-dialog");
+    assert.ok(detailDialog);
+    assert.equal(
+      detailDialog.querySelector("#cp-detail-dialog-title").textContent,
+      "Forbidden City Crimson",
+    );
+    assert.equal(detailDialog.querySelectorAll(".cp-detail-swatch-row").length, 5);
+
+    // Copy CSS snippet inside detail modal
+    const copyCodeBtn = [
+      ...detailDialog.querySelectorAll("button"),
+    ].find((btn) => btn.textContent.includes("Copy code"));
+    await act(async () => copyCodeBtn.click());
     assert.ok(copied.at(-1).includes(":root {"));
     assert.ok(copied.at(-1).includes("#B22C24"));
 
-    // Open and close quick export dialog
-    const quickExportBtn = [
-      ...host.querySelectorAll(
-        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
-      ),
-    ].find((btn) => btn.textContent.includes("Export"));
-    await act(async () => quickExportBtn.click());
-    assert.ok(host.querySelector("dialog.cp-export-dialog"));
-    const closeDialogBtn = host.querySelector(
-      'dialog.cp-export-dialog button[aria-label="Close dialog"]',
-    );
-    await act(async () => closeDialogBtn.click());
-    assert.equal(host.querySelector("dialog.cp-export-dialog"), null);
-
-    // Apply Forbidden City Crimson into main editor
+    // Apply Forbidden City Crimson into main editor from detail modal
     const applyBtn = [
-      ...host.querySelectorAll(
-        '[data-classic-id="forbidden-city-crimson"] .cp-classic-actions button',
-      ),
+      ...detailDialog.querySelectorAll("button"),
     ].find((btn) => btn.textContent.includes("Apply to Editor"));
     await act(async () => applyBtn.click());
 
-    // Switched back to generator tab with applied colors
+    // Modal closed and switched back to generator tab with applied colors
+    assert.equal(host.querySelector("dialog.cp-detail-dialog"), null);
     assert.equal(host.querySelectorAll(".cp-swatch-card").length, 5);
     assert.equal(
       host.querySelector('[data-swatch-index="0"] .cp-swatch-hex-hero')

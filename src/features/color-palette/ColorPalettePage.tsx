@@ -1,21 +1,14 @@
 /**
- * @file Full Color Palette generator, classic palettes gallery, HSL tuner, live UI &
- * WCAG accessibility preview, and multi-format exporter under the Design category.
- * Stateless / memory-only (no localStorage persistence).
+ * @file Full Color Palette generator, classic palettes gallery with detail modal, HSL
+ * tuner, live UI & WCAG accessibility preview, and multi-format exporter under the
+ * Design category. Stateless / memory-only (no localStorage persistence).
  *
- * 配色工具主页面：提供「配色生成 / 经典色卡」双视图切换，支持色彩理论搭配生成、25 套经典色卡浏览与一键载入编辑、空格键随机刷新、色块锁定与 HSL 微调、实时 UI 预览、WCAG 对比度检查及多格式导出；纯内存运行，不写入 localStorage。
+ * 配色工具主页面：提供「配色生成 / 经典色卡」双视图切换，支持色彩理论搭配生成、JSON 驱动的经典色卡浏览与详情弹窗、空格键随机刷新、色块锁定与 HSL 微调、实时 UI 预览、WCAG 对比度检查及多格式导出；纯内存运行，不写入 localStorage。
  */
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-import { Minus, Palette, Plus, Shuffle, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { Minus, Palette, Plus, Shuffle, Sparkles } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
-import { ModalWindowControls } from "../../components/ui/ModalWindowControls";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
@@ -31,12 +24,12 @@ import {
   parseColorInput,
   resizeSwatches,
 } from "./colorMath.ts";
+import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.tsx";
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
-import { formatPaletteExport } from "./exporters.ts";
 import { useColorPaletteTranslation } from "./i18n.ts";
 import { resolveLocalizedText } from "./paletteRepository.ts";
 import type {
@@ -102,9 +95,10 @@ export default function ColorPalettePage() {
 
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
   const [activePaletteName, setActivePaletteName] = useState<string>("");
-  const [quickExportPalette, setQuickExportPalette] =
-    useState<ClassicPalette | null>(null);
-  const exportDialogRef = useRef<HTMLDialogElement>(null);
+  const [detailTarget, setDetailTarget] = useState<{
+    palette: ClassicPalette;
+    categoryLabel: string;
+  } | null>(null);
 
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
   const [baseInput, setBaseInput] = useState<{
@@ -170,7 +164,7 @@ export default function ColorPalettePage() {
 
   // Global Space shortcut only runs in Generator view when no modal or interactive control has focus.
   useEffect(() => {
-    if (activeTab !== "generator" || quickExportPalette) return;
+    if (activeTab !== "generator" || detailTarget) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code !== "Space" && event.key !== " ") return;
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
@@ -181,25 +175,7 @@ export default function ColorPalettePage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, quickExportPalette, handleRandomize]);
-
-  // Manage native modal dialog lifecycle safely in both browsers and JSDOM.
-  useEffect(() => {
-    const dialog = exportDialogRef.current;
-    if (!quickExportPalette || !dialog) return;
-    if (typeof dialog.showModal === "function") {
-      if (!dialog.open) dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-    return () => {
-      if (typeof dialog.close === "function" && dialog.open) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute("open");
-      }
-    };
-  }, [quickExportPalette]);
+  }, [activeTab, detailTarget, handleRandomize]);
 
   const handleBaseInputChange = (raw: string) => {
     const parsed = parseColorInput(raw);
@@ -313,25 +289,6 @@ export default function ColorPalettePage() {
     setActiveTab("generator");
     toast.success(label("classicsApplied", { name: displayName }));
   };
-
-  const handleCopyClassicCss = async (palette: ClassicPalette) => {
-    const displayName = resolveLocalizedText(palette.name, isZh);
-    const colors = palette.colors.map((item) => item.hex.toUpperCase());
-    const css = formatPaletteExport(
-      {
-        name: displayName,
-        harmony,
-        baseColor: colors[0] ?? DEFAULT_BASE_COLOR,
-        colors,
-      },
-      "css",
-    );
-    await handleCopyExport(css, label("export.css"));
-  };
-
-  const quickExportTitle = quickExportPalette
-    ? resolveLocalizedText(quickExportPalette.name, isZh)
-    : "";
 
   return (
     <ToolPageLayout
@@ -530,56 +487,24 @@ export default function ColorPalettePage() {
         ) : (
           <ClassicPalettesPanel
             onCopyHex={(hex) => handleCopyColor(hex, "hex")}
-            onApplyPalette={handleApplyClassicPalette}
-            onCopyCss={handleCopyClassicCss}
-            onOpenExport={(palette) => setQuickExportPalette(palette)}
+            onOpenDetail={(palette, categoryLabel) =>
+              setDetailTarget({ palette, categoryLabel })
+            }
           />
         )}
       </div>
 
-      {quickExportPalette && (
-        <dialog
-          ref={exportDialogRef}
-          className="modal-window cp-export-dialog"
-          aria-labelledby="cp-quick-export-title"
-          onCancel={(e) => {
-            e.preventDefault();
-            setQuickExportPalette(null);
-          }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setQuickExportPalette(null);
-            }
-          }}
-        >
-          <div className="modal-window-header">
-            <ModalWindowControls />
-            <h2 id="cp-quick-export-title">
-              {label("classicsExportTitle", { name: quickExportTitle })}
-            </h2>
-            <button
-              type="button"
-              onClick={() => setQuickExportPalette(null)}
-              aria-label={label("classicsCloseDialog")}
-              title={label("classicsCloseDialog")}
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="modal-window-body">
-            <ExportPanel
-              colors={quickExportPalette.colors.map((c) => c.hex.toUpperCase())}
-              harmony={harmony}
-              baseColor={
-                quickExportPalette.colors[0]?.hex.toUpperCase() ??
-                DEFAULT_BASE_COLOR
-              }
-              paletteName={quickExportTitle}
-              onCopyCode={handleCopyExport}
-              onDownloadCode={handleDownloadExport}
-            />
-          </div>
-        </dialog>
+      {detailTarget && (
+        <ClassicPaletteDetailModal
+          palette={detailTarget.palette}
+          categoryLabel={detailTarget.categoryLabel}
+          harmony={harmony}
+          onClose={() => setDetailTarget(null)}
+          onCopyColor={handleCopyColor}
+          onApplyPalette={handleApplyClassicPalette}
+          onCopyExport={handleCopyExport}
+          onDownloadExport={handleDownloadExport}
+        />
       )}
     </ToolPageLayout>
   );

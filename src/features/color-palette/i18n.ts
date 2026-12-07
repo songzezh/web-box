@@ -101,8 +101,9 @@ export const en = {
   classicsApply: "Apply to Editor",
   classicsApplied: "Loaded \"{{name}}\" into editor",
   classicsCopyCss: "Copy CSS",
-  classicsQuickExport: "Export",
-  classicsExportTitle: "Export \"{{name}}\"",
+  classicsViewDetails: "Palette details",
+  classicsSourceLabel: "Origin",
+  classicsSwatchesHeading: "Palette Swatches",
   classicsCloseDialog: "Close dialog",
   classicsClickSwatchHint: "Click to copy {{hex}}",
 };
@@ -200,8 +201,9 @@ export const zh: typeof en = {
   classicsApply: "载入编辑",
   classicsApplied: "已将「{{name}}」载入画板",
   classicsCopyCss: "复制 CSS",
-  classicsQuickExport: "导出",
-  classicsExportTitle: "导出「{{name}}」",
+  classicsViewDetails: "查看色卡详情",
+  classicsSourceLabel: "出处",
+  classicsSwatchesHeading: "色值明细",
   classicsCloseDialog: "关闭窗口",
   classicsClickSwatchHint: "点击复制 {{hex}}",
 };
