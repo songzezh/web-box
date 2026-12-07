@@ -1,0 +1,319 @@
+{
+  "$schema": "./single-colors.schema.json",
+  "groups": [
+    {
+      "id": "modern-ui",
+      "name": {
+        "zh": "现代 UI 基础色",
+        "en": "Modern UI Essentials"
+      },
+      "order": 1
+    },
+    {
+      "id": "chinese-traditional",
+      "name": {
+        "zh": "中国传统单色",
+        "en": "Chinese Traditional"
+      },
+      "order": 2
+    },
+    {
+      "id": "art-brand",
+      "name": {
+        "zh": "经典艺术与品牌色",
+        "en": "Iconic Art & Brands"
+      },
+      "order": 3
+    },
+    {
+      "id": "neutral-dark",
+      "name": {
+        "zh": "中性灰与暗黑模式色",
+        "en": "Neutrals & Dark Mode"
+      },
+      "order": 4
+    }
+  ],
+  "colors": [
+    {
+      "hex": "#E11D48",
+      "name": "玫瑰红",
+      "enName": "Rose 600",
+      "group": "modern-ui",
+      "note": "Tailwind 高饱和主视觉与危险强调色"
+    },
+    {
+      "hex": "#EF4444",
+      "name": "警戒红",
+      "enName": "Red 500",
+      "group": "modern-ui",
+      "note": "错误提示、删除操作与状态告警"
+    },
+    {
+      "hex": "#F59E0B",
+      "name": "琥珀黄",
+      "enName": "Amber 500",
+      "group": "modern-ui",
+      "note": "警告状态、徽章高亮与暖色点缀"
+    },
+    {
+      "hex": "#10B981",
+      "name": "翡翠绿",
+      "enName": "Emerald 500",
+      "group": "modern-ui",
+      "note": "成功反馈、通过校验与正向指标"
+    },
+    {
+      "hex": "#06B6D4",
+      "name": "青碧蓝",
+      "enName": "Cyan 500",
+      "group": "modern-ui",
+      "note": "数据可视化与清爽科技感强调色"
+    },
+    {
+      "hex": "#0EA5E9",
+      "name": "天空蓝",
+      "enName": "Sky 500",
+      "group": "modern-ui",
+      "note": "轻量信息提示与链接高亮"
+    },
+    {
+      "hex": "#3B82F6",
+      "name": "靛蓝",
+      "enName": "Blue 500",
+      "group": "modern-ui",
+      "note": "现代 SaaS 与工具应用高频默认主色"
+    },
+    {
+      "hex": "#6366F1",
+      "name": "靛青紫",
+      "enName": "Indigo 500",
+      "group": "modern-ui",
+      "note": "品牌主按钮、焦点环与专业产品主调"
+    },
+    {
+      "hex": "#8B5CF6",
+      "name": "紫罗兰",
+      "enName": "Violet 500",
+      "group": "modern-ui",
+      "note": "AI / 创意类产品常用视觉主色"
+    },
+    {
+      "hex": "#EC4899",
+      "name": "洋红粉",
+      "enName": "Pink 500",
+      "group": "modern-ui",
+      "note": "营销活动与年轻化界面点缀色"
+    },
+    {
+      "hex": "#B22C24",
+      "name": "朱砂",
+      "enName": "Cinnabar",
+      "group": "chinese-traditional",
+      "note": "故宫宫墙与传统印泥代表色"
+    },
+    {
+      "hex": "#9D2933",
+      "name": "胭脂",
+      "enName": "Carmine",
+      "group": "chinese-traditional",
+      "note": "典雅暗红，多用于古典织锦与书画"
+    },
+    {
+      "hex": "#E9BB1D",
+      "name": "藤黄",
+      "enName": "Gamboge",
+      "group": "chinese-traditional",
+      "note": "传统国画植物颜料明黄"
+    },
+    {
+      "hex": "#789262",
+      "name": "竹青",
+      "enName": "Bamboo Green",
+      "group": "chinese-traditional",
+      "note": "青竹表皮色泽，清雅温润"
+    },
+    {
+      "hex": "#1685A9",
+      "name": "石青",
+      "enName": "Azurite",
+      "group": "chinese-traditional",
+      "note": "青绿山水矿物颜料主色"
+    },
+    {
+      "hex": "#96B9C5",
+      "name": "天青",
+      "enName": "Sky Celadon",
+      "group": "chinese-traditional",
+      "note": "雨过天青云破处，宋代汝瓷经典釉色"
+    },
+    {
+      "hex": "#2B4157",
+      "name": "黛蓝",
+      "enName": "Indigo Slate",
+      "group": "chinese-traditional",
+      "note": "深沉青灰，常用于水墨远山与衣饰"
+    },
+    {
+      "hex": "#D6B8C3",
+      "name": "藕荷",
+      "enName": "Lotus Pink",
+      "group": "chinese-traditional",
+      "note": "浅粉带微紫，温婉柔和"
+    },
+    {
+      "hex": "#EEF3F6",
+      "name": "月白",
+      "enName": "Moon White",
+      "group": "chinese-traditional",
+      "note": "淡青微白，如月光照雪"
+    },
+    {
+      "hex": "#1E2124",
+      "name": "玄青",
+      "enName": "Obsidian Ink",
+      "group": "chinese-traditional",
+      "note": "深黑微泛青光，古籍徽墨色"
+    },
+    {
+      "hex": "#002FA7",
+      "name": "克莱因蓝",
+      "enName": "International Klein Blue",
+      "group": "art-brand",
+      "note": "伊夫·克莱因标志性超高纯度群青蓝"
+    },
+    {
+      "hex": "#81D8D0",
+      "name": "蒂芙尼蓝",
+      "enName": "Tiffany Blue",
+      "group": "art-brand",
+      "note": "知更鸟蛋蓝，经典珠宝礼盒色调"
+    },
+    {
+      "hex": "#003153",
+      "name": "普鲁士蓝",
+      "enName": "Prussian Blue",
+      "group": "art-brand",
+      "note": "浮世绘《神奈川冲浪里》核心深蓝"
+    },
+    {
+      "hex": "#F37021",
+      "name": "爱马仕橙",
+      "enName": "Hermès Orange",
+      "group": "art-brand",
+      "note": "高明度活力暖橙，奢华包装标志色"
+    },
+    {
+      "hex": "#FF2800",
+      "name": "法拉利红",
+      "enName": "Rosso Corsa",
+      "group": "art-brand",
+      "note": "意大利赛车红，极强视觉冲击力"
+    },
+    {
+      "hex": "#01847F",
+      "name": "马尔斯绿",
+      "enName": "Marrs Green",
+      "group": "art-brand",
+      "note": "介于蓝与绿之间的深邃均衡色调"
+    },
+    {
+      "hex": "#F4C430",
+      "name": "梵高黄",
+      "enName": "Van Gogh Yellow",
+      "group": "art-brand",
+      "note": "《向日葵》浓郁明快的铬黄色调"
+    },
+    {
+      "hex": "#C9A9A6",
+      "name": "莫兰迪灰粉",
+      "enName": "Morandi Blush",
+      "group": "art-brand",
+      "note": "低饱和度高级灰粉，克制柔和"
+    },
+    {
+      "hex": "#8FA3B0",
+      "name": "莫兰迪雾蓝",
+      "enName": "Morandi Mist",
+      "group": "art-brand",
+      "note": "静物画经典灰调浅蓝"
+    },
+    {
+      "hex": "#E6C767",
+      "name": "申布伦黄",
+      "enName": "Schönbrunn Yellow",
+      "group": "art-brand",
+      "note": "维也纳美泉宫经典建筑暖黄"
+    },
+    {
+      "hex": "#FAFAF9",
+      "name": "象牙白",
+      "enName": "Ivory White",
+      "group": "neutral-dark",
+      "note": "柔和暖白页面底色，降低纯白刺眼感"
+    },
+    {
+      "hex": "#F5F5F4",
+      "name": "暖石浅灰",
+      "enName": "Warm Stone",
+      "group": "neutral-dark",
+      "note": "卡片次级背景与柔和分区底色"
+    },
+    {
+      "hex": "#E5E7EB",
+      "name": "云雾灰",
+      "enName": "Cloud Gray",
+      "group": "neutral-dark",
+      "note": "浅色模式下细分割线与描边色"
+    },
+    {
+      "hex": "#9CA3AF",
+      "name": "银灰",
+      "enName": "Silver Gray",
+      "group": "neutral-dark",
+      "note": "占位提示文字与弱化图标色"
+    },
+    {
+      "hex": "#78716C",
+      "name": "暖灰",
+      "enName": "Warm Gray",
+      "group": "neutral-dark",
+      "note": "次要说明文字与元数据标签色"
+    },
+    {
+      "hex": "#475569",
+      "name": "石板灰",
+      "enName": "Slate Gray",
+      "group": "neutral-dark",
+      "note": "冷调高可读性正文与次级按钮文字"
+    },
+    {
+      "hex": "#27272A",
+      "name": "石墨灰",
+      "enName": "Graphite",
+      "group": "neutral-dark",
+      "note": "暗黑模式卡片悬浮层与边界色"
+    },
+    {
+      "hex": "#18181B",
+      "name": "深炭黑",
+      "enName": "Charcoal",
+      "group": "neutral-dark",
+      "note": "暗黑模式常用卡片表面与主正文色"
+    },
+    {
+      "hex": "#111827",
+      "name": "午夜蓝黑",
+      "enName": "Midnight",
+      "group": "neutral-dark",
+      "note": "冷调深色界面画布背景"
+    },
+    {
+      "hex": "#09090B",
+      "name": "曜石黑",
+      "enName": "Obsidian",
+      "group": "neutral-dark",
+      "note": "OLED 暗黑模式深邃底层背景"
+    }
+  ]
+}

@@ -6,7 +6,15 @@
  * 配色工具主页面：提供「配色生成 / 经典色卡」双视图切换，支持色彩理论搭配生成、JSON 驱动的经典色卡浏览与详情弹窗、空格键随机刷新、色块锁定与 HSL 微调、实时 UI 预览、WCAG 对比度检查及多格式导出；纯内存运行，不写入 localStorage。
  */
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import { FilePlus2, Minus, Palette, Plus, Shuffle, Sparkles } from "lucide-react";
+import {
+  Droplets,
+  FilePlus2,
+  Minus,
+  Palette,
+  Plus,
+  Shuffle,
+  Sparkles,
+} from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { PageHelpButton } from "../../components/PageHelpButton";
@@ -30,6 +38,7 @@ import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
 import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
+import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
 import { useColorPaletteTranslation } from "./i18n.ts";
@@ -317,6 +326,12 @@ export default function ColorPalettePage() {
     toast.success(label("classicsApplied", { name: displayName }));
   };
 
+  const handleUseSingleAsBase = (hex: string, displayName: string) => {
+    applyBaseColor(hex);
+    setActiveTab("generator");
+    toast.success(label("singlesAppliedBase", { name: displayName, hex }));
+  };
+
   return (
     <ToolPageLayout
       title={copy.tool("color-palette", "name")}
@@ -350,6 +365,16 @@ export default function ColorPalettePage() {
             >
               <Sparkles size={15} aria-hidden="true" />
               <span>{label("tabClassics")}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "singles"}
+              className={`cp-view-tab${activeTab === "singles" ? " is-active" : ""}`}
+              onClick={() => setActiveTab("singles")}
+            >
+              <Droplets size={15} aria-hidden="true" />
+              <span>{label("tabSingles")}</span>
             </button>
             <button
               type="button"
@@ -541,6 +566,11 @@ export default function ColorPalettePage() {
             onOpenDetail={(palette, categoryLabel) =>
               setDetailTarget({ palette, categoryLabel })
             }
+          />
+        ) : activeTab === "singles" ? (
+          <SingleColorsPanel
+            onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+            onUseAsBaseColor={handleUseSingleAsBase}
           />
         ) : (
           <PaletteDataBuilderPanel

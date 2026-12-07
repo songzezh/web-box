@@ -32,7 +32,11 @@ export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
 export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
-export type PaletteWorkspaceTab = "generator" | "classics" | "builder";
+export type PaletteWorkspaceTab =
+  | "generator"
+  | "classics"
+  | "singles"
+  | "builder";
 
 export type ClassicDetailTab = "swatches" | "gradients" | "preview" | "export";
 
@@ -94,4 +98,24 @@ export interface ContrastResult {
   aaLarge: boolean;
   aaaLarge: boolean;
   level: WcagLevel;
+}
+
+export interface SingleColorGroupMeta {
+  id: string;
+  name: LocalizedText;
+  order: number;
+}
+
+export interface SingleColorItem {
+  hex: string;
+  name: string;
+  enName?: string;
+  group: string;
+  note?: string;
+}
+
+export interface SingleColorCatalog {
+  groups: SingleColorGroupMeta[];
+  colors: SingleColorItem[];
+  warnings: string[];
 }

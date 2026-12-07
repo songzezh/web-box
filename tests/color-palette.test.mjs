@@ -18,6 +18,11 @@ import {
   validatePalette,
 } from "../src/features/color-palette/paletteCatalog.ts";
 import {
+  buildSingleColorCatalog,
+  filterSingleColors,
+  groupSingleColors,
+} from "../src/features/color-palette/singleColorCatalog.ts";
+import {
   CUSTOM_CATEGORY_VALUE,
   PALETTE_COLLECTION_SCHEMA_REF,
   createInitialBuilderDraft,
@@ -306,6 +311,52 @@ test("JSON palette files and schemas validate cleanly with 5 categories, 25 pale
   assert.equal(resilient.categories.length, 1);
   assert.equal(resilient.palettes.length, 1);
   assert.equal(resilient.palettes[0].colors[0].hex, "#FF00AA");
+  assert.equal(resilient.warnings.length, 4);
+});
+
+test("single-colors JSON and schema validate cleanly with 4 groups, 40 typical colors, search, and resilient checks", () => {
+  const dataDir = new URL("../src/features/color-palette/data/", import.meta.url);
+  const schema = JSON.parse(
+    readFileSync(new URL("./single-colors.schema.json", dataDir), "utf8"),
+  );
+  assert.equal(schema.type, "object");
+
+  const rawSingles = JSON.parse(
+    readFileSync(new URL("./single-colors.json", dataDir), "utf8"),
+  );
+  assert.equal(rawSingles.$schema, "./single-colors.schema.json");
+
+  const catalog = buildSingleColorCatalog(rawSingles);
+  assert.deepEqual(catalog.warnings, []);
+  assert.equal(catalog.groups.length, 4);
+  assert.equal(catalog.colors.length, 40);
+
+  const grouped = groupSingleColors(catalog.groups, catalog.colors);
+  assert.equal(grouped.length, 4);
+  for (const row of grouped) {
+    assert.equal(row.items.length, 10, `group ${row.group.id} should have 10 colors`);
+  }
+
+  assert.equal(filterSingleColors(catalog.colors, "all", "朱砂")[0]?.hex, "#B22C24");
+  assert.equal(filterSingleColors(catalog.colors, "all", "Klein")[0]?.hex, "#002FA7");
+  assert.equal(filterSingleColors(catalog.colors, "art-brand", "#81D8D0")[0]?.name, "蒂芙尼蓝");
+  assert.equal(filterSingleColors(catalog.colors, "neutral-dark", "no-match-xyz").length, 0);
+
+  const resilient = buildSingleColorCatalog({
+    groups: [
+      { id: "demo", name: { zh: "演示", en: "Demo" }, order: 1 },
+      { id: "demo", name: { zh: "重复", en: "Dup" }, order: 2 },
+    ],
+    colors: [
+      { hex: "#f0a", name: "亮粉", group: "demo" },
+      { hex: "#FF00AA", name: "重复亮粉", group: "demo" },
+      { hex: "#ZZZZZZ", name: "非法色", group: "demo" },
+      { hex: "#112233", name: "未知组", group: "missing" },
+    ],
+  });
+  assert.equal(resilient.groups.length, 1);
+  assert.equal(resilient.colors.length, 1);
+  assert.equal(resilient.colors[0].hex, "#FF00AA");
   assert.equal(resilient.warnings.length, 4);
 });
 
@@ -1086,6 +1137,60 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(host.querySelectorAll(".cp-builder-staged-item").length, 1);
 
     // Strictly verify zero localStorage persistence across all tabs including Data Builder
+    assert.equal(localStorage.length, 0);
+
+    // Switch to Single Colors (Dock Wave) tab and verify async load, filtering, copy, and Set as Base Color
+    const singlesTab = [...host.querySelectorAll('.cp-view-tabs [role="tab"]')].find(
+      (btn) => btn.textContent.includes("Single Colors"),
+    );
+    assert.ok(singlesTab);
+    await act(async () => singlesTab.click());
+    for (
+      let i = 0;
+      i < 100 && host.querySelectorAll(".cp-dock-color").length === 0;
+      i++
+    ) {
+      await act(async () => new Promise((r) => setTimeout(r, 20)));
+    }
+    assert.equal(host.querySelector(".cp-singles h1"), null);
+    assert.equal(host.querySelectorAll(".cp-dock-group").length, 4);
+    assert.equal(host.querySelectorAll(".cp-dock-color").length, 40);
+    assert.equal(
+      host.querySelector('.cp-dock-color[data-color="#FAFAF9"]')?.getAttribute("data-edge"),
+      "light",
+    );
+    assert.equal(
+      host.querySelector('.cp-dock-color[data-color="#09090B"]')?.getAttribute("data-edge"),
+      "dark",
+    );
+
+    // Filter by Iconic Art & Brands group and search Klein Blue
+    const artGroupBtn = [...host.querySelectorAll(".cp-singles .cp-category-pills button")].find(
+      (btn) => btn.textContent.includes("Iconic Art"),
+    );
+    await act(async () => artGroupBtn.click());
+    assert.equal(host.querySelectorAll(".cp-dock-color").length, 10);
+
+    const singlesSearch = host.querySelector(".cp-singles .cp-search-input");
+    await act(async () => {
+      setNativeValue(singlesSearch, "Klein");
+    });
+    assert.equal(host.querySelectorAll(".cp-dock-color").length, 1);
+
+    // Click Klein Blue wave swatch -> copies HEX and activates temporary copied tooltip state
+    const kleinBtn = host.querySelector('.cp-dock-color[data-color="#002FA7"]');
+    assert.ok(kleinBtn);
+    await act(async () => kleinBtn.click());
+    assert.equal(copied.at(-1), "#002FA7");
+    assert.ok(kleinBtn.classList.contains("is-copied"));
+
+    // Click "Set as Base Color" in inspector strip -> returns to generator tab with #002FA7 base
+    const useAsBaseBtn = [...host.querySelectorAll(".cp-singles-inspector-actions button")].find(
+      (btn) => btn.textContent.includes("Set as Base Color"),
+    );
+    assert.ok(useAsBaseBtn);
+    await act(async () => useAsBaseBtn.click());
+    assert.equal(host.querySelector("#cp-base-color-text")?.value, "#002FA7");
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

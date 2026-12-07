@@ -85,6 +85,7 @@ export const en = {
   localNotice: "Runs locally in your browser · No data is saved to storage",
   tabGenerator: "Palette Generator",
   tabClassics: "Classic Palettes",
+  tabSingles: "Single Colors",
   classicsSearchPlaceholder:
     "Search palettes, tags, color names (e.g. Cinnabar, Morandi)…",
   classicsSearchClear: "Clear search",
@@ -99,7 +100,7 @@ export const en = {
   classicsEmptyBody: "Try another keyword or switch back to all categories.",
   classicsResetFilters: "Reset filters",
   classicsApply: "Apply to Editor",
-  classicsApplied: "Loaded \"{{name}}\" into editor",
+  classicsApplied: 'Loaded "{{name}}" into editor',
   classicsViewDetails: "Palette details",
   classicsSourceLabel: "Origin",
   classicsSwatchesHeading: "Palette Swatches",
@@ -186,7 +187,7 @@ export const en = {
   builderSwatchNameZhPlaceholder: "ZH name (opt.)",
   builderSwatchNameEnPlaceholder: "EN name (opt.)",
   builderAddToQueue: "Add to Export Queue",
-  builderAddedToQueue: "Added \"{{name}}\" to export queue",
+  builderAddedToQueue: 'Added "{{name}}" to export queue',
   builderQueueLabel: "Export queue ({{count}})",
   builderQueueEdit: "Edit",
   builderQueueRemove: "Remove",
@@ -222,7 +223,8 @@ export const en = {
   imageExportFailed: "Failed to generate PNG image. Please try again.",
   imageExportCountLabel: "{{count}} Colors",
   imageExportDefaultName: "Custom Color Palette",
-  imageExportHarmonyDesc: "Generated with {{harmony}} color harmony · Base {{base}}",
+  imageExportHarmonyDesc:
+    "Generated with {{harmony}} color harmony · Base {{base}}",
   imageExportLayoutLabel: "Card layout",
   imageExportLayoutStandard: "Minimal",
   imageExportLayoutPrimaryBg: "Primary BG",
@@ -239,6 +241,21 @@ export const en = {
   imageExportLabelHex: "HEX",
   imageExportLabelHexName: "HEX + Name",
   imageExportLabelNone: "Pure",
+  singlesSearchPlaceholder:
+    "Search color name, English name, HEX, or note (e.g. Klein, 朱砂, #3B82F6)…",
+  singlesAllGroups: "All",
+  singlesCount: "{{count}} colors",
+  singlesLoading: "Loading typical single colors…",
+  singlesLoadErrorTitle: "Failed to load single colors",
+  singlesLoadErrorBody:
+    "Built-in single color data could not be loaded. Please retry.",
+  singlesEmptyTitle: "No matching single colors",
+  singlesEmptyBody: "Try another keyword or reset the group filter.",
+  singlesCopiedBadge: "Copied",
+  singlesUseAsBase: "Set as Base Color",
+  singlesAppliedBase: "Set {{name}} ({{hex}}) as editor base color",
+  singlesTipHint:
+    "Click swatch to copy HEX · Right-click or button to set as base color",
 };
 
 export const zh: typeof en = {
@@ -320,6 +337,7 @@ export const zh: typeof en = {
   localNotice: "纯浏览器本地计算 · 不写入本地持久化存储",
   tabGenerator: "配色生成",
   tabClassics: "经典色卡",
+  tabSingles: "单色库",
   classicsSearchPlaceholder: "搜索色卡名称、标签或传统色名（如朱砂、莫兰迪）…",
   classicsSearchClear: "清空搜索",
   classicsAllCategories: "全部",
@@ -401,7 +419,8 @@ export const zh: typeof en = {
   builderIdDuplicateWarn: "ID 冲突：当前色库或待导出列表中已存在相同 ID。",
   builderCategory: "所属分类 *",
   builderCustomCategoryOption: "自定义分类…",
-  builderCustomCategoryPlaceholder: "输入 kebab-case 分类 ID，如 seasonal-pastel",
+  builderCustomCategoryPlaceholder:
+    "输入 kebab-case 分类 ID，如 seasonal-pastel",
   builderTags: "风格标签 *",
   builderTagsPlaceholder: "输入标签后按 Enter 或逗号添加…",
   builderRemoveTag: "移除标签 {{tag}}",
@@ -469,6 +488,19 @@ export const zh: typeof en = {
   imageExportLabelHex: "HEX",
   imageExportLabelHexName: "HEX + 色名",
   imageExportLabelNone: "纯色无字",
+  singlesSearchPlaceholder:
+    "搜索色名、英文名、HEX 或用途说明（如朱砂、克莱因蓝、#3B82F6）…",
+  singlesAllGroups: "全部",
+  singlesCount: "{{count}} 色",
+  singlesLoading: "正在加载典型单色…",
+  singlesLoadErrorTitle: "典型单色加载失败",
+  singlesLoadErrorBody: "内置单色数据未能正常读取，请重试。",
+  singlesEmptyTitle: "没有匹配的典型单色",
+  singlesEmptyBody: "请尝试其他关键词，或重置分组筛选查看全部单色。",
+  singlesCopiedBadge: "已复制",
+  singlesUseAsBase: "设为画板主色",
+  singlesAppliedBase: "已将「{{name}}」({{hex}}) 设为主画板主色",
+  singlesTipHint: "点击色块复制 HEX · 右键或右侧按钮可设为主画板主色",
 };
 
 i18n.addResourceBundle("en", "colorPalette", en);
@@ -481,7 +513,11 @@ export function useColorPaletteTranslation() {
     isZh,
     label: (key: keyof typeof en, options?: Record<string, unknown>) =>
       String(
-        instance.t(key, { ns: "colorPalette", defaultValue: en[key], ...options }),
+        instance.t(key, {
+          ns: "colorPalette",
+          defaultValue: en[key],
+          ...options,
+        }),
       ),
   };
 }
