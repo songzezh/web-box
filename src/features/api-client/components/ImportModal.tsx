@@ -16,7 +16,7 @@ import { CheckCircle2, FileJson2, Terminal, Upload, X } from "lucide-react";
 import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import "../../../components/ui/modal.css";
 import { useApiClientTranslation } from "../i18n";
-import { detectImportKind } from "../parsers/importDetector";
+import { detectImportFormat } from "../parsers/requestImporter";
 
 export interface ImportModalProps {
   onImportText: (rawText: string) => boolean;
@@ -51,7 +51,8 @@ export default function ImportModal({
     };
   }, []);
 
-  const detectedKind = useMemo(() => detectImportKind(rawText), [rawText]);
+  const detected = useMemo(() => detectImportFormat(rawText), [rawText]);
+  const detectedKind = detected.kind;
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -85,9 +86,23 @@ export default function ImportModal({
       ? t("importDetectedCollection")
       : detectedKind === "postman-environment"
         ? t("importDetectedEnvironment")
-        : detectedKind === "curl"
-          ? t("importDetectedCurl")
-          : t("importDetectedUnknown");
+        : detectedKind === "powershell"
+          ? t("importDetectedPowershell", {
+              cmdlet: detected.detail ?? "Invoke-WebRequest",
+            })
+          : detectedKind === "curl-cmd"
+            ? t("importDetectedCurlCmd")
+            : detectedKind === "curl-powershell"
+              ? t("importDetectedCurlPowershell")
+              : detectedKind === "curl-bash"
+                ? t("importDetectedCurlBash")
+                : t("importDetectedUnknown");
+
+  const isTerminalKind =
+    detectedKind === "curl-bash" ||
+    detectedKind === "curl-cmd" ||
+    detectedKind === "curl-powershell" ||
+    detectedKind === "powershell";
 
   return (
     <dialog
@@ -140,7 +155,7 @@ export default function ImportModal({
             type="file"
             className="sr-only"
             multiple
-            accept=".json,.txt,.sh,.curl"
+            accept=".json,.ps1,.sh,.cmd,.bat,.txt,.curl"
             onChange={(e) => {
               if (e.target.files && e.target.files.length > 0) {
                 onImportFiles(e.target.files);
@@ -158,7 +173,7 @@ export default function ImportModal({
             <span
               className={`ac-detect-badge${detectedKind !== "unknown" ? " is-detected" : ""}`}
             >
-              {detectedKind === "curl" ? (
+              {isTerminalKind ? (
                 <Terminal size={12} aria-hidden="true" />
               ) : detectedKind !== "unknown" ? (
                 <CheckCircle2 size={12} aria-hidden="true" />

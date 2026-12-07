@@ -32,7 +32,7 @@ import {
 } from "./exporters/curlGenerator";
 import { buildRawResponseFilename } from "./exporters/reportExporter";
 import { useApiClientTranslation } from "./i18n";
-import { parseImportedText } from "./parsers/importDetector";
+import { parseImportedText } from "./parsers/requestImporter";
 import { serializePostmanCollection } from "./parsers/postmanCollection";
 import { serializePostmanEnvironment } from "./parsers/postmanEnvironment";
 import type {
@@ -284,12 +284,39 @@ export default function ApiClientPage() {
           return true;
         }
 
-        if (outcome.kind === "curl") {
+        if (outcome.kind === "curl" || outcome.kind === "powershell") {
           setActiveRef(null);
           setRequest(outcome.request);
           setResponse(null);
           setHasUnexportedChanges(true);
-          toast.success(t("importSuccessCurl"));
+
+          const formatLabel =
+            outcome.kind === "powershell"
+              ? `PowerShell (${outcome.cmdlet})`
+              : outcome.dialect === "cmd"
+                ? t("exportCurlTargetCmd")
+                : outcome.dialect === "powershell"
+                  ? t("exportCurlTargetPowershell")
+                  : t("exportCurlTargetBash");
+
+          toast.success(
+            t("importSuccessRequestFormat", { format: formatLabel }),
+          );
+
+          if (outcome.warnings.filePlaceholders.length > 0) {
+            toast.info(
+              t("importWarnFilePlaceholders", {
+                files: outcome.warnings.filePlaceholders.join(", "),
+              }),
+            );
+          }
+          if (outcome.warnings.forbiddenHeaders.length > 0) {
+            toast.info(
+              t("importWarnForbiddenHeaders", {
+                headers: outcome.warnings.forbiddenHeaders.join(", "),
+              }),
+            );
+          }
           return true;
         }
 

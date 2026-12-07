@@ -16,7 +16,7 @@ import type {
   FormDataRow,
   KeyValueRow,
   VariableItem,
-} from "../types";
+} from "../types.ts";
 import {
   createDefaultAuth,
   createDefaultBody,
@@ -26,8 +26,8 @@ import {
   createEmptyVariable,
   createId,
   normalizeHttpMethod,
-} from "../utils/id";
-import { splitUrlParts, syncParamsFromUrl } from "../utils/urlParams";
+} from "../utils/id.ts";
+import { splitUrlParts, syncParamsFromUrl } from "../utils/urlParams.ts";
 
 export const POSTMAN_V21_SCHEMA =
   "https://schema.getpostman.com/json/collection/v2.1.0/collection.json";

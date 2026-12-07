@@ -153,18 +153,24 @@ export const en = {
   errorUnknownTitle: "Request failed",
 
   // Import Modal
-  importModalTitle: "Import Collection, Environment, or cURL",
-  importDropTitle: "Drop .json or cURL files here, or click to select",
+  importModalTitle: "Import Collection, Environment, cURL, or PowerShell",
+  importDropTitle:
+    "Drop .json, .sh, .cmd, .ps1, or .txt files here, or click to select",
   importDropSubtitle:
-    "Supports Postman Collection v2.1, Postman Environment, and Chrome DevTools cURL",
+    "Auto-detects Postman v2.1 Collection/Environment, cURL (Bash / CMD / PowerShell), and PowerShell scripts",
   importSelectFiles: "Choose Files",
-  importPasteLabel: "Or paste JSON / cURL text directly",
+  importPasteLabel: "Or paste JSON / cURL / PowerShell script directly",
   importPastePlaceholder:
-    "Paste Postman Collection v2.1 JSON, Postman Environment JSON, or curl 'https://…'",
+    "Paste Postman JSON, cURL (Bash / CMD / PowerShell curl.exe), or Invoke-WebRequest / Invoke-RestMethod script",
   importDetectedCollection: "Detected: Postman Collection v2.1",
   importDetectedEnvironment: "Detected: Postman Environment",
   importDetectedCurl: "Detected: cURL Command",
-  importDetectedUnknown: "Waiting for valid Postman JSON or cURL command",
+  importDetectedCurlBash: "Detected: cURL (Bash)",
+  importDetectedCurlCmd: "Detected: cURL (CMD)",
+  importDetectedCurlPowershell: "Detected: cURL (PowerShell)",
+  importDetectedPowershell: "Detected: PowerShell ({{cmdlet}})",
+  importDetectedUnknown:
+    "Waiting for valid Postman JSON, cURL, or PowerShell script",
   importSubmit: "Import",
   importCancel: "Cancel",
   importSuccessCollection:
@@ -174,6 +180,11 @@ export const en = {
   importSuccessEnvironment:
     'Imported environment "{{name}}" ({{count}} variables)',
   importSuccessCurl: "Parsed cURL and loaded into the active request",
+  importSuccessRequestFormat: "Imported {{format}} into the active request",
+  importWarnFilePlaceholders:
+    "Detected local file placeholder(s) ({{files}}). Re-select the local file(s) in Body → form-data before sending.",
+  importWarnForbiddenHeaders:
+    "Imported browser-restricted header(s) ({{headers}}). Browsers may ignore them during Fetch, while cURL export preserves them.",
   importFailed: "Import failed: {{reason}}",
 
   // Environment Modal
@@ -386,18 +397,23 @@ export const zh: typeof en = {
   errorUnknownTitle: "请求异常",
 
   // Import Modal
-  importModalTitle: "导入集合、环境或 cURL",
-  importDropTitle: "拖拽 .json 或 cURL 文件到此处，或点击选择本地文件",
+  importModalTitle: "导入集合、环境、cURL 或 PowerShell",
+  importDropTitle:
+    "拖拽 .json、.sh、.cmd、.ps1 或 .txt 文件到此处，或点击选择本地文件",
   importDropSubtitle:
-    "自动识别 Postman Collection v2.1、Postman Environment 与 Chrome DevTools cURL",
+    "自动识别 Postman v2.1 集合/环境、多方言 cURL（Bash / CMD / PowerShell）及 PowerShell 脚本",
   importSelectFiles: "选择本地文件",
-  importPasteLabel: "或直接粘贴 JSON / cURL 文本",
+  importPasteLabel: "或直接粘贴 JSON / cURL / PowerShell 脚本",
   importPastePlaceholder:
-    "粘贴 Postman Collection v2.1 JSON、Postman Environment JSON 或 curl 'https://…'",
+    "粘贴 Postman JSON、cURL（Bash / Windows CMD / PowerShell curl.exe）或 Invoke-WebRequest / Invoke-RestMethod 脚本",
   importDetectedCollection: "已识别：Postman Collection v2.1 集合",
   importDetectedEnvironment: "已识别：Postman Environment 环境",
   importDetectedCurl: "已识别：cURL 命令",
-  importDetectedUnknown: "等待输入有效的 Postman JSON 或 cURL 命令",
+  importDetectedCurlBash: "已识别：cURL (Bash)",
+  importDetectedCurlCmd: "已识别：cURL (CMD)",
+  importDetectedCurlPowershell: "已识别：cURL (PowerShell)",
+  importDetectedPowershell: "已识别：PowerShell ({{cmdlet}})",
+  importDetectedUnknown: "等待输入有效的 Postman JSON、cURL 或 PowerShell 脚本",
   importSubmit: "确认导入",
   importCancel: "取消",
   importSuccessCollection: "已导入集合「{{name}}」（共 {{count}} 个接口）",
@@ -405,6 +421,11 @@ export const zh: typeof en = {
     "已忽略 {{count}} 段暂不支持的 Pre-request / Tests 脚本，主体请求保留可用。",
   importSuccessEnvironment: "已导入环境「{{name}}」（共 {{count}} 个变量）",
   importSuccessCurl: "已解析 cURL 并回填到当前请求编辑区",
+  importSuccessRequestFormat: "已识别并导入 {{format}} 至当前请求编辑区",
+  importWarnFilePlaceholders:
+    "检测到本地文件占位项（{{files}}），发送前请在 Body → form-data 中重新选择本地文件。",
+  importWarnForbiddenHeaders:
+    "已导入浏览器受限请求头（{{headers}}），浏览器 Fetch 发送时可能忽略它们，但导出 cURL 时仍会保留。",
   importFailed: "导入失败：{{reason}}",
 
   // Environment Modal

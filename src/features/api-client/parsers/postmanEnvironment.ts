@@ -4,8 +4,8 @@
  *
  * Postman Environment JSON 解析与序列化模块：支持变量键值对、启用开关及 secret 敏感类型。
  */
-import type { ApiEnvironment, VariableItem } from "../types";
-import { createEmptyVariable, createId } from "../utils/id";
+import type { ApiEnvironment, VariableItem } from "../types.ts";
+import { createEmptyVariable, createId } from "../utils/id.ts";
 
 interface RawPostmanEnvValue {
   key?: unknown;
