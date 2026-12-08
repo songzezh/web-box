@@ -19,6 +19,7 @@ declare module 'i18next' {
       designMd: typeof import('../features/design-md/i18n').en
       colorPalette: typeof import('../features/color-palette/i18n').en
       apiClient: typeof import('../features/api-client/i18n').en
+      jsonFormatter: typeof import('../features/json-formatter/i18n').en
     }
     keySeparator: false
   }

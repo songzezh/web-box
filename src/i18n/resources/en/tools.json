@@ -2,7 +2,7 @@
   "text-statistics.name": "Text statistics",
   "text-statistics.description": "Count characters and words in a piece of text.",
   "json-formatter.name": "JSON formatter",
-  "json-formatter.description": "Format structured JSON for easier reading.",
+  "json-formatter.description": "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
   "base64.name": "Base64 encode / decode",
   "base64.description": "Convert text to and from Base64 encoding.",
   "password-generator.name": "Random password generator",

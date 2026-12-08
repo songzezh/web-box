@@ -1,0 +1,639 @@
+/**
+ * @file T-02 JSON Formatter / Validator / Minifier tool page (FEAT-T-02).
+ *
+ * Architecture & compliance:
+ * - Strictly local browser execution via self-built RFC 8259 engine (`src/utils/jsonTool/`).
+ * - Zero network uploads, zero logging, zero browser persistence (no localStorage/sessionStorage/IndexedDB).
+ * - Content-First layout: no large visible hero heading, single-row compact toolbar,
+ *   independent read-only output pane (never overwrites original input), and dedicated
+ *   diagnostics/warnings area.
+ * - Explicit manual triggers, immediate result invalidation on input/config change,
+ *   monotonic taskId race protection, and reset-to-2-spaces Clear action.
+ *
+ * T-02 JSON 格式化/校验/压缩工具页面。
+ */
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Eraser,
+  FileJson,
+  Info,
+  Minimize2,
+  Sparkles,
+} from "lucide-react";
+import { Toaster, toast } from "sonner";
+import { PageHelpButton } from "../../components/PageHelpButton";
+import { ToolPageLayout } from "../../components/Tools";
+import { useTheme } from "../../hooks/useTheme";
+import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
+import {
+  JSON_TOOL_LIMITS,
+  type JsonIndent,
+  type JsonOperation,
+  type JsonProcessResult,
+} from "../../utils/jsonTool/index.ts";
+import { errorCodeToI18nKey, useJsonFormatterTranslation } from "./i18n";
+import { JSON_TOOL_SAMPLE } from "./sample";
+import { JsonTaskController } from "./taskController";
+import "./json-formatter.css";
+
+const INITIAL_WARNING_RENDER_COUNT = 200;
+const WARNING_RENDER_STEP = 500;
+
+function formatByteSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function measureTextStats(text: string): { lines: number; bytes: number } {
+  if (text.length === 0) return { lines: 0, bytes: 0 };
+  let lines = 1;
+  let bytes = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const cu = text.charCodeAt(i);
+    if (cu === 0x0d) {
+      if (i + 1 < text.length && text.charCodeAt(i + 1) === 0x0a) {
+        bytes += 2;
+        i += 1;
+      } else {
+        bytes += 1;
+      }
+      lines += 1;
+    } else if (cu === 0x0a) {
+      bytes += 1;
+      lines += 1;
+    } else if (cu >= 0xd800 && cu <= 0xdbff && i + 1 < text.length) {
+      const next = text.charCodeAt(i + 1);
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        bytes += 4;
+        i += 1;
+      } else {
+        bytes += 3;
+      }
+    } else if (cu <= 0x7f) {
+      bytes += 1;
+    } else if (cu <= 0x7ff) {
+      bytes += 2;
+    } else {
+      bytes += 3;
+    }
+  }
+  return { lines, bytes };
+}
+
+export default function JsonFormatterPage() {
+  const copy = useCatalogTranslation();
+  const { t } = useJsonFormatterTranslation();
+  const { resolvedTheme } = useTheme();
+
+  // Strictly in-memory session state; starts empty (sample is only user-triggered).
+  const [input, setInput] = useState("");
+  const [indent, setIndent] = useState<JsonIndent>(2);
+  const [result, setResult] = useState<JsonProcessResult | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [shownDupCount, setShownDupCount] = useState(
+    INITIAL_WARNING_RENDER_COUNT,
+  );
+  const [shownSurrogateCount, setShownSurrogateCount] = useState(
+    INITIAL_WARNING_RENDER_COUNT,
+  );
+
+  const [controller] = useState(() => new JsonTaskController());
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      controller.dispose();
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, [controller]);
+
+  const invalidateCurrentState = useCallback(() => {
+    controller.invalidate();
+    setResult(null);
+    setIsProcessing(false);
+    setCopied(false);
+    setShownDupCount(INITIAL_WARNING_RENDER_COUNT);
+    setShownSurrogateCount(INITIAL_WARNING_RENDER_COUNT);
+  }, [controller]);
+
+  const handleInputChange = useCallback(
+    (nextValue: string) => {
+      setInput(nextValue);
+      invalidateCurrentState();
+    },
+    [invalidateCurrentState],
+  );
+
+  const handleIndentChange = useCallback(
+    (nextIndent: JsonIndent) => {
+      if (nextIndent === indent) return;
+      setIndent(nextIndent);
+      invalidateCurrentState();
+    },
+    [indent, invalidateCurrentState],
+  );
+
+  const handleRunOperation = useCallback(
+    (operation: JsonOperation) => {
+      setCopied(false);
+      setShownDupCount(INITIAL_WARNING_RENDER_COUNT);
+      setShownSurrogateCount(INITIAL_WARNING_RENDER_COUNT);
+      controller.submit(
+        input,
+        { operation, indent },
+        {
+          onStart: () => {
+            setIsProcessing(true);
+            setResult(null);
+          },
+          onComplete: (_taskId, nextResult) => {
+            setIsProcessing(false);
+            setResult(nextResult);
+          },
+        },
+      );
+    },
+    [controller, input, indent],
+  );
+
+  const handleLoadSample = useCallback(() => {
+    setInput(JSON_TOOL_SAMPLE);
+    invalidateCurrentState();
+    toast.info(t("toastSampleLoaded"));
+  }, [invalidateCurrentState, t]);
+
+  const handleClear = useCallback(() => {
+    setInput("");
+    setIndent(2);
+    invalidateCurrentState();
+    toast.info(t("toastCleared"));
+  }, [invalidateCurrentState, t]);
+
+  const outputText =
+    result && result.ok && typeof result.output === "string"
+      ? result.output
+      : "";
+  const hasCopyableOutput =
+    result !== null && result.ok && typeof result.output === "string";
+
+  const handleCopyResult = useCallback(async () => {
+    if (!hasCopyableOutput) return;
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(outputText);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 1800);
+      toast.success(t("toastCopied"));
+    } catch {
+      toast.error(t("toastCopyFailed"));
+    }
+  }, [hasCopyableOutput, outputText, t]);
+
+  const inputStats = useMemo(() => measureTextStats(input), [input]);
+  const outputStats = useMemo(() => measureTextStats(outputText), [outputText]);
+
+  const totalWarnings =
+    result && result.ok
+      ? result.warnings.totalDuplicateKeys +
+        result.warnings.totalUnpairedSurrogates
+      : 0;
+
+  const outputBadgeLabel = useMemo(() => {
+    if (!result || !result.ok) return null;
+    if (result.operation === "format") {
+      return t("outputModeFormatted", { indent });
+    }
+    if (result.operation === "minify") {
+      return t("outputModeMinified");
+    }
+    return t("outputModeValidated");
+  }, [result, indent, t]);
+
+  const errorMessage = useMemo(() => {
+    if (!result || result.ok) return "";
+    const key = errorCodeToI18nKey(result.error.code);
+    if (result.error.code === "INPUT_TOO_LARGE") {
+      const maxSize = formatByteSize(
+        result.error.maxBytes ?? JSON_TOOL_LIMITS.maxInputBytes,
+      );
+      return t(key, { maxSize });
+    }
+    return t(key);
+  }, [result, t]);
+
+  return (
+    <ToolPageLayout
+      title={copy.tool("json-formatter", "name")}
+      description={copy.tool("json-formatter", "description")}
+      className="jf-page"
+    >
+      <Toaster
+        theme={resolvedTheme}
+        position="bottom-right"
+        richColors
+        closeButton
+      />
+
+      <div className="jf-shell">
+        {/* Compact single-row toolbar */}
+        <div className="jf-toolbar" role="toolbar" aria-label={t("toolLabel")}>
+          <div className="jf-toolbar-group">
+            <button
+              type="button"
+              className="jf-btn jf-btn--primary"
+              onClick={() => handleRunOperation("format")}
+              data-testid="jf-btn-format"
+            >
+              <Sparkles size={15} aria-hidden="true" />
+              {t("actionFormat")}
+            </button>
+            <button
+              type="button"
+              className="jf-btn"
+              onClick={() => handleRunOperation("validate")}
+              data-testid="jf-btn-validate"
+            >
+              <CheckCircle2 size={15} aria-hidden="true" />
+              {t("actionValidate")}
+            </button>
+            <button
+              type="button"
+              className="jf-btn"
+              onClick={() => handleRunOperation("minify")}
+              data-testid="jf-btn-minify"
+            >
+              <Minimize2 size={15} aria-hidden="true" />
+              {t("actionMinify")}
+            </button>
+
+            <span className="jf-toolbar-divider" aria-hidden="true" />
+
+            <div className="jf-indent-group">
+              <span className="jf-indent-label" id="jf-indent-label">
+                {t("indentLabel")}
+              </span>
+              <div
+                className="jf-segmented"
+                role="radiogroup"
+                aria-labelledby="jf-indent-label"
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={indent === 2}
+                  className={`jf-segmented-btn${indent === 2 ? " is-active" : ""}`}
+                  onClick={() => handleIndentChange(2)}
+                  data-testid="jf-indent-2"
+                >
+                  {t("indent2")}
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={indent === 4}
+                  className={`jf-segmented-btn${indent === 4 ? " is-active" : ""}`}
+                  onClick={() => handleIndentChange(4)}
+                  data-testid="jf-indent-4"
+                >
+                  {t("indent4")}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="jf-toolbar-group">
+            <button
+              type="button"
+              className="jf-btn jf-btn--ghost"
+              onClick={handleLoadSample}
+              data-testid="jf-btn-sample"
+            >
+              <FileJson size={15} aria-hidden="true" />
+              {t("actionLoadSample")}
+            </button>
+            <button
+              type="button"
+              className="jf-btn jf-btn--ghost"
+              onClick={handleClear}
+              data-testid="jf-btn-clear"
+            >
+              <Eraser size={15} aria-hidden="true" />
+              {t("actionClear")}
+            </button>
+            <PageHelpButton title={t("helpTitle")} description={t("helpDesc")}>
+              <p className="page-help-desc">{t("helpFeature1")}</p>
+              <p className="page-help-desc">{t("helpFeature2")}</p>
+              <p className="page-help-desc">{t("helpFeature3")}</p>
+            </PageHelpButton>
+          </div>
+        </div>
+
+        {/* Dual-pane Input / Read-only Output */}
+        <div className="jf-workspace">
+          <div className="jf-pane">
+            <div className="jf-pane-header">
+              <div className="jf-pane-heading">
+                <label className="jf-pane-title" htmlFor="jf-input-editor">
+                  {t("inputTitle")}
+                </label>
+              </div>
+              <span className="jf-pane-meta" data-testid="jf-input-metrics">
+                {t("inputMetrics", {
+                  lines: inputStats.lines,
+                  bytes: formatByteSize(inputStats.bytes),
+                })}
+              </span>
+            </div>
+            <textarea
+              id="jf-input-editor"
+              className="jf-editor"
+              value={input}
+              onChange={(e) => handleInputChange(e.target.value)}
+              placeholder={t("inputPlaceholder")}
+              spellCheck={false}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              data-testid="jf-input"
+            />
+          </div>
+
+          <div className="jf-pane">
+            <div className="jf-pane-header">
+              <div className="jf-pane-heading">
+                <label className="jf-pane-title" htmlFor="jf-output-viewer">
+                  {t("outputTitle")}
+                </label>
+                {outputBadgeLabel && (
+                  <span className="jf-pane-badge">{outputBadgeLabel}</span>
+                )}
+              </div>
+              <div className="jf-pane-actions">
+                {hasCopyableOutput && (
+                  <span
+                    className="jf-pane-meta"
+                    data-testid="jf-output-metrics"
+                  >
+                    {t("outputMetrics", {
+                      lines: outputStats.lines,
+                      bytes: formatByteSize(outputStats.bytes),
+                    })}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="jf-btn jf-btn--sm"
+                  onClick={() => void handleCopyResult()}
+                  disabled={!hasCopyableOutput}
+                  data-testid="jf-btn-copy"
+                >
+                  {copied ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  {t("actionCopyResult")}
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="jf-output-viewer"
+              className="jf-editor jf-editor--readonly"
+              value={outputText}
+              readOnly
+              placeholder={
+                result && result.ok && result.operation === "validate"
+                  ? t("outputPlaceholderValidated")
+                  : t("outputPlaceholderEmpty")
+              }
+              spellCheck={false}
+              data-testid="jf-output"
+            />
+          </div>
+        </div>
+
+        {/* Dedicated Status / BOM / Error / Warnings Diagnostics Area */}
+        <div className="jf-diagnostics" aria-live="polite">
+          {/* Primary status banner */}
+          {isProcessing ? (
+            <div className="jf-banner" role="status" data-testid="jf-status">
+              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
+              <div className="jf-banner-body">{t("statusProcessing")}</div>
+            </div>
+          ) : result === null ? (
+            <div className="jf-banner" role="status" data-testid="jf-status">
+              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
+              <div className="jf-banner-body">{t("statusIdle")}</div>
+            </div>
+          ) : result.ok ? (
+            <div
+              className="jf-banner jf-banner--success"
+              role="status"
+              data-testid="jf-status"
+            >
+              <CheckCircle2
+                size={16}
+                className="jf-banner-icon"
+                aria-hidden="true"
+              />
+              <div className="jf-banner-body">
+                <span className="jf-banner-title">
+                  {result.operation === "validate"
+                    ? t("statusValidValidate")
+                    : result.operation === "format"
+                      ? t("statusValidFormat", { indent })
+                      : t("statusValidMinify")}
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="jf-banner jf-banner--error"
+              role="alert"
+              data-testid="jf-error"
+            >
+              <AlertCircle
+                size={16}
+                className="jf-banner-icon"
+                aria-hidden="true"
+              />
+              <div className="jf-banner-body">
+                <div className="jf-banner-row">
+                  <span className="jf-banner-title">
+                    {t("statusInvalidTitle")}
+                  </span>
+                  {result.error.position && (
+                    <span
+                      className="jf-pos-chip"
+                      data-testid="jf-error-position"
+                    >
+                      {t("positionLabel", {
+                        line: result.error.position.line,
+                        column: result.error.position.column,
+                      })}
+                    </span>
+                  )}
+                </div>
+                <span>{errorMessage}</span>
+              </div>
+            </div>
+          )}
+
+          {/* BOM ignored notice (shown independently on both valid & invalid BOM inputs) */}
+          {result?.bomIgnored && (
+            <div
+              className="jf-banner jf-banner--info"
+              role="status"
+              data-testid="jf-bom-notice"
+            >
+              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
+              <div className="jf-banner-body">{t("bomIgnoredNotice")}</div>
+            </div>
+          )}
+
+          {/* Warnings panel (duplicate keys + unpaired surrogate escapes) */}
+          {result && result.ok && totalWarnings > 0 && (
+            <section
+              className="jf-warnings-card"
+              aria-label={t("warningsTitle", { count: totalWarnings })}
+              data-testid="jf-warnings"
+            >
+              <div className="jf-warnings-header">
+                <span className="jf-warnings-header-title">
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  {t("warningsTitle", { count: totalWarnings })}
+                </span>
+              </div>
+
+              {result.warnings.totalDuplicateKeys > 0 && (
+                <div
+                  className="jf-warnings-section"
+                  data-testid="jf-duplicate-warnings"
+                >
+                  <div className="jf-warnings-section-title">
+                    {t("warningsDuplicateSection", {
+                      total: result.warnings.totalDuplicateKeys,
+                    })}
+                  </div>
+                  {result.warnings.duplicateKeysTruncated && (
+                    <div
+                      className="jf-warnings-truncated"
+                      data-testid="jf-duplicate-truncated"
+                    >
+                      {t("warningsTruncatedNotice", {
+                        limit:
+                          JSON_TOOL_LIMITS.maxDisplayedDuplicateKeyWarnings,
+                        total: result.warnings.totalDuplicateKeys,
+                      })}
+                    </div>
+                  )}
+                  <ul className="jf-warnings-list">
+                    {result.warnings.duplicateKeys
+                      .slice(0, shownDupCount)
+                      .map((warning, idx) => (
+                        <li
+                          key={`dup-${warning.duplicatePosition.line}-${warning.duplicatePosition.column}-${idx}`}
+                          className="jf-warning-item"
+                        >
+                          {t("warningDuplicateItem", {
+                            occurrence: warning.occurrence,
+                            firstLine: warning.firstPosition.line,
+                            firstCol: warning.firstPosition.column,
+                            dupLine: warning.duplicatePosition.line,
+                            dupCol: warning.duplicatePosition.column,
+                          })}
+                        </li>
+                      ))}
+                  </ul>
+                  {shownDupCount < result.warnings.duplicateKeys.length && (
+                    <button
+                      type="button"
+                      className="jf-btn jf-btn--sm jf-warnings-more"
+                      onClick={() =>
+                        setShownDupCount((c) => c + WARNING_RENDER_STEP)
+                      }
+                    >
+                      {t("warningsShowMore", {
+                        shown: Math.min(
+                          shownDupCount,
+                          result.warnings.duplicateKeys.length,
+                        ),
+                        available: result.warnings.duplicateKeys.length,
+                      })}
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {result.warnings.totalUnpairedSurrogates > 0 && (
+                <div
+                  className="jf-warnings-section"
+                  data-testid="jf-surrogate-warnings"
+                >
+                  <div className="jf-warnings-section-title">
+                    {t("warningsSurrogateSection", {
+                      total: result.warnings.totalUnpairedSurrogates,
+                    })}
+                  </div>
+                  {result.warnings.unpairedSurrogatesTruncated && (
+                    <div className="jf-warnings-truncated">
+                      {t("warningsTruncatedNotice", {
+                        limit: JSON_TOOL_LIMITS.maxDisplayedSurrogateWarnings,
+                        total: result.warnings.totalUnpairedSurrogates,
+                      })}
+                    </div>
+                  )}
+                  <ul className="jf-warnings-list">
+                    {result.warnings.unpairedSurrogates
+                      .slice(0, shownSurrogateCount)
+                      .map((warning, idx) => (
+                        <li
+                          key={`sur-${warning.position.line}-${warning.position.column}-${idx}`}
+                          className="jf-warning-item"
+                        >
+                          {t("warningSurrogateItem", {
+                            line: warning.position.line,
+                            column: warning.position.column,
+                          })}
+                        </li>
+                      ))}
+                  </ul>
+                  {shownSurrogateCount <
+                    result.warnings.unpairedSurrogates.length && (
+                    <button
+                      type="button"
+                      className="jf-btn jf-btn--sm jf-warnings-more"
+                      onClick={() =>
+                        setShownSurrogateCount((c) => c + WARNING_RENDER_STEP)
+                      }
+                    >
+                      {t("warningsShowMore", {
+                        shown: Math.min(
+                          shownSurrogateCount,
+                          result.warnings.unpairedSurrogates.length,
+                        ),
+                        available: result.warnings.unpairedSurrogates.length,
+                      })}
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+      </div>
+    </ToolPageLayout>
+  );
+}

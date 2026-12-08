@@ -51,6 +51,9 @@ const KeyboardShortcuts = lazy(
   () => import("./features/keyboard-shortcuts/KeyboardShortcuts"),
 );
 const ApiClientPage = lazy(() => import("./features/api-client/ApiClientPage"));
+const JsonFormatterPage = lazy(
+  () => import("./features/json-formatter/JsonFormatterPage"),
+);
 
 /**
  * Dispatch implemented tools by route ID; registered placeholders and unknown IDs have
@@ -74,6 +77,7 @@ function ToolPage() {
     return <Navigate to={tool.path} replace />;
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
+  if (tool.id === "json-formatter") return <JsonFormatterPage />;
   return (
     <ToolPageLayout
       title={copy.tool(tool.id, "name")}

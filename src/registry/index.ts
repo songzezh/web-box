@@ -362,11 +362,12 @@ export const tools: ToolDefinition[] = [
     id: "json-formatter",
     icon: "data",
     name: "JSON formatter",
-    description: "Format structured JSON for easier reading.",
+    description:
+      "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
     categoryId: "data-format",
     path: "/tools/json-formatter",
-    status: "coming-soon",
-    tags: ["json"],
+    status: "available",
+    tags: ["json", "format", "validate", "minify", "rfc8259"],
   },
   {
     id: "base64",
