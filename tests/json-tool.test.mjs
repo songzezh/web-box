@@ -14,8 +14,11 @@ import path from "node:path";
 import {
   JSON_TOOL_LIMITS,
   formatJson,
+  getCodePointSelectionEnd,
   minifyJson,
+  positionToUtf16Offset,
   processJson,
+  utf16OffsetToPosition,
   validateJson,
 } from "../src/utils/jsonTool/index.ts";
 
@@ -410,4 +413,71 @@ test("engine source never invokes native JSON.parse/JSON.stringify, network APIs
     assert.doesNotMatch(codeOnly, /\b(localStorage|sessionStorage|indexedDB|fetch|XMLHttpRequest|sendBeacon)\b/, `${file} must not access storage or network`);
     assert.doesNotMatch(codeOnly, /\bconsole\s*\.\s*(log|info|warn|error|debug)\b/, `${file} must not log user input`);
   }
+});
+
+test("positionToUtf16Offset and utf16OffsetToPosition handle surrogate pairs, mixed line breaks, BOM, empty string, and EOF", () => {
+  // 1. Empty string
+  assert.equal(positionToUtf16Offset("", { line: 1, column: 1 }), 0);
+  assert.equal(positionToUtf16Offset("", { line: 5, column: 3 }), 0);
+  assert.deepEqual(utf16OffsetToPosition("", 0), { line: 1, column: 1 });
+  assert.deepEqual(utf16OffsetToPosition("", 10), { line: 1, column: 1 });
+  assert.equal(getCodePointSelectionEnd("", 0), 0);
+
+  // 2. Emoji surrogate pairs: '"' (0, C1), '😀' (1..2, C2), '"' (3, C3), 'x' (4, C4), EOF (5, C5)
+  const emojiSrc = '"😀"x';
+  const emojiPairs = [
+    { pos: { line: 1, column: 1 }, offset: 0, end: 1 },
+    { pos: { line: 1, column: 2 }, offset: 1, end: 3 },
+    { pos: { line: 1, column: 3 }, offset: 3, end: 4 },
+    { pos: { line: 1, column: 4 }, offset: 4, end: 5 },
+    { pos: { line: 1, column: 5 }, offset: 5, end: 5 }, // EOF
+  ];
+  for (const { pos, offset, end } of emojiPairs) {
+    assert.equal(positionToUtf16Offset(emojiSrc, pos), offset);
+    assert.deepEqual(utf16OffsetToPosition(emojiSrc, offset), pos);
+    assert.equal(getCodePointSelectionEnd(emojiSrc, offset), end);
+  }
+  // Mid-surrogate offset maps back to that surrogate's column without splitting
+  assert.deepEqual(utf16OffsetToPosition(emojiSrc, 2), { line: 1, column: 2 });
+
+  // 3. Mixed CRLF, CR, LF and tabs
+  const mixed = "a\r\n\t😀\rb\nc";
+  // Line 1: 'a'(0), CRLF(1..2)
+  // Line 2: '\t'(3, C1), '😀'(4..5, C2), CR(6, C3)
+  // Line 3: 'b'(7, C1), LF(8, C2)
+  // Line 4: 'c'(9, C1), EOF(10, C2)
+  const mixedCases = [
+    { pos: { line: 1, column: 1 }, offset: 0 },
+    { pos: { line: 1, column: 2 }, offset: 1 },
+    { pos: { line: 2, column: 1 }, offset: 3 },
+    { pos: { line: 2, column: 2 }, offset: 4 },
+    { pos: { line: 2, column: 3 }, offset: 6 },
+    { pos: { line: 3, column: 1 }, offset: 7 },
+    { pos: { line: 4, column: 1 }, offset: 9 },
+    { pos: { line: 4, column: 2 }, offset: 10 },
+  ];
+  for (const { pos, offset } of mixedCases) {
+    assert.equal(positionToUtf16Offset(mixed, pos), offset);
+    assert.deepEqual(utf16OffsetToPosition(mixed, offset), pos);
+  }
+  // Out-of-range column clamps to end of target line; out-of-range line clamps to EOF
+  assert.equal(positionToUtf16Offset(mixed, { line: 1, column: 99 }), 1);
+  assert.equal(positionToUtf16Offset(mixed, { line: 99, column: 1 }), mixed.length);
+
+  // 4. Leading U+FEFF BOM occupies line 1, col 1 (never skipped)
+  const bomSrc = "\uFEFFx";
+  assert.equal(positionToUtf16Offset(bomSrc, { line: 1, column: 1 }), 0);
+  assert.equal(positionToUtf16Offset(bomSrc, { line: 1, column: 2 }), 1);
+  assert.equal(positionToUtf16Offset(bomSrc, { line: 1, column: 3 }), 2);
+  assert.deepEqual(utf16OffsetToPosition(bomSrc, 0), { line: 1, column: 1 });
+  assert.deepEqual(utf16OffsetToPosition(bomSrc, 1), { line: 1, column: 2 });
+  assert.deepEqual(utf16OffsetToPosition(bomSrc, 2), { line: 1, column: 3 });
+
+  // 5. Whitespace-only EOF positioning
+  const twoSpaces = "  ";
+  const wsErr = validateJson(twoSpaces);
+  assert.equal(wsErr.ok, false);
+  assert.equal(positionToUtf16Offset(twoSpaces, wsErr.error.position), 2);
+  assert.equal(getCodePointSelectionEnd(twoSpaces, 2), 2);
+  assert.deepEqual(utf16OffsetToPosition(twoSpaces, 2), { line: 1, column: 3 });
 });

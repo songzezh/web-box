@@ -58,6 +58,9 @@ export const en = {
     "Valid JSON — minified with all literals and key order preserved.",
   statusInvalidTitle: "Validation failed",
   positionLabel: "Line {{line}}, Col {{column}}",
+  cursorPosition: "Ln {{line}}, Col {{column}}",
+  jumpToPositionTitle: "Jump to this position in input",
+  jumpToPositionAria: "Jump to Line {{line}}, Column {{column}} in input",
   bomIgnoredNotice:
     "Leading UTF-8 BOM (U+FEFF) was detected and ignored. Positions match the original input (BOM occupies line 1, col 1), and all outputs exclude BOM.",
 
@@ -67,10 +70,13 @@ export const en = {
   warningsSurrogateSection: "Unpaired surrogate escapes ({{total}})",
   warningsTruncatedNotice:
     "Display capped at {{limit}} items; {{total}} total warnings detected.",
-  warningDuplicateItem:
-    "Occurrence #{{occurrence}} — First at Line {{firstLine}}, Col {{firstCol}}; Duplicate at Line {{dupLine}}, Col {{dupCol}}. Both entries and original order are preserved.",
-  warningSurrogateItem:
-    "Unpaired surrogate escape at Line {{line}}, Col {{column}} — valid JSON syntax, but may cause interoperability issues across systems. Raw escape is preserved.",
+  warningDuplicateOccurrence: "Occurrence #{{occurrence}}",
+  warningDuplicateFirstLabel: "First:",
+  warningDuplicateCurrentLabel: "Duplicate:",
+  warningDuplicatePreservedNote: "Both entries and original order are preserved.",
+  warningSurrogatePrefix: "Unpaired surrogate escape at",
+  warningSurrogateNote:
+    "Valid JSON syntax, but may cause interoperability issues across systems; raw escape is preserved.",
   warningsShowMore: "Show more ({{shown}} / {{available}})",
 
   // Toasts
@@ -177,6 +183,9 @@ export const zh: typeof en = {
   statusValidMinify: "JSON 语法有效，已压缩并保留全部原始字面量与成员顺序。",
   statusInvalidTitle: "校验未通过",
   positionLabel: "第 {{line}} 行，第 {{column}} 列",
+  cursorPosition: "Ln {{line}}, Col {{column}}",
+  jumpToPositionTitle: "跳转到输入区对应位置",
+  jumpToPositionAria: "跳转到输入区第 {{line}} 行第 {{column}} 列",
   bomIgnoredNotice:
     "已忽略输入开头的 UTF-8 BOM（U+FEFF）。行列位置仍按原始输入计算（BOM 占第 1 行第 1 列），所有输出均不包含 BOM。",
 
@@ -186,10 +195,13 @@ export const zh: typeof en = {
   warningsSurrogateSection: "未配对代理项转义警告（共 {{total}} 项）",
   warningsTruncatedNotice:
     "已达展示上限（最多展示 {{limit}} 项），其余警告已截断，总计 {{total}} 项。",
-  warningDuplicateItem:
-    "第 {{occurrence}} 次出现 — 首次出现：第 {{firstLine}} 行第 {{firstCol}} 列；本次出现：第 {{dupLine}} 行第 {{dupCol}} 列（格式化与压缩均保留全部键值与顺序）。",
-  warningSurrogateItem:
-    "第 {{line}} 行第 {{column}} 列存在未配对的代理项转义 — JSON 语法有效，但跨系统可能存在互操作风险；已保留原始转义写法。",
+  warningDuplicateOccurrence: "第 {{occurrence}} 次出现",
+  warningDuplicateFirstLabel: "首次出现：",
+  warningDuplicateCurrentLabel: "本次出现：",
+  warningDuplicatePreservedNote: "格式化与压缩均保留全部键值与顺序。",
+  warningSurrogatePrefix: "未配对代理项转义：",
+  warningSurrogateNote:
+    "JSON 语法有效，但跨系统可能存在互操作风险；已保留原始转义写法。",
   warningsShowMore: "展开更多（当前显示 {{shown}} / {{available}} 项）",
 
   // Toasts

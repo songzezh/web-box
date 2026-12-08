@@ -12,13 +12,22 @@
  *
  * T-02 JSON 格式化/校验/压缩工具页面。
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type SyntheticEvent,
+} from "react";
 import {
   AlertCircle,
   AlertTriangle,
   Check,
   CheckCircle2,
   Copy,
+  Crosshair,
   Eraser,
   FileJson,
   Info,
@@ -32,8 +41,12 @@ import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
   JSON_TOOL_LIMITS,
+  getCodePointSelectionEnd,
+  positionToUtf16Offset,
+  utf16OffsetToPosition,
   type JsonIndent,
   type JsonOperation,
+  type JsonPosition,
   type JsonProcessResult,
 } from "../../utils/jsonTool/index.ts";
 import { errorCodeToI18nKey, useJsonFormatterTranslation } from "./i18n";
@@ -93,6 +106,7 @@ export default function JsonFormatterPage() {
 
   // Strictly in-memory session state; starts empty (sample is only user-triggered).
   const [input, setInput] = useState("");
+  const [cursorOffset, setCursorOffset] = useState(0);
   const [indent, setIndent] = useState<JsonIndent>(2);
   const [result, setResult] = useState<JsonProcessResult | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -105,6 +119,7 @@ export default function JsonFormatterPage() {
   );
 
   const [controller] = useState(() => new JsonTaskController());
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -125,12 +140,64 @@ export default function JsonFormatterPage() {
     setShownSurrogateCount(INITIAL_WARNING_RENDER_COUNT);
   }, [controller]);
 
+  const updateCursorOffset = useCallback((nextOffset: number) => {
+    setCursorOffset((prev) => (prev === nextOffset ? prev : nextOffset));
+  }, []);
+
+  const syncCursorFromEvent = useCallback(
+    (event: SyntheticEvent<HTMLTextAreaElement>) => {
+      updateCursorOffset(event.currentTarget.selectionStart ?? 0);
+    },
+    [updateCursorOffset],
+  );
+
   const handleInputChange = useCallback(
-    (nextValue: string) => {
+    (nextValue: string, nextSelectionStart: number) => {
       setInput(nextValue);
+      updateCursorOffset(nextSelectionStart);
       invalidateCurrentState();
     },
-    [invalidateCurrentState],
+    [invalidateCurrentState, updateCursorOffset],
+  );
+
+  const handleJumpToPosition = useCallback(
+    (position: JsonPosition) => {
+      const textarea = inputRef.current;
+      if (!textarea) return;
+
+      const start = positionToUtf16Offset(input, position);
+      const end = getCodePointSelectionEnd(input, start);
+
+      textarea.focus();
+      textarea.setSelectionRange(start, end);
+      updateCursorOffset(start);
+
+      const computed = window.getComputedStyle(textarea);
+      const fontSize = Number.parseFloat(computed.fontSize) || 13;
+      const parsedLineHeight = Number.parseFloat(computed.lineHeight);
+      const lineHeight = Number.isFinite(parsedLineHeight)
+        ? parsedLineHeight
+        : fontSize * 1.55;
+      const paddingTop = Number.parseFloat(computed.paddingTop) || 0;
+      const targetY = paddingTop + (Math.max(1, position.line) - 1) * lineHeight;
+      const centeredTop = Math.max(
+        0,
+        targetY - textarea.clientHeight / 2 + lineHeight / 2,
+      );
+
+      if (typeof textarea.scrollTo === "function") {
+        const prefersReducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        textarea.scrollTo({
+          top: centeredTop,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      } else {
+        textarea.scrollTop = centeredTop;
+      }
+    },
+    [input, updateCursorOffset],
   );
 
   const handleIndentChange = useCallback(
@@ -167,16 +234,18 @@ export default function JsonFormatterPage() {
 
   const handleLoadSample = useCallback(() => {
     setInput(JSON_TOOL_SAMPLE);
+    updateCursorOffset(0);
     invalidateCurrentState();
     toast.info(t("toastSampleLoaded"));
-  }, [invalidateCurrentState, t]);
+  }, [invalidateCurrentState, t, updateCursorOffset]);
 
   const handleClear = useCallback(() => {
     setInput("");
+    updateCursorOffset(0);
     setIndent(2);
     invalidateCurrentState();
     toast.info(t("toastCleared"));
-  }, [invalidateCurrentState, t]);
+  }, [invalidateCurrentState, t, updateCursorOffset]);
 
   const outputText =
     result && result.ok && typeof result.output === "string"
@@ -201,7 +270,16 @@ export default function JsonFormatterPage() {
     }
   }, [hasCopyableOutput, outputText, t]);
 
-  const inputStats = useMemo(() => measureTextStats(input), [input]);
+  const deferredInput = useDeferredValue(input);
+  const deferredCursorOffset = useDeferredValue(cursorOffset);
+  const inputStats = useMemo(
+    () => measureTextStats(deferredInput),
+    [deferredInput],
+  );
+  const cursorPosition = useMemo(
+    () => utf16OffsetToPosition(deferredInput, deferredCursorOffset),
+    [deferredInput, deferredCursorOffset],
+  );
   const outputStats = useMemo(() => measureTextStats(outputText), [outputText]);
 
   const totalWarnings =
@@ -349,18 +427,38 @@ export default function JsonFormatterPage() {
                   {t("inputTitle")}
                 </label>
               </div>
-              <span className="jf-pane-meta" data-testid="jf-input-metrics">
-                {t("inputMetrics", {
-                  lines: inputStats.lines,
-                  bytes: formatByteSize(inputStats.bytes),
-                })}
-              </span>
+              <div className="jf-pane-meta-group">
+                <span
+                  className="jf-pane-cursor"
+                  data-testid="jf-cursor-position"
+                >
+                  {t("cursorPosition", {
+                    line: cursorPosition.line,
+                    column: cursorPosition.column,
+                  })}
+                </span>
+                <span className="jf-pane-meta" data-testid="jf-input-metrics">
+                  {t("inputMetrics", {
+                    lines: inputStats.lines,
+                    bytes: formatByteSize(inputStats.bytes),
+                  })}
+                </span>
+              </div>
             </div>
             <textarea
+              ref={inputRef}
               id="jf-input-editor"
               className="jf-editor"
               value={input}
-              onChange={(e) => handleInputChange(e.target.value)}
+              onChange={(e) =>
+                handleInputChange(
+                  e.target.value,
+                  e.currentTarget.selectionStart ?? e.target.value.length,
+                )
+              }
+              onClick={syncCursorFromEvent}
+              onKeyUp={syncCursorFromEvent}
+              onSelect={syncCursorFromEvent}
               placeholder={t("inputPlaceholder")}
               spellCheck={false}
               autoComplete="off"
@@ -475,15 +573,25 @@ export default function JsonFormatterPage() {
                     {t("statusInvalidTitle")}
                   </span>
                   {result.error.position && (
-                    <span
-                      className="jf-pos-chip"
+                    <button
+                      type="button"
+                      className="jf-pos-btn jf-pos-btn--error"
+                      onClick={() =>
+                        handleJumpToPosition(result.error.position!)
+                      }
+                      title={t("jumpToPositionTitle")}
+                      aria-label={t("jumpToPositionAria", {
+                        line: result.error.position.line,
+                        column: result.error.position.column,
+                      })}
                       data-testid="jf-error-position"
                     >
+                      <Crosshair size={12} aria-hidden="true" />
                       {t("positionLabel", {
                         line: result.error.position.line,
                         column: result.error.position.column,
                       })}
-                    </span>
+                    </button>
                   )}
                 </div>
                 <span>{errorMessage}</span>
@@ -547,13 +655,58 @@ export default function JsonFormatterPage() {
                           key={`dup-${warning.duplicatePosition.line}-${warning.duplicatePosition.column}-${idx}`}
                           className="jf-warning-item"
                         >
-                          {t("warningDuplicateItem", {
-                            occurrence: warning.occurrence,
-                            firstLine: warning.firstPosition.line,
-                            firstCol: warning.firstPosition.column,
-                            dupLine: warning.duplicatePosition.line,
-                            dupCol: warning.duplicatePosition.column,
-                          })}
+                          <span className="jf-warning-occurrence">
+                            {t("warningDuplicateOccurrence", {
+                              occurrence: warning.occurrence,
+                            })}
+                          </span>
+                          <span className="jf-warning-label">
+                            {t("warningDuplicateFirstLabel")}
+                          </span>
+                          <button
+                            type="button"
+                            className="jf-pos-btn jf-pos-btn--warn"
+                            onClick={() =>
+                              handleJumpToPosition(warning.firstPosition)
+                            }
+                            title={t("jumpToPositionTitle")}
+                            aria-label={t("jumpToPositionAria", {
+                              line: warning.firstPosition.line,
+                              column: warning.firstPosition.column,
+                            })}
+                            data-testid="jf-dup-first-pos"
+                          >
+                            <Crosshair size={12} aria-hidden="true" />
+                            {t("positionLabel", {
+                              line: warning.firstPosition.line,
+                              column: warning.firstPosition.column,
+                            })}
+                          </button>
+                          <span className="jf-warning-label">
+                            {t("warningDuplicateCurrentLabel")}
+                          </span>
+                          <button
+                            type="button"
+                            className="jf-pos-btn jf-pos-btn--warn"
+                            onClick={() =>
+                              handleJumpToPosition(warning.duplicatePosition)
+                            }
+                            title={t("jumpToPositionTitle")}
+                            aria-label={t("jumpToPositionAria", {
+                              line: warning.duplicatePosition.line,
+                              column: warning.duplicatePosition.column,
+                            })}
+                            data-testid="jf-dup-current-pos"
+                          >
+                            <Crosshair size={12} aria-hidden="true" />
+                            {t("positionLabel", {
+                              line: warning.duplicatePosition.line,
+                              column: warning.duplicatePosition.column,
+                            })}
+                          </button>
+                          <span className="jf-warning-note">
+                            {t("warningDuplicatePreservedNote")}
+                          </span>
                         </li>
                       ))}
                   </ul>
@@ -603,10 +756,31 @@ export default function JsonFormatterPage() {
                           key={`sur-${warning.position.line}-${warning.position.column}-${idx}`}
                           className="jf-warning-item"
                         >
-                          {t("warningSurrogateItem", {
-                            line: warning.position.line,
-                            column: warning.position.column,
-                          })}
+                          <span className="jf-warning-label">
+                            {t("warningSurrogatePrefix")}
+                          </span>
+                          <button
+                            type="button"
+                            className="jf-pos-btn jf-pos-btn--warn"
+                            onClick={() =>
+                              handleJumpToPosition(warning.position)
+                            }
+                            title={t("jumpToPositionTitle")}
+                            aria-label={t("jumpToPositionAria", {
+                              line: warning.position.line,
+                              column: warning.position.column,
+                            })}
+                            data-testid="jf-surrogate-pos"
+                          >
+                            <Crosshair size={12} aria-hidden="true" />
+                            {t("positionLabel", {
+                              line: warning.position.line,
+                              column: warning.position.column,
+                            })}
+                          </button>
+                          <span className="jf-warning-note">
+                            {t("warningSurrogateNote")}
+                          </span>
                         </li>
                       ))}
                   </ul>

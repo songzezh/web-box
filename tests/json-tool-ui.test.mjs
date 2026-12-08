@@ -229,6 +229,89 @@ test("UI starts empty, never overwrites input, invalidates on edit/indent change
   }
 });
 
+test("supports click-to-jump from error/warning positions and tracks live cursor Ln/Col", async () => {
+  await act(async () => {
+    root.render(
+      createElement(MemoryRouter, null, createElement(JsonFormatterPage)),
+    );
+  });
+
+  const inputEl = document.querySelector('[data-testid="jf-input"]');
+  const btnValidate = document.querySelector('[data-testid="jf-btn-validate"]');
+  const cursorBadge = () =>
+    document.querySelector('[data-testid="jf-cursor-position"]')?.textContent;
+
+  // Starts at Ln 1, Col 1
+  assert.equal(cursorBadge(), "Ln 1, Col 1");
+
+  // 1. Duplicate key + unpaired surrogate escape jump
+  const warnJson = '{\n  "a": "\\uD800",\n  "\\u0061": 2\n}';
+  await act(async () => setTextareaValue(inputEl, warnJson));
+  await act(async () => btnValidate.click());
+  await flushTimers();
+
+  const dupFirstBtn = document.querySelector('[data-testid="jf-dup-first-pos"]');
+  const dupCurBtn = document.querySelector('[data-testid="jf-dup-current-pos"]');
+  const surBtn = document.querySelector('[data-testid="jf-surrogate-pos"]');
+  assert.ok(dupFirstBtn);
+  assert.ok(dupCurBtn);
+  assert.ok(surBtn);
+
+  // Jump to duplicate key second occurrence: line 3, col 3 -> '"' of "\u0061"
+  await act(async () => dupCurBtn.click());
+  assert.equal(document.activeElement, inputEl);
+  assert.equal(inputEl.selectionStart, warnJson.indexOf('"\\u0061"'));
+  assert.equal(inputEl.selectionEnd, inputEl.selectionStart + 1);
+  assert.equal(cursorBadge(), "Ln 3, Col 3");
+
+  // Jump to first occurrence: line 2, col 3 -> '"' of "a"
+  await act(async () => dupFirstBtn.click());
+  assert.equal(inputEl.selectionStart, warnJson.indexOf('"a"'));
+  assert.equal(cursorBadge(), "Ln 2, Col 3");
+
+  // Jump to unpaired surrogate escape: line 2, col 9 -> '\' of \uD800
+  await act(async () => surBtn.click());
+  assert.equal(inputEl.selectionStart, warnJson.indexOf("\\uD800"));
+  assert.equal(cursorBadge(), "Ln 2, Col 9");
+
+  // 2. Syntax error after emoji (surrogate pair): '"' (0), '😀' (1..2), '"' (3), 'x' (4)
+  const emojiErr = '"😀"x';
+  await act(async () => setTextareaValue(inputEl, emojiErr));
+  await act(async () => btnValidate.click());
+  await flushTimers();
+
+  const errPosBtn = document.querySelector('[data-testid="jf-error-position"]');
+  assert.ok(errPosBtn);
+  await act(async () => errPosBtn.click());
+  assert.equal(document.activeElement, inputEl);
+  assert.equal(inputEl.selectionStart, 4);
+  assert.equal(inputEl.selectionEnd, 5);
+  assert.equal(cursorBadge(), "Ln 1, Col 4");
+
+  // 3. Clicking or keyup inside textarea updates live cursor Ln/Col (offset 3 = after emoji -> Col 3)
+  await act(async () => {
+    inputEl.setSelectionRange(3, 3);
+    inputEl.dispatchEvent(new dom.window.Event("click", { bubbles: true }));
+  });
+  assert.equal(cursorBadge(), "Ln 1, Col 3");
+
+  await act(async () => {
+    inputEl.setSelectionRange(1, 1);
+    inputEl.dispatchEvent(new dom.window.Event("keyup", { bubbles: true }));
+  });
+  assert.equal(cursorBadge(), "Ln 1, Col 2");
+
+  // 4. EOF error on whitespace-only input places 0-width caret at EOF
+  await act(async () => setTextareaValue(inputEl, "  "));
+  await act(async () => btnValidate.click());
+  await flushTimers();
+  const eofErrBtn = document.querySelector('[data-testid="jf-error-position"]');
+  await act(async () => eofErrBtn.click());
+  assert.equal(inputEl.selectionStart, 2);
+  assert.equal(inputEl.selectionEnd, 2);
+  assert.equal(cursorBadge(), "Ln 1, Col 3");
+});
+
 test("feature directory has zero persistence, network, or JSON.parse/stringify calls", () => {
   const dir = path.resolve("src/features/json-formatter");
   const files = fs

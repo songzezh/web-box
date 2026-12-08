@@ -5,7 +5,13 @@
  */
 export { formatJson, minifyJson, processJson, validateJson } from "./engine.ts";
 export { parseJsonRfc8259 } from "./parser.ts";
-export { BOM_CODE_UNIT, precheckJsonInput } from "./position.ts";
+export {
+  BOM_CODE_UNIT,
+  getCodePointSelectionEnd,
+  positionToUtf16Offset,
+  precheckJsonInput,
+  utf16OffsetToPosition,
+} from "./position.ts";
 export { formatJsonAst, minifyJsonAst } from "./serializer.ts";
 export {
   JSON_TOOL_LIMITS,

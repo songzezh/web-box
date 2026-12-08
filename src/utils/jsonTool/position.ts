@@ -173,3 +173,153 @@ export function precheckJsonInput(
 export function snapshotPosition(line: number, column: number): JsonPosition {
   return { line, column };
 }
+
+/**
+ * Convert a 1-based `{ line, column }` position (Unicode code-point columns,
+ * tab = 1 col, leading BOM = col 1, CRLF/LF/CR = 1 line break) into a UTF-16
+ * code-unit offset in `source` (`0 <= offset <= source.length`).
+ *
+ * Clamps safely to the end of the target line when `column` exceeds line length,
+ * and to `source.length` when pointing at EOF or beyond the end of `source`.
+ */
+export function positionToUtf16Offset(
+  source: string,
+  position: JsonPosition,
+): number {
+  const len = source.length;
+  if (len === 0) return 0;
+
+  const targetLine =
+    Number.isFinite(position.line) && position.line >= 1
+      ? Math.floor(position.line)
+      : 1;
+  const targetColumn =
+    Number.isFinite(position.column) && position.column >= 1
+      ? Math.floor(position.column)
+      : 1;
+
+  let line = 1;
+  let column = 1;
+  let i = 0;
+
+  while (i < len) {
+    if (line === targetLine && column === targetColumn) {
+      return i;
+    }
+
+    const cu = source.charCodeAt(i);
+    if (cu === 0x0d) {
+      if (line === targetLine) {
+        return i;
+      }
+      if (i + 1 < len && source.charCodeAt(i + 1) === 0x0a) {
+        i += 2;
+      } else {
+        i += 1;
+      }
+      line += 1;
+      column = 1;
+    } else if (cu === 0x0a) {
+      if (line === targetLine) {
+        return i;
+      }
+      i += 1;
+      line += 1;
+      column = 1;
+    } else if (
+      isHighSurrogate(cu) &&
+      i + 1 < len &&
+      isLowSurrogate(source.charCodeAt(i + 1))
+    ) {
+      i += 2;
+      column += 1;
+    } else {
+      i += 1;
+      column += 1;
+    }
+  }
+
+  return len;
+}
+
+/**
+ * Convert a UTF-16 code-unit offset (such as `textarea.selectionStart`) into a
+ * 1-based `{ line, column }` position using the exact inverse rules of
+ * `positionToUtf16Offset`.
+ */
+export function utf16OffsetToPosition(
+  source: string,
+  offset: number,
+): JsonPosition {
+  const len = source.length;
+  const clamped = Number.isFinite(offset)
+    ? Math.max(0, Math.min(len, Math.floor(offset)))
+    : 0;
+
+  let line = 1;
+  let column = 1;
+  let i = 0;
+
+  while (i < clamped) {
+    const cu = source.charCodeAt(i);
+    if (cu === 0x0d) {
+      if (i + 1 < len && source.charCodeAt(i + 1) === 0x0a) {
+        i += 2;
+      } else {
+        i += 1;
+      }
+      line += 1;
+      column = 1;
+    } else if (cu === 0x0a) {
+      i += 1;
+      line += 1;
+      column = 1;
+    } else if (
+      isHighSurrogate(cu) &&
+      i + 1 < len &&
+      isLowSurrogate(source.charCodeAt(i + 1))
+    ) {
+      if (i + 2 > clamped) {
+        break;
+      }
+      i += 2;
+      column += 1;
+    } else {
+      i += 1;
+      column += 1;
+    }
+  }
+
+  return { line, column };
+}
+
+/**
+ * Compute the exclusive UTF-16 end offset to select the single complete Unicode
+ * code point (or CRLF line break) starting at `startOffset`. Returns `startOffset`
+ * when pointing at EOF.
+ */
+export function getCodePointSelectionEnd(
+  source: string,
+  startOffset: number,
+): number {
+  const len = source.length;
+  if (startOffset < 0 || startOffset >= len) {
+    return Math.max(0, Math.min(len, startOffset));
+  }
+  const cu = source.charCodeAt(startOffset);
+  if (
+    isHighSurrogate(cu) &&
+    startOffset + 1 < len &&
+    isLowSurrogate(source.charCodeAt(startOffset + 1))
+  ) {
+    return startOffset + 2;
+  }
+  if (
+    cu === 0x0d &&
+    startOffset + 1 < len &&
+    source.charCodeAt(startOffset + 1) === 0x0a
+  ) {
+    return startOffset + 2;
+  }
+  return startOffset + 1;
+}
