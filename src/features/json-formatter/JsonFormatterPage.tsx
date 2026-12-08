@@ -16,6 +16,7 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -26,6 +27,8 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Crosshair,
   Eraser,
@@ -56,6 +59,7 @@ import "./json-formatter.css";
 
 const INITIAL_WARNING_RENDER_COUNT = 200;
 const WARNING_RENDER_STEP = 500;
+const AUTO_EXPAND_WARNINGS_THRESHOLD = 5;
 
 function formatByteSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -117,10 +121,13 @@ export default function JsonFormatterPage() {
   const [shownSurrogateCount, setShownSurrogateCount] = useState(
     INITIAL_WARNING_RENDER_COUNT,
   );
+  const [warningsExpanded, setWarningsExpanded] = useState(false);
 
   const [controller] = useState(() => new JsonTaskController());
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const warningsRef = useRef<HTMLElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const warningsBodyId = useId();
 
   useEffect(() => {
     return () => {
@@ -136,6 +143,7 @@ export default function JsonFormatterPage() {
     setResult(null);
     setIsProcessing(false);
     setCopied(false);
+    setWarningsExpanded(false);
     setShownDupCount(INITIAL_WARNING_RENDER_COUNT);
     setShownSurrogateCount(INITIAL_WARNING_RENDER_COUNT);
   }, [controller]);
@@ -212,6 +220,7 @@ export default function JsonFormatterPage() {
   const handleRunOperation = useCallback(
     (operation: JsonOperation) => {
       setCopied(false);
+      setWarningsExpanded(false);
       setShownDupCount(INITIAL_WARNING_RENDER_COUNT);
       setShownSurrogateCount(INITIAL_WARNING_RENDER_COUNT);
       controller.submit(
@@ -225,12 +234,43 @@ export default function JsonFormatterPage() {
           onComplete: (_taskId, nextResult) => {
             setIsProcessing(false);
             setResult(nextResult);
+            if (nextResult.ok) {
+              const warningCount =
+                nextResult.warnings.totalDuplicateKeys +
+                nextResult.warnings.totalUnpairedSurrogates;
+              setWarningsExpanded(
+                warningCount > 0 &&
+                  warningCount <= AUTO_EXPAND_WARNINGS_THRESHOLD,
+              );
+            } else {
+              setWarningsExpanded(false);
+            }
           },
         },
       );
     },
     [controller, input, indent],
   );
+
+  const handleJumpToWarnings = useCallback(() => {
+    setWarningsExpanded(true);
+    const target = warningsRef.current;
+    if (!target || typeof target.scrollIntoView !== "function") return;
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scrollTarget = () => {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "nearest",
+      });
+    };
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(scrollTarget);
+    } else {
+      scrollTarget();
+    }
+  }, []);
 
   const handleLoadSample = useCallback(() => {
     setInput(JSON_TOOL_SAMPLE);
@@ -287,6 +327,13 @@ export default function JsonFormatterPage() {
       ? result.warnings.totalDuplicateKeys +
         result.warnings.totalUnpairedSurrogates
       : 0;
+  const anyWarningsTruncated = Boolean(
+    result &&
+      result.ok &&
+      (result.warnings.duplicateKeysTruncated ||
+        result.warnings.unpairedSurrogatesTruncated),
+  );
+  const showFeedbackBar = isProcessing || result !== null;
 
   const outputBadgeLabel = useMemo(() => {
     if (!result || !result.ok) return null;
@@ -418,6 +465,116 @@ export default function JsonFormatterPage() {
           </div>
         </div>
 
+        {/* Compact top feedback bar (status / error / inline BOM / warnings jump badge); zero height when idle */}
+        {showFeedbackBar && (
+          <div
+            className={`jf-feedback-bar${
+              result === null
+                ? ""
+                : result.ok
+                  ? " jf-feedback-bar--success"
+                  : " jf-feedback-bar--error"
+            }`}
+            role={result && !result.ok ? "alert" : "status"}
+            aria-live={result && !result.ok ? undefined : "polite"}
+            data-testid={
+              result && !result.ok ? "jf-error" : "jf-feedback-bar"
+            }
+          >
+            <div className="jf-feedback-main">
+              {isProcessing ? (
+                <>
+                  <Info
+                    size={15}
+                    className="jf-feedback-icon"
+                    aria-hidden="true"
+                  />
+                  <span className="jf-feedback-message">
+                    {t("statusProcessing")}
+                  </span>
+                </>
+              ) : result && result.ok ? (
+                <>
+                  <CheckCircle2
+                    size={15}
+                    className="jf-feedback-icon"
+                    aria-hidden="true"
+                  />
+                  <span className="jf-feedback-title" data-testid="jf-status">
+                    {result.operation === "validate"
+                      ? t("statusValidValidate")
+                      : result.operation === "format"
+                        ? t("statusValidFormat", { indent })
+                        : t("statusValidMinify")}
+                  </span>
+                </>
+              ) : result ? (
+                <>
+                  <AlertCircle
+                    size={15}
+                    className="jf-feedback-icon"
+                    aria-hidden="true"
+                  />
+                  <span className="jf-feedback-title">
+                    {t("statusInvalidTitle")}
+                  </span>
+                  {result.error.position && (
+                    <button
+                      type="button"
+                      className="jf-pos-btn jf-pos-btn--error"
+                      onClick={() =>
+                        handleJumpToPosition(result.error.position!)
+                      }
+                      title={t("jumpToPositionTitle")}
+                      aria-label={t("jumpToPositionAria", {
+                        line: result.error.position.line,
+                        column: result.error.position.column,
+                      })}
+                      data-testid="jf-error-position"
+                    >
+                      <Crosshair size={12} aria-hidden="true" />
+                      {t("positionLabel", {
+                        line: result.error.position.line,
+                        column: result.error.position.column,
+                      })}
+                    </button>
+                  )}
+                  <span className="jf-feedback-message">{errorMessage}</span>
+                </>
+              ) : null}
+            </div>
+
+            {(result?.bomIgnored || (result?.ok && totalWarnings > 0)) && (
+              <div className="jf-feedback-aside">
+                {result?.bomIgnored && (
+                  <span
+                    className="jf-bom-badge"
+                    title={t("bomIgnoredNotice")}
+                    data-testid="jf-bom-notice"
+                  >
+                    <Info size={13} aria-hidden="true" />
+                    {t("bomIgnoredShort")}
+                  </span>
+                )}
+                {result?.ok && totalWarnings > 0 && (
+                  <button
+                    type="button"
+                    className="jf-warning-jump-badge"
+                    onClick={handleJumpToWarnings}
+                    aria-label={t("warningBadgeAria", { count: totalWarnings })}
+                    data-testid="jf-warning-jump-badge"
+                  >
+                    <AlertTriangle size={13} aria-hidden="true" />
+                    {anyWarningsTruncated
+                      ? t("warningBadgeTruncated", { count: totalWarnings })
+                      : t("warningBadge", { count: totalWarnings })}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Dual-pane Input / Read-only Output */}
         <div className="jf-workspace">
           <div className="jf-pane">
@@ -522,291 +679,234 @@ export default function JsonFormatterPage() {
           </div>
         </div>
 
-        {/* Dedicated Status / BOM / Error / Warnings Diagnostics Area */}
-        <div className="jf-diagnostics" aria-live="polite">
-          {/* Primary status banner */}
-          {isProcessing ? (
-            <div className="jf-banner" role="status" data-testid="jf-status">
-              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
-              <div className="jf-banner-body">{t("statusProcessing")}</div>
-            </div>
-          ) : result === null ? (
-            <div className="jf-banner" role="status" data-testid="jf-status">
-              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
-              <div className="jf-banner-body">{t("statusIdle")}</div>
-            </div>
-          ) : result.ok ? (
-            <div
-              className="jf-banner jf-banner--success"
-              role="status"
-              data-testid="jf-status"
+        {/* Collapsible Detailed Warnings Panel (below workspace) */}
+        {result && result.ok && totalWarnings > 0 && (
+          <section
+            ref={warningsRef}
+            className="jf-warnings-card"
+            aria-label={t("warningsTitle", { count: totalWarnings })}
+            data-testid="jf-warnings"
+          >
+            <button
+              type="button"
+              className="jf-warnings-toggle"
+              aria-expanded={warningsExpanded}
+              aria-controls={warningsBodyId}
+              onClick={() => setWarningsExpanded((prev) => !prev)}
+              data-testid="jf-warnings-toggle"
             >
-              <CheckCircle2
-                size={16}
-                className="jf-banner-icon"
-                aria-hidden="true"
-              />
-              <div className="jf-banner-body">
-                <span className="jf-banner-title">
-                  {result.operation === "validate"
-                    ? t("statusValidValidate")
-                    : result.operation === "format"
-                      ? t("statusValidFormat", { indent })
-                      : t("statusValidMinify")}
-                </span>
-              </div>
-            </div>
-          ) : (
-            <div
-              className="jf-banner jf-banner--error"
-              role="alert"
-              data-testid="jf-error"
-            >
-              <AlertCircle
-                size={16}
-                className="jf-banner-icon"
-                aria-hidden="true"
-              />
-              <div className="jf-banner-body">
-                <div className="jf-banner-row">
-                  <span className="jf-banner-title">
-                    {t("statusInvalidTitle")}
-                  </span>
-                  {result.error.position && (
-                    <button
-                      type="button"
-                      className="jf-pos-btn jf-pos-btn--error"
-                      onClick={() =>
-                        handleJumpToPosition(result.error.position!)
-                      }
-                      title={t("jumpToPositionTitle")}
-                      aria-label={t("jumpToPositionAria", {
-                        line: result.error.position.line,
-                        column: result.error.position.column,
-                      })}
-                      data-testid="jf-error-position"
-                    >
-                      <Crosshair size={12} aria-hidden="true" />
-                      {t("positionLabel", {
-                        line: result.error.position.line,
-                        column: result.error.position.column,
-                      })}
-                    </button>
-                  )}
-                </div>
-                <span>{errorMessage}</span>
-              </div>
-            </div>
-          )}
-
-          {/* BOM ignored notice (shown independently on both valid & invalid BOM inputs) */}
-          {result?.bomIgnored && (
-            <div
-              className="jf-banner jf-banner--info"
-              role="status"
-              data-testid="jf-bom-notice"
-            >
-              <Info size={16} className="jf-banner-icon" aria-hidden="true" />
-              <div className="jf-banner-body">{t("bomIgnoredNotice")}</div>
-            </div>
-          )}
-
-          {/* Warnings panel (duplicate keys + unpaired surrogate escapes) */}
-          {result && result.ok && totalWarnings > 0 && (
-            <section
-              className="jf-warnings-card"
-              aria-label={t("warningsTitle", { count: totalWarnings })}
-              data-testid="jf-warnings"
-            >
-              <div className="jf-warnings-header">
-                <span className="jf-warnings-header-title">
-                  <AlertTriangle size={16} aria-hidden="true" />
-                  {t("warningsTitle", { count: totalWarnings })}
-                </span>
-              </div>
-
-              {result.warnings.totalDuplicateKeys > 0 && (
-                <div
-                  className="jf-warnings-section"
-                  data-testid="jf-duplicate-warnings"
-                >
-                  <div className="jf-warnings-section-title">
-                    {t("warningsDuplicateSection", {
-                      total: result.warnings.totalDuplicateKeys,
+              <span className="jf-warnings-header-title">
+                <AlertTriangle size={15} aria-hidden="true" />
+                <span>{t("warningsTitle", { count: totalWarnings })}</span>
+                {anyWarningsTruncated && (
+                  <span className="jf-warnings-truncated-pill">
+                    {t("warningsTruncatedBadge", {
+                      limit: JSON_TOOL_LIMITS.maxDisplayedDuplicateKeyWarnings,
                     })}
-                  </div>
-                  {result.warnings.duplicateKeysTruncated && (
-                    <div
-                      className="jf-warnings-truncated"
-                      data-testid="jf-duplicate-truncated"
-                    >
-                      {t("warningsTruncatedNotice", {
-                        limit:
-                          JSON_TOOL_LIMITS.maxDisplayedDuplicateKeyWarnings,
+                  </span>
+                )}
+              </span>
+              <span className="jf-warnings-toggle-action">
+                {warningsExpanded
+                  ? t("warningsCollapse")
+                  : t("warningsExpand")}
+                {warningsExpanded ? (
+                  <ChevronUp size={15} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={15} aria-hidden="true" />
+                )}
+              </span>
+            </button>
+
+            {warningsExpanded && (
+              <div
+                id={warningsBodyId}
+                className="jf-warnings-body"
+                data-testid="jf-warnings-body"
+              >
+                {result.warnings.totalDuplicateKeys > 0 && (
+                  <div
+                    className="jf-warnings-section"
+                    data-testid="jf-duplicate-warnings"
+                  >
+                    <div className="jf-warnings-section-title">
+                      {t("warningsDuplicateSection", {
                         total: result.warnings.totalDuplicateKeys,
                       })}
                     </div>
-                  )}
-                  <ul className="jf-warnings-list">
-                    {result.warnings.duplicateKeys
-                      .slice(0, shownDupCount)
-                      .map((warning, idx) => (
-                        <li
-                          key={`dup-${warning.duplicatePosition.line}-${warning.duplicatePosition.column}-${idx}`}
-                          className="jf-warning-item"
-                        >
-                          <span className="jf-warning-occurrence">
-                            {t("warningDuplicateOccurrence", {
-                              occurrence: warning.occurrence,
-                            })}
-                          </span>
-                          <span className="jf-warning-label">
-                            {t("warningDuplicateFirstLabel")}
-                          </span>
-                          <button
-                            type="button"
-                            className="jf-pos-btn jf-pos-btn--warn"
-                            onClick={() =>
-                              handleJumpToPosition(warning.firstPosition)
-                            }
-                            title={t("jumpToPositionTitle")}
-                            aria-label={t("jumpToPositionAria", {
-                              line: warning.firstPosition.line,
-                              column: warning.firstPosition.column,
-                            })}
-                            data-testid="jf-dup-first-pos"
+                    {result.warnings.duplicateKeysTruncated && (
+                      <div
+                        className="jf-warnings-truncated"
+                        data-testid="jf-duplicate-truncated"
+                      >
+                        {t("warningsTruncatedNotice", {
+                          limit:
+                            JSON_TOOL_LIMITS.maxDisplayedDuplicateKeyWarnings,
+                          total: result.warnings.totalDuplicateKeys,
+                        })}
+                      </div>
+                    )}
+                    <ul className="jf-warnings-list">
+                      {result.warnings.duplicateKeys
+                        .slice(0, shownDupCount)
+                        .map((warning, idx) => (
+                          <li
+                            key={`dup-${warning.duplicatePosition.line}-${warning.duplicatePosition.column}-${idx}`}
+                            className="jf-warning-item"
                           >
-                            <Crosshair size={12} aria-hidden="true" />
-                            {t("positionLabel", {
-                              line: warning.firstPosition.line,
-                              column: warning.firstPosition.column,
-                            })}
-                          </button>
-                          <span className="jf-warning-label">
-                            {t("warningDuplicateCurrentLabel")}
-                          </span>
-                          <button
-                            type="button"
-                            className="jf-pos-btn jf-pos-btn--warn"
-                            onClick={() =>
-                              handleJumpToPosition(warning.duplicatePosition)
-                            }
-                            title={t("jumpToPositionTitle")}
-                            aria-label={t("jumpToPositionAria", {
-                              line: warning.duplicatePosition.line,
-                              column: warning.duplicatePosition.column,
-                            })}
-                            data-testid="jf-dup-current-pos"
-                          >
-                            <Crosshair size={12} aria-hidden="true" />
-                            {t("positionLabel", {
-                              line: warning.duplicatePosition.line,
-                              column: warning.duplicatePosition.column,
-                            })}
-                          </button>
-                          <span className="jf-warning-note">
-                            {t("warningDuplicatePreservedNote")}
-                          </span>
-                        </li>
-                      ))}
-                  </ul>
-                  {shownDupCount < result.warnings.duplicateKeys.length && (
-                    <button
-                      type="button"
-                      className="jf-btn jf-btn--sm jf-warnings-more"
-                      onClick={() =>
-                        setShownDupCount((c) => c + WARNING_RENDER_STEP)
-                      }
-                    >
-                      {t("warningsShowMore", {
-                        shown: Math.min(
-                          shownDupCount,
-                          result.warnings.duplicateKeys.length,
-                        ),
-                        available: result.warnings.duplicateKeys.length,
-                      })}
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {result.warnings.totalUnpairedSurrogates > 0 && (
-                <div
-                  className="jf-warnings-section"
-                  data-testid="jf-surrogate-warnings"
-                >
-                  <div className="jf-warnings-section-title">
-                    {t("warningsSurrogateSection", {
-                      total: result.warnings.totalUnpairedSurrogates,
-                    })}
+                            <span className="jf-warning-occurrence">
+                              {t("warningDuplicateOccurrence", {
+                                occurrence: warning.occurrence,
+                              })}
+                            </span>
+                            <span className="jf-warning-label">
+                              {t("warningDuplicateFirstLabel")}
+                            </span>
+                            <button
+                              type="button"
+                              className="jf-pos-btn jf-pos-btn--warn"
+                              onClick={() =>
+                                handleJumpToPosition(warning.firstPosition)
+                              }
+                              title={t("jumpToPositionTitle")}
+                              aria-label={t("jumpToPositionAria", {
+                                line: warning.firstPosition.line,
+                                column: warning.firstPosition.column,
+                              })}
+                              data-testid="jf-dup-first-pos"
+                            >
+                              <Crosshair size={12} aria-hidden="true" />
+                              {t("positionLabel", {
+                                line: warning.firstPosition.line,
+                                column: warning.firstPosition.column,
+                              })}
+                            </button>
+                            <span className="jf-warning-label">
+                              {t("warningDuplicateCurrentLabel")}
+                            </span>
+                            <button
+                              type="button"
+                              className="jf-pos-btn jf-pos-btn--warn"
+                              onClick={() =>
+                                handleJumpToPosition(warning.duplicatePosition)
+                              }
+                              title={t("jumpToPositionTitle")}
+                              aria-label={t("jumpToPositionAria", {
+                                line: warning.duplicatePosition.line,
+                                column: warning.duplicatePosition.column,
+                              })}
+                              data-testid="jf-dup-current-pos"
+                            >
+                              <Crosshair size={12} aria-hidden="true" />
+                              {t("positionLabel", {
+                                line: warning.duplicatePosition.line,
+                                column: warning.duplicatePosition.column,
+                              })}
+                            </button>
+                            <span className="jf-warning-note">
+                              {t("warningDuplicatePreservedNote")}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                    {shownDupCount < result.warnings.duplicateKeys.length && (
+                      <button
+                        type="button"
+                        className="jf-btn jf-btn--sm jf-warnings-more"
+                        onClick={() =>
+                          setShownDupCount((c) => c + WARNING_RENDER_STEP)
+                        }
+                      >
+                        {t("warningsShowMore", {
+                          shown: Math.min(
+                            shownDupCount,
+                            result.warnings.duplicateKeys.length,
+                          ),
+                          available: result.warnings.duplicateKeys.length,
+                        })}
+                      </button>
+                    )}
                   </div>
-                  {result.warnings.unpairedSurrogatesTruncated && (
-                    <div className="jf-warnings-truncated">
-                      {t("warningsTruncatedNotice", {
-                        limit: JSON_TOOL_LIMITS.maxDisplayedSurrogateWarnings,
+                )}
+
+                {result.warnings.totalUnpairedSurrogates > 0 && (
+                  <div
+                    className="jf-warnings-section"
+                    data-testid="jf-surrogate-warnings"
+                  >
+                    <div className="jf-warnings-section-title">
+                      {t("warningsSurrogateSection", {
                         total: result.warnings.totalUnpairedSurrogates,
                       })}
                     </div>
-                  )}
-                  <ul className="jf-warnings-list">
-                    {result.warnings.unpairedSurrogates
-                      .slice(0, shownSurrogateCount)
-                      .map((warning, idx) => (
-                        <li
-                          key={`sur-${warning.position.line}-${warning.position.column}-${idx}`}
-                          className="jf-warning-item"
-                        >
-                          <span className="jf-warning-label">
-                            {t("warningSurrogatePrefix")}
-                          </span>
-                          <button
-                            type="button"
-                            className="jf-pos-btn jf-pos-btn--warn"
-                            onClick={() =>
-                              handleJumpToPosition(warning.position)
-                            }
-                            title={t("jumpToPositionTitle")}
-                            aria-label={t("jumpToPositionAria", {
-                              line: warning.position.line,
-                              column: warning.position.column,
-                            })}
-                            data-testid="jf-surrogate-pos"
+                    {result.warnings.unpairedSurrogatesTruncated && (
+                      <div className="jf-warnings-truncated">
+                        {t("warningsTruncatedNotice", {
+                          limit: JSON_TOOL_LIMITS.maxDisplayedSurrogateWarnings,
+                          total: result.warnings.totalUnpairedSurrogates,
+                        })}
+                      </div>
+                    )}
+                    <ul className="jf-warnings-list">
+                      {result.warnings.unpairedSurrogates
+                        .slice(0, shownSurrogateCount)
+                        .map((warning, idx) => (
+                          <li
+                            key={`sur-${warning.position.line}-${warning.position.column}-${idx}`}
+                            className="jf-warning-item"
                           >
-                            <Crosshair size={12} aria-hidden="true" />
-                            {t("positionLabel", {
-                              line: warning.position.line,
-                              column: warning.position.column,
-                            })}
-                          </button>
-                          <span className="jf-warning-note">
-                            {t("warningSurrogateNote")}
-                          </span>
-                        </li>
-                      ))}
-                  </ul>
-                  {shownSurrogateCount <
-                    result.warnings.unpairedSurrogates.length && (
-                    <button
-                      type="button"
-                      className="jf-btn jf-btn--sm jf-warnings-more"
-                      onClick={() =>
-                        setShownSurrogateCount((c) => c + WARNING_RENDER_STEP)
-                      }
-                    >
-                      {t("warningsShowMore", {
-                        shown: Math.min(
-                          shownSurrogateCount,
-                          result.warnings.unpairedSurrogates.length,
-                        ),
-                        available: result.warnings.unpairedSurrogates.length,
-                      })}
-                    </button>
-                  )}
-                </div>
-              )}
-            </section>
-          )}
-        </div>
+                            <span className="jf-warning-label">
+                              {t("warningSurrogatePrefix")}
+                            </span>
+                            <button
+                              type="button"
+                              className="jf-pos-btn jf-pos-btn--warn"
+                              onClick={() =>
+                                handleJumpToPosition(warning.position)
+                              }
+                              title={t("jumpToPositionTitle")}
+                              aria-label={t("jumpToPositionAria", {
+                                line: warning.position.line,
+                                column: warning.position.column,
+                              })}
+                              data-testid="jf-surrogate-pos"
+                            >
+                              <Crosshair size={12} aria-hidden="true" />
+                              {t("positionLabel", {
+                                line: warning.position.line,
+                                column: warning.position.column,
+                              })}
+                            </button>
+                            <span className="jf-warning-note">
+                              {t("warningSurrogateNote")}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                    {shownSurrogateCount <
+                      result.warnings.unpairedSurrogates.length && (
+                      <button
+                        type="button"
+                        className="jf-btn jf-btn--sm jf-warnings-more"
+                        onClick={() =>
+                          setShownSurrogateCount((c) => c + WARNING_RENDER_STEP)
+                        }
+                      >
+                        {t("warningsShowMore", {
+                          shown: Math.min(
+                            shownSurrogateCount,
+                            result.warnings.unpairedSurrogates.length,
+                          ),
+                          available: result.warnings.unpairedSurrogates.length,
+                        })}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </ToolPageLayout>
   );

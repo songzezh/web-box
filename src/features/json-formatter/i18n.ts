@@ -51,18 +51,23 @@ export const en = {
   statusIdle:
     "Ready. Runs 100% locally in your browser with no data upload or local persistence.",
   statusProcessing: "Processing JSON locally…",
-  statusValidValidate: "Valid RFC 8259 JSON.",
-  statusValidFormat:
-    "Valid JSON — formatted with {{indent}}-space indentation (LF).",
-  statusValidMinify:
-    "Valid JSON — minified with all literals and key order preserved.",
-  statusInvalidTitle: "Validation failed",
+  statusValidValidate: "Valid RFC 8259 JSON",
+  statusValidFormat: "Formatted ({{indent}} spaces, LF)",
+  statusValidMinify: "Minified (literals & order preserved)",
+  statusInvalidTitle: "Invalid JSON",
   positionLabel: "Line {{line}}, Col {{column}}",
   cursorPosition: "Ln {{line}}, Col {{column}}",
   jumpToPositionTitle: "Jump to this position in input",
   jumpToPositionAria: "Jump to Line {{line}}, Column {{column}} in input",
+  bomIgnoredShort: "Leading BOM (U+FEFF) ignored",
   bomIgnoredNotice:
     "Leading UTF-8 BOM (U+FEFF) was detected and ignored. Positions match the original input (BOM occupies line 1, col 1), and all outputs exclude BOM.",
+  warningBadge: "{{count}} warning(s)",
+  warningBadgeTruncated: "{{count}} warning(s) (truncated)",
+  warningBadgeAria: "Expand and jump to {{count}} warning details below",
+  warningsExpand: "Expand",
+  warningsCollapse: "Collapse",
+  warningsTruncatedBadge: "Capped at {{limit}}",
 
   // Warnings
   warningsTitle: "Warnings ({{count}})",
@@ -177,17 +182,23 @@ export const zh: typeof en = {
   // Status & notices
   statusIdle: "就绪。纯本地浏览器执行，不上传输入、不写日志、不默认持久化。",
   statusProcessing: "正在本地处理 JSON…",
-  statusValidValidate: "JSON 语法有效（符合 RFC 8259）。",
-  statusValidFormat:
-    "JSON 语法有效，已按每级 {{indent}} 空格（LF 换行）完成格式化。",
-  statusValidMinify: "JSON 语法有效，已压缩并保留全部原始字面量与成员顺序。",
+  statusValidValidate: "JSON 语法有效（RFC 8259）",
+  statusValidFormat: "已按 {{indent}} 空格格式化（LF）",
+  statusValidMinify: "已压缩（保留原始字面量与顺序）",
   statusInvalidTitle: "校验未通过",
   positionLabel: "第 {{line}} 行，第 {{column}} 列",
   cursorPosition: "Ln {{line}}, Col {{column}}",
   jumpToPositionTitle: "跳转到输入区对应位置",
   jumpToPositionAria: "跳转到输入区第 {{line}} 行第 {{column}} 列",
+  bomIgnoredShort: "已忽略开头 BOM（U+FEFF）",
   bomIgnoredNotice:
     "已忽略输入开头的 UTF-8 BOM（U+FEFF）。行列位置仍按原始输入计算（BOM 占第 1 行第 1 列），所有输出均不包含 BOM。",
+  warningBadge: "含 {{count}} 项警告",
+  warningBadgeTruncated: "含 {{count}} 项警告（已截断显示）",
+  warningBadgeAria: "展开并滚动查看下方共 {{count}} 项详细警告",
+  warningsExpand: "展开",
+  warningsCollapse: "收起",
+  warningsTruncatedBadge: "最多展示 {{limit}} 项",
 
   // Warnings
   warningsTitle: "警告信息（共 {{count}} 项）",

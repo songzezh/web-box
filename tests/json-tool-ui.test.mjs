@@ -312,6 +312,112 @@ test("supports click-to-jump from error/warning positions and tracks live cursor
   assert.equal(cursorBadge(), "Ln 1, Col 3");
 });
 
+test("places compact feedback bar above workspace with zero idle DOM, supports BOM+error, and collapses >5 warnings with jump badge", async () => {
+  await act(async () => {
+    root.render(
+      createElement(MemoryRouter, null, createElement(JsonFormatterPage)),
+    );
+  });
+
+  const btnClear = document.querySelector('[data-testid="jf-btn-clear"]');
+  await act(async () => btnClear.click());
+
+  const inputEl = document.querySelector('[data-testid="jf-input"]');
+  const btnValidate = document.querySelector('[data-testid="jf-btn-validate"]');
+  const toolbarEl = document.querySelector(".jf-toolbar");
+  const workspaceEl = document.querySelector(".jf-workspace");
+
+  // 1. Idle state renders zero feedback bar and zero warnings panel
+  assert.equal(document.querySelector(".jf-feedback-bar"), null);
+  assert.equal(document.querySelector('[data-testid="jf-warnings"]'), null);
+
+  // 2. BOM-only input shows error bar ABOVE workspace with both error position and inline BOM notice
+  await act(async () => setTextareaValue(inputEl, "\uFEFF"));
+  await act(async () => btnValidate.click());
+  await flushTimers();
+
+  const feedbackBar = document.querySelector(".jf-feedback-bar");
+  assert.ok(feedbackBar);
+  assert.equal(feedbackBar.getAttribute("role"), "alert");
+  // Verify DOM order: toolbar -> feedbackBar -> workspace
+  assert.ok(
+    toolbarEl.compareDocumentPosition(feedbackBar) &
+      dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  assert.ok(
+    feedbackBar.compareDocumentPosition(workspaceEl) &
+      dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  assert.ok(document.querySelector('[data-testid="jf-bom-notice"]'));
+  assert.equal(
+    document.querySelector('[data-testid="jf-error-position"]')?.textContent,
+    "Line 1, Col 2",
+  );
+
+  // Editing input immediately removes the top feedback bar (zero idle gap)
+  await act(async () => setTextareaValue(inputEl, '{"a":1,"a":2}'));
+  assert.equal(document.querySelector(".jf-feedback-bar"), null);
+
+  // 3. <= 5 warnings (1 duplicate key) auto-expands the bottom drawer
+  await act(async () => btnValidate.click());
+  await flushTimers();
+  const smallToggle = document.querySelector('[data-testid="jf-warnings-toggle"]');
+  assert.equal(smallToggle?.getAttribute("aria-expanded"), "true");
+  assert.ok(document.querySelector('[data-testid="jf-warnings-body"]'));
+
+  // 4. > 5 warnings (7 duplicate keys) defaults to collapsed; clicking top warning badge expands & scrolls
+  const manyDups = '{"k":1,"k":2,"k":3,"k":4,"k":5,"k":6,"k":7,"k":8}';
+  await act(async () => setTextareaValue(inputEl, manyDups));
+  await act(async () => btnValidate.click());
+  await flushTimers();
+
+  const largeToggle = document.querySelector('[data-testid="jf-warnings-toggle"]');
+  assert.equal(largeToggle?.getAttribute("aria-expanded"), "false");
+  assert.equal(document.querySelector('[data-testid="jf-warnings-body"]'), null);
+
+  const warningsSection = document.querySelector('[data-testid="jf-warnings"]');
+  let scrolledArgs = null;
+  warningsSection.scrollIntoView = (opts) => {
+    scrolledArgs = opts;
+  };
+  const origRaf = dom.window.requestAnimationFrame;
+  dom.window.requestAnimationFrame = (cb) => {
+    cb(0);
+    return 0;
+  };
+  try {
+    const jumpBadge = document.querySelector(
+      '[data-testid="jf-warning-jump-badge"]',
+    );
+    assert.ok(jumpBadge);
+    await act(async () => jumpBadge.click());
+    assert.equal(
+      document
+        .querySelector('[data-testid="jf-warnings-toggle"]')
+        ?.getAttribute("aria-expanded"),
+      "true",
+    );
+    assert.ok(document.querySelector('[data-testid="jf-warnings-body"]'));
+    assert.deepEqual(scrolledArgs, { behavior: "smooth", block: "nearest" });
+
+    // Clicking duplicate position inside the newly expanded drawer jumps cursor
+    const firstDupPosBtn = document.querySelector(
+      '[data-testid="jf-dup-current-pos"]',
+    );
+    assert.ok(firstDupPosBtn);
+    await act(async () => firstDupPosBtn.click());
+    assert.equal(document.activeElement, inputEl);
+    assert.equal(inputEl.selectionStart, manyDups.indexOf('"k":2'));
+  } finally {
+    dom.window.requestAnimationFrame = origRaf;
+  }
+
+  // 5. Clear removes top bar & warnings and resets collapsed state
+  await act(async () => btnClear.click());
+  assert.equal(document.querySelector(".jf-feedback-bar"), null);
+  assert.equal(document.querySelector('[data-testid="jf-warnings"]'), null);
+});
+
 test("feature directory has zero persistence, network, or JSON.parse/stringify calls", () => {
   const dir = path.resolve("src/features/json-formatter");
   const files = fs
