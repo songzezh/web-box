@@ -9,15 +9,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
-  CheckCircle2,
   ChevronDown,
+  ClipboardPaste,
   Copy,
   Download,
+  Eraser,
   FileJson2,
   FileText,
   FileUp,
   FolderPlus,
   Loader2,
+  Minimize2,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
@@ -45,11 +47,13 @@ import {
 } from "../types";
 import { useApiClientTranslation } from "../i18n";
 import { createEmptyFormDataRow } from "../utils/id";
+import { copyToClipboard, formatBytes } from "../utils/formatters";
 import {
-  formatBytes,
-  validateJsonText,
-  type JsonValidationResult,
-} from "../utils/formatters";
+  ensureJsonContentTypeHeader,
+  formatJsonWithVariables,
+  getAutoBeautifiedPaste,
+  minifyJsonWithVariables,
+} from "../utils/jsonEditorUtils";
 import {
   COMMON_CONTENT_TYPES,
   COMMON_HEADER_NAMES,
@@ -59,10 +63,12 @@ import {
   syncUrlFromParams,
 } from "../utils/urlParams";
 import {
+  maskSecretValuesInText,
   resolveVariables,
   splitPreviewSegments,
   type VariableScope,
 } from "../utils/variables";
+import JsonBodyEditor, { type JsonBodyEditorHandle } from "./JsonBodyEditor";
 import KeyValueEditor from "./KeyValueEditor";
 
 export interface RequestBuilderProps {
@@ -85,7 +91,10 @@ export interface RequestBuilderProps {
   onChangeTimeoutSec: (sec: number) => void;
   onSend: () => void;
   onCancel: () => void;
-  onFormatJsonFeedback: (ok: boolean, error?: string) => void;
+  onNotify: (
+    kind: "success" | "info" | "warning" | "error",
+    message: string,
+  ) => void;
 }
 
 const TIMEOUT_PRESETS = [10, 30, 60, 120] as const;
@@ -110,26 +119,38 @@ export default function RequestBuilder({
   onChangeTimeoutSec,
   onSend,
   onCancel,
-  onFormatJsonFeedback,
+  onNotify,
 }: RequestBuilderProps) {
   const { t } = useApiClientTranslation();
   const [activeTab, setActiveTab] = useState<RequestTab>("params");
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [jsonCopyMenuOpen, setJsonCopyMenuOpen] = useState(false);
   const exportMenuRef = useRef<HTMLDivElement>(null);
+  const jsonCopyMenuRef = useRef<HTMLDivElement>(null);
+  const jsonEditorRef = useRef<JsonBodyEditorHandle>(null);
 
   useEffect(() => {
-    if (!exportMenuOpen) return undefined;
+    if (!exportMenuOpen && !jsonCopyMenuOpen) return undefined;
     const onPointerDown = (e: PointerEvent) => {
       if (
+        exportMenuOpen &&
         e.target instanceof Node &&
         !exportMenuRef.current?.contains(e.target)
       ) {
         setExportMenuOpen(false);
       }
+      if (
+        jsonCopyMenuOpen &&
+        e.target instanceof Node &&
+        !jsonCopyMenuRef.current?.contains(e.target)
+      ) {
+        setJsonCopyMenuOpen(false);
+      }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setExportMenuOpen(false);
+        setJsonCopyMenuOpen(false);
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -138,7 +159,7 @@ export default function RequestBuilder({
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [exportMenuOpen]);
+  }, [exportMenuOpen, jsonCopyMenuOpen]);
 
   const currentDialectLabel =
     curlTarget === "cmd"
@@ -162,11 +183,6 @@ export default function RequestBuilder({
     () => isMixedContentUrl(resolvedUrlForCheck),
     [resolvedUrlForCheck],
   );
-
-  const jsonValidation = useMemo<JsonValidationResult>(() => {
-    if (request.body.mode !== "json") return { valid: true };
-    return validateJsonText(request.body.json);
-  }, [request.body.mode, request.body.json]);
 
   const enabledParamsCount = request.params.filter(
     (p) => p.enabled && p.key.trim().length > 0,
@@ -206,17 +222,122 @@ export default function RequestBuilder({
     }));
   };
 
+  const handleSwitchBodyMode = (nextMode: BodyMode) => {
+    onChangeRequest((prev) => ({
+      ...prev,
+      headers:
+        nextMode === "json"
+          ? ensureJsonContentTypeHeader(prev.headers)
+          : prev.headers,
+      body: { ...prev.body, mode: nextMode },
+    }));
+  };
+
   const handleFormatJson = () => {
-    const res = validateJsonText(request.body.json);
-    if (res.valid && res.formatted !== undefined) {
+    const res = formatJsonWithVariables(request.body.json);
+    if (res.ok) {
+      if (jsonEditorRef.current) {
+        jsonEditorRef.current.replaceAllUndoable(res.text);
+      } else {
+        onChangeRequest((prev) => ({
+          ...prev,
+          body: { ...prev.body, json: res.text },
+        }));
+      }
+      onNotify("success", t("toastJsonFormatted"));
+    } else {
+      onNotify("error", t("toastJsonInvalid", { error: res.error ?? "" }));
+    }
+  };
+
+  const handleMinifyJson = () => {
+    const res = minifyJsonWithVariables(request.body.json);
+    if (res.ok) {
+      if (jsonEditorRef.current) {
+        jsonEditorRef.current.replaceAllUndoable(res.text);
+      } else {
+        onChangeRequest((prev) => ({
+          ...prev,
+          body: { ...prev.body, json: res.text },
+        }));
+      }
+      onNotify("success", t("toastJsonMinified"));
+    } else {
+      onNotify("error", t("toastJsonInvalid", { error: res.error ?? "" }));
+    }
+  };
+
+  const handleCopyJson = async (variant: "raw" | "minified" | "resolved") => {
+    const raw = request.body.json;
+    if (!raw.trim()) return;
+    let payload = raw;
+    let successKey:
+      | "toastJsonCopied"
+      | "toastJsonCopiedMinified"
+      | "toastJsonCopiedResolved" = "toastJsonCopied";
+
+    if (variant === "minified") {
+      const res = minifyJsonWithVariables(raw);
+      if (!res.ok) {
+        onNotify("error", t("toastJsonInvalid", { error: res.error ?? "" }));
+        return;
+      }
+      payload = res.text;
+      successKey = "toastJsonCopiedMinified";
+    } else if (variant === "resolved") {
+      const resolved = resolveVariables(raw, scope, { maskSecrets: true }).text;
+      payload = maskSecretValuesInText(resolved, scope.secretValues);
+      successKey = "toastJsonCopiedResolved";
+    }
+
+    const ok = await copyToClipboard(payload);
+    if (ok) onNotify("success", t(successKey));
+    else onNotify("error", t("exportCopyFailed"));
+  };
+
+  const handlePasteJson = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard?.readText) {
+      onNotify("warning", t("toastJsonPasteDenied"));
+      jsonEditorRef.current?.focus();
+      return;
+    }
+    try {
+      const clipText = await navigator.clipboard.readText();
+      if (!clipText || !clipText.trim()) {
+        onNotify("info", t("toastJsonPasteEmpty"));
+        return;
+      }
+      const autoFormatted = getAutoBeautifiedPaste(request.body.json, clipText);
+      const nextText = autoFormatted ?? clipText;
+      if (jsonEditorRef.current) {
+        jsonEditorRef.current.replaceAllUndoable(nextText);
+      } else {
+        onChangeRequest((prev) => ({
+          ...prev,
+          body: { ...prev.body, json: nextText },
+        }));
+      }
+      onNotify(
+        "success",
+        autoFormatted ? t("toastJsonPasteAutoFormatted") : t("toastJsonPasted"),
+      );
+    } catch {
+      onNotify("warning", t("toastJsonPasteDenied"));
+      jsonEditorRef.current?.focus();
+    }
+  };
+
+  const handleClearJson = () => {
+    if (!request.body.json) return;
+    if (jsonEditorRef.current) {
+      jsonEditorRef.current.replaceAllUndoable("");
+    } else {
       onChangeRequest((prev) => ({
         ...prev,
-        body: { ...prev.body, json: res.formatted ?? prev.body.json },
+        body: { ...prev.body, json: "" },
       }));
-      onFormatJsonFeedback(true);
-    } else {
-      onFormatJsonFeedback(false, res.error);
     }
+    onNotify("info", t("toastJsonCleared"));
   };
 
   const updateFormDataRow = (id: string, patch: Partial<FormDataRow>) => {
@@ -778,55 +899,124 @@ export default function RequestBuilder({
             )}
 
             <div className="ac-body-mode-bar">
-              {(
-                [
-                  ["none", t("bodyNone")],
-                  ["json", t("bodyJson")],
-                  ["form-data", t("bodyFormData")],
-                  ["urlencoded", t("bodyUrlencoded")],
-                  ["raw", t("bodyRaw")],
-                ] as const
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  className={`ac-seg-btn${request.body.mode === mode ? " is-active" : ""}`}
-                  onClick={() =>
-                    onChangeRequest((prev) => ({
-                      ...prev,
-                      body: { ...prev.body, mode: mode as BodyMode },
-                    }))
-                  }
-                >
-                  {label}
-                </button>
-              ))}
+              <div className="ac-seg-group">
+                {(
+                  [
+                    ["none", t("bodyNone")],
+                    ["json", t("bodyJson")],
+                    ["form-data", t("bodyFormData")],
+                    ["urlencoded", t("bodyUrlencoded")],
+                    ["raw", t("bodyRaw")],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    className={`ac-seg-btn${request.body.mode === mode ? " is-active" : ""}`}
+                    onClick={() => handleSwitchBodyMode(mode as BodyMode)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
 
               {request.body.mode === "json" && (
                 <div className="ac-body-mode-actions">
-                  <span
-                    className={`ac-json-status${jsonValidation.valid ? " is-valid" : " is-invalid"}`}
-                    title={jsonValidation.error}
-                  >
-                    {jsonValidation.valid ? (
-                      <>
-                        <CheckCircle2 size={12} aria-hidden="true" />
-                        <span>{t("bodyJsonValid")}</span>
-                      </>
-                    ) : (
-                      <>
-                        <AlertTriangle size={12} aria-hidden="true" />
-                        <span>{t("bodyJsonInvalid")}</span>
-                      </>
-                    )}
-                  </span>
                   <button
                     type="button"
                     className="ac-btn ac-btn--ghost ac-btn--xs"
                     onClick={handleFormatJson}
+                    disabled={!request.body.json.trim()}
+                    title={t("bodyFormatJsonTooltip")}
                   >
                     <Sparkles size={12} aria-hidden="true" />
                     <span>{t("bodyFormatJson")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="ac-btn ac-btn--ghost ac-btn--xs"
+                    onClick={handleMinifyJson}
+                    disabled={!request.body.json.trim()}
+                    title={t("bodyMinifyJsonTooltip")}
+                  >
+                    <Minimize2 size={12} aria-hidden="true" />
+                    <span>{t("bodyMinifyJson")}</span>
+                  </button>
+
+                  <div className="ac-split-btn" ref={jsonCopyMenuRef}>
+                    <button
+                      type="button"
+                      className="ac-btn ac-btn--ghost ac-btn--xs ac-split-btn-main"
+                      onClick={() => void handleCopyJson("raw")}
+                      disabled={!request.body.json.trim()}
+                      title={t("bodyCopyJson")}
+                    >
+                      <Copy size={12} aria-hidden="true" />
+                      <span>{t("bodyCopyJson")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="ac-btn ac-btn--ghost ac-btn--xs ac-split-btn-caret"
+                      onClick={() => setJsonCopyMenuOpen((v) => !v)}
+                      disabled={!request.body.json.trim()}
+                      aria-expanded={jsonCopyMenuOpen}
+                      aria-haspopup="menu"
+                      aria-label={t("bodyCopyJson")}
+                    >
+                      <ChevronDown size={11} aria-hidden="true" />
+                    </button>
+                    {jsonCopyMenuOpen && (
+                      <div
+                        className="ac-export-dropdown ac-json-copy-menu"
+                        role="menu"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="ac-dropdown-item"
+                          onClick={() => {
+                            setJsonCopyMenuOpen(false);
+                            void handleCopyJson("minified");
+                          }}
+                        >
+                          <Minimize2 size={12} aria-hidden="true" />
+                          <span>{t("bodyCopyJsonMinified")}</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="ac-dropdown-item"
+                          onClick={() => {
+                            setJsonCopyMenuOpen(false);
+                            void handleCopyJson("resolved");
+                          }}
+                        >
+                          <Copy size={12} aria-hidden="true" />
+                          <span>{t("bodyCopyJsonResolved")}</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="ac-btn ac-btn--ghost ac-btn--xs"
+                    onClick={() => void handlePasteJson()}
+                    title={t("bodyPasteJsonTooltip")}
+                  >
+                    <ClipboardPaste size={12} aria-hidden="true" />
+                    <span>{t("bodyPasteJson")}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="ac-btn ac-btn--ghost ac-btn--xs ac-btn--danger-ghost"
+                    onClick={handleClearJson}
+                    disabled={!request.body.json}
+                    title={t("bodyClearJson")}
+                  >
+                    <Eraser size={12} aria-hidden="true" />
+                    <span className="ac-hide-sm">{t("bodyClearJson")}</span>
                   </button>
                 </div>
               )}
@@ -860,28 +1050,27 @@ export default function RequestBuilder({
             )}
 
             {request.body.mode === "json" && (
-              <div className="ac-code-editor-wrap">
-                <div className="ac-code-editor-hint">
-                  <span>{t("bodyContentTypeAuto")}</span>
-                  {!jsonValidation.valid && jsonValidation.error && (
-                    <span className="ac-json-err-detail">
-                      {jsonValidation.error}
-                    </span>
-                  )}
-                </div>
-                <textarea
-                  className="ac-code-textarea"
-                  value={request.body.json}
-                  onChange={(e) =>
-                    onChangeRequest((prev) => ({
-                      ...prev,
-                      body: { ...prev.body, json: e.target.value },
-                    }))
-                  }
-                  placeholder={'{\n  "name": "{{username}}"\n}'}
-                  spellCheck={false}
-                />
-              </div>
+              <JsonBodyEditor
+                ref={jsonEditorRef}
+                value={request.body.json}
+                scope={scope}
+                placeholder={
+                  '{\n  "id": {{userId}},\n  "name": "{{username}}"\n}'
+                }
+                onChange={(nextJson) =>
+                  onChangeRequest((prev) => ({
+                    ...prev,
+                    body: { ...prev.body, json: nextJson },
+                  }))
+                }
+                onBeautifyShortcut={handleFormatJson}
+                onAutoBeautifiedPaste={() =>
+                  onNotify("info", t("toastJsonPasteAutoFormatted"))
+                }
+                onUnescapedJson={() =>
+                  onNotify("success", t("toastJsonUnescaped"))
+                }
+              />
             )}
 
             {request.body.mode === "raw" && (

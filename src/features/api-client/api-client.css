@@ -1083,8 +1083,281 @@
 .ac-body-mode-actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 5px;
   margin-left: auto;
+}
+
+.ac-btn--danger-ghost:hover:not(:disabled) {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.ac-split-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ac-split-btn-main {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-right-width: 0;
+}
+
+.ac-split-btn-caret {
+  padding: 0 5px;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.ac-json-copy-menu {
+  min-width: 210px;
+}
+
+/* ==================== Lightweight JSON Body Editor ==================== */
+.ac-json-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 150px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  overflow: hidden;
+  transition: border-color 0.12s ease;
+}
+
+.ac-json-editor:focus-within {
+  border-color: var(--color-focus-ring);
+}
+
+.ac-json-editor.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.ac-json-editor-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.ac-json-gutter {
+  width: 40px;
+  flex-shrink: 0;
+  padding: 10px 0;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  color: var(--color-text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 20px;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+}
+
+.ac-json-gutter-line {
+  height: 20px;
+  line-height: 20px;
+  padding-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ac-json-gutter-line.is-error {
+  background: var(--ac-delete-bg);
+  color: var(--ac-delete);
+  font-weight: 600;
+}
+
+.ac-json-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Pixel-identical typography & padding between backdrop <pre> and transparent <textarea> */
+.ac-json-highlight,
+.ac-json-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0 !important;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 20px;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre;
+  word-wrap: normal;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.ac-json-highlight {
+  pointer-events: none;
+  color: var(--color-text-primary);
+  background: transparent;
+  overflow: hidden;
+}
+
+.ac-json-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: transparent;
+  caret-color: var(--color-text-primary);
+  outline: none;
+}
+
+.ac-json-textarea::selection {
+  background: var(--color-accent-subtle);
+  -webkit-text-fill-color: transparent;
+}
+
+.ac-json-placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* JSON + {{var}} Syntax Colors (Light & Dark via root tokens) */
+.ac-jh-key {
+  color: var(--ac-json-key);
+}
+
+.ac-jh-string {
+  color: var(--ac-json-str);
+}
+
+.ac-jh-number {
+  color: var(--ac-json-num);
+}
+
+.ac-jh-boolean {
+  color: var(--ac-json-bool);
+}
+
+.ac-jh-null {
+  color: var(--ac-json-null);
+  font-style: italic;
+}
+
+.ac-jh-punct {
+  color: var(--color-text-secondary);
+}
+
+.ac-jh-var {
+  color: var(--ac-info-fg);
+  background: var(--ac-info-bg);
+  border-radius: 3px;
+}
+
+.ac-jh-var-unresolved {
+  color: var(--ac-warn-fg);
+  background: var(--ac-warn-bg);
+  border-radius: 3px;
+}
+
+/* Compact Status Footer (height <= 28px) */
+.ac-json-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+.ac-json-status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ac-json-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ac-json-error-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-json-error-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-json-error-btn:hover {
+  text-decoration: underline;
+}
+
+.ac-json-unescape-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--ac-warn-border);
+  background: var(--ac-warn-bg);
+  color: var(--ac-warn-fg);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ac-json-unescape-btn:hover {
+  filter: brightness(0.96);
+}
+
+.ac-json-var-badge {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--ac-info-bg);
+  color: var(--ac-info-fg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.ac-json-metrics {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .ac-json-status {
@@ -1093,6 +1366,7 @@
   gap: 4px;
   font-size: 11.5px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .ac-json-status.is-valid {

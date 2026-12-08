@@ -707,9 +707,11 @@ export default function ApiClientPage() {
               onChangeTimeoutSec={setTimeoutSec}
               onSend={() => void handleSend()}
               onCancel={handleCancel}
-              onFormatJsonFeedback={(ok, error) => {
-                if (ok) toast.success(t("toastJsonFormatted"));
-                else toast.error(t("toastJsonInvalid", { error: error ?? "" }));
+              onNotify={(kind, message) => {
+                if (kind === "success") toast.success(message);
+                else if (kind === "warning") toast.warning(message);
+                else if (kind === "error") toast.error(message);
+                else toast.info(message);
               }}
             />
           </div>

@@ -20,44 +20,43 @@ export function formatDuration(ms: number): string {
   return `${(ms / 1000).toFixed(2)} s`;
 }
 
+import {
+  formatJsonWithVariables,
+  validateJsonWithVariables,
+} from "./jsonEditorUtils.ts";
+
 export interface JsonValidationResult {
   valid: boolean;
   error?: string;
+  line?: number;
+  column?: number;
   formatted?: string;
 }
 
 /**
  * Validate and format JSON text.
  * Supports unquoted {{var}} tokens in JSON values during syntax validation
- * by substituting them with a temporary placeholder string before JSON.parse.
+ * with accurate 1-based line and column diagnostics.
  */
 export function validateJsonText(text: string): JsonValidationResult {
   const trimmed = text.trim();
   if (!trimmed) {
     return { valid: true, formatted: "" };
   }
-  try {
-    const parsed: unknown = JSON.parse(trimmed);
-    return { valid: true, formatted: JSON.stringify(parsed, null, 2) };
-  } catch (directErr) {
-    // Retry replacing unquoted {{var}} placeholders (e.g. "id": {{userId}})
-    if (trimmed.includes("{{")) {
-      const sanitized = trimmed.replace(
-        /(:\s*|[[,]\s*)\{\{\s*[^{}]+\s*\}\}/g,
-        '$1"__VAR_PLACEHOLDER__"',
-      );
-      try {
-        JSON.parse(sanitized);
-        return { valid: true };
-      } catch {
-        // Fall through to original error
-      }
-    }
+  const diag = validateJsonWithVariables(text);
+  if (diag.valid) {
+    const formatted = formatJsonWithVariables(text);
     return {
-      valid: false,
-      error: directErr instanceof Error ? directErr.message : "Invalid JSON",
+      valid: true,
+      formatted: formatted.ok ? formatted.text : undefined,
     };
   }
+  return {
+    valid: false,
+    error: diag.error,
+    line: diag.line,
+    column: diag.column,
+  };
 }
 
 /**
