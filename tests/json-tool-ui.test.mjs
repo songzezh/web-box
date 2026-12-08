@@ -418,6 +418,186 @@ test("places compact feedback bar above workspace with zero idle DOM, supports B
   assert.equal(document.querySelector('[data-testid="jf-warnings"]'), null);
 });
 
+test("supports download .json, output word-wrap toggle, keyboard shortcuts with IME guard, radiogroup arrow nav, and pristine Clear disable", async () => {
+  const storageWrites = [];
+  const origLocalSet = dom.window.localStorage.setItem.bind(dom.window.localStorage);
+  const origSessionSet = dom.window.sessionStorage.setItem.bind(dom.window.sessionStorage);
+  dom.window.localStorage.setItem = (k, v) => {
+    storageWrites.push(`local:${k}`);
+    return origLocalSet(k, v);
+  };
+  dom.window.sessionStorage.setItem = (k, v) => {
+    storageWrites.push(`session:${k}`);
+    return origSessionSet(k, v);
+  };
+
+  const createdBlobs = [];
+  const revokedUrls = [];
+  const clickedDownloads = [];
+  const origCreateObjectURL = globalThis.URL.createObjectURL;
+  const origRevokeObjectURL = globalThis.URL.revokeObjectURL;
+  const origAnchorClick = dom.window.HTMLAnchorElement.prototype.click;
+
+  globalThis.URL.createObjectURL = (blob) => {
+    const id = `blob:test-${createdBlobs.length + 1}`;
+    createdBlobs.push({ id, blob });
+    return id;
+  };
+  globalThis.URL.revokeObjectURL = (url) => {
+    revokedUrls.push(url);
+  };
+  dom.window.HTMLAnchorElement.prototype.click = function () {
+    clickedDownloads.push({ href: this.href, download: this.download });
+  };
+
+  try {
+    await act(async () => {
+      root.render(
+        createElement(MemoryRouter, null, createElement(JsonFormatterPage)),
+      );
+    });
+
+    const inputEl = document.querySelector('[data-testid="jf-input"]');
+    const outputEl = document.querySelector('[data-testid="jf-output"]');
+    const btnValidate = document.querySelector('[data-testid="jf-btn-validate"]');
+    const btnMinify = document.querySelector('[data-testid="jf-btn-minify"]');
+    const btnClear = document.querySelector('[data-testid="jf-btn-clear"]');
+    const btnDownload = document.querySelector('[data-testid="jf-btn-download"]');
+    const btnWrap = document.querySelector('[data-testid="jf-btn-wrap"]');
+    const indent2 = document.querySelector('[data-testid="jf-indent-2"]');
+    const indent4 = document.querySelector('[data-testid="jf-indent-4"]');
+
+    // 1. Pristine state disables Clear, Copy, and Download; roving tabIndex on indent2
+    assert.equal(btnClear.disabled, true);
+    assert.equal(btnDownload.disabled, true);
+    assert.equal(btnWrap.getAttribute("aria-pressed"), "false");
+    assert.equal(outputEl.classList.contains("jf-editor--wrap"), false);
+    assert.equal(indent2.tabIndex, 0);
+    assert.equal(indent4.tabIndex, -1);
+
+    // Clicking Validate on empty input creates error -> Clear becomes enabled (FR-047)
+    await act(async () => btnValidate.click());
+    await flushTimers();
+    assert.equal(btnClear.disabled, false);
+    assert.equal(btnDownload.disabled, true);
+    await act(async () => btnClear.click());
+    assert.equal(btnClear.disabled, true);
+
+    // 2. Minify + Word-wrap toggle + Download .json (exact byte-level content, no BOM)
+    await act(async () => setTextareaValue(inputEl, '{ "a": 1 }'));
+    assert.equal(btnClear.disabled, false);
+    await act(async () => btnMinify.click());
+    await flushTimers();
+    assert.equal(outputEl.value, '{"a":1}');
+    assert.equal(btnDownload.disabled, false);
+
+    // Toggle word wrap on: purely visual, never modifies output or persists
+    await act(async () => btnWrap.click());
+    assert.equal(btnWrap.getAttribute("aria-pressed"), "true");
+    assert.equal(outputEl.classList.contains("jf-editor--wrap"), true);
+    assert.equal(outputEl.value, '{"a":1}');
+
+    await act(async () => btnDownload.click());
+    await flushTimers();
+    assert.equal(clickedDownloads.length, 1);
+    assert.equal(clickedDownloads[0].download, "minified.json");
+    assert.equal(await createdBlobs[0].blob.text(), '{"a":1}');
+    assert.equal(createdBlobs[0].blob.type, "application/json;charset=utf-8");
+    assert.deepEqual(revokedUrls, ["blob:test-1"]);
+
+    // 3. Keyboard shortcuts: Shift+Alt+F formats; IME isComposing is ignored; Ctrl+Enter validates
+    await act(async () => setTextareaValue(inputEl, '{ "b": 2 }'));
+    assert.equal(outputEl.value, "");
+    // Ignored during IME composition
+    await act(async () => {
+      const ev = new dom.window.KeyboardEvent("keydown", {
+        key: "F",
+        code: "KeyF",
+        shiftKey: true,
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(ev, "isComposing", { value: true });
+      inputEl.dispatchEvent(ev);
+    });
+    await flushTimers();
+    assert.equal(outputEl.value, "");
+
+    // Shift+Alt+F formats -> download filename is formatted.json
+    await act(async () => {
+      inputEl.dispatchEvent(
+        new dom.window.KeyboardEvent("keydown", {
+          key: "F",
+          code: "KeyF",
+          shiftKey: true,
+          altKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    await flushTimers();
+    assert.equal(outputEl.value, '{\n  "b": 2\n}');
+
+    await act(async () => btnDownload.click());
+    await flushTimers();
+    assert.equal(clickedDownloads[1].download, "formatted.json");
+    assert.equal(await createdBlobs[1].blob.text(), '{\n  "b": 2\n}');
+
+    // Ctrl+Enter validates -> validate-only mode disables Download
+    await act(async () => {
+      inputEl.dispatchEvent(
+        new dom.window.KeyboardEvent("keydown", {
+          key: "Enter",
+          ctrlKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    await flushTimers();
+    assert.equal(outputEl.value, "");
+    assert.equal(btnDownload.disabled, true);
+    assert.ok(document.querySelector('[data-testid="jf-status"]'));
+
+    // 4. Radiogroup arrow-key navigation updates indent, roving tabIndex, focus, and invalidates result
+    indent2.focus();
+    await act(async () => {
+      indent2.dispatchEvent(
+        new dom.window.KeyboardEvent("keydown", {
+          key: "ArrowRight",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    assert.equal(indent4.getAttribute("aria-checked"), "true");
+    assert.equal(indent4.tabIndex, 0);
+    assert.equal(indent2.tabIndex, -1);
+    assert.equal(document.activeElement, indent4);
+    assert.equal(document.querySelector(".jf-feedback-bar"), null);
+
+    // Clear resets indent to 2 and becomes disabled again
+    await act(async () => btnClear.click());
+    assert.equal(indent2.getAttribute("aria-checked"), "true");
+    assert.equal(btnClear.disabled, true);
+
+    // 5. Help popover lists shortcuts
+    const helpTrigger = document.querySelector(".page-help-trigger");
+    await act(async () => helpTrigger.click());
+    const helpPopover = document.querySelector(".page-help-popover");
+    assert.ok(helpPopover?.textContent.includes("Shift + Alt + F"));
+    assert.ok(helpPopover?.textContent.includes("Ctrl / Cmd + Enter"));
+
+    assert.deepEqual(storageWrites, []);
+  } finally {
+    globalThis.URL.createObjectURL = origCreateObjectURL;
+    globalThis.URL.revokeObjectURL = origRevokeObjectURL;
+    dom.window.HTMLAnchorElement.prototype.click = origAnchorClick;
+  }
+});
+
 test("feature directory has zero persistence, network, or JSON.parse/stringify calls", () => {
   const dir = path.resolve("src/features/json-formatter");
   const files = fs

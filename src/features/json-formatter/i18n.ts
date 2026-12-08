@@ -17,6 +17,9 @@ export const en = {
   actionLoadSample: "Load Example",
   actionClear: "Clear",
   actionCopyResult: "Copy Result",
+  actionDownloadJson: "Download .json",
+  actionWordWrap: "Wrap",
+  actionWordWrapTooltip: "Toggle soft word wrapping in output view (display only)",
   indentLabel: "Indent",
   indent2: "2 spaces",
   indent4: "4 spaces",
@@ -31,6 +34,9 @@ export const en = {
     "Accurate diagnostics: 1-based line and Unicode code-point column positions, leading BOM detection, duplicate key warnings, and unpaired surrogate checks.",
   helpFeature3:
     "Manual execution: editing input or changing indentation immediately clears previous results to prevent stale output.",
+  helpShortcutsTitle: "Shortcuts (in input editor)",
+  helpShortcutFormat: "Shift + Alt + F — Format JSON",
+  helpShortcutValidate: "Ctrl / Cmd + Enter — Validate JSON",
 
   // Panes
   inputTitle: "Input JSON",
@@ -88,6 +94,9 @@ export const en = {
   toastCopied: "Result copied to clipboard",
   toastCopyFailed:
     "Copy failed. You can select and copy the output text manually.",
+  toastDownloaded: "Downloaded {{filename}}",
+  toastDownloadFailed:
+    "Download failed. You can copy or manually save the output text.",
   toastSampleLoaded:
     "Sample JSON loaded. Click Validate, Format, or Minify to run.",
   toastCleared:
@@ -149,6 +158,9 @@ export const zh: typeof en = {
   actionLoadSample: "加载示例",
   actionClear: "清空",
   actionCopyResult: "一键复制结果",
+  actionDownloadJson: "下载 .json",
+  actionWordWrap: "自动换行",
+  actionWordWrapTooltip: "切换结果区视图软换行（不影响复制与下载内容）",
   indentLabel: "缩进",
   indent2: "2 空格",
   indent4: "4 空格",
@@ -163,6 +175,9 @@ export const zh: typeof en = {
     "精准定位与诊断：从 1 开始的行号与 Unicode 码点列号，支持开头 BOM 提示、重复键警告与未配对代理项检测。",
   helpFeature3:
     "主动触发与防过期：修改输入或切换缩进后立即清空旧结果，确保页面始终只展示与当前输入一致的输出。",
+  helpShortcutsTitle: "快捷键（输入区聚焦时）",
+  helpShortcutFormat: "Shift + Alt + F — 格式化 JSON",
+  helpShortcutValidate: "Ctrl / Cmd + Enter — 校验 JSON",
 
   // Panes
   inputTitle: "原始 JSON 输入",
@@ -218,6 +233,8 @@ export const zh: typeof en = {
   // Toasts
   toastCopied: "已复制结果到剪贴板",
   toastCopyFailed: "复制失败，请在右侧结果区手动选中复制。",
+  toastDownloaded: "已下载 {{filename}}",
+  toastDownloadFailed: "下载失败，可改为一键复制结果文本。",
   toastSampleLoaded: "已加载示例 JSON，请点击「校验」、「格式化」或「压缩」。",
   toastCleared: "已清空输入、结果与诊断信息，并将缩进重置为 2 空格。",
 

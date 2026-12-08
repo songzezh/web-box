@@ -20,6 +20,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type SyntheticEvent,
 } from "react";
 import {
@@ -31,11 +32,13 @@ import {
   ChevronUp,
   Copy,
   Crosshair,
+  Download,
   Eraser,
   FileJson,
   Info,
   Minimize2,
   Sparkles,
+  WrapText,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { PageHelpButton } from "../../components/PageHelpButton";
@@ -122,19 +125,32 @@ export default function JsonFormatterPage() {
     INITIAL_WARNING_RENDER_COUNT,
   );
   const [warningsExpanded, setWarningsExpanded] = useState(false);
+  // Pure in-memory view preference (never persisted to storage)
+  const [outputWrap, setOutputWrap] = useState(false);
 
   const [controller] = useState(() => new JsonTaskController());
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const indent2Ref = useRef<HTMLButtonElement | null>(null);
+  const indent4Ref = useRef<HTMLButtonElement | null>(null);
   const warningsRef = useRef<HTMLElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingRevokesRef = useRef<
+    Map<ReturnType<typeof setTimeout>, string>
+  >(new Map());
   const warningsBodyId = useId();
 
   useEffect(() => {
+    const revokes = pendingRevokesRef.current;
     return () => {
       controller.dispose();
       if (copyTimerRef.current) {
         clearTimeout(copyTimerRef.current);
       }
+      for (const [timerId, url] of revokes.entries()) {
+        clearTimeout(timerId);
+        URL.revokeObjectURL(url);
+      }
+      revokes.clear();
     };
   }, [controller]);
 
@@ -217,6 +233,25 @@ export default function JsonFormatterPage() {
     [indent, invalidateCurrentState],
   );
 
+  const handleIndentKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+      if (
+        event.key !== "ArrowLeft" &&
+        event.key !== "ArrowRight" &&
+        event.key !== "ArrowUp" &&
+        event.key !== "ArrowDown"
+      ) {
+        return;
+      }
+      event.preventDefault();
+      const nextIndent: JsonIndent = indent === 2 ? 4 : 2;
+      handleIndentChange(nextIndent);
+      const nextRef = nextIndent === 2 ? indent2Ref : indent4Ref;
+      nextRef.current?.focus();
+    },
+    [indent, handleIndentChange],
+  );
+
   const handleRunOperation = useCallback(
     (operation: JsonOperation) => {
       setCopied(false);
@@ -272,6 +307,36 @@ export default function JsonFormatterPage() {
     }
   }, []);
 
+  const handleInputKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+      // Ignore keyboard shortcuts during IME composition.
+      if (event.nativeEvent.isComposing || event.keyCode === 229) {
+        return;
+      }
+      const isFormatShortcut =
+        event.shiftKey &&
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        (event.key === "F" || event.key === "f" || event.code === "KeyF");
+      if (isFormatShortcut) {
+        event.preventDefault();
+        handleRunOperation("format");
+        return;
+      }
+      const isValidateShortcut =
+        (event.ctrlKey || event.metaKey) &&
+        !event.altKey &&
+        !event.shiftKey &&
+        event.key === "Enter";
+      if (isValidateShortcut) {
+        event.preventDefault();
+        handleRunOperation("validate");
+      }
+    },
+    [handleRunOperation],
+  );
+
   const handleLoadSample = useCallback(() => {
     setInput(JSON_TOOL_SAMPLE);
     updateCursorOffset(0);
@@ -279,13 +344,17 @@ export default function JsonFormatterPage() {
     toast.info(t("toastSampleLoaded"));
   }, [invalidateCurrentState, t, updateCursorOffset]);
 
+  const isPristine =
+    input === "" && result === null && !isProcessing && indent === 2;
+
   const handleClear = useCallback(() => {
+    if (isPristine) return;
     setInput("");
     updateCursorOffset(0);
     setIndent(2);
     invalidateCurrentState();
     toast.info(t("toastCleared"));
-  }, [invalidateCurrentState, t, updateCursorOffset]);
+  }, [invalidateCurrentState, isPristine, t, updateCursorOffset]);
 
   const outputText =
     result && result.ok && typeof result.output === "string"
@@ -309,6 +378,42 @@ export default function JsonFormatterPage() {
       toast.error(t("toastCopyFailed"));
     }
   }, [hasCopyableOutput, outputText, t]);
+
+  const handleDownloadResult = useCallback(() => {
+    if (!hasCopyableOutput || !result || !result.ok) return;
+    const filename =
+      result.operation === "minify" ? "minified.json" : "formatted.json";
+    try {
+      if (
+        typeof URL === "undefined" ||
+        typeof URL.createObjectURL !== "function"
+      ) {
+        throw new Error("Blob URL unavailable");
+      }
+      const blob = new Blob([outputText], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.style.display = "none";
+      try {
+        document.body.appendChild(anchor);
+        anchor.click();
+      } finally {
+        anchor.remove();
+        const timerId = setTimeout(() => {
+          URL.revokeObjectURL(url);
+          pendingRevokesRef.current.delete(timerId);
+        }, 0);
+        pendingRevokesRef.current.set(timerId, url);
+      }
+      toast.success(t("toastDownloaded", { filename }));
+    } catch {
+      toast.error(t("toastDownloadFailed"));
+    }
+  }, [hasCopyableOutput, outputText, result, t]);
 
   const deferredInput = useDeferredValue(input);
   const deferredCursorOffset = useDeferredValue(cursorOffset);
@@ -415,21 +520,27 @@ export default function JsonFormatterPage() {
                 aria-labelledby="jf-indent-label"
               >
                 <button
+                  ref={indent2Ref}
                   type="button"
                   role="radio"
                   aria-checked={indent === 2}
+                  tabIndex={indent === 2 ? 0 : -1}
                   className={`jf-segmented-btn${indent === 2 ? " is-active" : ""}`}
                   onClick={() => handleIndentChange(2)}
+                  onKeyDown={handleIndentKeyDown}
                   data-testid="jf-indent-2"
                 >
                   {t("indent2")}
                 </button>
                 <button
+                  ref={indent4Ref}
                   type="button"
                   role="radio"
                   aria-checked={indent === 4}
+                  tabIndex={indent === 4 ? 0 : -1}
                   className={`jf-segmented-btn${indent === 4 ? " is-active" : ""}`}
                   onClick={() => handleIndentChange(4)}
+                  onKeyDown={handleIndentKeyDown}
                   data-testid="jf-indent-4"
                 >
                   {t("indent4")}
@@ -452,6 +563,7 @@ export default function JsonFormatterPage() {
               type="button"
               className="jf-btn jf-btn--ghost"
               onClick={handleClear}
+              disabled={isPristine}
               data-testid="jf-btn-clear"
             >
               <Eraser size={15} aria-hidden="true" />
@@ -461,6 +573,17 @@ export default function JsonFormatterPage() {
               <p className="page-help-desc">{t("helpFeature1")}</p>
               <p className="page-help-desc">{t("helpFeature2")}</p>
               <p className="page-help-desc">{t("helpFeature3")}</p>
+              <div className="jf-help-shortcuts">
+                <span className="jf-help-shortcuts-title">
+                  {t("helpShortcutsTitle")}
+                </span>
+                <span className="jf-help-shortcut-item">
+                  {t("helpShortcutFormat")}
+                </span>
+                <span className="jf-help-shortcut-item">
+                  {t("helpShortcutValidate")}
+                </span>
+              </div>
             </PageHelpButton>
           </div>
         </div>
@@ -614,6 +737,7 @@ export default function JsonFormatterPage() {
                 )
               }
               onClick={syncCursorFromEvent}
+              onKeyDown={handleInputKeyDown}
               onKeyUp={syncCursorFromEvent}
               onSelect={syncCursorFromEvent}
               placeholder={t("inputPlaceholder")}
@@ -649,6 +773,27 @@ export default function JsonFormatterPage() {
                 )}
                 <button
                   type="button"
+                  className={`jf-btn jf-btn--sm jf-btn--toggle${outputWrap ? " is-active" : ""}`}
+                  aria-pressed={outputWrap}
+                  title={t("actionWordWrapTooltip")}
+                  onClick={() => setOutputWrap((prev) => !prev)}
+                  data-testid="jf-btn-wrap"
+                >
+                  <WrapText size={14} aria-hidden="true" />
+                  {t("actionWordWrap")}
+                </button>
+                <button
+                  type="button"
+                  className="jf-btn jf-btn--sm"
+                  onClick={handleDownloadResult}
+                  disabled={!hasCopyableOutput}
+                  data-testid="jf-btn-download"
+                >
+                  <Download size={14} aria-hidden="true" />
+                  {t("actionDownloadJson")}
+                </button>
+                <button
+                  type="button"
                   className="jf-btn jf-btn--sm"
                   onClick={() => void handleCopyResult()}
                   disabled={!hasCopyableOutput}
@@ -665,7 +810,7 @@ export default function JsonFormatterPage() {
             </div>
             <textarea
               id="jf-output-viewer"
-              className="jf-editor jf-editor--readonly"
+              className={`jf-editor jf-editor--readonly${outputWrap ? " jf-editor--wrap" : ""}`}
               value={outputText}
               readOnly
               placeholder={
