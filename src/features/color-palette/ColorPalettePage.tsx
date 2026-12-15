@@ -42,7 +42,11 @@ import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
 import { useColorPaletteTranslation } from "./i18n.ts";
-import { resolveLocalizedText } from "./paletteRepository.ts";
+import {
+  loadClassicPaletteCatalog,
+  resolveLocalizedText,
+} from "./paletteRepository.ts";
+import { loadSingleColorCatalog } from "./singleColorRepository.ts";
 import type {
   ClassicPalette,
   ColorFormat,
@@ -139,6 +143,24 @@ export default function ColorPalettePage() {
     })),
   );
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
+
+  // Prewarm in-memory JSON catalogs on mount so switching to Classics, Singles, or Data
+  // Builder renders synchronously from cache without loading-skeleton layout collapse.
+  useEffect(() => {
+    void loadClassicPaletteCatalog().catch(() => {});
+    void loadSingleColorCatalog().catch(() => {});
+  }, []);
+
+  const handleSelectTab = useCallback(
+    (nextTab: PaletteWorkspaceTab) => {
+      if (nextTab === activeTab) return;
+      setActiveTab(nextTab);
+      if (typeof window !== "undefined" && window.scrollY > 0) {
+        window.scrollTo(0, 0);
+      }
+    },
+    [activeTab],
+  );
 
   const displayedBaseInput =
     baseInput.sourceHex === baseColor ? baseInput.value : baseColor;
@@ -351,7 +373,7 @@ export default function ColorPalettePage() {
               role="tab"
               aria-selected={activeTab === "generator"}
               className={`cp-view-tab${activeTab === "generator" ? " is-active" : ""}`}
-              onClick={() => setActiveTab("generator")}
+              onClick={() => handleSelectTab("generator")}
             >
               <Palette size={15} aria-hidden="true" />
               <span>{label("tabGenerator")}</span>
@@ -361,7 +383,7 @@ export default function ColorPalettePage() {
               role="tab"
               aria-selected={activeTab === "classics"}
               className={`cp-view-tab${activeTab === "classics" ? " is-active" : ""}`}
-              onClick={() => setActiveTab("classics")}
+              onClick={() => handleSelectTab("classics")}
             >
               <Sparkles size={15} aria-hidden="true" />
               <span>{label("tabClassics")}</span>
@@ -371,7 +393,7 @@ export default function ColorPalettePage() {
               role="tab"
               aria-selected={activeTab === "singles"}
               className={`cp-view-tab${activeTab === "singles" ? " is-active" : ""}`}
-              onClick={() => setActiveTab("singles")}
+              onClick={() => handleSelectTab("singles")}
             >
               <Droplets size={15} aria-hidden="true" />
               <span>{label("tabSingles")}</span>
@@ -381,7 +403,7 @@ export default function ColorPalettePage() {
               role="tab"
               aria-selected={activeTab === "builder"}
               className={`cp-view-tab${activeTab === "builder" ? " is-active" : ""}`}
-              onClick={() => setActiveTab("builder")}
+              onClick={() => handleSelectTab("builder")}
             >
               <FilePlus2 size={15} aria-hidden="true" />
               <span>{label("tabBuilder")}</span>
@@ -405,7 +427,8 @@ export default function ColorPalettePage() {
           </div>
         </div>
 
-        {activeTab === "generator" ? (
+        <div className="cp-tab-panel" role="tabpanel">
+          {activeTab === "generator" ? (
           <>
             <section className="cp-toolbar" aria-label={label("swatchSection")}>
               <form
@@ -582,7 +605,8 @@ export default function ColorPalettePage() {
               setDetailTarget({ palette, categoryLabel })
             }
           />
-        )}
+          )}
+        </div>
       </div>
 
       {detailTarget && (

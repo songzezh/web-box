@@ -127,7 +127,7 @@ export default function SingleColorsPanel({
           )}
         </div>
 
-        <div className="cp-category-bar">
+        <div className="cp-classics-filter-row">
           <div
             className="cp-category-pills"
             role="group"
