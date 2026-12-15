@@ -2730,3 +2730,288 @@ dialog.modal-window.cp-detail-dialog {
     height: 40px;
   }
 }
+
+/* Pantone-inspired physical swatch card modal (white paper stock in both light & dark themes) */
+dialog.cp-pantone-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: 348px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border-radius: 8px;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.cp-pantone-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.cp-pantone-dialog::backdrop {
+  background: rgb(20 19 17 / 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+:root[data-theme="dark"] dialog.cp-pantone-dialog::backdrop {
+  background: rgb(10 9 8 / 0.72);
+}
+
+.cp-pantone-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 32px);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #141413;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.28),
+    0 6px 18px rgb(0 0 0 / 0.14);
+}
+
+:root[data-theme="dark"] .cp-pantone-card {
+  box-shadow:
+    0 28px 68px rgb(0 0 0 / 0.56),
+    0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.cp-pantone-swatch {
+  position: relative;
+  width: 100%;
+  height: 248px;
+  flex-shrink: 0;
+}
+
+.cp-pantone-swatch.is-ultra-light {
+  box-shadow: inset 0 0 0 1px rgb(20 20 19 / 0.14);
+  border-bottom: 1px solid rgb(20 20 19 / 0.1);
+}
+
+.cp-pantone-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cp-pantone-close.is-on-dark {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.cp-pantone-close.is-on-dark:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.cp-pantone-close.is-on-light {
+  background: rgb(20 20 19 / 0.08);
+}
+
+.cp-pantone-close.is-on-light:hover {
+  background: rgb(20 20 19 / 0.16);
+}
+
+.cp-pantone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 18px;
+  background: #ffffff;
+  color: #141413;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.cp-pantone-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cp-pantone-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #141413;
+}
+
+.cp-pantone-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.cp-pantone-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #57534d;
+  letter-spacing: 0.01em;
+}
+
+.cp-pantone-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: #f2f1ef;
+  color: #57534d;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cp-pantone-values {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid #eceae6;
+}
+
+.cp-pantone-value-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #141413;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.cp-pantone-value-row:hover {
+  background: #f4f3f1;
+}
+
+.cp-pantone-value-row.is-copied {
+  background: #edf7f0;
+  color: #1f6b3f;
+}
+
+.cp-pantone-value-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #79716b;
+}
+
+.cp-pantone-value-row.is-copied .cp-pantone-value-tag {
+  color: #1f6b3f;
+}
+
+.cp-pantone-value-text {
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-pantone-value-icon {
+  display: grid;
+  place-items: center;
+  color: #79716b;
+}
+
+.cp-pantone-value-row:hover .cp-pantone-value-icon {
+  color: #141413;
+}
+
+.cp-pantone-value-row.is-copied .cp-pantone-value-icon {
+  color: #1f6b3f;
+}
+
+.cp-pantone-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #79716b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cp-pantone-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #eceae6;
+}
+
+.cp-pantone-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.cp-pantone-btn-secondary {
+  background: #f2f1ef;
+  color: #141413;
+}
+
+.cp-pantone-btn-secondary:hover {
+  background: #e6e4e0;
+}
+
+.cp-pantone-btn-primary {
+  background: #141413;
+  color: #ffffff;
+}
+
+.cp-pantone-btn-primary:hover {
+  opacity: 0.88;
+}
+
+@media (max-width: 671px) {
+  dialog.cp-pantone-dialog {
+    width: 88vw;
+    max-width: 340px;
+  }
+
+  .cp-pantone-swatch {
+    height: 210px;
+  }
+
+  .cp-pantone-body {
+    padding: 14px 16px 16px;
+    gap: 10px;
+  }
+
+  .cp-pantone-title {
+    font-size: 19px;
+  }
+}

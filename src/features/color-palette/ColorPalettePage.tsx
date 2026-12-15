@@ -592,7 +592,7 @@ export default function ColorPalettePage() {
           />
         ) : activeTab === "singles" ? (
           <SingleColorsPanel
-            onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+            onCopyColor={handleCopyColor}
             onUseAsBaseColor={handleUseSingleAsBase}
           />
         ) : (

@@ -7,16 +7,13 @@
  * 典型单色库面板：基于独立 JSON 数据按分组渲染波浪式放大色条（Dock 动效），支持关键词搜索、分组筛选、亮/暗自适应悬浮气泡、点击复制自动复位及一键设为画板主色（纯内存无持久化）。
  */
 import {
-  useEffect,
   useMemo,
-  useRef,
   useState,
   type CSSProperties,
 } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
-  Check,
   Copy,
   RefreshCw,
   Search,
@@ -30,10 +27,11 @@ import {
   groupSingleColors,
 } from "../singleColorCatalog.ts";
 import { useSingleColors } from "../singleColorRepository.ts";
-import type { SingleColorItem } from "../types.ts";
+import type { ColorFormat, SingleColorItem } from "../types.ts";
+import SingleColorPantoneModal from "./SingleColorPantoneModal.tsx";
 
 interface SingleColorsPanelProps {
-  onCopyHex: (hex: string) => void;
+  onCopyColor: (value: string, format?: ColorFormat) => void;
   onUseAsBaseColor: (hex: string, displayName: string) => void;
 }
 
@@ -45,7 +43,7 @@ function getEdgeHint(hex: string): "light" | "dark" | undefined {
 }
 
 export default function SingleColorsPanel({
-  onCopyHex,
+  onCopyColor,
   onUseAsBaseColor,
 }: SingleColorsPanelProps) {
   const { isZh, label } = useColorPaletteTranslation();
@@ -53,16 +51,10 @@ export default function SingleColorsPanel({
   const [groupId, setGroupId] = useState<string>("all");
   const [query, setQuery] = useState<string>("");
   const [activeKey, setActiveKey] = useState<string | null>(null);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const copyTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
+  const [selectedColor, setSelectedColor] = useState<{
+    item: SingleColorItem;
+    groupLabel: string;
+  } | null>(null);
 
   const filteredColors = useMemo(
     () => filterSingleColors(colors, groupId, query),
@@ -88,18 +80,10 @@ export default function SingleColorsPanel({
   const formatDisplayName = (item: SingleColorItem) =>
     isZh ? item.name : (item.enName ?? item.name);
 
-  const handleSwatchCopy = (item: SingleColorItem) => {
+  const handleOpenPantoneCard = (item: SingleColorItem, groupLabel: string) => {
     const key = `${item.group}:${item.hex}`;
     setActiveKey(key);
-    onCopyHex(item.hex);
-    setCopiedKey(key);
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopiedKey((current) => (current === key ? null : current));
-      copyTimerRef.current = null;
-    }, 1500);
+    setSelectedColor({ item, groupLabel });
   };
 
   return (
@@ -189,7 +173,7 @@ export default function SingleColorsPanel({
             <button
               type="button"
               className="cp-btn cp-btn-secondary cp-btn-sm"
-              onClick={() => handleSwatchCopy(inspectedColor)}
+              onClick={() => onCopyColor(inspectedColor.hex, "hex")}
             >
               <Copy size={13} aria-hidden="true" />
               <span>{label("copyHex")}</span>
@@ -286,7 +270,6 @@ export default function SingleColorsPanel({
                       {items.map((item) => {
                         const key = `${item.group}:${item.hex}`;
                         const displayName = formatDisplayName(item);
-                        const isCopied = copiedKey === key;
                         const edgeHint = getEdgeHint(item.hex);
 
                         return (
@@ -294,7 +277,7 @@ export default function SingleColorsPanel({
                             key={key}
                             type="button"
                             role="listitem"
-                            className={`cp-dock-color${isCopied ? " is-copied" : ""}`}
+                            className="cp-dock-color"
                             style={
                               {
                                 "--swatch-color": item.hex,
@@ -302,10 +285,12 @@ export default function SingleColorsPanel({
                             }
                             data-color={item.hex}
                             data-edge={edgeHint}
-                            aria-label={`${displayName} ${item.hex} — ${label("copyHex")}`}
+                            aria-label={`${displayName} ${item.hex} — ${label("pantoneViewCard")}`}
                             onMouseEnter={() => setActiveKey(key)}
                             onFocus={() => setActiveKey(key)}
-                            onClick={() => handleSwatchCopy(item)}
+                            onClick={() =>
+                              handleOpenPantoneCard(item, groupName)
+                            }
                             onContextMenu={(e) => {
                               e.preventDefault();
                               setActiveKey(key);
@@ -316,21 +301,12 @@ export default function SingleColorsPanel({
                               className="cp-dock-tooltip"
                               aria-hidden="true"
                             >
-                              {isCopied ? (
-                                <>
-                                  <Check size={11} />
-                                  <span>{label("singlesCopiedBadge")}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span className="cp-dock-tooltip-name">
-                                    {displayName}
-                                  </span>
-                                  <span className="cp-dock-tooltip-hex cp-mono">
-                                    {item.hex}
-                                  </span>
-                                </>
-                              )}
+                              <span className="cp-dock-tooltip-name">
+                                {displayName}
+                              </span>
+                              <span className="cp-dock-tooltip-hex cp-mono">
+                                {item.hex}
+                              </span>
                             </span>
                           </button>
                         );
@@ -343,6 +319,16 @@ export default function SingleColorsPanel({
           </div>
           <p className="cp-singles-hint">{label("singlesTipHint")}</p>
         </>
+      )}
+
+      {selectedColor && (
+        <SingleColorPantoneModal
+          color={selectedColor.item}
+          groupLabel={selectedColor.groupLabel}
+          onClose={() => setSelectedColor(null)}
+          onCopyColor={onCopyColor}
+          onUseAsBaseColor={onUseAsBaseColor}
+        />
       )}
     </section>
   );

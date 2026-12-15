@@ -38,17 +38,20 @@ import {
   applyHarmonyWithLocks,
   buildGradientCss,
   evaluateWcag,
+  formatCmyk,
   formatHsl,
   formatRgb,
   generateColorPairings,
   generateHarmonyColors,
   getContrastRatio,
+  hexToCmyk,
   hexToHsl,
   hexToRgb,
   hslToHex,
   interpolateHexColors,
   parseColorInput,
   resizeSwatches,
+  rgbToCmyk,
   rgbToHex,
 } from "../src/features/color-palette/colorMath.ts";
 import {
@@ -86,6 +89,14 @@ test("color math converts and parses HEX, RGB, and HSL values accurately", () =>
   assert.equal(parseColorInput("not-a-color"), null);
   assert.equal(parseColorInput("rgb(300, 0, 0)"), null);
   assert.equal(hslToHex({ h: 120, s: 100, l: 50 }), "#00FF00");
+
+  // CMYK conversion & formatting (standard primaries + black/white + brand blue)
+  assert.deepEqual(rgbToCmyk({ r: 0, g: 0, b: 0 }), { c: 0, m: 0, y: 0, k: 100 });
+  assert.deepEqual(hexToCmyk("#FFFFFF"), { c: 0, m: 0, y: 0, k: 0 });
+  assert.equal(formatCmyk("#000000"), "cmyk(0%, 0%, 0%, 100%)");
+  assert.equal(formatCmyk("#FF0000"), "cmyk(0%, 100%, 100%, 0%)");
+  assert.equal(formatCmyk("#00FFFF"), "cmyk(100%, 0%, 0%, 0%)");
+  assert.equal(formatCmyk("#3B82F6"), "cmyk(76%, 47%, 0%, 4%)");
 });
 
 test("harmony generator produces valid hex palettes across all 5 rules and counts 3..6", () => {
@@ -1177,19 +1188,40 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     });
     assert.equal(host.querySelectorAll(".cp-dock-color").length, 1);
 
-    // Click Klein Blue wave swatch -> copies HEX and activates temporary copied tooltip state
+    // Click Klein Blue wave swatch -> opens Pantone-style single color detail modal
     const kleinBtn = host.querySelector('.cp-dock-color[data-color="#002FA7"]');
     assert.ok(kleinBtn);
     await act(async () => kleinBtn.click());
-    assert.equal(copied.at(-1), "#002FA7");
-    assert.ok(kleinBtn.classList.contains("is-copied"));
-
-    // Click "Set as Base Color" in inspector strip -> returns to generator tab with #002FA7 base
-    const useAsBaseBtn = [...host.querySelectorAll(".cp-singles-inspector-actions button")].find(
-      (btn) => btn.textContent.includes("Set as Base Color"),
+    const pantoneDialog = host.querySelector("dialog.cp-pantone-dialog");
+    assert.ok(pantoneDialog);
+    assert.equal(
+      pantoneDialog.querySelector("#cp-pantone-title")?.textContent,
+      "International Klein Blue",
     );
-    assert.ok(useAsBaseBtn);
-    await act(async () => useAsBaseBtn.click());
+    assert.equal(pantoneDialog.querySelectorAll(".cp-pantone-value-row").length, 4);
+
+    // Copy HEX, RGB, HSL, and CMYK directly from Pantone modal rows
+    for (const [format, expected] of [
+      ["hex", "#002FA7"],
+      ["rgb", "rgb(0, 47, 167)"],
+      ["hsl", "hsl(223, 100%, 33%)"],
+      ["cmyk", "cmyk(100%, 72%, 0%, 35%)"],
+    ]) {
+      const rowBtn = pantoneDialog.querySelector(
+        `.cp-pantone-value-row[data-format="${format}"]`,
+      );
+      assert.ok(rowBtn, `missing ${format} row`);
+      await act(async () => rowBtn.click());
+      assert.equal(copied.at(-1), expected);
+    }
+
+    // Click "Set as Base Color" inside Pantone modal -> closes modal & returns to generator with #002FA7 base
+    const pantoneUseAsBaseBtn = pantoneDialog.querySelector(
+      ".cp-pantone-btn-primary",
+    );
+    assert.ok(pantoneUseAsBaseBtn);
+    await act(async () => pantoneUseAsBaseBtn.click());
+    assert.equal(host.querySelector("dialog.cp-pantone-dialog"), null);
     assert.equal(host.querySelector("#cp-base-color-text")?.value, "#002FA7");
     assert.equal(localStorage.length, 0);
   } finally {

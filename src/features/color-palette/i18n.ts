@@ -42,6 +42,7 @@ export const en = {
   copyHex: "Copy HEX",
   copyRgb: "Copy RGB",
   copyHsl: "Copy HSL",
+  copyCmyk: "Copy CMYK",
   copiedValue: "Copied {{value}}",
   copyFailed: "Clipboard copy failed. You can select and copy manually.",
   previewSection: "Live UI Preview & WCAG Accessibility",
@@ -255,7 +256,9 @@ export const en = {
   singlesUseAsBase: "Set as Base Color",
   singlesAppliedBase: "Set {{name}} ({{hex}}) as editor base color",
   singlesTipHint:
-    "Click swatch to copy HEX · Right-click or button to set as base color",
+    "Click swatch to open Pantone color card · Right-click or button to set as base color",
+  pantoneClose: "Close color card",
+  pantoneViewCard: "Open color card",
 };
 
 export const zh: typeof en = {
@@ -294,6 +297,7 @@ export const zh: typeof en = {
   copyHex: "复制 HEX",
   copyRgb: "复制 RGB",
   copyHsl: "复制 HSL",
+  copyCmyk: "复制 CMYK",
   copiedValue: "已复制 {{value}}",
   copyFailed: "剪贴板复制失败，请手动选中复制。",
   previewSection: "实时 UI 预览与 WCAG 无障碍检查",
@@ -500,7 +504,9 @@ export const zh: typeof en = {
   singlesCopiedBadge: "已复制",
   singlesUseAsBase: "设为画板主色",
   singlesAppliedBase: "已将「{{name}}」({{hex}}) 设为主画板主色",
-  singlesTipHint: "点击色块复制 HEX · 右键或右侧按钮可设为主画板主色",
+  singlesTipHint: "点击色块打开潘通详情色卡 · 右键或右侧按钮可设为主画板主色",
+  pantoneClose: "关闭色卡详情",
+  pantoneViewCard: "查看色卡详情",
 };
 
 i18n.addResourceBundle("en", "colorPalette", en);

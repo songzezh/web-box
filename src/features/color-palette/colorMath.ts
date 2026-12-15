@@ -5,6 +5,7 @@
  * 纯函数色彩计算工具：支持 HEX/RGB/HSL 互转与解析、五种色彩理论配色算法、锁定色块保持及 WCAG 2.1 对比度计算。
  */
 import type {
+  CmykColor,
   ColorPairing,
   ContrastResult,
   GradientDirection,
@@ -167,6 +168,32 @@ export function formatRgb(hex: string): string {
 export function formatHsl(hex: string): string {
   const { h, s, l } = hexToHsl(hex);
   return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
+export function rgbToCmyk({ r, g, b }: RgbColor): CmykColor {
+  const rn = clamp(r, 0, 255) / 255;
+  const gn = clamp(g, 0, 255) / 255;
+  const bn = clamp(b, 0, 255) / 255;
+  const k = 1 - Math.max(rn, gn, bn);
+  if (k >= 1) {
+    return { c: 0, m: 0, y: 0, k: 100 };
+  }
+  const denom = 1 - k;
+  return {
+    c: Math.round(clamp(((1 - rn - k) / denom) * 100, 0, 100)),
+    m: Math.round(clamp(((1 - gn - k) / denom) * 100, 0, 100)),
+    y: Math.round(clamp(((1 - bn - k) / denom) * 100, 0, 100)),
+    k: Math.round(clamp(k * 100, 0, 100)),
+  };
+}
+
+export function hexToCmyk(hex: string): CmykColor {
+  return rgbToCmyk(hexToRgb(hex));
+}
+
+export function formatCmyk(hex: string): string {
+  const { c, m, y, k } = hexToCmyk(hex);
+  return `cmyk(${c}%, ${m}%, ${y}%, ${k}%)`;
 }
 
 /**

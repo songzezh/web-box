@@ -19,6 +19,17 @@ export interface HslColor {
   l: number;
 }
 
+export interface CmykColor {
+  /** Cyan percentage [0, 100]. */
+  c: number;
+  /** Magenta percentage [0, 100]. */
+  m: number;
+  /** Yellow percentage [0, 100]. */
+  y: number;
+  /** Key (black) percentage [0, 100]. */
+  k: number;
+}
+
 export type HarmonyRule =
   | "monochromatic"
   | "analogous"
@@ -26,7 +37,7 @@ export type HarmonyRule =
   | "split-complementary"
   | "triadic";
 
-export type ColorFormat = "hex" | "rgb" | "hsl";
+export type ColorFormat = "hex" | "rgb" | "hsl" | "cmyk";
 
 export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
@@ -111,6 +122,14 @@ export interface SingleColorItem {
   name: string;
   enName?: string;
   group: string;
+  note?: string;
+}
+
+export interface SingleColorCardData {
+  hex: string;
+  name?: string;
+  enName?: string;
+  group?: string;
   note?: string;
 }
 
