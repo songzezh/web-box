@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import {
+  ArrowLeftRight,
   Droplets,
   FilePlus2,
   Minus,
@@ -35,6 +36,7 @@ import {
 } from "./colorMath.ts";
 import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.tsx";
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
+import ColorConverterPanel from "./components/ColorConverterPanel.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
 import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
@@ -121,6 +123,8 @@ export default function ColorPalettePage() {
   } | null>(null);
 
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
+  const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
+  const [converterAlpha, setConverterAlpha] = useState<number>(1);
   const [baseInput, setBaseInput] = useState<{
     sourceHex: string;
     value: string;
@@ -354,6 +358,25 @@ export default function ColorPalettePage() {
     toast.success(label("singlesAppliedBase", { name: displayName, hex }));
   };
 
+  const handleConverterColorChange = useCallback(
+    (nextHex: string, nextAlpha?: number) => {
+      setConverterHex(nextHex);
+      if (typeof nextAlpha === "number" && Number.isFinite(nextAlpha)) {
+        setConverterAlpha(Math.min(1, Math.max(0, nextAlpha)));
+      }
+    },
+    [],
+  );
+
+  const handleApplyConverterToEditor = useCallback(
+    (hex: string) => {
+      applyBaseColor(hex);
+      setActiveTab("generator");
+      toast.success(label("converterAppliedBase", { hex }));
+    },
+    [applyBaseColor, label],
+  );
+
   return (
     <ToolPageLayout
       title={copy.tool("color-palette", "name")}
@@ -377,6 +400,16 @@ export default function ColorPalettePage() {
             >
               <Palette size={15} aria-hidden="true" />
               <span>{label("tabGenerator")}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "converter"}
+              className={`cp-view-tab${activeTab === "converter" ? " is-active" : ""}`}
+              onClick={() => handleSelectTab("converter")}
+            >
+              <ArrowLeftRight size={15} aria-hidden="true" />
+              <span>{label("tabConverter")}</span>
             </button>
             <button
               type="button"
@@ -583,6 +616,14 @@ export default function ColorPalettePage() {
               onDownloadCode={handleDownloadExport}
             />
           </>
+        ) : activeTab === "converter" ? (
+          <ColorConverterPanel
+            hex={converterHex}
+            alpha={converterAlpha}
+            onChangeColor={handleConverterColorChange}
+            onCopyColor={handleCopyColor}
+            onApplyToEditor={handleApplyConverterToEditor}
+          />
         ) : activeTab === "classics" ? (
           <ClassicPalettesPanel
             onCopyHex={(hex) => handleCopyColor(hex, "hex")}

@@ -19,6 +19,15 @@ export interface HslColor {
   l: number;
 }
 
+export interface HsvColor {
+  /** Hue in degrees [0, 360). */
+  h: number;
+  /** Saturation percentage [0, 100]. */
+  s: number;
+  /** Value / Brightness percentage [0, 100]. */
+  v: number;
+}
+
 export interface CmykColor {
   /** Cyan percentage [0, 100]. */
   c: number;
@@ -30,6 +39,38 @@ export interface CmykColor {
   k: number;
 }
 
+export interface OklchColor {
+  /** Perceived lightness [0, 1]. */
+  l: number;
+  /** Chroma [0, ~0.4]. */
+  c: number;
+  /** Hue angle in degrees [0, 360). */
+  h: number;
+}
+
+export type ConverterColorFormat =
+  | "hex"
+  | "rgb"
+  | "hsl"
+  | "hsv"
+  | "cmyk"
+  | "oklch";
+
+export interface ParsedColorResult {
+  /** Canonical uppercase #RRGGBB color. */
+  hex: string;
+  /** Opacity in [0, 1]. */
+  alpha: number;
+  /** Detected source format. */
+  format: ConverterColorFormat | "named";
+}
+
+export interface TintShadeStep {
+  hex: string;
+  step: number;
+  isCurrent: boolean;
+}
+
 export type HarmonyRule =
   | "monochromatic"
   | "analogous"
@@ -37,7 +78,7 @@ export type HarmonyRule =
   | "split-complementary"
   | "triadic";
 
-export type ColorFormat = "hex" | "rgb" | "hsl" | "cmyk";
+export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "cmyk" | "oklch";
 
 export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
@@ -45,6 +86,7 @@ export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
 export type PaletteWorkspaceTab =
   | "generator"
+  | "converter"
   | "classics"
   | "singles"
   | "builder";

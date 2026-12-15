@@ -90,7 +90,7 @@
   "design-md.name": "Design.md Generator",
   "design-md.description": "Record, manage, and generate standardized Design.md design system specifications.",
   "color-palette.name": "Color Palette",
-  "color-palette.description": "Quickly generate, preview, and export design color palettes.",
+  "color-palette.description": "Generate, preview, and export color palettes with built-in bidirectional Color Converter (HEX, RGB, HSL, HSV, CMYK, OKLCH).",
   "api-client.name": "API Client",
   "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export."
 }

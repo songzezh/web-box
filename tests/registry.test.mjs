@@ -42,6 +42,7 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("color-palette")?.path, "/design/color-palette");
   assert.equal(getToolById("color-palette")?.categoryId, "design");
   assert.equal(getToolById("color-palette")?.status, "available");
+  assert.equal(getToolById("color-converter")?.id, "color-palette");
   assert.equal(getToolById("api-client")?.path, "/dev/api-client");
   assert.equal(getToolById("api-client")?.categoryId, "dev-test");
   assert.equal(getToolById("api-client")?.status, "available");

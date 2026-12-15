@@ -37,22 +37,38 @@ import {
   HARMONY_RULES,
   applyHarmonyWithLocks,
   buildGradientCss,
+  cmykToHex,
+  cmykToRgb,
   evaluateWcag,
   formatCmyk,
+  formatHex,
   formatHsl,
+  formatHsv,
+  formatOklch,
   formatRgb,
   generateColorPairings,
   generateHarmonyColors,
+  generateTintsAndShades,
   getContrastRatio,
   hexToCmyk,
   hexToHsl,
+  hexToHsv,
+  hexToOklch,
   hexToRgb,
   hslToHex,
+  hsvToHex,
+  hsvToRgb,
   interpolateHexColors,
+  normalizeHexWithAlpha,
+  oklchToHex,
+  oklchToRgb,
   parseColorInput,
+  parseColorSmart,
   resizeSwatches,
   rgbToCmyk,
   rgbToHex,
+  rgbToHsv,
+  rgbToOklch,
 } from "../src/features/color-palette/colorMath.ts";
 import {
   EXPORT_FORMATS,
@@ -97,6 +113,63 @@ test("color math converts and parses HEX, RGB, and HSL values accurately", () =>
   assert.equal(formatCmyk("#FF0000"), "cmyk(0%, 100%, 100%, 0%)");
   assert.equal(formatCmyk("#00FFFF"), "cmyk(100%, 0%, 0%, 0%)");
   assert.equal(formatCmyk("#3B82F6"), "cmyk(76%, 47%, 0%, 4%)");
+});
+
+test("bidirectional color converter math handles HEX8, HSV, CMYK, OKLCH, smart paste, edge values, and 9-step tints/shades", () => {
+  // Edge values: black, white, pure red, neutral gray, teal (#2A9D8F)
+  for (const edgeHex of ["#000000", "#FFFFFF", "#FF0000", "#808080", "#2A9D8F"]) {
+    const rgb = hexToRgb(edgeHex);
+    const hsv = rgbToHsv(rgb);
+    const cmyk = rgbToCmyk(rgb);
+    const oklch = rgbToOklch(rgb);
+
+    assert.ok(!Number.isNaN(hsv.h) && !Number.isNaN(hsv.s) && !Number.isNaN(hsv.v));
+    assert.ok(!Number.isNaN(cmyk.c) && !Number.isNaN(cmyk.m) && !Number.isNaN(cmyk.y) && !Number.isNaN(cmyk.k));
+    assert.ok(!Number.isNaN(oklch.l) && !Number.isNaN(oklch.c) && !Number.isNaN(oklch.h));
+
+    // Round-trip within ±3 RGB tolerance due to integer rounding in HSV/CMYK/OKLCH
+    for (const backRgb of [hsvToRgb(hsv), cmykToRgb(cmyk), oklchToRgb(oklch)]) {
+      assert.ok(Math.abs(backRgb.r - rgb.r) <= 3, `${edgeHex} r mismatch`);
+      assert.ok(Math.abs(backRgb.g - rgb.g) <= 3, `${edgeHex} g mismatch`);
+      assert.ok(Math.abs(backRgb.b - rgb.b) <= 3, `${edgeHex} b mismatch`);
+    }
+  }
+
+  assert.deepEqual(hexToHsv("#FF0000"), { h: 0, s: 100, v: 100 });
+  assert.deepEqual(hexToHsv("#000000"), { h: 0, s: 0, v: 0 });
+  assert.deepEqual(hexToHsv("#FFFFFF"), { h: 0, s: 0, v: 100 });
+  assert.equal(hsvToHex({ h: 0, s: 100, v: 100 }), "#FF0000");
+  assert.equal(cmykToHex({ c: 0, m: 100, y: 100, k: 0 }), "#FF0000");
+  assert.equal(formatHsv("#2A9D8F"), "hsv(173, 73%, 62%)");
+  assert.match(formatOklch("#2A9D8F"), /^oklch\(0\.6\d+ 0\.1\d+ 18\d\)$/);
+  assert.equal(oklchToHex(hexToOklch("#FFFFFF")), "#FFFFFF");
+  assert.equal(oklchToHex(hexToOklch("#000000")), "#000000");
+
+  // 8-digit HEX & alpha formatting
+  assert.deepEqual(normalizeHexWithAlpha("#2A9D8FCC"), { hex: "#2A9D8F", alpha: 0.8 });
+  assert.equal(formatHex("#2A9D8F", 0.8), "#2A9D8FCC");
+  assert.equal(formatRgb("#2A9D8F", 0.5), "rgba(42, 157, 143, 0.5)");
+  assert.equal(formatHsl("#2A9D8F", 0.5), "hsla(173, 58%, 39%, 0.5)");
+
+  // Smart paste parsing across all formats + CSS named colors
+  assert.deepEqual(parseColorSmart("2a9d8f"), { hex: "#2A9D8F", alpha: 1, format: "hex" });
+  assert.deepEqual(parseColorSmart("#2a9d8fcc"), { hex: "#2A9D8F", alpha: 0.8, format: "hex" });
+  assert.deepEqual(parseColorSmart("rgb(42, 157, 143)"), { hex: "#2A9D8F", alpha: 1, format: "rgb" });
+  assert.deepEqual(parseColorSmart("rgba(42, 157, 143, 0.5)"), { hex: "#2A9D8F", alpha: 0.5, format: "rgb" });
+  assert.deepEqual(parseColorSmart("hsl(173, 58%, 39%)"), { hex: "#2A9D90", alpha: 1, format: "hsl" });
+  assert.deepEqual(parseColorSmart("hsv(0, 100%, 100%)"), { hex: "#FF0000", alpha: 1, format: "hsv" });
+  assert.deepEqual(parseColorSmart("cmyk(0%, 100%, 100%, 0%)"), { hex: "#FF0000", alpha: 1, format: "cmyk" });
+  assert.equal(parseColorSmart("oklch(0.628 0.258 29)")?.format, "oklch");
+  assert.deepEqual(parseColorSmart("coral"), { hex: "#FF7F50", alpha: 1, format: "named" });
+  assert.deepEqual(parseColorSmart("RebeccaPurple"), { hex: "#663399", alpha: 1, format: "named" });
+  assert.equal(parseColorSmart("invalid-color-xyz"), null);
+  assert.equal(parseColorSmart("cmyk(120%, 0%, 0%, 0%)"), null);
+
+  // 9-step tints & shades scale includes exact input color
+  const scale = generateTintsAndShades("#2A9D8F");
+  assert.equal(scale.length, 9);
+  assert.equal(scale.filter((s) => s.isCurrent).length, 1);
+  assert.ok(scale.some((s) => s.hex === "#2A9D8F" && s.isCurrent));
 });
 
 test("harmony generator produces valid hex palettes across all 5 rules and counts 3..6", () => {
@@ -1223,6 +1296,51 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => pantoneUseAsBaseBtn.click());
     assert.equal(host.querySelector("dialog.cp-pantone-dialog"), null);
     assert.equal(host.querySelector("#cp-base-color-text")?.value, "#002FA7");
+
+    // Switch to Color Converter tab -> test smart paste, invalid fault-tolerance, Pantone modal, and Apply to Editor
+    const converterTabBtn = [...host.querySelectorAll(".cp-view-tab")].find(
+      (btn) => btn.textContent.includes("Color Converter"),
+    );
+    assert.ok(converterTabBtn, "missing Color Converter tab");
+    await act(async () => converterTabBtn.click());
+    assert.ok(host.querySelector(".cp-converter"));
+    assert.equal(host.querySelectorAll(".cp-conv-row").length, 6);
+    assert.equal(host.querySelectorAll(".cp-conv-scale-step").length, 9);
+
+    // Smart paste CSS named color "coral" -> updates all 6 format inputs
+    const smartInput = host.querySelector("#cp-conv-smart-input");
+    assert.ok(smartInput);
+    await act(async () => {
+      setNativeValue(smartInput, "coral");
+    });
+    assert.equal(host.querySelector('#cp-conv-field-hex')?.value, "#FF7F50");
+    assert.equal(host.querySelector('#cp-conv-field-rgb')?.value, "rgb(255, 127, 80)");
+
+    // Invalid input in HEX field does NOT clear user input or overwrite RGB/HSL/CMYK
+    const hexField = host.querySelector("#cp-conv-field-hex");
+    await act(async () => {
+      setNativeValue(hexField, "#ZZZZ");
+    });
+    assert.equal(hexField.value, "#ZZZZ");
+    assert.equal(hexField.getAttribute("aria-invalid"), "true");
+    assert.equal(host.querySelector('#cp-conv-field-rgb')?.value, "rgb(255, 127, 80)");
+
+    // Open Pantone preview modal from converter and close it
+    const convPantoneBtn = host.querySelector(".cp-conv-actions .cp-btn-secondary");
+    assert.ok(convPantoneBtn);
+    await act(async () => convPantoneBtn.click());
+    const convPantoneDialog = host.querySelector("dialog.cp-pantone-dialog");
+    assert.ok(convPantoneDialog);
+    await act(async () =>
+      convPantoneDialog.querySelector(".cp-pantone-close").click(),
+    );
+    assert.equal(host.querySelector("dialog.cp-pantone-dialog"), null);
+
+    // Apply to Editor -> returns to generator with #FF7F50 base color
+    const convApplyBtn = host.querySelector(".cp-conv-actions .cp-btn-primary");
+    assert.ok(convApplyBtn);
+    await act(async () => convApplyBtn.click());
+    assert.equal(host.querySelector("#cp-base-color-text")?.value, "#FF7F50");
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

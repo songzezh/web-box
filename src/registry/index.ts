@@ -410,16 +410,6 @@ export const tools: ToolDefinition[] = [
     tags: ["development"],
   },
   {
-    id: "color-converter",
-    icon: "image",
-    name: "Color converter",
-    description: "Convert color values between common formats.",
-    categoryId: "design",
-    path: "/tools/color-converter",
-    status: "coming-soon",
-    tags: ["color"],
-  },
-  {
     id: "development-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
@@ -468,11 +458,24 @@ export const tools: ToolDefinition[] = [
     icon: "palette",
     name: "Color Palette",
     description:
-      "Quickly generate, preview, and export design color palettes.",
+      "Generate, preview, and export color palettes with built-in bidirectional Color Converter (HEX, RGB, HSL, HSV, CMYK, OKLCH).",
     categoryId: "design",
     path: "/design/color-palette",
     status: "available",
-    tags: ["color", "palette", "design"],
+    tags: [
+      "color",
+      "palette",
+      "design",
+      "color-converter",
+      "converter",
+      "hex",
+      "rgb",
+      "hsl",
+      "hsv",
+      "cmyk",
+      "oklch",
+      "色彩转换",
+    ],
   },
 ];
 /*
@@ -658,7 +661,9 @@ export const getToolById = (id: string) =>
       t.id ===
       (id === "prompt-skill" || id === "image-design-prompt-skill"
         ? "design-prompt-skill"
-        : id),
+        : id === "color-converter"
+          ? "color-palette"
+          : id),
   );
 /**
  * Find an internal category; absent IDs yield undefined.
