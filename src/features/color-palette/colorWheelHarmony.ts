@@ -11,11 +11,27 @@ import { clamp, hslToHex, normalizeHue } from "./colorMath.ts";
 import type { HarmonyRule, HslColor } from "./types.ts";
 
 export const WHEEL_HARMONY_RULES: readonly HarmonyRule[] = [
-  "complementary",
   "analogous",
-  "triadic",
+  "complementary",
   "split-complementary",
+  "triadic",
   "tetradic",
+  "compound",
+  "shades",
+  "monochromatic",
+] as const;
+
+export type WheelHarmonyModalRule = "custom" | HarmonyRule;
+
+export const ALL_HARMONY_MODAL_RULES: readonly WheelHarmonyModalRule[] = [
+  "custom",
+  "analogous",
+  "complementary",
+  "split-complementary",
+  "triadic",
+  "tetradic",
+  "compound",
+  "shades",
   "monochromatic",
 ] as const;
 
@@ -409,14 +425,96 @@ export function generateWheelHarmonyPalette(
         true,
         2,
       );
-      return [baseSwatch, quad1, quad2, quad3];
+      const baseTint = makeSwatch(
+        "quad-tint",
+        "wheelRoleTint",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s - 14, 6, 92),
+          l: clamp(base.l + 24, 68, 92),
+        },
+        0,
+        false,
+        false,
+      );
+      return [baseSwatch, quad1, quad2, quad3, baseTint];
+    }
+
+    case "compound": {
+      const adj = companion("compound-adj", "wheelRoleAccent", 30, -4, 6, true);
+      const flank1 = companion(
+        "compound-flank-1",
+        "wheelRoleHarmony",
+        150,
+        -4,
+        2,
+        true,
+        1,
+      );
+      const flank2 = companion(
+        "compound-flank-2",
+        "wheelRoleHarmony",
+        195,
+        -6,
+        -6,
+        true,
+        2,
+      );
+      const baseTint = makeSwatch(
+        "compound-tint",
+        "wheelRoleTint",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s - 14, 6, 92),
+          l: clamp(base.l + 24, 70, 92),
+        },
+        0,
+        false,
+        false,
+      );
+      return [baseSwatch, adj, flank1, flank2, baseTint];
+    }
+
+    case "shades": {
+      const tintL = clamp(base.l + 30, 78, 92);
+      const lightL = clamp(base.l + 15, 60, 76);
+      const darkL = clamp(base.l - 16, 26, 44);
+      const deepL = clamp(base.l - 30, 12, 26);
+
+      const shadeStep = (
+        id: string,
+        roleKey: WheelRoleKey,
+        lVal: number,
+        roleIndex?: number,
+      ) =>
+        makeSwatch(
+          id,
+          roleKey,
+          {
+            h: base.h,
+            s: base.s,
+            l: Math.round(lVal),
+          },
+          0,
+          false,
+          true,
+          roleIndex,
+        );
+
+      return [
+        shadeStep("shade-tint", "wheelRoleTint", tintL, 1),
+        shadeStep("shade-light", "wheelRoleAccent", lightL, 2),
+        baseSwatch,
+        shadeStep("shade-dark", "wheelRoleSupport", darkL, 3),
+        shadeStep("shade-deep", "wheelRoleShade", deepL, 4),
+      ];
     }
 
     case "monochromatic": {
-      const deepL = clamp(base.l - 28, 12, 30);
-      const darkL = clamp(base.l - 14, 24, 44);
-      const lightL = clamp(base.l + 16, 56, 78);
-      const tintL = clamp(base.l + 30, 74, 92);
+      const deepL = clamp(base.l - 24, 14, 34);
+      const mutedL = clamp(base.l - 10, 28, 48);
+      const softL = clamp(base.l + 16, 56, 76);
+      const paleL = clamp(base.l + 28, 76, 92);
 
       const monoStep = (
         id: string,
@@ -440,14 +538,71 @@ export function generateWheelHarmonyPalette(
         );
 
       return [
-        monoStep("mono-deep", "wheelRoleShade", deepL, 6, 1),
-        monoStep("mono-dark", "wheelRoleSupport", darkL, 2, 2),
+        monoStep("mono-deep", "wheelRoleShade", deepL, 8, 1),
+        monoStep("mono-muted", "wheelRoleSupport", mutedL, -26, 2),
         baseSwatch,
-        monoStep("mono-light", "wheelRoleAccent", lightL, -6, 3),
-        monoStep("mono-tint", "wheelRoleTint", tintL, -12, 4),
+        monoStep("mono-soft", "wheelRoleAccent", softL, -16, 3),
+        monoStep("mono-pale", "wheelRoleTint", paleL, -34, 4),
       ];
     }
   }
+}
+
+/**
+ * Compute a deterministic 5-color preview strip for any of the 9 Harmony Modal rules
+ * based on the current wheel base color (and optional existing custom Free Pick points).
+ */
+export function getHarmonyModalPreviewColors(
+  baseInput: HslColor,
+  rule: WheelHarmonyModalRule,
+  options: WheelHarmonyOptions & { customPoints?: readonly FreePickPoint[] } = {},
+): string[] {
+  const base = sanitizeHsl(baseInput);
+  if (rule === "custom") {
+    const existing = options.customPoints ?? [];
+    if (existing.length >= 2) {
+      const hexes = existing
+        .slice(0, 5)
+        .map((pt) => hslToHex(sanitizeHsl(pt.hsl)));
+      if (hexes.length === 5) return hexes;
+      const fallback = generateWheelHarmonyPalette(
+        base,
+        "compound",
+        options,
+      ).map((s) => s.hex);
+      while (hexes.length < 5) {
+        hexes.push(fallback[hexes.length] ?? hslToHex(base));
+      }
+      return hexes;
+    }
+    return [
+      hslToHex(base),
+      hslToHex({
+        h: normalizeHue(base.h + 48),
+        s: balanceSecondarySaturation(base.s, -6),
+        l: balanceSecondaryLightness(base.l, 10),
+      }),
+      hslToHex({
+        h: normalizeHue(base.h + 135),
+        s: balanceSecondarySaturation(base.s, -10),
+        l: balanceSecondaryLightness(base.l, -4),
+      }),
+      hslToHex({
+        h: normalizeHue(base.h + 215),
+        s: balanceSecondarySaturation(base.s, -8),
+        l: balanceSecondaryLightness(base.l, 14),
+      }),
+      hslToHex({
+        h: normalizeHue(base.h + 310),
+        s: balanceSecondarySaturation(base.s, -4),
+        l: balanceSecondaryLightness(base.l, -14),
+      }),
+    ];
+  }
+
+  return generateWheelHarmonyPalette(base, rule, options)
+    .slice(0, 5)
+    .map((swatch) => swatch.hex);
 }
 
 let freePointCounter = 0;

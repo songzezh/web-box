@@ -77,7 +77,9 @@ export type HarmonyRule =
   | "complementary"
   | "split-complementary"
   | "triadic"
-  | "tetradic";
+  | "tetradic"
+  | "compound"
+  | "shades";
 
 export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "cmyk" | "oklch";
 

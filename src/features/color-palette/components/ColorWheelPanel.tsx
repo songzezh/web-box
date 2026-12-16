@@ -15,6 +15,7 @@ import {
   Check,
   Copy,
   CreditCard,
+  LayoutGrid,
   Pipette,
   Plus,
   RotateCcw,
@@ -48,11 +49,13 @@ import {
   sanitizeHsl,
   updateFreePickPoint,
   type FreePickPoint,
+  type WheelHarmonyModalRule,
   type WheelHarmonySwatch,
   type WheelMode,
 } from "../colorWheelHarmony.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import type { ColorFormat, HarmonyRule, HslColor } from "../types.ts";
+import ColorHarmonyModal from "./ColorHarmonyModal.tsx";
 import ColorWheel from "./ColorWheel.tsx";
 import SingleColorPantoneModal from "./SingleColorPantoneModal.tsx";
 
@@ -82,7 +85,9 @@ const HARMONY_ANGLE_HINTS: Record<HarmonyRule, string> = {
   triadic: "120°",
   "split-complementary": "150°/210°",
   tetradic: "90°",
-  monochromatic: "0°",
+  compound: "30°/150°",
+  shades: "L",
+  monochromatic: "S/L",
 };
 
 export interface ColorWheelPanelProps {
@@ -133,6 +138,7 @@ export default function ColorWheelPanel({
   const [activeSwatchId, setActiveSwatchId] = useState<string>("base");
   const [pantoneTarget, setPantoneTarget] =
     useState<WheelHarmonySwatch | null>(null);
+  const [harmonyModalOpen, setHarmonyModalOpen] = useState<boolean>(false);
   const [copiedCss, setCopiedCss] = useState<boolean>(false);
   const cssTimerRef = useRef<number | null>(null);
 
@@ -223,6 +229,23 @@ export default function ColorWheelPanel({
       setActiveSwatchId("base");
       onChangeMode("harmony");
     }
+  };
+
+  const handleApplyModalRule = (nextRule: WheelHarmonyModalRule) => {
+    if (nextRule === "custom") {
+      if (mode !== "free") {
+        handleSwitchMode("free");
+      }
+      return;
+    }
+    if (mode === "free") {
+      if (activeSwatch) {
+        onChangeBaseHsl(sanitizeHsl(activeSwatch.hsl));
+      }
+      setActiveSwatchId("base");
+      onChangeMode("harmony");
+    }
+    onChangeHarmony(nextRule);
   };
 
   const applyControlledHex = (nextHex: string) => {
@@ -541,9 +564,19 @@ export default function ColorWheelPanel({
 
           {mode === "harmony" ? (
             <div className="cp-wheel-harmony-block">
-              <span className="cp-field-label">
-                {label("wheelHarmonyHeading")}
-              </span>
+              <div className="cp-wheel-harmony-head">
+                <span className="cp-field-label">
+                  {label("wheelHarmonyHeading")}
+                </span>
+                <button
+                  type="button"
+                  className="cp-wheel-explore-btn"
+                  onClick={() => setHarmonyModalOpen(true)}
+                >
+                  <LayoutGrid size={13} aria-hidden="true" />
+                  <span>{label("harmonyModalTrigger")}</span>
+                </button>
+              </div>
               <div
                 className="cp-wheel-harmony-grid"
                 role="group"
@@ -577,6 +610,19 @@ export default function ColorWheelPanel({
             </div>
           ) : (
             <div className="cp-wheel-free-controls">
+              <div className="cp-wheel-harmony-head">
+                <span className="cp-field-label">
+                  {label("wheelModeFree")}
+                </span>
+                <button
+                  type="button"
+                  className="cp-wheel-explore-btn"
+                  onClick={() => setHarmonyModalOpen(true)}
+                >
+                  <LayoutGrid size={13} aria-hidden="true" />
+                  <span>{label("harmonyModalTrigger")}</span>
+                </button>
+              </div>
               <p className="cp-wheel-free-hint">{label("wheelFreeHint")}</p>
               <div className="cp-wheel-free-actions">
                 <button
@@ -844,6 +890,17 @@ export default function ColorWheelPanel({
             applyControlledHex(hex);
           }}
           onSaveToTray={(hex, name) => onSaveToTray(hex, name)}
+        />
+      )}
+
+      {harmonyModalOpen && (
+        <ColorHarmonyModal
+          baseHsl={controlHsl}
+          currentRule={mode === "free" ? "custom" : harmony}
+          analogousSpread={analogousSpread}
+          customPoints={freePoints}
+          onApply={handleApplyModalRule}
+          onClose={() => setHarmonyModalOpen(false)}
         />
       )}
     </section>

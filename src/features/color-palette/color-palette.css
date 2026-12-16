@@ -4544,3 +4544,269 @@ dialog.cp-pantone-dialog::backdrop {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* Color Harmony Modal trigger & fixed-dimension visual rule selector */
+.cp-wheel-harmony-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.cp-wheel-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.cp-wheel-explore-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-primary);
+}
+
+dialog.cp-hm-dialog {
+  padding: 0;
+  gap: 0;
+}
+
+.cp-hm-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border-subtle, var(--color-input-border));
+}
+
+.cp-hm-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cp-hm-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.cp-hm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.cp-hm-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  text-align: left;
+  background: var(--color-background-subtle);
+  border: 1.5px solid var(--color-border-subtle, var(--color-input-border));
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.cp-hm-card:hover {
+  background: var(--color-surface-hover);
+}
+
+.cp-hm-card.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-active);
+}
+
+.cp-hm-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cp-hm-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cp-hm-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.cp-hm-card-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.cp-hm-card-preview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 22px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle, var(--color-input-border));
+}
+
+.cp-hm-card-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cp-hm-card-swatch.is-light-edge {
+  box-shadow: inset 0 0 0 1px rgb(20 20 19 / 0.1);
+}
+
+.cp-hm-card-swatch.is-dark-edge {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+/* Inline SVG miniature wheel glyphs */
+.cp-hm-glyph {
+  flex-shrink: 0;
+  display: block;
+}
+
+.cp-hm-glyph-ring {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-opacity: 0.28;
+  stroke-width: 1.5;
+}
+
+.cp-hm-glyph-center {
+  fill: var(--color-text-secondary);
+  fill-opacity: 0.4;
+}
+
+.cp-hm-glyph-shape {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cp-hm-glyph-dot {
+  stroke: var(--color-surface);
+  stroke-width: 1.2;
+}
+
+/* Sticky Modal Footer */
+.cp-hm-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border-subtle, var(--color-input-border));
+  background: var(--color-surface);
+}
+
+.cp-hm-footer-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 30px;
+  width: 100%;
+}
+
+.cp-hm-footer-swatch {
+  width: 100%;
+  height: 100%;
+}
+
+.cp-hm-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.cp-hm-footer-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.cp-hm-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cp-hm-footer-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.cp-hm-footer-hexes {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-hm-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cp-hm-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 780px) {
+  .cp-hm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .cp-hm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-hm-footer-row {
+    padding: 10px 14px;
+  }
+
+  .cp-hm-footer-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

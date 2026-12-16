@@ -197,7 +197,8 @@ export default function ColorWheel({
     if (
       harmony !== "triadic" &&
       harmony !== "split-complementary" &&
-      harmony !== "tetradic"
+      harmony !== "tetradic" &&
+      harmony !== "compound"
     ) {
       return "";
     }

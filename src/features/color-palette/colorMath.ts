@@ -41,6 +41,8 @@ export const HARMONY_RULES: readonly HarmonyRule[] = [
   "split-complementary",
   "triadic",
   "tetradic",
+  "compound",
+  "shades",
 ] as const;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -1073,6 +1075,58 @@ export function generateHarmonyColors(
         compShade,
       ];
       return full.slice(0, targetCount);
+    }
+
+    case "compound": {
+      const adj = make(30, -4, clamp(base.l + 6, 36, 70));
+      const flankA = make(150, -4, clamp(base.l + 2, 34, 66));
+      const flankB = make(195, -6, clamp(base.l - 6, 26, 60));
+      const baseTint = make(0, -14, clamp(base.l + 24, 70, 92));
+      const deepAnchor = make(195, 2, clamp(base.l - 22, 16, 38));
+      const full = [
+        normalizedBase,
+        adj,
+        flankA,
+        flankB,
+        baseTint,
+        deepAnchor,
+      ];
+      return full.slice(0, targetCount);
+    }
+
+    case "shades": {
+      const lStepsByCount: Record<number, number[]> = {
+        3: [clamp(base.l + 24, 68, 90), base.l, clamp(base.l - 24, 14, 38)],
+        4: [
+          clamp(base.l + 26, 72, 92),
+          base.l,
+          clamp(base.l - 14, 28, 48),
+          clamp(base.l - 28, 12, 30),
+        ],
+        5: [
+          clamp(base.l + 30, 78, 92),
+          clamp(base.l + 15, 60, 76),
+          base.l,
+          clamp(base.l - 16, 26, 44),
+          clamp(base.l - 30, 12, 26),
+        ],
+        6: [
+          clamp(base.l + 32, 80, 93),
+          clamp(base.l + 18, 64, 78),
+          base.l,
+          clamp(base.l - 10, 34, 50),
+          clamp(base.l - 22, 22, 36),
+          clamp(base.l - 32, 11, 24),
+        ],
+      };
+      const steps = lStepsByCount[targetCount];
+      const baseIndex = Math.floor(targetCount / 2);
+      candidates = steps.map((lVal, idx) =>
+        idx === baseIndex
+          ? normalizedBase
+          : hslToHex({ h: base.h, s: base.s, l: Math.round(lVal) }),
+      );
+      return candidates;
     }
   }
 }
