@@ -82,6 +82,18 @@ export interface BarRectLayout {
   labelAlign: "center" | "left";
 }
 
+export interface StandardPosterMeta {
+  marginX: number;
+  headerHeight: number;
+  footerHeight: number;
+  footerY: number;
+  bandGap: number;
+  titleY: number;
+  titleFontSize: number;
+  hexFontSize: number;
+  footerFontSize: number;
+}
+
 export interface PaletteImageLayout {
   layoutMode: PaletteImageLayoutMode;
   aspectRatio: PaletteImageAspectRatio;
@@ -100,6 +112,7 @@ export interface PaletteImageLayout {
   primaryCaptionX: number;
   primaryCaptionY: number;
   bars: BarRectLayout[];
+  standardMeta?: StandardPosterMeta;
 }
 
 export type CopyImageResult = "copied" | "unsupported" | "failed";
@@ -114,26 +127,29 @@ const MONO_FONT_STACK =
 
 interface StandardThemeTokens {
   canvasBg: string;
-  titleColor: string;
-  hexColor: string;
-  nameColor: string;
-  hairlineStroke: string;
+  headlineColor: string;
+  subtitleColor: string;
+  footerColor: string;
+  footerMutedColor: string;
+  dividerStroke: string;
 }
 
 const STANDARD_THEME_TOKENS: Record<PaletteImageTheme, StandardThemeTokens> = {
   light: {
-    canvasBg: "#FAFAFA",
-    titleColor: "rgba(20, 20, 19, 0.56)",
-    hexColor: "rgba(20, 20, 19, 0.72)",
-    nameColor: "rgba(20, 20, 19, 0.52)",
-    hairlineStroke: "rgba(20, 20, 19, 0.14)",
+    canvasBg: "#FFFFFF",
+    headlineColor: "#0F172A",
+    subtitleColor: "#334155",
+    footerColor: "#0F172A",
+    footerMutedColor: "#64748B",
+    dividerStroke: "#E5E7EB",
   },
   dark: {
     canvasBg: "#141416",
-    titleColor: "rgba(245, 245, 244, 0.54)",
-    hexColor: "rgba(245, 245, 244, 0.74)",
-    nameColor: "rgba(245, 245, 244, 0.5)",
-    hairlineStroke: "rgba(255, 255, 255, 0.18)",
+    headlineColor: "#F4F4F5",
+    subtitleColor: "#CBD5E1",
+    footerColor: "#F4F4F5",
+    footerMutedColor: "#94A3B8",
+    dividerStroke: "rgba(255, 255, 255, 0.12)",
   },
 };
 
@@ -242,6 +258,7 @@ export function truncateCanvasText(
 export function resolveCanvasLogicalSize(
   aspectRatio: PaletteImageAspectRatio,
   colorCount: number,
+  layoutMode: PaletteImageLayoutMode = "standard",
 ): { width: number; height: number } {
   switch (aspectRatio) {
     case "16:9":
@@ -255,6 +272,10 @@ export function resolveCanvasLogicalSize(
     case "auto":
     default: {
       const safeCount = Math.max(1, colorCount);
+      if (layoutMode === "standard") {
+        const extraRows = Math.max(0, safeCount - 6);
+        return { width: 1080, height: 1350 + extraRows * 140 };
+      }
       const width = safeCount >= 7 ? 1160 : 1080;
       return { width, height: 640 };
     }
@@ -263,10 +284,13 @@ export function resolveCanvasLogicalSize(
 
 /**
  * Pure deterministic layout engine for all 5 aspect ratios, 2 layouts, 3 label modes,
- * and arbitrary swatch counts (2..8+). Ensures refined slim bar proportions, generous
- * breathing room, and strictly non-overlapping outside labels.
+ * and arbitrary swatch counts (2..8+).
+ * - `standard`: editorial magazine poster with left alignment axis (`marginX = 9%`),
+ *   two-line header, full-bleed sharp horizontal color bands with interior bold HEX,
+ *   and symmetric signature footer.
+ * - `primary-bg`: full-bleed primary color canvas with slim rounded bars and outside labels.
  *
- * 纯几何排版引擎：适配 5 种画布比例、2 种版式、3 种文字标记模式及 2～8+ 色块数量，保证留白充裕、条块利落且文字绝不压盖色块。
+ * 纯几何排版引擎：标准版式采用杂志海报风（9% 左对齐网格、双行标题、通栏直角水平色带内置粗体 HEX 与底部左右对称落款）；主色背景版式保持原有极简条形色块与外侧文字排版。
  */
 export function computePaletteImageLayout(
   input: PaletteImageInput,
@@ -283,7 +307,116 @@ export function computePaletteImageLayout(
     colorCount,
   );
   const { width: logicalWidth, height: logicalHeight } =
-    resolveCanvasLogicalSize(aspectRatio, colorCount);
+    resolveCanvasLogicalSize(aspectRatio, colorCount, layoutMode);
+
+  if (layoutMode === "standard") {
+    const marginX = Math.round(logicalWidth * 0.09);
+    const isShortCanvas = logicalHeight <= 760;
+    const headerHeight = Math.round(
+      logicalHeight * (isShortCanvas ? 0.2 : 0.185),
+    );
+    const footerHeight = Math.round(
+      logicalHeight * (isShortCanvas ? 0.135 : 0.12),
+    );
+    const availableBandHeight = Math.max(
+      120,
+      logicalHeight - headerHeight - footerHeight,
+    );
+
+    // Uniform background-colored gap between full-bleed bands
+    const baseGap = isShortCanvas
+      ? colorCount >= 7
+        ? 10
+        : 14
+      : Math.round(
+          Math.min(
+            24,
+            Math.max(14, logicalHeight * (colorCount >= 7 ? 0.013 : 0.017)),
+          ),
+        );
+    const maxGapBySpace =
+      colorCount > 1
+        ? Math.max(
+            6,
+            Math.floor((availableBandHeight * 0.24) / (colorCount - 1)),
+          )
+        : 0;
+    const bandGap = colorCount > 1 ? Math.min(baseGap, maxGapBySpace) : 0;
+
+    const rawBarHeight = Math.floor(
+      (availableBandHeight - bandGap * Math.max(0, colorCount - 1)) /
+        colorCount,
+    );
+    const maxBarHeight = Math.round(
+      Math.min(availableBandHeight * 0.36, isShortCanvas ? 150 : 250),
+    );
+    const barHeight = Math.max(28, Math.min(rawBarHeight, maxBarHeight));
+    const totalBandsHeight =
+      colorCount * barHeight + Math.max(0, colorCount - 1) * bandGap;
+    const startY = Math.round(
+      headerHeight + Math.max(0, (availableBandHeight - totalBandsHeight) / 2),
+    );
+
+    const bars: BarRectLayout[] = [];
+    for (let index = 0; index < colorCount; index += 1) {
+      const y = startY + index * (barHeight + bandGap);
+      bars.push({
+        index,
+        x: 0,
+        y,
+        width: logicalWidth,
+        height: barHeight,
+        labelX: marginX,
+        labelY: y + barHeight / 2,
+        labelMaxWidth: logicalWidth - marginX * 2,
+        labelAlign: "left",
+      });
+    }
+
+    const titleFontSize = Math.round(
+      Math.max(24, Math.min(50, headerHeight * 0.25)),
+    );
+    const titleY = Math.round(headerHeight * 0.54);
+
+    const hexFontSize = Math.round(
+      Math.max(16, Math.min(34, barHeight * 0.38, logicalWidth * 0.032)),
+    );
+    const footerFontSize = Math.round(
+      Math.max(12, Math.min(18, footerHeight * 0.13)),
+    );
+    const footerY = Math.round(logicalHeight - footerHeight * 0.5);
+
+    return {
+      layoutMode,
+      aspectRatio,
+      labelMode,
+      orientation: "horizontal-bars",
+      primaryColorIndex,
+      logicalWidth,
+      logicalHeight,
+      scale,
+      pixelWidth: Math.round(logicalWidth * scale),
+      pixelHeight: Math.round(logicalHeight * scale),
+      barRadius: 0,
+      titleX: marginX,
+      titleY,
+      titleAlign: "left",
+      primaryCaptionX: logicalWidth - marginX,
+      primaryCaptionY: footerY,
+      bars,
+      standardMeta: {
+        marginX,
+        headerHeight,
+        footerHeight,
+        footerY,
+        bandGap,
+        titleY,
+        titleFontSize,
+        hexFontSize,
+        footerFontSize,
+      },
+    };
+  }
 
   const isHorizontalStack = aspectRatio === "3:4" || aspectRatio === "9:16";
   const orientation: PaletteBarOrientation = isHorizontalStack
@@ -494,10 +627,208 @@ function traceRoundedRect(
 }
 
 /**
- * Render a minimalist 2x high-DPI palette PNG onto an HTMLCanvasElement using native
- * Canvas 2D API. Zero heavy dependencies, zero text overlaid on swatches.
+ * Draw the minimalist geometric vector emblem for the standard poster bottom-right signature.
  *
- * 使用原生 HTML5 Canvas 2D API 绘制极简高清色卡图，文字仅轻排于条形色块外侧边缘，绝不压盖色块中央。
+ * 使用原生 Canvas 路径绘制极简几何菱形调色徽标。
+ */
+function drawBrandEmblem(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  size: number,
+  strokeColor: string,
+): void {
+  const half = size / 2;
+  ctx.save();
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = Math.max(1.25, size * 0.08);
+  ctx.lineJoin = "miter";
+
+  // Outer crisp diamond
+  ctx.beginPath();
+  ctx.moveTo(centerX, centerY - half);
+  ctx.lineTo(centerX + half, centerY);
+  ctx.lineTo(centerX, centerY + half);
+  ctx.lineTo(centerX - half, centerY);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Inner concentric facet diamond
+  const inner = half * 0.45;
+  ctx.beginPath();
+  ctx.moveTo(centerX, centerY - inner);
+  ctx.lineTo(centerX + inner, centerY);
+  ctx.lineTo(centerX, centerY + inner);
+  ctx.lineTo(centerX - inner, centerY);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function formatCollectionLabel(categoryLabel?: string): string {
+  const cleaned = categoryLabel?.trim();
+  if (!cleaned) return "CUSTOM COLOR COLLECTION";
+  const hasCjk = /[\u4e00-\u9fff]/.test(cleaned);
+  if (hasCjk) return cleaned;
+  const upper = cleaned.toUpperCase();
+  return upper.includes("COLLECTION") ? upper : `${upper} COLLECTION`;
+}
+
+/**
+ * Render the editorial magazine-poster `standard` layout onto a scaled 2D context.
+ *
+ * 绘制杂志海报风「标准版式」色卡：干净底色、统一左对齐网格、双行标题、通栏直角水平色带（内置左对齐粗体 HEX 与防融合上下细线）及底部左右对称落款。
+ */
+function renderStandardPoster(
+  ctx: CanvasRenderingContext2D,
+  input: PaletteImageInput,
+  safeColors: readonly PaletteImageColor[],
+  layout: PaletteImageLayout,
+  theme: PaletteImageTheme,
+): void {
+  const stdTokens = STANDARD_THEME_TOKENS[theme];
+  const meta = layout.standardMeta!;
+
+  // 1. Clean poster canvas background (#FFFFFF light / #141416 dark)
+  ctx.fillStyle = stdTokens.canvasBg;
+  ctx.fillRect(0, 0, layout.logicalWidth, layout.logicalHeight);
+
+  // 2. Top-left single-line palette name (omitted when empty or in pure "none" mode)
+  if (layout.labelMode !== "none") {
+    const paletteName = input.name.trim();
+    if (paletteName) {
+      const maxTitleWidth = layout.logicalWidth - meta.marginX * 2;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = `800 ${meta.titleFontSize}px ${SANS_FONT_STACK}`;
+      ctx.fillStyle = stdTokens.headlineColor;
+      ctx.fillText(
+        truncateCanvasText(paletteName, maxTitleWidth, (s) =>
+          ctx.measureText(s).width,
+        ),
+        meta.marginX,
+        meta.titleY,
+      );
+    }
+  }
+
+  // 3. Full-bleed sharp horizontal color bands with interior bold HEX & anti-blend dividers
+  layout.bars.forEach((bar, idx) => {
+    const item = safeColors[idx];
+    const hex =
+      normalizeHex(item?.hex ?? DEFAULT_BASE_COLOR) ?? DEFAULT_BASE_COLOR;
+    const colorName = item?.name?.trim() ?? "";
+
+    // Full-bleed edge-to-edge sharp rectangle (x = 0, width = logicalWidth, borderRadius = 0)
+    ctx.fillStyle = hex;
+    ctx.fillRect(bar.x, bar.y, bar.width, bar.height);
+
+    // Anti-blend top/bottom 1px hairline dividers when band blends into canvas background
+    if (getContrastRatio(hex, stdTokens.canvasBg) < 1.25) {
+      ctx.beginPath();
+      ctx.moveTo(0, bar.y + 0.5);
+      ctx.lineTo(bar.width, bar.y + 0.5);
+      ctx.moveTo(0, bar.y + bar.height - 0.5);
+      ctx.lineTo(bar.width, bar.y + bar.height - 0.5);
+      ctx.strokeStyle = stdTokens.dividerStroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    if (layout.labelMode === "none") return;
+
+    const isDarkBand = getReadableTextColor(hex) === "#FFFFFF";
+    const bandInk = isDarkBand ? "#FFFFFF" : "#0F172A";
+    const bandSubInk = isDarkBand
+      ? "rgba(255, 255, 255, 0.78)"
+      : "rgba(15, 23, 42, 0.72)";
+
+    // Left-aligned bold uppercase HEX on the unified marginX axis
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = `800 ${meta.hexFontSize}px ${SANS_FONT_STACK}`;
+    ctx.fillStyle = bandInk;
+    ctx.fillText(hex, bar.labelX, bar.labelY);
+
+    // Optional right-aligned color name in hex-name mode
+    if (layout.labelMode === "hex-name" && colorName) {
+      const hexWidth = ctx.measureText(hex).width;
+      const nameMaxWidth = Math.max(
+        40,
+        bar.labelMaxWidth - hexWidth - 24,
+      );
+      const nameFontSize = Math.round(
+        Math.max(13, Math.min(22, meta.hexFontSize * 0.62)),
+      );
+      ctx.textAlign = "right";
+      ctx.font = `500 ${nameFontSize}px ${SANS_FONT_STACK}`;
+      ctx.fillStyle = bandSubInk;
+      ctx.fillText(
+        truncateCanvasText(colorName, nameMaxWidth, (s) =>
+          ctx.measureText(s).width,
+        ),
+        layout.logicalWidth - meta.marginX,
+        bar.labelY,
+      );
+    }
+  });
+
+  // 4. Bottom symmetric signature bar (omitted in pure "none" mode)
+  if (layout.labelMode !== "none") {
+    const collectionText = formatCollectionLabel(input.categoryLabel);
+    const maxCollectionWidth = layout.logicalWidth * 0.46;
+
+    // Left: collection / category label along marginX
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${meta.footerFontSize}px ${SANS_FONT_STACK}`;
+    ctx.fillStyle = stdTokens.footerColor;
+    ctx.fillText(
+      truncateCanvasText(collectionText, maxCollectionWidth, (s) =>
+        ctx.measureText(s).width,
+      ),
+      meta.marginX,
+      meta.footerY,
+    );
+
+    // Right: geometric emblem + two-line brand signature aligned to right marginX
+    const rightEdge = layout.logicalWidth - meta.marginX;
+    const brandMainSize = Math.max(11, Math.round(meta.footerFontSize * 0.88));
+    const brandSubSize = Math.max(10, Math.round(meta.footerFontSize * 0.72));
+    const lineOffset = Math.round(brandMainSize * 0.64);
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${brandMainSize}px ${SANS_FONT_STACK}`;
+    const mainWidth = ctx.measureText("WEB TOOLBOX").width;
+    ctx.fillStyle = stdTokens.footerColor;
+    ctx.fillText("WEB TOOLBOX", rightEdge, meta.footerY - lineOffset);
+
+    ctx.font = `400 ${brandSubSize}px ${SANS_FONT_STACK}`;
+    const subWidth = ctx.measureText("COLOR PALETTE").width;
+    ctx.fillStyle = stdTokens.footerMutedColor;
+    ctx.fillText("COLOR PALETTE", rightEdge, meta.footerY + lineOffset);
+
+    const textBlockWidth = Math.max(mainWidth, subWidth);
+    const emblemSize = Math.round(Math.max(18, Math.min(28, brandMainSize * 1.65)));
+    const emblemGap = Math.round(Math.max(10, emblemSize * 0.48));
+    const emblemCenterX = rightEdge - textBlockWidth - emblemGap - emblemSize / 2;
+    drawBrandEmblem(
+      ctx,
+      emblemCenterX,
+      meta.footerY,
+      emblemSize,
+      stdTokens.footerColor,
+    );
+  }
+}
+
+/**
+ * Render a 2x high-DPI palette PNG onto an HTMLCanvasElement using native Canvas 2D API.
+ * - `standard`: editorial magazine poster with full-bleed bands and left-aligned grid.
+ * - `primary-bg`: full-bleed primary color canvas with slim rounded bars & outside labels.
+ *
+ * 使用原生 HTML5 Canvas 2D API 绘制 2x 高清色卡图（支持「极简标准」杂志海报版式与「主色背景」条形版式）。
  */
 export function renderPaletteToCanvas(
   input: PaletteImageInput,
@@ -520,27 +851,37 @@ export function renderPaletteToCanvas(
     options,
   );
 
-  const isPrimaryBg = layout.layoutMode === "primary-bg";
-  const primaryHex =
-    normalizeHex(
-      safeColors[layout.primaryColorIndex]?.hex ?? DEFAULT_BASE_COLOR,
-    ) ?? DEFAULT_BASE_COLOR;
-
-  const stdTokens = STANDARD_THEME_TOKENS[options.theme ?? "light"];
-  const bgTokens = resolvePrimaryBgTokens(primaryHex);
-
-  const canvasBg = isPrimaryBg ? bgTokens.primaryHex : stdTokens.canvasBg;
-  const titleColor = isPrimaryBg ? bgTokens.titleColor : stdTokens.titleColor;
-  const hexColor = isPrimaryBg ? bgTokens.hexColor : stdTokens.hexColor;
-  const nameColor = isPrimaryBg ? bgTokens.nameColor : stdTokens.nameColor;
-
   canvas.width = layout.pixelWidth;
   canvas.height = layout.pixelHeight;
 
   ctx.save();
   ctx.scale(layout.scale, layout.scale);
 
-  // 1. Pure serene canvas background
+  if (layout.layoutMode === "standard") {
+    renderStandardPoster(
+      ctx,
+      input,
+      safeColors,
+      layout,
+      options.theme ?? "light",
+    );
+    ctx.textAlign = "left";
+    ctx.restore();
+    return canvas;
+  }
+
+  // Primary-BG layout (preserved unchanged)
+  const primaryHex =
+    normalizeHex(
+      safeColors[layout.primaryColorIndex]?.hex ?? DEFAULT_BASE_COLOR,
+    ) ?? DEFAULT_BASE_COLOR;
+  const bgTokens = resolvePrimaryBgTokens(primaryHex);
+  const canvasBg = bgTokens.primaryHex;
+  const titleColor = bgTokens.titleColor;
+  const hexColor = bgTokens.hexColor;
+  const nameColor = bgTokens.nameColor;
+
+  // 1. Full-bleed primary canvas background
   ctx.fillStyle = canvasBg;
   ctx.fillRect(0, 0, layout.logicalWidth, layout.logicalHeight);
 
@@ -550,7 +891,7 @@ export function renderPaletteToCanvas(
     const hex =
       normalizeHex(item?.hex ?? DEFAULT_BASE_COLOR) ?? DEFAULT_BASE_COLOR;
     const colorName = item?.name?.trim() ?? "";
-    const isSelectedPrimary = isPrimaryBg && idx === layout.primaryColorIndex;
+    const isSelectedPrimary = idx === layout.primaryColorIndex;
 
     // Fill crisp slim rounded bar
     traceRoundedRect(ctx, bar.x, bar.y, bar.width, bar.height, layout.barRadius);
@@ -569,11 +910,9 @@ export function renderPaletteToCanvas(
         bar.height - 1,
         layout.barRadius,
       );
-      ctx.strokeStyle = isPrimaryBg
-        ? isSelectedPrimary
-          ? bgTokens.primaryBarStroke
-          : bgTokens.barStroke
-        : stdTokens.hairlineStroke;
+      ctx.strokeStyle = isSelectedPrimary
+        ? bgTokens.primaryBarStroke
+        : bgTokens.barStroke;
       ctx.lineWidth = isSelectedPrimary ? 1.25 : 1;
       ctx.stroke();
     }
@@ -671,7 +1010,7 @@ export function renderPaletteToCanvas(
     }
   });
 
-  // 3. Quiet corner palette title (only when labelMode !== "none")
+  // 3. Quiet corner palette title & primary HEX caption (only when labelMode !== "none")
   if (layout.labelMode !== "none") {
     const paletteTitle = input.name.trim();
     ctx.textBaseline = "middle";
@@ -688,12 +1027,10 @@ export function renderPaletteToCanvas(
       );
     }
 
-    if (isPrimaryBg) {
-      ctx.font = `400 12px ${MONO_FONT_STACK}`;
-      ctx.fillStyle = titleColor;
-      ctx.textAlign = "right";
-      ctx.fillText(primaryHex, layout.primaryCaptionX, layout.primaryCaptionY);
-    }
+    ctx.font = `400 12px ${MONO_FONT_STACK}`;
+    ctx.fillStyle = titleColor;
+    ctx.textAlign = "right";
+    ctx.fillText(primaryHex, layout.primaryCaptionX, layout.primaryCaptionY);
   }
 
   ctx.textAlign = "left";

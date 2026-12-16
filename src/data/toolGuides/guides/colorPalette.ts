@@ -23,7 +23,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       {
         title: "Shared Palette Detail Modal (UI Preview, WCAG & PNG Export)",
         description:
-          "Keeps the Generator canvas focused and clutter-free while opening the full detail modal on demand for complete color values, transition gradients, live UI preview, WCAG 2.1 pairings, and high-resolution PNG card export.",
+          "Keeps the Generator canvas focused and clutter-free while opening the full detail modal on demand for complete color values, transition gradients, live UI preview, WCAG 2.1 pairings, and 2x PNG card export (editorial full-bleed poster Standard layout + Primary BG layout).",
       },
       {
         title: "Bidirectional Color Converter",
@@ -82,7 +82,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       {
         title: "复用色卡详情弹窗（UI 预览、WCAG 与高清 PNG 导出）",
         description:
-          "设计模式主画布聚焦调色与高频复制，移除冗长下铺区块；点击「色卡详情」或「更多导出」即刻在固定尺寸弹窗内查看完整色值、渐变过渡、实时 UI 预览、WCAG 2.1 配对检查与多版式 PNG 图片导出。",
+          "设计模式主画布聚焦调色与高频复制，移除冗长下铺区块；点击「色卡详情」或「更多导出」即刻在固定尺寸弹窗内查看完整色值、渐变过渡、实时 UI 预览、WCAG 2.1 配对检查与 2x 高清 PNG 色卡导出（含杂志海报风通栏色带「极简标准」与「主色背景」双版式）。",
       },
       {
         title: "双向全格式色彩转换",

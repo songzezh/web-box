@@ -754,6 +754,9 @@ test("paletteImageExporter renders minimalist color bars across 5 aspect ratios,
   assert.equal(clampPrimaryColorIndex(-2, 5), 0);
 
   // Exact 1x logical & 2x Retina pixel sizes for all 5 aspect ratios
+  assert.deepEqual(resolveCanvasLogicalSize("auto", 5, "standard"), { width: 1080, height: 1350 });
+  assert.deepEqual(resolveCanvasLogicalSize("auto", 8, "standard"), { width: 1080, height: 1630 });
+  assert.deepEqual(resolveCanvasLogicalSize("auto", 5, "primary-bg"), { width: 1080, height: 640 });
   assert.deepEqual(resolveCanvasLogicalSize("16:9", 5), { width: 1280, height: 720 });
   assert.deepEqual(resolveCanvasLogicalSize("1:1", 5), { width: 1080, height: 1080 });
   assert.deepEqual(resolveCanvasLogicalSize("3:4", 5), { width: 1080, height: 1440 });
@@ -774,8 +777,8 @@ test("paletteImageExporter renders minimalist color bars across 5 aspect ratios,
     ],
   };
 
-  // Exhaustive matrix: 5 ratios x 2 layouts x 3 label modes x (3, 5, 8 colors)
-  for (const count of [3, 5, 8]) {
+  // Exhaustive matrix: 5 ratios x 2 layouts x 3 label modes x (2, 5, 8 colors)
+  for (const count of [2, 5, 8]) {
     const input = { ...sample8, colors: sample8.colors.slice(0, count) };
     for (const aspectRatio of PALETTE_ASPECT_RATIOS) {
       for (const layoutMode of ["standard", "primary-bg"]) {
@@ -791,31 +794,48 @@ test("paletteImageExporter renders minimalist color bars across 5 aspect ratios,
           assert.equal(layout.pixelWidth, layout.logicalWidth * 2);
           assert.equal(layout.pixelHeight, layout.logicalHeight * 2);
 
-          // Bars must stay strictly inside canvas with breathing margins and never overlap each other
-          for (let i = 0; i < layout.bars.length; i += 1) {
-            const bar = layout.bars[i];
-            assert.ok(bar.x > 0 && bar.x + bar.width < layout.logicalWidth);
-            assert.ok(bar.y > 0 && bar.y + bar.height < layout.logicalHeight);
-            if (layout.orientation === "vertical-bars") {
-              // Labels sit strictly BELOW bars (never overlaid on swatch interior)
-              assert.ok(bar.labelY > bar.y + bar.height);
-              if (i > 0) {
-                assert.ok(bar.x > layout.bars[i - 1].x + layout.bars[i - 1].width);
-              }
-            } else {
-              // Labels sit strictly TO THE RIGHT of horizontal strips when enabled
-              if (labelMode !== "none") {
-                assert.ok(bar.labelX > bar.x + bar.width);
-              }
+          if (layoutMode === "standard") {
+            // Editorial poster standard: full-bleed sharp bands (x=0, width=logicalWidth, radius=0) & unified left alignment axis
+            assert.equal(layout.barRadius, 0);
+            assert.ok(layout.standardMeta);
+            const { marginX, headerHeight, footerHeight } = layout.standardMeta;
+            assert.equal(layout.titleX, marginX);
+            for (let i = 0; i < layout.bars.length; i += 1) {
+              const bar = layout.bars[i];
+              assert.equal(bar.x, 0);
+              assert.equal(bar.width, layout.logicalWidth);
+              assert.equal(bar.labelX, marginX);
+              assert.ok(bar.y >= headerHeight);
+              assert.ok(bar.y + bar.height <= layout.logicalHeight - footerHeight);
               if (i > 0) {
                 assert.ok(bar.y > layout.bars[i - 1].y + layout.bars[i - 1].height);
               }
             }
-          }
+          } else {
+            // Primary-BG minimalist bars stay strictly inside canvas with breathing margins and outside labels
+            for (let i = 0; i < layout.bars.length; i += 1) {
+              const bar = layout.bars[i];
+              assert.ok(bar.x > 0 && bar.x + bar.width < layout.logicalWidth);
+              assert.ok(bar.y > 0 && bar.y + bar.height < layout.logicalHeight);
+              if (layout.orientation === "vertical-bars") {
+                assert.ok(bar.labelY > bar.y + bar.height);
+                if (i > 0) {
+                  assert.ok(bar.x > layout.bars[i - 1].x + layout.bars[i - 1].width);
+                }
+              } else {
+                if (labelMode !== "none") {
+                  assert.ok(bar.labelX > bar.x + bar.width);
+                }
+                if (i > 0) {
+                  assert.ok(bar.y > layout.bars[i - 1].y + layout.bars[i - 1].height);
+                }
+              }
+            }
 
-          // 9:16 mobile wallpaper preserves spacious top clock-safe region
-          if (aspectRatio === "9:16") {
-            assert.ok(layout.bars[0].y >= 980);
+            // 9:16 mobile wallpaper preserves spacious top clock-safe region
+            if (aspectRatio === "9:16") {
+              assert.ok(layout.bars[0].y >= 980);
+            }
           }
         }
       }
@@ -953,20 +973,43 @@ test("primary-bg minimalist canvas adapts contrast on ultra-light/ultra-dark pri
   );
   assert.equal(blackPure.arcCalls, 1);
 
-  // Minimalist standard light mode (hex only): shows HEX + title, omits color names
+  // Editorial poster standard light mode (hex only): pure #FFFFFF bg, single-line palette name, full-bleed bands, #E5E7EB anti-blend divider on #FFFFFF band, symmetric footer
   const standardHex = runDraw({
     layout: "standard",
     theme: "light",
-    aspectRatio: "1:1",
+    aspectRatio: "auto",
     labelMode: "hex",
     scale: 2,
   });
   assert.equal(standardHex.canvas.width, 2160);
-  assert.equal(standardHex.canvas.height, 2160);
-  assert.equal(standardHex.fillColors[0], "#FAFAFA");
+  assert.equal(standardHex.canvas.height, 2700);
+  assert.equal(standardHex.fillColors[0], "#FFFFFF");
+  assert.equal(standardHex.texts.includes("PALETTE:"), false);
+  assert.ok(standardHex.texts.includes("极浅与极深测试"));
   assert.ok(standardHex.texts.includes("#E94560"));
+  assert.ok(standardHex.texts.includes("CUSTOM COLOR COLLECTION"));
+  assert.ok(standardHex.texts.includes("WEB TOOLBOX"));
+  assert.ok(standardHex.texts.includes("COLOR PALETTE"));
   assert.equal(standardHex.texts.includes("绯红"), false);
-  assert.ok(standardHex.strokes.length >= 1);
+  assert.ok(standardHex.strokes.some((s) => s.style === "#E5E7EB" && s.width === 1));
+
+  // Editorial poster standard dark mode (hex-name): #141416 bg, includes color names & rgba(255,255,255,0.12) anti-blend divider on #000000 band
+  const standardDark = runDraw({
+    layout: "standard",
+    theme: "dark",
+    aspectRatio: "1:1",
+    labelMode: "hex-name",
+    scale: 2,
+  });
+  assert.equal(standardDark.canvas.width, 2160);
+  assert.equal(standardDark.canvas.height, 2160);
+  assert.equal(standardDark.fillColors[0], "#141416");
+  assert.ok(standardDark.texts.includes("绯红"));
+  assert.ok(
+    standardDark.strokes.some(
+      (s) => s.style === "rgba(255, 255, 255, 0.12)" && s.width === 1,
+    ),
+  );
 });
 
 let dom;
