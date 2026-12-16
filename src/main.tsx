@@ -10,4 +10,18 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
-createRoot(document.getElementById('root')!).render(<StrictMode><HashRouter><App /></HashRouter></StrictMode>)
+import { guardAgainstCrawler } from './utils/antiCrawler.ts'
+
+const rootElement = document.getElementById('root')
+if (
+  rootElement &&
+  !guardAgainstCrawler({
+    root: rootElement,
+    env: {
+      PROD: import.meta.env.PROD,
+      VITE_DISABLE_ANTI_CRAWLER: String(import.meta.env.VITE_DISABLE_ANTI_CRAWLER ?? ''),
+    },
+  })
+) {
+  createRoot(rootElement).render(<StrictMode><HashRouter><App /></HashRouter></StrictMode>)
+}
