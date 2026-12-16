@@ -1,9 +1,10 @@
 /**
  * @file High-DPI interactive HTML5 Canvas Color Wheel with SVG harmony geometry overlay
- * and Pointer Events dragging. Supports smooth 60fps base-handle dragging, reverse-rotating
- * harmony handles, click-to-inspect/copy, and keyboard nudging without scroll bleed.
+ * and Pointer Events dragging. Supports both Harmony mode (linked geometric rotation)
+ * and Free Pick mode (click-to-add up to 8 numbered points, independent dragging,
+ * right-click / double-click deletion, and keyboard nudging).
  *
- * 高 DPI 交互式色轮组件：基于原生 HTML5 Canvas 2D（适配 devicePixelRatio）绘制连续 360° 色相/饱和度色轮，叠加 SVG 和谐几何连线与主/联动控制点，支持 Pointer Events 60fps 平滑拖拽、联动点反向旋转与键盘微调。
+ * 高 DPI 交互式色轮组件：支持「和谐规则」模式（SVG 几何连线、主控点拖拽与联动点反向旋转）与「自由多点」模式（点击空白处新增编号色点、单点独立拖拽、右键/双击删除与键盘微调），保持 60fps 流畅响应与零滚动穿透。
  */
 import {
   useCallback,
@@ -12,18 +13,27 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from "react";
-import { clamp, hslToRgb, normalizeHue } from "../colorMath.ts";
+import {
+  clamp,
+  getReadableTextColor,
+  hslToRgb,
+  normalizeHue,
+} from "../colorMath.ts";
 import {
   cartesianToHueSaturation,
   hueSaturationToCartesian,
   type WheelHarmonySwatch,
+  type WheelMode,
 } from "../colorWheelHarmony.ts";
 import type { HarmonyRule, HslColor } from "../types.ts";
 
 export interface ColorWheelProps {
+  mode?: WheelMode;
   baseHsl: HslColor;
+  displayLightness?: number;
   harmony: HarmonyRule;
   swatches: readonly WheelHarmonySwatch[];
   activeSwatchId?: string | null;
@@ -31,6 +41,9 @@ export interface ColorWheelProps {
   ariaLabel: string;
   onChangeHueSaturation: (h: number, s: number) => void;
   onSelectSwatch?: (swatch: WheelHarmonySwatch) => void;
+  onFreeAddPoint?: (h: number, s: number) => string | null;
+  onFreeDragPoint?: (id: string, h: number, s: number) => void;
+  onFreeRemovePoint?: (id: string) => void;
 }
 
 const WHEEL_PADDING = 16;
@@ -87,7 +100,6 @@ function drawColorWheelCanvas(
     ctx.fillStyle = radial;
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
   } else if (typeof ctx.createImageData === "function") {
-    // Fallback for environments without createConicGradient
     const img = ctx.createImageData(pixelSize, pixelSize);
     const data = img.data;
     const pCenter = pixelSize / 2;
@@ -119,7 +131,9 @@ function drawColorWheelCanvas(
 }
 
 export default function ColorWheel({
+  mode = "harmony",
   baseHsl,
+  displayLightness,
   harmony,
   swatches,
   activeSwatchId,
@@ -127,12 +141,17 @@ export default function ColorWheel({
   ariaLabel,
   onChangeHueSaturation,
   onSelectSwatch,
+  onFreeAddPoint,
+  onFreeDragPoint,
+  onFreeRemovePoint,
 }: ColorWheelProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
+    mode: WheelMode;
     hueOffset: number;
+    targetId: string | null;
     swatch: WheelHarmonySwatch | null;
     startX: number;
     startY: number;
@@ -143,19 +162,24 @@ export default function ColorWheel({
   const cx = size / 2;
   const cy = size / 2;
   const radius = Math.max(1, size / 2 - WHEEL_PADDING);
+  const effectiveLightness =
+    typeof displayLightness === "number" && Number.isFinite(displayLightness)
+      ? displayLightness
+      : baseHsl.l;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    drawColorWheelCanvas(canvas, size, baseHsl.l);
-  }, [size, baseHsl.l]);
+    drawColorWheelCanvas(canvas, size, effectiveLightness);
+  }, [size, effectiveLightness]);
 
   const wheelNodes = useMemo(
     () =>
       swatches
         .filter((swatch) => swatch.showOnWheel)
-        .map((swatch) => ({
+        .map((swatch, idx) => ({
           swatch,
+          index: idx,
           point: hueSaturationToCartesian(
             swatch.hsl.h,
             swatch.hsl.s,
@@ -167,8 +191,9 @@ export default function ColorWheel({
     [swatches, cx, cy, radius],
   );
 
-  // Build geometric polygon path for multi-angle harmonies (triadic / split-complementary / tetradic)
+  // Build geometric polygon path only in Harmony mode for multi-angle harmonies
   const polygonPoints = useMemo(() => {
+    if (mode !== "harmony") return "";
     if (
       harmony !== "triadic" &&
       harmony !== "split-complementary" &&
@@ -180,23 +205,32 @@ export default function ColorWheel({
     return wheelNodes
       .map((node) => `${node.point.x.toFixed(1)},${node.point.y.toFixed(1)}`)
       .join(" ");
-  }, [harmony, wheelNodes]);
+  }, [mode, harmony, wheelNodes]);
 
-  const updateFromClientPoint = useCallback(
-    (clientX: number, clientY: number, hueOffset: number) => {
+  const clientToLocal = useCallback(
+    (clientX: number, clientY: number) => {
       const stage = stageRef.current;
-      if (!stage) return;
+      if (!stage) return null;
       const rect = stage.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const scaleX = size / rect.width;
-      const scaleY = size / rect.height;
-      const localX = (clientX - rect.left) * scaleX;
-      const localY = (clientY - rect.top) * scaleY;
-
-      const { h, s } = cartesianToHueSaturation(
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const localX = ((clientX - rect.left) * size) / rect.width;
+      const localY = ((clientY - rect.top) * size) / rect.height;
+      return {
         localX,
         localY,
+        dist: Math.hypot(localX - cx, localY - cy),
+      };
+    },
+    [size, cx, cy],
+  );
+
+  const updateHarmonyFromClient = useCallback(
+    (clientX: number, clientY: number, hueOffset: number) => {
+      const pos = clientToLocal(clientX, clientY);
+      if (!pos) return;
+      const { h, s } = cartesianToHueSaturation(
+        pos.localX,
+        pos.localY,
         cx,
         cy,
         radius,
@@ -205,7 +239,24 @@ export default function ColorWheel({
       const nextBaseHue = Math.round(normalizeHue(h - hueOffset)) % 360;
       onChangeHueSaturation(nextBaseHue, s);
     },
-    [size, cx, cy, radius, baseHsl.h, onChangeHueSaturation],
+    [clientToLocal, cx, cy, radius, baseHsl.h, onChangeHueSaturation],
+  );
+
+  const updateFreePointFromClient = useCallback(
+    (clientX: number, clientY: number, targetId: string, fallbackHue: number) => {
+      const pos = clientToLocal(clientX, clientY);
+      if (!pos) return;
+      const { h, s } = cartesianToHueSaturation(
+        pos.localX,
+        pos.localY,
+        cx,
+        cy,
+        radius,
+        fallbackHue,
+      );
+      onFreeDragPoint?.(targetId, h, s);
+    },
+    [clientToLocal, cx, cy, radius, onFreeDragPoint],
   );
 
   const handleStagePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -216,14 +267,64 @@ export default function ColorWheel({
     const handleBtn = target?.closest<HTMLElement>("[data-wheel-swatch-id]");
     const swatchId = handleBtn?.getAttribute("data-wheel-swatch-id");
     const matchedSwatch = swatchId
-      ? (swatches.find((item) => item.id === swatchId) ?? null)
+      ? swatches.find((item) => item.id === swatchId) ?? null
       : null;
 
-    const hueOffset = matchedSwatch ? matchedSwatch.hueOffset : 0;
+    if (mode === "free") {
+      if (matchedSwatch) {
+        onSelectSwatch?.(matchedSwatch);
+        dragRef.current = {
+          pointerId: event.pointerId,
+          mode: "free",
+          hueOffset: 0,
+          targetId: matchedSwatch.id,
+          swatch: matchedSwatch,
+          startX: event.clientX,
+          startY: event.clientY,
+          moved: false,
+        };
+        setDragging(true);
+      } else {
+        const pos = clientToLocal(event.clientX, event.clientY);
+        if (!pos || pos.dist > radius + 14) return;
+        const { h, s } = cartesianToHueSaturation(
+          pos.localX,
+          pos.localY,
+          cx,
+          cy,
+          radius,
+          baseHsl.h,
+        );
+        const createdId = onFreeAddPoint?.(h, s) ?? null;
+        if (createdId) {
+          dragRef.current = {
+            pointerId: event.pointerId,
+            mode: "free",
+            hueOffset: 0,
+            targetId: createdId,
+            swatch: null,
+            startX: event.clientX,
+            startY: event.clientY,
+            moved: false,
+          };
+          setDragging(true);
+        }
+      }
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        /* Ignore synthetic PointerEvent capture errors in tests. */
+      }
+      return;
+    }
 
+    // Harmony mode
+    const hueOffset = matchedSwatch ? matchedSwatch.hueOffset : 0;
     dragRef.current = {
       pointerId: event.pointerId,
+      mode: "harmony",
       hueOffset,
+      targetId: matchedSwatch?.id ?? null,
       swatch: matchedSwatch,
       startX: event.clientX,
       startY: event.clientY,
@@ -237,9 +338,8 @@ export default function ColorWheel({
       /* Ignore synthetic PointerEvent capture errors in tests. */
     }
 
-    // Clicking directly on the wheel surface (outside a harmony handle) immediately moves base color
     if (!matchedSwatch || matchedSwatch.isBase) {
-      updateFromClientPoint(event.clientX, event.clientY, 0);
+      updateHarmonyFromClient(event.clientX, event.clientY, 0);
     }
   };
 
@@ -256,8 +356,24 @@ export default function ColorWheel({
       activeDrag.moved = true;
     }
 
+    if (activeDrag.mode === "free") {
+      if (activeDrag.moved && activeDrag.targetId) {
+        updateFreePointFromClient(
+          event.clientX,
+          event.clientY,
+          activeDrag.targetId,
+          activeDrag.swatch?.hsl.h ?? baseHsl.h,
+        );
+      }
+      return;
+    }
+
     if (activeDrag.moved || !activeDrag.swatch || activeDrag.swatch.isBase) {
-      updateFromClientPoint(event.clientX, event.clientY, activeDrag.hueOffset);
+      updateHarmonyFromClient(
+        event.clientX,
+        event.clientY,
+        activeDrag.hueOffset,
+      );
     }
   };
 
@@ -265,7 +381,12 @@ export default function ColorWheel({
     const activeDrag = dragRef.current;
     if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
 
-    if (!activeDrag.moved && activeDrag.swatch && onSelectSwatch) {
+    if (
+      activeDrag.mode === "harmony" &&
+      !activeDrag.moved &&
+      activeDrag.swatch &&
+      onSelectSwatch
+    ) {
       onSelectSwatch(activeDrag.swatch);
     }
 
@@ -281,8 +402,48 @@ export default function ColorWheel({
     }
   };
 
-  const handleBaseKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+  const handleHandleKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    swatch: WheelHarmonySwatch,
+  ) => {
     const step = event.shiftKey ? 15 : 5;
+    if (mode === "free") {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onFreeDragPoint?.(
+          swatch.id,
+          normalizeHue(swatch.hsl.h + step),
+          swatch.hsl.s,
+        );
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onFreeDragPoint?.(
+          swatch.id,
+          normalizeHue(swatch.hsl.h - step),
+          swatch.hsl.s,
+        );
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        onFreeDragPoint?.(
+          swatch.id,
+          swatch.hsl.h,
+          clamp(swatch.hsl.s + step, 0, 100),
+        );
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        onFreeDragPoint?.(
+          swatch.id,
+          swatch.hsl.h,
+          clamp(swatch.hsl.s - step, 0, 100),
+        );
+      } else if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        onFreeRemovePoint?.(swatch.id);
+      }
+      return;
+    }
+
+    if (!swatch.isBase) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       onChangeHueSaturation(normalizeHue(baseHsl.h + step), baseHsl.s);
@@ -298,13 +459,34 @@ export default function ColorWheel({
     }
   };
 
+  const handleHandleContextMenu = (
+    event: MouseEvent<HTMLButtonElement>,
+    swatch: WheelHarmonySwatch,
+  ) => {
+    if (mode !== "free") return;
+    event.preventDefault();
+    event.stopPropagation();
+    onFreeRemovePoint?.(swatch.id);
+  };
+
+  const handleHandleDoubleClick = (
+    event: MouseEvent<HTMLButtonElement>,
+    swatch: WheelHarmonySwatch,
+  ) => {
+    if (mode !== "free") return;
+    event.preventDefault();
+    event.stopPropagation();
+    onFreeRemovePoint?.(swatch.id);
+  };
+
   return (
     <div
       ref={stageRef}
-      className={`cp-wheel-stage${dragging ? " is-dragging" : ""}`}
+      className={`cp-wheel-stage${dragging ? " is-dragging" : ""}${mode === "free" ? " is-free-mode" : ""}`}
       style={{ width: `${size}px`, height: `${size}px` }}
       role="application"
       aria-label={ariaLabel}
+      data-wheel-mode={mode}
       onPointerDown={handleStagePointerDown}
       onPointerMove={handleStagePointerMove}
       onPointerUp={finishDrag}
@@ -332,63 +514,81 @@ export default function ColorWheel({
         height={size}
         aria-hidden="true"
       >
-        {/* Connecting polygon for geometric harmony rules */}
-        {polygonPoints && (
+        {mode === "harmony" && polygonPoints && (
           <>
             <polygon points={polygonPoints} className="cp-wheel-poly-shadow" />
             <polygon points={polygonPoints} className="cp-wheel-poly" />
           </>
         )}
 
-        {/* Radial spokes from center to each harmony point */}
-        {wheelNodes.map(({ swatch, point }) => (
-          <g key={swatch.id}>
-            <line
-              x1={cx}
-              y1={cy}
-              x2={point.x}
-              y2={point.y}
-              className={`cp-wheel-spoke-shadow${swatch.isBase ? " is-base" : ""}`}
-            />
-            <line
-              x1={cx}
-              y1={cy}
-              x2={point.x}
-              y2={point.y}
-              className={`cp-wheel-spoke${swatch.isBase ? " is-base" : ""}`}
-            />
-          </g>
-        ))}
+        {mode === "harmony" &&
+          wheelNodes.map(({ swatch, point }) => (
+            <g key={swatch.id}>
+              <line
+                x1={cx}
+                y1={cy}
+                x2={point.x}
+                y2={point.y}
+                className={`cp-wheel-spoke-shadow${swatch.isBase ? " is-base" : ""}`}
+              />
+              <line
+                x1={cx}
+                y1={cy}
+                x2={point.x}
+                y2={point.y}
+                className={`cp-wheel-spoke${swatch.isBase ? " is-base" : ""}`}
+              />
+            </g>
+          ))}
 
         {/* Center anchor dot */}
         <circle cx={cx} cy={cy} r={3.5} className="cp-wheel-center-dot" />
       </svg>
 
       {/* Interactive handle controls */}
-      {wheelNodes.map(({ swatch, point }) => {
+      {wheelNodes.map(({ swatch, index, point }) => {
         const isSelected = activeSwatchId === swatch.id;
+        const isFree = mode === "free";
+        const ink = isFree ? getReadableTextColor(swatch.hex) : undefined;
         return (
           <button
             key={swatch.id}
             type="button"
-            className={`cp-wheel-handle${swatch.isBase ? " is-base" : " is-harmony"}${isSelected ? " is-selected" : ""}`}
+            className={`cp-wheel-handle${isFree ? " is-free" : swatch.isBase ? " is-base" : " is-harmony"}${isSelected ? " is-selected" : ""}`}
             data-wheel-swatch-id={swatch.id}
             data-wheel-hex={swatch.hex}
+            data-wheel-index={index + 1}
             style={{
               left: `${(point.x / size) * 100}%`,
               top: `${(point.y / size) * 100}%`,
               backgroundColor: swatch.hex,
+              color: ink,
             }}
-            aria-label={`${swatch.hex} (H ${swatch.hsl.h}°, S ${swatch.hsl.s}%, L ${swatch.hsl.l}%)`}
-            title={`${swatch.hex} · hsl(${swatch.hsl.h}, ${swatch.hsl.s}%, ${swatch.hsl.l}%)`}
-            onKeyDown={swatch.isBase ? handleBaseKeyDown : undefined}
+            aria-label={
+              isFree
+                ? `#${index + 1} ${swatch.hex} (H ${swatch.hsl.h}°, S ${swatch.hsl.s}%, L ${swatch.hsl.l}%)`
+                : `${swatch.hex} (H ${swatch.hsl.h}°, S ${swatch.hsl.s}%, L ${swatch.hsl.l}%)`
+            }
+            title={
+              isFree
+                ? `#${index + 1} · ${swatch.hex} · hsl(${swatch.hsl.h}, ${swatch.hsl.s}%, ${swatch.hsl.l}%)`
+                : `${swatch.hex} · hsl(${swatch.hsl.h}, ${swatch.hsl.s}%, ${swatch.hsl.l}%)`
+            }
+            onKeyDown={(e) => handleHandleKeyDown(e, swatch)}
+            onContextMenu={(e) => handleHandleContextMenu(e, swatch)}
+            onDoubleClick={(e) => handleHandleDoubleClick(e, swatch)}
             onClick={(e) => {
-              // Keyboard activation (Enter/Space) triggers click with detail === 0
               if (e.detail === 0 && onSelectSwatch) {
                 onSelectSwatch(swatch);
               }
             }}
-          />
+          >
+            {isFree && (
+              <span className="cp-wheel-handle-num" aria-hidden="true">
+                {index + 1}
+              </span>
+            )}
+          </button>
         );
       })}
     </div>

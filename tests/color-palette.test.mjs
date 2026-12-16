@@ -77,12 +77,18 @@ import {
   reorderTrayColorsState,
 } from "../src/features/color-palette/colorTray.ts";
 import {
+  MAX_FREE_PICK_COLORS,
   WHEEL_HARMONY_RULES,
+  addFreePickPoint,
   buildHarmonyCssVariables,
   cartesianToHueSaturation,
+  freePointsToWheelSwatches,
   generateWheelHarmonyPalette,
   hueSaturationToCartesian,
+  inheritFreePointsFromSwatches,
+  removeFreePickPoint,
   sanitizeHsl,
+  updateFreePickPoint,
 } from "../src/features/color-palette/colorWheelHarmony.ts";
 import {
   EXPORT_FORMATS,
@@ -309,6 +315,41 @@ test("colorWheelHarmony engine maps polar coordinates accurately and generates b
   for (const sw of triadic) {
     assert.ok(css.includes(sw.hex));
   }
+
+  // Free Pick pure state transitions: lossless inherit, independent update, cap at 8, min 1 remove
+  let freePts = inheritFreePointsFromSwatches(triadic);
+  assert.equal(freePts.length, 5);
+  assert.deepEqual(
+    freePointsToWheelSwatches(freePts).map((s) => s.hex),
+    triadic.map((s) => s.hex),
+  );
+
+  // Independent lightness update on point #2 leaves point #1 untouched
+  const p0Before = { ...freePts[0].hsl };
+  freePts = updateFreePickPoint(freePts, freePts[1].id, { l: 82 });
+  assert.deepEqual(freePts[0].hsl, p0Before);
+  assert.equal(freePts[1].hsl.l, 82);
+
+  // Add up to MAX_FREE_PICK_COLORS (8) then verify cap
+  while (freePts.length < MAX_FREE_PICK_COLORS) {
+    const res = addFreePickPoint(freePts, { h: 45, s: 70, l: 55 });
+    assert.equal(res.atLimit, false);
+    assert.ok(res.added);
+    freePts = res.points;
+  }
+  const capped = addFreePickPoint(freePts, { h: 10, s: 80, l: 50 });
+  assert.equal(capped.atLimit, true);
+  assert.equal(capped.points.length, MAX_FREE_PICK_COLORS);
+
+  // Remove down to 1 point -> final removal is rejected (min 1)
+  while (freePts.length > 1) {
+    const rm = removeFreePickPoint(freePts, freePts[0].id);
+    assert.equal(rm.removed, true);
+    freePts = rm.points;
+  }
+  const minGuard = removeFreePickPoint(freePts, freePts[0].id);
+  assert.equal(minGuard.removed, false);
+  assert.equal(minGuard.points.length, 1);
 });
 
 test("applyHarmonyWithLocks preserves locked swatches and resizeSwatches clamps to 3..6", () => {
@@ -1579,6 +1620,60 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(wheelApplyBtn);
     await act(async () => wheelApplyBtn.click());
     assert.equal(host.querySelectorAll(".cp-swatch-card").length, 4);
+
+    // Return to Color Wheel -> switch to Free Pick mode -> inherits 4 tetradic colors losslessly
+    await act(async () => wheelTabBtn.click());
+    const freeModeBtn = host.querySelector('[data-wheel-mode-btn="free"]');
+    assert.ok(freeModeBtn);
+    await act(async () => freeModeBtn.click());
+    assert.equal(host.querySelector(".cp-wheel-stage")?.getAttribute("data-wheel-mode"), "free");
+    assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 4);
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 4);
+
+    // Add 3 random points -> total 7 colors (verifying >6 support into main Editor)
+    const addRandomFreeBtn = host.querySelector(".cp-wheel-free-actions button:first-child");
+    assert.ok(addRandomFreeBtn);
+    for (let i = 0; i < 3; i++) {
+      await act(async () => addRandomFreeBtn.click());
+    }
+    assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 7);
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 7);
+
+    // Delete 1 point via card remove button -> 6 colors remain with sequential numbering 1..6
+    const firstRemoveBtn = host.querySelector(".cp-wheel-remove-btn");
+    assert.ok(firstRemoveBtn);
+    await act(async () => firstRemoveBtn.click());
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 6);
+    assert.deepEqual(
+      [...host.querySelectorAll(".cp-wheel-handle.is-free")].map((el) =>
+        el.getAttribute("data-wheel-index"),
+      ),
+      ["1", "2", "3", "4", "5", "6"],
+    );
+
+    // Right-click a free handle on the wheel -> removes it (5 remain)
+    const secondFreeHandle = host.querySelectorAll(".cp-wheel-handle.is-free")[1];
+    await act(async () => {
+      secondFreeHandle.dispatchEvent(
+        new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }),
+      );
+    });
+    assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 5);
+
+    // Add 2 more -> 7 colors -> Apply to Editor -> Editor loads all 7 colors cleanly
+    await act(async () => addRandomFreeBtn.click());
+    await act(async () => addRandomFreeBtn.click());
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 7);
+    const expectedFreeHexes = [...host.querySelectorAll(".cp-wheel-swatch-item")].map(
+      (el) => el.getAttribute("data-wheel-card-hex"),
+    );
+    await act(async () =>
+      host.querySelector(".cp-wheel-workflow-bar .cp-btn-primary").click(),
+    );
+    const editorHexes = [...host.querySelectorAll(".cp-swatch-hex-hero")].map(
+      (el) => el.textContent,
+    );
+    assert.deepEqual(editorHexes, expectedFreeHexes);
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

@@ -22,6 +22,15 @@ export const WHEEL_HARMONY_RULES: readonly HarmonyRule[] = [
 export const DEFAULT_ANALOGOUS_SPREAD = 30;
 export const MIN_ANALOGOUS_SPREAD = 15;
 export const MAX_ANALOGOUS_SPREAD = 45;
+export const MIN_FREE_PICK_COLORS = 1;
+export const MAX_FREE_PICK_COLORS = 8;
+
+export type WheelMode = "harmony" | "free";
+
+export interface FreePickPoint {
+  id: string;
+  hsl: HslColor;
+}
 
 export type WheelRoleKey =
   | "wheelRoleBase"
@@ -30,7 +39,8 @@ export type WheelRoleKey =
   | "wheelRoleSupport"
   | "wheelRoleTint"
   | "wheelRoleShade"
-  | "wheelRoleHarmony";
+  | "wheelRoleHarmony"
+  | "wheelRoleCustom";
 
 export interface WheelHarmonySwatch {
   id: string;
@@ -440,15 +450,137 @@ export function generateWheelHarmonyPalette(
   }
 }
 
+let freePointCounter = 0;
+
+export function createFreePickPoint(
+  hsl: HslColor,
+  id?: string,
+): FreePickPoint {
+  freePointCounter += 1;
+  return {
+    id: id ?? `free-${freePointCounter}-${Math.random().toString(36).slice(2, 6)}`,
+    hsl: sanitizeHsl(hsl),
+  };
+}
+
 /**
- * Format a harmony palette as a clean `:root { --color-1: #...; }` CSS variables snippet.
+ * Losslessly inherit current wheel harmony swatches as independent Free Pick points.
+ */
+export function inheritFreePointsFromSwatches(
+  swatches: readonly WheelHarmonySwatch[],
+): FreePickPoint[] {
+  const source = swatches.slice(0, MAX_FREE_PICK_COLORS);
+  if (source.length === 0) {
+    return [createFreePickPoint({ h: 217, s: 91, l: 60 })];
+  }
+  return source.map((swatch, idx) =>
+    createFreePickPoint(swatch.hsl, `free-init-${idx + 1}-${swatch.id}`),
+  );
+}
+
+/**
+ * Project Free Pick points into the shared `WheelHarmonySwatch[]` presentation model
+ * with sequential 1-based numbering.
+ */
+export function freePointsToWheelSwatches(
+  points: readonly FreePickPoint[],
+): WheelHarmonySwatch[] {
+  return points.map((point, idx) => {
+    const clean = sanitizeHsl(point.hsl);
+    return {
+      id: point.id,
+      roleKey: "wheelRoleCustom",
+      roleIndex: idx + 1,
+      hex: hslToHex(clean),
+      hsl: clean,
+      hueOffset: 0,
+      isBase: idx === 0,
+      showOnWheel: true,
+    };
+  });
+}
+
+/**
+ * Append a new point in Free Pick mode up to `MAX_FREE_PICK_COLORS`.
+ */
+export function addFreePickPoint(
+  points: readonly FreePickPoint[],
+  hsl: HslColor,
+  id?: string,
+): { points: FreePickPoint[]; added: FreePickPoint | null; atLimit: boolean } {
+  if (points.length >= MAX_FREE_PICK_COLORS) {
+    return { points: [...points], added: null, atLimit: true };
+  }
+  const added = createFreePickPoint(hsl, id);
+  return {
+    points: [...points, added],
+    added,
+    atLimit: false,
+  };
+}
+
+/**
+ * Independently update one Free Pick point's HSL channels without affecting siblings.
+ */
+export function updateFreePickPoint(
+  points: readonly FreePickPoint[],
+  id: string,
+  patch: Partial<HslColor>,
+): FreePickPoint[] {
+  return points.map((point) =>
+    point.id === id
+      ? {
+          ...point,
+          hsl: sanitizeHsl({
+            h: patch.h ?? point.hsl.h,
+            s: patch.s ?? point.hsl.s,
+            l: patch.l ?? point.hsl.l,
+          }),
+        }
+      : point,
+  );
+}
+
+/**
+ * Remove a Free Pick point while enforcing `MIN_FREE_PICK_COLORS` (at least 1 point).
+ */
+export function removeFreePickPoint(
+  points: readonly FreePickPoint[],
+  id: string,
+): { points: FreePickPoint[]; removed: boolean; nextActiveId: string | null } {
+  if (points.length <= MIN_FREE_PICK_COLORS) {
+    return {
+      points: [...points],
+      removed: false,
+      nextActiveId: points[0]?.id ?? null,
+    };
+  }
+  const idx = points.findIndex((p) => p.id === id);
+  if (idx === -1) {
+    return {
+      points: [...points],
+      removed: false,
+      nextActiveId: points[0]?.id ?? null,
+    };
+  }
+  const next = [...points.slice(0, idx), ...points.slice(idx + 1)];
+  const nextActive = next[Math.min(idx, next.length - 1)] ?? null;
+  return {
+    points: next,
+    removed: true,
+    nextActiveId: nextActive?.id ?? null,
+  };
+}
+
+/**
+ * Format a harmony or custom wheel palette as a clean `:root { --color-1: #...; }` CSS snippet.
  */
 export function buildHarmonyCssVariables(
   swatches: readonly WheelHarmonySwatch[],
-  rule: HarmonyRule,
+  ruleLabel: HarmonyRule | "custom",
 ): string {
   const lines = [
-    `/* Color Wheel Harmony: ${rule} */`,
+    `/* Color Wheel Palette: ${ruleLabel} */`,
     ":root {",
     ...swatches.map(
       (swatch, idx) =>

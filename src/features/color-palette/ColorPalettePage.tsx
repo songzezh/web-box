@@ -49,6 +49,11 @@ import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
 import { MAX_SYNTH_PALETTE_COLORS, MIN_SYNTH_PALETTE_COLORS } from "./colorTray.ts";
+import {
+  createFreePickPoint,
+  type FreePickPoint,
+  type WheelMode,
+} from "./colorWheelHarmony.ts";
 import { useColorPaletteTranslation } from "./i18n.ts";
 import {
   loadClassicPaletteCatalog,
@@ -136,11 +141,15 @@ export default function ColorPalettePage() {
   const colorTray = useColorTray();
 
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
+  const [wheelMode, setWheelMode] = useState<WheelMode>("harmony");
   const [wheelBaseHsl, setWheelBaseHsl] = useState<HslColor>(() =>
     hexToHsl(DEFAULT_BASE_COLOR),
   );
   const [wheelHarmony, setWheelHarmony] =
     useState<HarmonyRule>("complementary");
+  const [wheelFreePoints, setWheelFreePoints] = useState<FreePickPoint[]>(() => [
+    createFreePickPoint(hexToHsl(DEFAULT_BASE_COLOR), "free-seed-1"),
+  ]);
   const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
   const [converterAlpha, setConverterAlpha] = useState<number>(1);
   const [baseInput, setBaseInput] = useState<{
@@ -396,13 +405,17 @@ export default function ColorPalettePage() {
   );
 
   const handleApplyWheelPaletteToEditor = useCallback(
-    (colors: string[], rule: HarmonyRule, nextBaseHex: string) => {
-      const sliced = colors.slice(0, MAX_SWATCH_COUNT);
-      const primary = nextBaseHex || sliced[0] || DEFAULT_BASE_COLOR;
+    (colors: string[], rule: HarmonyRule | "custom", nextBaseHex: string) => {
+      const sliced = colors.slice(0, MAX_SYNTH_PALETTE_COLORS);
+      const primary = sliced[0] || nextBaseHex || DEFAULT_BASE_COLOR;
       setBaseColor(primary);
       setBaseInput({ sourceHex: primary, value: primary, invalid: false });
-      setHarmony(rule);
-      setActivePaletteName("");
+      if (rule !== "custom") {
+        setHarmony(rule);
+        setActivePaletteName("");
+      } else {
+        setActivePaletteName(label("wheelModeFree"));
+      }
       setActivePaletteMeta(null);
       setSwatches(
         sliced.map((hex, idx) => ({
@@ -414,10 +427,12 @@ export default function ColorPalettePage() {
       setSelectedIndex(0);
       setActiveTab("generator");
       toast.success(
-        label("wheelAppliedToEditor", {
-          harmony: label(`harmony.${rule}`),
-          count: sliced.length,
-        }),
+        rule === "custom"
+          ? label("wheelAppliedCustomToEditor", { count: sliced.length })
+          : label("wheelAppliedToEditor", {
+              harmony: label(`harmony.${rule}`),
+              count: sliced.length,
+            }),
       );
     },
     [label],
@@ -792,13 +807,18 @@ export default function ColorPalettePage() {
           </>
         ) : activeTab === "wheel" ? (
           <ColorWheelPanel
+            mode={wheelMode}
             baseHsl={wheelBaseHsl}
             harmony={wheelHarmony}
+            freePoints={wheelFreePoints}
             isSavedInTray={colorTray.hasHex}
+            onChangeMode={setWheelMode}
             onChangeBaseHsl={setWheelBaseHsl}
             onChangeHarmony={setWheelHarmony}
+            onChangeFreePoints={setWheelFreePoints}
             onCopyColor={handleCopyColor}
             onCopyCss={handleCopyCssSnippet}
+            onNotifyInfo={(msg) => toast.info(msg)}
             onApplyPaletteToEditor={handleApplyWheelPaletteToEditor}
             onSaveToTray={(hex, name) => handleSaveToTray(hex, name, "wheel")}
             onSaveAllToTray={handleSaveAllWheelToTray}
