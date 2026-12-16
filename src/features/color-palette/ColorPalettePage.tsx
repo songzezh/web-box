@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import {
   ArrowLeftRight,
+  Compass,
   Droplets,
   FilePlus2,
   Minus,
@@ -31,6 +32,7 @@ import {
   createSwatchId,
   generateHarmonyColors,
   generateRandomHex,
+  hexToHsl,
   parseColorInput,
   resizeSwatches,
 } from "./colorMath.ts";
@@ -38,6 +40,7 @@ import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.ts
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ColorConverterPanel from "./components/ColorConverterPanel.tsx";
 import ColorTrayBar from "./components/ColorTrayBar.tsx";
+import ColorWheelPanel from "./components/ColorWheelPanel.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
 import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
@@ -57,6 +60,7 @@ import type {
   ClassicPalette,
   ColorFormat,
   HarmonyRule,
+  HslColor,
   PaletteSwatch,
   PaletteWorkspaceTab,
   SavedColorSource,
@@ -132,6 +136,11 @@ export default function ColorPalettePage() {
   const colorTray = useColorTray();
 
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
+  const [wheelBaseHsl, setWheelBaseHsl] = useState<HslColor>(() =>
+    hexToHsl(DEFAULT_BASE_COLOR),
+  );
+  const [wheelHarmony, setWheelHarmony] =
+    useState<HarmonyRule>("complementary");
   const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
   const [converterAlpha, setConverterAlpha] = useState<number>(1);
   const [baseInput, setBaseInput] = useState<{
@@ -386,6 +395,68 @@ export default function ColorPalettePage() {
     [applyBaseColor, label],
   );
 
+  const handleApplyWheelPaletteToEditor = useCallback(
+    (colors: string[], rule: HarmonyRule, nextBaseHex: string) => {
+      const sliced = colors.slice(0, MAX_SWATCH_COUNT);
+      const primary = nextBaseHex || sliced[0] || DEFAULT_BASE_COLOR;
+      setBaseColor(primary);
+      setBaseInput({ sourceHex: primary, value: primary, invalid: false });
+      setHarmony(rule);
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches(
+        sliced.map((hex, idx) => ({
+          id: createSwatchId(idx),
+          hex,
+          locked: false,
+        })),
+      );
+      setSelectedIndex(0);
+      setActiveTab("generator");
+      toast.success(
+        label("wheelAppliedToEditor", {
+          harmony: label(`harmony.${rule}`),
+          count: sliced.length,
+        }),
+      );
+    },
+    [label],
+  );
+
+  const handleSaveAllWheelToTray = useCallback(
+    (items: { hex: string; name?: string }[]) => {
+      let added = 0;
+      let hitFull = false;
+      for (const item of items) {
+        const outcome = colorTray.addColor({
+          hex: item.hex,
+          name: item.name,
+          source: "wheel",
+        });
+        if (outcome.status === "added") {
+          added += 1;
+        } else if (outcome.status === "full") {
+          hitFull = true;
+        }
+      }
+      if (added > 0 && hitFull) {
+        toast.warning(
+          label("wheelSavedAllTrayPartial", {
+            added,
+            max: colorTray.maxColors,
+          }),
+        );
+      } else if (added > 0) {
+        toast.success(label("wheelSavedAllTray", { added }));
+      } else if (hitFull) {
+        toast.warning(label("trayFullToast", { max: colorTray.maxColors }));
+      } else {
+        toast.info(label("wheelSavedAllTrayDup"));
+      }
+    },
+    [colorTray, label],
+  );
+
   const handleSaveToTray = useCallback(
     (hex: string, name?: string, source?: SavedColorSource) => {
       const outcome = colorTray.addColor({ hex, name, source });
@@ -473,6 +544,16 @@ export default function ColorPalettePage() {
             >
               <Palette size={15} aria-hidden="true" />
               <span>{label("tabGenerator")}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "wheel"}
+              className={`cp-view-tab${activeTab === "wheel" ? " is-active" : ""}`}
+              onClick={() => handleSelectTab("wheel")}
+            >
+              <Compass size={15} aria-hidden="true" />
+              <span>{label("tabWheel")}</span>
             </button>
             <button
               type="button"
@@ -709,6 +790,19 @@ export default function ColorPalettePage() {
               onDownloadCode={handleDownloadExport}
             />
           </>
+        ) : activeTab === "wheel" ? (
+          <ColorWheelPanel
+            baseHsl={wheelBaseHsl}
+            harmony={wheelHarmony}
+            isSavedInTray={colorTray.hasHex}
+            onChangeBaseHsl={setWheelBaseHsl}
+            onChangeHarmony={setWheelHarmony}
+            onCopyColor={handleCopyColor}
+            onCopyCss={handleCopyCssSnippet}
+            onApplyPaletteToEditor={handleApplyWheelPaletteToEditor}
+            onSaveToTray={(hex, name) => handleSaveToTray(hex, name, "wheel")}
+            onSaveAllToTray={handleSaveAllWheelToTray}
+          />
         ) : activeTab === "converter" ? (
           <ColorConverterPanel
             hex={converterHex}

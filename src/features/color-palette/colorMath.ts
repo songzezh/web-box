@@ -40,6 +40,7 @@ export const HARMONY_RULES: readonly HarmonyRule[] = [
   "complementary",
   "split-complementary",
   "triadic",
+  "tetradic",
 ] as const;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -1053,6 +1054,23 @@ export function generateHarmonyColors(
         baseTint,
         triadATint,
         triadBShade,
+      ];
+      return full.slice(0, targetCount);
+    }
+
+    case "tetradic": {
+      const quadA = make(90, -4, clamp(base.l + 4, 34, 68));
+      const quadB = make(180, -4, clamp(base.l, 32, 64));
+      const quadC = make(270, -4, clamp(base.l - 4, 28, 62));
+      const baseTint = make(0, -12, clamp(base.l + 24, 68, 90));
+      const compShade = make(180, 4, clamp(base.l - 18, 18, 42));
+      const full = [
+        normalizedBase,
+        quadA,
+        quadB,
+        quadC,
+        baseTint,
+        compShade,
       ];
       return full.slice(0, targetCount);
     }

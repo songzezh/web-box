@@ -6,19 +6,24 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     module: "design",
     name: "Color Palette",
     summary:
-      "Generate, convert, preview, and export color palettes with a built-in bidirectional Color Converter, Classic Palettes, Single Colors, Data Builder, and Color Tray.",
+      "Generate, explore on an interactive Color Wheel, convert, preview, and export color palettes with a built-in bidirectional Color Converter, Classic Palettes, Single Colors, Data Builder, and Color Tray.",
     quickStart: [
-      "In the Palette Generator tab, pick a base color or enter a HEX/RGB/HSL value and choose a harmony rule (Analogous, Triad, Complementary, etc.).",
-      "Adjust swatch count (3–8), lock favorite swatches, press Space to randomize unlocked colors, and fine-tune any swatch with HSL sliders.",
+      "In the Palette Generator tab, pick a base color or enter a HEX/RGB/HSL value, choose one of 6 harmony rules, adjust swatch count (3–6), lock favorite swatches, or press Space to randomize unlocked colors.",
+      "Switch to the Color Wheel tab to drag the base or harmony handles on the interactive 360° wheel, tune overall lightness (and analogous spread), copy HEX/RGB/HSL or CSS variables, or click Apply to Editor.",
       "Switch to Color Converter to convert colors bidirectionally across HEX, RGB, HSL, HSV, CMYK, and OKLCH with alpha support.",
-      "Browse Classic Palettes or Single Colors, save favorite swatches into the top Color Tray (up to 16 colors), or synthesize a new palette directly from tray colors.",
+      "Browse Classic Palettes or Single Colors, save favorite swatches into the top Color Tray (up to 16 colors), or synthesize a new palette (2–8 colors) directly from tray colors.",
       "Review the live UI preview and WCAG contrast checks, then copy or download as CSS Variables, Tailwind Config, SCSS, JSON, or a Palette PNG image.",
     ],
     features: [
       {
         title: "Palette Generator, UI Preview & WCAG Contrast",
         description:
-          "Supports 7 color harmony rules, 3–8 swatches, per-swatch locking, HSL fine-tuning, live UI component preview, WCAG AA/AAA contrast checking, and CSS/Tailwind/SCSS/JSON/PNG export.",
+          "Supports 6 color harmony rules (Monochromatic, Analogous, Complementary, Split-Complementary, Triadic, Tetradic), 3–6 swatches, per-swatch locking, HSL fine-tuning, live UI component preview, WCAG AA/AAA contrast checking, and CSS/Tailwind/SCSS/JSON/PNG export.",
+      },
+      {
+        title: "Interactive Color Wheel & Harmony Generator",
+        description:
+          "High-DPI Canvas 360° color wheel with live geometric harmony lines, smooth pointer/touch handle dragging (including reverse rotation from harmony handles), lightness & analogous-spread sliders, EyeDropper support, Pantone card preview, one-click CSS variables copy, Color Tray saving, and Apply to Editor.",
       },
       {
         title: "Bidirectional Color Converter",
@@ -33,7 +38,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       {
         title: "Color Tray Bar & Data Builder",
         description:
-          "Collect up to 16 single colors in the top tray (manual HEX add, reorder, Pantone preview, synthesize 3–8 color palettes), or use Data Builder to batch-extract HEX codes and validate structured palette JSON.",
+          "Collect up to 16 single colors in the top tray (manual HEX add, reorder, Pantone preview, synthesize 2–8 color palettes), or use Data Builder to batch-extract HEX codes and validate structured palette JSON.",
       },
     ],
     shortcuts: [
@@ -42,11 +47,16 @@ export const colorPaletteGuide: LocalizedToolGuide = {
         action:
           "Randomize unlocked swatches in the Palette Generator tab (when no input or modal is focused)",
       },
+      {
+        keys: "Arrow Keys",
+        action:
+          "Nudge Hue (Left/Right) and Saturation (Up/Down) when the Color Wheel base handle is focused (hold Shift for larger steps)",
+      },
     ],
     tipsOrLimits: [
       "Pure in-memory execution with zero localStorage persistence; refreshing the page resets the current palette and Color Tray.",
-      "The Color Tray holds up to 16 deduplicated colors, and palette synthesis accepts 3 to 8 colors.",
-      "All color math, WCAG contrast calculations, and PNG palette image rendering run locally in the browser.",
+      "The Color Tray holds up to 16 deduplicated colors, and palette synthesis accepts 2 to 8 colors.",
+      "All color math, Color Wheel rendering, WCAG contrast calculations, and PNG palette image rendering run locally in the browser.",
     ],
     faq: [
       {
@@ -60,19 +70,24 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     module: "design",
     name: "配色工具",
     summary:
-      "集配色生成、全格式双向色彩转换、经典色卡库、单色库、色卡数据构建器与单色暂存条于一体的本地配色工作台。",
+      "集配色生成、交互式色轮配色、全格式双向色彩转换、经典色卡库、单色库、色卡数据构建器与单色暂存条于一体的本地配色工作台。",
     quickStart: [
-      "在「配色生成」主画板中选择基准色或输入 HEX/RGB/HSL 色值，并选择色彩和谐规则（类似色、三色、互补色等）。",
-      "按需增减色块数量（3–8 个）、锁定满意色块，按空格键（Space）随机刷新未锁定色块，并可用 HSL 滑块微调单色。",
+      "在「配色生成」主画板中选择基准色或输入 HEX/RGB/HSL 色值，切换 6 种和谐规则、调节色块数（3–6 个）、锁定色块或按空格键（Space）随机刷新未锁定色块。",
+      "切换至「色轮配色」标签，可在 360° 交互式色轮上拖拽基准色或和谐点实时旋转、调节整体明度（及类似色夹角跨度），一键复制色值/CSS 变量、记录到单色盘或应用到主画板。",
       "切换至「色彩转换」标签，可在 HEX、RGB、HSL、HSV、CMYK、OKLCH 间双向实时转换并调节透明度（Alpha）。",
-      "浏览「经典色卡」或「单色库」，将喜欢的颜色加入顶部「单色暂存条」（最多 16 色），或一键由暂存色合成新配色方案。",
+      "浏览「经典色卡」或「单色库」，将喜欢的颜色加入顶部「单色暂存条」（最多 16 色），或一键由暂存色合成新配色方案（2–8 色）。",
       "检查实时 UI 预览与 WCAG 对比度结果，最后复制或下载为 CSS 变量、Tailwind 配置、SCSS、JSON 或色卡 PNG 图片。",
     ],
     features: [
       {
         title: "主画板配色生成、UI 预览与 WCAG 检查",
         description:
-          "支持 7 种色彩理论规则、3–8 个色块调节、单色锁定、HSL 微调、实时 UI 组件预览、WCAG 对比度检查，以及 CSS / Tailwind / SCSS / JSON / PNG 图片导出。",
+          "支持 6 种色彩理论规则（单色系、类似色、互补色、分裂互补、三色系、四色系）、3–6 个色块调节、单色锁定、HSL 微调、实时 UI 组件预览、WCAG 对比度检查，以及 CSS / Tailwind / SCSS / JSON / PNG 图片导出。",
+      },
+      {
+        title: "交互式色轮与色彩和谐配色生成器",
+        description:
+          "基于高 DPI 原生 Canvas 绘制 360° 连续色轮与和谐几何连线，支持鼠标/触摸拖拽基准色与联动点反向旋转、整体明度与类似色夹角调节、屏幕吸管取色、潘通色卡预览、一键复制 CSS 变量、记录单色盘及载入主画板。",
       },
       {
         title: "双向全格式色彩转换",
@@ -87,7 +102,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       {
         title: "单色暂存条与色卡数据构建器",
         description:
-          "顶部单色暂存条支持跨视图暂存最多 16 个颜色（手动添加、排序、Pantone 预览、合成 3–8 色方案）；「数据构建」面板支持批量提取 HEX 并生成符合规范的色卡 JSON。",
+          "顶部单色暂存条支持跨视图暂存最多 16 个颜色（手动添加、排序、Pantone 预览、合成 2–8 色方案）；「数据构建」面板支持批量提取 HEX 并生成符合规范的色卡 JSON。",
       },
     ],
     shortcuts: [
@@ -95,11 +110,15 @@ export const colorPaletteGuide: LocalizedToolGuide = {
         keys: "Space",
         action: "在「配色生成」视图且未聚焦输入框/弹窗时，随机刷新未锁定的色块",
       },
+      {
+        keys: "方向键",
+        action: "在「色轮配色」聚焦主控点时微调色相（左/右）与饱和度（上/下），按住 Shift 步进更大",
+      },
     ],
     tipsOrLimits: [
       "纯内存运行，不写入 localStorage；刷新或关闭页面会重置当前配色与单色暂存条。",
-      "单色暂存条最多保存 16 个去重颜色，由暂存条合成配色方案支持 3–8 个颜色。",
-      "所有色彩计算、WCAG 对比度评估与 PNG 色卡导出均在浏览器本地完成，不上传任何数据。",
+      "单色暂存条最多保存 16 个去重颜色，由暂存条合成配色方案支持 2–8 个颜色。",
+      "所有色彩计算、色轮渲染、WCAG 对比度评估与 PNG 色卡导出均在浏览器本地完成，不上传任何数据。",
     ],
     faq: [
       {

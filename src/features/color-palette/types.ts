@@ -76,7 +76,8 @@ export type HarmonyRule =
   | "analogous"
   | "complementary"
   | "split-complementary"
-  | "triadic";
+  | "triadic"
+  | "tetradic";
 
 export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "cmyk" | "oklch";
 
@@ -86,6 +87,7 @@ export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
 export type PaletteWorkspaceTab =
   | "generator"
+  | "wheel"
   | "converter"
   | "classics"
   | "singles"
@@ -183,6 +185,7 @@ export interface SingleColorCatalog {
 
 export type SavedColorSource =
   | "editor"
+  | "wheel"
   | "palette"
   | "single-library"
   | "converter"

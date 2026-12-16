@@ -77,6 +77,14 @@ import {
   reorderTrayColorsState,
 } from "../src/features/color-palette/colorTray.ts";
 import {
+  WHEEL_HARMONY_RULES,
+  buildHarmonyCssVariables,
+  cartesianToHueSaturation,
+  generateWheelHarmonyPalette,
+  hueSaturationToCartesian,
+  sanitizeHsl,
+} from "../src/features/color-palette/colorWheelHarmony.ts";
+import {
   EXPORT_FORMATS,
   formatPaletteExport,
   getExportFileMeta,
@@ -223,7 +231,8 @@ test("colorTray pure state helpers normalize, deduplicate, cap at 16, reorder, a
   assert.equal(overflow.list.length, MAX_TRAY_COLORS);
 });
 
-test("harmony generator produces valid hex palettes across all 5 rules and counts 3..6", () => {
+test("harmony generator produces valid hex palettes across all 6 rules and counts 3..6", () => {
+  assert.equal(HARMONY_RULES.length, 6);
   for (const rule of HARMONY_RULES) {
     for (const count of [3, 4, 5, 6]) {
       const colors = generateHarmonyColors("#3B82F6", rule, count);
@@ -232,6 +241,73 @@ test("harmony generator produces valid hex palettes across all 5 rules and count
         assert.match(hex, /^#[0-9A-F]{6}$/, `${rule} invalid hex ${hex}`);
       }
     }
+  }
+});
+
+test("colorWheelHarmony engine maps polar coordinates accurately and generates balanced palettes across all 6 rules and edge cases", () => {
+  // Polar <-> Cartesian round-trip (0° top, 90° right, 180° bottom, 270° left)
+  const cx = 132;
+  const cy = 132;
+  const r = 116;
+  for (const [h, s] of [
+    [0, 100],
+    [90, 100],
+    [180, 50],
+    [270, 75],
+    [315, 40],
+  ]) {
+    const pt = hueSaturationToCartesian(h, s, cx, cy, r);
+    const back = cartesianToHueSaturation(pt.x, pt.y, cx, cy, r);
+    assert.ok(Math.abs(back.h - h) <= 1, `hue mismatch for ${h}: got ${back.h}`);
+    assert.ok(Math.abs(back.s - s) <= 1, `sat mismatch for ${s}: got ${back.s}`);
+  }
+
+  // Center & zero-radius guards preserve fallbackHue and never return NaN
+  assert.deepEqual(cartesianToHueSaturation(cx, cy, cx, cy, r, 217), {
+    h: 217,
+    s: 0,
+  });
+  assert.deepEqual(cartesianToHueSaturation(10, 10, cx, cy, 0, 145), {
+    h: 145,
+    s: 0,
+  });
+  assert.deepEqual(sanitizeHsl({ h: Number.NaN, s: 150, l: -20 }), {
+    h: 0,
+    s: 100,
+    l: 0,
+  });
+
+  // All 6 rules across vibrant, pure black, pure white, and neutral gray edges
+  const edgeInputs = [
+    { h: 217, s: 91, l: 60 },
+    { h: 0, s: 0, l: 0 },
+    { h: 0, s: 0, l: 100 },
+    { h: 180, s: 0, l: 50 },
+    { h: 120, s: 100, l: 50 },
+  ];
+
+  assert.equal(WHEEL_HARMONY_RULES.length, 6);
+  for (const base of edgeInputs) {
+    for (const rule of WHEEL_HARMONY_RULES) {
+      const swatches = generateWheelHarmonyPalette(base, rule, {
+        analogousSpread: 30,
+      });
+      const expectedLen = rule === "tetradic" ? 4 : 5;
+      assert.equal(swatches.length, expectedLen, `${rule} length`);
+      assert.equal(swatches.filter((sw) => sw.isBase).length, 1);
+      for (const sw of swatches) {
+        assert.match(sw.hex, /^#[0-9A-F]{6}$/);
+        assert.ok(!Number.isNaN(sw.hsl.h) && !Number.isNaN(sw.hsl.s) && !Number.isNaN(sw.hsl.l));
+      }
+    }
+  }
+
+  // CSS variables output includes all generated swatch hexes
+  const triadic = generateWheelHarmonyPalette({ h: 210, s: 80, l: 50 }, "triadic");
+  const css = buildHarmonyCssVariables(triadic, "triadic");
+  assert.ok(css.includes(":root {"));
+  for (const sw of triadic) {
+    assert.ok(css.includes(sw.hex));
   }
 });
 
@@ -1446,6 +1522,63 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => buildPaletteBtn.click());
     assert.equal(host.querySelectorAll(".cp-swatch-card").length, 2);
     assert.equal(host.querySelector("#cp-base-color-text")?.value, firstTrayHex);
+
+    // Switch to Color Wheel tab -> verify 6 harmony rules, analogous spread, Pantone modal, CSS copy, tray save, and Apply to Editor
+    const wheelTabBtn = [...host.querySelectorAll(".cp-view-tab")].find((btn) =>
+      btn.textContent.includes("Color Wheel"),
+    );
+    assert.ok(wheelTabBtn, "missing Color Wheel tab");
+    await act(async () => wheelTabBtn.click());
+    assert.ok(host.querySelector(".cp-wheel-panel"));
+    assert.ok(host.querySelector(".cp-wheel-stage"));
+    assert.equal(host.querySelectorAll(".cp-wheel-rule-btn").length, 6);
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 5);
+
+    // Switch to Analogous -> spread slider appears
+    const analogousRuleBtn = host.querySelector(
+      '.cp-wheel-rule-btn[data-wheel-rule="analogous"]',
+    );
+    assert.ok(analogousRuleBtn);
+    await act(async () => analogousRuleBtn.click());
+    assert.ok(host.querySelector("#cp-wheel-spread"));
+
+    // Switch to Tetradic -> 4 harmony swatches and 4 wheel handles
+    const tetradicRuleBtn = host.querySelector(
+      '.cp-wheel-rule-btn[data-wheel-rule="tetradic"]',
+    );
+    assert.ok(tetradicRuleBtn);
+    await act(async () => tetradicRuleBtn.click());
+    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 4);
+    assert.equal(host.querySelectorAll(".cp-wheel-handle").length, 4);
+
+    // Copy CSS variables from workflow bar
+    const copyWheelCssBtn = [
+      ...host.querySelectorAll(".cp-wheel-workflow-bar button"),
+    ].find((btn) => btn.textContent.includes("Copy CSS Variables"));
+    assert.ok(copyWheelCssBtn);
+    await act(async () => copyWheelCssBtn.click());
+    assert.ok(copied.at(-1).includes(":root {"));
+    assert.ok(copied.at(-1).includes("--color-1:"));
+
+    // Open Pantone preview modal from first harmony swatch and close it
+    const wheelPantoneBtn = host.querySelector(
+      '.cp-wheel-swatch-item .cp-wheel-swatch-actions button:last-child',
+    );
+    assert.ok(wheelPantoneBtn);
+    await act(async () => wheelPantoneBtn.click());
+    assert.ok(host.querySelector("dialog.cp-pantone-dialog"));
+    await act(async () =>
+      host.querySelector("dialog.cp-pantone-dialog .cp-pantone-close").click(),
+    );
+    assert.equal(host.querySelector("dialog.cp-pantone-dialog"), null);
+
+    // Apply generated tetradic palette (4 colors) to main Editor
+    const wheelApplyBtn = host.querySelector(
+      ".cp-wheel-workflow-bar .cp-btn-primary",
+    );
+    assert.ok(wheelApplyBtn);
+    await act(async () => wheelApplyBtn.click());
+    assert.equal(host.querySelectorAll(".cp-swatch-card").length, 4);
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

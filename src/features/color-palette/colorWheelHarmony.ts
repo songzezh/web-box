@@ -1,0 +1,460 @@
+/**
+ * @file Pure TypeScript Color Wheel & Harmony Generator engine:
+ * polar <-> (hue, saturation) coordinate mapping, 6 perceptually balanced color
+ * harmony rules (Complementary, Analogous with adjustable spread, Triadic,
+ * Split-Complementary, Tetradic/Square, Monochromatic), and CSS variables output.
+ * Zero external color libraries; safe under achromatic / pure black / pure white edges.
+ *
+ * 色轮与色彩和谐算法引擎（纯函数）：实现色轮极坐标与（色相 H / 饱和度 S）双向映射、6 种视觉平衡色彩和谐规则（互补色、类似色含跨度微调、三角色、分裂互补、四角色/正方形、单色系）及 CSS 变量片段生成，对纯黑/纯白/低饱和度等边界无 NaN 异常。
+ */
+import { clamp, hslToHex, normalizeHue } from "./colorMath.ts";
+import type { HarmonyRule, HslColor } from "./types.ts";
+
+export const WHEEL_HARMONY_RULES: readonly HarmonyRule[] = [
+  "complementary",
+  "analogous",
+  "triadic",
+  "split-complementary",
+  "tetradic",
+  "monochromatic",
+] as const;
+
+export const DEFAULT_ANALOGOUS_SPREAD = 30;
+export const MIN_ANALOGOUS_SPREAD = 15;
+export const MAX_ANALOGOUS_SPREAD = 45;
+
+export type WheelRoleKey =
+  | "wheelRoleBase"
+  | "wheelRoleComplement"
+  | "wheelRoleAccent"
+  | "wheelRoleSupport"
+  | "wheelRoleTint"
+  | "wheelRoleShade"
+  | "wheelRoleHarmony";
+
+export interface WheelHarmonySwatch {
+  id: string;
+  roleKey: WheelRoleKey;
+  roleIndex?: number;
+  hex: string;
+  hsl: HslColor;
+  /** Signed or positive angular offset from base hue in degrees. */
+  hueOffset: number;
+  isBase: boolean;
+  /** Whether this swatch is rendered as a geometric node on the color wheel. */
+  showOnWheel: boolean;
+}
+
+export interface WheelPoint {
+  x: number;
+  y: number;
+}
+
+export interface WheelHarmonyOptions {
+  /** Angular half-span for analogous rule in degrees (15..45, default 30). */
+  analogousSpread?: number;
+}
+
+/**
+ * Sanitize an HSL object so hue is in [0, 360), saturation and lightness are in [0, 100],
+ * and non-finite inputs never produce NaN.
+ */
+export function sanitizeHsl(input: HslColor): HslColor {
+  const h = Number.isFinite(input.h) ? normalizeHue(input.h) : 0;
+  const s = Number.isFinite(input.s) ? clamp(input.s, 0, 100) : 0;
+  const l = Number.isFinite(input.l) ? clamp(input.l, 0, 100) : 50;
+  return {
+    h: Math.round(h) % 360,
+    s: Math.round(s),
+    l: Math.round(l),
+  };
+}
+
+/**
+ * Map (hue [0..360), saturation [0..100]) to 2D Cartesian coordinates on a color wheel.
+ * Convention: 0° (red) sits at 12 o'clock and increases clockwise.
+ */
+export function hueSaturationToCartesian(
+  hue: number,
+  saturation: number,
+  centerX: number,
+  centerY: number,
+  radius: number,
+): WheelPoint {
+  const safeH = Number.isFinite(hue) ? normalizeHue(hue) : 0;
+  const safeS = Number.isFinite(saturation) ? clamp(saturation, 0, 100) : 0;
+  const safeR = Number.isFinite(radius) && radius > 0 ? radius : 0;
+  const rad = ((safeH - 90) * Math.PI) / 180;
+  const dist = (safeS / 100) * safeR;
+  return {
+    x: centerX + dist * Math.cos(rad),
+    y: centerY + dist * Math.sin(rad),
+  };
+}
+
+/**
+ * Map 2D Cartesian coordinates on a color wheel back to (hue [0..360), saturation [0..100]).
+ * Preserves `fallbackHue` when the pointer is exactly at the center (radius ~ 0).
+ */
+export function cartesianToHueSaturation(
+  x: number,
+  y: number,
+  centerX: number,
+  centerY: number,
+  radius: number,
+  fallbackHue = 0,
+): { h: number; s: number } {
+  if (!Number.isFinite(radius) || radius <= 0) {
+    return {
+      h:
+        Math.round(
+          normalizeHue(Number.isFinite(fallbackHue) ? fallbackHue : 0),
+        ) % 360,
+      s: 0,
+    };
+  }
+  const dx = (Number.isFinite(x) ? x : centerX) - centerX;
+  const dy = (Number.isFinite(y) ? y : centerY) - centerY;
+  const dist = Math.hypot(dx, dy);
+  const s = Math.round(clamp((dist / radius) * 100, 0, 100));
+  if (dist < 1e-4) {
+    return {
+      h:
+        Math.round(
+          normalizeHue(Number.isFinite(fallbackHue) ? fallbackHue : 0),
+        ) % 360,
+      s: 0,
+    };
+  }
+  const deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+  return {
+    h: Math.round(normalizeHue(deg)) % 360,
+    s,
+  };
+}
+
+function balanceSecondarySaturation(baseS: number, delta: number): number {
+  if (baseS <= 4) return clamp(baseS, 0, 100);
+  // Gently tame ultra-high saturation on harmony companions to avoid harsh neon clashing
+  const neonDampen = baseS > 86 ? -Math.round((baseS - 86) * 0.45) : 0;
+  return Math.round(clamp(baseS + delta + neonDampen, 6, 98));
+}
+
+function balanceSecondaryLightness(baseL: number, delta: number): number {
+  // Keep secondary colors visibly distinct and usable even if base is near extreme dark/light
+  if (baseL < 18) {
+    return Math.round(clamp(baseL + Math.max(delta, 8), 10, 92));
+  }
+  if (baseL > 86) {
+    return Math.round(clamp(baseL + Math.min(delta, -8), 10, 94));
+  }
+  return Math.round(clamp(baseL + delta, 12, 92));
+}
+
+function makeSwatch(
+  id: string,
+  roleKey: WheelRoleKey,
+  hsl: HslColor,
+  hueOffset: number,
+  isBase: boolean,
+  showOnWheel: boolean,
+  roleIndex?: number,
+): WheelHarmonySwatch {
+  const clean = sanitizeHsl(hsl);
+  return {
+    id,
+    roleKey,
+    roleIndex,
+    hex: hslToHex(clean),
+    hsl: clean,
+    hueOffset,
+    isBase,
+    showOnWheel,
+  };
+}
+
+/**
+ * Generate a perceptually balanced color harmony palette from an HSL base color.
+ * Preserves the exact base HSL at its base slot and returns 4 or 5 swatches depending
+ * on the selected rule.
+ */
+export function generateWheelHarmonyPalette(
+  baseInput: HslColor,
+  rule: HarmonyRule,
+  options: WheelHarmonyOptions = {},
+): WheelHarmonySwatch[] {
+  const base = sanitizeHsl(baseInput);
+  const spread = clamp(
+    Math.round(
+      Number.isFinite(options.analogousSpread)
+        ? (options.analogousSpread as number)
+        : DEFAULT_ANALOGOUS_SPREAD,
+    ),
+    MIN_ANALOGOUS_SPREAD,
+    MAX_ANALOGOUS_SPREAD,
+  );
+
+  const companion = (
+    id: string,
+    roleKey: WheelRoleKey,
+    hueOffset: number,
+    sDelta: number,
+    lDelta: number,
+    showOnWheel: boolean,
+    roleIndex?: number,
+  ): WheelHarmonySwatch =>
+    makeSwatch(
+      id,
+      roleKey,
+      {
+        h: normalizeHue(base.h + hueOffset),
+        s: balanceSecondarySaturation(base.s, sDelta),
+        l: balanceSecondaryLightness(base.l, lDelta),
+      },
+      hueOffset,
+      false,
+      showOnWheel,
+      roleIndex,
+    );
+
+  const baseSwatch = makeSwatch("base", "wheelRoleBase", base, 0, true, true);
+
+  switch (rule) {
+    case "complementary": {
+      const baseTint = makeSwatch(
+        "base-tint",
+        "wheelRoleTint",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s - 12, 6, 94),
+          l: clamp(base.l + 22, 68, 92),
+        },
+        0,
+        false,
+        false,
+      );
+      const comp = companion("comp", "wheelRoleComplement", 180, -4, 0, true);
+      const compTint = makeSwatch(
+        "comp-tint",
+        "wheelRoleSupport",
+        {
+          h: normalizeHue(base.h + 180),
+          s: base.s <= 4 ? base.s : clamp(base.s - 14, 6, 92),
+          l: clamp(base.l + 20, 66, 90),
+        },
+        180,
+        false,
+        false,
+      );
+      const baseShade = makeSwatch(
+        "base-shade",
+        "wheelRoleShade",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s + 4, 8, 96),
+          l: clamp(base.l - 22, 14, 36),
+        },
+        0,
+        false,
+        false,
+      );
+      return [baseSwatch, baseTint, comp, compTint, baseShade];
+    }
+
+    case "analogous": {
+      const half = Math.round(spread / 2);
+      return [
+        companion(
+          "analog-far-neg",
+          "wheelRoleHarmony",
+          -spread,
+          -6,
+          -4,
+          true,
+          1,
+        ),
+        companion("analog-near-neg", "wheelRoleHarmony", -half, -2, 4, true, 2),
+        baseSwatch,
+        companion("analog-near-pos", "wheelRoleHarmony", half, -2, 4, true, 3),
+        companion(
+          "analog-far-pos",
+          "wheelRoleHarmony",
+          spread,
+          -6,
+          -4,
+          true,
+          4,
+        ),
+      ];
+    }
+
+    case "triadic": {
+      const triad1 = companion(
+        "triad-1",
+        "wheelRoleHarmony",
+        120,
+        -4,
+        2,
+        true,
+        1,
+      );
+      const triad2 = companion(
+        "triad-2",
+        "wheelRoleHarmony",
+        240,
+        -4,
+        -2,
+        true,
+        2,
+      );
+      const baseTint = makeSwatch(
+        "triad-tint",
+        "wheelRoleTint",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s - 12, 6, 94),
+          l: clamp(base.l + 24, 68, 92),
+        },
+        0,
+        false,
+        false,
+      );
+      const triadShade = makeSwatch(
+        "triad-shade",
+        "wheelRoleShade",
+        {
+          h: normalizeHue(base.h + 120),
+          s: base.s <= 4 ? base.s : clamp(base.s + 2, 8, 96),
+          l: clamp(base.l - 20, 14, 38),
+        },
+        120,
+        false,
+        false,
+      );
+      return [baseSwatch, triad1, triad2, baseTint, triadShade];
+    }
+
+    case "split-complementary": {
+      const split1 = companion(
+        "split-1",
+        "wheelRoleHarmony",
+        150,
+        -4,
+        2,
+        true,
+        1,
+      );
+      const split2 = companion(
+        "split-2",
+        "wheelRoleHarmony",
+        210,
+        -4,
+        -2,
+        true,
+        2,
+      );
+      const baseTint = makeSwatch(
+        "split-tint",
+        "wheelRoleTint",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s - 12, 6, 94),
+          l: clamp(base.l + 24, 68, 92),
+        },
+        0,
+        false,
+        false,
+      );
+      const baseShade = makeSwatch(
+        "split-shade",
+        "wheelRoleShade",
+        {
+          h: base.h,
+          s: base.s <= 4 ? base.s : clamp(base.s + 4, 8, 96),
+          l: clamp(base.l - 22, 14, 36),
+        },
+        0,
+        false,
+        false,
+      );
+      return [baseSwatch, split1, split2, baseTint, baseShade];
+    }
+
+    case "tetradic": {
+      const quad1 = companion("quad-1", "wheelRoleHarmony", 90, -5, 4, true, 1);
+      const quad2 = companion(
+        "quad-2",
+        "wheelRoleComplement",
+        180,
+        -4,
+        0,
+        true,
+      );
+      const quad3 = companion(
+        "quad-3",
+        "wheelRoleHarmony",
+        270,
+        -5,
+        -4,
+        true,
+        2,
+      );
+      return [baseSwatch, quad1, quad2, quad3];
+    }
+
+    case "monochromatic": {
+      const deepL = clamp(base.l - 28, 12, 30);
+      const darkL = clamp(base.l - 14, 24, 44);
+      const lightL = clamp(base.l + 16, 56, 78);
+      const tintL = clamp(base.l + 30, 74, 92);
+
+      const monoStep = (
+        id: string,
+        roleKey: WheelRoleKey,
+        lVal: number,
+        sShift: number,
+        roleIndex?: number,
+      ) =>
+        makeSwatch(
+          id,
+          roleKey,
+          {
+            h: base.h,
+            s: base.s <= 4 ? base.s : clamp(base.s + sShift, 6, 98),
+            l: Math.round(lVal),
+          },
+          0,
+          false,
+          true,
+          roleIndex,
+        );
+
+      return [
+        monoStep("mono-deep", "wheelRoleShade", deepL, 6, 1),
+        monoStep("mono-dark", "wheelRoleSupport", darkL, 2, 2),
+        baseSwatch,
+        monoStep("mono-light", "wheelRoleAccent", lightL, -6, 3),
+        monoStep("mono-tint", "wheelRoleTint", tintL, -12, 4),
+      ];
+    }
+  }
+}
+
+/**
+ * Format a harmony palette as a clean `:root { --color-1: #...; }` CSS variables snippet.
+ */
+export function buildHarmonyCssVariables(
+  swatches: readonly WheelHarmonySwatch[],
+  rule: HarmonyRule,
+): string {
+  const lines = [
+    `/* Color Wheel Harmony: ${rule} */`,
+    ":root {",
+    ...swatches.map(
+      (swatch, idx) =>
+        `  --color-${idx + 1}: ${swatch.hex}; /* hsl(${swatch.hsl.h}, ${swatch.hsl.s}%, ${swatch.hsl.l}%) */`,
+    ),
+    "}",
+  ];
+  return lines.join("\n");
+}
