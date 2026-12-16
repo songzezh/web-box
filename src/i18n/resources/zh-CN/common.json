@@ -78,6 +78,11 @@
   "help.tipsOrLimits": "注意事项与隐私边界",
   "help.faq": "常见问题",
   "help.selectTool": "选择工具指南",
+  "help.directory": "指南目录",
+  "help.expandAll": "全部展开",
+  "help.collapseAll": "全部收起",
+  "help.openDirectory": "打开指南目录",
+  "help.closeDirectory": "关闭指南目录",
   "help.toolCount": "共 {{count}} 篇指南",
   "help.buttonLabel": "使用指南与快捷键"
 }

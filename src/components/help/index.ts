@@ -4,3 +4,8 @@ export {
   ToolGuideContent,
   type ToolGuideContentProps,
 } from "./ToolGuideContent";
+export {
+  HelpDirectoryTree,
+  type HelpDirectoryTreeProps,
+  type HelpGuideGroup,
+} from "./HelpDirectoryTree";

@@ -79,6 +79,11 @@
   "help.tipsOrLimits": "Privacy, Storage & Limits",
   "help.faq": "FAQ",
   "help.selectTool": "Select tool guide",
+  "help.directory": "Directory",
+  "help.expandAll": "Expand all modules",
+  "help.collapseAll": "Collapse all modules",
+  "help.openDirectory": "Open guide directory",
+  "help.closeDirectory": "Close guide directory",
   "help.toolCount": "{{count}} guides",
   "help.buttonLabel": "Usage guide & shortcuts"
 }

@@ -1,10 +1,11 @@
 /**
  * @file Global Help Center page (/help and /help/:toolId, plus ?tool=xxx).
- * Content-First two-column layout: compact search bar, module-grouped left directory
- * (collapsible dropdown on mobile), and structured right guide viewer with direct tool launch.
+ * Content-First two-column layout: compact search bar, fixed-width collapsible
+ * module tree sidebar (reused inside mobile drawer on narrow screens), and
+ * structured right guide viewer with direct tool launch.
  *
- * 全局帮助中心页面：内容优先双栏布局（紧凑搜索栏 + 左侧按模块分组目录树 + 右侧指南正文），
- * 移动端目录自动折叠为顶部下拉选择器。
+ * 全局帮助中心页面：内容优先双栏布局（紧凑搜索栏 + 左侧固定宽度可折叠模块树形目录 + 右侧指南正文），
+ * 移动端复用同一套树形目录组件并在抽屉中展示，点击具体工具后自动收起抽屉。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -13,10 +14,15 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ToolPageLayout } from "../components/Tools";
-import { ToolGuideContent } from "../components/help";
+import {
+  HelpDirectoryTree,
+  ToolGuideContent,
+  type HelpGuideGroup,
+} from "../components/help";
+import { SidebarDrawer } from "../components/ui/Sidebar/Sidebar";
 import { getToolGuides, type ToolGuide } from "../data/toolGuides";
 import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import { categories, getToolById } from "../registry";
@@ -52,6 +58,7 @@ export default function HelpCenterPage() {
   const navigate = useNavigate();
 
   const [query, setQuery] = useState("");
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const allGuides = useMemo(
@@ -59,7 +66,16 @@ export default function HelpCenterPage() {
     [i18n.resolvedLanguage],
   );
 
+  const allModuleIds = useMemo(
+    () =>
+      categories
+        .filter((category) => allGuides.some((g) => g.module === category.id))
+        .map((category) => category.id),
+    [allGuides],
+  );
+
   const normalizedQuery = query.trim().toLowerCase();
+  const isSearching = normalizedQuery.length > 0;
 
   const filteredGuides = useMemo(
     () =>
@@ -73,13 +89,8 @@ export default function HelpCenterPage() {
     [allGuides, copy, normalizedQuery],
   );
 
-  const groupedGuides = useMemo(() => {
-    const groups: {
-      moduleId: string;
-      moduleName: string;
-      guides: ToolGuide[];
-    }[] = [];
-
+  const groupedGuides = useMemo<HelpGuideGroup[]>(() => {
+    const groups: HelpGuideGroup[] = [];
     for (const category of categories) {
       const items = filteredGuides.filter((g) => g.module === category.id);
       if (items.length > 0) {
@@ -113,7 +124,71 @@ export default function HelpCenterPage() {
     ? getToolById(activeGuide.toolId)
     : undefined;
 
-  // Normalize ?tool=xxx query param into canonical /help/:toolId
+  // In-memory manual expand state (zero persistence); defaults to all active modules expanded.
+  const [collapseState, setCollapseState] = useState<{
+    expanded: Set<string>;
+    syncedToolId: string;
+  }>(() => ({
+    expanded: new Set(allModuleIds),
+    syncedToolId: activeGuide?.toolId ?? "",
+  }));
+
+  // Auto-expand the active tool's module whenever navigation lands on a new toolId
+  // outside temporary search filtering (so clearing search restores pre-search collapse state).
+  if (
+    !isSearching &&
+    activeGuide &&
+    collapseState.syncedToolId !== activeGuide.toolId
+  ) {
+    const nextExpanded = new Set(collapseState.expanded);
+    nextExpanded.add(activeGuide.module);
+    setCollapseState({
+      expanded: nextExpanded,
+      syncedToolId: activeGuide.toolId,
+    });
+  }
+
+  // Temporary collapse overrides while searching; automatically discarded when query changes
+  // so clearing the search restores the user's pre-search manual collapse state untouched.
+  const [searchOverrides, setSearchOverrides] = useState<{
+    query: string;
+    collapsed: Set<string>;
+  }>({
+    query: "",
+    collapsed: new Set(),
+  });
+
+  const activeSearchCollapsed = useMemo(
+    () =>
+      searchOverrides.query === normalizedQuery
+        ? searchOverrides.collapsed
+        : new Set<string>(),
+    [searchOverrides, normalizedQuery],
+  );
+
+  const effectiveExpandedModules = useMemo(() => {
+    if (isSearching) {
+      return new Set(
+        groupedGuides
+          .map((g) => g.moduleId)
+          .filter((id) => !activeSearchCollapsed.has(id)),
+      );
+    }
+    return collapseState.expanded;
+  }, [isSearching, groupedGuides, activeSearchCollapsed, collapseState.expanded]);
+
+  // Close mobile drawer automatically when resizing to desktop width.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const media = window.matchMedia("(min-width: 901px)");
+    const onDesktop = () => {
+      if (media.matches) setMobileDrawerOpen(false);
+    };
+    media.addEventListener("change", onDesktop);
+    return () => media.removeEventListener("change", onDesktop);
+  }, []);
+
+  // Normalize ?tool=xxx query param into canonical /help/:toolId.
   useEffect(() => {
     const queryTool = searchParams.get("tool");
     if (!routeToolId && queryTool) {
@@ -122,9 +197,69 @@ export default function HelpCenterPage() {
     }
   }, [routeToolId, searchParams, navigate]);
 
+  const handleToggleModule = (moduleId: string) => {
+    if (isSearching) {
+      const next = new Set(activeSearchCollapsed);
+      if (next.has(moduleId)) {
+        next.delete(moduleId);
+      } else {
+        next.add(moduleId);
+      }
+      setSearchOverrides({ query: normalizedQuery, collapsed: next });
+      return;
+    }
+    setCollapseState((prev) => {
+      const next = new Set(prev.expanded);
+      if (next.has(moduleId)) {
+        next.delete(moduleId);
+      } else {
+        next.add(moduleId);
+      }
+      return { ...prev, expanded: next };
+    });
+  };
+
+  const handleExpandAll = () => {
+    if (isSearching) {
+      setSearchOverrides({ query: normalizedQuery, collapsed: new Set() });
+      return;
+    }
+    setCollapseState((prev) => ({
+      ...prev,
+      expanded: new Set(groupedGuides.map((g) => g.moduleId)),
+    }));
+  };
+
+  const handleCollapseAll = () => {
+    if (isSearching) {
+      setSearchOverrides({
+        query: normalizedQuery,
+        collapsed: new Set(groupedGuides.map((g) => g.moduleId)),
+      });
+      return;
+    }
+    setCollapseState((prev) => ({
+      ...prev,
+      expanded: new Set(),
+    }));
+  };
+
   const handleSelectTool = (nextToolId: string) => {
     navigate(`/help/${encodeURIComponent(nextToolId)}`);
+    setMobileDrawerOpen(false);
   };
+
+  const directoryTree = (
+    <HelpDirectoryTree
+      groups={groupedGuides}
+      activeToolId={activeGuide?.toolId}
+      expandedModules={effectiveExpandedModules}
+      onToggleModule={handleToggleModule}
+      onExpandAll={handleExpandAll}
+      onCollapseAll={handleCollapseAll}
+      onSelectTool={handleSelectTool}
+    />
+  );
 
   return (
     <ToolPageLayout
@@ -134,6 +269,22 @@ export default function HelpCenterPage() {
     >
       {/* Compact single-row search & status toolbar (Content-First) */}
       <div className="hc-toolbar">
+        {groupedGuides.length > 0 && (
+          <button
+            type="button"
+            className="hc-mobile-trigger"
+            aria-label={t("help.openDirectory")}
+            aria-haspopup="dialog"
+            aria-expanded={mobileDrawerOpen}
+            onClick={() => setMobileDrawerOpen(true)}
+          >
+            <Menu size={16} aria-hidden="true" />
+            <span className="hc-mobile-trigger-text">
+              {activeGuide ? activeGuide.name : t("help.directory")}
+            </span>
+          </button>
+        )}
+
         <div className="hc-search-wrap">
           <Search size={15} className="hc-search-icon" aria-hidden="true" />
           <label htmlFor="hc-search-input" className="sr-only">
@@ -169,32 +320,7 @@ export default function HelpCenterPage() {
         </span>
       </div>
 
-      {/* Mobile collapsible directory selector */}
-      {groupedGuides.length > 0 && activeGuide && (
-        <div className="hc-mobile-selector">
-          <label htmlFor="hc-mobile-select" className="hc-mobile-label">
-            {t("help.selectTool")}
-          </label>
-          <select
-            id="hc-mobile-select"
-            className="hc-mobile-select"
-            value={activeGuide.toolId}
-            onChange={(event) => handleSelectTool(event.target.value)}
-          >
-            {groupedGuides.map((group) => (
-              <optgroup key={group.moduleId} label={group.moduleName}>
-                {group.guides.map((guide) => (
-                  <option key={guide.toolId} value={guide.toolId}>
-                    {guide.name}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {/* Two-column layout: left module-grouped directory + right guide detail */}
+      {/* Two-column layout: fixed-width collapsible module tree + right guide detail */}
       {filteredGuides.length === 0 ? (
         <div className="empty-state hc-empty">
           <div>
@@ -214,33 +340,8 @@ export default function HelpCenterPage() {
         </div>
       ) : (
         <div className="hc-layout">
-          <aside className="hc-sidebar" aria-label={t("help.selectTool")}>
-            <nav className="hc-nav">
-              {groupedGuides.map((group) => (
-                <div key={group.moduleId} className="hc-nav-group">
-                  <h2 className="hc-nav-group-title">{group.moduleName}</h2>
-                  <ul className="hc-nav-list">
-                    {group.guides.map((guide) => {
-                      const isActive = activeGuide?.toolId === guide.toolId;
-                      return (
-                        <li key={guide.toolId}>
-                          <button
-                            type="button"
-                            className={`hc-nav-item${isActive ? " is-active" : ""}`}
-                            aria-current={isActive ? "page" : undefined}
-                            onClick={() => handleSelectTool(guide.toolId)}
-                          >
-                            <span className="hc-nav-item-name">
-                              {guide.name}
-                            </span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </nav>
+          <aside className="hc-sidebar" aria-label={t("help.directory")}>
+            {directoryTree}
           </aside>
 
           {activeGuide && (
@@ -266,6 +367,17 @@ export default function HelpCenterPage() {
             </article>
           )}
         </div>
+      )}
+
+      {/* Mobile navigation drawer reusing the same collapsible HelpDirectoryTree */}
+      {mobileDrawerOpen && groupedGuides.length > 0 && (
+        <SidebarDrawer
+          title={t("help.directory")}
+          closeLabel={t("help.closeDirectory")}
+          close={() => setMobileDrawerOpen(false)}
+        >
+          <div className="hc-drawer-tree">{directoryTree}</div>
+        </SidebarDrawer>
       )}
     </ToolPageLayout>
   );
