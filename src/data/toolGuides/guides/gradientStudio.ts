@@ -6,49 +6,49 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     module: "design",
     name: "Gradient Studio",
     summary:
-      "Design Linear, Radial, Conic, interactive Mesh, and native WebGL Aurora / Liquid gradients with Grainy noise, Animated Backgrounds, Gradient Text, Website Hero preview, 4K PNG wallpaper export, CSS / Tailwind / React / GLSL code export, and two-way Color Palette linkage.",
+      "Design Linear, Radial, Conic, draggable Mesh, and native WebGL Aurora / Liquid gradients with Grainy noise, Zoom, real-world scenes (Hero / Glass / App / Poster) + Overlay scrim, Fullscreen preview, URL sharing, Copy for AI, standalone HTML, native WebM video recording, and 4K PNG export.",
     quickStart: [
-      "Pick one of 5 modes in the top toolbar: Basic (Linear / Radial / Conic), Mesh (draggable radial nodes), Aurora (WebGL shader curtains), Liquid (WebGL FBM domain warping), or Gradient Text.",
-      "Edit stops or mesh nodes in the left panel using color pickers, HEX input, EyeDropper, or the shared Single Color Tray strip; in Aurora/Liquid modes, tune Play/Pause, Flow Speed, Complexity, Scale, and Random Seed in real time.",
-      "Toggle Grain / Noise texture (rendered via SVG overlay in CSS modes and natively inside the Fragment Shader in WebGL modes) or apply any of the 17 curated presets.",
-      "Switch the right canvas between Clean Canvas, Website Hero (editable headline + live WCAG 2.1 contrast badge), and Wallpaper (16:9, 4K, 9:16, 1:1, 3:4) to download or copy crisp PNG wallpapers (including live WebGL frames).",
-      "Copy ready-to-use CSS (with @keyframes when animated), Tailwind, React (including zero-dependency native WebGL React components for Aurora/Liquid), or standalone GLSL Fragment Shader code, or round-trip palettes with Color Palette.",
+      "Pick one of 5 modes in the top toolbar: Basic, Mesh, Aurora (WebGL), Liquid (WebGL), or Gradient Text—or click Copy link / Copy for AI / Import Palette / Send to Color Palette.",
+      "Edit stops or mesh nodes in the left panel (Aurora/Liquid highlight Shadows, Midtones, and Highlights roles); use Reset to restore the active preset defaults at any time.",
+      "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Random Seed, and Grain / Noise texture, or apply any of the 17 curated presets.",
+      "Preview on Clean Canvas, Hero, Wallpaper, or More Scenes (Glass Card / App Preview / Poster) with Overlay scrim (0%–75%) and live WCAG 2.1 contrast badge, or click Full screen ↗ for immersive inspection.",
+      "Export CSS, Tailwind, React (including zero-dependency native WebGL components), GLSL, or standalone offline HTML; download 4K PNGs (with optional Include scene in PNG) or record 5s/10s WebM videos natively.",
     ],
     features: [
       {
-        title: "Five Modes: Basic, Mesh, WebGL Aurora, WebGL Liquid & Gradient Text",
+        title: "Five Modes + Semantic Roles & WebGL Zoom",
         description:
-          "Combines CSS Linear/Radial/Conic (2–8 stops), draggable radial Mesh (3–6 nodes), zero-dependency native WebGL Aurora & Liquid Fragment Shaders (2–6 colors at 60fps with DPR clamped to 2.0), and background-clip Gradient Text.",
+          "Supports Basic (Linear/Radial/Conic), draggable Mesh, zero-dependency WebGL Aurora & Liquid shaders (with Shadows/Midtones/Highlights color labels and 100%–300% center Zoom), and Gradient Text.",
       },
       {
-        title: "Animated Backgrounds, Power Saving & Graceful Fallback",
+        title: "Extended Real-World Scenes, Overlay Scrim & Fullscreen",
         description:
-          "Supports CSS @keyframes flow/breathing animation for Basic & Mesh modes and real-time GPU animation for Aurora & Liquid; respects prefers-reduced-motion on load, auto-pauses when the browser tab is hidden, and falls back smoothly to CSS if WebGL is unavailable.",
+          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card (backdrop-filter blur), App Mobile Frame, and Editorial Poster; adjust Overlay opacity (0%–75%) with live WCAG 2.1 contrast recalculation, or launch native Fullscreen with auto-fading controls.",
       },
       {
-        title: "GLSL & Native WebGL React Shader Export + 4K Frame Capture",
+        title: "URL Link Sharing & Copy for AI",
         description:
-          "Exports standalone GLSL Fragment Shaders with baked vec3 colors and zero-dependency React TSX WebGL components alongside CSS/Tailwind, plus offscreen WebGL PNG wallpaper capture at 16:9, 4K (3840×2160), 9:16, 1:1, and 3:4.",
+          "Serialize your active mode, colors, grain, zoom, shader parameters, scene, and overlay into a compact shareable URL (Copy link) that restores 100% faithfully in a new tab, or copy a structured integration prompt (Copy for AI) for coding assistants.",
       },
       {
-        title: "Bidirectional Color Palette & Color Tray Linkage",
+        title: "HTML Single-File, Native WebM Video & Scene-Aware 4K PNG",
         description:
-          "Import palettes from Classic Palettes, session favorites, the shared Single Color Tray, or your recent Color Palette board—and send deduplicated colors back to Color Palette (automatically switching to Custom mode).",
+          "Download zero-dependency standalone .html files, record 5s/10s 30fps WebM videos directly from WebGL via native MediaRecorder (no FFmpeg.wasm), export 4K PNG wallpapers with optional Include scene in PNG compositing, and round-trip palettes with Color Palette.",
       },
     ],
     tipsOrLimits: [
-      "Pure in-memory execution with zero localStorage persistence; refreshing the page resets the active gradient, session favorites, and shared Color Tray.",
-      "All WebGL shaders, GLSL/React/CSS code generation, WCAG checks, and 4K offscreen PNG exports run locally in your browser with no heavy 3D libraries and no uploads.",
-      "When your OS enables Reduce Motion (prefers-reduced-motion: reduce), animations start paused by default; you can still click Play manually at any time.",
+      "Pure in-memory execution with zero localStorage persistence; use Copy link to bookmark or share a gradient via URL query parameters.",
+      "All WebGL rendering, GLSL/HTML/React export, 4K PNG compositing, and WebM video recording run locally in your browser with no heavy third-party libraries and no uploads.",
+      "Native WebM video recording relies on browser support for MediaRecorder and canvas.captureStream (disabled with a tooltip on unsupported browsers).",
     ],
     faq: [
       {
-        q: "Does Aurora or Liquid mode require Three.js or external GPU libraries?",
-        a: "No. Both modes run directly on native WebGL1/WebGL2 Fragment Shaders, and the exported React component is completely self-contained with zero third-party dependencies.",
+        q: "How do I share my exact gradient with teammates?",
+        a: "Click Copy link in the top toolbar to copy a compact URL encoding your mode, colors, grain, zoom, shader params, and scene. Opening the link restores the exact canvas, and malformed URL params safely fall back to defaults.",
       },
       {
-        q: "How does 4K PNG export work for animated Aurora/Liquid shaders?",
-        a: "Clicking Download PNG renders your exact current animation timestamp onto an offscreen WebGL canvas at full target resolution (e.g. 3840×2160), encodes the PNG blob, and immediately releases the offscreen GPU context.",
+        q: "Can exported PNG wallpapers include my Hero, Glass, App, or Poster UI?",
+        a: "Yes. Switch to any real-world scene (Hero, Glass, App, or Poster), check Include scene in PNG in the Quick Export bar, and click Download PNG.",
       },
     ],
   },
@@ -57,49 +57,49 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     module: "design",
     name: "渐变实验室",
     summary:
-      "集基础渐变、可拖拽弥散网格、原生 WebGL 极光（Aurora）与流体（Liquid）着色器、噪点质感、动态背景、渐变文字、首屏实景预览、4K 壁纸导出与 CSS / Tailwind / React / GLSL 代码生成于一体的本地视觉工作台，并与配色工具双向打通。",
+      "集基础渐变、可拖拽弥散网格、原生 WebGL 极光/流体着色器、画面缩放（Zoom）、多场景实景预览（首屏/毛玻璃/App/海报）与 Overlay 遮罩、全屏沉浸预览、URL 参数分享、Copy for AI、单文件 HTML、原生 WebM 视频录制与含实景 4K PNG 导出于一体的本地视觉工作台。",
     quickStart: [
-      "在顶部单行工具栏切换五种模式：「基础渐变」「弥散网格」「极光（WebGL）」「流体（WebGL）」或「渐变文字」。",
-      "在左侧控制面板编辑色标/节点（支持拾色器、HEX、屏幕吸管与共享单色暂存条）；极光/流体模式下可实时调节播放/暂停、流动速度、复杂度、纹理缩放与随机相位种子。",
-      "开启「噪点颗粒质感 (Grain)」（基础/弥散采用内联 SVG，极光/流体在着色器内实时叠加）或点击 17 套精选预设与「随机预设」快速获取灵感。",
-      "在右侧画布顶部切换「纯净画布」「网站首屏 (Hero)」（可编辑文案 + WCAG 2.1 平均对比度徽章）或「壁纸比例」（16:9 / 4K / 9:16 / 1:1 / 3:4）下载或复制当前帧高清 PNG 壁纸。",
-      "在正下方定高快捷导出区一键复制 CSS（动态开启时自动附带 @keyframes）、Tailwind、React（极光/流体输出零依赖原生 WebGL 组件）或独立 GLSL 片元着色器代码。",
+      "在顶部单行工具栏切换五种模式（基础 / 弥散 / 极光 / 流体 / 渐变文字），或使用「复制链接」「Copy for AI」「导入配色」「发送到配色工具」。",
+      "在左侧控制面板编辑颜色节点（极光/流体模式前 3 色自带暗部 / 中间调 / 高光语义标注），随时可点击「重置」还原当前预设初始参数。",
+      "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、随机相位种子与噪点颗粒，或应用 17 套精选预设。",
+      "在右侧画布切换纯净、首屏、壁纸或「更多场景 ▾」（毛玻璃卡片 / App 预览 / 海报），通过 Overlay 遮罩滑块（0%–75%）联动 WCAG 2.1 对比度徽章，或点击「全屏 ↗」沉浸预览。",
+      "在下方定高快捷导出区复制 CSS / Tailwind / React（原生 WebGL 组件）/ GLSL / 独立 HTML（支持下载 .html），按需勾选「导出 PNG 包含实景」，或在极光/流体模式下录制 5s/10s 原生 WebM 视频。",
     ],
     features: [
       {
-        title: "五模式合一：基础、弥散、原生 WebGL 极光/流体与渐变文字",
+        title: "五模式合一、语义化取色标注与 WebGL Zoom 缩放",
         description:
-          "内置 Linear/Radial/Conic 基础渐变（2–8 色标）、可拖拽弥散网格（3–6 节点）、零重型依赖的原生 WebGL 极光与流体片元着色器（2–6 色 60fps 实时渲染，DPR 上限钳制 2.0）以及渐变文字模式。",
+          "支持基础渐变、可拖拽弥散网格、零重型依赖的原生 WebGL 极光与流体着色器（前 3 色标注暗部/中间调/高光，内置 100%–300% 中心 Zoom 缩放）及渐变文字。",
       },
       {
-        title: "动态背景控制、节能休眠与无 WebGL 优雅降级",
+        title: "多实景预览、Overlay 遮罩与全屏沉浸模式",
         description:
-          "基础/弥散模式支持轻量 CSS 动态循环与速度调节；极光/流体支持实时 GPU 参数调节；初始化遵循系统 prefers-reduced-motion，标签页切后台自动暂停 RAF，无 WebGL 环境自动降级为静态 CSS 渐变预览不报错。",
+          "内置纯净、首屏、壁纸及「更多场景」（毛玻璃卡片、极简 App 手机框、杂志海报），支持 0%–75% Overlay 遮罩实时联动 WCAG 2.1 对比度徽章，并支持原生全屏预览（静止 2 秒自动淡出悬浮控件）。",
       },
       {
-        title: "GLSL / 原生 WebGL React 组件导出与 4K 静态帧壁纸截取",
+        title: "URL 参数分享与 Copy for AI 提示词生成",
         description:
-          "定高导出区支持输出自包含 GLSL 片元着色器（内联归一化 vec3 色值）与开箱即用的原生 WebGL React 组件（含上下文清理与缩放监听）；原生离屏 WebGL 渲染支持 16:9 / 4K / 9:16 / 1:1 / 3:4 同步帧高清 PNG 导出并即时释放上下文。",
+          "「复制链接」将当前模式、颜色、噪点、缩放、着色器参数与实景配置编码为紧凑 URL 参数，打开即 100% 还原（非法参数安全降级）；「Copy for AI」一键生成含规范参数与自包含代码的结构化提示词。",
       },
       {
-        title: "与「配色工具」及单色暂存条双向打通",
+        title: "独立 HTML、原生 WebM 视频录制与含实景 4K PNG 导出",
         description:
-          "在「导入配色」弹窗中可直接套用经典色卡库、会话收藏与最近配色画板；实时共享单色暂存条；点击「发送到配色工具」可将去重色组回流至配色工具并自动切为自定义规则防覆盖。",
+          "支持下载零依赖离线可运行的单文件 .html；极光/流体模式基于原生 canvas.captureStream + MediaRecorder 录制 5s/10s 30fps WebM 视频（零 FFmpeg.wasm 依赖）；实景模式支持勾选「导出 PNG 包含实景」合成 2x/4K 高清图。",
       },
     ],
     tipsOrLimits: [
-      "纯内存运行，不写入 localStorage；刷新或关闭页面后当前渐变、会话收藏与共享单色暂存条均会重置。",
-      "所有 WebGL 着色器渲染、代码生成、WCAG 对比度计算与 4K 离屏 PNG 导出均在本地浏览器完成，不引入 Three.js 等重型 3D 库，也不上传任何数据。",
-      "若系统开启了「减弱动态效果（prefers-reduced-motion）」，动画默认以暂停状态启动，但仍可随时手动点击播放。",
+      "纯内存运行，不写入 localStorage；如需保存或分享当前方案，可使用顶部「复制链接」通过 URL 参数还原。",
+      "所有 WebGL 着色器、HTML/GLSL/React 导出、含实景 PNG 合成与 WebM 视频录制均在浏览器本地完成，不上传任何数据。",
+      "原生 WebM 视频录制依赖浏览器对 MediaRecorder 与 canvas.captureStream 的支持；不支持的浏览器会自动禁用按钮并给出提示。",
     ],
     faq: [
       {
-        q: "极光和流体模式依赖 Three.js 吗？导出的 React 组件能直接用吗？",
-        a: "不依赖任何第三方 3D 库，完全基于原生 WebGL1/WebGL2 编写；导出的 React 组件内建完整着色器编译、ResizeObserver 与卸载清理逻辑，复制即可运行。",
+        q: "如何将当前渐变分享给同事或在其他标签页还原？",
+        a: "点击顶部工具栏的「复制链接」，即可复制包含模式、颜色、噪点、缩放与场景参数的紧凑链接；打开后自动 100% 还原画面，篡改非法参数会安全回退默认值。",
       },
       {
-        q: "极光或流体动态画面如何导出 4K 静态 PNG 壁纸？",
-        a: "点击「下载 PNG」或「复制图片」时，引擎会按当前播放时间戳与目标分辨率（如 3840×2160）在离屏 WebGL 画布渲染单帧并编码 PNG，完成后立即释放离屏上下文。",
+        q: "导出的高清 PNG 壁纸可以连同毛玻璃卡片或海报文案一起导出吗？",
+        a: "可以。切换至首屏、毛玻璃、App 或海报实景模式后，在下方导出栏勾选「导出 PNG 包含实景」再点击「下载 PNG」即可。",
       },
     ],
   },

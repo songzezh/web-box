@@ -21,6 +21,7 @@ uniform float u_speed;
 uniform float u_complexity;
 uniform float u_scale;
 uniform float u_seed;
+uniform float u_zoom;
 uniform float u_grainAmount;
 uniform float u_grainScale;
 
@@ -76,7 +77,8 @@ vec3 samplePalette(float t) {
 }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / max(u_resolution, vec2(1.0));
+  vec2 rawUv = gl_FragCoord.xy / max(u_resolution, vec2(1.0));
+  vec2 uv = (rawUv - 0.5) / max(u_zoom, 1.0) + 0.5;
   float aspect = u_resolution.x / max(u_resolution.y, 1.0);
   vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5) * (1.8 * u_scale);
 
@@ -146,6 +148,7 @@ const float SPEED = ${animation.speed.toFixed(2)};
 const float COMPLEXITY = ${animation.complexity.toFixed(2)};
 const float SCALE = ${animation.scale.toFixed(2)};
 const float SEED = ${animation.seed.toFixed(1)};
+const float ZOOM = ${(animation.zoom / 100).toFixed(2)};
 const float GRAIN_AMOUNT = ${grainAmount};
 const float GRAIN_SCALE = ${grain.scale.toFixed(2)};
 const int COLOR_COUNT = ${safeColors.length};
@@ -200,7 +203,8 @@ vec3 samplePalette(float t) {
 }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / max(u_resolution, vec2(1.0));
+  vec2 rawUv = gl_FragCoord.xy / max(u_resolution, vec2(1.0));
+  vec2 uv = (rawUv - 0.5) / max(ZOOM, 1.0) + 0.5;
   float aspect = u_resolution.x / max(u_resolution.y, 1.0);
   vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5) * (1.8 * SCALE);
   float t = u_time * SPEED * 0.22 + SEED * 0.191;

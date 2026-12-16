@@ -1,12 +1,14 @@
 /**
  * @file Right-column fixed-height interactive Preview Canvas for Gradient Studio.
- * Supports Clean Canvas (with 60fps pointer-draggable Mesh handles), Website Hero
- * (with inline editable copy & live WCAG 2.1 contrast badge), Wallpaper aspect-ratio
- * preview, and Gradient Text canvas. Zero vertical shift across mode/scene switches.
+ * Supports Clean Canvas (with 60fps pointer-draggable Mesh handles), Website Hero,
+ * Wallpaper aspect-ratio preview, Glass Card, App Mobile Frame, and Editorial Poster
+ * scenes, plus Overlay scrim blending, live WCAG 2.1 contrast badge, and native
+ * Fullscreen immersive preview with auto-fading controls.
  *
- * 渐变实验室右侧定高预览画布：支持纯净画布（含弥散网格 60fps 拖拽控制点）、网站首屏 Hero（可点击编辑文案 + WCAG 对比度徽章）、多比例壁纸裁切预览及渐变文字画布。
+ * 渐变实验室右侧定高预览画布：支持纯净画布、网站首屏、壁纸比例及更多实景（毛玻璃卡片 / App / 海报）、Overlay 遮罩与原生全屏沉浸预览。
  */
 import {
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -14,22 +16,26 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
+  ChevronDown,
   Copy,
   Download,
   Eye,
   EyeOff,
   Image,
   Layout,
+  Maximize2,
+  Minimize2,
+  Moon,
   Pause,
   Play,
   Sparkles,
   Sun,
-  Moon,
 } from "lucide-react";
 import { clamp } from "../../color-palette/colorMath.ts";
 import type {
   GradientStudioState,
   PreviewScene,
+  SceneOverlayConfig,
   WallpaperAspect,
 } from "../../../types/gradientStudio.ts";
 import {
@@ -43,19 +49,31 @@ import {
 import { useGradientStudioTranslation } from "../i18n.ts";
 import WebGLShaderCanvas from "./WebGLShaderCanvas.tsx";
 
+const EXTRA_SCENES: readonly {
+  id: Extract<PreviewScene, "glass" | "app" | "poster">;
+  labelKey: "sceneGlass" | "sceneApp" | "scenePoster";
+}[] = [
+  { id: "glass", labelKey: "sceneGlass" },
+  { id: "app", labelKey: "sceneApp" },
+  { id: "poster", labelKey: "scenePoster" },
+];
+
 export interface GradientPreviewCanvasProps {
   state: GradientStudioState;
   scene: PreviewScene;
+  sceneOverlay: SceneOverlayConfig;
   wallpaperAspect: WallpaperAspect;
   selectedMeshIndex: number;
   showMeshHandles: boolean;
   onChangeScene: (scene: PreviewScene) => void;
+  onUpdateSceneOverlay: (patch: Partial<SceneOverlayConfig>) => void;
   onChangeWallpaperAspect: (aspect: WallpaperAspect) => void;
   onToggleMeshHandles: () => void;
   onSelectMeshIndex: (index: number) => void;
   onMoveMeshNode: (index: number, x: number, y: number) => void;
   onTogglePlay: () => void;
   onShaderTimeUpdate: (timeSeconds: number) => void;
+  onWebGLCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
   onDownloadWallpaper: () => void;
   onCopyWallpaper: () => void;
 }
@@ -63,23 +81,30 @@ export interface GradientPreviewCanvasProps {
 export default function GradientPreviewCanvas({
   state,
   scene,
+  sceneOverlay,
   wallpaperAspect,
   selectedMeshIndex,
   showMeshHandles,
   onChangeScene,
+  onUpdateSceneOverlay,
   onChangeWallpaperAspect,
   onToggleMeshHandles,
   onSelectMeshIndex,
   onMoveMeshNode,
   onTogglePlay,
   onShaderTimeUpdate,
+  onWebGLCanvasReady,
   onDownloadWallpaper,
   onCopyWallpaper,
 }: GradientPreviewCanvasProps) {
   const { label } = useGradientStudioTranslation();
+  const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const draggingIdxRef = useRef<number | null>(null);
-  const [heroTheme, setHeroTheme] = useState<"light" | "dark">("light");
+  const fsTimerRef = useRef<number | null>(null);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fsHudVisible, setFsHudVisible] = useState(true);
 
   const bgProps = useMemo(() => getActiveGradientBackground(state), [state]);
   const grainUri = useMemo(
@@ -88,9 +113,14 @@ export default function GradientPreviewCanvas({
     [state.grain.enabled, state.grain.scale],
   );
 
-  const heroContrast = useMemo(
-    () => evaluateHeroContrast(state, heroTheme),
-    [state, heroTheme],
+  const sceneContrast = useMemo(
+    () =>
+      evaluateHeroContrast(
+        state,
+        sceneOverlay.theme,
+        sceneOverlay.overlayOpacity,
+      ),
+    [state, sceneOverlay.theme, sceneOverlay.overlayOpacity],
   );
 
   const wallpaperRes = useMemo(
@@ -98,21 +128,56 @@ export default function GradientPreviewCanvas({
     [wallpaperAspect],
   );
 
-  const updatePointerCoords = (
-    clientX: number,
-    clientY: number,
-    idx: number,
-  ) => {
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = document.fullscreenElement === stageRef.current;
+      setIsFullscreen(active);
+      if (active) {
+        setFsHudVisible(true);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      if (fsTimerRef.current !== null) {
+        window.clearTimeout(fsTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleToggleFullscreen = async () => {
+    const el = stageRef.current;
+    if (!el) return;
+    try {
+      if (document.fullscreenElement === el) {
+        await document.exitFullscreen();
+      } else if (typeof el.requestFullscreen === "function") {
+        await el.requestFullscreen();
+      }
+    } catch {
+      /* Fullscreen blocked or unsupported */
+    }
+  };
+
+  const handleFullscreenMouseMove = () => {
+    if (!isFullscreen) return;
+    setFsHudVisible(true);
+    if (fsTimerRef.current !== null) {
+      window.clearTimeout(fsTimerRef.current);
+    }
+    fsTimerRef.current = window.setTimeout(() => {
+      setFsHudVisible(false);
+      fsTimerRef.current = null;
+    }, 2000);
+  };
+
+  const updatePointerCoords = (clientX: number, clientY: number, idx: number) => {
     const el = canvasRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    const x = Math.round(
-      clamp(((clientX - rect.left) / rect.width) * 100, 0, 100),
-    );
-    const y = Math.round(
-      clamp(((clientY - rect.top) / rect.height) * 100, 0, 100),
-    );
+    const x = Math.round(clamp(((clientX - rect.left) / rect.width) * 100, 0, 100));
+    const y = Math.round(clamp(((clientY - rect.top) / rect.height) * 100, 0, 100));
     onMoveMeshNode(idx, x, y);
   };
 
@@ -156,6 +221,14 @@ export default function GradientPreviewCanvas({
 
   const isTextMode = state.mode === "text";
   const isShader = isShaderMode(state.mode);
+  const isRealWorldScene =
+    scene === "hero" ||
+    scene === "glass" ||
+    scene === "app" ||
+    scene === "poster";
+  const isExtraScene =
+    scene === "glass" || scene === "app" || scene === "poster";
+
   const animDurationSec = Math.max(
     2,
     Math.min(
@@ -173,6 +246,12 @@ export default function GradientPreviewCanvas({
     "--gs-anim-duration": `${animDurationSec}s`,
   } as CSSProperties;
 
+  const scrimAlpha = clamp(sceneOverlay.overlayOpacity, 0, 75) / 100;
+  const scrimColor =
+    sceneOverlay.theme === "light"
+      ? `rgba(0, 0, 0, ${scrimAlpha.toFixed(3)})`
+      : `rgba(255, 255, 255, ${scrimAlpha.toFixed(3)})`;
+
   return (
     <div className="gs-preview-card">
       {/* Compact single-row scene switcher bar */}
@@ -188,7 +267,10 @@ export default function GradientPreviewCanvas({
               role="tab"
               aria-selected={scene === "clean"}
               className={`gs-scene-tab${scene === "clean" ? " is-active" : ""}`}
-              onClick={() => onChangeScene("clean")}
+              onClick={() => {
+                onChangeScene("clean");
+                setMoreMenuOpen(false);
+              }}
             >
               <Sparkles size={13} aria-hidden="true" />
               <span>{label("sceneClean")}</span>
@@ -198,7 +280,10 @@ export default function GradientPreviewCanvas({
               role="tab"
               aria-selected={scene === "hero"}
               className={`gs-scene-tab${scene === "hero" ? " is-active" : ""}`}
-              onClick={() => onChangeScene("hero")}
+              onClick={() => {
+                onChangeScene("hero");
+                setMoreMenuOpen(false);
+              }}
             >
               <Layout size={13} aria-hidden="true" />
               <span>{label("sceneHero")}</span>
@@ -208,11 +293,52 @@ export default function GradientPreviewCanvas({
               role="tab"
               aria-selected={scene === "wallpaper"}
               className={`gs-scene-tab${scene === "wallpaper" ? " is-active" : ""}`}
-              onClick={() => onChangeScene("wallpaper")}
+              onClick={() => {
+                onChangeScene("wallpaper");
+                setMoreMenuOpen(false);
+              }}
             >
               <Image size={13} aria-hidden="true" />
               <span>{label("sceneWallpaper")}</span>
             </button>
+
+            {/* Compact More Scenes dropdown (Glass / App / Poster) */}
+            <div className="gs-more-scenes-wrap">
+              <button
+                type="button"
+                className={`gs-scene-tab${isExtraScene ? " is-active" : ""}`}
+                aria-expanded={moreMenuOpen}
+                aria-haspopup="menu"
+                onClick={() => setMoreMenuOpen((v) => !v)}
+              >
+                <span>
+                  {isExtraScene
+                    ? label(
+                        EXTRA_SCENES.find((s) => s.id === scene)!.labelKey,
+                      )
+                    : label("moreScenes")}
+                </span>
+                <ChevronDown size={13} aria-hidden="true" />
+              </button>
+              {moreMenuOpen && (
+                <div className="gs-more-scenes-menu" role="menu">
+                  {EXTRA_SCENES.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitem"
+                      className={`gs-more-scene-item${scene === item.id ? " is-active" : ""}`}
+                      onClick={() => {
+                        onChangeScene(item.id);
+                        setMoreMenuOpen(false);
+                      }}
+                    >
+                      {label(item.labelKey)}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         ) : (
           <div className="gs-scene-title-chip">
@@ -264,31 +390,33 @@ export default function GradientPreviewCanvas({
             </button>
           )}
 
-          {!isTextMode && scene === "hero" && (
+          {!isTextMode && isRealWorldScene && (
             <>
               <span
-                className={`gs-wcag-badge is-${heroContrast.result.level.toLowerCase()}`}
-                title={`${label("heroContrastRef")}: ${heroContrast.result.ratio}:1 (${heroContrast.avgBgHex})`}
+                className={`gs-wcag-badge is-${sceneContrast.result.level.toLowerCase()}`}
+                title={`${label("heroContrastRef")}: ${sceneContrast.result.ratio}:1 (${sceneContrast.avgBgHex})`}
               >
-                {heroContrast.result.level === "Fail"
+                {sceneContrast.result.level === "Fail"
                   ? label("heroContrastLow")
-                  : heroContrast.result.level}{" "}
-                · {heroContrast.result.ratio}:1
+                  : sceneContrast.result.level}{" "}
+                · {sceneContrast.result.ratio}:1
               </span>
               <button
                 type="button"
                 className="gs-scene-action-btn"
                 onClick={() =>
-                  setHeroTheme((prev) => (prev === "light" ? "dark" : "light"))
+                  onUpdateSceneOverlay({
+                    theme: sceneOverlay.theme === "light" ? "dark" : "light",
+                  })
                 }
               >
-                {heroTheme === "light" ? (
+                {sceneOverlay.theme === "light" ? (
                   <Sun size={13} aria-hidden="true" />
                 ) : (
                   <Moon size={13} aria-hidden="true" />
                 )}
-                <span>
-                  {heroTheme === "light"
+                <span className="gs-hide-sm">
+                  {sceneOverlay.theme === "light"
                     ? label("heroLightText")
                     : label("heroDarkText")}
                 </span>
@@ -331,11 +459,26 @@ export default function GradientPreviewCanvas({
               </button>
             </div>
           ) : null}
+
+          <button
+            type="button"
+            className="gs-scene-action-btn"
+            onClick={handleToggleFullscreen}
+            title={label("fullScreen")}
+            aria-label={label("fullScreen")}
+          >
+            <Maximize2 size={13} aria-hidden="true" />
+            <span className="gs-hide-sm">{label("fullScreen")}</span>
+          </button>
         </div>
       </div>
 
-      {/* Fixed-height preview stage */}
-      <div className="gs-canvas-stage">
+      {/* Fixed-height preview stage (also Fullscreen target) */}
+      <div
+        ref={stageRef}
+        className={`gs-canvas-stage${isFullscreen ? " is-fullscreen" : ""}`}
+        onMouseMove={handleFullscreenMouseMove}
+      >
         {isTextMode ? (
           <div
             className={`gs-text-stage is-${state.textConfig.canvasBg}`}
@@ -369,6 +512,7 @@ export default function GradientPreviewCanvas({
                   mode={state.mode as "aurora" | "liquid"}
                   state={state}
                   onTimeUpdate={onShaderTimeUpdate}
+                  onCanvasReady={onWebGLCanvasReady}
                 />
               ) : (
                 grainUri && (
@@ -402,6 +546,7 @@ export default function GradientPreviewCanvas({
                 mode={state.mode as "aurora" | "liquid"}
                 state={state}
                 onTimeUpdate={onShaderTimeUpdate}
+                onCanvasReady={onWebGLCanvasReady}
               />
             ) : (
               grainUri && (
@@ -414,6 +559,15 @@ export default function GradientPreviewCanvas({
                   }}
                 />
               )
+            )}
+
+            {/* Overlay Scrim between gradient and real-world UI */}
+            {isRealWorldScene && scrimAlpha > 0.001 && (
+              <span
+                className="gs-scene-scrim"
+                aria-hidden="true"
+                style={{ backgroundColor: scrimColor }}
+              />
             )}
 
             {/* Interactive Mesh Control Points */}
@@ -448,28 +602,12 @@ export default function GradientPreviewCanvas({
 
             {/* Website Hero Overlay */}
             {scene === "hero" && (
-              <div className={`gs-hero-overlay is-${heroTheme}`}>
-                <span
-                  className="gs-hero-badge"
-                  contentEditable
-                  suppressContentEditableWarning
-                >
+              <div className={`gs-hero-overlay is-${sceneOverlay.theme}`}>
+                <span className="gs-hero-badge">
                   {label("heroBadgeDefault")}
                 </span>
-                <h2
-                  className="gs-hero-headline"
-                  contentEditable
-                  suppressContentEditableWarning
-                >
-                  {label("heroHeadlineDefault")}
-                </h2>
-                <p
-                  className="gs-hero-subtitle"
-                  contentEditable
-                  suppressContentEditableWarning
-                >
-                  {label("heroSubtitleDefault")}
-                </p>
+                <h2 className="gs-hero-headline">{sceneOverlay.title}</h2>
+                <p className="gs-hero-subtitle">{sceneOverlay.subtitle}</p>
                 <div className="gs-hero-ctas">
                   <span className="gs-hero-cta-primary">
                     {label("heroPrimaryCta")}
@@ -480,6 +618,77 @@ export default function GradientPreviewCanvas({
                 </div>
               </div>
             )}
+
+            {/* Glassmorphism Card Overlay */}
+            {scene === "glass" && (
+              <div className={`gs-scene-center-wrap is-${sceneOverlay.theme}`}>
+                <div className="gs-glass-card">
+                  <span className="gs-hero-badge">{label("sceneGlass")}</span>
+                  <h2 className="gs-glass-title">{sceneOverlay.title}</h2>
+                  <p className="gs-glass-sub">{sceneOverlay.subtitle}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Minimal Mobile App Frame Overlay */}
+            {scene === "app" && (
+              <div className={`gs-scene-center-wrap is-${sceneOverlay.theme}`}>
+                <div className="gs-app-frame">
+                  <div className="gs-app-notch" aria-hidden="true" />
+                  <div className="gs-app-content">
+                    <span className="gs-hero-badge">APP</span>
+                    <h2 className="gs-app-title">{sceneOverlay.title}</h2>
+                    <p className="gs-app-sub">{sceneOverlay.subtitle}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Editorial Poster Overlay */}
+            {scene === "poster" && (
+              <div className={`gs-poster-overlay is-${sceneOverlay.theme}`}>
+                <span className="gs-poster-eyebrow gs-mono">
+                  GRADIENT STUDIO · EDITION
+                </span>
+                <div className="gs-poster-main">
+                  <h2 className="gs-poster-title">{sceneOverlay.title}</h2>
+                  <p className="gs-poster-sub">{sceneOverlay.subtitle}</p>
+                </div>
+                <span className="gs-poster-foot gs-mono">WEB BOX / DESIGN</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Auto-fading Fullscreen HUD */}
+        {isFullscreen && (
+          <div className={`gs-fs-hud${fsHudVisible ? " is-visible" : ""}`}>
+            {!isTextMode && (
+              <button
+                type="button"
+                className="gs-fs-btn"
+                onClick={onTogglePlay}
+              >
+                {state.animation.enabled ? (
+                  <Pause size={14} aria-hidden="true" />
+                ) : (
+                  <Play size={14} aria-hidden="true" />
+                )}
+                <span>
+                  {state.animation.enabled
+                    ? label("animPause")
+                    : label("animPlay")}
+                </span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="gs-fs-btn"
+              onClick={handleToggleFullscreen}
+            >
+              <Minimize2 size={14} aria-hidden="true" />
+              <span>{label("exitFullScreen")}</span>
+            </button>
           </div>
         )}
       </div>

@@ -83,6 +83,7 @@ interface CompiledProgram {
   uComplexity: WebGLUniformLocation | null;
   uScale: WebGLUniformLocation | null;
   uSeed: WebGLUniformLocation | null;
+  uZoom: WebGLUniformLocation | null;
   uGrainAmount: WebGLUniformLocation | null;
   uGrainScale: WebGLUniformLocation | null;
   aPosition: number;
@@ -138,6 +139,7 @@ function createShaderProgram(
     uComplexity: gl.getUniformLocation(program, "u_complexity"),
     uScale: gl.getUniformLocation(program, "u_scale"),
     uSeed: gl.getUniformLocation(program, "u_seed"),
+    uZoom: gl.getUniformLocation(program, "u_zoom"),
     uGrainAmount: gl.getUniformLocation(program, "u_grainAmount"),
     uGrainScale: gl.getUniformLocation(program, "u_grainScale"),
     aPosition: gl.getAttribLocation(program, "a_position"),
@@ -378,6 +380,7 @@ export class WebGLGradientRenderer {
     gl.uniform1f(c.uComplexity, this.state.animation.complexity);
     gl.uniform1f(c.uScale, this.state.animation.scale);
     gl.uniform1f(c.uSeed, this.state.animation.seed);
+    gl.uniform1f(c.uZoom, Math.max(1, this.state.animation.zoom / 100));
     gl.uniform1f(
       c.uGrainAmount,
       this.state.grain.enabled ? this.state.grain.opacity : 0,
@@ -456,6 +459,7 @@ export function renderShaderToOffscreenCanvas(
   gl.uniform1f(compiled.uComplexity, state.animation.complexity);
   gl.uniform1f(compiled.uScale, state.animation.scale);
   gl.uniform1f(compiled.uSeed, state.animation.seed);
+  gl.uniform1f(compiled.uZoom, Math.max(1, state.animation.zoom / 100));
   gl.uniform1f(
     compiled.uGrainAmount,
     state.grain.enabled ? state.grain.opacity : 0,

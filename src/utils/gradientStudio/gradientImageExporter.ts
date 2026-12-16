@@ -17,10 +17,17 @@ import {
 } from "../../features/color-palette/paletteImageExporter.ts";
 import type {
   GradientStudioState,
+  PreviewScene,
+  SceneOverlayConfig,
   WallpaperAspect,
 } from "../../types/gradientStudio.ts";
 import { getWallpaperResolution, isShaderMode, sortStops } from "./engine.ts";
 import { renderShaderToOffscreenCanvas } from "./webgl/shaderRenderer.ts";
+
+export interface SceneExportOptions {
+  scene: PreviewScene;
+  overlay: SceneOverlayConfig;
+}
 
 export { isClipboardImageSupported };
 export type { CopyImageResult };
@@ -250,11 +257,165 @@ export function renderGradientToCanvas(
   return canvas;
 }
 
+function drawRoundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
+/**
+ * Composite real-world scene UI (Overlay scrim + Hero / Glass / App / Poster typography)
+ * onto an exported high-res PNG canvas using native Canvas 2D API.
+ */
+function drawSceneOverlayOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  scene: PreviewScene,
+  overlay: SceneOverlayConfig,
+): void {
+  const isLightText = overlay.theme === "light";
+  const ink = isLightText ? "#FFFFFF" : "#161616";
+  const subInk = isLightText
+    ? "rgba(255, 255, 255, 0.86)"
+    : "rgba(22, 22, 22, 0.8)";
+  const scrimAlpha = clamp(overlay.overlayOpacity, 0, 75) / 100;
+
+  if (scrimAlpha > 0.001) {
+    ctx.fillStyle = isLightText
+      ? `rgba(0, 0, 0, ${scrimAlpha.toFixed(3)})`
+      : `rgba(255, 255, 255, ${scrimAlpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  const minSide = Math.min(width, height);
+  const title = overlay.title.trim() || "Gradient Studio";
+  const subtitle = overlay.subtitle.trim();
+  const fontStack =
+    '"IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif';
+
+  ctx.save();
+  if (scene === "glass") {
+    const cardW = Math.round(width * 0.62);
+    const cardH = Math.round(height * 0.48);
+    const cardX = Math.round((width - cardW) / 2);
+    const cardY = Math.round((height - cardH) / 2);
+
+    drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, Math.round(minSide * 0.03));
+    ctx.fillStyle = isLightText
+      ? "rgba(255, 255, 255, 0.16)"
+      : "rgba(255, 255, 255, 0.56)";
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, Math.round(minSide * 0.002));
+    ctx.strokeStyle = isLightText
+      ? "rgba(255, 255, 255, 0.38)"
+      : "rgba(22, 22, 22, 0.18)";
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = ink;
+    ctx.font = `600 ${Math.round(minSide * 0.052)}px ${fontStack}`;
+    ctx.fillText(title, width / 2, cardY + cardH * 0.42, cardW * 0.84);
+    if (subtitle) {
+      ctx.fillStyle = subInk;
+      ctx.font = `400 ${Math.round(minSide * 0.026)}px ${fontStack}`;
+      ctx.fillText(subtitle, width / 2, cardY + cardH * 0.62, cardW * 0.82);
+    }
+  } else if (scene === "app") {
+    const phoneH = Math.round(height * 0.78);
+    const phoneW = Math.round(Math.min(width * 0.42, phoneH * 0.52));
+    const phoneX = Math.round((width - phoneW) / 2);
+    const phoneY = Math.round((height - phoneH) / 2);
+    const radius = Math.round(phoneW * 0.12);
+
+    drawRoundedRectPath(ctx, phoneX, phoneY, phoneW, phoneH, radius);
+    ctx.fillStyle = isLightText
+      ? "rgba(15, 23, 42, 0.42)"
+      : "rgba(255, 255, 255, 0.55)";
+    ctx.fill();
+    ctx.lineWidth = Math.max(4, Math.round(minSide * 0.006));
+    ctx.strokeStyle = isLightText
+      ? "rgba(255, 255, 255, 0.42)"
+      : "rgba(22, 22, 22, 0.28)";
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = ink;
+    ctx.font = `600 ${Math.round(phoneW * 0.095)}px ${fontStack}`;
+    ctx.fillText(title, width / 2, phoneY + phoneH * 0.46, phoneW * 0.82);
+    if (subtitle) {
+      ctx.fillStyle = subInk;
+      ctx.font = `400 ${Math.round(phoneW * 0.052)}px ${fontStack}`;
+      ctx.fillText(subtitle, width / 2, phoneY + phoneH * 0.58, phoneW * 0.8);
+    }
+  } else if (scene === "poster") {
+    const padX = Math.round(width * 0.09);
+    const padY = Math.round(height * 0.11);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = subInk;
+    ctx.font = `600 ${Math.round(minSide * 0.022)}px ${fontStack}`;
+    ctx.fillText("GRADIENT STUDIO · EDITION", padX, padY);
+
+    ctx.fillStyle = ink;
+    ctx.font = `600 ${Math.round(minSide * 0.075)}px ${fontStack}`;
+    ctx.fillText(title, padX, Math.round(height * 0.42), width - padX * 2);
+    if (subtitle) {
+      ctx.fillStyle = subInk;
+      ctx.font = `400 ${Math.round(minSide * 0.03)}px ${fontStack}`;
+      ctx.fillText(subtitle, padX, Math.round(height * 0.56), width - padX * 2);
+    }
+
+    ctx.textBaseline = "bottom";
+    ctx.font = `500 ${Math.round(minSide * 0.02)}px ${fontStack}`;
+    ctx.fillText("WEB BOX / DESIGN", padX, height - padY);
+  } else {
+    // Hero layout
+    const padX = Math.round(width * 0.09);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = ink;
+    ctx.font = `600 ${Math.round(minSide * 0.064)}px ${fontStack}`;
+    ctx.fillText(title, padX, Math.round(height * 0.44), width * 0.78);
+    if (subtitle) {
+      ctx.fillStyle = subInk;
+      ctx.font = `400 ${Math.round(minSide * 0.028)}px ${fontStack}`;
+      ctx.fillText(subtitle, padX, Math.round(height * 0.56), width * 0.74);
+    }
+  }
+  ctx.restore();
+}
+
 async function encodeGradientStateToBlob(
   state: GradientStudioState,
   aspect: WallpaperAspect,
   timeSeconds: number = 0,
+  sceneExport?: SceneExportOptions,
 ): Promise<Blob> {
+  const shouldCompositeScene =
+    Boolean(sceneExport) &&
+    sceneExport!.scene !== "clean" &&
+    sceneExport!.scene !== "wallpaper" &&
+    state.mode !== "text";
+
   if (isShaderMode(state.mode)) {
     const { width, height } = getWallpaperResolution(aspect);
     const offscreen = renderShaderToOffscreenCanvas(
@@ -266,13 +427,44 @@ async function encodeGradientStateToBlob(
     );
     if (offscreen) {
       try {
+        if (!shouldCompositeScene) {
+          return await exportPaletteCanvasToBlob(offscreen.canvas);
+        }
+        const composite = document.createElement("canvas");
+        composite.width = width;
+        composite.height = height;
+        const cCtx = composite.getContext("2d");
+        if (cCtx) {
+          cCtx.drawImage(offscreen.canvas, 0, 0, width, height);
+          drawSceneOverlayOnCanvas(
+            cCtx,
+            width,
+            height,
+            sceneExport!.scene,
+            sceneExport!.overlay,
+          );
+          return await exportPaletteCanvasToBlob(composite);
+        }
         return await exportPaletteCanvasToBlob(offscreen.canvas);
       } finally {
         offscreen.release();
       }
     }
   }
+
   const canvas = renderGradientToCanvas(state, aspect);
+  if (shouldCompositeScene) {
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      drawSceneOverlayOnCanvas(
+        ctx,
+        canvas.width,
+        canvas.height,
+        sceneExport!.scene,
+        sceneExport!.overlay,
+      );
+    }
+  }
   return exportPaletteCanvasToBlob(canvas);
 }
 
@@ -280,8 +472,14 @@ export async function downloadGradientWallpaper(
   state: GradientStudioState,
   aspect: WallpaperAspect = "16:9",
   timeSeconds: number = 0,
+  sceneExport?: SceneExportOptions,
 ): Promise<string> {
-  const blob = await encodeGradientStateToBlob(state, aspect, timeSeconds);
+  const blob = await encodeGradientStateToBlob(
+    state,
+    aspect,
+    timeSeconds,
+    sceneExport,
+  );
   const fileName = getWallpaperFileName(state.mode, aspect);
   const url = URL.createObjectURL(blob);
   try {
@@ -301,12 +499,18 @@ export async function copyGradientWallpaperToClipboard(
   state: GradientStudioState,
   aspect: WallpaperAspect = "16:9",
   timeSeconds: number = 0,
+  sceneExport?: SceneExportOptions,
 ): Promise<CopyImageResult> {
   if (!isClipboardImageSupported()) {
     return "unsupported";
   }
   try {
-    const blob = await encodeGradientStateToBlob(state, aspect, timeSeconds);
+    const blob = await encodeGradientStateToBlob(
+      state,
+      aspect,
+      timeSeconds,
+      sceneExport,
+    );
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
     return "copied";
   } catch {

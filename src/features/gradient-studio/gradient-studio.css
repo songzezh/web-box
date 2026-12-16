@@ -596,6 +596,48 @@
   gap: 4px;
 }
 
+.gs-more-scenes-wrap {
+  position: relative;
+}
+
+.gs-more-scenes-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  min-width: 156px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-floating);
+}
+
+.gs-more-scene-item {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gs-more-scene-item:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-more-scene-item.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+}
+
 .gs-scene-tab {
   display: inline-flex;
   align-items: center;
@@ -736,6 +778,234 @@
   width: 100%;
   height: 364px;
   overflow: hidden;
+}
+
+.gs-canvas-stage.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.gs-scene-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Glass / App / Poster Real-World Scene Overlays */
+.gs-scene-center-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gs-scene-center-wrap.is-light,
+.gs-poster-overlay.is-light {
+  color: #ffffff;
+}
+
+.gs-scene-center-wrap.is-dark,
+.gs-poster-overlay.is-dark {
+  color: #161616;
+}
+
+.gs-glass-card {
+  width: min(440px, 88%);
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gs-scene-center-wrap.is-dark .gs-glass-card {
+  background: rgb(255 255 255 / 0.56);
+  border-color: rgb(22 22 22 / 0.16);
+}
+
+.gs-glass-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gs-glass-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.gs-app-frame {
+  width: 186px;
+  height: 316px;
+  padding: 14px 16px;
+  border-radius: 26px;
+  border: 3px solid rgb(255 255 255 / 0.45);
+  background: rgb(15 23 42 / 0.35);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gs-scene-center-wrap.is-dark .gs-app-frame {
+  border-color: rgb(22 22 22 / 0.32);
+  background: rgb(255 255 255 / 0.48);
+}
+
+.gs-app-notch {
+  width: 56px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.gs-app-content {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.gs-app-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gs-app-sub {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.gs-poster-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gs-poster-eyebrow,
+.gs-poster-foot {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.82;
+}
+
+.gs-poster-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.gs-poster-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.gs-poster-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* Auto-fading Fullscreen Floating HUD */
+.gs-fs-hud {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.gs-fs-hud.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gs-fs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 8px;
+  background: rgb(15 23 42 / 0.72);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.gs-fs-btn:hover {
+  background: rgb(15 23 42 / 0.88);
+}
+
+/* Quick export Phase 3 controls */
+.gs-include-scene-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-video-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gs-video-dur-select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 11px;
+}
+
+.gs-qe-btn-danger {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .gs-live-canvas {

@@ -19,10 +19,19 @@ import {
   reverseStops,
   stateFromPreset,
 } from "../src/utils/gradientStudio/engine.ts";
-import { generateGradientCode } from "../src/utils/gradientStudio/codeGenerator.ts";
+import {
+  buildAiIntegrationPrompt,
+  generateGradientCode,
+} from "../src/utils/gradientStudio/codeGenerator.ts";
 import { GRADIENT_PRESETS } from "../src/utils/gradientStudio/presets.ts";
 import { getWallpaperFileName } from "../src/utils/gradientStudio/gradientImageExporter.ts";
 import { hexColorsToFloatArray } from "../src/utils/gradientStudio/webgl/shaderRenderer.ts";
+import {
+  buildShareableGradientUrl,
+  parseGradientFromQuery,
+  serializeGradientToQuery,
+} from "../src/utils/gradientStudio/urlState.ts";
+import { getVideoFileName } from "../src/utils/gradientStudio/videoRecorder.ts";
 import {
   getRecentPaletteSnapshot,
   isFavoritePalette,
@@ -202,4 +211,74 @@ test("Phase 2 Aurora & Liquid presets, WebGL color float packing, GLSL/React Sha
 
   assert.equal(getWallpaperFileName("aurora", "4k"), "gradient-aurora-4k.png");
   assert.equal(getWallpaperFileName("liquid", "9:16"), "gradient-liquid-9x16.png");
+});
+
+test("Phase 3 URL state round-trip, malformed fallback, HTML export, Copy for AI, Overlay contrast & zoom work", () => {
+  const auroraPreset = GRADIENT_PRESETS.find((p) => p.mode === "aurora");
+  assert.ok(auroraPreset);
+  const state = {
+    ...stateFromPreset(auroraPreset),
+    animation: {
+      enabled: true,
+      speed: 1.7,
+      complexity: 3.5,
+      scale: 1.4,
+      seed: 321,
+      zoom: 185,
+    },
+  };
+  const overlay = {
+    theme: "light",
+    title: "Luminous UI",
+    subtitle: "Subtle depth",
+    overlayOpacity: 40,
+  };
+
+  const query = serializeGradientToQuery({ state, scene: "glass", overlay });
+  assert.ok(query.includes("m=aurora"));
+  assert.ok(query.includes("sc=glass"));
+  assert.ok(query.includes("ov=40"));
+
+  const url = buildShareableGradientUrl(
+    { state, scene: "glass", overlay },
+    "https://example.test/",
+  );
+  assert.ok(url.startsWith("https://example.test/#/design/gradient-studio?"));
+
+  const parsed = parseGradientFromQuery(query, stateFromPreset(GRADIENT_PRESETS[0]));
+  assert.ok(parsed);
+  assert.equal(parsed.state.mode, "aurora");
+  assert.equal(parsed.state.animation.zoom, 185);
+  assert.equal(parsed.state.animation.seed, 321);
+  assert.equal(parsed.scene, "glass");
+  assert.equal(parsed.overlayPatch?.overlayOpacity, 40);
+
+  // Malformed query safely falls back without throwing
+  const malformed = parseGradientFromQuery(
+    "?m=invalid&c=ZZZZZZ&an=bad,NaN,999,-5,abc,9999&ov=999",
+    stateFromPreset(GRADIENT_PRESETS[0]),
+  );
+  assert.ok(malformed);
+  assert.equal(malformed.state.animation.zoom, 300);
+  assert.equal(malformed.overlayPatch?.overlayOpacity, 75);
+  assert.equal(parseGradientFromQuery("?unrelated=1", state), null);
+
+  // Overlay scrim increases light-text contrast on light gradients
+  const lightPreset = GRADIENT_PRESETS.find((p) => p.id === "alpine-minimal-mist");
+  assert.ok(lightPreset);
+  const lightState = stateFromPreset(lightPreset);
+  const noOverlay = evaluateHeroContrast(lightState, "light", 0);
+  const withOverlay = evaluateHeroContrast(lightState, "light", 60);
+  assert.ok(withOverlay.result.ratio > noOverlay.result.ratio);
+
+  // HTML standalone export & Copy for AI & GLSL ZOOM constant
+  const glsl = generateGradientCode(state, "glsl");
+  assert.ok(glsl.includes("const float ZOOM = 1.85;"));
+  const html = generateGradientCode(state, "html");
+  assert.ok(html.includes("<!DOCTYPE html>"));
+  assert.ok(html.includes('gl.getUniformLocation(prog, "u_zoom")'));
+  const aiPrompt = buildAiIntegrationPrompt(state, "glass", overlay);
+  assert.ok(aiPrompt.includes("# Gradient Studio Integration Prompt"));
+  assert.ok(aiPrompt.includes("zoom: 185%"));
+  assert.equal(getVideoFileName("liquid", 10), "gradient-liquid-10s.webm");
 });

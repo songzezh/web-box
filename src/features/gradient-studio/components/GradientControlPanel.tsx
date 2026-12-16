@@ -32,6 +32,8 @@ import type {
   GradientStudioState,
   GradientTextConfig,
   MeshNode,
+  PreviewScene,
+  SceneOverlayConfig,
 } from "../../../types/gradientStudio.ts";
 import {
   MAX_GRADIENT_STOPS,
@@ -64,6 +66,8 @@ function getEyeDropperCtor(): EyeDropperConstructor | null {
 
 export interface GradientControlPanelProps {
   state: GradientStudioState;
+  scene: PreviewScene;
+  sceneOverlay: SceneOverlayConfig;
   selectedStopIndex: number;
   selectedMeshIndex: number;
   trayColors: readonly SavedSingleColor[];
@@ -89,6 +93,8 @@ export interface GradientControlPanelProps {
   onUpdateAnimation: (patch: Partial<AnimationConfig>) => void;
   onRandomizeSeed: () => void;
   onUpdateTextConfig: (patch: Partial<GradientTextConfig>) => void;
+  onUpdateSceneOverlay: (patch: Partial<SceneOverlayConfig>) => void;
+  onResetCurrentPreset: () => void;
   onApplyPreset: (preset: GradientPreset) => void;
   onSaveToTray: (hex: string) => void;
 }
@@ -108,6 +114,8 @@ const TEXT_WEIGHTS: readonly GradientTextConfig["fontWeight"][] = [
 
 export default function GradientControlPanel({
   state,
+  scene,
+  sceneOverlay,
   selectedStopIndex,
   selectedMeshIndex,
   trayColors,
@@ -130,6 +138,8 @@ export default function GradientControlPanel({
   onUpdateAnimation,
   onRandomizeSeed,
   onUpdateTextConfig,
+  onUpdateSceneOverlay,
+  onResetCurrentPreset,
   onApplyPreset,
   onSaveToTray,
 }: GradientControlPanelProps) {
@@ -240,6 +250,15 @@ export default function GradientControlPanel({
             </span>
           </h2>
           <div className="gs-head-actions">
+            <button
+              type="button"
+              className="gs-mini-btn"
+              onClick={onResetCurrentPreset}
+              title={label("resetBtn")}
+            >
+              <RotateCcw size={12} aria-hidden="true" />
+              <span>{label("resetBtn")}</span>
+            </button>
             {!isMesh && (
               <button
                 type="button"
@@ -248,7 +267,6 @@ export default function GradientControlPanel({
                 title={label("reverseStops")}
               >
                 <ArrowLeftRight size={13} aria-hidden="true" />
-                <span>{label("reverseStops")}</span>
               </button>
             )}
             <button
@@ -297,7 +315,15 @@ export default function GradientControlPanel({
                 <span className="gs-node-meta gs-mono">
                   {isMesh
                     ? `${Math.round((item as MeshNode).x)}%, ${Math.round((item as MeshNode).y)}%`
-                    : `${Math.round((item as { position: number }).position)}%`}
+                    : isShader
+                      ? idx === 0
+                        ? label("roleShadows")
+                        : idx === 1
+                          ? label("roleMidtones")
+                          : idx === 2
+                            ? label("roleHighlights")
+                            : `#${idx + 1}`
+                      : `${Math.round((item as { position: number }).position)}%`}
                 </span>
                 <div className="gs-node-actions">
                   <button
@@ -806,6 +832,29 @@ export default function GradientControlPanel({
             />
           </div>
 
+          <div className="gs-field">
+            <div className="gs-slider-head">
+              <label className="gs-field-label" htmlFor="gs-anim-zoom">
+                {label("animZoom")}
+              </label>
+              <span className="gs-mono gs-slider-val">
+                {Math.round(state.animation.zoom)}%
+              </span>
+            </div>
+            <input
+              id="gs-anim-zoom"
+              type="range"
+              min={100}
+              max={300}
+              step={5}
+              value={Math.round(state.animation.zoom)}
+              onChange={(e) =>
+                onUpdateAnimation({ zoom: Number(e.target.value) })
+              }
+              className="gs-range"
+            />
+          </div>
+
           <div className="gs-section-head">
             <span className="gs-field-label">
               {label("animSeed")}:{" "}
@@ -866,6 +915,71 @@ export default function GradientControlPanel({
           )}
         </section>
       )}
+
+      {/* 2d. Real-World Scene Overlay & Copy Controls (Hero / Glass / App / Poster) */}
+      {!isText &&
+        (scene === "hero" ||
+          scene === "glass" ||
+          scene === "app" ||
+          scene === "poster") && (
+          <section className="gs-section">
+            <div className="gs-section-head">
+              <h2 className="gs-section-title">{label("sceneOverlaySection")}</h2>
+            </div>
+            <div className="gs-field">
+              <div className="gs-slider-head">
+                <label className="gs-field-label" htmlFor="gs-overlay-opacity">
+                  {label("overlayOpacityLabel")}
+                </label>
+                <span className="gs-mono gs-slider-val">
+                  {Math.round(sceneOverlay.overlayOpacity)}%
+                </span>
+              </div>
+              <input
+                id="gs-overlay-opacity"
+                type="range"
+                min={0}
+                max={75}
+                step={1}
+                value={Math.round(sceneOverlay.overlayOpacity)}
+                onChange={(e) =>
+                  onUpdateSceneOverlay({
+                    overlayOpacity: Number(e.target.value),
+                  })
+                }
+                className="gs-range"
+              />
+            </div>
+            <div className="gs-field">
+              <label className="gs-field-label" htmlFor="gs-scene-title">
+                {label("sceneTitleLabel")}
+              </label>
+              <input
+                id="gs-scene-title"
+                type="text"
+                className="gs-text-input"
+                value={sceneOverlay.title}
+                onChange={(e) =>
+                  onUpdateSceneOverlay({ title: e.target.value })
+                }
+              />
+            </div>
+            <div className="gs-field">
+              <label className="gs-field-label" htmlFor="gs-scene-subtitle">
+                {label("sceneSubtitleLabel")}
+              </label>
+              <input
+                id="gs-scene-subtitle"
+                type="text"
+                className="gs-text-input"
+                value={sceneOverlay.subtitle}
+                onChange={(e) =>
+                  onUpdateSceneOverlay({ subtitle: e.target.value })
+                }
+              />
+            </div>
+          </section>
+        )}
 
       {/* 3. Global Grain / Noise Texture (Basic, Mesh, Aurora, Liquid) */}
       {!isText && (

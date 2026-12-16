@@ -40,6 +40,7 @@ export const DEFAULT_ANIMATION_CONFIG: AnimationConfig = {
   complexity: 2.6,
   scale: 1.2,
   seed: 42,
+  zoom: 100,
 };
 
 export function isShaderMode(mode: GradientMode): mode is "aurora" | "liquid" {
@@ -73,6 +74,7 @@ export function normalizeAnimationConfig(
       ) / 10,
     scale: Math.round(clamp(anim?.scale ?? fallback.scale, 0.5, 2.5) * 10) / 10,
     seed: Math.round(clamp(anim?.seed ?? fallback.seed, 0, 999)),
+    zoom: Math.round(clamp(anim?.zoom ?? fallback.zoom, 100, 300)),
   };
 }
 
@@ -350,13 +352,26 @@ export function estimateAverageGradientHex(state: GradientStudioState): string {
 }
 
 /**
- * Evaluate WCAG 2.1 contrast for Hero text against estimated average gradient surface.
+ * Evaluate WCAG 2.1 contrast for Scene UI text against estimated average gradient surface,
+ * optionally alpha-composited with the active Overlay scrim (0..75%).
  */
 export function evaluateHeroContrast(
   state: GradientStudioState,
   textTheme: "light" | "dark",
+  overlayOpacityPct: number = 0,
 ): { avgBgHex: string; textHex: string; result: ContrastResult } {
-  const avgBgHex = estimateAverageGradientHex(state);
+  const baseAvgHex = estimateAverageGradientHex(state);
+  const alpha = clamp(overlayOpacityPct, 0, 75) / 100;
+  let avgBgHex = baseAvgHex;
+  if (alpha > 0.001) {
+    const baseRgb = hexToRgb(baseAvgHex);
+    const scrimVal = textTheme === "light" ? 0 : 255;
+    avgBgHex = rgbToHex({
+      r: baseRgb.r * (1 - alpha) + scrimVal * alpha,
+      g: baseRgb.g * (1 - alpha) + scrimVal * alpha,
+      b: baseRgb.b * (1 - alpha) + scrimVal * alpha,
+    });
+  }
   const textHex = textTheme === "light" ? "#FFFFFF" : "#161616";
   return {
     avgBgHex,

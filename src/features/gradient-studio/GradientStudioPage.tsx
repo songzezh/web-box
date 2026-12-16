@@ -16,10 +16,12 @@ import {
   Blend,
   FolderInput,
   Grid2x2,
+  Link2,
   Palette,
   Shuffle,
   Sparkles,
   Type,
+  WandSparkles,
   Waves,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -41,8 +43,11 @@ import type {
   GradientTextConfig,
   MeshNode,
   PreviewScene,
+  SceneOverlayConfig,
+  VideoDurationSeconds,
   WallpaperAspect,
 } from "../../types/gradientStudio.ts";
+import { buildAiIntegrationPrompt } from "../../utils/gradientStudio/codeGenerator.ts";
 import {
   MAX_GRADIENT_STOPS,
   MAX_MESH_NODES,
@@ -66,6 +71,15 @@ import {
   downloadGradientWallpaper,
 } from "../../utils/gradientStudio/gradientImageExporter.ts";
 import { GRADIENT_PRESETS } from "../../utils/gradientStudio/presets.ts";
+import {
+  buildShareableGradientUrl,
+  parseGradientFromQuery,
+} from "../../utils/gradientStudio/urlState.ts";
+import {
+  downloadVideoBlob,
+  recordCanvasToWebM,
+  type VideoRecordingHandle,
+} from "../../utils/gradientStudio/videoRecorder.ts";
 import GradientControlPanel from "./components/GradientControlPanel.tsx";
 import GradientPreviewCanvas from "./components/GradientPreviewCanvas.tsx";
 import GradientQuickExport from "./components/GradientQuickExport.tsx";
@@ -107,8 +121,8 @@ export default function GradientStudioPage() {
   const navigate = useNavigate();
   const colorTray = useColorTray();
 
-  const [state, setState] = useState<GradientStudioState>(() => {
-    const initial = stateFromPreset(
+  const initialHydration = (() => {
+    const base = stateFromPreset(
       GRADIENT_PRESETS[0],
       undefined,
       prefersReducedMotion(),
@@ -119,13 +133,52 @@ export default function GradientStudioPage() {
         .map((c) => normalizeHex(c))
         .filter((c): c is string => Boolean(c));
       if (validColors.length >= 2) {
-        return applyPaletteColorsToState(initial, validColors);
+        return {
+          state: applyPaletteColorsToState(base, validColors),
+          scene: "clean" as PreviewScene,
+          overlayPatch: undefined as Partial<SceneOverlayConfig> | undefined,
+        };
       }
     }
-    return initial;
-  });
+    const fromUrl = parseGradientFromQuery(location.search, base);
+    if (fromUrl) {
+      return {
+        state: fromUrl.state,
+        scene: fromUrl.scene ?? ("clean" as PreviewScene),
+        overlayPatch: fromUrl.overlayPatch,
+      };
+    }
+    return {
+      state: base,
+      scene: "clean" as PreviewScene,
+      overlayPatch: undefined as Partial<SceneOverlayConfig> | undefined,
+    };
+  })();
+
+  const [activePresetId, setActivePresetId] = useState<string>(
+    GRADIENT_PRESETS[0].id,
+  );
+  const [state, setState] = useState<GradientStudioState>(
+    () => initialHydration.state,
+  );
   const shaderTimeRef = useRef<number>(0);
-  const [scene, setScene] = useState<PreviewScene>("clean");
+  const webglCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const recordingHandleRef = useRef<VideoRecordingHandle | null>(null);
+  const [scene, setScene] = useState<PreviewScene>(
+    () => initialHydration.scene,
+  );
+  const [sceneOverlay, setSceneOverlay] = useState<SceneOverlayConfig>(() => ({
+    theme: initialHydration.overlayPatch?.theme ?? "light",
+    title: label("heroHeadlineDefault"),
+    subtitle: label("heroSubtitleDefault"),
+    overlayOpacity: initialHydration.overlayPatch?.overlayOpacity ?? 0,
+  }));
+  const [includeSceneInPng, setIncludeSceneInPng] = useState<boolean>(false);
+  const [videoDuration, setVideoDuration] = useState<VideoDurationSeconds>(5);
+  const [recordingProgress, setRecordingProgress] = useState<{
+    elapsed: number;
+    total: number;
+  } | null>(null);
   const [wallpaperAspect, setWallpaperAspect] =
     useState<WallpaperAspect>("16:9");
   const [selectedStopIndex, setSelectedStopIndex] = useState<number>(0);
@@ -385,6 +438,128 @@ export default function GradientStudioPage() {
     shaderTimeRef.current = timeSeconds;
   }, []);
 
+  const handleWebGLCanvasReady = useCallback(
+    (canvas: HTMLCanvasElement | null) => {
+      webglCanvasRef.current = canvas;
+    },
+    [],
+  );
+
+  const handleUpdateSceneOverlay = useCallback(
+    (patch: Partial<SceneOverlayConfig>) => {
+      setSceneOverlay((prev) => ({ ...prev, ...patch }));
+    },
+    [],
+  );
+
+  const handleResetCurrentPreset = useCallback(() => {
+    const preset =
+      GRADIENT_PRESETS.find((p) => p.id === activePresetId) ??
+      GRADIENT_PRESETS[0];
+    setState((prev) => {
+      const reset = stateFromPreset(
+        preset,
+        prev.textConfig,
+        prefersReducedMotion(),
+      );
+      return { ...reset, mode: prev.mode };
+    });
+    setSceneOverlay((prev) => ({ ...prev, overlayOpacity: 0 }));
+    setSelectedStopIndex(0);
+    setSelectedMeshIndex(0);
+    toast.success(label("resetToast"));
+  }, [activePresetId, label]);
+
+  const handleCopyShareLink = useCallback(async () => {
+    const url = buildShareableGradientUrl({
+      state,
+      scene,
+      overlay: sceneOverlay,
+    });
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      toast.success(label("copiedLink"));
+    } else {
+      toast.error(label("copyFailed"));
+    }
+  }, [state, scene, sceneOverlay, label]);
+
+  const handleCopyForAi = useCallback(async () => {
+    const prompt = buildAiIntegrationPrompt(state, scene, sceneOverlay);
+    const ok = await copyTextToClipboard(prompt);
+    if (ok) {
+      toast.success(label("copiedForAi"));
+    } else {
+      toast.error(label("copyFailed"));
+    }
+  }, [state, scene, sceneOverlay, label]);
+
+  const handleDownloadHtml = useCallback(
+    (html: string) => {
+      try {
+        const fileName = `gradient-${state.mode}.html`;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = fileName;
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(url);
+        toast.success(label("downloadedHtml", { fileName }));
+      } catch {
+        toast.error(label("exportFailed"));
+      }
+    },
+    [state.mode, label],
+  );
+
+  const handleStartVideoRecording = useCallback(() => {
+    const canvas = webglCanvasRef.current;
+    if (!canvas) {
+      toast.error(label("videoUnsupported"));
+      return;
+    }
+    if (!state.animation.enabled) {
+      setState((prev) => ({
+        ...prev,
+        animation: { ...prev.animation, enabled: true },
+      }));
+    }
+    const handle = recordCanvasToWebM(canvas, videoDuration, (elapsed, total) => {
+      setRecordingProgress({ elapsed, total });
+    });
+    recordingHandleRef.current = handle;
+    handle.promise
+      .then((blob) => {
+        const fileName = downloadVideoBlob(blob, state.mode, videoDuration);
+        toast.success(label("videoDownloaded", { fileName }));
+      })
+      .catch((err: unknown) => {
+        if (err instanceof Error && err.message === "RECORDING_CANCELLED") {
+          return;
+        }
+        toast.error(label("videoFailed"));
+      })
+      .finally(() => {
+        recordingHandleRef.current = null;
+        setRecordingProgress(null);
+      });
+  }, [state.animation.enabled, state.mode, videoDuration, label]);
+
+  const handleCancelVideoRecording = useCallback(() => {
+    recordingHandleRef.current?.cancel();
+    recordingHandleRef.current = null;
+    setRecordingProgress(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      recordingHandleRef.current?.cancel();
+    };
+  }, []);
+
   const handleUpdateTextConfig = useCallback(
     (patch: Partial<GradientTextConfig>) => {
       setState((prev) => ({
@@ -397,6 +572,7 @@ export default function GradientStudioPage() {
 
   const handleApplyPreset = useCallback(
     (preset: GradientPreset) => {
+      setActivePresetId(preset.id);
       setState((prev) =>
         stateFromPreset(preset, prev.textConfig, prefersReducedMotion()),
       );
@@ -476,18 +652,20 @@ export default function GradientStudioPage() {
         state,
         wallpaperAspect,
         shaderTimeRef.current,
+        includeSceneInPng ? { scene, overlay: sceneOverlay } : undefined,
       );
       toast.success(label("downloadedPng", { fileName }));
     } catch {
       toast.error(label("exportFailed"));
     }
-  }, [state, wallpaperAspect, label]);
+  }, [state, wallpaperAspect, includeSceneInPng, scene, sceneOverlay, label]);
 
   const handleCopyWallpaper = useCallback(async () => {
     const result = await copyGradientWallpaperToClipboard(
       state,
       wallpaperAspect,
       shaderTimeRef.current,
+      includeSceneInPng ? { scene, overlay: sceneOverlay } : undefined,
     );
     if (result === "copied") {
       toast.success(label("copiedImage"));
@@ -496,7 +674,7 @@ export default function GradientStudioPage() {
     } else {
       toast.error(label("copyImageFailed"));
     }
-  }, [state, wallpaperAspect, label]);
+  }, [state, wallpaperAspect, includeSceneInPng, scene, sceneOverlay, label]);
 
   return (
     <ToolPageLayout
@@ -574,6 +752,26 @@ export default function GradientStudioPage() {
             <button
               type="button"
               className="gs-toolbar-btn"
+              onClick={handleCopyShareLink}
+              title={label("copyLink")}
+            >
+              <Link2 size={14} aria-hidden="true" />
+              <span className="gs-hide-sm">{label("copyLink")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
+              onClick={handleCopyForAi}
+              title={label("copyForAi")}
+            >
+              <WandSparkles size={14} aria-hidden="true" />
+              <span className="gs-hide-sm">{label("copyForAi")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
               onClick={() => setImportOpen(true)}
             >
               <FolderInput size={14} aria-hidden="true" />
@@ -606,6 +804,8 @@ export default function GradientStudioPage() {
         <div className="gs-split">
           <GradientControlPanel
             state={state}
+            scene={scene}
+            sceneOverlay={sceneOverlay}
             selectedStopIndex={selectedStopIndex}
             selectedMeshIndex={selectedMeshIndex}
             trayColors={colorTray.colors}
@@ -628,6 +828,8 @@ export default function GradientStudioPage() {
             onUpdateAnimation={handleUpdateAnimation}
             onRandomizeSeed={handleRandomizeSeed}
             onUpdateTextConfig={handleUpdateTextConfig}
+            onUpdateSceneOverlay={handleUpdateSceneOverlay}
+            onResetCurrentPreset={handleResetCurrentPreset}
             onApplyPreset={handleApplyPreset}
             onSaveToTray={handleSaveToTray}
           />
@@ -636,24 +838,36 @@ export default function GradientStudioPage() {
             <GradientPreviewCanvas
               state={state}
               scene={scene}
+              sceneOverlay={sceneOverlay}
               wallpaperAspect={wallpaperAspect}
               selectedMeshIndex={selectedMeshIndex}
               showMeshHandles={showMeshHandles}
               onChangeScene={setScene}
+              onUpdateSceneOverlay={handleUpdateSceneOverlay}
               onChangeWallpaperAspect={setWallpaperAspect}
               onToggleMeshHandles={() => setShowMeshHandles((v) => !v)}
               onSelectMeshIndex={setSelectedMeshIndex}
               onMoveMeshNode={handleMoveMeshNode}
               onTogglePlay={handleTogglePlay}
               onShaderTimeUpdate={handleShaderTimeUpdate}
+              onWebGLCanvasReady={handleWebGLCanvasReady}
               onDownloadWallpaper={handleDownloadWallpaper}
               onCopyWallpaper={handleCopyWallpaper}
             />
 
             <GradientQuickExport
               state={state}
+              scene={scene}
+              includeSceneInPng={includeSceneInPng}
+              videoDuration={videoDuration}
+              recordingProgress={recordingProgress}
+              onToggleIncludeSceneInPng={setIncludeSceneInPng}
+              onChangeVideoDuration={setVideoDuration}
               onCopyCode={handleCopyCode}
+              onDownloadHtml={handleDownloadHtml}
               onDownloadWallpaper={handleDownloadWallpaper}
+              onStartVideoRecording={handleStartVideoRecording}
+              onCancelVideoRecording={handleCancelVideoRecording}
             />
           </div>
         </div>

@@ -20,6 +20,7 @@ export interface WebGLShaderCanvasProps {
   state: GradientStudioState;
   initialTime?: number;
   onTimeUpdate?: (timeSeconds: number) => void;
+  onCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
 }
 
 export default function WebGLShaderCanvas({
@@ -27,6 +28,7 @@ export default function WebGLShaderCanvas({
   state,
   initialTime = 0,
   onTimeUpdate,
+  onCanvasReady,
 }: WebGLShaderCanvasProps) {
   const { label } = useGradientStudioTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -35,16 +37,22 @@ export default function WebGLShaderCanvas({
   const initialModeRef = useRef(mode);
   const initialTimeRef = useRef(initialTime);
   const onTimeUpdateRef = useRef(onTimeUpdate);
+  const onCanvasReadyRef = useRef(onCanvasReady);
   const [fallbackActive, setFallbackActive] = useState(false);
 
   useEffect(() => {
     onTimeUpdateRef.current = onTimeUpdate;
   }, [onTimeUpdate]);
 
+  useEffect(() => {
+    onCanvasReadyRef.current = onCanvasReady;
+  }, [onCanvasReady]);
+
   // Mount / unmount WebGL context once per canvas instance
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    onCanvasReadyRef.current?.(canvas);
 
     const renderer = new WebGLGradientRenderer(
       canvas,
@@ -77,6 +85,7 @@ export default function WebGLShaderCanvas({
       ro?.disconnect();
       renderer.destroy();
       rendererRef.current = null;
+      onCanvasReadyRef.current?.(null);
     };
   }, []);
 

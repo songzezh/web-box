@@ -1,26 +1,36 @@
 /**
- * @file Structured state types for Gradient Studio (Phase 1 + Phase 2):
+ * @file Structured state types for Gradient Studio (Phase 1 + Phase 2 + Phase 3):
  * supports Basic, Mesh, WebGL Aurora, WebGL Liquid, and Gradient Text modes,
- * plus AnimationConfig and GLSL / React Shader code export.
+ * extended real-world scenes (Glass / App / Poster) with Overlay tuning,
+ * Zoom uniform, and CSS / Tailwind / React / GLSL / HTML code export.
  *
- * 渐变实验室结构化状态类型定义（一期 + 二期）：支持基础、弥散、原生 WebGL 极光/流体与渐变文字五种模式，含动态参数与 GLSL 导出契约。
+ * 渐变实验室结构化状态类型定义（一/二/三期）：支持五种渐变模式、扩展实景预览与遮罩微调、WebGL Zoom 缩放与五格式工程化导出。
  */
 
-/** Active gradient synthesis mode (Phase 2 adds 'aurora' and 'liquid'). */
+/** Active gradient synthesis mode. */
 export type GradientMode = "basic" | "mesh" | "aurora" | "liquid" | "text";
 
 /** Supported CSS basic gradient primitives. */
 export type BasicGradientType = "linear" | "radial" | "conic";
 
 /** Preview canvas scene inside the right workbench column. */
-export type PreviewScene = "clean" | "hero" | "wallpaper";
+export type PreviewScene =
+  | "clean"
+  | "hero"
+  | "wallpaper"
+  | "glass"
+  | "app"
+  | "poster";
 
 /** Supported high-resolution PNG wallpaper export ratios. */
 export type WallpaperAspect = "16:9" | "4k" | "9:16" | "1:1" | "3:4";
 
-/** Supported code export formats (Phase 2 adds 'glsl'). */
-export type GradientExportFormat = "css" | "tailwind" | "react" | "glsl";
+/** Supported code export formats (Phase 3 adds standalone 'html'). */
+export type GradientExportFormat = "css" | "tailwind" | "react" | "glsl" | "html";
 export type ExportCodeFormat = GradientExportFormat;
+
+/** Supported WebM video recording durations in seconds. */
+export type VideoDurationSeconds = 5 | 10;
 
 export interface GradientStop {
   id: string;
@@ -48,6 +58,14 @@ export interface AnimationConfig {
   complexity: number; // 1.0 ~ 5.0 aurora curtain / liquid warp complexity
   scale: number; // 0.5 ~ 2.5 texture zoom scale
   seed: number; // Random phase offset seed (0 ~ 999)
+  zoom: number; // 100 ~ 300 (%) WebGL viewport zoom around center
+}
+
+export interface SceneOverlayConfig {
+  theme: "light" | "dark";
+  title: string;
+  subtitle: string;
+  overlayOpacity: number; // 0 ~ 75 (%) scrim opacity between gradient and UI text
 }
 
 export interface GradientTextConfig {
@@ -56,15 +74,6 @@ export interface GradientTextConfig {
   fontWeight: 300 | 400 | 600 | 800;
   angle: number; // 0 ~ 360 (deg)
   canvasBg: "light" | "dark";
-}
-
-export interface HeroPreviewConfig {
-  badge: string;
-  headline: string;
-  subtitle: string;
-  primaryCta: string;
-  secondaryCta: string;
-  textTheme: "light" | "dark";
 }
 
 export interface WallpaperResolution {
