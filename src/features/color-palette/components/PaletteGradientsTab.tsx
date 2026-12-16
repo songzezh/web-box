@@ -6,7 +6,7 @@
  * 过渡与渐变预览面板：支持整套多色渐变方向切换/反转/一键复制 CSS，以及任意两色起止选择、平滑渐变条与 5~7 阶离散过渡色块点击复制。
  */
 import { useState } from "react";
-import { ArrowLeftRight, Copy } from "lucide-react";
+import { ArrowLeftRight, Blend, Copy } from "lucide-react";
 import {
   GRADIENT_DIRECTIONS,
   buildGradientCss,
@@ -22,6 +22,7 @@ interface PaletteGradientsTabProps {
   colors: ClassicPaletteColor[];
   onCopyHex: (hex: string) => void;
   onCopyCssSnippet: (css: string, toastMessage: string) => void;
+  onOpenInGradientStudio?: () => void;
 }
 
 const INTERPOLATION_STEPS = [5, 6, 7] as const;
@@ -30,6 +31,7 @@ export default function PaletteGradientsTab({
   colors,
   onCopyHex,
   onCopyCssSnippet,
+  onOpenInGradientStudio,
 }: PaletteGradientsTabProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const [direction, setDirection] = useState<GradientDirection>("135deg");
@@ -61,16 +63,28 @@ export default function PaletteGradientsTab({
       >
         <div className="cp-grad-head">
           <h3 className="cp-sub-heading">{label("gradientFullHeading")}</h3>
-          <button
-            type="button"
-            className="cp-btn cp-btn-secondary cp-btn-sm"
-            onClick={() =>
-              onCopyCssSnippet(fullGradientCss, label("gradientCopiedCss"))
-            }
-          >
-            <Copy size={13} aria-hidden="true" />
-            <span>{label("gradientCopyCss")}</span>
-          </button>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            {onOpenInGradientStudio && (
+              <button
+                type="button"
+                className="cp-btn cp-btn-primary cp-btn-sm"
+                onClick={onOpenInGradientStudio}
+              >
+                <Blend size={13} aria-hidden="true" />
+                <span>{label("gradientOpenInStudio")}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="cp-btn cp-btn-secondary cp-btn-sm"
+              onClick={() =>
+                onCopyCssSnippet(fullGradientCss, label("gradientCopiedCss"))
+              }
+            >
+              <Copy size={13} aria-hidden="true" />
+              <span>{label("gradientCopyCss")}</span>
+            </button>
+          </div>
         </div>
 
         <div

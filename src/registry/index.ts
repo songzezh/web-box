@@ -33,6 +33,7 @@ export type ToolIcon =
   | "regex"
   | "image"
   | "palette"
+  | "blend"
   | "file-code"
   | "send";
 /**
@@ -477,6 +478,29 @@ export const tools: ToolDefinition[] = [
       "色彩转换",
     ],
   },
+  {
+    id: "gradient-studio",
+    icon: "blend",
+    name: "Gradient Studio",
+    description:
+      "Craft linear, radial, conic, and mesh gradients with grain noise, gradient text, Hero preview, high-res wallpaper export, and CSS / Tailwind / React code.",
+    categoryId: "design",
+    path: "/design/gradient-studio",
+    status: "available",
+    tags: [
+      "gradient",
+      "mesh-gradient",
+      "noise",
+      "grain",
+      "gradient-text",
+      "wallpaper",
+      "css",
+      "tailwind",
+      "react",
+      "design",
+      "渐变",
+    ],
+  },
 ];
 /*
  * Official resource verification dates are recorded in docs/resources.md.
@@ -623,6 +647,7 @@ export function validateRegistry(
     "development-prompt-skill": "/development/prompt-skill",
     "design-md": "/design/design-md",
     "color-palette": "/design/color-palette",
+    "gradient-studio": "/design/gradient-studio",
     "api-client": "/dev/api-client",
   };
   for (const t of ts) {

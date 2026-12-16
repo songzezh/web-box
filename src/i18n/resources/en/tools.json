@@ -91,6 +91,8 @@
   "design-md.description": "Record, manage, and generate standardized Design.md design system specifications.",
   "color-palette.name": "Color Palette",
   "color-palette.description": "Generate, preview, and export color palettes with built-in bidirectional Color Converter (HEX, RGB, HSL, HSV, CMYK, OKLCH).",
+  "gradient-studio.name": "Gradient Studio",
+  "gradient-studio.description": "Craft linear, radial, conic, and mesh gradients with grain noise, gradient text, Hero preview, high-res wallpaper export, and CSS / Tailwind / React code.",
   "api-client.name": "API Client",
   "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export."
 }

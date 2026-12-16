@@ -1,0 +1,161 @@
+/**
+ * @file Unit tests for Gradient Studio engine, presets, code generation,
+ * palette bidirectional bridge, and shared in-memory Color Tray.
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  applyPaletteColorsToState,
+  buildBasicGradientCss,
+  buildGrainSvgDataUri,
+  buildMeshGradientLayers,
+  buildTextGradientCss,
+  createMeshNodesFromColors,
+  createStopsFromColors,
+  evaluateHeroContrast,
+  extractColorsForPalette,
+  getWallpaperResolution,
+  randomizeMeshPositions,
+  reverseStops,
+  stateFromPreset,
+} from "../src/utils/gradientStudio/engine.ts";
+import { generateGradientCode } from "../src/utils/gradientStudio/codeGenerator.ts";
+import { GRADIENT_PRESETS } from "../src/utils/gradientStudio/presets.ts";
+import { getWallpaperFileName } from "../src/utils/gradientStudio/gradientImageExporter.ts";
+import {
+  getRecentPaletteSnapshot,
+  isFavoritePalette,
+  resetColorBridgeStore,
+  setRecentPaletteSnapshot,
+  toggleFavoritePalette,
+} from "../src/features/color-palette/colorBridge.ts";
+
+test("curated presets provide at least 8 valid presets and convert cleanly to state", () => {
+  assert.ok(GRADIENT_PRESETS.length >= 8);
+  for (const preset of GRADIENT_PRESETS) {
+    const state = stateFromPreset(preset);
+    assert.ok(state.stops.length >= 2);
+    assert.ok(state.meshNodes.length >= 3);
+    assert.ok(state.grain.opacity >= 0 && state.grain.opacity <= 0.45);
+    assert.ok(state.grain.scale >= 0.5 && state.grain.scale <= 2.0);
+  }
+});
+
+test("basic gradient CSS generation handles linear, radial, conic, and stop reversal", () => {
+  const stops = createStopsFromColors(["#0F62FE", "#6929C4", "#1192E8"]);
+  assert.equal(stops.length, 3);
+  assert.equal(stops[0].position, 0);
+  assert.equal(stops[1].position, 50);
+  assert.equal(stops[2].position, 100);
+
+  assert.equal(
+    buildBasicGradientCss("linear", 135, stops),
+    "linear-gradient(135deg, #0F62FE 0%, #6929C4 50%, #1192E8 100%)",
+  );
+  assert.equal(
+    buildBasicGradientCss("radial", 90, stops),
+    "radial-gradient(circle at center, #0F62FE 0%, #6929C4 50%, #1192E8 100%)",
+  );
+  assert.equal(
+    buildBasicGradientCss("conic", 45, stops),
+    "conic-gradient(from 45deg at 50% 50%, #0F62FE 0%, #6929C4 50%, #1192E8 100%)",
+  );
+
+  const rev = reverseStops(stops);
+  assert.equal(rev[0].color, "#1192E8");
+  assert.equal(rev[2].color, "#0F62FE");
+});
+
+test("mesh gradient layers, position shuffling, and SVG grain URI stay valid", () => {
+  const { meshBaseColor, meshNodes } = createMeshNodesFromColors([
+    "#0F172A",
+    "#3B82F6",
+    "#A855F7",
+    "#06B6D4",
+  ]);
+  assert.equal(meshBaseColor, "#0F172A");
+  assert.equal(meshNodes.length, 3);
+
+  const layers = buildMeshGradientLayers(meshNodes);
+  assert.equal(layers.length, 3);
+  assert.ok(layers[0].startsWith("radial-gradient(at "));
+  assert.ok(layers[0].includes("#3B82F6 0px, transparent "));
+
+  const shuffled = randomizeMeshPositions(meshNodes, () => 0.5);
+  assert.equal(shuffled[0].x, 50);
+  assert.equal(shuffled[0].y, 50);
+
+  const uri = buildGrainSvgDataUri(1.0);
+  assert.ok(uri.startsWith("data:image/svg+xml,"));
+  assert.ok(uri.includes("feTurbulence"));
+});
+
+test("code generator produces valid CSS, Tailwind, and React output across all modes", () => {
+  const meshState = stateFromPreset(GRADIENT_PRESETS[0]);
+  const meshCss = generateGradientCode(meshState, "css");
+  assert.ok(meshCss.includes(".gradient-bg {"));
+  assert.ok(meshCss.includes(".gradient-bg::after {"));
+  assert.ok(meshCss.includes("radial-gradient("));
+
+  const meshTailwind = generateGradientCode(meshState, "tailwind");
+  assert.ok(meshTailwind.includes("mix-blend-overlay"));
+  assert.ok(meshTailwind.includes("background-image:"));
+
+  const meshReact = generateGradientCode(meshState, "react");
+  assert.ok(meshReact.includes("export function GradientSurface("));
+  assert.ok(meshReact.includes("mixBlendMode"));
+
+  const textState = { ...meshState, mode: "text" };
+  assert.ok(
+    buildTextGradientCss(135, textState.stops).startsWith("linear-gradient("),
+  );
+  const textCss = generateGradientCode(textState, "css");
+  assert.ok(textCss.includes("background-clip: text;"));
+  const textTw = generateGradientCode(textState, "tailwind");
+  assert.ok(textTw.includes("bg-clip-text text-transparent"));
+  const textReact = generateGradientCode(textState, "react");
+  assert.ok(textReact.includes("export function GradientText("));
+});
+
+test("hero WCAG contrast, palette extraction, wallpaper resolution, and in-memory colorBridge work accurately", () => {
+  const darkMesh = stateFromPreset(GRADIENT_PRESETS[0]);
+  const contrast = evaluateHeroContrast(darkMesh, "light");
+  assert.ok(contrast.result.ratio > 3);
+
+  const applied = applyPaletteColorsToState(darkMesh, [
+    "#111827",
+    "#3B82F6",
+    "#10B981",
+    "#3B82F6",
+  ]);
+  const extracted = extractColorsForPalette(applied);
+  assert.equal(new Set(extracted).size, extracted.length);
+  assert.ok(extracted.length >= 2 && extracted.length <= 8);
+
+  const res4k = getWallpaperResolution("4k");
+  assert.equal(res4k.width, 3840);
+  assert.equal(res4k.height, 2160);
+  assert.equal(getWallpaperFileName("mesh", "4k"), "gradient-mesh-4k.png");
+  assert.equal(
+    getWallpaperFileName("basic", "16:9"),
+    "gradient-basic-16x9.png",
+  );
+
+  resetColorBridgeStore();
+  assert.equal(getRecentPaletteSnapshot(), null);
+  setRecentPaletteSnapshot(["#ff0000", "#00ff00"], "Test Board");
+  assert.deepEqual(getRecentPaletteSnapshot()?.colors, ["#FF0000", "#00FF00"]);
+  const mockPalette = {
+    id: "test-classic",
+    name: { zh: "测试", en: "Test" },
+    category: "modern-ui",
+    tags: ["test"],
+    description: { zh: "描述", en: "Desc" },
+    colors: [{ hex: "#112233" }, { hex: "#445566" }, { hex: "#778899" }],
+  };
+  assert.equal(toggleFavoritePalette(mockPalette), true);
+  assert.equal(isFavoritePalette("test-classic"), true);
+  assert.equal(toggleFavoritePalette(mockPalette), false);
+  assert.equal(isFavoritePalette("test-classic"), false);
+  resetColorBridgeStore();
+});

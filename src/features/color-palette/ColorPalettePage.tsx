@@ -7,7 +7,8 @@
  *
  * 配色工具主页面：统一「配色生成」左右双栏骨架——左侧按需切换「色彩设计参数面板 / 交互式色轮」，右侧常驻「竖向颜色条色盘 + 多格式/PNG 导出区」纹丝不动，底部共享实时 UI 预览与 WCAG 对比度检查；纯内存运行，不写入 localStorage。
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
   Compass,
@@ -30,7 +31,13 @@ import {
   generateRandomHex,
   hexToHsl,
   hslToHex,
+  normalizeHex,
 } from "./colorMath.ts";
+import { setRecentPaletteSnapshot } from "./colorBridge.ts";
+import type {
+  ColorPaletteRouteState,
+  GradientStudioRouteState,
+} from "../../types/gradientStudio.ts";
 import {
   DEFAULT_ANALOGOUS_SPREAD,
   MAX_FREE_PICK_COLORS,
@@ -151,6 +158,28 @@ export default function ColorPalettePage() {
   const copy = useCatalogTranslation();
   const { isZh, label } = useColorPaletteTranslation();
   const { resolvedTheme } = useTheme();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const consumedImportKeyRef = useRef<string | null>(null);
+
+  const initialRouteImport = (() => {
+    const routeState = location.state as ColorPaletteRouteState | null;
+    if (
+      !routeState?.importColors ||
+      routeState.importColors.length < MIN_PALETTE_BARS
+    ) {
+      return null;
+    }
+    const valid = routeState.importColors
+      .map((c) => normalizeHex(c))
+      .filter((c): c is string => Boolean(c))
+      .slice(0, MAX_PALETTE_BARS);
+    if (valid.length < MIN_PALETTE_BARS) return null;
+    return {
+      colors: valid,
+      paletteName: routeState.paletteName ?? "",
+    };
+  })();
 
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
   const [generatorMode, setGeneratorMode] =
@@ -158,7 +187,9 @@ export default function ColorPalettePage() {
   const [displayFormat, setDisplayFormat] =
     useState<PaletteDisplayFormat>("hex");
 
-  const [activePaletteName, setActivePaletteName] = useState<string>("");
+  const [activePaletteName, setActivePaletteName] = useState<string>(
+    () => initialRouteImport?.paletteName ?? "",
+  );
   const [activePaletteMeta, setActivePaletteMeta] = useState<{
     id: string;
     description: string;
@@ -176,29 +207,35 @@ export default function ColorPalettePage() {
 
   // Single Source of Truth for the active palette across Palette Mode, Color Wheel Mode,
   // VerticalPaletteBars, ExportPanel, PreviewAndContrast, and Data Builder.
-  const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
-  const [baseHsl, setBaseHsl] = useState<HslColor>(() =>
-    hexToHsl(DEFAULT_BASE_COLOR),
+  const [baseColor, setBaseColor] = useState<string>(
+    () => initialRouteImport?.colors[0] ?? DEFAULT_BASE_COLOR,
   );
-  const [wheelRule, setWheelRule] =
-    useState<WheelHarmonyModalRule>("analogous");
+  const [baseHsl, setBaseHsl] = useState<HslColor>(() =>
+    hexToHsl(initialRouteImport?.colors[0] ?? DEFAULT_BASE_COLOR),
+  );
+  const [wheelRule, setWheelRule] = useState<WheelHarmonyModalRule>(() =>
+    initialRouteImport ? "custom" : "analogous",
+  );
   const [lastHarmonyRule, setLastHarmonyRule] =
     useState<HarmonyRule>("analogous");
   const [analogousSpread, setAnalogousSpread] = useState<number>(
     DEFAULT_ANALOGOUS_SPREAD,
   );
-  const [swatches, setSwatches] = useState<PaletteSwatch[]>(() =>
-    generateHarmonyColors(
-      DEFAULT_BASE_COLOR,
-      "analogous",
-      DEFAULT_SWATCH_COUNT,
-    ).map((hex, idx) => ({
+  const [swatches, setSwatches] = useState<PaletteSwatch[]>(() => {
+    const initialColors =
+      initialRouteImport?.colors ??
+      generateHarmonyColors(
+        DEFAULT_BASE_COLOR,
+        "analogous",
+        DEFAULT_SWATCH_COUNT,
+      );
+    return initialColors.map((hex, idx) => ({
       id: createSwatchId(idx),
       hex,
       hsl: hexToHsl(hex),
       locked: false,
-    })),
-  );
+    }));
+  });
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
@@ -210,6 +247,49 @@ export default function ColorPalettePage() {
     void loadClassicPaletteCatalog().catch(() => {});
     void loadSingleColorCatalog().catch(() => {});
   }, []);
+
+  // Keep in-memory bridge synchronized so Gradient Studio can import the active palette
+  useEffect(() => {
+    setRecentPaletteSnapshot(
+      swatches.map((s) => s.hex),
+      activePaletteName || undefined,
+    );
+  }, [swatches, activePaletteName]);
+
+  // Notify user when reverse transfer arrived from Gradient Studio -> Color Palette
+  useEffect(() => {
+    const routeState = location.state as ColorPaletteRouteState | null;
+    if (!routeState?.importColors || routeState.importColors.length < 2) return;
+    const key = `${location.key}:${routeState.importColors.join(",")}`;
+    if (consumedImportKeyRef.current === key) return;
+    consumedImportKeyRef.current = key;
+
+    const validColors = routeState.importColors
+      .map((c) => normalizeHex(c))
+      .filter((c): c is string => Boolean(c))
+      .slice(0, MAX_PALETTE_BARS);
+    if (validColors.length < MIN_PALETTE_BARS) return;
+
+    toast.success(
+      label("gradientImportedToast", { count: validColors.length }),
+    );
+  }, [location.key, location.state, label]);
+
+  const handleOpenInGradientStudio = useCallback(
+    (
+      colors: string[],
+      paletteName?: string,
+      source: "color-palette" | "classic-detail" = "color-palette",
+    ) => {
+      const navState: GradientStudioRouteState = {
+        colors,
+        paletteName: paletteName || undefined,
+        source,
+      };
+      navigate("/design/gradient-studio", { state: navState });
+    },
+    [navigate],
+  );
 
   const handleSelectTab = useCallback(
     (nextTab: PaletteWorkspaceTab) => {
@@ -538,7 +618,14 @@ export default function ColorPalettePage() {
         initialTab,
       });
     },
-    [wheelRule, activePaletteName, activePaletteMeta, swatches, baseColor, label],
+    [
+      wheelRule,
+      activePaletteName,
+      activePaletteMeta,
+      swatches,
+      baseColor,
+      label,
+    ],
   );
 
   const handleResetCustomPalette = useCallback(() => {
@@ -907,9 +994,7 @@ export default function ColorPalettePage() {
                   </button>
                 </div>
 
-                <span className="cp-gen-mode-hint">
-                  {label("spaceHint")}
-                </span>
+                <span className="cp-gen-mode-hint">{label("spaceHint")}</span>
               </div>
 
               {/* Unified two-column skeleton: Left switches (Parameter Panel <-> Color Wheel), Right stays constant (Minimal Swatch Rail + Fixed-Height Quick Export) */}
@@ -968,6 +1053,13 @@ export default function ColorPalettePage() {
                     onAddColor={() => handleAddColor()}
                     onReorderSwatches={handleReorderSwatches}
                     onOpenDetailModal={() => openEditorDetailModal("swatches")}
+                    onOpenInGradientStudio={() =>
+                      handleOpenInGradientStudio(
+                        swatches.map((s) => s.hex),
+                        activePaletteName || undefined,
+                        "color-palette",
+                      )
+                    }
                     onSaveAllToTray={handleSaveAllToTray}
                     onRandomize={handleRandomize}
                   />
@@ -1040,6 +1132,9 @@ export default function ColorPalettePage() {
           onDownloadExport={handleDownloadExport}
           isSavedInTray={colorTray.hasHex}
           onSaveToTray={(hex, name) => handleSaveToTray(hex, name, "palette")}
+          onOpenInGradientStudio={(colors, paletteName) =>
+            handleOpenInGradientStudio(colors, paletteName, "classic-detail")
+          }
         />
       )}
 

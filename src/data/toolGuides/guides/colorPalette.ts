@@ -11,7 +11,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       "In the streamlined Palette Generator tab (with the top Color Tray hidden for extra workspace), switch between Palette Mode (left Color Parameter Panel) and Color Wheel Mode (left 360° wheel & 9-rule modal) while the right swatch rail and quick export stay locked in place.",
       "Click any swatch column (wide screens) or strip (narrow screens) to focus it, switch between HEX / RGB / HSL / HSV display formats, drag to reorder, or copy/lock/remove with the hover icon bar.",
       "Copy CSS, Tailwind, SCSS, or JSON snippets directly from the fixed-height Compact Quick Export box right below the swatches without any layout shift.",
-      "Click Palette Details (or More Export) to open the shared detail modal for full color values, multi-stop gradients, live UI preview, WCAG 2.1 contrast pairings, and high-res PNG export.",
+      "Click Palette Details (or More Export) to open the shared detail modal for full color values, multi-stop gradients, live UI preview, WCAG 2.1 contrast pairings, and high-res PNG export—or click Gradient to open your palette directly in Gradient Studio.",
       "Switch to Color Converter, Classic Palettes, Single Colors, or Data Builder—the top Color Tray appears in those views to collect up to 16 colors and synthesize palettes back into the Generator.",
     ],
     features: [
@@ -31,9 +31,9 @@ export const colorPaletteGuide: LocalizedToolGuide = {
           "Real-time conversion between HEX, RGB, HSL, HSV, CMYK, and OKLCH with opacity (Alpha) control, one-click copy, and direct send to the Palette Editor or Color Tray.",
       },
       {
-        title: "Classic Palettes, Single Colors, Color Tray & Data Builder",
+        title: "Classic Palettes, Single Colors, Color Tray, Data Builder & Gradient Studio Linkage",
         description:
-          "Browse curated classic palettes and Pantone-style single colors, collect up to 16 swatches in the cross-view Color Tray (visible outside the Generator tab) to synthesize 2–8 color palettes, or validate structured JSON in Data Builder.",
+          "Browse curated classic palettes and Pantone-style single colors, collect up to 16 swatches in the cross-view Color Tray (shared live with Gradient Studio) to synthesize 2–8 color palettes, send any board or classic palette straight to Gradient Studio, or validate structured JSON in Data Builder.",
       },
     ],
     shortcuts: [
@@ -70,7 +70,7 @@ export const colorPaletteGuide: LocalizedToolGuide = {
       "在精简后的「配色生成」左右双栏工作台内（自动隐藏顶部单色暂存条以释放空间），自由切换「色板模式」（左侧常驻参数面板）与「色轮模式」（左侧 360° 交互色轮与 9 规则图鉴），右侧色盘与快捷导出区恒定不动。",
       "宽屏下色盘呈纵向色柱从左到右排列（窄屏自动转为横向色条堆叠）；点击色块聚焦调色，支持 HEX / RGB / HSL / HSV 切换、拖拽排序及悬停快捷图标（复制、锁定、删除）。",
       "在色盘正下方的定高「缩略快捷导出」区一键切换并复制 CSS、Tailwind、SCSS 或 JSON 代码，零布局抖动。",
-      "点击「色卡详情」或「更多导出」直接复用色卡详情弹窗，查看完整色值明细、多色过渡渐变、实时 UI 预览、WCAG 2.1 对比度检查与高清 PNG 色卡导出。",
+      "点击「色卡详情」或「更多导出」复用详情弹窗查看完整色值、渐变过渡、实时 UI 预览、WCAG 2.1 对比度与高清 PNG 导出；点击「生成渐变」可将当前色板一键发送至渐变实验室深度编辑。",
       "切换至「色彩转换」「经典色卡」「单色库」或「录入色卡」时，顶部「单色暂存条」（最多 16 色）自动展示，支持跨视图收集并合成配色回填至生成器。",
     ],
     features: [
@@ -90,9 +90,9 @@ export const colorPaletteGuide: LocalizedToolGuide = {
           "支持 HEX、RGB、HSL、HSV、CMYK、OKLCH 六种格式双向解析与实时联动，附带 Alpha 透明度调节及一键同步至主画板或暂存条。",
       },
       {
-        title: "经典色卡库、单色库、单色暂存条与录入色卡",
+        title: "经典色卡库、单色库、单色暂存条、录入色卡与渐变实验室联动",
         description:
-          "内置经典配色库与 Pantone 风格单色库；非设计视图顶部提供跨视图单色暂存条（最多 16 色，支持合成 2–8 色方案）；「录入色卡」支持批量提取 HEX 并导出规范 JSON。",
+          "内置经典配色库与 Pantone 风格单色库；非设计视图顶部提供与渐变实验室共享的跨视图单色暂存条（最多 16 色，支持合成 2–8 色方案）；支持从主色盘或详情弹窗一键发送至渐变实验室，也支持接收渐变实验室回流色组（自动切为自定义规则防覆盖）。",
       },
     ],
     shortcuts: [

@@ -48,6 +48,7 @@ interface ClassicPaletteDetailModalProps {
   onDownloadExport: (code: string, fileName: string, mimeType: string) => void;
   isSavedInTray?: (hex: string) => boolean;
   onSaveToTray?: (hex: string, name?: string) => void;
+  onOpenInGradientStudio?: (colors: string[], paletteName?: string) => void;
 }
 
 const DETAIL_TABS: readonly {
@@ -78,6 +79,7 @@ export default function ClassicPaletteDetailModal({
   onDownloadExport,
   isSavedInTray,
   onSaveToTray,
+  onOpenInGradientStudio,
 }: ClassicPaletteDetailModalProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -311,6 +313,14 @@ export default function ClassicPaletteDetailModal({
             colors={palette.colors}
             onCopyHex={(hex) => onCopyColor(hex, "hex")}
             onCopyCssSnippet={onCopyCssSnippet}
+            onOpenInGradientStudio={
+              onOpenInGradientStudio
+                ? () => {
+                    onClose();
+                    onOpenInGradientStudio(hexColors, title);
+                  }
+                : undefined
+            }
           />
         )}
 

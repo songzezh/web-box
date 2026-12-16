@@ -10,6 +10,7 @@
  */
 import { useState, type DragEvent } from "react";
 import {
+  Blend,
   BookmarkPlus,
   Copy,
   Eye,
@@ -52,6 +53,7 @@ export interface ColorSwatchRailProps {
   onAddColor: () => void;
   onReorderSwatches: (fromIndex: number, toIndex: number) => void;
   onOpenDetailModal: () => void;
+  onOpenInGradientStudio?: () => void;
   onSaveAllToTray: () => void;
   onRandomize: () => void;
 }
@@ -68,6 +70,7 @@ export default function ColorSwatchRail({
   onAddColor,
   onReorderSwatches,
   onOpenDetailModal,
+  onOpenInGradientStudio,
   onSaveAllToTray,
   onRandomize,
 }: ColorSwatchRailProps) {
@@ -141,6 +144,21 @@ export default function ColorSwatchRail({
             <Eye size={14} aria-hidden="true" />
             <span>{label("railDetailBtn")}</span>
           </button>
+
+          {onOpenInGradientStudio && (
+            <button
+              type="button"
+              className="cp-rail-tool-btn"
+              onClick={onOpenInGradientStudio}
+              title={label("railCreateGradientTitle")}
+              aria-label={label("railCreateGradientTitle")}
+            >
+              <Blend size={14} aria-hidden="true" />
+              <span className="cp-rail-tool-label">
+                {label("railCreateGradient")}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"

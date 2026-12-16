@@ -1,11 +1,18 @@
 /**
  * @file Top-level React hook managing the global in-memory Single Color Tray shared
- * across all Color Palette tabs (Generator, Converter, Classic Palettes, Single Colors,
- * and Data Builder). Strictly in-memory: never writes to localStorage.
+ * across all Color Palette tabs AND Gradient Studio. Strictly in-memory: never writes
+ * to localStorage.
  *
- * 配色工具顶层单色暂存条 Hook：在所有视图间共享同一单色列表数据源，提供去重添加、重复闪烁高亮、移除、排序与清空能力（纯内存，不写入 localStorage）。
+ * 顶层单色暂存条 Hook：基于纯内存外部 Store 在配色工具各视图与渐变实验室间实时共享同一单色列表数据源，提供去重添加、重复闪烁高亮、移除、排序与清空能力（纯内存，不写入 localStorage）。
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   MAX_TRAY_COLORS,
   addTrayColorState,
@@ -16,6 +23,32 @@ import {
 } from "./colorTray.ts";
 import { normalizeHex } from "./colorMath.ts";
 import type { SavedSingleColor } from "./types.ts";
+
+let sharedTrayColors: SavedSingleColor[] = [];
+const trayListeners = new Set<() => void>();
+
+function emitTray(): void {
+  for (const listener of trayListeners) {
+    listener();
+  }
+}
+
+function subscribeTray(listener: () => void): () => void {
+  trayListeners.add(listener);
+  return () => {
+    trayListeners.delete(listener);
+  };
+}
+
+function getTraySnapshot(): SavedSingleColor[] {
+  return sharedTrayColors;
+}
+
+/** Reset the in-memory shared color tray (useful in unit tests). */
+export function resetSharedColorTray(): void {
+  sharedTrayColors = [];
+  emitTray();
+}
 
 export interface UseColorTrayResult {
   colors: SavedSingleColor[];
@@ -29,14 +62,13 @@ export interface UseColorTrayResult {
 }
 
 export function useColorTray(): UseColorTrayResult {
-  const [colors, setColors] = useState<SavedSingleColor[]>([]);
+  const colors = useSyncExternalStore(
+    subscribeTray,
+    getTraySnapshot,
+    getTraySnapshot,
+  );
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const colorsRef = useRef<SavedSingleColor[]>(colors);
   const highlightTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    colorsRef.current = colors;
-  }, [colors]);
 
   useEffect(() => {
     return () => {
@@ -72,10 +104,10 @@ export function useColorTray(): UseColorTrayResult {
 
   const addColor = useCallback(
     (input: AddTrayColorInput): AddTrayColorOutcome => {
-      const outcome = addTrayColorState(colorsRef.current, input);
+      const outcome = addTrayColorState(sharedTrayColors, input);
       if (outcome.status === "added") {
-        colorsRef.current = outcome.list;
-        setColors(outcome.list);
+        sharedTrayColors = outcome.list;
+        emitTray();
         if (outcome.item) {
           flashHighlight(outcome.item.id);
         }
@@ -88,25 +120,23 @@ export function useColorTray(): UseColorTrayResult {
   );
 
   const removeColor = useCallback((id: string) => {
-    setColors((prev) => {
-      const next = removeTrayColorState(prev, id);
-      colorsRef.current = next;
-      return next;
-    });
+    sharedTrayColors = removeTrayColorState(sharedTrayColors, id);
+    emitTray();
   }, []);
 
   const clearColors = useCallback(() => {
-    colorsRef.current = [];
-    setColors([]);
+    sharedTrayColors = [];
+    emitTray();
     setHighlightedId(null);
   }, []);
 
   const reorderColors = useCallback((fromIndex: number, toIndex: number) => {
-    setColors((prev) => {
-      const next = reorderTrayColorsState(prev, fromIndex, toIndex);
-      colorsRef.current = next;
-      return next;
-    });
+    sharedTrayColors = reorderTrayColorsState(
+      sharedTrayColors,
+      fromIndex,
+      toIndex,
+    );
+    emitTray();
   }, []);
 
   return {

@@ -1,0 +1,1224 @@
+/*
+ * Scoped styles for Gradient Studio (/design/gradient-studio).
+ * Consumes semantic tokens from src/index.css for light/dark themes and enforces
+ * Zero Layout Shift (fixed-height preview & code box, scrollbar-gutter: stable,
+ * constant font weights on segmented controls).
+ */
+
+.gs-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.gs-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Top single-row compact toolbar ── */
+.gs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.gs-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+}
+
+.gs-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.gs-mode-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.gs-mode-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.gs-toolbar-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+/* ── Desktop two-column split workbench ── */
+.gs-split {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Left fixed-width scrollable control panel ── */
+.gs-control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 616px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 14px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+
+.gs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gs-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.gs-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gs-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.gs-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.gs-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gs-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-mini-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.gs-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gs-mini-btn.is-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: transparent;
+}
+
+.gs-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gs-node-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.gs-node-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-node-row.is-selected {
+  border-color: var(--color-accent-foreground);
+  background: var(--color-surface-active);
+}
+
+.gs-node-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgb(128 128 128 / 0.3);
+}
+
+.gs-node-hex {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.gs-node-meta {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.gs-node-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gs-icon-btn {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.gs-icon-btn:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+}
+
+.gs-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.gs-icon-btn.is-saved,
+.gs-icon-btn.is-starred {
+  color: var(--color-accent-foreground);
+}
+
+.gs-color-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gs-color-picker {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gs-text-input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.gs-icon-btn-box {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.gs-icon-btn-box:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Lightweight Color Tray Strip */
+.gs-tray-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.gs-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gs-tray-hint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.gs-tray-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.gs-tray-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gs-tray-chip-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.gs-tray-chip {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  cursor: pointer;
+}
+
+.gs-tray-chip-add {
+  width: 18px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.gs-tray-chip-add:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+/* Fields & Sliders */
+.gs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gs-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.gs-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gs-slider-val {
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.gs-range {
+  width: 100%;
+  accent-color: var(--color-accent-foreground);
+  cursor: pointer;
+}
+
+.gs-segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+}
+
+.gs-seg-btn {
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gs-seg-btn.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-angle-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.gs-angle-pill {
+  height: 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gs-angle-pill.is-active {
+  border-color: var(--color-accent-foreground);
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+}
+
+.gs-mesh-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gs-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gs-secondary-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-switch {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-foreground);
+  cursor: pointer;
+}
+
+.gs-grain-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Curated Presets Grid */
+.gs-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gs-preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease;
+}
+
+.gs-preset-card:hover {
+  border-color: var(--color-accent-foreground);
+}
+
+.gs-preset-thumb {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border-radius: 4px;
+}
+
+.gs-preset-name {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Right Column: Preview Canvas + Quick Export ── */
+.gs-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.gs-preview-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.gs-scene-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+}
+
+.gs-scene-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gs-scene-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-scene-tab:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
+}
+
+.gs-scene-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-scene-title-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.gs-scene-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-scene-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-scene-action-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-scene-action-btn.is-active {
+  border-color: var(--color-accent-foreground);
+  color: var(--color-accent-foreground);
+  background: var(--color-surface-active);
+}
+
+.gs-scene-action-btn.is-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: transparent;
+}
+
+.gs-wcag-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+}
+
+.gs-wcag-badge.is-aaa,
+.gs-wcag-badge.is-aa {
+  color: var(--color-success);
+}
+
+.gs-wcag-badge.is-aa-large {
+  color: var(--color-warning);
+}
+
+.gs-wcag-badge.is-fail {
+  color: var(--color-danger);
+}
+
+.gs-wallpaper-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-aspect-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border-radius: 6px;
+}
+
+.gs-aspect-btn {
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gs-aspect-btn.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+/* Fixed-height preview stage: strictly constant height prevents layout shift */
+.gs-canvas-stage {
+  position: relative;
+  width: 100%;
+  height: 364px;
+  overflow: hidden;
+}
+
+.gs-live-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gs-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* Draggable Mesh Control Handles */
+.gs-mesh-handle {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.gs-mesh-handle:active {
+  cursor: grabbing;
+}
+
+.gs-mesh-handle.is-selected {
+  box-shadow: 0 0 0 3px var(--color-accent), 0 2px 10px rgb(0 0 0 / 0.45);
+}
+
+.gs-mesh-handle-idx {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.75);
+}
+
+/* Website Hero Overlay */
+.gs-hero-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 580px;
+}
+
+.gs-hero-overlay.is-light {
+  color: #ffffff;
+}
+
+.gs-hero-overlay.is-dark {
+  color: #161616;
+}
+
+.gs-hero-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 0.18);
+  border: 1px solid currentColor;
+  outline: none;
+}
+
+.gs-hero-headline {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.18;
+  outline: none;
+}
+
+.gs-hero-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.9;
+  outline: none;
+}
+
+.gs-hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.gs-hero-cta-primary {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background: currentColor;
+}
+
+.gs-hero-overlay.is-light .gs-hero-cta-primary {
+  background: #ffffff;
+  color: #161616;
+}
+
+.gs-hero-overlay.is-dark .gs-hero-cta-primary {
+  background: #161616;
+  color: #ffffff;
+}
+
+.gs-hero-cta-secondary {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+/* Wallpaper Aspect-Ratio Preview Stage */
+.gs-wallpaper-stage {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-muted);
+}
+
+.gs-wallpaper-frame {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgb(128 128 128 / 0.28);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.gs-wallpaper-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.58);
+  color: #ffffff;
+  font-size: 11px;
+}
+
+/* Gradient Text Stage */
+.gs-text-stage {
+  width: 100%;
+  height: 100%;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gs-text-stage.is-dark {
+  background: #141311;
+}
+
+.gs-text-stage.is-light {
+  background: #ffffff;
+}
+
+.gs-gradient-text-sample {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ── Fixed-height Zero Layout Shift Quick Export ── */
+.gs-quick-export {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+.gs-qe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gs-qe-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gs-qe-tab {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gs-qe-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-qe-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-qe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-qe-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-qe-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: transparent;
+}
+
+.gs-qe-code {
+  margin: 0;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  height: 162px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* ── Import Palette Modal (fixed dimensions via .modal-window-fixed) ── */
+.gs-import-subheader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gs-import-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+.gs-import-tab {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gs-import-tab.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+  border-color: var(--color-border);
+}
+
+.gs-import-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gs-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  color: var(--color-text-secondary);
+}
+
+.gs-search-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.gs-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gs-cat-pill {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gs-cat-pill.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+  border-color: var(--color-accent-foreground);
+}
+
+.gs-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gs-palette-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  overflow: hidden;
+}
+
+.gs-palette-strip {
+  display: flex;
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gs-palette-strip.is-static {
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.gs-palette-strip.is-tall {
+  height: 76px;
+}
+
+.gs-palette-strip-cell {
+  flex: 1;
+  height: 100%;
+}
+
+.gs-palette-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.gs-palette-card-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-palette-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.gs-favorites-stack,
+.gs-recent-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gs-import-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gs-muted-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.gs-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+
+/* ── Responsive mobile layout ── */
+@media (max-width: 960px) {
+  .gs-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-control-panel {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .gs-canvas-stage {
+    height: 280px;
+  }
+
+  .gs-qe-code {
+    height: 130px;
+  }
+
+  .gs-palette-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-hide-sm {
+    display: none;
+  }
+}

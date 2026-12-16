@@ -198,6 +198,7 @@ export type SavedColorSource =
   | "palette"
   | "single-library"
   | "converter"
+  | "gradient-studio"
   | "manual";
 
 export interface SavedSingleColor {

@@ -43,6 +43,9 @@ const DesignMdGenerator = lazy(() => import("./features/design-md"));
 const ColorPalettePage = lazy(
   () => import("./features/color-palette/ColorPalettePage"),
 );
+const GradientStudioPage = lazy(
+  () => import("./features/gradient-studio/GradientStudioPage"),
+);
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const CommandCheatSheet = lazy(
   () => import("./features/command-cheatsheet/CommandCheatSheet"),
@@ -238,6 +241,10 @@ export default function App() {
             <Route
               path="/design/color-palette"
               element={<ColorPalettePage />}
+            />
+            <Route
+              path="/design/gradient-studio"
+              element={<GradientStudioPage />}
             />
             <Route
               path="/development/prompt-skill"

@@ -15,6 +15,7 @@ import {
   Clock,
   Regex,
   Palette,
+  Blend,
   FileCode,
   Send,
 } from "lucide-react";
@@ -32,6 +33,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   regex: Regex,
   image: Palette,
   palette: Palette,
+  blend: Blend,
   "file-code": FileCode,
   send: Send,
 };
