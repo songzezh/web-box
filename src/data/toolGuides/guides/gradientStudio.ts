@@ -6,49 +6,49 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     module: "design",
     name: "Gradient Studio",
     summary:
-      "Design Linear, Radial, Conic, and interactive Mesh gradients with Grainy noise texture, Gradient Text, live Website Hero preview, multi-aspect PNG wallpaper export, CSS / Tailwind / React code generation, and two-way Color Palette integration.",
+      "Design Linear, Radial, Conic, interactive Mesh, and native WebGL Aurora / Liquid gradients with Grainy noise, Animated Backgrounds, Gradient Text, Website Hero preview, 4K PNG wallpaper export, CSS / Tailwind / React / GLSL code export, and two-way Color Palette linkage.",
     quickStart: [
-      "Pick a mode in the top toolbar: Basic (Linear / Radial / Conic), Mesh (layered radial nodes), or Gradient Text.",
-      "Edit stops or mesh nodes in the left control panel using native color pickers, HEX input, EyeDropper (when supported), or the shared Single Color Tray strip; in Mesh mode, drag numbered handles directly on the canvas.",
-      "Toggle Grain / Noise texture to eliminate color banding, or click any of the 10 curated presets (or Random) for instant inspiration.",
-      "Switch the right canvas between Clean Canvas, Website Hero (click text to edit and inspect live WCAG contrast), and Wallpaper (16:9, 4K, 9:16, 1:1, 3:4) to download or copy crisp PNG wallpapers.",
-      "Copy ready-to-use CSS, Tailwind, or React (TSX) code from the fixed-height Quick Export panel, or use Import Palette / Send to Color Palette for seamless round-tripping.",
+      "Pick one of 5 modes in the top toolbar: Basic (Linear / Radial / Conic), Mesh (draggable radial nodes), Aurora (WebGL shader curtains), Liquid (WebGL FBM domain warping), or Gradient Text.",
+      "Edit stops or mesh nodes in the left panel using color pickers, HEX input, EyeDropper, or the shared Single Color Tray strip; in Aurora/Liquid modes, tune Play/Pause, Flow Speed, Complexity, Scale, and Random Seed in real time.",
+      "Toggle Grain / Noise texture (rendered via SVG overlay in CSS modes and natively inside the Fragment Shader in WebGL modes) or apply any of the 17 curated presets.",
+      "Switch the right canvas between Clean Canvas, Website Hero (editable headline + live WCAG 2.1 contrast badge), and Wallpaper (16:9, 4K, 9:16, 1:1, 3:4) to download or copy crisp PNG wallpapers (including live WebGL frames).",
+      "Copy ready-to-use CSS (with @keyframes when animated), Tailwind, React (including zero-dependency native WebGL React components for Aurora/Liquid), or standalone GLSL Fragment Shader code, or round-trip palettes with Color Palette.",
     ],
     features: [
       {
-        title: "Basic, Mesh & Gradient Text Modes",
+        title: "Five Modes: Basic, Mesh, WebGL Aurora, WebGL Liquid & Gradient Text",
         description:
-          "Supports 2–8 stops for Linear, Radial, and Conic gradients, 3–6 draggable radial Mesh nodes with independent X / Y / Spread controls, and background-clip Gradient Text with customizable copy, size, weight, angle, and dark/light backdrop.",
+          "Combines CSS Linear/Radial/Conic (2–8 stops), draggable radial Mesh (3–6 nodes), zero-dependency native WebGL Aurora & Liquid Fragment Shaders (2–6 colors at 60fps with DPR clamped to 2.0), and background-clip Gradient Text.",
       },
       {
-        title: "Grainy / Noise Texture & Zero-Banding Export",
+        title: "Animated Backgrounds, Power Saving & Graceful Fallback",
         description:
-          "Uses an inline SVG fractalNoise overlay with mix-blend-mode for real-time preview and CSS/React code export, paired with offscreen Canvas noise tiling so exported PNG wallpapers retain authentic film grain.",
+          "Supports CSS @keyframes flow/breathing animation for Basic & Mesh modes and real-time GPU animation for Aurora & Liquid; respects prefers-reduced-motion on load, auto-pauses when the browser tab is hidden, and falls back smoothly to CSS if WebGL is unavailable.",
       },
       {
-        title: "Website Hero Preview & Multi-Aspect PNG Wallpapers",
+        title: "GLSL & Native WebGL React Shader Export + 4K Frame Capture",
         description:
-          "Test real editable Hero headlines against your gradient with a live WCAG 2.1 average contrast badge, or export native Canvas PNG wallpapers at 16:9 (1920×1080), 4K (3840×2160), 9:16 (1080×1920), 1:1 (1440×1440), and 3:4 (1440×1920).",
+          "Exports standalone GLSL Fragment Shaders with baked vec3 colors and zero-dependency React TSX WebGL components alongside CSS/Tailwind, plus offscreen WebGL PNG wallpaper capture at 16:9, 4K (3840×2160), 9:16, 1:1, and 3:4.",
       },
       {
         title: "Bidirectional Color Palette & Color Tray Linkage",
         description:
-          "Import palettes directly from the Classic Palettes library, session favorites, the shared Single Color Tray, or your recent Color Palette board—and send deduplicated gradient colors back to Color Palette (automatically switching it to Custom mode to prevent overwrite).",
+          "Import palettes from Classic Palettes, session favorites, the shared Single Color Tray, or your recent Color Palette board—and send deduplicated colors back to Color Palette (automatically switching to Custom mode).",
       },
     ],
     tipsOrLimits: [
       "Pure in-memory execution with zero localStorage persistence; refreshing the page resets the active gradient, session favorites, and shared Color Tray.",
-      "All CSS/Tailwind/React code generation, WCAG contrast checks, and 4K Canvas PNG rendering run strictly locally in your browser with no uploads.",
-      "EyeDropper screen sampling and Clipboard PNG image copy depend on browser support (Chromium-based browsers on secure contexts).",
+      "All WebGL shaders, GLSL/React/CSS code generation, WCAG checks, and 4K offscreen PNG exports run locally in your browser with no heavy 3D libraries and no uploads.",
+      "When your OS enables Reduce Motion (prefers-reduced-motion: reduce), animations start paused by default; you can still click Play manually at any time.",
     ],
     faq: [
       {
-        q: "How do I bring a palette from Color Palette into Gradient Studio?",
-        a: "Click the Gradient button in Color Palette's swatch toolbar or 'Edit in Gradient Studio' inside the Palette Detail modal's Gradients tab, or open Import Palette inside Gradient Studio.",
+        q: "Does Aurora or Liquid mode require Three.js or external GPU libraries?",
+        a: "No. Both modes run directly on native WebGL1/WebGL2 Fragment Shaders, and the exported React component is completely self-contained with zero third-party dependencies.",
       },
       {
-        q: "Will sending gradient colors back to Color Palette overwrite my colors with a harmony rule?",
-        a: "No. Sending colors back automatically switches Color Palette to Custom mode so your exact deduplicated gradient colors are preserved intact.",
+        q: "How does 4K PNG export work for animated Aurora/Liquid shaders?",
+        a: "Clicking Download PNG renders your exact current animation timestamp onto an offscreen WebGL canvas at full target resolution (e.g. 3840×2160), encodes the PNG blob, and immediately releases the offscreen GPU context.",
       },
     ],
   },
@@ -57,49 +57,49 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     module: "design",
     name: "渐变实验室",
     summary:
-      "集基础渐变（Linear / Radial / Conic）、可拖拽弥散网格渐变（Mesh）、噪点颗粒质感（Grainy）、渐变文字、网站首屏实景预览、多比例高清壁纸导出与 CSS / Tailwind / React 代码生成于一体的本地视觉工作台，并与配色工具双向打通。",
+      "集基础渐变、可拖拽弥散网格、原生 WebGL 极光（Aurora）与流体（Liquid）着色器、噪点质感、动态背景、渐变文字、首屏实景预览、4K 壁纸导出与 CSS / Tailwind / React / GLSL 代码生成于一体的本地视觉工作台，并与配色工具双向打通。",
     quickStart: [
-      "在顶部单行工具栏切换「基础渐变」「弥散网格」或「渐变文字」三种模式。",
-      "在左侧控制面板增删或编辑色标/弥散节点（支持原生拾色器、HEX 输入、屏幕吸管及共享单色暂存条）；弥散模式下可直接拖拽画布上的圆形控制点实时调整坐标。",
-      "开启「噪点颗粒质感 (Grain)」调节强度与细腻度以消除色彩断层，或点击 10 套精选预设与「随机预设」快速获取灵感。",
-      "在右侧画布顶部切换「纯净画布」「网站首屏 (Hero)」（点击文案可直接编辑并查看平均对比度 WCAG 徽章）或「壁纸比例」（16:9 / 4K / 9:16 / 1:1 / 3:4）下载或复制高清 PNG 壁纸。",
-      "在正下方定高快捷导出区一键复制 CSS / Tailwind / React 代码，或使用「导入配色」「发送到配色工具」与配色工具双向联动。",
+      "在顶部单行工具栏切换五种模式：「基础渐变」「弥散网格」「极光（WebGL）」「流体（WebGL）」或「渐变文字」。",
+      "在左侧控制面板编辑色标/节点（支持拾色器、HEX、屏幕吸管与共享单色暂存条）；极光/流体模式下可实时调节播放/暂停、流动速度、复杂度、纹理缩放与随机相位种子。",
+      "开启「噪点颗粒质感 (Grain)」（基础/弥散采用内联 SVG，极光/流体在着色器内实时叠加）或点击 17 套精选预设与「随机预设」快速获取灵感。",
+      "在右侧画布顶部切换「纯净画布」「网站首屏 (Hero)」（可编辑文案 + WCAG 2.1 平均对比度徽章）或「壁纸比例」（16:9 / 4K / 9:16 / 1:1 / 3:4）下载或复制当前帧高清 PNG 壁纸。",
+      "在正下方定高快捷导出区一键复制 CSS（动态开启时自动附带 @keyframes）、Tailwind、React（极光/流体输出零依赖原生 WebGL 组件）或独立 GLSL 片元着色器代码。",
     ],
     features: [
       {
-        title: "基础渐变、弥散网格与渐变文字三模式",
+        title: "五模式合一：基础、弥散、原生 WebGL 极光/流体与渐变文字",
         description:
-          "基础渐变支持 Linear / Radial / Conic（2–8 色标、角度与位置调节、顺序反转）；弥散网格支持 3–6 个可拖拽辐射节点（X / Y / 扩散半径与画布底色）；渐变文字支持实时编辑展示文案、字号、字重、角度与亮/暗底切换。",
+          "内置 Linear/Radial/Conic 基础渐变（2–8 色标）、可拖拽弥散网格（3–6 节点）、零重型依赖的原生 WebGL 极光与流体片元着色器（2–6 色 60fps 实时渲染，DPR 上限钳制 2.0）以及渐变文字模式。",
       },
       {
-        title: "噪点颗粒质感（Grainy / Noise）",
+        title: "动态背景控制、节能休眠与无 WebGL 优雅降级",
         description:
-          "预览与 CSS/React 代码导出采用轻量内联 SVG fractalNoise Data URI 叠加 mix-blend-mode；Canvas 壁纸导出通过离屏噪点像素纹理合成，确保导出的高清 PNG 真实保留颗粒质感。",
+          "基础/弥散模式支持轻量 CSS 动态循环与速度调节；极光/流体支持实时 GPU 参数调节；初始化遵循系统 prefers-reduced-motion，标签页切后台自动暂停 RAF，无 WebGL 环境自动降级为静态 CSS 渐变预览不报错。",
       },
       {
-        title: "网站首屏实景预览与多比例高清壁纸导出",
+        title: "GLSL / 原生 WebGL React 组件导出与 4K 静态帧壁纸截取",
         description:
-          "内置可编辑文案的 Hero 首屏模板并复用 WCAG 2.1 对比度算法实时给出可读性参考；原生 Canvas 2D 支持导出 16:9（1920×1080）、4K（3840×2160）、9:16（1080×1920）、1:1（1440×1440）与 3:4（1440×1920）高清 PNG 壁纸并支持复制图片到剪贴板。",
+          "定高导出区支持输出自包含 GLSL 片元着色器（内联归一化 vec3 色值）与开箱即用的原生 WebGL React 组件（含上下文清理与缩放监听）；原生离屏 WebGL 渲染支持 16:9 / 4K / 9:16 / 1:1 / 3:4 同步帧高清 PNG 导出并即时释放上下文。",
       },
       {
         title: "与「配色工具」及单色暂存条双向打通",
         description:
-          "支持在「导入配色」弹窗中直接套用经典色卡库、会话收藏与最近配色画板；支持读写全局共享单色暂存条；点击「发送到配色工具」可将去重后的渐变色组回流至配色工具并自动切为自定义规则防覆盖。",
+          "在「导入配色」弹窗中可直接套用经典色卡库、会话收藏与最近配色画板；实时共享单色暂存条；点击「发送到配色工具」可将去重色组回流至配色工具并自动切为自定义规则防覆盖。",
       },
     ],
     tipsOrLimits: [
       "纯内存运行，不写入 localStorage；刷新或关闭页面后当前渐变、会话收藏与共享单色暂存条均会重置。",
-      "所有渐变计算、WCAG 对比度评估、代码生成与 4K Canvas 壁纸渲染均在浏览器本地完成，不上传任何数据。",
-      "屏幕吸管（EyeDropper）与复制 PNG 图片到剪贴板依赖浏览器原生能力支持（建议使用安全上下文下的现代 Chromium 内核浏览器）。",
+      "所有 WebGL 着色器渲染、代码生成、WCAG 对比度计算与 4K 离屏 PNG 导出均在本地浏览器完成，不引入 Three.js 等重型 3D 库，也不上传任何数据。",
+      "若系统开启了「减弱动态效果（prefers-reduced-motion）」，动画默认以暂停状态启动，但仍可随时手动点击播放。",
     ],
     faq: [
       {
-        q: "如何将配色工具中的色板直接带入渐变实验室？",
-        a: "可在配色工具色盘工具栏点击「生成渐变」，或在色卡详情弹窗「过渡与渐变」Tab 中点击「在渐变实验室中深度编辑」，也可在渐变实验室内点击「导入配色」直接选取。",
+        q: "极光和流体模式依赖 Three.js 吗？导出的 React 组件能直接用吗？",
+        a: "不依赖任何第三方 3D 库，完全基于原生 WebGL1/WebGL2 编写；导出的 React 组件内建完整着色器编译、ResizeObserver 与卸载清理逻辑，复制即可运行。",
       },
       {
-        q: "从渐变实验室发送到配色工具后，颜色会被和谐规则覆盖吗？",
-        a: "不会。回流至配色工具时会自动将色轮规则切换为自定义模式（CUSTOM），完整保留渐变中的去重色组。",
+        q: "极光或流体动态画面如何导出 4K 静态 PNG 壁纸？",
+        a: "点击「下载 PNG」或「复制图片」时，引擎会按当前播放时间戳与目标分辨率（如 3840×2160）在离屏 WebGL 画布渲染单帧并编码 PNG，完成后立即释放离屏上下文。",
       },
     ],
   },

@@ -10,7 +10,10 @@ import {
   ArrowLeftRight,
   BookmarkCheck,
   BookmarkPlus,
+  Dices,
+  Pause,
   Pipette,
+  Play,
   Plus,
   RotateCcw,
   Shuffle,
@@ -22,6 +25,7 @@ import {
 } from "../../color-palette/colorMath.ts";
 import type { SavedSingleColor } from "../../color-palette/types.ts";
 import type {
+  AnimationConfig,
   BasicGradientType,
   GrainConfig,
   GradientPreset,
@@ -32,11 +36,13 @@ import type {
 import {
   MAX_GRADIENT_STOPS,
   MAX_MESH_NODES,
+  MAX_SHADER_COLORS,
   MIN_GRADIENT_STOPS,
   MIN_MESH_NODES,
   QUICK_ANGLES,
   buildBasicGradientCss,
   buildMeshGradientCssValue,
+  isShaderMode,
 } from "../../../utils/gradientStudio/engine.ts";
 import { GRADIENT_PRESETS } from "../../../utils/gradientStudio/presets.ts";
 import { useGradientStudioTranslation } from "../i18n.ts";
@@ -80,6 +86,8 @@ export interface GradientControlPanelProps {
   onShuffleMeshPositions: () => void;
   onRegenerateMeshFromColors: () => void;
   onUpdateGrain: (patch: Partial<GrainConfig>) => void;
+  onUpdateAnimation: (patch: Partial<AnimationConfig>) => void;
+  onRandomizeSeed: () => void;
   onUpdateTextConfig: (patch: Partial<GradientTextConfig>) => void;
   onApplyPreset: (preset: GradientPreset) => void;
   onSaveToTray: (hex: string) => void;
@@ -119,6 +127,8 @@ export default function GradientControlPanel({
   onShuffleMeshPositions,
   onRegenerateMeshFromColors,
   onUpdateGrain,
+  onUpdateAnimation,
+  onRandomizeSeed,
   onUpdateTextConfig,
   onApplyPreset,
   onSaveToTray,
@@ -126,6 +136,7 @@ export default function GradientControlPanel({
   const { isZh, label } = useGradientStudioTranslation();
   const isMesh = state.mode === "mesh";
   const isText = state.mode === "text";
+  const isShader = isShaderMode(state.mode);
 
   const safeStopIdx = Math.min(
     Math.max(0, selectedStopIndex),
@@ -205,9 +216,10 @@ export default function GradientControlPanel({
     }
   };
 
+  const maxStopLimit = isShader ? MAX_SHADER_COLORS : MAX_GRADIENT_STOPS;
   const canAdd = isMesh
     ? state.meshNodes.length < MAX_MESH_NODES
-    : state.stops.length < MAX_GRADIENT_STOPS;
+    : state.stops.length < maxStopLimit;
   const canRemove = isMesh
     ? state.meshNodes.length > MIN_MESH_NODES
     : state.stops.length > MIN_GRADIENT_STOPS;
@@ -218,7 +230,11 @@ export default function GradientControlPanel({
       <section className="gs-section">
         <div className="gs-section-head">
           <h2 className="gs-section-title">
-            {isMesh ? label("nodesHeading") : label("stopsHeading")}
+            {isMesh
+              ? label("nodesHeading")
+              : isShader
+                ? label("shaderColorsHeading")
+                : label("stopsHeading")}
             <span className="gs-count-badge">
               {isMesh ? state.meshNodes.length : state.stops.length}
             </span>
@@ -698,7 +714,160 @@ export default function GradientControlPanel({
         </section>
       )}
 
-      {/* 3. Global Grain / Noise Texture (Basic & Mesh modes) */}
+      {/* 2b. WebGL Aurora / Liquid Dynamic & Shader Parameters */}
+      {isShader && (
+        <section className="gs-section">
+          <div className="gs-section-head">
+            <h2 className="gs-section-title">{label("animTitle")}</h2>
+            <button
+              type="button"
+              className={`gs-mini-btn${state.animation.enabled ? " is-primary" : ""}`}
+              onClick={() =>
+                onUpdateAnimation({ enabled: !state.animation.enabled })
+              }
+            >
+              {state.animation.enabled ? (
+                <Pause size={12} aria-hidden="true" />
+              ) : (
+                <Play size={12} aria-hidden="true" />
+              )}
+              <span>
+                {state.animation.enabled ? label("animPause") : label("animPlay")}
+              </span>
+            </button>
+          </div>
+
+          <div className="gs-field">
+            <div className="gs-slider-head">
+              <label className="gs-field-label" htmlFor="gs-anim-speed">
+                {label("animSpeed")}
+              </label>
+              <span className="gs-mono gs-slider-val">
+                {state.animation.speed.toFixed(1)}x
+              </span>
+            </div>
+            <input
+              id="gs-anim-speed"
+              type="range"
+              min={0.1}
+              max={3.0}
+              step={0.1}
+              value={state.animation.speed}
+              onChange={(e) =>
+                onUpdateAnimation({ speed: Number(e.target.value) })
+              }
+              className="gs-range"
+            />
+          </div>
+
+          <div className="gs-field">
+            <div className="gs-slider-head">
+              <label className="gs-field-label" htmlFor="gs-anim-complexity">
+                {label("animComplexity")}
+              </label>
+              <span className="gs-mono gs-slider-val">
+                {state.animation.complexity.toFixed(1)}
+              </span>
+            </div>
+            <input
+              id="gs-anim-complexity"
+              type="range"
+              min={1.0}
+              max={5.0}
+              step={0.1}
+              value={state.animation.complexity}
+              onChange={(e) =>
+                onUpdateAnimation({ complexity: Number(e.target.value) })
+              }
+              className="gs-range"
+            />
+          </div>
+
+          <div className="gs-field">
+            <div className="gs-slider-head">
+              <label className="gs-field-label" htmlFor="gs-anim-scale">
+                {label("animScale")}
+              </label>
+              <span className="gs-mono gs-slider-val">
+                {state.animation.scale.toFixed(1)}x
+              </span>
+            </div>
+            <input
+              id="gs-anim-scale"
+              type="range"
+              min={0.5}
+              max={2.5}
+              step={0.1}
+              value={state.animation.scale}
+              onChange={(e) =>
+                onUpdateAnimation({ scale: Number(e.target.value) })
+              }
+              className="gs-range"
+            />
+          </div>
+
+          <div className="gs-section-head">
+            <span className="gs-field-label">
+              {label("animSeed")}:{" "}
+              <code className="gs-mono">#{state.animation.seed}</code>
+            </span>
+            <button
+              type="button"
+              className="gs-mini-btn"
+              onClick={onRandomizeSeed}
+            >
+              <Dices size={13} aria-hidden="true" />
+              <span>{label("animRandomSeed")}</span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* 2c. Lightweight Animated Background Toggle for Basic & Mesh */}
+      {(state.mode === "basic" || isMesh) && (
+        <section className="gs-section">
+          <div className="gs-section-head">
+            <label className="gs-section-title" htmlFor="gs-basic-anim-toggle">
+              {label("animBasicTitle")}
+            </label>
+            <input
+              id="gs-basic-anim-toggle"
+              type="checkbox"
+              className="gs-switch"
+              checked={state.animation.enabled}
+              onChange={(e) =>
+                onUpdateAnimation({ enabled: e.target.checked })
+              }
+            />
+          </div>
+          {state.animation.enabled && (
+            <div className="gs-field">
+              <div className="gs-slider-head">
+                <label className="gs-field-label" htmlFor="gs-basic-anim-speed">
+                  {label("animSpeed")}
+                </label>
+                <span className="gs-mono gs-slider-val">
+                  {state.animation.speed.toFixed(1)}x
+                </span>
+              </div>
+              <input
+                id="gs-basic-anim-speed"
+                type="range"
+                min={0.1}
+                max={3.0}
+                step={0.1}
+                value={state.animation.speed}
+                onChange={(e) =>
+                  onUpdateAnimation({ speed: Number(e.target.value) })
+                }
+                className="gs-range"
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 3. Global Grain / Noise Texture (Basic, Mesh, Aurora, Liquid) */}
       {!isText && (
         <section className="gs-section">
           <div className="gs-section-head">

@@ -18,7 +18,9 @@ import {
   Grid2x2,
   Palette,
   Shuffle,
+  Sparkles,
   Type,
+  Waves,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
@@ -28,6 +30,7 @@ import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import { generateRandomHex, normalizeHex } from "../color-palette/colorMath.ts";
 import { useColorTray } from "../color-palette/useColorTray.ts";
 import type {
+  AnimationConfig,
   BasicGradientType,
   ColorPaletteRouteState,
   GrainConfig,
@@ -43,13 +46,17 @@ import type {
 import {
   MAX_GRADIENT_STOPS,
   MAX_MESH_NODES,
+  MAX_SHADER_COLORS,
   MIN_GRADIENT_STOPS,
   MIN_MESH_NODES,
   applyPaletteColorsToState,
   createGradientId,
   createMeshNodesFromColors,
   extractColorsForPalette,
+  isShaderMode,
+  normalizeAnimationConfig,
   normalizeGrainConfig,
+  prefersReducedMotion,
   randomizeMeshPositions,
   reverseStops,
   stateFromPreset,
@@ -101,7 +108,11 @@ export default function GradientStudioPage() {
   const colorTray = useColorTray();
 
   const [state, setState] = useState<GradientStudioState>(() => {
-    const initial = stateFromPreset(GRADIENT_PRESETS[0]);
+    const initial = stateFromPreset(
+      GRADIENT_PRESETS[0],
+      undefined,
+      prefersReducedMotion(),
+    );
     const routeState = location.state as GradientStudioRouteState | null;
     if (routeState?.colors && routeState.colors.length >= 2) {
       const validColors = routeState.colors
@@ -113,6 +124,7 @@ export default function GradientStudioPage() {
     }
     return initial;
   });
+  const shaderTimeRef = useRef<number>(0);
   const [scene, setScene] = useState<PreviewScene>("clean");
   const [wallpaperAspect, setWallpaperAspect] =
     useState<WallpaperAspect>("16:9");
@@ -144,7 +156,14 @@ export default function GradientStudioPage() {
   }, [location.key, location.state, label]);
 
   const handleModeChange = useCallback((nextMode: GradientMode) => {
-    setState((prev) => ({ ...prev, mode: nextMode }));
+    setState((prev) => ({
+      ...prev,
+      mode: nextMode,
+      animation:
+        isShaderMode(nextMode) && !isShaderMode(prev.mode)
+          ? { ...prev.animation, enabled: !prefersReducedMotion() }
+          : prev.animation,
+    }));
   }, []);
 
   const handleUpdateStop = useCallback(
@@ -172,8 +191,11 @@ export default function GradientStudioPage() {
 
   const handleAddStop = useCallback(
     (hex?: string) => {
-      if (state.stops.length >= MAX_GRADIENT_STOPS) {
-        toast.info(label("maxStopsToast", { max: MAX_GRADIENT_STOPS }));
+      const maxStops = isShaderMode(state.mode)
+        ? MAX_SHADER_COLORS
+        : MAX_GRADIENT_STOPS;
+      if (state.stops.length >= maxStops) {
+        toast.info(label("maxStopsToast", { max: maxStops }));
         return;
       }
       const nextColor = normalizeHex(hex ?? "") ?? generateRandomHex();
@@ -190,7 +212,7 @@ export default function GradientStudioPage() {
       }));
       setSelectedStopIndex(state.stops.length);
     },
-    [state.stops.length, label],
+    [state.mode, state.stops.length, label],
   );
 
   const handleRemoveStop = useCallback(
@@ -331,6 +353,38 @@ export default function GradientStudioPage() {
     }));
   }, []);
 
+  const handleUpdateAnimation = useCallback(
+    (patch: Partial<AnimationConfig>) => {
+      setState((prev) => ({
+        ...prev,
+        animation: normalizeAnimationConfig(
+          { ...prev.animation, ...patch },
+          prev.animation,
+        ),
+      }));
+    },
+    [],
+  );
+
+  const handleRandomizeSeed = useCallback(() => {
+    const nextSeed = Math.floor(Math.random() * 999);
+    setState((prev) => ({
+      ...prev,
+      animation: { ...prev.animation, seed: nextSeed },
+    }));
+  }, []);
+
+  const handleTogglePlay = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      animation: { ...prev.animation, enabled: !prev.animation.enabled },
+    }));
+  }, []);
+
+  const handleShaderTimeUpdate = useCallback((timeSeconds: number) => {
+    shaderTimeRef.current = timeSeconds;
+  }, []);
+
   const handleUpdateTextConfig = useCallback(
     (patch: Partial<GradientTextConfig>) => {
       setState((prev) => ({
@@ -343,7 +397,9 @@ export default function GradientStudioPage() {
 
   const handleApplyPreset = useCallback(
     (preset: GradientPreset) => {
-      setState((prev) => stateFromPreset(preset, prev.textConfig));
+      setState((prev) =>
+        stateFromPreset(preset, prev.textConfig, prefersReducedMotion()),
+      );
       setSelectedStopIndex(0);
       setSelectedMeshIndex(0);
       toast.success(
@@ -416,7 +472,11 @@ export default function GradientStudioPage() {
 
   const handleDownloadWallpaper = useCallback(async () => {
     try {
-      const fileName = await downloadGradientWallpaper(state, wallpaperAspect);
+      const fileName = await downloadGradientWallpaper(
+        state,
+        wallpaperAspect,
+        shaderTimeRef.current,
+      );
       toast.success(label("downloadedPng", { fileName }));
     } catch {
       toast.error(label("exportFailed"));
@@ -427,6 +487,7 @@ export default function GradientStudioPage() {
     const result = await copyGradientWallpaperToClipboard(
       state,
       wallpaperAspect,
+      shaderTimeRef.current,
     );
     if (result === "copied") {
       toast.success(label("copiedImage"));
@@ -473,6 +534,28 @@ export default function GradientStudioPage() {
             >
               <Grid2x2 size={14} aria-hidden="true" />
               <span>{label("modeMesh")}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={state.mode === "aurora"}
+              data-gs-mode="aurora"
+              className={`gs-mode-tab${state.mode === "aurora" ? " is-active" : ""}`}
+              onClick={() => handleModeChange("aurora")}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>{label("modeAurora")}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={state.mode === "liquid"}
+              data-gs-mode="liquid"
+              className={`gs-mode-tab${state.mode === "liquid" ? " is-active" : ""}`}
+              onClick={() => handleModeChange("liquid")}
+            >
+              <Waves size={14} aria-hidden="true" />
+              <span>{label("modeLiquid")}</span>
             </button>
             <button
               type="button"
@@ -542,6 +625,8 @@ export default function GradientStudioPage() {
             onShuffleMeshPositions={handleShuffleMeshPositions}
             onRegenerateMeshFromColors={handleRegenerateMeshFromColors}
             onUpdateGrain={handleUpdateGrain}
+            onUpdateAnimation={handleUpdateAnimation}
+            onRandomizeSeed={handleRandomizeSeed}
             onUpdateTextConfig={handleUpdateTextConfig}
             onApplyPreset={handleApplyPreset}
             onSaveToTray={handleSaveToTray}
@@ -559,6 +644,8 @@ export default function GradientStudioPage() {
               onToggleMeshHandles={() => setShowMeshHandles((v) => !v)}
               onSelectMeshIndex={setSelectedMeshIndex}
               onMoveMeshNode={handleMoveMeshNode}
+              onTogglePlay={handleTogglePlay}
+              onShaderTimeUpdate={handleShaderTimeUpdate}
               onDownloadWallpaper={handleDownloadWallpaper}
               onCopyWallpaper={handleCopyWallpaper}
             />

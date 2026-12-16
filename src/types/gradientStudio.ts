@@ -1,12 +1,13 @@
 /**
- * @file Structured state types for Gradient Studio (Phase 1) with clean extension hooks
- * reserved for Phase 2 modes (Aurora / Liquid / WebGL Shader) and GLSL code export.
+ * @file Structured state types for Gradient Studio (Phase 1 + Phase 2):
+ * supports Basic, Mesh, WebGL Aurora, WebGL Liquid, and Gradient Text modes,
+ * plus AnimationConfig and GLSL / React Shader code export.
  *
- * 渐变实验室（一期）结构化状态类型定义，同时为二期扩展（极光 Aurora / 流体 Liquid / GLSL Shader）预留清晰模式与导出扩展位。
+ * 渐变实验室结构化状态类型定义（一期 + 二期）：支持基础、弥散、原生 WebGL 极光/流体与渐变文字五种模式，含动态参数与 GLSL 导出契约。
  */
 
-/** Active gradient synthesis mode. Phase 2 can extend with 'aurora' | 'liquid'. */
-export type GradientMode = "basic" | "mesh" | "text";
+/** Active gradient synthesis mode (Phase 2 adds 'aurora' and 'liquid'). */
+export type GradientMode = "basic" | "mesh" | "aurora" | "liquid" | "text";
 
 /** Supported CSS basic gradient primitives. */
 export type BasicGradientType = "linear" | "radial" | "conic";
@@ -17,8 +18,9 @@ export type PreviewScene = "clean" | "hero" | "wallpaper";
 /** Supported high-resolution PNG wallpaper export ratios. */
 export type WallpaperAspect = "16:9" | "4k" | "9:16" | "1:1" | "3:4";
 
-/** Supported code export formats. Phase 2 can extend with 'glsl'. */
-export type GradientExportFormat = "css" | "tailwind" | "react";
+/** Supported code export formats (Phase 2 adds 'glsl'). */
+export type GradientExportFormat = "css" | "tailwind" | "react" | "glsl";
+export type ExportCodeFormat = GradientExportFormat;
 
 export interface GradientStop {
   id: string;
@@ -38,6 +40,14 @@ export interface GrainConfig {
   enabled: boolean;
   opacity: number; // 0 ~ 0.45 grain strength
   scale: number; // 0.5 ~ 2.0 grain fineness
+}
+
+export interface AnimationConfig {
+  enabled: boolean; // Whether dynamic motion is playing
+  speed: number; // 0.1 ~ 3.0 flow speed multiplier
+  complexity: number; // 1.0 ~ 5.0 aurora curtain / liquid warp complexity
+  scale: number; // 0.5 ~ 2.5 texture zoom scale
+  seed: number; // Random phase offset seed (0 ~ 999)
 }
 
 export interface GradientTextConfig {
@@ -67,7 +77,14 @@ export interface WallpaperResolution {
 export interface GradientPreset {
   id: string;
   name: { zh: string; en: string };
-  category: "mesh" | "grain" | "tech" | "warm" | "minimal";
+  category:
+    | "mesh"
+    | "grain"
+    | "tech"
+    | "warm"
+    | "minimal"
+    | "aurora"
+    | "liquid";
   mode: GradientMode;
   basicType: BasicGradientType;
   angle: number;
@@ -75,6 +92,7 @@ export interface GradientPreset {
   meshBaseColor: string;
   meshNodes: { color: string; x: number; y: number; spread: number }[];
   grain: GrainConfig;
+  animation?: Partial<AnimationConfig>;
 }
 
 export interface GradientStudioState {
@@ -85,6 +103,7 @@ export interface GradientStudioState {
   meshBaseColor: string;
   meshNodes: MeshNode[];
   grain: GrainConfig;
+  animation: AnimationConfig;
   textConfig: GradientTextConfig;
 }
 

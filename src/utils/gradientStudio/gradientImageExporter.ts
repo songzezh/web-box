@@ -19,7 +19,8 @@ import type {
   GradientStudioState,
   WallpaperAspect,
 } from "../../types/gradientStudio.ts";
-import { getWallpaperResolution, sortStops } from "./engine.ts";
+import { getWallpaperResolution, isShaderMode, sortStops } from "./engine.ts";
+import { renderShaderToOffscreenCanvas } from "./webgl/shaderRenderer.ts";
 
 export { isClipboardImageSupported };
 export type { CopyImageResult };
@@ -249,12 +250,38 @@ export function renderGradientToCanvas(
   return canvas;
 }
 
+async function encodeGradientStateToBlob(
+  state: GradientStudioState,
+  aspect: WallpaperAspect,
+  timeSeconds: number = 0,
+): Promise<Blob> {
+  if (isShaderMode(state.mode)) {
+    const { width, height } = getWallpaperResolution(aspect);
+    const offscreen = renderShaderToOffscreenCanvas(
+      state,
+      state.mode,
+      width,
+      height,
+      timeSeconds,
+    );
+    if (offscreen) {
+      try {
+        return await exportPaletteCanvasToBlob(offscreen.canvas);
+      } finally {
+        offscreen.release();
+      }
+    }
+  }
+  const canvas = renderGradientToCanvas(state, aspect);
+  return exportPaletteCanvasToBlob(canvas);
+}
+
 export async function downloadGradientWallpaper(
   state: GradientStudioState,
   aspect: WallpaperAspect = "16:9",
+  timeSeconds: number = 0,
 ): Promise<string> {
-  const canvas = renderGradientToCanvas(state, aspect);
-  const blob = await exportPaletteCanvasToBlob(canvas);
+  const blob = await encodeGradientStateToBlob(state, aspect, timeSeconds);
   const fileName = getWallpaperFileName(state.mode, aspect);
   const url = URL.createObjectURL(blob);
   try {
@@ -273,13 +300,13 @@ export async function downloadGradientWallpaper(
 export async function copyGradientWallpaperToClipboard(
   state: GradientStudioState,
   aspect: WallpaperAspect = "16:9",
+  timeSeconds: number = 0,
 ): Promise<CopyImageResult> {
   if (!isClipboardImageSupported()) {
     return "unsupported";
   }
   try {
-    const canvas = renderGradientToCanvas(state, aspect);
-    const blob = await exportPaletteCanvasToBlob(canvas);
+    const blob = await encodeGradientStateToBlob(state, aspect, timeSeconds);
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
     return "copied";
   } catch {

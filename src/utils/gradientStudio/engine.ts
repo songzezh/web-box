@@ -15,6 +15,7 @@ import {
 } from "../../features/color-palette/colorMath.ts";
 import type { ContrastResult } from "../../features/color-palette/types.ts";
 import type {
+  AnimationConfig,
   BasicGradientType,
   GrainConfig,
   GradientMode,
@@ -29,8 +30,63 @@ import type {
 
 export const MIN_GRADIENT_STOPS = 2;
 export const MAX_GRADIENT_STOPS = 8;
+export const MAX_SHADER_COLORS = 6;
 export const MIN_MESH_NODES = 3;
 export const MAX_MESH_NODES = 6;
+
+export const DEFAULT_ANIMATION_CONFIG: AnimationConfig = {
+  enabled: true,
+  speed: 1.0,
+  complexity: 2.6,
+  scale: 1.2,
+  seed: 42,
+};
+
+export function isShaderMode(mode: GradientMode): mode is "aurora" | "liquid" {
+  return mode === "aurora" || mode === "liquid";
+}
+
+export function prefersReducedMotion(): boolean {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return false;
+  }
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+}
+
+export function normalizeAnimationConfig(
+  anim: Partial<AnimationConfig> | undefined,
+  fallback: AnimationConfig = DEFAULT_ANIMATION_CONFIG,
+): AnimationConfig {
+  return {
+    enabled: anim?.enabled ?? fallback.enabled,
+    speed: Math.round(clamp(anim?.speed ?? fallback.speed, 0.1, 3.0) * 10) / 10,
+    complexity:
+      Math.round(
+        clamp(anim?.complexity ?? fallback.complexity, 1.0, 5.0) * 10,
+      ) / 10,
+    scale: Math.round(clamp(anim?.scale ?? fallback.scale, 0.5, 2.5) * 10) / 10,
+    seed: Math.round(clamp(anim?.seed ?? fallback.seed, 0, 999)),
+  };
+}
+
+/**
+ * Extract 2..6 canonical HEX colors for WebGL shader uniforms.
+ */
+export function getShaderColors(state: GradientStudioState): string[] {
+  const ordered = sortStops(state.stops)
+    .map((s) => normalizeHex(s.color))
+    .filter((c): c is string => Boolean(c))
+    .slice(0, MAX_SHADER_COLORS);
+  if (ordered.length >= 2) return ordered;
+  return [ordered[0] ?? "#0F172A", "#4F46E5"];
+}
 
 export const WALLPAPER_RESOLUTIONS: readonly WallpaperResolution[] = [
   { aspect: "16:9", width: 1920, height: 1080, label: "16:9 (FHD)" },
@@ -240,6 +296,17 @@ export function getActiveGradientBackground(state: GradientStudioState): {
       backgroundImage: buildMeshGradientCssValue(state.meshNodes),
     };
   }
+  if (isShaderMode(state.mode)) {
+    const shaderColors = getShaderColors(state);
+    return {
+      backgroundColor: shaderColors[0] ?? "#0B1026",
+      backgroundImage: buildBasicGradientCss(
+        "linear",
+        state.angle,
+        state.stops,
+      ),
+    };
+  }
   const primary = state.stops[0]?.color ?? DEFAULT_BASE_COLOR;
   return {
     backgroundColor: normalizeHex(primary) ?? DEFAULT_BASE_COLOR,
@@ -330,7 +397,9 @@ export function extractColorsForPalette(state: GradientStudioState): string[] {
 export function stateFromPreset(
   preset: GradientPreset,
   preserveText?: GradientTextConfig,
+  reducedMotion: boolean = false,
 ): GradientStudioState {
+  const defaultAnimEnabled = isShaderMode(preset.mode) ? !reducedMotion : false;
   return {
     mode: preset.mode,
     basicType: preset.basicType,
@@ -353,6 +422,10 @@ export function stateFromPreset(
       opacity: clamp(preset.grain.opacity, 0, 0.45),
       scale: clamp(preset.grain.scale, 0.5, 2.0),
     },
+    animation: normalizeAnimationConfig(preset.animation, {
+      ...DEFAULT_ANIMATION_CONFIG,
+      enabled: defaultAnimEnabled,
+    }),
     textConfig: preserveText
       ? { ...preserveText, angle: preset.angle }
       : { ...DEFAULT_TEXT_CONFIG, angle: preset.angle },

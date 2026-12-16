@@ -22,6 +22,7 @@ import {
 import { generateGradientCode } from "../src/utils/gradientStudio/codeGenerator.ts";
 import { GRADIENT_PRESETS } from "../src/utils/gradientStudio/presets.ts";
 import { getWallpaperFileName } from "../src/utils/gradientStudio/gradientImageExporter.ts";
+import { hexColorsToFloatArray } from "../src/utils/gradientStudio/webgl/shaderRenderer.ts";
 import {
   getRecentPaletteSnapshot,
   isFavoritePalette,
@@ -158,4 +159,47 @@ test("hero WCAG contrast, palette extraction, wallpaper resolution, and in-memor
   assert.equal(toggleFavoritePalette(mockPalette), false);
   assert.equal(isFavoritePalette("test-classic"), false);
   resetColorBridgeStore();
+});
+
+test("Phase 2 Aurora & Liquid presets, WebGL color float packing, GLSL/React Shader & CSS keyframes codegen work", () => {
+  const auroraPresets = GRADIENT_PRESETS.filter((p) => p.mode === "aurora");
+  const liquidPresets = GRADIENT_PRESETS.filter((p) => p.mode === "liquid");
+  assert.ok(auroraPresets.length >= 3);
+  assert.ok(liquidPresets.length >= 3);
+
+  const { data, count } = hexColorsToFloatArray(["#FF0000", "#00FF00", "#0000FF"]);
+  assert.equal(count, 3);
+  assert.equal(data.length, 18);
+  assert.equal(data[0], 1);
+  assert.equal(data[4], 1);
+  assert.equal(data[8], 1);
+
+  const auroraState = stateFromPreset(auroraPresets[0]);
+  const auroraGlsl = generateGradientCode(auroraState, "glsl");
+  assert.ok(auroraGlsl.includes("Aurora Fragment Shader"));
+  assert.ok(auroraGlsl.includes("uniform float u_time;"));
+
+  const auroraReact = generateGradientCode(auroraState, "react");
+  assert.ok(auroraReact.includes("export function AuroraGradient("));
+  assert.ok(auroraReact.includes("gl.deleteProgram"));
+
+  const liquidState = stateFromPreset(liquidPresets[0]);
+  const liquidGlsl = generateGradientCode(liquidState, "glsl");
+  assert.ok(liquidGlsl.includes("Liquid Domain-Warping Fragment Shader"));
+  const liquidReact = generateGradientCode(liquidState, "react");
+  assert.ok(liquidReact.includes("export function LiquidGradient("));
+
+  // Basic animated CSS includes @keyframes
+  const basicPreset = GRADIENT_PRESETS.find((p) => p.mode === "basic");
+  assert.ok(basicPreset);
+  const animatedBasic = {
+    ...stateFromPreset(basicPreset),
+    animation: { enabled: true, speed: 1.5, complexity: 2.0, scale: 1.0, seed: 10 },
+  };
+  const animatedCss = generateGradientCode(animatedBasic, "css");
+  assert.ok(animatedCss.includes("@keyframes gradient-flow"));
+  assert.ok(animatedCss.includes("background-size: 200% 200%;"));
+
+  assert.equal(getWallpaperFileName("aurora", "4k"), "gradient-aurora-4k.png");
+  assert.equal(getWallpaperFileName("liquid", "9:16"), "gradient-liquid-9x16.png");
 });

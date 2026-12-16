@@ -10,6 +10,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
@@ -19,6 +20,8 @@ import {
   EyeOff,
   Image,
   Layout,
+  Pause,
+  Play,
   Sparkles,
   Sun,
   Moon,
@@ -35,8 +38,10 @@ import {
   evaluateHeroContrast,
   getActiveGradientBackground,
   getWallpaperResolution,
+  isShaderMode,
 } from "../../../utils/gradientStudio/engine.ts";
 import { useGradientStudioTranslation } from "../i18n.ts";
+import WebGLShaderCanvas from "./WebGLShaderCanvas.tsx";
 
 export interface GradientPreviewCanvasProps {
   state: GradientStudioState;
@@ -49,6 +54,8 @@ export interface GradientPreviewCanvasProps {
   onToggleMeshHandles: () => void;
   onSelectMeshIndex: (index: number) => void;
   onMoveMeshNode: (index: number, x: number, y: number) => void;
+  onTogglePlay: () => void;
+  onShaderTimeUpdate: (timeSeconds: number) => void;
   onDownloadWallpaper: () => void;
   onCopyWallpaper: () => void;
 }
@@ -64,6 +71,8 @@ export default function GradientPreviewCanvas({
   onToggleMeshHandles,
   onSelectMeshIndex,
   onMoveMeshNode,
+  onTogglePlay,
+  onShaderTimeUpdate,
   onDownloadWallpaper,
   onCopyWallpaper,
 }: GradientPreviewCanvasProps) {
@@ -146,6 +155,23 @@ export default function GradientPreviewCanvas({
   };
 
   const isTextMode = state.mode === "text";
+  const isShader = isShaderMode(state.mode);
+  const animDurationSec = Math.max(
+    2,
+    Math.min(
+      24,
+      Math.round((12 / Math.max(0.1, state.animation.speed)) * 10) / 10,
+    ),
+  );
+  const cssAnimClass =
+    !isShader && !isTextMode && state.animation.enabled
+      ? state.mode === "mesh"
+        ? " is-animated-mesh"
+        : " is-animated-basic"
+      : "";
+  const cssAnimVars = {
+    "--gs-anim-duration": `${animDurationSec}s`,
+  } as CSSProperties;
 
   return (
     <div className="gs-preview-card">
@@ -196,6 +222,30 @@ export default function GradientPreviewCanvas({
         )}
 
         <div className="gs-scene-right">
+          {!isTextMode && (isShader || state.animation.enabled) && (
+            <button
+              type="button"
+              className={`gs-scene-action-btn${state.animation.enabled ? " is-active" : ""}`}
+              onClick={onTogglePlay}
+              title={
+                state.animation.enabled ? label("animPause") : label("animPlay")
+              }
+              aria-label={
+                state.animation.enabled ? label("animPause") : label("animPlay")
+              }
+              aria-pressed={state.animation.enabled}
+            >
+              {state.animation.enabled ? (
+                <Pause size={13} aria-hidden="true" />
+              ) : (
+                <Play size={13} aria-hidden="true" />
+              )}
+              <span className="gs-hide-sm">
+                {state.animation.enabled ? label("animPause") : label("animPlay")}
+              </span>
+            </button>
+          )}
+
           {!isTextMode && state.mode === "mesh" && scene === "clean" && (
             <button
               type="button"
@@ -306,22 +356,31 @@ export default function GradientPreviewCanvas({
         ) : scene === "wallpaper" ? (
           <div className="gs-wallpaper-stage">
             <div
-              className="gs-wallpaper-frame"
+              className={`gs-wallpaper-frame${cssAnimClass}`}
               style={{
                 aspectRatio: `${wallpaperRes.width} / ${wallpaperRes.height}`,
                 backgroundColor: bgProps.backgroundColor,
-                backgroundImage: bgProps.backgroundImage,
+                backgroundImage: isShader ? undefined : bgProps.backgroundImage,
+                ...cssAnimVars,
               }}
             >
-              {grainUri && (
-                <span
-                  className="gs-grain-overlay"
-                  aria-hidden="true"
-                  style={{
-                    backgroundImage: `url("${grainUri}")`,
-                    opacity: state.grain.opacity,
-                  }}
+              {isShader ? (
+                <WebGLShaderCanvas
+                  mode={state.mode as "aurora" | "liquid"}
+                  state={state}
+                  onTimeUpdate={onShaderTimeUpdate}
                 />
+              ) : (
+                grainUri && (
+                  <span
+                    className="gs-grain-overlay"
+                    aria-hidden="true"
+                    style={{
+                      backgroundImage: `url("${grainUri}")`,
+                      opacity: state.grain.opacity,
+                    }}
+                  />
+                )
               )}
               <span className="gs-wallpaper-badge gs-mono">
                 {wallpaperRes.width} × {wallpaperRes.height}
@@ -331,21 +390,30 @@ export default function GradientPreviewCanvas({
         ) : (
           <div
             ref={canvasRef}
-            className="gs-live-canvas"
+            className={`gs-live-canvas${cssAnimClass}`}
             style={{
               backgroundColor: bgProps.backgroundColor,
-              backgroundImage: bgProps.backgroundImage,
+              backgroundImage: isShader ? undefined : bgProps.backgroundImage,
+              ...cssAnimVars,
             }}
           >
-            {grainUri && (
-              <span
-                className="gs-grain-overlay"
-                aria-hidden="true"
-                style={{
-                  backgroundImage: `url("${grainUri}")`,
-                  opacity: state.grain.opacity,
-                }}
+            {isShader ? (
+              <WebGLShaderCanvas
+                mode={state.mode as "aurora" | "liquid"}
+                state={state}
+                onTimeUpdate={onShaderTimeUpdate}
               />
+            ) : (
+              grainUri && (
+                <span
+                  className="gs-grain-overlay"
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage: `url("${grainUri}")`,
+                    opacity: state.grain.opacity,
+                  }}
+                />
+              )
             )}
 
             {/* Interactive Mesh Control Points */}
