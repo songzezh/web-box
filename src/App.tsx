@@ -54,6 +54,7 @@ const ApiClientPage = lazy(() => import("./features/api-client/ApiClientPage"));
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
+const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 
 /**
  * Dispatch implemented tools by route ID; registered placeholders and unknown IDs have
@@ -123,22 +124,29 @@ function RouteEffects() {
       : location.pathname.startsWith("/tools/")
         ? getToolById(location.pathname.split("/")[2])
         : undefined);
+  const helpMatch = location.pathname.match(/^\/help(?:\/([^/]+))?\/?$/);
+  const helpTool = helpMatch?.[1] ? getToolById(decodeURIComponent(helpMatch[1])) : undefined;
   const title = resourceCategory
     ? copy.resourceCategory(resourceCategory.id)
-    : tool
-      ? copy.tool(tool.id)
-      : category
-        ? copy.category(category.id)
-        : ({
-            "/": t("common:homeTitle"),
-            "/about": t("navigation:about"),
-            "/privacy": t("navigation:privacy"),
-            "/resources": t("resources:lib.title"),
-            "/prompt-skill": copy.tool("prompt-skill"),
-          }[location.pathname] ??
-          (/^\/resource(?:\/|$)/.test(location.pathname)
-            ? t("resources:lib.title")
-            : t("common:notFoundTitle")));
+    : helpMatch
+      ? helpTool
+        ? `${copy.tool(helpTool.id)} — ${t("navigation:help")}`
+        : t("navigation:help")
+      : tool
+        ? copy.tool(tool.id)
+        : category
+          ? copy.category(category.id)
+          : ({
+              "/": t("common:homeTitle"),
+              "/about": t("navigation:about"),
+              "/privacy": t("navigation:privacy"),
+              "/help": t("navigation:help"),
+              "/resources": t("resources:lib.title"),
+              "/prompt-skill": copy.tool("prompt-skill"),
+            }[location.pathname] ??
+            (/^\/resource(?:\/|$)/.test(location.pathname)
+              ? t("resources:lib.title")
+              : t("common:notFoundTitle")));
   /*
    * Update browser title, HTML lang and existing description when title or language changes.
    *
@@ -257,6 +265,8 @@ export default function App() {
                 element={<ResourcesPage resourceCategoryId={category.id} />}
               />
             ))}
+            <Route path="/help" element={<HelpCenterPage />} />
+            <Route path="/help/:toolId" element={<HelpCenterPage />} />
             <Route path="/category/:categoryId" element={<CategoryPage />} />
             <Route path="/:categoryId" element={<CategoryPage />} />
             <Route path="/tools/:toolId" element={<ToolPage />} />
@@ -321,6 +331,7 @@ export default function App() {
             <p>{t("common:footerDescription")}</p>
           </div>
           <nav aria-label={t("navigation:footer")}>
+            <Link to="/help">{t("navigation:help")}</Link>
             <Link to="/about">{t("navigation:about")}</Link>
             <Link to="/privacy">{t("navigation:privacy")}</Link>
             <a href={projectUrl} target="_blank" rel="noopener noreferrer">

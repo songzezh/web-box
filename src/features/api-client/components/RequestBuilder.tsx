@@ -31,7 +31,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { PageHelpButton } from "../../../components/PageHelpButton";
+import { ToolHelpButton } from "../../../components/help";
 import type { CurlTarget } from "../exporters/curlGenerator";
 import {
   HTTP_METHODS,
@@ -528,10 +528,7 @@ export default function RequestBuilder({
           )}
         </div>
 
-        <PageHelpButton title={t("helpTitle")} description={t("helpDesc")}>
-          <p className="page-help-desc">{t("helpShortcutSend")}</p>
-          <p className="page-help-desc">{t("helpCorsNote")}</p>
-        </PageHelpButton>
+        <ToolHelpButton toolId="api-client" />
       </div>
 
       {/* Request Line: Method + URL + Timeout + Send/Cancel */}

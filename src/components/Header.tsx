@@ -8,7 +8,7 @@ import "../i18n/index";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Box, Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { Box, HelpCircle, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import GlobalNavigation from "./GlobalNavigation";
 
@@ -136,6 +136,15 @@ export default function Header() {
         >
           <ThemeIcon size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
+        <Link
+          to="/help"
+          className="header-help-link"
+          aria-label={t("navigation:help")}
+          title={t("navigation:help")}
+          onClick={() => setOpen(false)}
+        >
+          <HelpCircle size={20} strokeWidth={1.5} aria-hidden="true" />
+        </Link>
         <button
           ref={toggle}
           type="button"

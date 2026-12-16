@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToolPageLayout } from '../../components/Tools'
-import { PageHelpButton } from '../../components/PageHelpButton'
+import { ToolHelpButton } from '../../components/help'
 import { ShortcutItem } from '../../components/shortcuts'
 import { vimShortcuts } from './vim-data'
 import { categories, modes, matchesShortcut, shortcutSteps } from './shortcut-model'
@@ -57,12 +57,7 @@ export default function KeyboardShortcuts() {
       <h2 id="shortcut-application-title">{t(applicationNameKey(app))}</h2>
       <div className="shortcuts-toolbar-actions">
         <label className="shortcuts-platform-label">{t('keyboard.platform')} <select value={platform} onChange={event => { setPlatform(event.target.value as 'windows' | 'mac'); setExpandedId(null) }}><option value="windows">Windows / Linux</option><option value="mac">macOS</option></select></label>
-        <PageHelpButton
-          title={t('keyboard-shortcuts.name')}
-          description={t('keyboard-shortcuts.description')}
-        >
-          {app === 'vim' && <p className="page-help-desc">{t('shortcuts.instructions')}</p>}
-        </PageHelpButton>
+        <ToolHelpButton toolId="keyboard-shortcuts" />
       </div>
     </div>
     {/* Vim-only controls retain their filter state when switching applications; general chords use platform selection only.

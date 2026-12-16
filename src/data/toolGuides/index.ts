@@ -1,0 +1,112 @@
+/**
+ * @file Single Source of Truth registry for all structured tool usage guides.
+ * Consumed jointly by the in-tool "?" quick-help modal and the global Help Center page.
+ *
+ * 工具使用指南单一数据源注册中心：由工具内 "?" 快捷帮助弹窗与全局帮助中心页面共同消费。
+ */
+import { getToolById, tools } from "../../registry";
+import type { LocalizedToolGuide, ToolGuide } from "./types";
+import { apiClientGuide } from "./guides/apiClient";
+import { colorPaletteGuide } from "./guides/colorPalette";
+import { commandCheatsheetGuide } from "./guides/commandCheatsheet";
+import { designMdGuide } from "./guides/designMd";
+import { jsonFormatterGuide } from "./guides/jsonFormatter";
+import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
+import {
+  designPromptSkillGuide,
+  developmentPromptSkillGuide,
+} from "./guides/promptSkill";
+
+export type {
+  LocalizedToolGuide,
+  ToolGuide,
+  ToolGuideFaq,
+  ToolGuideFeature,
+  ToolGuideShortcut,
+} from "./types";
+
+/**
+ * Ordered list of all bilingual tool guides covering every implemented ("available") tool.
+ */
+export const toolGuideEntries: readonly LocalizedToolGuide[] = [
+  jsonFormatterGuide,
+  keyboardShortcutsGuide,
+  commandCheatsheetGuide,
+  developmentPromptSkillGuide,
+  apiClientGuide,
+  designPromptSkillGuide,
+  designMdGuide,
+  colorPaletteGuide,
+];
+
+const guideEntryById = new Map<string, LocalizedToolGuide>(
+  toolGuideEntries.map((entry) => [entry.en.toolId, entry]),
+);
+
+/**
+ * Validate at module load that every implemented ("available") tool in src/registry/index.ts
+ * has a matching bilingual guide and consistent metadata.
+ */
+export function validateToolGuides(): void {
+  const seen = new Set<string>();
+  for (const entry of toolGuideEntries) {
+    const enId = entry.en.toolId;
+    const zhId = entry["zh-CN"].toolId;
+    if (enId !== zhId) {
+      throw new Error(`Mismatched guide toolId between locales: ${enId} vs ${zhId}`);
+    }
+    if (seen.has(enId)) {
+      throw new Error(`Duplicate tool guide ID: ${enId}`);
+    }
+    seen.add(enId);
+
+    const registered = getToolById(enId);
+    if (!registered) {
+      throw new Error(`Tool guide references unknown tool ID: ${enId}`);
+    }
+    if (entry.en.module !== registered.categoryId || entry["zh-CN"].module !== registered.categoryId) {
+      throw new Error(`Tool guide module mismatch for ${enId}`);
+    }
+  }
+
+  for (const tool of tools) {
+    if (tool.status === "available" && !guideEntryById.has(tool.id)) {
+      throw new Error(`Missing required tool guide for available tool: ${tool.id}`);
+    }
+  }
+}
+
+validateToolGuides();
+
+function resolveLocale(language?: string): "en" | "zh-CN" {
+  return language === "zh-CN" ? "zh-CN" : "en";
+}
+
+/**
+ * Return all tool guides for the given language ("en" | "zh-CN").
+ */
+export function getToolGuides(language?: string): ToolGuide[] {
+  const locale = resolveLocale(language);
+  return toolGuideEntries.map((entry) => entry[locale]);
+}
+
+/**
+ * Resolve a single tool guide by canonical toolId or legacy alias (e.g. "prompt-skill").
+ */
+export function getToolGuideById(
+  toolId: string,
+  language?: string,
+): ToolGuide | undefined {
+  const resolved = getToolById(toolId)?.id ?? toolId;
+  const entry = guideEntryById.get(resolved);
+  if (!entry) return undefined;
+  return entry[resolveLocale(language)];
+}
+
+/**
+ * Check whether a tool has a structured usage guide.
+ */
+export function hasToolGuide(toolId: string): boolean {
+  const resolved = getToolById(toolId)?.id ?? toolId;
+  return guideEntryById.has(resolved);
+}

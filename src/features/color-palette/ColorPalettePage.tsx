@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
-import { PageHelpButton } from "../../components/PageHelpButton";
+import { ToolHelpButton } from "../../components/help";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
@@ -522,14 +522,7 @@ export default function ColorPalettePage() {
               </span>
             )}
             <span className="cp-local-notice">{label("localNotice")}</span>
-            <PageHelpButton
-              title={copy.tool("color-palette", "name")}
-              description={copy.tool("color-palette", "description")}
-            >
-              <p className="page-help-desc">
-                <kbd className="cp-kbd">Space</kbd> {label("spaceHint")}
-              </p>
-            </PageHelpButton>
+            <ToolHelpButton toolId="color-palette" />
           </div>
         </div>
 

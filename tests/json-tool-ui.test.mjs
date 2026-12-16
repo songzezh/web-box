@@ -583,12 +583,13 @@ test("supports download .json, output word-wrap toggle, keyboard shortcuts with 
     assert.equal(indent2.getAttribute("aria-checked"), "true");
     assert.equal(btnClear.disabled, true);
 
-    // 5. Help popover lists shortcuts
+    // 5. Unified "?" help modal lists shortcuts from ToolGuide data
     const helpTrigger = document.querySelector(".page-help-trigger");
     await act(async () => helpTrigger.click());
-    const helpPopover = document.querySelector(".page-help-popover");
-    assert.ok(helpPopover?.textContent.includes("Shift + Alt + F"));
-    assert.ok(helpPopover?.textContent.includes("Ctrl / Cmd + Enter"));
+    const helpModal = document.querySelector("dialog.tool-help-modal");
+    assert.ok(helpModal?.classList.contains("modal-window-fixed"));
+    assert.ok(helpModal?.textContent.includes("Shift + Alt + F"));
+    assert.ok(helpModal?.textContent.includes("Ctrl / Cmd + Enter"));
 
     assert.deepEqual(storageWrites, []);
   } finally {

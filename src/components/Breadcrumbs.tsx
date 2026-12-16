@@ -40,6 +40,11 @@ export default function Breadcrumbs() {
   )
     return null;
   if (pathname === "/") return null;
+  const helpMatch =
+    matchPath("/help", pathname) ?? matchPath("/help/:toolId", pathname);
+  const helpTool = helpMatch?.params.toolId
+    ? getToolById(helpMatch.params.toolId)
+    : undefined;
   const toolMatch = matchPath("/tools/:toolId", pathname);
   const tool =
     getRouteTool(pathname) ??
@@ -51,6 +56,11 @@ export default function Breadcrumbs() {
   const category = getRouteCategory(pathname);
   const resourceCategory = getRouteResourceCategory(pathname);
   const label =
+    (helpMatch
+      ? helpTool
+        ? copy.tool(helpTool.id, "name")
+        : t("navigation:help")
+      : undefined) ??
     (resourceCategory
       ? copy.resourceCategory(resourceCategory.id, "name")
       : undefined) ??
@@ -59,6 +69,7 @@ export default function Breadcrumbs() {
     {
       "/about": t("navigation:about"),
       "/privacy": t("navigation:privacy"),
+      "/help": t("navigation:help"),
       "/resources": t("navigation:resources"),
     }[pathname] ??
     t("navigation:notFound");
@@ -69,6 +80,12 @@ export default function Breadcrumbs() {
     >
       <Link to="/">{t("navigation:home")}</Link>
       <span aria-hidden="true">/</span>
+      {helpMatch && helpTool && (
+        <>
+          <Link to="/help">{t("navigation:help")}</Link>
+          <span aria-hidden="true">/</span>
+        </>
+      )}
       {resourceCategory && (
         <>
           <Link to="/resources">{t("navigation:resources")}</Link>

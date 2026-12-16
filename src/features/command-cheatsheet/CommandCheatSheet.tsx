@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Info, Star, X } from "lucide-react";
 import { ToolPageLayout } from "../../components/Tools";
-import { PageHelpButton } from "../../components/PageHelpButton";
+import { ToolHelpButton } from "../../components/help";
 import { useToolActivity } from "../../hooks/useToolActivity";
 import { commandCategories, commands } from "./data";
 import { filterCommands, shouldFocusSearch } from "./filter";
@@ -183,10 +183,7 @@ export default function CommandCheatSheet() {
                     aria-hidden="true"
                   />
                 </button>
-                <PageHelpButton
-                  title={t("command-cheatsheet.name")}
-                  description={t("command-cheatsheet.description")}
-                />
+                <ToolHelpButton toolId="command-cheatsheet" />
               </div>
             </div>
             <div className="command-mobile-categories">

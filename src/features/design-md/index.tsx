@@ -17,7 +17,7 @@ import {
   useState,
 } from "react";
 import { ArrowDownWideNarrow, Menu } from "lucide-react";
-import { PageHelpButton } from "../../components/PageHelpButton";
+import { ToolHelpButton } from "../../components/help";
 import {
   SidebarContainer,
   SidebarDrawer,
@@ -307,11 +307,6 @@ export default function DesignMdGenerator() {
     query.mode !== DEFAULT_DESIGN_MD_MODE,
   );
 
-  const activeModeDescription =
-    query.mode === "all"
-      ? label("subtitle")
-      : label(getDesignMdModeConfig(query.mode).descriptionKey);
-
   const navigation = (mobile = false) => (
     <DesignMdSidebar
       headingLevel={mobile ? "h2" : "h1"}
@@ -448,10 +443,7 @@ export default function DesignMdGenerator() {
             </div>
           </details>
 
-          <PageHelpButton
-            title={label("title")}
-            description={activeModeDescription}
-          />
+          <ToolHelpButton toolId="design-md" />
 
           <input
             ref={fileInput}

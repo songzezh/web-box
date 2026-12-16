@@ -1,0 +1,234 @@
+/*
+ * Shared styles for ToolGuideContent and ToolHelpModal.
+ * Consumes root semantic tokens for automatic light/dark theme parity.
+ */
+.tool-help-modal-body {
+  padding-right: 4px;
+}
+
+.tool-help-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.tool-help-center-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-accent-foreground);
+  min-height: 36px;
+}
+
+.tool-help-center-link:hover {
+  text-decoration: underline;
+}
+
+.tool-help-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tool-help-close-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Structured ToolGuideContent */
+.tg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tg-content--modal {
+  gap: 16px;
+}
+
+.tg-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.tg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tg-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.tg-section-title svg {
+  color: var(--color-accent-foreground);
+}
+
+.tg-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+}
+
+.tg-steps li::marker {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.tg-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tg-feature-card {
+  padding: 12px 14px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  min-width: 0;
+}
+
+.tg-feature-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 4px;
+}
+
+.tg-feature-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.tg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.tg-shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.tg-shortcuts-table th,
+.tg-shortcuts-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.tg-shortcuts-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.tg-shortcuts-table th {
+  background: var(--color-background-subtle);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tg-shortcuts-table td:first-child {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.tg-kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  background: var(--color-surface-chip);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+}
+
+.tg-tips-list {
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.tg-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.tg-faq-item {
+  padding: 12px 14px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.tg-faq-q {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.tg-faq-a {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 671px) {
+  .tg-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-help-modal-footer {
+    flex-wrap: wrap;
+  }
+}

@@ -41,7 +41,7 @@ import {
   WrapText,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
-import { PageHelpButton } from "../../components/PageHelpButton";
+import { ToolHelpButton } from "../../components/help";
 import { ToolPageLayout } from "../../components/Tools";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
@@ -569,22 +569,7 @@ export default function JsonFormatterPage() {
               <Eraser size={15} aria-hidden="true" />
               {t("actionClear")}
             </button>
-            <PageHelpButton title={t("helpTitle")} description={t("helpDesc")}>
-              <p className="page-help-desc">{t("helpFeature1")}</p>
-              <p className="page-help-desc">{t("helpFeature2")}</p>
-              <p className="page-help-desc">{t("helpFeature3")}</p>
-              <div className="jf-help-shortcuts">
-                <span className="jf-help-shortcuts-title">
-                  {t("helpShortcutsTitle")}
-                </span>
-                <span className="jf-help-shortcut-item">
-                  {t("helpShortcutFormat")}
-                </span>
-                <span className="jf-help-shortcut-item">
-                  {t("helpShortcutValidate")}
-                </span>
-              </div>
-            </PageHelpButton>
+            <ToolHelpButton toolId="json-formatter" />
           </div>
         </div>
 

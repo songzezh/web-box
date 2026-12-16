@@ -696,7 +696,24 @@ footer{
   .resource-nav { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .language-switcher { margin-left:auto; }
-.language-switcher + .theme-toggle { margin-left:0; }
+.header-help-link {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  color:var(--cds-header-text);
+  background:var(--cds-header);
+}
+.header-help-link:hover {
+  background:var(--cds-header-hover);
+  color:var(--cds-header-text);
+}
+.header-help-link:active {
+  background:var(--cds-header-active);
+}
+.language-switcher + .theme-toggle,
+.header-help-link + .theme-toggle { margin-left:0; }
 
 .desktop-nav { gap:4px; align-items:center; }
 .desktop-nav a { height:36px; min-height:36px; border-radius:var(--radius-control); }

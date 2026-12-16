@@ -445,6 +445,21 @@ All complex dialogs—especially those containing **multiple tabs, view switches
 4. **Exception Boundary**
    - Only lightweight confirmation dialogs (Alert / Confirm) or ultra-simple single-step input modals may use content-adaptive height. All other interactive or multi-view dialogs must obey this fixed-dimension standard.
 
+### Tool Usage Guides & Help System Standards (Mandatory System Constraint)
+
+Every implemented tool in Web Box must ship with a structured usage guide wired into the unified help architecture:
+
+1. **Definition of Done (Mandatory Delivery Gate)**
+   - **Every available tool** must include a structured usage guide entry and be wired into both the in-tool `?` quick-help trigger (`ToolHelpButton` / `ToolHelpModal`) and the global Help Center page (`/help` and `/help/:toolId`).
+   - Any **new tool** or **major feature, workflow, or keyboard-shortcut change** to an existing tool must add or update its corresponding guide data in the same change; otherwise development is incomplete.
+2. **Data-Driven Single Source of Truth**
+   - **Never** hardcode multi-paragraph help copy or ad-hoc shortcut lists inside individual tool page JSX.
+   - Maintain all tool guides centrally in the structured data module (`src/data/toolGuides/`), consumed jointly by the in-tool `?` help modal and the global Help Center page (supporting both `en` and `zh-CN` locales).
+3. **Layout, Interaction & Truthfulness Redlines**
+   - **Content-First (Zero Default Viewport Cost)**: Never keep multi-line usage instructions permanently stacked above a tool workspace. Tuck in-tool help behind the unified `?` icon button aligned to the right of the single-row compact toolbar.
+   - **Zero Layout Shift**: The in-tool `?` help modal must obey the Fixed Dimensions + Flex internal scroll + `scrollbar-gutter: stable` modal standard (`dialog.modal-window.modal-window-fixed`); switching tools in the global Help Center must never cause horizontal layout shift or break the global Sticky Footer.
+   - **Strict Truthfulness & Privacy Boundary**: Guide copy must match actual implemented code 100% (no fabricated features or shortcuts) and must explicitly document each tool's data storage and privacy boundaries (e.g., local-only execution, pure in-memory zero persistence vs. `localStorage` library storage, browser CORS limits).
+
 ### Whitespace Philosophy
 
 - **Functional density**: Favor productive density over expansive whitespace.
@@ -513,6 +528,9 @@ matters.
   shell, `flex-shrink: 0` header/tabs/footer, `flex: 1; min-height: 0;
   overflow-y: auto; scrollbar-gutter: stable` body) and reset `scrollTop = 0`
   on tab/view switch
+- Maintain a structured usage guide in `src/data/toolGuides/` for every
+  implemented tool and wire it into both the toolbar `?` `ToolHelpButton` modal
+  and the global `/help` Help Center (Definition of Done)
 
 ### Don't
 
@@ -523,6 +541,8 @@ matters.
 - Don't rely solely on `max-height` on multi-tab/multi-view modals, allow
   scrollbar appearance to shift content horizontally, or nest double scrollbars
   inside modals
+- Don't hardcode ad-hoc help JSX inside tool pages or ship a new tool / major
+  feature change without updating its structured guide in `src/data/toolGuides/`
 - Don't round button corners — 0px radius is the Carbon identity
 - Don't use shadows on cards or tiles — flatness is the point
 - Don't introduce additional accent colors — IBM's system is monochromatic +
@@ -628,4 +648,8 @@ matters.
    viewport width/height with a single internal Flex scroll body,
    `scrollbar-gutter: stable`, `min-width: 0`/`max-width: 100%` guards, and
    `scrollTop = 0` reset on view switch
+10. Every implemented tool must have a bilingual structured guide in
+    `src/data/toolGuides/` wired into both the toolbar `?` `ToolHelpButton`
+    modal and the global `/help` Help Center; update guides whenever adding a
+    tool or changing core features/shortcuts
 designkit·an open registry for DESIGN.md kits
