@@ -1579,16 +1579,61 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(host.querySelectorAll(".cp-swatch-card").length, 2);
     assert.equal(host.querySelector("#cp-base-color-text")?.value, firstTrayHex);
 
-    // Switch to Color Wheel tab -> verify 8 harmony rules, analogous spread, 9-mode modal, Pantone modal, CSS copy, tray save, and Apply to Editor
-    const wheelTabBtn = [...host.querySelectorAll(".cp-view-tab")].find((btn) =>
-      btn.textContent.includes("Color Wheel"),
+    // Verify top-level tabs are consolidated to 5 (no standalone Color Wheel top tab)
+    assert.equal(host.querySelectorAll(".cp-view-tab").length, 5);
+    assert.equal(
+      [...host.querySelectorAll(".cp-view-tab")].some((btn) =>
+        btn.textContent.includes("Color Wheel"),
+      ),
+      false,
     );
-    assert.ok(wheelTabBtn, "missing Color Wheel tab");
-    await act(async () => wheelTabBtn.click());
+
+    // Verify Vertical Color Bars default to uppercase HEX and switch live across RGB / HSL / HSV with matching copy
+    const firstBarValueBtn = host.querySelector('.cp-vbar[data-swatch-index="0"] .cp-vbar-value');
+    assert.ok(firstBarValueBtn);
+    assert.equal(firstBarValueBtn.textContent.trim(), firstTrayHex);
+
+    const rgbFmtBtn = host.querySelector('[data-display-format="rgb"]');
+    assert.ok(rgbFmtBtn);
+    await act(async () => rgbFmtBtn.click());
+    assert.match(firstBarValueBtn.textContent.trim(), /^rgb\(\d+, \d+, \d+\)$/);
+    await act(async () => firstBarValueBtn.click());
+    assert.equal(copied.at(-1), firstBarValueBtn.textContent.trim());
+
+    const hslFmtBtn = host.querySelector('[data-display-format="hsl"]');
+    await act(async () => hslFmtBtn.click());
+    assert.match(firstBarValueBtn.textContent.trim(), /^hsl\(\d+, \d+%, \d+%\)$/);
+
+    const hsvFmtBtn = host.querySelector('[data-display-format="hsv"]');
+    await act(async () => hsvFmtBtn.click());
+    assert.match(firstBarValueBtn.textContent.trim(), /^hsv\(\d+, \d+%, \d+%\)$/);
+
+    const hexFmtBtn = host.querySelector('[data-display-format="hex"]');
+    await act(async () => hexFmtBtn.click());
+    assert.equal(firstBarValueBtn.textContent.trim(), firstTrayHex);
+
+    // Anti-overwrite protection: after synthesizing 2 tray colors, switching to Color Wheel enters Free Pick (custom) and preserves those exact 2 colors!
+    const wheelModeSwitchBtn = host.querySelector('[data-gen-mode="wheel"]');
+    assert.ok(wheelModeSwitchBtn, "missing internal Color Wheel mode switcher");
+    await act(async () => wheelModeSwitchBtn.click());
     assert.ok(host.querySelector(".cp-wheel-panel"));
     assert.ok(host.querySelector(".cp-wheel-stage"));
+    assert.equal(host.querySelector(".cp-wheel-stage")?.getAttribute("data-wheel-mode"), "free");
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 2);
+    assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 2);
+    assert.equal(host.querySelector("#cp-wheel-base-input")?.value, firstTrayHex);
+
+    // No redundant "Apply to Editor" relay button exists in Color Wheel mode; downstream Preview & Export are live
+    assert.equal(host.querySelector(".cp-wheel-workflow-bar .cp-btn-primary"), null);
+    assert.ok(host.querySelector(".cp-preview-grid"));
+    assert.ok(host.querySelector(".cp-code-block, .cp-img-export"));
+
+    // Switch to Harmony mode -> 8 rules & 5 live vertical bars
+    const harmonyModeBtn = host.querySelector('[data-wheel-mode-btn="harmony"]');
+    assert.ok(harmonyModeBtn);
+    await act(async () => harmonyModeBtn.click());
     assert.equal(host.querySelectorAll(".cp-wheel-rule-btn").length, 8);
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 5);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 5);
 
     // Switch to Analogous -> spread slider appears
     const analogousRuleBtn = host.querySelector(
@@ -1598,7 +1643,7 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     await act(async () => analogousRuleBtn.click());
     assert.ok(host.querySelector("#cp-wheel-spread"));
 
-    // Open Color Harmony Modal -> verify 9 radio cards, roving tabIndex, arrow key nav, Cancel preserves rule, Apply updates rule to Compound
+    // Open Color Harmony Modal -> verify 9 radio cards, roving tabIndex, arrow key nav, Cancel preserves rule, Apply updates SSOT to Compound
     const exploreRulesBtn = host.querySelector(".cp-wheel-explore-btn");
     assert.ok(exploreRulesBtn);
     await act(async () => exploreRulesBtn.click());
@@ -1608,7 +1653,6 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(radioCards.length, 9);
     assert.equal(hmDialog.querySelectorAll(".cp-hm-footer-swatch").length, 5);
 
-    // ArrowRight navigates from analogous to complementary in modal without mutating main wheel on Cancel
     const analogousRadio = hmDialog.querySelector('[data-harmony-option="analogous"]');
     assert.equal(analogousRadio.getAttribute("aria-checked"), "true");
     assert.equal(analogousRadio.tabIndex, 0);
@@ -1621,7 +1665,6 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
       hmDialog.querySelector('[data-harmony-option="complementary"]')?.getAttribute("aria-checked"),
       "true",
     );
-    // Cancel closes modal and keeps main wheel on analogous
     await act(async () =>
       hmDialog.querySelector(".cp-hm-footer-actions .cp-btn-secondary").click(),
     );
@@ -1631,7 +1674,7 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
       "true",
     );
 
-    // Reopen modal, select Compound and click Apply Harmony -> main wheel switches to Compound
+    // Reopen modal, select Compound and click Apply Harmony -> main wheel & SSOT bars update to Compound
     await act(async () => host.querySelector(".cp-wheel-explore-btn").click());
     const hmDialog2 = host.querySelector("dialog.cp-hm-dialog");
     await act(async () =>
@@ -1645,15 +1688,15 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
       host.querySelector('.cp-wheel-rule-btn[data-wheel-rule="compound"]')?.getAttribute("aria-pressed"),
       "true",
     );
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 5);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 5);
 
-    // Switch to Tetradic -> 5 harmony swatches and 4 wheel handles
+    // Switch to Tetradic -> 5 shared vertical bars and 4 wheel handles
     const tetradicRuleBtn = host.querySelector(
       '.cp-wheel-rule-btn[data-wheel-rule="tetradic"]',
     );
     assert.ok(tetradicRuleBtn);
     await act(async () => tetradicRuleBtn.click());
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 5);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 5);
     assert.equal(host.querySelectorAll(".cp-wheel-handle").length, 4);
 
     // Copy CSS variables from workflow bar
@@ -1665,9 +1708,9 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(copied.at(-1).includes(":root {"));
     assert.ok(copied.at(-1).includes("--color-1:"));
 
-    // Open Pantone preview modal from first harmony swatch and close it
+    // Open Pantone preview modal from first vertical bar and close it
     const wheelPantoneBtn = host.querySelector(
-      '.cp-wheel-swatch-item .cp-wheel-swatch-actions button:last-child',
+      '.cp-vbar[data-swatch-index="0"] button[aria-label*="Pantone"]',
     );
     assert.ok(wheelPantoneBtn);
     await act(async () => wheelPantoneBtn.click());
@@ -1677,37 +1720,28 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     );
     assert.equal(host.querySelector("dialog.cp-pantone-dialog"), null);
 
-    // Apply generated tetradic palette (5 colors) to main Editor
-    const wheelApplyBtn = host.querySelector(
-      ".cp-wheel-workflow-bar .cp-btn-primary",
-    );
-    assert.ok(wheelApplyBtn);
-    await act(async () => wheelApplyBtn.click());
-    assert.equal(host.querySelectorAll(".cp-swatch-card").length, 5);
-
-    // Return to Color Wheel -> switch to Free Pick mode -> inherits 5 tetradic colors losslessly
-    await act(async () => wheelTabBtn.click());
+    // Switch to Free Pick mode -> inherits 5 tetradic colors directly in SSOT
     const freeModeBtn = host.querySelector('[data-wheel-mode-btn="free"]');
     assert.ok(freeModeBtn);
     await act(async () => freeModeBtn.click());
     assert.equal(host.querySelector(".cp-wheel-stage")?.getAttribute("data-wheel-mode"), "free");
     assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 5);
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 5);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 5);
 
-    // Add 2 random points -> total 7 colors (verifying >6 support into main Editor)
+    // Add 2 random points -> total 7 colors directly in SSOT
     const addRandomFreeBtn = host.querySelector(".cp-wheel-free-actions button:first-child");
     assert.ok(addRandomFreeBtn);
     for (let i = 0; i < 2; i++) {
       await act(async () => addRandomFreeBtn.click());
     }
     assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 7);
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 7);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 7);
 
-    // Delete 1 point via card remove button -> 6 colors remain with sequential numbering 1..6
-    const firstRemoveBtn = host.querySelector(".cp-wheel-remove-btn");
+    // Delete 1 point via bar remove button -> 6 colors remain with sequential numbering 1..6
+    const firstRemoveBtn = host.querySelector(".cp-vbar-remove");
     assert.ok(firstRemoveBtn);
     await act(async () => firstRemoveBtn.click());
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 6);
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 6);
     assert.deepEqual(
       [...host.querySelectorAll(".cp-wheel-handle.is-free")].map((el) =>
         el.getAttribute("data-wheel-index"),
@@ -1724,20 +1758,18 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     });
     assert.equal(host.querySelectorAll(".cp-wheel-handle.is-free").length, 5);
 
-    // Add 2 more -> 7 colors -> Apply to Editor -> Editor loads all 7 colors cleanly
+    // Add 2 more -> 7 colors -> switch directly to Palette Mode -> exact same 7 colors live without any relay button!
     await act(async () => addRandomFreeBtn.click());
     await act(async () => addRandomFreeBtn.click());
-    assert.equal(host.querySelectorAll(".cp-wheel-swatch-item").length, 7);
-    const expectedFreeHexes = [...host.querySelectorAll(".cp-wheel-swatch-item")].map(
-      (el) => el.getAttribute("data-wheel-card-hex"),
+    assert.equal(host.querySelectorAll(".cp-vbar").length, 7);
+    const expectedFreeHexes = [...host.querySelectorAll(".cp-vbar")].map((el) =>
+      el.getAttribute("data-swatch-hex"),
     );
-    await act(async () =>
-      host.querySelector(".cp-wheel-workflow-bar .cp-btn-primary").click(),
+    await act(async () => host.querySelector('[data-gen-mode="palette"]').click());
+    const paletteHexes = [...host.querySelectorAll(".cp-vbar")].map((el) =>
+      el.getAttribute("data-swatch-hex"),
     );
-    const editorHexes = [...host.querySelectorAll(".cp-swatch-hex-hero")].map(
-      (el) => el.textContent,
-    );
-    assert.deepEqual(editorHexes, expectedFreeHexes);
+    assert.deepEqual(paletteHexes, expectedFreeHexes);
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

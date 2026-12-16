@@ -40,6 +40,8 @@ export const MIN_ANALOGOUS_SPREAD = 15;
 export const MAX_ANALOGOUS_SPREAD = 45;
 export const MIN_FREE_PICK_COLORS = 1;
 export const MAX_FREE_PICK_COLORS = 8;
+export const MIN_PALETTE_BARS = 2;
+export const MAX_PALETTE_BARS = 8;
 
 export type WheelMode = "harmony" | "free";
 
@@ -69,6 +71,8 @@ export interface WheelHarmonySwatch {
   isBase: boolean;
   /** Whether this swatch is rendered as a geometric node on the color wheel. */
   showOnWheel: boolean;
+  /** Whether the corresponding palette swatch is locked. */
+  locked?: boolean;
 }
 
 export interface WheelPoint {

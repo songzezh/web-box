@@ -1,11 +1,14 @@
 /**
- * @file Full Color Palette generator, classic palettes gallery with detail modal, HSL
- * tuner, live UI & WCAG accessibility preview, and multi-format exporter under the
- * Design category. Stateless / memory-only (no localStorage persistence).
+ * @file Unified Color Palette workbench under the Design category:
+ * merges Palette Mode and Color Wheel Mode under a single "Palette Generator" top tab
+ * backed by a Single Source of Truth (`swatches`, `selectedIndex`, `wheelRule`,
+ * `displayFormat`), with unified vertical color bars, live UI & WCAG preview,
+ * multi-format code & PNG export, Color Converter, Classic Palettes, Single Colors,
+ * Data Builder, and global in-memory Color Tray. Strictly zero localStorage persistence.
  *
- * 配色工具主页面：提供「配色生成 / 经典色卡」双视图切换，支持色彩理论搭配生成、JSON 驱动的经典色卡浏览与详情弹窗、空格键随机刷新、色块锁定与 HSL 微调、实时 UI 预览、WCAG 对比度检查及多格式导出；纯内存运行，不写入 localStorage。
+ * 配色工具主页面：将「色板模式」与「色轮模式」合并至统一的「配色生成」首 Tab，共享顶层唯一色盘数据源（`swatches`）、竖向颜色条多格式展示（HEX/RGB/HSL/HSV）与下方实时 UI 预览、WCAG 对比度、多格式及 PNG 导出；纯内存运行，不写入 localStorage。
  */
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   ArrowLeftRight,
   Compass,
@@ -33,9 +36,19 @@ import {
   generateHarmonyColors,
   generateRandomHex,
   hexToHsl,
+  hslToHex,
   parseColorInput,
   resizeSwatches,
 } from "./colorMath.ts";
+import {
+  DEFAULT_ANALOGOUS_SPREAD,
+  MAX_FREE_PICK_COLORS,
+  MAX_PALETTE_BARS,
+  MIN_PALETTE_BARS,
+  generateWheelHarmonyPalette,
+  sanitizeHsl,
+  type WheelHarmonyModalRule,
+} from "./colorWheelHarmony.ts";
 import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.tsx";
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ColorConverterPanel from "./components/ColorConverterPanel.tsx";
@@ -46,14 +59,12 @@ import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
 import SingleColorPantoneModal from "./components/SingleColorPantoneModal.tsx";
 import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
-import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
-import { MAX_SYNTH_PALETTE_COLORS, MIN_SYNTH_PALETTE_COLORS } from "./colorTray.ts";
+import VerticalPaletteBars from "./components/VerticalPaletteBars.tsx";
 import {
-  createFreePickPoint,
-  type FreePickPoint,
-  type WheelMode,
-} from "./colorWheelHarmony.ts";
+  MAX_SYNTH_PALETTE_COLORS,
+  MIN_SYNTH_PALETTE_COLORS,
+} from "./colorTray.ts";
 import { useColorPaletteTranslation } from "./i18n.ts";
 import {
   loadClassicPaletteCatalog,
@@ -64,8 +75,10 @@ import { useColorTray } from "./useColorTray.ts";
 import type {
   ClassicPalette,
   ColorFormat,
+  GeneratorViewMode,
   HarmonyRule,
   HslColor,
+  PaletteDisplayFormat,
   PaletteSwatch,
   PaletteWorkspaceTab,
   SavedColorSource,
@@ -120,12 +133,40 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
+function mergeWheelHarmonyWithLocks(
+  nextBaseHsl: HslColor,
+  rule: HarmonyRule,
+  spread: number,
+  current: readonly PaletteSwatch[],
+): PaletteSwatch[] {
+  const generated = generateWheelHarmonyPalette(nextBaseHsl, rule, {
+    analogousSpread: spread,
+  });
+  return generated.map((slot, idx) => {
+    const existing = current[idx];
+    if (existing?.locked) {
+      return existing;
+    }
+    return {
+      id: existing?.id ?? createSwatchId(idx),
+      hex: slot.hex,
+      hsl: slot.hsl,
+      locked: false,
+    };
+  });
+}
+
 export default function ColorPalettePage() {
   const copy = useCatalogTranslation();
   const { isZh, label } = useColorPaletteTranslation();
   const { resolvedTheme } = useTheme();
 
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
+  const [generatorMode, setGeneratorMode] =
+    useState<GeneratorViewMode>("palette");
+  const [displayFormat, setDisplayFormat] =
+    useState<PaletteDisplayFormat>("hex");
+
   const [activePaletteName, setActivePaletteName] = useState<string>("");
   const [activePaletteMeta, setActivePaletteMeta] = useState<{
     id: string;
@@ -138,20 +179,38 @@ export default function ColorPalettePage() {
   } | null>(null);
   const [trayPantoneTarget, setTrayPantoneTarget] =
     useState<SavedSingleColor | null>(null);
+  const [barPantoneTarget, setBarPantoneTarget] = useState<{
+    swatch: PaletteSwatch;
+    index: number;
+  } | null>(null);
   const colorTray = useColorTray();
 
+  // Single Source of Truth for the active palette across Palette Mode, Color Wheel Mode,
+  // Live UI Preview, WCAG Contrast, Export Panel, and Data Builder.
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
-  const [wheelMode, setWheelMode] = useState<WheelMode>("harmony");
-  const [wheelBaseHsl, setWheelBaseHsl] = useState<HslColor>(() =>
+  const [baseHsl, setBaseHsl] = useState<HslColor>(() =>
     hexToHsl(DEFAULT_BASE_COLOR),
   );
-  const [wheelHarmony, setWheelHarmony] =
-    useState<HarmonyRule>("complementary");
-  const [wheelFreePoints, setWheelFreePoints] = useState<FreePickPoint[]>(() => [
-    createFreePickPoint(hexToHsl(DEFAULT_BASE_COLOR), "free-seed-1"),
-  ]);
-  const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
-  const [converterAlpha, setConverterAlpha] = useState<number>(1);
+  const [wheelRule, setWheelRule] =
+    useState<WheelHarmonyModalRule>("analogous");
+  const [lastHarmonyRule, setLastHarmonyRule] =
+    useState<HarmonyRule>("analogous");
+  const [analogousSpread, setAnalogousSpread] = useState<number>(
+    DEFAULT_ANALOGOUS_SPREAD,
+  );
+  const [swatches, setSwatches] = useState<PaletteSwatch[]>(() =>
+    generateHarmonyColors(
+      DEFAULT_BASE_COLOR,
+      "analogous",
+      DEFAULT_SWATCH_COUNT,
+    ).map((hex, idx) => ({
+      id: createSwatchId(idx),
+      hex,
+      hsl: hexToHsl(hex),
+      locked: false,
+    })),
+  );
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [baseInput, setBaseInput] = useState<{
     sourceHex: string;
     value: string;
@@ -161,19 +220,9 @@ export default function ColorPalettePage() {
     value: DEFAULT_BASE_COLOR,
     invalid: false,
   });
-  const [harmony, setHarmony] = useState<HarmonyRule>("analogous");
-  const [swatches, setSwatches] = useState<PaletteSwatch[]>(() =>
-    generateHarmonyColors(
-      DEFAULT_BASE_COLOR,
-      "analogous",
-      DEFAULT_SWATCH_COUNT,
-    ).map((hex, idx) => ({
-      id: createSwatchId(idx),
-      hex,
-      locked: false,
-    })),
-  );
-  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+
+  const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
+  const [converterAlpha, setConverterAlpha] = useState<number>(1);
 
   // Prewarm in-memory JSON catalogs on mount so switching to Classics, Singles, or Data
   // Builder renders synchronously from cache without loading-skeleton layout collapse.
@@ -198,66 +247,190 @@ export default function ColorPalettePage() {
   const isBaseInvalid =
     baseInput.sourceHex === baseColor ? baseInput.invalid : false;
 
-  const safeSelectedIndex = Math.min(selectedIndex, swatches.length - 1);
+  const safeSelectedIndex = Math.min(
+    Math.max(0, selectedIndex),
+    Math.max(0, swatches.length - 1),
+  );
   const selectedSwatch = swatches[safeSelectedIndex];
+  const activeHarmonyForPalette: HarmonyRule =
+    wheelRule === "custom" ? lastHarmonyRule : wheelRule;
 
   const applyBaseColor = useCallback(
-    (nextHex: string, rule: HarmonyRule = harmony) => {
+    (nextHex: string, rule: HarmonyRule = activeHarmonyForPalette) => {
+      const nextHsl = hexToHsl(nextHex);
+      setBaseColor(nextHex);
+      setBaseHsl(nextHsl);
+      setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) =>
+        applyHarmonyWithLocks(nextHex, rule, prev, prev.length).map((sw) => ({
+          ...sw,
+          hsl: sw.hsl ?? hexToHsl(sw.hex),
+        })),
+      );
+    },
+    [activeHarmonyForPalette],
+  );
+
+  const handlePaletteHarmonyChange = (nextRule: HarmonyRule) => {
+    setWheelRule(nextRule);
+    setLastHarmonyRule(nextRule);
+    setActivePaletteName("");
+    setActivePaletteMeta(null);
+    setSwatches((prev) =>
+      applyHarmonyWithLocks(baseColor, nextRule, prev, prev.length).map(
+        (sw) => ({
+          ...sw,
+          hsl: sw.hsl ?? hexToHsl(sw.hex),
+        }),
+      ),
+    );
+  };
+
+  // Wheel mode SSOT handlers
+  const handleWheelRuleChange = useCallback(
+    (nextRule: WheelHarmonyModalRule) => {
+      if (nextRule === "custom") {
+        setWheelRule("custom");
+        return;
+      }
+      const seedHsl =
+        wheelRule === "custom" && selectedSwatch
+          ? sanitizeHsl(selectedSwatch.hsl ?? hexToHsl(selectedSwatch.hex))
+          : sanitizeHsl(baseHsl);
+      const seedHex = hslToHex(seedHsl);
+      setWheelRule(nextRule);
+      setLastHarmonyRule(nextRule);
+      setBaseHsl(seedHsl);
+      setBaseColor(seedHex);
+      setBaseInput({ sourceHex: seedHex, value: seedHex, invalid: false });
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) =>
+        mergeWheelHarmonyWithLocks(seedHsl, nextRule, analogousSpread, prev),
+      );
+      setSelectedIndex(0);
+    },
+    [wheelRule, selectedSwatch, baseHsl, analogousSpread],
+  );
+
+  const handleWheelBaseHslChange = useCallback(
+    (nextHsl: HslColor) => {
+      const clean = sanitizeHsl(nextHsl);
+      const nextHex = hslToHex(clean);
+      const rule = wheelRule === "custom" ? lastHarmonyRule : wheelRule;
+      setBaseHsl(clean);
       setBaseColor(nextHex);
       setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
       setActivePaletteName("");
       setActivePaletteMeta(null);
       setSwatches((prev) =>
-        applyHarmonyWithLocks(nextHex, rule, prev, prev.length),
+        mergeWheelHarmonyWithLocks(clean, rule, analogousSpread, prev),
       );
     },
-    [harmony],
+    [wheelRule, lastHarmonyRule, analogousSpread],
   );
 
-  const handleHarmonyChange = (nextRule: HarmonyRule) => {
-    setHarmony(nextRule);
-    setActivePaletteName("");
-    setActivePaletteMeta(null);
-    setSwatches((prev) =>
-      applyHarmonyWithLocks(baseColor, nextRule, prev, prev.length),
-    );
-  };
+  const handleWheelSpreadChange = useCallback(
+    (nextSpread: number) => {
+      setAnalogousSpread(nextSpread);
+      if (wheelRule === "analogous") {
+        setSwatches((prev) =>
+          mergeWheelHarmonyWithLocks(baseHsl, "analogous", nextSpread, prev),
+        );
+      }
+    },
+    [wheelRule, baseHsl],
+  );
 
   const handleRandomize = useCallback(() => {
     const nextHex = generateRandomHex();
+    const nextHsl = hexToHsl(nextHex);
     setBaseColor(nextHex);
+    setBaseHsl(nextHsl);
     setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
     setActivePaletteName("");
     setActivePaletteMeta(null);
-    setSwatches((prev) =>
-      applyHarmonyWithLocks(nextHex, harmony, prev, prev.length),
-    );
-  }, [harmony]);
 
-  // Global Space shortcut only runs in Generator view when no modal or interactive control has focus.
+    if (wheelRule === "custom") {
+      // Randomize unlocked custom swatches independently while keeping locked ones intact
+      setSwatches((prev) =>
+        prev.map((sw) => {
+          if (sw.locked) return sw;
+          const rHex = generateRandomHex();
+          return { ...sw, hex: rHex, hsl: hexToHsl(rHex) };
+        }),
+      );
+      return;
+    }
+
+    if (generatorMode === "wheel") {
+      setSwatches((prev) =>
+        mergeWheelHarmonyWithLocks(nextHsl, wheelRule, analogousSpread, prev),
+      );
+    } else {
+      setSwatches((prev) =>
+        applyHarmonyWithLocks(nextHex, wheelRule, prev, prev.length).map(
+          (sw) => ({
+            ...sw,
+            hsl: sw.hsl ?? hexToHsl(sw.hex),
+          }),
+        ),
+      );
+    }
+  }, [wheelRule, generatorMode, analogousSpread]);
+
+  // Global Space shortcut runs in Generator tab (both Palette & Wheel modes) when no modal/dialog or input has focus.
   useEffect(() => {
-    if (activeTab !== "generator" || detailTarget || trayPantoneTarget) return;
+    if (
+      activeTab !== "generator" ||
+      detailTarget ||
+      trayPantoneTarget ||
+      barPantoneTarget
+    ) {
+      return;
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code !== "Space" && event.key !== " ") return;
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
         return;
+      if (
+        typeof document !== "undefined" &&
+        document.querySelector("dialog[open]")
+      ) {
+        return;
+      }
       if (isInteractiveShortcutTarget(event.target)) return;
       event.preventDefault();
       handleRandomize();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, detailTarget, trayPantoneTarget, handleRandomize]);
+  }, [
+    activeTab,
+    detailTarget,
+    trayPantoneTarget,
+    barPantoneTarget,
+    handleRandomize,
+  ]);
 
   const handleBaseInputChange = (raw: string) => {
     const parsed = parseColorInput(raw);
     if (parsed) {
+      const nextHsl = hexToHsl(parsed);
       setBaseColor(parsed);
+      setBaseHsl(nextHsl);
       setBaseInput({ sourceHex: parsed, value: raw, invalid: false });
       setActivePaletteName("");
       setActivePaletteMeta(null);
       setSwatches((prev) =>
-        applyHarmonyWithLocks(parsed, harmony, prev, prev.length),
+        applyHarmonyWithLocks(
+          parsed,
+          activeHarmonyForPalette,
+          prev,
+          prev.length,
+        ).map((sw) => ({ ...sw, hsl: sw.hsl ?? hexToHsl(sw.hex) })),
       );
     } else {
       setBaseInput({ sourceHex: baseColor, value: raw, invalid: false });
@@ -280,26 +453,133 @@ export default function ColorPalettePage() {
     );
     if (targetCount === swatches.length) return;
     setSwatches((prev) =>
-      resizeSwatches(prev, targetCount, baseColor, harmony),
+      resizeSwatches(prev, targetCount, baseColor, activeHarmonyForPalette).map(
+        (sw) => ({ ...sw, hsl: sw.hsl ?? hexToHsl(sw.hex) }),
+      ),
     );
     setSelectedIndex((prev) => Math.min(prev, targetCount - 1));
   };
 
-  const handleToggleLock = (index: number) => {
+  const handleToggleLock = useCallback((index: number) => {
     setSwatches((prev) =>
       prev.map((item, idx) =>
         idx === index ? { ...item, locked: !item.locked } : item,
       ),
     );
-  };
+  }, []);
 
-  const handleSwatchHexChange = (index: number, nextHex: string) => {
-    setSwatches((prev) =>
-      prev.map((item, idx) =>
-        idx === index ? { ...item, hex: nextHex } : item,
-      ),
-    );
-  };
+  // Anti-overwrite guard: manually editing any swatch switches `wheelRule` to `"custom"`
+  // so entering Wheel Mode never discards the user's hand-tuned palette.
+  const handleSwatchHexChange = useCallback(
+    (index: number, nextHex: string) => {
+      const nextHsl = hexToHsl(nextHex);
+      setWheelRule("custom");
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) =>
+        prev.map((item, idx) =>
+          idx === index ? { ...item, hex: nextHex, hsl: nextHsl } : item,
+        ),
+      );
+      if (index === 0) {
+        setBaseColor(nextHex);
+        setBaseHsl(nextHsl);
+        setBaseInput({ sourceHex: nextHex, value: nextHex, invalid: false });
+      }
+    },
+    [],
+  );
+
+  const handleUpdateSwatchHsl = useCallback(
+    (index: number, patch: Partial<HslColor>) => {
+      setWheelRule("custom");
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) =>
+        prev.map((item, idx) => {
+          if (idx !== index || item.locked) return item;
+          const currentHsl = sanitizeHsl(item.hsl ?? hexToHsl(item.hex));
+          const merged = sanitizeHsl({
+            h: patch.h ?? currentHsl.h,
+            s: patch.s ?? currentHsl.s,
+            l: patch.l ?? currentHsl.l,
+          });
+          return { ...item, hsl: merged, hex: hslToHex(merged) };
+        }),
+      );
+    },
+    [],
+  );
+
+  const handleAddColor = useCallback(
+    (hsl?: HslColor): string | null => {
+      if (swatches.length >= MAX_PALETTE_BARS) {
+        toast.info(label("wheelFreeMaxToast", { max: MAX_FREE_PICK_COLORS }));
+        return null;
+      }
+      const nextHsl = hsl ? sanitizeHsl(hsl) : hexToHsl(generateRandomHex());
+      const nextHex = hslToHex(nextHsl);
+      const id = createSwatchId(swatches.length);
+      setWheelRule("custom");
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) => [
+        ...prev,
+        { id, hex: nextHex, hsl: nextHsl, locked: false },
+      ]);
+      setSelectedIndex(swatches.length);
+      return id;
+    },
+    [swatches.length, label],
+  );
+
+  const handleRemoveSwatch = useCallback(
+    (index: number) => {
+      const target = swatches[index];
+      if (!target) return;
+      if (target.locked) {
+        toast.info(label("vbarsLockedNoRemove"));
+        return;
+      }
+      if (swatches.length <= MIN_PALETTE_BARS) {
+        toast.info(label("vbarsMinToast", { min: MIN_PALETTE_BARS }));
+        return;
+      }
+      setWheelRule("custom");
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) => prev.filter((_, idx) => idx !== index));
+      setSelectedIndex((prev) =>
+        Math.min(prev, Math.max(0, swatches.length - 2)),
+      );
+    },
+    [swatches, label],
+  );
+
+  const handleResetCustomPalette = useCallback(() => {
+    const first = swatches[safeSelectedIndex] ?? swatches[0];
+    const firstHsl = sanitizeHsl(first?.hsl ?? hexToHsl(baseColor));
+    const secondHex = generateRandomHex();
+    const secondHsl = hexToHsl(secondHex);
+    setWheelRule("custom");
+    setActivePaletteName("");
+    setActivePaletteMeta(null);
+    setSwatches([
+      {
+        id: createSwatchId(0),
+        hex: hslToHex(firstHsl),
+        hsl: firstHsl,
+        locked: false,
+      },
+      {
+        id: createSwatchId(1),
+        hex: secondHex,
+        hsl: secondHsl,
+        locked: false,
+      },
+    ]);
+    setSelectedIndex(0);
+  }, [swatches, safeSelectedIndex, baseColor]);
 
   const handleCopyColor = async (value: string, _format?: ColorFormat) => {
     void _format;
@@ -350,27 +630,33 @@ export default function ColorPalettePage() {
     }
   };
 
+  // External multi-color load: updates SSOT `swatches`, sets `wheelRule = "custom"` to prevent overwrite
   const handleApplyClassicPalette = (palette: ClassicPalette) => {
     const displayName = resolveLocalizedText(palette.name, isZh);
     const nextColors = palette.colors
-      .slice(0, MAX_SWATCH_COUNT)
-      .map((item) => item.hex.toUpperCase());
-    const primary = nextColors[0] ?? DEFAULT_BASE_COLOR;
+      .slice(0, MAX_PALETTE_BARS)
+      .map((item) => ({
+        hex: item.hex.toUpperCase(),
+        name: resolveLocalizedText(item.name, isZh) || undefined,
+      }));
+    const primary = nextColors[0]?.hex ?? DEFAULT_BASE_COLOR;
 
     setBaseColor(primary);
+    setBaseHsl(hexToHsl(primary));
     setBaseInput({ sourceHex: primary, value: primary, invalid: false });
+    setWheelRule("custom");
     setActivePaletteName(displayName);
     setActivePaletteMeta({
       id: palette.id,
       description: resolveLocalizedText(palette.description, isZh),
-      swatchNames: palette.colors
-        .slice(0, MAX_SWATCH_COUNT)
-        .map((item) => resolveLocalizedText(item.name, isZh) || undefined),
+      swatchNames: nextColors.map((item) => item.name),
     });
     setSwatches(
-      nextColors.map((hex, idx) => ({
+      nextColors.map((item, idx) => ({
         id: createSwatchId(idx),
-        hex,
+        hex: item.hex,
+        hsl: hexToHsl(item.hex),
+        name: item.name,
         locked: false,
       })),
     );
@@ -402,40 +688,6 @@ export default function ColorPalettePage() {
       toast.success(label("converterAppliedBase", { hex }));
     },
     [applyBaseColor, label],
-  );
-
-  const handleApplyWheelPaletteToEditor = useCallback(
-    (colors: string[], rule: HarmonyRule | "custom", nextBaseHex: string) => {
-      const sliced = colors.slice(0, MAX_SYNTH_PALETTE_COLORS);
-      const primary = sliced[0] || nextBaseHex || DEFAULT_BASE_COLOR;
-      setBaseColor(primary);
-      setBaseInput({ sourceHex: primary, value: primary, invalid: false });
-      if (rule !== "custom") {
-        setHarmony(rule);
-        setActivePaletteName("");
-      } else {
-        setActivePaletteName(label("wheelModeFree"));
-      }
-      setActivePaletteMeta(null);
-      setSwatches(
-        sliced.map((hex, idx) => ({
-          id: createSwatchId(idx),
-          hex,
-          locked: false,
-        })),
-      );
-      setSelectedIndex(0);
-      setActiveTab("generator");
-      toast.success(
-        rule === "custom"
-          ? label("wheelAppliedCustomToEditor", { count: sliced.length })
-          : label("wheelAppliedToEditor", {
-              harmony: label(`harmony.${rule}`),
-              count: sliced.length,
-            }),
-      );
-    },
-    [label],
   );
 
   const handleSaveAllWheelToTray = useCallback(
@@ -517,7 +769,9 @@ export default function ColorPalettePage() {
     const selected = colorTray.colors.slice(0, MAX_SYNTH_PALETTE_COLORS);
     const primary = selected[0].hex;
     setBaseColor(primary);
+    setBaseHsl(hexToHsl(primary));
     setBaseInput({ sourceHex: primary, value: primary, invalid: false });
+    setWheelRule("custom");
     setActivePaletteName(label("trayLabel"));
     setActivePaletteMeta({
       id: "color-tray-palette",
@@ -528,6 +782,8 @@ export default function ColorPalettePage() {
       selected.map((item, idx) => ({
         id: createSwatchId(idx),
         hex: item.hex,
+        hsl: hexToHsl(item.hex),
+        name: item.name,
         locked: false,
       })),
     );
@@ -559,16 +815,6 @@ export default function ColorPalettePage() {
             >
               <Palette size={15} aria-hidden="true" />
               <span>{label("tabGenerator")}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "wheel"}
-              className={`cp-view-tab${activeTab === "wheel" ? " is-active" : ""}`}
-              onClick={() => handleSelectTab("wheel")}
-            >
-              <Compass size={15} aria-hidden="true" />
-              <span>{label("tabWheel")}</span>
             </button>
             <button
               type="button"
@@ -647,220 +893,284 @@ export default function ColorPalettePage() {
 
         <div className="cp-tab-panel" role="tabpanel">
           {activeTab === "generator" ? (
-          <>
-            <section className="cp-toolbar" aria-label={label("swatchSection")}>
-              <form
-                className="cp-control-group"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleBaseInputCommit(displayedBaseInput);
-                }}
-              >
-                <label className="cp-field-label" htmlFor="cp-base-color-text">
-                  {label("baseColor")}
-                </label>
-                <div className="cp-base-input-row">
-                  <input
-                    type="color"
-                    className="cp-color-input"
-                    aria-label={label("baseColor")}
-                    value={baseColor}
-                    onChange={(e) =>
-                      applyBaseColor(e.target.value.toUpperCase())
-                    }
-                  />
-                  <input
-                    id="cp-base-color-text"
-                    type="text"
-                    className={`cp-text-input cp-mono${isBaseInvalid ? " is-invalid" : ""}`}
-                    value={displayedBaseInput}
-                    placeholder={label("baseColorPlaceholder")}
-                    onChange={(e) => handleBaseInputChange(e.target.value)}
-                    onBlur={(e) => handleBaseInputCommit(e.target.value)}
-                    spellCheck={false}
-                  />
-                </div>
-                {isBaseInvalid && (
-                  <span className="cp-error-text" role="alert">
-                    {label("invalidColor")}
-                  </span>
-                )}
-              </form>
-
-              <div className="cp-control-group">
-                <span className="cp-field-label">{label("harmonyLabel")}</span>
+            <>
+              <div className="cp-gen-mode-bar">
                 <div
-                  className="cp-harmony-pills"
-                  role="group"
-                  aria-label={label("harmonyLabel")}
+                  className="cp-gen-mode-switch"
+                  role="tablist"
+                  aria-label={label("genModeLabel")}
                 >
-                  {HARMONY_RULES.map((rule) => (
-                    <button
-                      key={rule}
-                      type="button"
-                      className={`cp-pill-btn${harmony === rule ? " is-active" : ""}`}
-                      aria-pressed={harmony === rule}
-                      onClick={() => handleHarmonyChange(rule)}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={generatorMode === "palette"}
+                    className={`cp-gen-mode-btn${generatorMode === "palette" ? " is-active" : ""}`}
+                    data-gen-mode="palette"
+                    onClick={() => setGeneratorMode("palette")}
+                  >
+                    <Palette size={14} aria-hidden="true" />
+                    <span>{label("genModePalette")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={generatorMode === "wheel"}
+                    className={`cp-gen-mode-btn${generatorMode === "wheel" ? " is-active" : ""}`}
+                    data-gen-mode="wheel"
+                    onClick={() => setGeneratorMode("wheel")}
+                  >
+                    <Compass size={14} aria-hidden="true" />
+                    <span>{label("genModeWheel")}</span>
+                  </button>
+                </div>
+                <span className="cp-gen-mode-hint">
+                  {generatorMode === "palette"
+                    ? label("spaceHint")
+                    : label("genModeWheelHint")}
+                </span>
+              </div>
+
+              {generatorMode === "palette" ? (
+                <>
+                  <section
+                    className="cp-toolbar"
+                    aria-label={label("swatchSection")}
+                  >
+                    <form
+                      className="cp-control-group"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        handleBaseInputCommit(displayedBaseInput);
+                      }}
                     >
-                      {label(`harmony.${rule}`)}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      <label
+                        className="cp-field-label"
+                        htmlFor="cp-base-color-text"
+                      >
+                        {label("baseColor")}
+                      </label>
+                      <div className="cp-base-input-row">
+                        <input
+                          type="color"
+                          className="cp-color-input"
+                          aria-label={label("baseColor")}
+                          value={baseColor}
+                          onChange={(e) =>
+                            applyBaseColor(e.target.value.toUpperCase())
+                          }
+                        />
+                        <input
+                          id="cp-base-color-text"
+                          type="text"
+                          className={`cp-text-input cp-mono${isBaseInvalid ? " is-invalid" : ""}`}
+                          value={displayedBaseInput}
+                          placeholder={label("baseColorPlaceholder")}
+                          onChange={(e) =>
+                            handleBaseInputChange(e.target.value)
+                          }
+                          onBlur={(e) => handleBaseInputCommit(e.target.value)}
+                          spellCheck={false}
+                        />
+                      </div>
+                      {isBaseInvalid && (
+                        <span className="cp-error-text" role="alert">
+                          {label("invalidColor")}
+                        </span>
+                      )}
+                    </form>
 
-              <div className="cp-control-group">
-                <span className="cp-field-label">{label("swatchCount")}</span>
-                <div
-                  className="cp-stepper"
-                  role="group"
-                  aria-label={label("swatchCount")}
-                >
-                  <button
-                    type="button"
-                    className="cp-stepper-btn"
-                    onClick={() => handleCountDelta(-1)}
-                    disabled={swatches.length <= MIN_SWATCH_COUNT}
-                    aria-label={label("decreaseCount")}
-                  >
-                    <Minus size={14} aria-hidden="true" />
-                  </button>
-                  <span className="cp-stepper-value cp-mono">
-                    {swatches.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="cp-stepper-btn"
-                    onClick={() => handleCountDelta(1)}
-                    disabled={swatches.length >= MAX_SWATCH_COUNT}
-                    aria-label={label("increaseCount")}
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+                    <div className="cp-control-group">
+                      <span className="cp-field-label">
+                        {label("harmonyLabel")}
+                      </span>
+                      <div
+                        className="cp-harmony-pills"
+                        role="group"
+                        aria-label={label("harmonyLabel")}
+                      >
+                        {HARMONY_RULES.map((rule) => (
+                          <button
+                            key={rule}
+                            type="button"
+                            className={`cp-pill-btn${wheelRule === rule ? " is-active" : ""}`}
+                            aria-pressed={wheelRule === rule}
+                            onClick={() => handlePaletteHarmonyChange(rule)}
+                          >
+                            {label(`harmony.${rule}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-              <div className="cp-control-group">
-                <button
-                  type="button"
-                  className="cp-btn cp-btn-primary"
-                  onClick={handleRandomize}
-                >
-                  <Shuffle size={15} aria-hidden="true" />
-                  <span>{label("randomize")}</span>
-                </button>
-              </div>
-            </section>
+                    <div className="cp-control-group">
+                      <span className="cp-field-label">
+                        {label("swatchCount")}
+                      </span>
+                      <div
+                        className="cp-stepper"
+                        role="group"
+                        aria-label={label("swatchCount")}
+                      >
+                        <button
+                          type="button"
+                          className="cp-stepper-btn"
+                          onClick={() => handleCountDelta(-1)}
+                          disabled={swatches.length <= MIN_SWATCH_COUNT}
+                          aria-label={label("decreaseCount")}
+                        >
+                          <Minus size={14} aria-hidden="true" />
+                        </button>
+                        <span className="cp-stepper-value cp-mono">
+                          {swatches.length}
+                        </span>
+                        <button
+                          type="button"
+                          className="cp-stepper-btn"
+                          onClick={() => handleCountDelta(1)}
+                          disabled={swatches.length >= MAX_SWATCH_COUNT}
+                          aria-label={label("increaseCount")}
+                        >
+                          <Plus size={14} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
 
-            <section
-              className="cp-swatch-grid"
-              style={{ "--swatch-count": swatches.length } as CSSProperties}
-              aria-label={label("swatchSection")}
-            >
-              {swatches.map((swatch, index) => (
-                <SwatchCard
-                  key={swatch.id}
-                  swatch={swatch}
-                  index={index}
-                  selected={index === safeSelectedIndex}
-                  savedInTray={colorTray.hasHex(swatch.hex)}
-                  onSelect={() => setSelectedIndex(index)}
-                  onToggleLock={() => handleToggleLock(index)}
-                  onCopy={handleCopyColor}
-                  onSaveToTray={(hex) =>
-                    handleSaveToTray(hex, undefined, "editor")
+                    <div className="cp-control-group">
+                      <button
+                        type="button"
+                        className="cp-btn cp-btn-primary"
+                        onClick={handleRandomize}
+                      >
+                        <Shuffle size={15} aria-hidden="true" />
+                        <span>{label("randomize")}</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  <VerticalPaletteBars
+                    swatches={swatches}
+                    activeIndex={safeSelectedIndex}
+                    displayFormat={displayFormat}
+                    isSavedInTray={colorTray.hasHex}
+                    showTuneButton
+                    onChangeDisplayFormat={setDisplayFormat}
+                    onSelectIndex={setSelectedIndex}
+                    onCopyValue={handleCopyColor}
+                    onToggleLock={handleToggleLock}
+                    onTuneIndex={setSelectedIndex}
+                    onSaveToTray={(hex, name) =>
+                      handleSaveToTray(hex, name, "editor")
+                    }
+                    onOpenPantone={(swatch, index) =>
+                      setBarPantoneTarget({ swatch, index })
+                    }
+                    onRemoveIndex={handleRemoveSwatch}
+                    onAddColor={() => handleAddColor()}
+                  />
+
+                  {selectedSwatch && (
+                    <SwatchEditor
+                      swatch={selectedSwatch}
+                      index={safeSelectedIndex}
+                      onChangeHex={(hex) =>
+                        handleSwatchHexChange(safeSelectedIndex, hex)
+                      }
+                      onPromoteToBase={(hex) => applyBaseColor(hex)}
+                    />
+                  )}
+                </>
+              ) : (
+                <ColorWheelPanel
+                  swatches={swatches}
+                  activeIndex={safeSelectedIndex}
+                  wheelRule={wheelRule}
+                  lastHarmonyRule={lastHarmonyRule}
+                  baseHsl={baseHsl}
+                  analogousSpread={analogousSpread}
+                  displayFormat={displayFormat}
+                  isSavedInTray={colorTray.hasHex}
+                  onChangeWheelRule={handleWheelRuleChange}
+                  onChangeBaseHsl={handleWheelBaseHslChange}
+                  onChangeAnalogousSpread={handleWheelSpreadChange}
+                  onChangeDisplayFormat={setDisplayFormat}
+                  onSelectIndex={setSelectedIndex}
+                  onToggleLock={handleToggleLock}
+                  onAddColor={handleAddColor}
+                  onUpdateSwatchHsl={handleUpdateSwatchHsl}
+                  onRemoveSwatch={handleRemoveSwatch}
+                  onResetCustomPalette={handleResetCustomPalette}
+                  onCopyColor={handleCopyColor}
+                  onCopyCss={handleCopyCssSnippet}
+                  onSaveToTray={(hex, name) =>
+                    handleSaveToTray(hex, name, "wheel")
+                  }
+                  onSaveAllToTray={handleSaveAllWheelToTray}
+                  onOpenPantone={(swatch, index) =>
+                    setBarPantoneTarget({ swatch, index })
                   }
                 />
-              ))}
-            </section>
+              )}
 
-            {selectedSwatch && (
-              <SwatchEditor
-                swatch={selectedSwatch}
-                index={safeSelectedIndex}
-                onChangeHex={(hex) =>
-                  handleSwatchHexChange(safeSelectedIndex, hex)
+              {/* Shared live downstream workspace: updates immediately in both Palette & Color Wheel modes */}
+              <PreviewAndContrast swatches={swatches} />
+
+              <ExportPanel
+                colors={swatches.map((s) => s.hex)}
+                harmony={lastHarmonyRule}
+                baseColor={baseColor}
+                paletteId={activePaletteMeta?.id}
+                paletteName={activePaletteName || undefined}
+                swatchDetails={
+                  activePaletteMeta &&
+                  activePaletteMeta.swatchNames.length === swatches.length
+                    ? swatches.map((s, idx) => ({
+                        hex: s.hex,
+                        name: activePaletteMeta.swatchNames[idx],
+                      }))
+                    : undefined
                 }
-                onPromoteToBase={(hex) => applyBaseColor(hex)}
+                onCopyCode={handleCopyExport}
+                onDownloadCode={handleDownloadExport}
               />
-            )}
-
-            <PreviewAndContrast swatches={swatches} />
-
-            <ExportPanel
-              colors={swatches.map((s) => s.hex)}
-              harmony={harmony}
-              baseColor={baseColor}
-              paletteId={activePaletteMeta?.id}
-              paletteName={activePaletteName || undefined}
-              swatchDetails={
-                activePaletteMeta &&
-                activePaletteMeta.swatchNames.length === swatches.length
-                  ? swatches.map((s, idx) => ({
-                      hex: s.hex,
-                      name: activePaletteMeta.swatchNames[idx],
-                    }))
-                  : undefined
+            </>
+          ) : activeTab === "converter" ? (
+            <ColorConverterPanel
+              hex={converterHex}
+              alpha={converterAlpha}
+              savedInTray={colorTray.hasHex(converterHex)}
+              onChangeColor={handleConverterColorChange}
+              onCopyColor={handleCopyColor}
+              onApplyToEditor={handleApplyConverterToEditor}
+              onSaveToTray={(hex, name) =>
+                handleSaveToTray(hex, name, "converter")
               }
-              onCopyCode={handleCopyExport}
-              onDownloadCode={handleDownloadExport}
             />
-          </>
-        ) : activeTab === "wheel" ? (
-          <ColorWheelPanel
-            mode={wheelMode}
-            baseHsl={wheelBaseHsl}
-            harmony={wheelHarmony}
-            freePoints={wheelFreePoints}
-            isSavedInTray={colorTray.hasHex}
-            onChangeMode={setWheelMode}
-            onChangeBaseHsl={setWheelBaseHsl}
-            onChangeHarmony={setWheelHarmony}
-            onChangeFreePoints={setWheelFreePoints}
-            onCopyColor={handleCopyColor}
-            onCopyCss={handleCopyCssSnippet}
-            onNotifyInfo={(msg) => toast.info(msg)}
-            onApplyPaletteToEditor={handleApplyWheelPaletteToEditor}
-            onSaveToTray={(hex, name) => handleSaveToTray(hex, name, "wheel")}
-            onSaveAllToTray={handleSaveAllWheelToTray}
-          />
-        ) : activeTab === "converter" ? (
-          <ColorConverterPanel
-            hex={converterHex}
-            alpha={converterAlpha}
-            savedInTray={colorTray.hasHex(converterHex)}
-            onChangeColor={handleConverterColorChange}
-            onCopyColor={handleCopyColor}
-            onApplyToEditor={handleApplyConverterToEditor}
-            onSaveToTray={(hex, name) =>
-              handleSaveToTray(hex, name, "converter")
-            }
-          />
-        ) : activeTab === "classics" ? (
-          <ClassicPalettesPanel
-            onCopyHex={(hex) => handleCopyColor(hex, "hex")}
-            onOpenDetail={(palette, categoryLabel) =>
-              setDetailTarget({ palette, categoryLabel })
-            }
-          />
-        ) : activeTab === "singles" ? (
-          <SingleColorsPanel
-            onCopyColor={handleCopyColor}
-            onUseAsBaseColor={handleUseSingleAsBase}
-            isSavedInTray={colorTray.hasHex}
-            onSaveToTray={(hex, name) =>
-              handleSaveToTray(hex, name, "single-library")
-            }
-          />
-        ) : (
-          <PaletteDataBuilderPanel
-            editorColors={swatches.map((s) => s.hex)}
-            onCopyHex={(hex) => handleCopyColor(hex, "hex")}
-            onCopyJson={handleCopyCssSnippet}
-            onDownloadJson={handleDownloadExport}
-            onOpenDetail={(palette, categoryLabel) =>
-              setDetailTarget({ palette, categoryLabel })
-            }
-          />
+          ) : activeTab === "classics" ? (
+            <ClassicPalettesPanel
+              onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+              onOpenDetail={(palette, categoryLabel) =>
+                setDetailTarget({ palette, categoryLabel })
+              }
+            />
+          ) : activeTab === "singles" ? (
+            <SingleColorsPanel
+              onCopyColor={handleCopyColor}
+              onUseAsBaseColor={handleUseSingleAsBase}
+              isSavedInTray={colorTray.hasHex}
+              onSaveToTray={(hex, name) =>
+                handleSaveToTray(hex, name, "single-library")
+              }
+            />
+          ) : (
+            <PaletteDataBuilderPanel
+              editorColors={swatches.map((s) => s.hex)}
+              onCopyHex={(hex) => handleCopyColor(hex, "hex")}
+              onCopyJson={handleCopyCssSnippet}
+              onDownloadJson={handleDownloadExport}
+              onOpenDetail={(palette, categoryLabel) =>
+                setDetailTarget({ palette, categoryLabel })
+              }
+            />
           )}
         </div>
       </div>
@@ -869,7 +1179,7 @@ export default function ColorPalettePage() {
         <ClassicPaletteDetailModal
           palette={detailTarget.palette}
           categoryLabel={detailTarget.categoryLabel}
-          harmony={harmony}
+          harmony={lastHarmonyRule}
           onClose={() => setDetailTarget(null)}
           onCopyColor={handleCopyColor}
           onCopyCssSnippet={handleCopyCssSnippet}
@@ -877,9 +1187,7 @@ export default function ColorPalettePage() {
           onCopyExport={handleCopyExport}
           onDownloadExport={handleDownloadExport}
           isSavedInTray={colorTray.hasHex}
-          onSaveToTray={(hex, name) =>
-            handleSaveToTray(hex, name, "palette")
-          }
+          onSaveToTray={(hex, name) => handleSaveToTray(hex, name, "palette")}
         />
       )}
 
@@ -897,6 +1205,30 @@ export default function ColorPalettePage() {
           }
           onSaveToTray={(hex, name) =>
             handleSaveToTray(hex, name, trayPantoneTarget.source)
+          }
+        />
+      )}
+
+      {barPantoneTarget && (
+        <SingleColorPantoneModal
+          color={{
+            hex: barPantoneTarget.swatch.hex,
+            name:
+              barPantoneTarget.swatch.name ||
+              `#${barPantoneTarget.index + 1}`,
+          }}
+          savedInTray={colorTray.hasHex(barPantoneTarget.swatch.hex)}
+          onClose={() => setBarPantoneTarget(null)}
+          onCopyColor={handleCopyColor}
+          onUseAsBaseColor={(hex, displayName) =>
+            handleUseSingleAsBase(hex, displayName)
+          }
+          onSaveToTray={(hex, name) =>
+            handleSaveToTray(
+              hex,
+              name,
+              generatorMode === "wheel" ? "wheel" : "editor",
+            )
           }
         />
       )}

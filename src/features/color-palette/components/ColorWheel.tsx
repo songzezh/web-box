@@ -274,6 +274,7 @@ export default function ColorWheel({
     if (mode === "free") {
       if (matchedSwatch) {
         onSelectSwatch?.(matchedSwatch);
+        if (matchedSwatch.locked) return;
         dragRef.current = {
           pointerId: event.pointerId,
           mode: "free",
@@ -464,7 +465,7 @@ export default function ColorWheel({
     event: MouseEvent<HTMLButtonElement>,
     swatch: WheelHarmonySwatch,
   ) => {
-    if (mode !== "free") return;
+    if (mode !== "free" || swatch.locked) return;
     event.preventDefault();
     event.stopPropagation();
     onFreeRemovePoint?.(swatch.id);
@@ -474,7 +475,7 @@ export default function ColorWheel({
     event: MouseEvent<HTMLButtonElement>,
     swatch: WheelHarmonySwatch,
   ) => {
-    if (mode !== "free") return;
+    if (mode !== "free" || swatch.locked) return;
     event.preventDefault();
     event.stopPropagation();
     onFreeRemovePoint?.(swatch.id);
@@ -555,10 +556,11 @@ export default function ColorWheel({
           <button
             key={swatch.id}
             type="button"
-            className={`cp-wheel-handle${isFree ? " is-free" : swatch.isBase ? " is-base" : " is-harmony"}${isSelected ? " is-selected" : ""}`}
+            className={`cp-wheel-handle${isFree ? " is-free" : swatch.isBase ? " is-base" : " is-harmony"}${isSelected ? " is-selected" : ""}${swatch.locked ? " is-locked" : ""}`}
             data-wheel-swatch-id={swatch.id}
             data-wheel-hex={swatch.hex}
             data-wheel-index={index + 1}
+            data-wheel-locked={swatch.locked ? "true" : undefined}
             style={{
               left: `${(point.x / size) * 100}%`,
               top: `${(point.y / size) * 100}%`,

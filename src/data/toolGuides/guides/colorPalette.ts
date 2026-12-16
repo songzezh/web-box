@@ -8,22 +8,17 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "Generate, explore on an interactive Color Wheel, convert, preview, and export color palettes with a built-in bidirectional Color Converter, Classic Palettes, Single Colors, Data Builder, and Color Tray.",
     quickStart: [
-      "In the Palette Generator tab, pick a base color or enter a HEX/RGB/HSL value, choose one of 8 harmony rules (including Compound and Shades), adjust swatch count (3–6), lock favorite swatches, or press Space to randomize unlocked colors.",
-      "Switch to the Color Wheel tab to drag harmony handles on the 360° wheel, open Compare 9 Rules to preview all 9 harmony modes (Custom + 8 rules) live from your base color, or switch to Free Pick to add up to 8 independent colors.",
-      "Switch to Color Converter to convert colors bidirectionally across HEX, RGB, HSL, HSV, CMYK, and OKLCH with alpha support.",
-      "Browse Classic Palettes or Single Colors, save favorite swatches into the top Color Tray (up to 16 colors), or synthesize a new palette (2–8 colors) directly from tray colors.",
+      "In the unified Palette Generator tab, switch between Palette Mode and Color Wheel Mode—both read and write the exact same live palette state with real-time UI preview, WCAG checks, and export below.",
+      "Use the HEX / RGB / HSL / HSV format switcher above the vertical color bars to switch every bar's displayed code and one-click copy output instantaneously.",
+      "In Color Wheel Mode, drag harmony handles, open Compare 9 Rules for live 5-color previews, or switch to Free Pick to add/drag/remove up to 8 independent colors directly on the shared palette.",
+      "Switch to Color Converter for bidirectional HEX/RGB/HSL/HSV/CMYK/OKLCH conversion, or browse Classic Palettes & Single Colors and collect up to 16 swatches in the top Color Tray.",
       "Review the live UI preview and WCAG contrast checks, then copy or download as CSS Variables, Tailwind Config, SCSS, JSON, or a Palette PNG image.",
     ],
     features: [
       {
-        title: "Palette Generator, UI Preview & WCAG Contrast",
+        title: "Unified Generator (Single Source of Truth & Vertical Color Bars)",
         description:
-          "Supports 8 color harmony rules (Monochromatic, Shades, Analogous, Complementary, Split-Complementary, Triadic, Square/Tetradic, Compound), 3–6 swatches, per-swatch locking, HSL fine-tuning, live UI component preview, WCAG AA/AAA contrast checking, and CSS/Tailwind/SCSS/JSON/PNG export.",
-      },
-      {
-        title: "Interactive Color Wheel & 9-Mode Harmony Modal",
-        description:
-          "High-DPI Canvas 360° color wheel supporting 8 geometric harmony rules plus Free Pick multi-point mode (up to 8 numbered points with independent dragging, per-point lightness & HEX, right-click/double-click/card deletion), paired with a visual 9-rule Color Harmony Modal featuring inline SVG diagrams and live 5-color previews.",
+          "Palette Mode and Color Wheel Mode share one live palette state: vertically stacked color bars with HEX/RGB/HSL/HSV format toggle & one-click copy, per-bar locking, HSL tuning, Pantone preview, 9-rule Color Harmony Modal, Free Pick (up to 8 colors), anti-overwrite protection, and real-time UI preview, WCAG checks, and CSS/Tailwind/SCSS/JSON/PNG export.",
       },
       {
         title: "Bidirectional Color Converter",
@@ -72,22 +67,17 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "集配色生成、交互式色轮配色、全格式双向色彩转换、经典色卡库、单色库、色卡数据构建器与单色暂存条于一体的本地配色工作台。",
     quickStart: [
-      "在「配色生成」主画板中选择基准色或输入 HEX/RGB/HSL 色值，切换 8 种和谐规则（含复合色与明暗色阶）、调节色块数（3–6 个）、锁定色块或按空格键（Space）随机刷新未锁定色块。",
-      "切换至「色轮配色」标签，可在 360° 色轮上拖拽和谐点、打开「规则图鉴 (9)」实时对比全部 9 种模式在当前基准色下的 5 色效果，或切至「自由多点」模式独立添加并微调最多 8 个色点。",
-      "切换至「色彩转换」标签，可在 HEX、RGB、HSL、HSV、CMYK、OKLCH 间双向实时转换并调节透明度（Alpha）。",
-      "浏览「经典色卡」或「单色库」，将喜欢的颜色加入顶部「单色暂存条」（最多 16 色），或一键由暂存色合成新配色方案（2–8 色）。",
-      "检查实时 UI 预览与 WCAG 对比度结果，最后复制或下载为 CSS 变量、Tailwind 配置、SCSS、JSON 或色卡 PNG 图片。",
+      "在统一的「配色生成」首标签内随时切换「色板模式」与「色轮模式」——两种模式实时共享同一份色盘状态，下方 UI 预览、WCAG 对比度与导出即时同步。",
+      "点击竖向颜色条右上角的 HEX / RGB / HSL / HSV 格式切换按钮，一键切换所有颜色条的参数展示与一键复制格式。",
+      "在色轮模式下可拖拽和谐点、打开「规则图鉴 (9)」对比实时 5 色效果，或切至「自由多点」直接在共享色盘上增删改最多 8 个颜色。",
+      "切换至「色彩转换」可在六大色彩空间双向转换；浏览「经典色卡」或「单色库」可将单色暂存至顶部「单色暂存条」（最多 16 色）并一键合成配色。",
+      "实时查看下方 UI 预览与 WCAG 对比度结果，最后复制或下载为 CSS 变量、Tailwind 配置、SCSS、JSON 或高清 PNG 色卡图片。",
     ],
     features: [
       {
-        title: "主画板配色生成、UI 预览与 WCAG 检查",
+        title: "统一配色生成工作台（单一数据源 & 竖向颜色条）",
         description:
-          "支持 8 种色彩理论规则（单色系、明暗色阶、类似色、互补色、分裂互补、三色系、正方形/四色、复合色）、3–6 个色块调节、单色锁定、HSL 微调、实时 UI 组件预览、WCAG 对比度检查，以及 CSS / Tailwind / SCSS / JSON / PNG 图片导出。",
-      },
-      {
-        title: "交互式色轮与 9 种和谐规则图鉴弹窗",
-        description:
-          "基于高 DPI 原生 Canvas 绘制 360° 连续色轮，支持 8 种和谐规则几何连线与「自由多点」模式（最多 8 色独立拖拽、单点明度/HEX 调节、右键/双击/卡片删除）无损切换；内置固定尺寸「色彩和谐规则图鉴」弹窗，以轻量内联 SVG 示意图与实时 5 色预览条直观对比 9 种规则并一键应用。",
+          "色板模式与色轮模式共享同一套顶层色盘状态：采用竖向颜色条展示并支持 HEX/RGB/HSL/HSV 参数一键切换与复制、单色锁定防误删、HSL 微调、潘通预览、9 种和谐规则图鉴弹窗、最多 8 色自由多点与防意外覆盖保护，下方实时联动 UI 预览、WCAG 检查及多格式/PNG 导出。",
       },
       {
         title: "双向全格式色彩转换",

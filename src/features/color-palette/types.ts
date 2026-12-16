@@ -83,17 +83,20 @@ export type HarmonyRule =
 
 export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "cmyk" | "oklch";
 
+export type PaletteDisplayFormat = "hex" | "rgb" | "hsl" | "hsv";
+
 export type ExportFormat = "css" | "tailwind" | "scss" | "json";
 
 export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 
 export type PaletteWorkspaceTab =
   | "generator"
-  | "wheel"
   | "converter"
   | "classics"
   | "singles"
   | "builder";
+
+export type GeneratorViewMode = "palette" | "wheel";
 
 export type ClassicDetailTab = "swatches" | "gradients" | "preview" | "export";
 
@@ -146,6 +149,10 @@ export interface PaletteSwatch {
   id: string;
   hex: string;
   locked: boolean;
+  /** Optional preserved HSL coordinates to avoid hue collapse at pure black/white/gray on the wheel. */
+  hsl?: HslColor;
+  /** Optional display name (e.g. from classic palette or single library). */
+  name?: string;
 }
 
 export interface ContrastResult {
