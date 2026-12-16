@@ -3,7 +3,7 @@
  * Source of Truth (`swatches`, `activeIndex`, `wheelRule`). Renders the Harmony / Free Pick
  * mode switcher, high-DPI ColorWheel, lightness & analogous-spread sliders, HEX / picker /
  * random / EyeDropper controls, 8 harmony rules + 9-mode ColorHarmonyModal, and Free Pick
- * quick actions. The right column (VerticalPaletteBars + ExportPanel) stays permanently
+ * quick actions. The right column (ColorSwatchRail + CompactQuickExport) stays permanently
  * mounted in ColorPalettePage for 0px layout shift on mode switches.
  *
  * 色轮模式左侧控制面板（直连顶层单一数据源）：承载模式切换、高 DPI 色轮、明度/跨度滑块、基准色或激活色点快捷编辑、8 种和谐规则与 9 模式图鉴弹窗；右侧色盘与导出区由顶层常驻复用，切模式零抖动。

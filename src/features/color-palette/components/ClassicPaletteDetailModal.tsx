@@ -38,6 +38,8 @@ interface ClassicPaletteDetailModalProps {
   palette: ClassicPalette;
   categoryLabel: string;
   harmony: HarmonyRule;
+  source?: "library" | "editor";
+  initialTab?: ClassicDetailTab;
   onClose: () => void;
   onCopyColor: (value: string, format?: ColorFormat) => void;
   onCopyCssSnippet: (css: string, toastMessage: string) => void;
@@ -66,6 +68,8 @@ export default function ClassicPaletteDetailModal({
   palette,
   categoryLabel,
   harmony,
+  source = "library",
+  initialTab = "swatches",
   onClose,
   onCopyColor,
   onCopyCssSnippet,
@@ -78,7 +82,7 @@ export default function ClassicPaletteDetailModal({
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState<ClassicDetailTab>("swatches");
+  const [activeTab, setActiveTab] = useState<ClassicDetailTab>(initialTab);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -181,17 +185,19 @@ export default function ClassicPaletteDetailModal({
             ))}
           </div>
 
-          <button
-            type="button"
-            className="cp-btn cp-btn-primary cp-btn-sm cp-detail-apply-btn"
-            onClick={() => {
-              onApplyPalette(palette);
-              onClose();
-            }}
-          >
-            <ArrowUpRight size={14} aria-hidden="true" />
-            <span>{label("classicsApply")}</span>
-          </button>
+          {source !== "editor" && (
+            <button
+              type="button"
+              className="cp-btn cp-btn-primary cp-btn-sm cp-detail-apply-btn"
+              onClick={() => {
+                onApplyPalette(palette);
+                onClose();
+              }}
+            >
+              <ArrowUpRight size={14} aria-hidden="true" />
+              <span>{label("classicsApply")}</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -384,6 +384,10 @@ export const en = {
   wheelSavedAllTrayDup: "All palette colors are already in tray",
   wheelSavedAllTrayPartial: "Saved {{added}} colors (tray reached {{max}}-color limit)",
   wheelPantoneBtn: "Pantone card preview",
+  railDetailBtn: "Palette Details",
+  railSaveTrayShort: "Save",
+  railDragReorder: "Drag to reorder",
+  quickExportMore: "More Export",
 };
 
 export const zh: typeof en = {
@@ -756,6 +760,10 @@ export const zh: typeof en = {
   wheelSavedAllTrayDup: "当前色盘颜色均已在单色盘中",
   wheelSavedAllTrayPartial: "已记录 {{added}} 色（单色盘已达 {{max}} 色上限）",
   wheelPantoneBtn: "潘通色卡预览",
+  railDetailBtn: "色卡详情",
+  railSaveTrayShort: "暂存",
+  railDragReorder: "拖拽排序",
+  quickExportMore: "更多导出",
 };
 
 i18n.addResourceBundle("en", "colorPalette", en);

@@ -8,17 +8,22 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "Generate, explore on an interactive Color Wheel, convert, preview, and export color palettes with a built-in bidirectional Color Converter, Classic Palettes, Single Colors, Data Builder, and Color Tray.",
     quickStart: [
-      "In the unified Palette Generator tab, switch between Palette Mode (left Color Parameter Panel with HEX/RGB inputs and live-gradient HSL sliders) and Color Wheel Mode (left 360° interactive wheel & 9-rule modal)—the right vertical color bars and export panel stay locked in place.",
-      "Click any vertical color bar on the right to focus it in the left parameter panel, or use the HEX / RGB / HSL / HSV format toggle to switch displayed values and one-click copy output instantaneously.",
-      "In Color Wheel Mode, drag harmony handles, open Compare 9 Rules for live 5-color previews, or switch to Free Pick to add/drag/remove up to 8 independent colors directly on the shared palette.",
-      "Switch to Color Converter for bidirectional HEX/RGB/HSL/HSV/CMYK/OKLCH conversion, or browse Classic Palettes & Single Colors and collect up to 16 swatches in the top Color Tray.",
-      "Review the live UI preview and WCAG contrast checks below, then copy or download as CSS Variables, Tailwind Config, SCSS, JSON, or a Palette PNG image.",
+      "In the streamlined Palette Generator tab (with the top Color Tray hidden for extra workspace), switch between Palette Mode (left Color Parameter Panel) and Color Wheel Mode (left 360° wheel & 9-rule modal) while the right swatch rail and quick export stay locked in place.",
+      "Click any swatch column (wide screens) or strip (narrow screens) to focus it, switch between HEX / RGB / HSL / HSV display formats, drag to reorder, or copy/lock/remove with the hover icon bar.",
+      "Copy CSS, Tailwind, SCSS, or JSON snippets directly from the fixed-height Compact Quick Export box right below the swatches without any layout shift.",
+      "Click Palette Details (or More Export) to open the shared detail modal for full color values, multi-stop gradients, live UI preview, WCAG 2.1 contrast pairings, and high-res PNG export.",
+      "Switch to Color Converter, Classic Palettes, Single Colors, or Data Builder—the top Color Tray appears in those views to collect up to 16 colors and synthesize palettes back into the Generator.",
     ],
     features: [
       {
-        title: "Unified Two-Column Generator (Parameter Panel & Color Wheel)",
+        title: "Unified Two-Column Generator & Minimalist Swatch Rail",
         description:
-          "Both Palette Mode (persistent left HEX/RGB + live-gradient HSL parameter panel with grayscale Hue preservation) and Color Wheel Mode (360° Canvas wheel, 9-rule Color Harmony Modal, Free Pick up to 8 colors) share one live palette state alongside permanently mounted right-column vertical color bars (HEX/RGB/HSL/HSV switcher) and multi-format/PNG export.",
+          "Palette Mode (HEX/RGB inputs + live-gradient HSL sliders with grayscale Hue preservation) and Color Wheel Mode (360° Canvas wheel, 9-rule Color Harmony Modal, Free Pick up to 8 colors) share one live state alongside a responsive swatch rail (vertical columns on wide screens, horizontal strips on narrow screens) and a fixed-height Quick Export box.",
+      },
+      {
+        title: "Shared Palette Detail Modal (UI Preview, WCAG & PNG Export)",
+        description:
+          "Keeps the Generator canvas focused and clutter-free while opening the full detail modal on demand for complete color values, transition gradients, live UI preview, WCAG 2.1 pairings, and high-resolution PNG card export.",
       },
       {
         title: "Bidirectional Color Converter",
@@ -26,14 +31,9 @@ export const colorPaletteGuide: LocalizedToolGuide = {
           "Real-time conversion between HEX, RGB, HSL, HSV, CMYK, and OKLCH with opacity (Alpha) control, one-click copy, and direct send to the Palette Editor or Color Tray.",
       },
       {
-        title: "Classic Palettes & Single Colors Library",
+        title: "Classic Palettes, Single Colors, Color Tray & Data Builder",
         description:
-          "Browse curated multi-category classic palettes with detail modals and a single-color library with Pantone-style preview cards; apply any palette or color straight to the editor.",
-      },
-      {
-        title: "Color Tray Bar & Data Builder",
-        description:
-          "Collect up to 16 single colors in the top tray (manual HEX add, reorder, Pantone preview, synthesize 2–8 color palettes), or use Data Builder to batch-extract HEX codes and validate structured palette JSON.",
+          "Browse curated classic palettes and Pantone-style single colors, collect up to 16 swatches in the cross-view Color Tray (visible outside the Generator tab) to synthesize 2–8 color palettes, or validate structured JSON in Data Builder.",
       },
     ],
     shortcuts: [
@@ -67,17 +67,22 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "集配色生成、交互式色轮配色、全格式双向色彩转换、经典色卡库、单色库、色卡数据构建器与单色暂存条于一体的本地配色工作台。",
     quickStart: [
-      "在统一的「配色生成」左右双栏工作台内自由切换「色板模式」（左侧常驻 HEX/RGB 输入与动态渐变 HSL 参数面板）与「色轮模式」（左侧 360° 色轮与 9 模式图鉴），右侧竖向颜色条与多格式导出区恒定不动。",
-      "点击右侧任意竖向颜色条即可在左侧面板精调该色参数，或通过右上角 HEX / RGB / HSL / HSV 格式切换按钮一键切换展示与复制格式。",
-      "在色轮模式下可拖拽和谐点、打开「规则图鉴 (9)」对比实时 5 色效果，或切至「自由多点」直接在共享色盘上增删改最多 8 个颜色。",
-      "切换至「色彩转换」可在六大色彩空间双向转换；浏览「经典色卡」或「单色库」可将单色暂存至顶部「单色暂存条」（最多 16 色）并一键合成配色。",
-      "实时查看下方 UI 预览与 WCAG 对比度结果，并在右侧导出区复制或下载 CSS 变量、Tailwind 配置、SCSS、JSON 或高清 PNG 色卡图片。",
+      "在精简后的「配色生成」左右双栏工作台内（自动隐藏顶部单色暂存条以释放空间），自由切换「色板模式」（左侧常驻参数面板）与「色轮模式」（左侧 360° 交互色轮与 9 规则图鉴），右侧色盘与快捷导出区恒定不动。",
+      "宽屏下色盘呈纵向色柱从左到右排列（窄屏自动转为横向色条堆叠）；点击色块聚焦调色，支持 HEX / RGB / HSL / HSV 切换、拖拽排序及悬停快捷图标（复制、锁定、删除）。",
+      "在色盘正下方的定高「缩略快捷导出」区一键切换并复制 CSS、Tailwind、SCSS 或 JSON 代码，零布局抖动。",
+      "点击「色卡详情」或「更多导出」直接复用色卡详情弹窗，查看完整色值明细、多色过渡渐变、实时 UI 预览、WCAG 2.1 对比度检查与高清 PNG 色卡导出。",
+      "切换至「色彩转换」「经典色卡」「单色库」或「录入色卡」时，顶部「单色暂存条」（最多 16 色）自动展示，支持跨视图收集并合成配色回填至生成器。",
     ],
     features: [
       {
-        title: "统一左右双栏生成工作台（参数面板 & 交互色轮）",
+        title: "统一左右双栏生成工作台与极简响应式色盘",
         description:
-          "色板模式（左侧常驻 HEX/RGB 输入与实时渐变 HSL 滑块，含灰阶色相保留机制）与色轮模式（360° 交互色轮、9 规则图鉴弹窗、最多 8 色自由多点）共享单一数据源；右侧恒定展示竖向颜色条（HEX/RGB/HSL/HSV 一键切换与复制）及紧邻其下的多格式/PNG 导出区，底部联动 UI 预览与 WCAG 检查。",
+          "色板模式（左侧 HEX/RGB 输入与动态渐变 HSL 滑块，含灰阶色相保留）与色轮模式（360° 色轮、9 规则图鉴弹窗、最多 8 色自由多点）共享单一数据源；右侧恒定呈现极简响应式色盘（宽屏纵向色柱 / 窄屏横向色条、支持拖拽排序与四格式切换）及定高缩略快捷导出区。",
+      },
+      {
+        title: "复用色卡详情弹窗（UI 预览、WCAG 与高清 PNG 导出）",
+        description:
+          "设计模式主画布聚焦调色与高频复制，移除冗长下铺区块；点击「色卡详情」或「更多导出」即刻在固定尺寸弹窗内查看完整色值、渐变过渡、实时 UI 预览、WCAG 2.1 配对检查与多版式 PNG 图片导出。",
       },
       {
         title: "双向全格式色彩转换",
@@ -85,14 +90,9 @@ export const colorPaletteGuide: LocalizedToolGuide = {
           "支持 HEX、RGB、HSL、HSV、CMYK、OKLCH 六种格式双向解析与实时联动，附带 Alpha 透明度调节及一键同步至主画板或暂存条。",
       },
       {
-        title: "经典色卡库与单色库",
+        title: "经典色卡库、单色库、单色暂存条与录入色卡",
         description:
-          "内置多分类经典配色方案与详情弹窗，以及带 Pantone 风格预览弹窗的单色库，支持一键应用到编辑器或收藏至暂存条。",
-      },
-      {
-        title: "单色暂存条与色卡数据构建器",
-        description:
-          "顶部单色暂存条支持跨视图暂存最多 16 个颜色（手动添加、排序、Pantone 预览、合成 2–8 色方案）；「数据构建」面板支持批量提取 HEX 并生成符合规范的色卡 JSON。",
+          "内置经典配色库与 Pantone 风格单色库；非设计视图顶部提供跨视图单色暂存条（最多 16 色，支持合成 2–8 色方案）；「录入色卡」支持批量提取 HEX 并导出规范 JSON。",
       },
     ],
     shortcuts: [

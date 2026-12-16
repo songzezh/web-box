@@ -5486,3 +5486,373 @@ dialog.cp-hm-dialog {
     justify-content: flex-end;
   }
 }
+
+/* ==========================================================================
+   Minimalist Responsive Color Swatch Rail & Fixed-Height Compact Quick Export
+   ========================================================================== */
+
+.cp-rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  width: 100%;
+  min-width: 0;
+}
+
+.cp-rail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cp-rail-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cp-rail-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.cp-rail-tool-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.cp-rail-tool-btn.is-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.cp-rail-tool-btn.is-primary:hover {
+  opacity: 0.92;
+}
+
+.cp-rail-track {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 6px;
+  height: 224px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cp-rail-swatch {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 10px 6px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.cp-rail-swatch.is-light-edge {
+  box-shadow: inset 0 0 0 1px rgb(20 20 19 / 0.16);
+}
+
+.cp-rail-swatch.is-dark-edge {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
+.cp-rail-swatch.is-selected {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.cp-rail-swatch.is-dragging {
+  opacity: 0.48;
+}
+
+.cp-rail-swatch.is-drag-over {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.cp-rail-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cp-rail-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+
+.cp-rail-icon-btn.is-always-visible {
+  opacity: 0.86;
+}
+
+.cp-rail-swatch:hover .cp-rail-icon-btn,
+.cp-rail-swatch:focus-within .cp-rail-icon-btn {
+  opacity: 0.92;
+}
+
+.cp-rail-icon-btn:hover:not(:disabled) {
+  background: rgb(127 127 127 / 0.22);
+}
+
+.cp-rail-icon-btn:disabled {
+  cursor: not-allowed;
+}
+
+.cp-rail-swatch:hover .cp-rail-icon-btn:disabled,
+.cp-rail-swatch:focus-within .cp-rail-icon-btn:disabled {
+  opacity: 0.32;
+}
+
+.cp-rail-drag-handle {
+  cursor: grab;
+}
+
+.cp-rail-drag-handle:active {
+  cursor: grabbing;
+}
+
+.cp-rail-value {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.cp-rail-value:hover {
+  background: rgb(127 127 127 / 0.18);
+}
+
+.cp-rail-value .cp-swatch-hex-hero {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.cp-rail-add-slot {
+  width: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px dashed var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.cp-rail-add-slot:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+/* Fixed-Height Compact Quick Export (Zero Layout Shift) */
+.cp-quick-export {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.cp-qe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  min-width: 0;
+}
+
+.cp-qe-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cp-qe-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cp-qe-tab {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.cp-qe-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.cp-qe-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.cp-qe-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cp-qe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.cp-qe-btn:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.cp-qe-code {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  height: 152px;
+  padding: 10px 12px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+  box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+  .cp-rail-track {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .cp-rail-swatch {
+    flex: none;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .cp-rail-icons {
+    flex-direction: row;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .cp-rail-icon-btn {
+    opacity: 0.88;
+  }
+
+  .cp-rail-icon-btn:disabled {
+    opacity: 0.32;
+  }
+
+  .cp-rail-value {
+    text-align: left;
+    width: auto;
+    flex: 1 1 auto;
+    font-size: 12.5px;
+  }
+
+  .cp-rail-add-slot {
+    width: 100%;
+    height: 42px;
+  }
+
+  .cp-qe-code {
+    height: 120px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cp-rail-tool-label {
+    display: none;
+  }
+}

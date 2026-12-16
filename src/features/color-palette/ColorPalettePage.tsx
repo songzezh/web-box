@@ -10,12 +10,10 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ArrowLeftRight,
-  BookmarkPlus,
   Compass,
   Droplets,
   FilePlus2,
   Palette,
-  Shuffle,
   Sparkles,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -46,14 +44,13 @@ import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.ts
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ColorConverterPanel from "./components/ColorConverterPanel.tsx";
 import ColorParameterPanel from "./components/ColorParameterPanel.tsx";
+import ColorSwatchRail from "./components/ColorSwatchRail.tsx";
 import ColorTrayBar from "./components/ColorTrayBar.tsx";
 import ColorWheelPanel from "./components/ColorWheelPanel.tsx";
-import ExportPanel from "./components/ExportPanel.tsx";
+import CompactQuickExport from "./components/CompactQuickExport.tsx";
 import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
-import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
 import SingleColorPantoneModal from "./components/SingleColorPantoneModal.tsx";
 import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
-import VerticalPaletteBars from "./components/VerticalPaletteBars.tsx";
 import {
   MAX_SYNTH_PALETTE_COLORS,
   MIN_SYNTH_PALETTE_COLORS,
@@ -66,6 +63,7 @@ import {
 import { loadSingleColorCatalog } from "./singleColorRepository.ts";
 import { useColorTray } from "./useColorTray.ts";
 import type {
+  ClassicDetailTab,
   ClassicPalette,
   ColorFormat,
   GeneratorViewMode,
@@ -169,13 +167,11 @@ export default function ColorPalettePage() {
   const [detailTarget, setDetailTarget] = useState<{
     palette: ClassicPalette;
     categoryLabel: string;
+    source?: "library" | "editor";
+    initialTab?: ClassicDetailTab;
   } | null>(null);
   const [trayPantoneTarget, setTrayPantoneTarget] =
     useState<SavedSingleColor | null>(null);
-  const [barPantoneTarget, setBarPantoneTarget] = useState<{
-    swatch: PaletteSwatch;
-    index: number;
-  } | null>(null);
   const colorTray = useColorTray();
 
   // Single Source of Truth for the active palette across Palette Mode, Color Wheel Mode,
@@ -341,12 +337,7 @@ export default function ColorPalettePage() {
 
   // Global Space shortcut runs in Generator tab (both Palette & Wheel modes) when no modal/dialog or input has focus.
   useEffect(() => {
-    if (
-      activeTab !== "generator" ||
-      detailTarget ||
-      trayPantoneTarget ||
-      barPantoneTarget
-    ) {
+    if (activeTab !== "generator" || detailTarget || trayPantoneTarget) {
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -365,13 +356,7 @@ export default function ColorPalettePage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    activeTab,
-    detailTarget,
-    trayPantoneTarget,
-    barPantoneTarget,
-    handleRandomize,
-  ]);
+  }, [activeTab, detailTarget, trayPantoneTarget, handleRandomize]);
 
   const handleToggleLock = useCallback((index: number) => {
     setSwatches((prev) =>
@@ -486,6 +471,74 @@ export default function ColorPalettePage() {
       );
     },
     [swatches, label],
+  );
+
+  const handleReorderSwatches = useCallback(
+    (fromIndex: number, toIndex: number) => {
+      if (
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= swatches.length ||
+        toIndex >= swatches.length
+      ) {
+        return;
+      }
+      setWheelRule("custom");
+      setActivePaletteName("");
+      setActivePaletteMeta(null);
+      setSwatches((prev) => {
+        const next = [...prev];
+        const [moved] = next.splice(fromIndex, 1);
+        next.splice(toIndex, 0, moved);
+        return next;
+      });
+      setSelectedIndex(toIndex);
+    },
+    [swatches.length],
+  );
+
+  const openEditorDetailModal = useCallback(
+    (initialTab: ClassicDetailTab = "swatches") => {
+      const ruleName =
+        wheelRule === "custom"
+          ? label("wheelModeFree")
+          : label(`harmony.${wheelRule}`);
+      const titleText = activePaletteName || label("imageExportDefaultName");
+      const editorPalette: ClassicPalette = {
+        id: activePaletteMeta?.id || "editor-live-palette",
+        name: { zh: titleText, en: titleText },
+        category: "custom",
+        tags: [ruleName, `${swatches.length} Colors`],
+        description: {
+          zh:
+            activePaletteMeta?.description ||
+            label("imageExportHarmonyDesc", {
+              harmony: ruleName,
+              base: baseColor,
+            }),
+          en:
+            activePaletteMeta?.description ||
+            label("imageExportHarmonyDesc", {
+              harmony: ruleName,
+              base: baseColor,
+            }),
+        },
+        colors: swatches.map((sw, idx) => ({
+          hex: sw.hex,
+          name: sw.name
+            ? { zh: sw.name, en: sw.name }
+            : { zh: `#${idx + 1}`, en: `#${idx + 1}` },
+        })),
+      };
+      setDetailTarget({
+        palette: editorPalette,
+        categoryLabel: ruleName,
+        source: "editor",
+        initialTab,
+      });
+    },
+    [wheelRule, activePaletteName, activePaletteMeta, swatches, baseColor, label],
   );
 
   const handleResetCustomPalette = useCallback(() => {
@@ -795,33 +848,35 @@ export default function ColorPalettePage() {
           </div>
         </div>
 
-        <ColorTrayBar
-          colors={colorTray.colors}
-          highlightedId={colorTray.highlightedId}
-          maxColors={colorTray.maxColors}
-          onAddManualColor={(hex) =>
-            handleSaveToTray(hex, undefined, "manual")
-          }
-          onCopyColor={handleCopyColor}
-          onApplyToEditor={(hex, name) => {
-            if (name) {
-              handleUseSingleAsBase(hex, name);
-            } else {
-              handleApplyConverterToEditor(hex);
+        {activeTab !== "generator" && (
+          <ColorTrayBar
+            colors={colorTray.colors}
+            highlightedId={colorTray.highlightedId}
+            maxColors={colorTray.maxColors}
+            onAddManualColor={(hex) =>
+              handleSaveToTray(hex, undefined, "manual")
             }
-          }}
-          onOpenInConverter={handleOpenInConverter}
-          onPreviewPantone={(item) => setTrayPantoneTarget(item)}
-          onRemoveColor={handleRemoveFromTray}
-          onReorderColors={colorTray.reorderColors}
-          onSynthesizePalette={handleSynthesizeTrayPalette}
-          onClearColors={handleClearTray}
-        />
+            onCopyColor={handleCopyColor}
+            onApplyToEditor={(hex, name) => {
+              if (name) {
+                handleUseSingleAsBase(hex, name);
+              } else {
+                handleApplyConverterToEditor(hex);
+              }
+            }}
+            onOpenInConverter={handleOpenInConverter}
+            onPreviewPantone={(item) => setTrayPantoneTarget(item)}
+            onRemoveColor={handleRemoveFromTray}
+            onReorderColors={colorTray.reorderColors}
+            onSynthesizePalette={handleSynthesizeTrayPalette}
+            onClearColors={handleClearTray}
+          />
+        )}
 
         <div className="cp-tab-panel" role="tabpanel">
           {activeTab === "generator" ? (
             <>
-              {/* Compact single-row mode switcher + global quick actions */}
+              {/* Compact single-row mode switcher */}
               <div className="cp-gen-mode-bar">
                 <div
                   className="cp-gen-mode-switch"
@@ -852,27 +907,12 @@ export default function ColorPalettePage() {
                   </button>
                 </div>
 
-                <div className="cp-gen-mode-actions">
-                  <button
-                    type="button"
-                    className="cp-gen-action-btn"
-                    onClick={handleSaveAllToTray}
-                  >
-                    <BookmarkPlus size={14} aria-hidden="true" />
-                    <span>{label("wheelSaveAllTray")}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="cp-gen-action-btn is-primary"
-                    onClick={handleRandomize}
-                  >
-                    <Shuffle size={14} aria-hidden="true" />
-                    <span>{label("randomize")}</span>
-                  </button>
-                </div>
+                <span className="cp-gen-mode-hint">
+                  {label("spaceHint")}
+                </span>
               </div>
 
-              {/* Unified two-column skeleton: Left switches (Parameter Panel <-> Color Wheel), Right stays constant (Vertical Bars + Export) */}
+              {/* Unified two-column skeleton: Left switches (Parameter Panel <-> Color Wheel), Right stays constant (Minimal Swatch Rail + Fixed-Height Quick Export) */}
               <div className="cp-gen-split">
                 <div className="cp-gen-left">
                   {generatorMode === "palette" ? (
@@ -916,54 +956,32 @@ export default function ColorPalettePage() {
                 </div>
 
                 <div className="cp-gen-right">
-                  <div className="cp-gen-bars-card">
-                    <VerticalPaletteBars
-                      swatches={swatches}
-                      activeIndex={safeSelectedIndex}
-                      displayFormat={displayFormat}
-                      isSavedInTray={colorTray.hasHex}
-                      onChangeDisplayFormat={setDisplayFormat}
-                      onSelectIndex={setSelectedIndex}
-                      onCopyValue={handleCopyColor}
-                      onToggleLock={handleToggleLock}
-                      onSaveToTray={(hex, name) =>
-                        handleSaveToTray(
-                          hex,
-                          name,
-                          generatorMode === "wheel" ? "wheel" : "editor",
-                        )
-                      }
-                      onOpenPantone={(swatch, index) =>
-                        setBarPantoneTarget({ swatch, index })
-                      }
-                      onRemoveIndex={handleRemoveSwatch}
-                      onAddColor={() => handleAddColor()}
-                    />
-                  </div>
+                  <ColorSwatchRail
+                    swatches={swatches}
+                    activeIndex={safeSelectedIndex}
+                    displayFormat={displayFormat}
+                    onChangeDisplayFormat={setDisplayFormat}
+                    onSelectIndex={setSelectedIndex}
+                    onCopyValue={handleCopyColor}
+                    onToggleLock={handleToggleLock}
+                    onRemoveIndex={handleRemoveSwatch}
+                    onAddColor={() => handleAddColor()}
+                    onReorderSwatches={handleReorderSwatches}
+                    onOpenDetailModal={() => openEditorDetailModal("swatches")}
+                    onSaveAllToTray={handleSaveAllToTray}
+                    onRandomize={handleRandomize}
+                  />
 
-                  <ExportPanel
+                  <CompactQuickExport
                     colors={swatches.map((s) => s.hex)}
                     harmony={lastHarmonyRule}
                     baseColor={baseColor}
-                    paletteId={activePaletteMeta?.id}
                     paletteName={activePaletteName || undefined}
-                    swatchDetails={
-                      activePaletteMeta &&
-                      activePaletteMeta.swatchNames.length === swatches.length
-                        ? swatches.map((s, idx) => ({
-                            hex: s.hex,
-                            name: activePaletteMeta.swatchNames[idx],
-                          }))
-                        : undefined
-                    }
                     onCopyCode={handleCopyExport}
-                    onDownloadCode={handleDownloadExport}
+                    onOpenFullExport={() => openEditorDetailModal("export")}
                   />
                 </div>
               </div>
-
-              {/* Full-width shared Live UI Preview & WCAG 2.1 Contrast Check */}
-              <PreviewAndContrast swatches={swatches} />
             </>
           ) : activeTab === "converter" ? (
             <ColorConverterPanel
@@ -1012,6 +1030,8 @@ export default function ColorPalettePage() {
           palette={detailTarget.palette}
           categoryLabel={detailTarget.categoryLabel}
           harmony={lastHarmonyRule}
+          source={detailTarget.source}
+          initialTab={detailTarget.initialTab}
           onClose={() => setDetailTarget(null)}
           onCopyColor={handleCopyColor}
           onCopyCssSnippet={handleCopyCssSnippet}
@@ -1037,30 +1057,6 @@ export default function ColorPalettePage() {
           }
           onSaveToTray={(hex, name) =>
             handleSaveToTray(hex, name, trayPantoneTarget.source)
-          }
-        />
-      )}
-
-      {barPantoneTarget && (
-        <SingleColorPantoneModal
-          color={{
-            hex: barPantoneTarget.swatch.hex,
-            name:
-              barPantoneTarget.swatch.name ||
-              `#${barPantoneTarget.index + 1}`,
-          }}
-          savedInTray={colorTray.hasHex(barPantoneTarget.swatch.hex)}
-          onClose={() => setBarPantoneTarget(null)}
-          onCopyColor={handleCopyColor}
-          onUseAsBaseColor={(hex, displayName) =>
-            handleUseSingleAsBase(hex, displayName)
-          }
-          onSaveToTray={(hex, name) =>
-            handleSaveToTray(
-              hex,
-              name,
-              generatorMode === "wheel" ? "wheel" : "editor",
-            )
           }
         />
       )}
