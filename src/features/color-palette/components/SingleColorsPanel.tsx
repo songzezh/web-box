@@ -14,6 +14,8 @@ import {
 import {
   AlertCircle,
   ArrowUpRight,
+  BookmarkCheck,
+  BookmarkPlus,
   Copy,
   RefreshCw,
   Search,
@@ -33,6 +35,8 @@ import SingleColorPantoneModal from "./SingleColorPantoneModal.tsx";
 interface SingleColorsPanelProps {
   onCopyColor: (value: string, format?: ColorFormat) => void;
   onUseAsBaseColor: (hex: string, displayName: string) => void;
+  isSavedInTray?: (hex: string) => boolean;
+  onSaveToTray?: (hex: string, name?: string) => void;
 }
 
 function getEdgeHint(hex: string): "light" | "dark" | undefined {
@@ -45,6 +49,8 @@ function getEdgeHint(hex: string): "light" | "dark" | undefined {
 export default function SingleColorsPanel({
   onCopyColor,
   onUseAsBaseColor,
+  isSavedInTray,
+  onSaveToTray,
 }: SingleColorsPanelProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const { status, groups, colors, retry } = useSingleColors();
@@ -170,6 +176,29 @@ export default function SingleColorsPanel({
             )}
           </div>
           <div className="cp-singles-inspector-actions">
+            {onSaveToTray && (
+              <button
+                type="button"
+                className="cp-btn cp-btn-secondary cp-btn-sm"
+                onClick={() =>
+                  onSaveToTray(
+                    inspectedColor.hex,
+                    formatDisplayName(inspectedColor),
+                  )
+                }
+              >
+                {isSavedInTray?.(inspectedColor.hex) ? (
+                  <BookmarkCheck size={13} aria-hidden="true" />
+                ) : (
+                  <BookmarkPlus size={13} aria-hidden="true" />
+                )}
+                <span>
+                  {isSavedInTray?.(inspectedColor.hex)
+                    ? label("traySavedBtn")
+                    : label("traySaveBtn")}
+                </span>
+              </button>
+            )}
             <button
               type="button"
               className="cp-btn cp-btn-secondary cp-btn-sm"
@@ -325,9 +354,11 @@ export default function SingleColorsPanel({
         <SingleColorPantoneModal
           color={selectedColor.item}
           groupLabel={selectedColor.groupLabel}
+          savedInTray={isSavedInTray?.(selectedColor.item.hex)}
           onClose={() => setSelectedColor(null)}
           onCopyColor={onCopyColor}
           onUseAsBaseColor={onUseAsBaseColor}
+          onSaveToTray={onSaveToTray}
         />
       )}
     </section>

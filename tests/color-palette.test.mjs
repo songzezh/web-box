@@ -71,6 +71,12 @@ import {
   rgbToOklch,
 } from "../src/features/color-palette/colorMath.ts";
 import {
+  MAX_TRAY_COLORS,
+  addTrayColorState,
+  removeTrayColorState,
+  reorderTrayColorsState,
+} from "../src/features/color-palette/colorTray.ts";
+import {
   EXPORT_FORMATS,
   formatPaletteExport,
   getExportFileMeta,
@@ -170,6 +176,51 @@ test("bidirectional color converter math handles HEX8, HSV, CMYK, OKLCH, smart p
   assert.equal(scale.length, 9);
   assert.equal(scale.filter((s) => s.isCurrent).length, 1);
   assert.ok(scale.some((s) => s.hex === "#2A9D8F" && s.isCurrent));
+});
+
+test("colorTray pure state helpers normalize, deduplicate, cap at 16, reorder, and remove", () => {
+  let list = [];
+  const first = addTrayColorState(list, { hex: "#2a9d8f", name: "Teal", source: "converter" }, 100);
+  assert.equal(first.status, "added");
+  assert.equal(first.item?.hex, "#2A9D8F");
+  list = first.list;
+
+  const dup = addTrayColorState(list, { hex: "rgb(42, 157, 143)", source: "editor" }, 101);
+  assert.equal(dup.status, "duplicate");
+  assert.equal(dup.list.length, 1);
+  assert.equal(dup.item?.id, first.item?.id);
+
+  const bad = addTrayColorState(list, { hex: "not-a-color" }, 102);
+  assert.equal(bad.status, "invalid");
+  assert.equal(bad.list.length, 1);
+
+  const second = addTrayColorState(list, { hex: "coral", name: "Coral", source: "manual" }, 103);
+  assert.equal(second.status, "added");
+  assert.equal(second.item?.hex, "#FF7F50");
+  list = second.list;
+
+  const reordered = reorderTrayColorsState(list, 0, 1);
+  assert.deepEqual(
+    reordered.map((c) => c.hex),
+    ["#FF7F50", "#2A9D8F"],
+  );
+
+  const removed = removeTrayColorState(reordered, first.item.id);
+  assert.equal(removed.length, 1);
+  assert.equal(removed[0].hex, "#FF7F50");
+
+  // Fill up to MAX_TRAY_COLORS and confirm next unique color returns "full"
+  let capped = [];
+  for (let i = 0; i < MAX_TRAY_COLORS; i++) {
+    const hex = `#${i.toString(16).padStart(2, "0")}4488`;
+    const res = addTrayColorState(capped, { hex }, 200 + i);
+    assert.equal(res.status, "added");
+    capped = res.list;
+  }
+  assert.equal(capped.length, MAX_TRAY_COLORS);
+  const overflow = addTrayColorState(capped, { hex: "#FFFFFF" }, 999);
+  assert.equal(overflow.status, "full");
+  assert.equal(overflow.list.length, MAX_TRAY_COLORS);
 });
 
 test("harmony generator produces valid hex palettes across all 5 rules and counts 3..6", () => {
@@ -1326,7 +1377,9 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.equal(host.querySelector('#cp-conv-field-rgb')?.value, "rgb(255, 127, 80)");
 
     // Open Pantone preview modal from converter and close it
-    const convPantoneBtn = host.querySelector(".cp-conv-actions .cp-btn-secondary");
+    const convPantoneBtn = [
+      ...host.querySelectorAll(".cp-conv-actions .cp-btn-secondary"),
+    ].find((btn) => btn.textContent.includes("Pantone Card Preview"));
     assert.ok(convPantoneBtn);
     await act(async () => convPantoneBtn.click());
     const convPantoneDialog = host.querySelector("dialog.cp-pantone-dialog");
@@ -1341,6 +1394,58 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     assert.ok(convApplyBtn);
     await act(async () => convApplyBtn.click());
     assert.equal(host.querySelector("#cp-base-color-text")?.value, "#FF7F50");
+
+    // Global Color Tray: initially empty -> record 2 distinct colors from Editor + Converter -> deduplicate -> popover actions -> Build Palette
+    const trayBar = host.querySelector(".cp-tray-bar");
+    assert.ok(trayBar);
+    assert.ok(trayBar.classList.contains("is-empty"));
+
+    // Save first swatch from Editor
+    const firstSaveBtn = host.querySelector('.cp-swatch-card[data-swatch-index="0"] .cp-swatch-actions button');
+    assert.ok(firstSaveBtn);
+    await act(async () => firstSaveBtn.click());
+    assert.equal(host.querySelectorAll(".cp-tray-swatch-btn").length, 1);
+
+    // Duplicate click on same swatch does NOT duplicate tray entry
+    await act(async () => firstSaveBtn.click());
+    assert.equal(host.querySelectorAll(".cp-tray-swatch-btn").length, 1);
+
+    // Save second distinct swatch from Editor
+    const secondSaveBtn = host.querySelector('.cp-swatch-card[data-swatch-index="1"] .cp-swatch-actions button');
+    assert.ok(secondSaveBtn);
+    await act(async () => secondSaveBtn.click());
+    assert.equal(host.querySelectorAll(".cp-tray-swatch-btn").length, 2);
+
+    // Click first tray swatch -> Popover opens -> "Open in Converter" switches to Converter with that HEX
+    const firstTraySwatch = host.querySelectorAll(".cp-tray-swatch-btn")[0];
+    const firstTrayHex = firstTraySwatch.getAttribute("data-tray-hex");
+    await act(async () => firstTraySwatch.click());
+    const popover = host.querySelector(".cp-tray-popover");
+    assert.ok(popover);
+    const openConverterItem = [...popover.querySelectorAll(".cp-tray-popover-item")].find(
+      (btn) => btn.textContent.includes("Open in Converter"),
+    );
+    assert.ok(openConverterItem);
+    await act(async () => openConverterItem.click());
+    assert.ok(host.querySelector(".cp-converter"));
+    assert.equal(host.querySelector("#cp-conv-field-hex")?.value, firstTrayHex);
+
+    // Click tray swatch again -> "Pantone Card Preview" opens SingleColorPantoneModal
+    await act(async () => host.querySelectorAll(".cp-tray-swatch-btn")[0].click());
+    const pantoneItem = [...host.querySelectorAll(".cp-tray-popover-item")].find(
+      (btn) => btn.textContent.includes("Pantone Card Preview"),
+    );
+    assert.ok(pantoneItem);
+    await act(async () => pantoneItem.click());
+    assert.ok(host.querySelector("dialog.cp-pantone-dialog"));
+    await act(async () => host.querySelector("dialog.cp-pantone-dialog .cp-pantone-close").click());
+
+    // Click "Build Palette" -> synthesizes 2 tray colors into Generator swatches and switches back to Generator
+    const buildPaletteBtn = host.querySelector(".cp-tray-actions .cp-tray-btn-primary");
+    assert.ok(buildPaletteBtn);
+    await act(async () => buildPaletteBtn.click());
+    assert.equal(host.querySelectorAll(".cp-swatch-card").length, 2);
+    assert.equal(host.querySelector("#cp-base-color-text")?.value, firstTrayHex);
     assert.equal(localStorage.length, 0);
   } finally {
     await act(async () => root.unmount());

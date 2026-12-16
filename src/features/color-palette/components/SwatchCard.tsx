@@ -4,7 +4,14 @@
  *
  * 单个色块卡片：支持锁定/解锁、选中微调、可读性速览与一键复制 HEX/RGB/HSL。
  */
-import { Copy, Lock, SlidersHorizontal, Unlock } from "lucide-react";
+import {
+  BookmarkCheck,
+  BookmarkPlus,
+  Copy,
+  Lock,
+  SlidersHorizontal,
+  Unlock,
+} from "lucide-react";
 import {
   evaluateWcag,
   formatHsl,
@@ -27,18 +34,22 @@ interface SwatchCardProps {
   swatch: PaletteSwatch;
   index: number;
   selected: boolean;
+  savedInTray?: boolean;
   onSelect: () => void;
   onToggleLock: () => void;
   onCopy: (value: string, format: ColorFormat) => void;
+  onSaveToTray?: (hex: string) => void;
 }
 
 export default function SwatchCard({
   swatch,
   index,
   selected,
+  savedInTray = false,
   onSelect,
   onToggleLock,
   onCopy,
+  onSaveToTray,
 }: SwatchCardProps) {
   const { label } = useColorPaletteTranslation();
   const inkColor = getReadableTextColor(swatch.hex);
@@ -61,6 +72,23 @@ export default function SwatchCard({
             {index + 1} · {label(roleKey)}
           </span>
           <div className="cp-swatch-actions">
+            {onSaveToTray && (
+              <button
+                type="button"
+                className="cp-swatch-icon-btn"
+                onClick={() => onSaveToTray(swatch.hex)}
+                aria-pressed={savedInTray}
+                aria-label={`${savedInTray ? label("traySavedBtn") : label("traySaveBtn")} ${swatch.hex}`}
+                title={savedInTray ? label("traySavedBtn") : label("traySaveBtn")}
+                style={{ color: inkColor }}
+              >
+                {savedInTray ? (
+                  <BookmarkCheck size={15} aria-hidden="true" />
+                ) : (
+                  <BookmarkPlus size={15} aria-hidden="true" />
+                )}
+              </button>
+            )}
             <button
               type="button"
               className="cp-swatch-icon-btn"

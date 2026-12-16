@@ -7,7 +7,13 @@
  * 经典色卡详情模态框：宽屏布局、固定页头与元信息区、Tab 导航栏右侧整合「载入编辑」主按钮、独立主体滚动区顺延至弹窗底部（无冗余底栏，纯内存无持久化）。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Copy, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookmarkCheck,
+  BookmarkPlus,
+  Copy,
+  X,
+} from "lucide-react";
 import { ModalWindowControls } from "../../../components/ui/ModalWindowControls";
 import {
   DEFAULT_BASE_COLOR,
@@ -38,6 +44,8 @@ interface ClassicPaletteDetailModalProps {
   onApplyPalette: (palette: ClassicPalette) => void;
   onCopyExport: (code: string, formatLabel: string) => void;
   onDownloadExport: (code: string, fileName: string, mimeType: string) => void;
+  isSavedInTray?: (hex: string) => boolean;
+  onSaveToTray?: (hex: string, name?: string) => void;
 }
 
 const DETAIL_TABS: readonly {
@@ -64,6 +72,8 @@ export default function ClassicPaletteDetailModal({
   onApplyPalette,
   onCopyExport,
   onDownloadExport,
+  isSavedInTray,
+  onSaveToTray,
 }: ClassicPaletteDetailModalProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -259,6 +269,27 @@ export default function ClassicPaletteDetailModal({
                           <span>{hsl}</span>
                           <Copy size={12} aria-hidden="true" />
                         </button>
+                        {onSaveToTray && (
+                          <button
+                            type="button"
+                            className={`cp-detail-copy-chip cp-detail-tray-chip${isSavedInTray?.(swatch.hex) ? " is-saved" : ""}`}
+                            onClick={() =>
+                              onSaveToTray(swatch.hex, swatchName || undefined)
+                            }
+                            aria-label={`${isSavedInTray?.(swatch.hex) ? label("traySavedBtn") : label("traySaveBtn")} ${swatch.hex}`}
+                            title={
+                              isSavedInTray?.(swatch.hex)
+                                ? label("traySavedBtn")
+                                : label("traySaveBtn")
+                            }
+                          >
+                            {isSavedInTray?.(swatch.hex) ? (
+                              <BookmarkCheck size={13} aria-hidden="true" />
+                            ) : (
+                              <BookmarkPlus size={13} aria-hidden="true" />
+                            )}
+                          </button>
+                        )}
                       </div>
                     </li>
                   );

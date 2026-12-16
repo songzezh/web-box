@@ -10,6 +10,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  BookmarkCheck,
+  BookmarkPlus,
   Check,
   Copy,
   CreditCard,
@@ -53,9 +55,11 @@ interface WindowWithEyeDropper extends Window {
 export interface ColorConverterPanelProps {
   hex: string;
   alpha: number;
+  savedInTray?: boolean;
   onChangeColor: (nextHex: string, nextAlpha?: number) => void;
   onCopyColor: (value: string, format?: ColorFormat) => void;
   onApplyToEditor: (hex: string) => void;
+  onSaveToTray?: (hex: string, name?: string) => void;
 }
 
 const FORMAT_META: readonly {
@@ -95,9 +99,11 @@ function getEyeDropperCtor(): EyeDropperConstructor | null {
 export default function ColorConverterPanel({
   hex,
   alpha,
+  savedInTray = false,
   onChangeColor,
   onCopyColor,
   onApplyToEditor,
+  onSaveToTray,
 }: ColorConverterPanelProps) {
   const { label } = useColorPaletteTranslation();
   const normalizedHex = normalizeHex(hex) ?? DEFAULT_BASE_COLOR;
@@ -614,6 +620,23 @@ export default function ColorConverterPanel({
             <span>{label("converterApplyToEditor")}</span>
           </button>
 
+          {onSaveToTray && (
+            <button
+              type="button"
+              className="cp-btn cp-btn-secondary"
+              onClick={() => onSaveToTray(normalizedHex, matchedNamedColor)}
+            >
+              {savedInTray ? (
+                <BookmarkCheck size={15} aria-hidden="true" />
+              ) : (
+                <BookmarkPlus size={15} aria-hidden="true" />
+              )}
+              <span>
+                {savedInTray ? label("traySavedBtn") : label("traySaveBtn")}
+              </span>
+            </button>
+          )}
+
           <button
             type="button"
             className="cp-btn cp-btn-secondary"
@@ -631,11 +654,13 @@ export default function ColorConverterPanel({
             hex: normalizedHex,
             enName: matchedNamedColor,
           }}
+          savedInTray={savedInTray}
           onClose={() => setPantoneOpen(false)}
           onCopyColor={onCopyColor}
           onUseAsBaseColor={(targetHex) => {
             onApplyToEditor(targetHex);
           }}
+          onSaveToTray={onSaveToTray}
         />
       )}
     </section>

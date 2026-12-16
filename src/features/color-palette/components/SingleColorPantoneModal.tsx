@@ -7,7 +7,14 @@
  * 潘通（Pantone）实体色卡风格单色详情模态框：经典竖版纸质比例（上 60% 纯色块 + 下 40% 白底印刷排版区），支持极浅色防融合描边、HEX/RGB/HSL/CMYK 一键复制、备注展示及一键设为画板主色（纯内存无持久化）。
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookmarkCheck,
+  BookmarkPlus,
+  Check,
+  Copy,
+  X,
+} from "lucide-react";
 import {
   DEFAULT_BASE_COLOR,
   formatCmyk,
@@ -23,17 +30,21 @@ import type { ColorFormat, SingleColorCardData } from "../types.ts";
 export interface SingleColorPantoneModalProps {
   color: SingleColorCardData;
   groupLabel?: string;
+  savedInTray?: boolean;
   onClose: () => void;
   onCopyColor: (value: string, format?: ColorFormat) => void;
   onUseAsBaseColor?: (hex: string, displayName: string) => void;
+  onSaveToTray?: (hex: string, displayName?: string) => void;
 }
 
 export default function SingleColorPantoneModal({
   color,
   groupLabel,
+  savedInTray = false,
   onClose,
   onCopyColor,
   onUseAsBaseColor,
+  onSaveToTray,
 }: SingleColorPantoneModalProps) {
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -213,6 +224,27 @@ export default function SingleColorPantoneModal({
           {color.note && <p className="cp-pantone-note">{color.note}</p>}
 
           <div className="cp-pantone-actions">
+            {onSaveToTray && (
+              <button
+                type="button"
+                className={`cp-pantone-btn cp-pantone-btn-secondary${savedInTray ? " is-saved" : ""}`}
+                onClick={() =>
+                  onSaveToTray(
+                    normalizedHex,
+                    primaryTitle !== normalizedHex ? primaryTitle : undefined,
+                  )
+                }
+              >
+                {savedInTray ? (
+                  <BookmarkCheck size={13} aria-hidden="true" />
+                ) : (
+                  <BookmarkPlus size={13} aria-hidden="true" />
+                )}
+                <span>
+                  {savedInTray ? label("traySavedBtn") : label("traySaveBtn")}
+                </span>
+              </button>
+            )}
             <button
               type="button"
               className="cp-pantone-btn cp-pantone-btn-secondary"

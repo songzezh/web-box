@@ -37,24 +37,30 @@ import {
 import ClassicPaletteDetailModal from "./components/ClassicPaletteDetailModal.tsx";
 import ClassicPalettesPanel from "./components/ClassicPalettesPanel.tsx";
 import ColorConverterPanel from "./components/ColorConverterPanel.tsx";
+import ColorTrayBar from "./components/ColorTrayBar.tsx";
 import ExportPanel from "./components/ExportPanel.tsx";
 import PaletteDataBuilderPanel from "./components/PaletteDataBuilderPanel.tsx";
 import PreviewAndContrast from "./components/PreviewAndContrast.tsx";
+import SingleColorPantoneModal from "./components/SingleColorPantoneModal.tsx";
 import SingleColorsPanel from "./components/SingleColorsPanel.tsx";
 import SwatchCard from "./components/SwatchCard.tsx";
 import SwatchEditor from "./components/SwatchEditor.tsx";
+import { MAX_SYNTH_PALETTE_COLORS, MIN_SYNTH_PALETTE_COLORS } from "./colorTray.ts";
 import { useColorPaletteTranslation } from "./i18n.ts";
 import {
   loadClassicPaletteCatalog,
   resolveLocalizedText,
 } from "./paletteRepository.ts";
 import { loadSingleColorCatalog } from "./singleColorRepository.ts";
+import { useColorTray } from "./useColorTray.ts";
 import type {
   ClassicPalette,
   ColorFormat,
   HarmonyRule,
   PaletteSwatch,
   PaletteWorkspaceTab,
+  SavedColorSource,
+  SavedSingleColor,
 } from "./types.ts";
 import "./color-palette.css";
 
@@ -121,6 +127,9 @@ export default function ColorPalettePage() {
     palette: ClassicPalette;
     categoryLabel: string;
   } | null>(null);
+  const [trayPantoneTarget, setTrayPantoneTarget] =
+    useState<SavedSingleColor | null>(null);
+  const colorTray = useColorTray();
 
   const [baseColor, setBaseColor] = useState<string>(DEFAULT_BASE_COLOR);
   const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
@@ -209,7 +218,7 @@ export default function ColorPalettePage() {
 
   // Global Space shortcut only runs in Generator view when no modal or interactive control has focus.
   useEffect(() => {
-    if (activeTab !== "generator" || detailTarget) return;
+    if (activeTab !== "generator" || detailTarget || trayPantoneTarget) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code !== "Space" && event.key !== " ") return;
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
@@ -220,7 +229,7 @@ export default function ColorPalettePage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, detailTarget, handleRandomize]);
+  }, [activeTab, detailTarget, trayPantoneTarget, handleRandomize]);
 
   const handleBaseInputChange = (raw: string) => {
     const parsed = parseColorInput(raw);
@@ -377,6 +386,70 @@ export default function ColorPalettePage() {
     [applyBaseColor, label],
   );
 
+  const handleSaveToTray = useCallback(
+    (hex: string, name?: string, source?: SavedColorSource) => {
+      const outcome = colorTray.addColor({ hex, name, source });
+      if (outcome.status === "added" && outcome.item) {
+        toast.success(label("trayAddedToast", { hex: outcome.item.hex }));
+      } else if (outcome.status === "duplicate" && outcome.item) {
+        toast.info(label("trayDuplicateToast", { hex: outcome.item.hex }));
+      } else if (outcome.status === "full") {
+        toast.warning(label("trayFullToast", { max: colorTray.maxColors }));
+      }
+    },
+    [colorTray, label],
+  );
+
+  const handleOpenInConverter = useCallback(
+    (hex: string) => {
+      setConverterHex(hex);
+      setConverterAlpha(1);
+      setActiveTab("converter");
+      toast.success(label("traySentToConverter", { hex }));
+    },
+    [label],
+  );
+
+  const handleRemoveFromTray = useCallback(
+    (id: string) => {
+      const target = colorTray.colors.find((item) => item.id === id);
+      colorTray.removeColor(id);
+      if (target) {
+        toast.success(label("trayRemovedToast", { hex: target.hex }));
+      }
+    },
+    [colorTray, label],
+  );
+
+  const handleClearTray = useCallback(() => {
+    colorTray.clearColors();
+    toast.success(label("trayClearedToast"));
+  }, [colorTray, label]);
+
+  const handleSynthesizeTrayPalette = useCallback(() => {
+    if (colorTray.colors.length < MIN_SYNTH_PALETTE_COLORS) return;
+    const selected = colorTray.colors.slice(0, MAX_SYNTH_PALETTE_COLORS);
+    const primary = selected[0].hex;
+    setBaseColor(primary);
+    setBaseInput({ sourceHex: primary, value: primary, invalid: false });
+    setActivePaletteName(label("trayLabel"));
+    setActivePaletteMeta({
+      id: "color-tray-palette",
+      description: "",
+      swatchNames: selected.map((item) => item.name),
+    });
+    setSwatches(
+      selected.map((item, idx) => ({
+        id: createSwatchId(idx),
+        hex: item.hex,
+        locked: false,
+      })),
+    );
+    setSelectedIndex(0);
+    setActiveTab("generator");
+    toast.success(label("traySynthesizedToast", { count: selected.length }));
+  }, [colorTray.colors, label]);
+
   return (
     <ToolPageLayout
       title={copy.tool("color-palette", "name")}
@@ -459,6 +532,29 @@ export default function ColorPalettePage() {
             </PageHelpButton>
           </div>
         </div>
+
+        <ColorTrayBar
+          colors={colorTray.colors}
+          highlightedId={colorTray.highlightedId}
+          maxColors={colorTray.maxColors}
+          onAddManualColor={(hex) =>
+            handleSaveToTray(hex, undefined, "manual")
+          }
+          onCopyColor={handleCopyColor}
+          onApplyToEditor={(hex, name) => {
+            if (name) {
+              handleUseSingleAsBase(hex, name);
+            } else {
+              handleApplyConverterToEditor(hex);
+            }
+          }}
+          onOpenInConverter={handleOpenInConverter}
+          onPreviewPantone={(item) => setTrayPantoneTarget(item)}
+          onRemoveColor={handleRemoveFromTray}
+          onReorderColors={colorTray.reorderColors}
+          onSynthesizePalette={handleSynthesizeTrayPalette}
+          onClearColors={handleClearTray}
+        />
 
         <div className="cp-tab-panel" role="tabpanel">
           {activeTab === "generator" ? (
@@ -577,9 +673,13 @@ export default function ColorPalettePage() {
                   swatch={swatch}
                   index={index}
                   selected={index === safeSelectedIndex}
+                  savedInTray={colorTray.hasHex(swatch.hex)}
                   onSelect={() => setSelectedIndex(index)}
                   onToggleLock={() => handleToggleLock(index)}
                   onCopy={handleCopyColor}
+                  onSaveToTray={(hex) =>
+                    handleSaveToTray(hex, undefined, "editor")
+                  }
                 />
               ))}
             </section>
@@ -620,9 +720,13 @@ export default function ColorPalettePage() {
           <ColorConverterPanel
             hex={converterHex}
             alpha={converterAlpha}
+            savedInTray={colorTray.hasHex(converterHex)}
             onChangeColor={handleConverterColorChange}
             onCopyColor={handleCopyColor}
             onApplyToEditor={handleApplyConverterToEditor}
+            onSaveToTray={(hex, name) =>
+              handleSaveToTray(hex, name, "converter")
+            }
           />
         ) : activeTab === "classics" ? (
           <ClassicPalettesPanel
@@ -635,6 +739,10 @@ export default function ColorPalettePage() {
           <SingleColorsPanel
             onCopyColor={handleCopyColor}
             onUseAsBaseColor={handleUseSingleAsBase}
+            isSavedInTray={colorTray.hasHex}
+            onSaveToTray={(hex, name) =>
+              handleSaveToTray(hex, name, "single-library")
+            }
           />
         ) : (
           <PaletteDataBuilderPanel
@@ -661,6 +769,28 @@ export default function ColorPalettePage() {
           onApplyPalette={handleApplyClassicPalette}
           onCopyExport={handleCopyExport}
           onDownloadExport={handleDownloadExport}
+          isSavedInTray={colorTray.hasHex}
+          onSaveToTray={(hex, name) =>
+            handleSaveToTray(hex, name, "palette")
+          }
+        />
+      )}
+
+      {trayPantoneTarget && (
+        <SingleColorPantoneModal
+          color={{
+            hex: trayPantoneTarget.hex,
+            name: trayPantoneTarget.name,
+          }}
+          savedInTray={colorTray.hasHex(trayPantoneTarget.hex)}
+          onClose={() => setTrayPantoneTarget(null)}
+          onCopyColor={handleCopyColor}
+          onUseAsBaseColor={(hex, displayName) =>
+            handleUseSingleAsBase(hex, displayName)
+          }
+          onSaveToTray={(hex, name) =>
+            handleSaveToTray(hex, name, trayPantoneTarget.source)
+          }
         />
       )}
     </ToolPageLayout>

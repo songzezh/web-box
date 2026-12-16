@@ -180,3 +180,20 @@ export interface SingleColorCatalog {
   colors: SingleColorItem[];
   warnings: string[];
 }
+
+export type SavedColorSource =
+  | "editor"
+  | "palette"
+  | "single-library"
+  | "converter"
+  | "manual";
+
+export interface SavedSingleColor {
+  id: string;
+  /** Canonical uppercase #RRGGBB value. */
+  hex: string;
+  /** Optional display name from single library, classic palette, or user. */
+  name?: string;
+  source?: SavedColorSource;
+  createdAt: number;
+}
