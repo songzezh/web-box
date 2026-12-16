@@ -14,7 +14,6 @@ import {
   CreditCard,
   Lock,
   Plus,
-  SlidersHorizontal,
   Unlock,
   X,
 } from "lucide-react";
@@ -43,13 +42,10 @@ export interface VerticalPaletteBarsProps {
   activeIndex: number;
   displayFormat: PaletteDisplayFormat;
   isSavedInTray: (hex: string) => boolean;
-  showTuneButton?: boolean;
-  compact?: boolean;
   onChangeDisplayFormat: (format: PaletteDisplayFormat) => void;
   onSelectIndex: (index: number) => void;
   onCopyValue: (value: string, format: ColorFormat) => void;
   onToggleLock: (index: number) => void;
-  onTuneIndex?: (index: number) => void;
   onSaveToTray: (hex: string, name?: string) => void;
   onOpenPantone: (swatch: PaletteSwatch, index: number) => void;
   onRemoveIndex: (index: number) => void;
@@ -61,13 +57,10 @@ export default function VerticalPaletteBars({
   activeIndex,
   displayFormat,
   isSavedInTray,
-  showTuneButton = false,
-  compact = false,
   onChangeDisplayFormat,
   onSelectIndex,
   onCopyValue,
   onToggleLock,
-  onTuneIndex,
   onSaveToTray,
   onOpenPantone,
   onRemoveIndex,
@@ -79,7 +72,7 @@ export default function VerticalPaletteBars({
 
   return (
     <div
-      className={`cp-vbars-wrap${compact ? " is-compact" : ""}`}
+      className="cp-vbars-wrap"
       aria-label={label("swatchSection")}
     >
       {/* Compact header: count + HEX/RGB/HSL/HSV format toggle + Add color */}
@@ -234,22 +227,6 @@ export default function VerticalPaletteBars({
                     <Unlock size={14} aria-hidden="true" />
                   )}
                 </button>
-
-                {showTuneButton && onTuneIndex && (
-                  <button
-                    type="button"
-                    className={`cp-vbar-btn${isSelected ? " is-active" : ""}`}
-                    style={{ color: ink }}
-                    aria-label={label("editSwatch")}
-                    title={label("editSwatch")}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onTuneIndex(index);
-                    }}
-                  >
-                    <SlidersHorizontal size={14} aria-hidden="true" />
-                  </button>
-                )}
 
                 <button
                   type="button"

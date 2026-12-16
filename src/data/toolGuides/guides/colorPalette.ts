@@ -8,17 +8,17 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "Generate, explore on an interactive Color Wheel, convert, preview, and export color palettes with a built-in bidirectional Color Converter, Classic Palettes, Single Colors, Data Builder, and Color Tray.",
     quickStart: [
-      "In the unified Palette Generator tab, switch between Palette Mode and Color Wheel Mode—both read and write the exact same live palette state with real-time UI preview, WCAG checks, and export below.",
-      "Use the HEX / RGB / HSL / HSV format switcher above the vertical color bars to switch every bar's displayed code and one-click copy output instantaneously.",
+      "In the unified Palette Generator tab, switch between Palette Mode (left Color Parameter Panel with HEX/RGB inputs and live-gradient HSL sliders) and Color Wheel Mode (left 360° interactive wheel & 9-rule modal)—the right vertical color bars and export panel stay locked in place.",
+      "Click any vertical color bar on the right to focus it in the left parameter panel, or use the HEX / RGB / HSL / HSV format toggle to switch displayed values and one-click copy output instantaneously.",
       "In Color Wheel Mode, drag harmony handles, open Compare 9 Rules for live 5-color previews, or switch to Free Pick to add/drag/remove up to 8 independent colors directly on the shared palette.",
       "Switch to Color Converter for bidirectional HEX/RGB/HSL/HSV/CMYK/OKLCH conversion, or browse Classic Palettes & Single Colors and collect up to 16 swatches in the top Color Tray.",
-      "Review the live UI preview and WCAG contrast checks, then copy or download as CSS Variables, Tailwind Config, SCSS, JSON, or a Palette PNG image.",
+      "Review the live UI preview and WCAG contrast checks below, then copy or download as CSS Variables, Tailwind Config, SCSS, JSON, or a Palette PNG image.",
     ],
     features: [
       {
-        title: "Unified Generator (Single Source of Truth & Vertical Color Bars)",
+        title: "Unified Two-Column Generator (Parameter Panel & Color Wheel)",
         description:
-          "Palette Mode and Color Wheel Mode share one live palette state: vertically stacked color bars with HEX/RGB/HSL/HSV format toggle & one-click copy, per-bar locking, HSL tuning, Pantone preview, 9-rule Color Harmony Modal, Free Pick (up to 8 colors), anti-overwrite protection, and real-time UI preview, WCAG checks, and CSS/Tailwind/SCSS/JSON/PNG export.",
+          "Both Palette Mode (persistent left HEX/RGB + live-gradient HSL parameter panel with grayscale Hue preservation) and Color Wheel Mode (360° Canvas wheel, 9-rule Color Harmony Modal, Free Pick up to 8 colors) share one live palette state alongside permanently mounted right-column vertical color bars (HEX/RGB/HSL/HSV switcher) and multi-format/PNG export.",
       },
       {
         title: "Bidirectional Color Converter",
@@ -67,17 +67,17 @@ export const colorPaletteGuide: LocalizedToolGuide = {
     summary:
       "集配色生成、交互式色轮配色、全格式双向色彩转换、经典色卡库、单色库、色卡数据构建器与单色暂存条于一体的本地配色工作台。",
     quickStart: [
-      "在统一的「配色生成」首标签内随时切换「色板模式」与「色轮模式」——两种模式实时共享同一份色盘状态，下方 UI 预览、WCAG 对比度与导出即时同步。",
-      "点击竖向颜色条右上角的 HEX / RGB / HSL / HSV 格式切换按钮，一键切换所有颜色条的参数展示与一键复制格式。",
+      "在统一的「配色生成」左右双栏工作台内自由切换「色板模式」（左侧常驻 HEX/RGB 输入与动态渐变 HSL 参数面板）与「色轮模式」（左侧 360° 色轮与 9 模式图鉴），右侧竖向颜色条与多格式导出区恒定不动。",
+      "点击右侧任意竖向颜色条即可在左侧面板精调该色参数，或通过右上角 HEX / RGB / HSL / HSV 格式切换按钮一键切换展示与复制格式。",
       "在色轮模式下可拖拽和谐点、打开「规则图鉴 (9)」对比实时 5 色效果，或切至「自由多点」直接在共享色盘上增删改最多 8 个颜色。",
       "切换至「色彩转换」可在六大色彩空间双向转换；浏览「经典色卡」或「单色库」可将单色暂存至顶部「单色暂存条」（最多 16 色）并一键合成配色。",
-      "实时查看下方 UI 预览与 WCAG 对比度结果，最后复制或下载为 CSS 变量、Tailwind 配置、SCSS、JSON 或高清 PNG 色卡图片。",
+      "实时查看下方 UI 预览与 WCAG 对比度结果，并在右侧导出区复制或下载 CSS 变量、Tailwind 配置、SCSS、JSON 或高清 PNG 色卡图片。",
     ],
     features: [
       {
-        title: "统一配色生成工作台（单一数据源 & 竖向颜色条）",
+        title: "统一左右双栏生成工作台（参数面板 & 交互色轮）",
         description:
-          "色板模式与色轮模式共享同一套顶层色盘状态：采用竖向颜色条展示并支持 HEX/RGB/HSL/HSV 参数一键切换与复制、单色锁定防误删、HSL 微调、潘通预览、9 种和谐规则图鉴弹窗、最多 8 色自由多点与防意外覆盖保护，下方实时联动 UI 预览、WCAG 检查及多格式/PNG 导出。",
+          "色板模式（左侧常驻 HEX/RGB 输入与实时渐变 HSL 滑块，含灰阶色相保留机制）与色轮模式（360° 交互色轮、9 规则图鉴弹窗、最多 8 色自由多点）共享单一数据源；右侧恒定展示竖向颜色条（HEX/RGB/HSL/HSV 一键切换与复制）及紧邻其下的多格式/PNG 导出区，底部联动 UI 预览与 WCAG 检查。",
       },
       {
         title: "双向全格式色彩转换",
