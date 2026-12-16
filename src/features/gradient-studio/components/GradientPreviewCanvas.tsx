@@ -1,35 +1,45 @@
 /**
  * @file Right-column fixed-height interactive Preview Canvas for Gradient Studio.
- * Supports Clean Canvas (with 60fps pointer-draggable Mesh handles), Website Hero,
- * Wallpaper aspect-ratio preview, Glass Card, App Mobile Frame, and Editorial Poster
- * scenes, plus Overlay scrim blending, live WCAG 2.1 contrast badge, and native
- * Fullscreen immersive preview with auto-fading controls.
+ * Features:
+ * - Dynamic ResizeObserver overflow scene bar: shows all 7 scenes inline when space
+ *   allows (no More button), and smoothly overflows excess scenes into an accessible
+ *   custom popover menu (icons, active checkmark, active trigger label, Esc/outside-click,
+ *   ArrowUp/ArrowDown keyboard nav, fixed positioning to prevent clipping).
+ * - Clean Canvas, Website Hero, Wallpaper, Glass Card, 3D Dev Pass Ticket, App Frame,
+ *   and Editorial Poster scenes + Overlay scrim + live WCAG 2.1 badge + Fullscreen HUD.
  *
- * 渐变实验室右侧定高预览画布：支持纯净画布、网站首屏、壁纸比例及更多实景（毛玻璃卡片 / App / 海报）、Overlay 遮罩与原生全屏沉浸预览。
+ * 渐变实验室右侧定高预览画布：支持基于容器宽度的自适应溢出「更多」浮层菜单、3D 通行证（Pass）等 7 种预览场景、Overlay 遮罩与原生全屏沉浸预览。
  */
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
+  Check,
   ChevronDown,
   Copy,
   Download,
   Eye,
   EyeOff,
+  FileImage,
   Image,
+  Layers,
   Layout,
   Maximize2,
   Minimize2,
   Moon,
   Pause,
   Play,
+  Smartphone,
   Sparkles,
   Sun,
+  Ticket,
 } from "lucide-react";
 import { clamp } from "../../color-palette/colorMath.ts";
 import type {
@@ -46,17 +56,28 @@ import {
   getWallpaperResolution,
   isShaderMode,
 } from "../../../utils/gradientStudio/engine.ts";
-import { useGradientStudioTranslation } from "../i18n.ts";
+import {
+  useGradientStudioTranslation,
+  type GradientStudioMessageKey,
+} from "../i18n.ts";
+import DevPassTicket from "./DevPassTicket.tsx";
 import WebGLShaderCanvas from "./WebGLShaderCanvas.tsx";
 
-const EXTRA_SCENES: readonly {
-  id: Extract<PreviewScene, "glass" | "app" | "poster">;
-  labelKey: "sceneGlass" | "sceneApp" | "scenePoster";
-}[] = [
-  { id: "glass", labelKey: "sceneGlass" },
-  { id: "app", labelKey: "sceneApp" },
-  { id: "poster", labelKey: "scenePoster" },
-];
+interface SceneMeta {
+  id: PreviewScene;
+  labelKey: GradientStudioMessageKey;
+  Icon: typeof Sparkles;
+}
+
+const ALL_SCENES: readonly SceneMeta[] = [
+  { id: "clean", labelKey: "sceneClean", Icon: Sparkles },
+  { id: "hero", labelKey: "sceneHero", Icon: Layout },
+  { id: "wallpaper", labelKey: "sceneWallpaper", Icon: Image },
+  { id: "glass", labelKey: "sceneGlass", Icon: Layers },
+  { id: "pass", labelKey: "scenePass", Icon: Ticket },
+  { id: "app", labelKey: "sceneApp", Icon: Smartphone },
+  { id: "poster", labelKey: "scenePoster", Icon: FileImage },
+] as const;
 
 export interface GradientPreviewCanvasProps {
   state: GradientStudioState;
@@ -102,11 +123,179 @@ export default function GradientPreviewCanvas({
   const { label } = useGradientStudioTranslation();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const tabsContainerRef = useRef<HTMLDivElement>(null);
+  const measureLayerRef = useRef<HTMLDivElement>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
   const draggingIdxRef = useRef<number | null>(null);
   const fsTimerRef = useRef<number | null>(null);
+
+  const [visibleCount, setVisibleCount] = useState<number>(ALL_SCENES.length);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(
+    null,
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fsHudVisible, setFsHudVisible] = useState(true);
+
+  const isTextMode = state.mode === "text";
+  const isShader = isShaderMode(state.mode);
+  const isRealWorldScene =
+    scene === "hero" ||
+    scene === "glass" ||
+    scene === "pass" ||
+    scene === "app" ||
+    scene === "poster";
+
+  // Dynamically measure available scene-bar width via ResizeObserver (0 flicker)
+  const recomputeVisibleScenes = useCallback(() => {
+    const container = tabsContainerRef.current;
+    const measureLayer = measureLayerRef.current;
+    if (!container || !measureLayer) return;
+
+    const availableWidth = container.clientWidth;
+    if (availableWidth <= 0) return;
+
+    const itemNodes = measureLayer.querySelectorAll<HTMLElement>(
+      "[data-measure-scene]",
+    );
+    const moreNode = measureLayer.querySelector<HTMLElement>(
+      "[data-measure-more]",
+    );
+    if (itemNodes.length !== ALL_SCENES.length) return;
+
+    const gap = 4;
+    const widths = Array.from(itemNodes).map((el) => el.offsetWidth);
+    const totalAll =
+      widths.reduce((sum, w) => sum + w, 0) + gap * (widths.length - 1);
+
+    if (totalAll <= availableWidth) {
+      setVisibleCount(ALL_SCENES.length);
+      return;
+    }
+
+    const moreReserve = Math.max(moreNode?.offsetWidth ?? 84, 104) + gap;
+    let used = 0;
+    let count = 0;
+    for (let i = 0; i < widths.length; i += 1) {
+      const nextUsed = used + widths[i] + (i > 0 ? gap : 0);
+      if (nextUsed + moreReserve <= availableWidth) {
+        used = nextUsed;
+        count = i + 1;
+      } else {
+        break;
+      }
+    }
+    setVisibleCount(Math.max(1, count));
+  }, []);
+
+  useEffect(() => {
+    if (isTextMode) return;
+    const container = tabsContainerRef.current;
+    if (!container) return;
+
+    recomputeVisibleScenes();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      recomputeVisibleScenes();
+    });
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [isTextMode, recomputeVisibleScenes, label]);
+
+  const visibleScenes = useMemo(
+    () => ALL_SCENES.slice(0, visibleCount),
+    [visibleCount],
+  );
+  const overflowScenes = useMemo(
+    () => ALL_SCENES.slice(visibleCount),
+    [visibleCount],
+  );
+  const activeOverflowMeta = useMemo(
+    () => overflowScenes.find((s) => s.id === scene) ?? null,
+    [overflowScenes, scene],
+  );
+
+  // Close popover if overflow disappears or on outside click / Esc / scroll
+  const closeMoreMenu = useCallback((returnFocus = false) => {
+    setMoreMenuOpen(false);
+    if (returnFocus) {
+      moreTriggerRef.current?.focus();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (
+        target &&
+        !moreMenuRef.current?.contains(target) &&
+        !moreTriggerRef.current?.contains(target)
+      ) {
+        closeMoreMenu(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMoreMenu(true);
+      }
+    };
+    const handleScrollOrResize = () => closeMoreMenu(false);
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleScrollOrResize);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
+  }, [moreMenuOpen, closeMoreMenu]);
+
+  const handleToggleMoreMenu = () => {
+    if (moreMenuOpen) {
+      closeMoreMenu(false);
+      return;
+    }
+    const rect = moreTriggerRef.current?.getBoundingClientRect();
+    if (rect) {
+      const menuWidth = 176;
+      const maxLeft = Math.max(8, window.innerWidth - menuWidth - 12);
+      const preferredLeft = Math.min(rect.left, maxLeft);
+      setMenuPos({
+        top: rect.bottom + 6,
+        left: Math.max(8, preferredLeft),
+      });
+    }
+    setMoreMenuOpen(true);
+  };
+
+  const handleMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      moreMenuRef.current?.querySelectorAll<HTMLButtonElement>(
+        '[role="menuitem"]',
+      ) ?? [],
+    );
+    if (items.length === 0) return;
+    const activeIdx = items.indexOf(
+      document.activeElement as HTMLButtonElement,
+    );
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(activeIdx + 1) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(activeIdx - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  };
 
   const bgProps = useMemo(() => getActiveGradientBackground(state), [state]);
   const grainUri = useMemo(
@@ -221,16 +410,6 @@ export default function GradientPreviewCanvas({
     }
   };
 
-  const isTextMode = state.mode === "text";
-  const isShader = isShaderMode(state.mode);
-  const isRealWorldScene =
-    scene === "hero" ||
-    scene === "glass" ||
-    scene === "app" ||
-    scene === "poster";
-  const isExtraScene =
-    scene === "glass" || scene === "app" || scene === "poster";
-
   const animDurationSec = Math.max(
     2,
     Math.min(
@@ -256,88 +435,84 @@ export default function GradientPreviewCanvas({
 
   return (
     <div className="gs-preview-card">
-      {/* Compact single-row scene switcher bar */}
+      {/* Compact single-row dynamic overflow scene switcher bar */}
       <div className="gs-scene-bar">
         {!isTextMode ? (
-          <div
-            className="gs-scene-tabs"
-            role="tablist"
-            aria-label={label("sceneAriaLabel")}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={scene === "clean"}
-              className={`gs-scene-tab${scene === "clean" ? " is-active" : ""}`}
-              onClick={() => {
-                onChangeScene("clean");
-                setMoreMenuOpen(false);
-              }}
+          <div ref={tabsContainerRef} className="gs-scene-tabs-container">
+            {/* Hidden off-flow width measurement strip (0 flicker) */}
+            <div
+              ref={measureLayerRef}
+              className="gs-scene-measure-layer"
+              aria-hidden="true"
             >
-              <Sparkles size={13} aria-hidden="true" />
-              <span>{label("sceneClean")}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={scene === "hero"}
-              className={`gs-scene-tab${scene === "hero" ? " is-active" : ""}`}
-              onClick={() => {
-                onChangeScene("hero");
-                setMoreMenuOpen(false);
-              }}
-            >
-              <Layout size={13} aria-hidden="true" />
-              <span>{label("sceneHero")}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={scene === "wallpaper"}
-              className={`gs-scene-tab${scene === "wallpaper" ? " is-active" : ""}`}
-              onClick={() => {
-                onChangeScene("wallpaper");
-                setMoreMenuOpen(false);
-              }}
-            >
-              <Image size={13} aria-hidden="true" />
-              <span>{label("sceneWallpaper")}</span>
-            </button>
+              {ALL_SCENES.map((item) => {
+                const IconComp = item.Icon;
+                return (
+                  <span
+                    key={`m-${item.id}`}
+                    data-measure-scene={item.id}
+                    className="gs-scene-tab"
+                  >
+                    <IconComp size={13} />
+                    <span>{label(item.labelKey)}</span>
+                  </span>
+                );
+              })}
+              <span data-measure-more className="gs-scene-tab">
+                <span>{label("moreScenes")}</span>
+                <ChevronDown size={13} />
+              </span>
+            </div>
 
-            {/* Compact More Scenes dropdown (Glass / App / Poster) */}
-            <div className="gs-more-scenes-wrap">
-              <button
-                type="button"
-                className={`gs-scene-tab${isExtraScene ? " is-active" : ""}`}
-                aria-expanded={moreMenuOpen}
-                aria-haspopup="menu"
-                onClick={() => setMoreMenuOpen((v) => !v)}
-              >
-                <span>
-                  {isExtraScene
-                    ? label(
-                        EXTRA_SCENES.find((s) => s.id === scene)!.labelKey,
-                      )
-                    : label("moreScenes")}
-                </span>
-                <ChevronDown size={13} aria-hidden="true" />
-              </button>
-              {moreMenuOpen && (
-                <div className="gs-more-scenes-menu" role="menu">
-                  {EXTRA_SCENES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="menuitem"
-                      className={`gs-more-scene-item${scene === item.id ? " is-active" : ""}`}
-                      onClick={() => {
-                        onChangeScene(item.id);
-                        setMoreMenuOpen(false);
-                      }}
-                    >
-                      {label(item.labelKey)}
-                    </button>
-                  ))}
+            <div
+              className="gs-scene-tabs"
+              role="tablist"
+              aria-label={label("sceneAriaLabel")}
+            >
+              {visibleScenes.map((item) => {
+                const IconComp = item.Icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={scene === item.id}
+                    className={`gs-scene-tab${scene === item.id ? " is-active" : ""}`}
+                    onClick={() => {
+                      onChangeScene(item.id);
+                      closeMoreMenu(false);
+                    }}
+                  >
+                    <IconComp size={13} aria-hidden="true" />
+                    <span>{label(item.labelKey)}</span>
+                  </button>
+                );
+              })}
+
+              {overflowScenes.length > 0 && (
+                <div className="gs-more-scenes-wrap">
+                  <button
+                    ref={moreTriggerRef}
+                    type="button"
+                    className={`gs-scene-tab${activeOverflowMeta ? " is-active" : ""}`}
+                    aria-expanded={moreMenuOpen}
+                    aria-haspopup="menu"
+                    onClick={handleToggleMoreMenu}
+                  >
+                    {activeOverflowMeta ? (
+                      <>
+                        <activeOverflowMeta.Icon size={13} aria-hidden="true" />
+                        <span>{label(activeOverflowMeta.labelKey)}</span>
+                      </>
+                    ) : (
+                      <span>{label("moreScenes")}</span>
+                    )}
+                    <ChevronDown
+                      size={13}
+                      aria-hidden="true"
+                      className={`gs-more-chevron${moreMenuOpen ? " is-open" : ""}`}
+                    />
+                  </button>
                 </div>
               )}
             </div>
@@ -474,6 +649,40 @@ export default function GradientPreviewCanvas({
           </button>
         </div>
       </div>
+
+      {/* Fixed-position custom popover menu (never clipped by parent overflow) */}
+      {moreMenuOpen && overflowScenes.length > 0 && menuPos && (
+        <div
+          ref={moreMenuRef}
+          className="gs-more-scenes-popover"
+          role="menu"
+          style={{ top: menuPos.top, left: menuPos.left }}
+          onKeyDown={handleMenuKeyDown}
+        >
+          {overflowScenes.map((item) => {
+            const IconComp = item.Icon;
+            const isActive = scene === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="menuitem"
+                className={`gs-more-scene-item${isActive ? " is-active" : ""}`}
+                onClick={() => {
+                  onChangeScene(item.id);
+                  closeMoreMenu(false);
+                }}
+              >
+                <span className="gs-more-scene-item-left">
+                  <IconComp size={14} aria-hidden="true" />
+                  <span>{label(item.labelKey)}</span>
+                </span>
+                {isActive && <Check size={14} aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Fixed-height preview stage (also Fullscreen target) */}
       <div
@@ -632,6 +841,11 @@ export default function GradientPreviewCanvas({
                   <p className="gs-glass-sub">{sceneOverlay.subtitle}</p>
                 </div>
               </div>
+            )}
+
+            {/* 3D Developer Pass Ticket Overlay */}
+            {scene === "pass" && (
+              <DevPassTicket state={state} overlay={sceneOverlay} />
             )}
 
             {/* Minimal Mobile App Frame Overlay */}

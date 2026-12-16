@@ -953,10 +953,11 @@ export default function GradientControlPanel({
         </section>
       )}
 
-      {/* 2d. Real-World Scene Overlay & Copy Controls (Hero / Glass / App / Poster) */}
+      {/* 2d. Real-World Scene Overlay & Copy Controls (Hero / Glass / Pass / App / Poster) */}
       {!isText &&
         (scene === "hero" ||
           scene === "glass" ||
+          scene === "pass" ||
           scene === "app" ||
           scene === "poster") && (
           <section className="gs-section">

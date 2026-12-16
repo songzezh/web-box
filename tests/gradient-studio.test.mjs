@@ -390,4 +390,18 @@ test("Copy for AI 5-section engineering prompt covers all 5 modes in en and zh w
   assert.equal(aspectToRatioIndex("4:5"), 2);
   assert.equal(aspectToRatioIndex("9:16"), 3);
   assert.equal(ratioIndexToAspect(2), "4:5");
+
+  // Pass scene URL round-trip
+  const passQuery = serializeGradientToQuery({
+    state: haloState,
+    slug: "halo",
+    language: "zh",
+    ratio: 0,
+    time: 12.3456,
+    scene: "pass",
+    overlay: { theme: "light", overlayOpacity: 20 },
+  });
+  const passParsed = parseGradientFromQuery(passQuery, haloState);
+  assert.equal(passParsed?.scene, "pass");
+  assert.equal(passParsed?.overlayPatch?.overlayOpacity, 20);
 });

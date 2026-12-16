@@ -107,6 +107,7 @@ export default function GradientQuickExport({
     state.mode !== "text" &&
     (scene === "hero" ||
       scene === "glass" ||
+      scene === "pass" ||
       scene === "app" ||
       scene === "poster");
   const webmSupported = isWebMRecordingSupported();

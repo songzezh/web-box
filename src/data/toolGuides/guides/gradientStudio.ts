@@ -11,7 +11,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "Pick one of 5 modes in the top toolbar: Basic, Mesh, Aurora (WebGL), Liquid (WebGL), or Gradient Text—or click Copy link / Copy for AI / Import Palette / Send to Color Palette.",
       "Edit stops or mesh nodes in the left panel (Aurora/Liquid highlight Shadows, Midtones, and Highlights roles); use Reset to restore the active preset defaults at any time.",
       "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Color Mix (0%–100% between preset & custom colors), Random Seed, and Grain / Noise texture, or apply any of the 18 curated presets (including Halo).",
-      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), or More Scenes (Glass Card / App Preview / Poster) with Overlay scrim (0%–75%) and live WCAG 2.1 contrast badge, or click Full screen ↗ for immersive inspection.",
+      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), Glass Card, 3D Dev Pass Ticket, App Preview, or Poster (the scene bar adapts dynamically via ResizeObserver, overflowing into a custom More popover only when space is tight), or click Full screen ↗.",
       "Export CSS, Tailwind, React (including zero-dependency native WebGL components), GLSL, or standalone offline HTML; download 4K PNGs (with optional Include scene in PNG) or record 5s/10s WebM videos natively.",
     ],
     features: [
@@ -21,9 +21,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "Supports Basic (Linear/Radial/Conic), draggable Mesh, zero-dependency WebGL Aurora & Liquid shaders (with Shadows/Midtones/Highlights color labels and 100%–300% center Zoom), and Gradient Text.",
       },
       {
-        title: "Extended Real-World Scenes, Overlay Scrim & Fullscreen",
+        title: "Extended Real-World Scenes (incl. 3D Pass), Dynamic Overflow Bar & Fullscreen",
         description:
-          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card (backdrop-filter blur), App Mobile Frame, and Editorial Poster; adjust Overlay opacity (0%–75%) with live WCAG 2.1 contrast recalculation, or launch native Fullscreen with auto-fading controls.",
+          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card, interactive 3D Dev Pass Ticket (with live gradient-driven accent, grid, title gradient, and holographic hover), App Frame, and Poster; the scene bar auto-overflows excess items into an accessible custom More menu only when width is constrained, with 0%–75% Overlay scrim and native Fullscreen.",
       },
       {
         title: "Base64URL Link Sharing & Exact-Frame Copy for AI",
@@ -62,7 +62,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "在顶部单行工具栏切换五种模式（基础 / 弥散 / 极光 / 流体 / 渐变文字），或使用「复制链接」「Copy for AI」「导入配色」「发送到配色工具」。",
       "在左侧控制面板编辑颜色节点（极光/流体模式前 3 色自带暗部 / 中间调 / 高光语义标注），随时可点击「重置」还原当前预设初始参数。",
       "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、配色混合 Mix（0%–100%）、随机相位种子与噪点颗粒，或应用 18 套精选预设（含 Halo 柔和光晕）。",
-      "在右侧画布顶部切换纯净、首屏、壁纸（支持 16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）或「更多场景 ▾」（毛玻璃卡片 / App 预览 / 海报），通过 Overlay 遮罩滑块（0%–75%）联动 WCAG 2.1 对比度徽章，或点击「全屏 ↗」沉浸预览。",
+      "在右侧画布顶部切换纯净、首屏、壁纸（16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）、毛玻璃、3D 通行证（Pass）、App 或海报（场景栏随宽度自动溢出收纳至自定义「更多」浮层菜单，宽屏零多余按钮），或点击「全屏 ↗」沉浸预览。",
       "在下方定高快捷导出区复制 CSS / Tailwind / React（原生 WebGL 组件）/ GLSL / 独立 HTML（支持下载 .html），按需勾选「导出 PNG 包含实景」，或在极光/流体模式下录制 5s/10s 原生 WebM 视频。",
     ],
     features: [
@@ -72,9 +72,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "支持基础渐变、可拖拽弥散网格、零重型依赖的原生 WebGL 极光与流体着色器（前 3 色标注暗部/中间调/高光，内置 100%–300% 中心 Zoom 缩放）及渐变文字。",
       },
       {
-        title: "多实景预览、Overlay 遮罩与全屏沉浸模式",
+        title: "多实景预览（含 3D 通行证）、自适应溢出场景栏与全屏模式",
         description:
-          "内置纯净、首屏、壁纸及「更多场景」（毛玻璃卡片、极简 App 手机框、杂志海报），支持 0%–75% Overlay 遮罩实时联动 WCAG 2.1 对比度徽章，并支持原生全屏预览（静止 2 秒自动淡出悬浮控件）。",
+          "内置纯净、首屏、壁纸、毛玻璃卡片、3D 开发者通行证（Pass，实时联动当前渐变强调色/标题渐变/滚动网格与全息扫光）、App 手机框与杂志海报；顶部场景栏通过 ResizeObserver 按可用宽度自动收纳超出项至自定义无障碍浮层菜单（支持图标/勾号/键盘导航/Esc 关闭），并支持 Overlay 遮罩与原生全屏。",
       },
       {
         title: "Base64URL 状态协议与精准帧 Copy for AI",

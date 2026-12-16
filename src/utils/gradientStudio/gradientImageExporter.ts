@@ -21,7 +21,7 @@ import type {
   SceneOverlayConfig,
   WallpaperAspect,
 } from "../../types/gradientStudio.ts";
-import { getWallpaperResolution, isShaderMode, sortStops } from "./engine.ts";
+import { getEffectiveStops, getWallpaperResolution, isShaderMode, sortStops } from "./engine.ts";
 import { renderShaderToOffscreenCanvas } from "./webgl/shaderRenderer.ts";
 
 export interface SceneExportOptions {
@@ -289,6 +289,7 @@ function drawSceneOverlayOnCanvas(
   height: number,
   scene: PreviewScene,
   overlay: SceneOverlayConfig,
+  accentHex: string = "#7C3AED",
 ): void {
   const isLightText = overlay.theme === "light";
   const ink = isLightText ? "#FFFFFF" : "#161616";
@@ -338,6 +339,136 @@ function drawSceneOverlayOnCanvas(
       ctx.font = `400 ${Math.round(minSide * 0.026)}px ${fontStack}`;
       ctx.fillText(subtitle, width / 2, cardY + cardH * 0.62, cardW * 0.82);
     }
+  } else if (scene === "pass") {
+    // 3D Dev Pass Ticket vector rendering (notch card + perforation + details + barcode + seat)
+    const isDarkCard = overlay.theme === "light";
+    const cardBg = isDarkCard ? "#1E1E24" : "#FFFFFF";
+    const cardBorder = isDarkCard
+      ? "rgba(255, 255, 255, 0.14)"
+      : "rgba(22, 22, 22, 0.14)";
+    const cardInk = isDarkCard ? "#FFFFFF" : "#161616";
+    const cardMuted = isDarkCard
+      ? "rgba(255, 255, 255, 0.62)"
+      : "rgba(22, 22, 22, 0.6)";
+
+    const cardH = Math.round(height * 0.78);
+    const cardW = Math.round(Math.min(width * 0.44, cardH * 0.64));
+    const cardX = Math.round((width - cardW) / 2);
+    const cardY = Math.round((height - cardH) / 2);
+    const radius = Math.round(cardW * 0.06);
+    const perfY = Math.round(cardY + cardH * 0.72);
+    const notchR = Math.round(cardW * 0.045);
+
+    drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, radius);
+    ctx.fillStyle = cardBg;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, Math.round(minSide * 0.002));
+    ctx.strokeStyle = cardBorder;
+    ctx.stroke();
+
+    // Subtle top ambient accent glow inside ticket
+    const glow = ctx.createRadialGradient(
+      cardX + cardW * 0.5,
+      cardY + cardH * 0.12,
+      0,
+      cardX + cardW * 0.5,
+      cardY + cardH * 0.12,
+      cardW * 0.75,
+    );
+    const { r: ar, g: ag, b: ab } = hexToRgb(accentHex);
+    glow.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, 0.22)`);
+    glow.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0)`);
+    ctx.save();
+    drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, radius);
+    ctx.clip();
+    ctx.fillStyle = glow;
+    ctx.fillRect(cardX, cardY, cardW, cardH * 0.55);
+    ctx.restore();
+
+    // Header: logo + Dev Pass pill
+    const padX = Math.round(cardW * 0.09);
+    const topY = Math.round(cardY + cardH * 0.08);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = cardInk;
+    ctx.font = `700 ${Math.round(cardW * 0.048)}px ${fontStack}`;
+    ctx.fillText("WEB BOX", cardX + padX, topY);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = accentHex;
+    ctx.font = `600 ${Math.round(cardW * 0.042)}px ${fontStack}`;
+    ctx.fillText("DEV PASS", cardX + cardW - padX, topY);
+
+    // Title & Subtitle
+    ctx.textAlign = "left";
+    ctx.fillStyle = cardInk;
+    ctx.font = `700 ${Math.round(cardW * 0.11)}px ${fontStack}`;
+    ctx.fillText(title, cardX + padX, Math.round(cardY + cardH * 0.27), cardW - padX * 2);
+    if (subtitle) {
+      ctx.fillStyle = cardMuted;
+      ctx.font = `400 ${Math.round(cardW * 0.048)}px ${fontStack}`;
+      ctx.fillText(
+        subtitle,
+        cardX + padX,
+        Math.round(cardY + cardH * 0.37),
+        cardW - padX * 2,
+      );
+    }
+
+    // 2x2 Info Grid
+    const infoItems = [
+      ["NAME", "Alex Developer"],
+      ["DATE", "Oct 24, 2026"],
+      ["VENUE", "Neon Nexus Arena"],
+      ["GATEWAY", "Sector 7G"],
+    ];
+    infoItems.forEach(([k, v], idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const ix = cardX + padX + col * Math.round((cardW - padX * 2) * 0.52);
+      const iy = Math.round(cardY + cardH * (0.49 + row * 0.1));
+      ctx.fillStyle = cardMuted;
+      ctx.font = `600 ${Math.round(cardW * 0.032)}px ${fontStack}`;
+      ctx.fillText(k, ix, iy);
+      ctx.fillStyle = cardInk;
+      ctx.font = `500 ${Math.round(cardW * 0.042)}px ${fontStack}`;
+      ctx.fillText(v, ix, iy + Math.round(cardH * 0.036), Math.round(cardW * 0.42));
+    });
+
+    // Perforation dashed line & side notches
+    ctx.save();
+    ctx.setLineDash([Math.round(cardW * 0.025), Math.round(cardW * 0.02)]);
+    ctx.strokeStyle = cardBorder;
+    ctx.lineWidth = Math.max(2, Math.round(minSide * 0.002));
+    ctx.beginPath();
+    ctx.moveTo(cardX + notchR, perfY);
+    ctx.lineTo(cardX + cardW - notchR, perfY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Stub: Barcode bars + Seat 42
+    const stubY = Math.round(perfY + (cardY + cardH - perfY) * 0.34);
+    const barH = Math.round((cardY + cardH - perfY) * 0.34);
+    const barWidths = [3, 2, 5, 2, 4, 2, 3, 5, 2, 3, 4, 2, 5, 2, 3];
+    let bx = cardX + padX;
+    const unit = Math.max(2, Math.round(cardW * 0.008));
+    ctx.fillStyle = cardInk;
+    for (let i = 0; i < barWidths.length; i += 1) {
+      const bw = barWidths[i] * unit;
+      ctx.fillRect(bx, stubY, bw, barH);
+      bx += bw + unit * 1.4;
+    }
+    ctx.fillStyle = cardMuted;
+    ctx.font = `500 ${Math.round(cardW * 0.034)}px monospace`;
+    ctx.fillText("UI-77-9X04-DEV", cardX + padX, stubY + barH + Math.round(cardH * 0.036));
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = cardMuted;
+    ctx.font = `600 ${Math.round(cardW * 0.034)}px ${fontStack}`;
+    ctx.fillText("SEAT", cardX + cardW - padX, stubY + Math.round(barH * 0.2));
+    ctx.fillStyle = accentHex;
+    ctx.font = `700 ${Math.round(cardW * 0.12)}px ${fontStack}`;
+    ctx.fillText("42", cardX + cardW - padX, stubY + Math.round(barH * 0.85));
   } else if (scene === "app") {
     const phoneH = Math.round(height * 0.78);
     const phoneW = Math.round(Math.min(width * 0.42, phoneH * 0.52));
@@ -416,6 +547,12 @@ async function encodeGradientStateToBlob(
     sceneExport!.scene !== "wallpaper" &&
     state.mode !== "text";
 
+  const effectiveStops = getEffectiveStops(state);
+  const accentHex =
+    effectiveStops[Math.min(1, effectiveStops.length - 1)]?.color ??
+    effectiveStops[0]?.color ??
+    "#7C3AED";
+
   if (isShaderMode(state.mode)) {
     const { width, height } = getWallpaperResolution(aspect);
     const offscreen = renderShaderToOffscreenCanvas(
@@ -442,6 +579,7 @@ async function encodeGradientStateToBlob(
             height,
             sceneExport!.scene,
             sceneExport!.overlay,
+            accentHex,
           );
           return await exportPaletteCanvasToBlob(composite);
         }
@@ -462,6 +600,7 @@ async function encodeGradientStateToBlob(
         canvas.height,
         sceneExport!.scene,
         sceneExport!.overlay,
+        accentHex,
       );
     }
   }

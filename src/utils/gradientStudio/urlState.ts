@@ -51,6 +51,7 @@ const VALID_SCENES = new Set<PreviewScene>([
   "hero",
   "wallpaper",
   "glass",
+  "pass",
   "app",
   "poster",
 ]);
