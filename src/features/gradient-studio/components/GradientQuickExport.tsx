@@ -31,6 +31,7 @@ export interface GradientQuickExportProps {
   includeSceneInPng: boolean;
   videoDuration: VideoDurationSeconds;
   recordingProgress: { elapsed: number; total: number } | null;
+  getCurrentTime: () => number;
   onToggleIncludeSceneInPng: (checked: boolean) => void;
   onChangeVideoDuration: (duration: VideoDurationSeconds) => void;
   onCopyCode: (code: string, formatLabel: string) => void;
@@ -46,6 +47,7 @@ export default function GradientQuickExport({
   includeSceneInPng,
   videoDuration,
   recordingProgress,
+  getCurrentTime,
   onToggleIncludeSceneInPng,
   onChangeVideoDuration,
   onCopyCode,
@@ -82,10 +84,14 @@ export default function GradientQuickExport({
   );
 
   const handleCopy = () => {
+    const liveCode =
+      format === "react" || format === "html"
+        ? generateGradientCode(state, format, { time: getCurrentTime() })
+        : code;
     const fmtLabel =
       GRADIENT_EXPORT_FORMATS.find((f) => f.id === format)?.label ??
       format.toUpperCase();
-    onCopyCode(code, fmtLabel);
+    onCopyCode(liveCode, fmtLabel);
     setCopied(true);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -196,7 +202,13 @@ export default function GradientQuickExport({
             <button
               type="button"
               className="gs-qe-btn"
-              onClick={() => onDownloadHtml(code)}
+              onClick={() =>
+                onDownloadHtml(
+                  generateGradientCode(state, "html", {
+                    time: getCurrentTime(),
+                  }),
+                )
+              }
             >
               <FileCode size={13} aria-hidden="true" />
               <span className="gs-hide-sm">{label("downloadHtml")}</span>

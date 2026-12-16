@@ -55,6 +55,7 @@ import {
   MIN_GRADIENT_STOPS,
   MIN_MESH_NODES,
   applyPaletteColorsToState,
+  aspectToRatioIndex,
   createGradientId,
   createMeshNodesFromColors,
   extractColorsForPalette,
@@ -64,6 +65,7 @@ import {
   prefersReducedMotion,
   randomizeMeshPositions,
   reverseStops,
+  roundTime4,
   stateFromPreset,
 } from "../../utils/gradientStudio/engine.ts";
 import {
@@ -74,6 +76,7 @@ import { GRADIENT_PRESETS } from "../../utils/gradientStudio/presets.ts";
 import {
   buildShareableGradientUrl,
   parseGradientFromQuery,
+  resolveGradientSlug,
 } from "../../utils/gradientStudio/urlState.ts";
 import {
   downloadVideoBlob,
@@ -135,6 +138,9 @@ export default function GradientStudioPage() {
       if (validColors.length >= 2) {
         return {
           state: applyPaletteColorsToState(base, validColors),
+          presetId: GRADIENT_PRESETS[0].id,
+          aspectRatio: "16:9" as WallpaperAspect,
+          initialTime: 0,
           scene: "clean" as PreviewScene,
           overlayPatch: undefined as Partial<SceneOverlayConfig> | undefined,
         };
@@ -144,24 +150,30 @@ export default function GradientStudioPage() {
     if (fromUrl) {
       return {
         state: fromUrl.state,
+        presetId: fromUrl.slug ?? GRADIENT_PRESETS[0].id,
+        aspectRatio: fromUrl.aspectRatio ?? ("16:9" as WallpaperAspect),
+        initialTime: fromUrl.initialTime ?? 0,
         scene: fromUrl.scene ?? ("clean" as PreviewScene),
         overlayPatch: fromUrl.overlayPatch,
       };
     }
     return {
       state: base,
+      presetId: GRADIENT_PRESETS[0].id,
+      aspectRatio: "16:9" as WallpaperAspect,
+      initialTime: 0,
       scene: "clean" as PreviewScene,
       overlayPatch: undefined as Partial<SceneOverlayConfig> | undefined,
     };
   })();
 
   const [activePresetId, setActivePresetId] = useState<string>(
-    GRADIENT_PRESETS[0].id,
+    () => initialHydration.presetId,
   );
   const [state, setState] = useState<GradientStudioState>(
     () => initialHydration.state,
   );
-  const shaderTimeRef = useRef<number>(0);
+  const shaderTimeRef = useRef<number>(initialHydration.initialTime);
   const webglCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const recordingHandleRef = useRef<VideoRecordingHandle | null>(null);
   const [scene, setScene] = useState<PreviewScene>(
@@ -179,8 +191,9 @@ export default function GradientStudioPage() {
     elapsed: number;
     total: number;
   } | null>(null);
-  const [wallpaperAspect, setWallpaperAspect] =
-    useState<WallpaperAspect>("16:9");
+  const [wallpaperAspect, setWallpaperAspect] = useState<WallpaperAspect>(
+    () => initialHydration.aspectRatio,
+  );
   const [selectedStopIndex, setSelectedStopIndex] = useState<number>(0);
   const [selectedMeshIndex, setSelectedMeshIndex] = useState<number>(0);
   const [showMeshHandles, setShowMeshHandles] = useState<boolean>(true);
@@ -223,6 +236,7 @@ export default function GradientStudioPage() {
     (index: number, patch: { color?: string; position?: number }) => {
       setState((prev) => ({
         ...prev,
+        mix: patch.color && prev.mix === 0 ? 100 : prev.mix,
         stops: prev.stops.map((stop, idx) =>
           idx === index
             ? {
@@ -438,6 +452,18 @@ export default function GradientStudioPage() {
     shaderTimeRef.current = timeSeconds;
   }, []);
 
+  const getCurrentTime = useCallback(
+    () => roundTime4(shaderTimeRef.current),
+    [],
+  );
+
+  const handleUpdateMix = useCallback((mix: number) => {
+    setState((prev) => ({
+      ...prev,
+      mix: Math.min(100, Math.max(0, Math.round(mix))),
+    }));
+  }, []);
+
   const handleWebGLCanvasReady = useCallback(
     (canvas: HTMLCanvasElement | null) => {
       webglCanvasRef.current = canvas;
@@ -453,16 +479,19 @@ export default function GradientStudioPage() {
   );
 
   const handleResetCurrentPreset = useCallback(() => {
-    const preset =
-      GRADIENT_PRESETS.find((p) => p.id === activePresetId) ??
-      GRADIENT_PRESETS[0];
+    const presetIdx = Math.max(
+      0,
+      GRADIENT_PRESETS.findIndex((p) => p.id === activePresetId),
+    );
+    const preset = GRADIENT_PRESETS[presetIdx] ?? GRADIENT_PRESETS[0];
     setState((prev) => {
       const reset = stateFromPreset(
         preset,
         prev.textConfig,
         prefersReducedMotion(),
+        presetIdx,
       );
-      return { ...reset, mode: prev.mode };
+      return { ...reset, mode: prev.mode, mix: 0 };
     });
     setSceneOverlay((prev) => ({ ...prev, overlayOpacity: 0 }));
     setSelectedStopIndex(0);
@@ -471,8 +500,14 @@ export default function GradientStudioPage() {
   }, [activePresetId, label]);
 
   const handleCopyShareLink = useCallback(async () => {
+    const slug = resolveGradientSlug(state, activePresetId);
     const url = buildShareableGradientUrl({
       state,
+      slug,
+      language: isZh ? "zh" : "en",
+      aspectRatio: wallpaperAspect,
+      ratio: aspectToRatioIndex(wallpaperAspect),
+      time: getCurrentTime(),
       scene,
       overlay: sceneOverlay,
     });
@@ -482,12 +517,25 @@ export default function GradientStudioPage() {
     } else {
       toast.error(label("copyFailed"));
     }
-  }, [state, scene, sceneOverlay, label]);
+  }, [
+    state,
+    activePresetId,
+    isZh,
+    wallpaperAspect,
+    getCurrentTime,
+    scene,
+    sceneOverlay,
+    label,
+  ]);
 
   const handleCopyForAi = useCallback(async () => {
+    const slug = resolveGradientSlug(state, activePresetId);
     const prompt = generateAiIntegrationPrompt(state, {
       lang: isZh ? "zh" : "en",
+      slug,
       aspectRatio: wallpaperAspect,
+      ratio: aspectToRatioIndex(wallpaperAspect),
+      time: getCurrentTime(),
       scene,
       overlay: sceneOverlay,
     });
@@ -497,7 +545,16 @@ export default function GradientStudioPage() {
     } else {
       toast.error(label("copyFailed"));
     }
-  }, [state, isZh, wallpaperAspect, scene, sceneOverlay, label]);
+  }, [
+    state,
+    activePresetId,
+    isZh,
+    wallpaperAspect,
+    getCurrentTime,
+    scene,
+    sceneOverlay,
+    label,
+  ]);
 
   const handleDownloadHtml = useCallback(
     (html: string) => {
@@ -577,9 +634,13 @@ export default function GradientStudioPage() {
 
   const handleApplyPreset = useCallback(
     (preset: GradientPreset) => {
+      const idx = Math.max(
+        0,
+        GRADIENT_PRESETS.findIndex((p) => p.id === preset.id),
+      );
       setActivePresetId(preset.id);
       setState((prev) =>
-        stateFromPreset(preset, prev.textConfig, prefersReducedMotion()),
+        stateFromPreset(preset, prev.textConfig, prefersReducedMotion(), idx),
       );
       setSelectedStopIndex(0);
       setSelectedMeshIndex(0);
@@ -831,6 +892,7 @@ export default function GradientStudioPage() {
             onRegenerateMeshFromColors={handleRegenerateMeshFromColors}
             onUpdateGrain={handleUpdateGrain}
             onUpdateAnimation={handleUpdateAnimation}
+            onUpdateMix={handleUpdateMix}
             onRandomizeSeed={handleRandomizeSeed}
             onUpdateTextConfig={handleUpdateTextConfig}
             onUpdateSceneOverlay={handleUpdateSceneOverlay}
@@ -847,6 +909,7 @@ export default function GradientStudioPage() {
               wallpaperAspect={wallpaperAspect}
               selectedMeshIndex={selectedMeshIndex}
               showMeshHandles={showMeshHandles}
+              initialShaderTime={initialHydration.initialTime}
               onChangeScene={setScene}
               onUpdateSceneOverlay={handleUpdateSceneOverlay}
               onChangeWallpaperAspect={setWallpaperAspect}
@@ -866,6 +929,7 @@ export default function GradientStudioPage() {
               includeSceneInPng={includeSceneInPng}
               videoDuration={videoDuration}
               recordingProgress={recordingProgress}
+              getCurrentTime={getCurrentTime}
               onToggleIncludeSceneInPng={setIncludeSceneInPng}
               onChangeVideoDuration={setVideoDuration}
               onCopyCode={handleCopyCode}

@@ -10,8 +10,8 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     quickStart: [
       "Pick one of 5 modes in the top toolbar: Basic, Mesh, Aurora (WebGL), Liquid (WebGL), or Gradient Text—or click Copy link / Copy for AI / Import Palette / Send to Color Palette.",
       "Edit stops or mesh nodes in the left panel (Aurora/Liquid highlight Shadows, Midtones, and Highlights roles); use Reset to restore the active preset defaults at any time.",
-      "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Random Seed, and Grain / Noise texture, or apply any of the 17 curated presets.",
-      "Preview on Clean Canvas, Hero, Wallpaper, or More Scenes (Glass Card / App Preview / Poster) with Overlay scrim (0%–75%) and live WCAG 2.1 contrast badge, or click Full screen ↗ for immersive inspection.",
+      "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Color Mix (0%–100% between preset & custom colors), Random Seed, and Grain / Noise texture, or apply any of the 18 curated presets (including Halo).",
+      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), or More Scenes (Glass Card / App Preview / Poster) with Overlay scrim (0%–75%) and live WCAG 2.1 contrast badge, or click Full screen ↗ for immersive inspection.",
       "Export CSS, Tailwind, React (including zero-dependency native WebGL components), GLSL, or standalone offline HTML; download 4K PNGs (with optional Include scene in PNG) or record 5s/10s WebM videos natively.",
     ],
     features: [
@@ -26,9 +26,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card (backdrop-filter blur), App Mobile Frame, and Editorial Poster; adjust Overlay opacity (0%–75%) with live WCAG 2.1 contrast recalculation, or launch native Fullscreen with auto-fading controls.",
       },
       {
-        title: "URL Link Sharing & Engineering Copy for AI",
+        title: "Base64URL Link Sharing & Exact-Frame Copy for AI",
         description:
-          "Serialize your active mode, colors, grain, zoom, shader parameters, scene, and overlay into a compact shareable URL (Copy link) that restores 100% faithfully, or click Copy for AI to copy a 5-section integration prompt (safety guard, single-line JSON snapshot, zero-dependency TSX component, mount rules, and verification checklist) following your active locale.",
+          "Click Copy link to encode your mode, colors, mix, grain, zoom, ratio (0–3), paused state, and exact 4-decimal animation timestamp into a compact UTF-8 safe ?edit=<base64url> link, or click Copy for AI to generate a 5-section integration prompt with matching initialTime/paused React component defaults and exclusive-create (wx) safety rules.",
       },
       {
         title: "HTML Single-File, Native WebM Video & Scene-Aware 4K PNG",
@@ -61,8 +61,8 @@ export const gradientStudioGuide: LocalizedToolGuide = {
     quickStart: [
       "在顶部单行工具栏切换五种模式（基础 / 弥散 / 极光 / 流体 / 渐变文字），或使用「复制链接」「Copy for AI」「导入配色」「发送到配色工具」。",
       "在左侧控制面板编辑颜色节点（极光/流体模式前 3 色自带暗部 / 中间调 / 高光语义标注），随时可点击「重置」还原当前预设初始参数。",
-      "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、随机相位种子与噪点颗粒，或应用 17 套精选预设。",
-      "在右侧画布切换纯净、首屏、壁纸或「更多场景 ▾」（毛玻璃卡片 / App 预览 / 海报），通过 Overlay 遮罩滑块（0%–75%）联动 WCAG 2.1 对比度徽章，或点击「全屏 ↗」沉浸预览。",
+      "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、配色混合 Mix（0%–100%）、随机相位种子与噪点颗粒，或应用 18 套精选预设（含 Halo 柔和光晕）。",
+      "在右侧画布顶部切换纯净、首屏、壁纸（支持 16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）或「更多场景 ▾」（毛玻璃卡片 / App 预览 / 海报），通过 Overlay 遮罩滑块（0%–75%）联动 WCAG 2.1 对比度徽章，或点击「全屏 ↗」沉浸预览。",
       "在下方定高快捷导出区复制 CSS / Tailwind / React（原生 WebGL 组件）/ GLSL / 独立 HTML（支持下载 .html），按需勾选「导出 PNG 包含实景」，或在极光/流体模式下录制 5s/10s 原生 WebM 视频。",
     ],
     features: [
@@ -77,9 +77,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "内置纯净、首屏、壁纸及「更多场景」（毛玻璃卡片、极简 App 手机框、杂志海报），支持 0%–75% Overlay 遮罩实时联动 WCAG 2.1 对比度徽章，并支持原生全屏预览（静止 2 秒自动淡出悬浮控件）。",
       },
       {
-        title: "URL 参数分享与工程化 Copy for AI 集成指令",
+        title: "Base64URL 状态协议与精准帧 Copy for AI",
         description:
-          "「复制链接」将当前模式、颜色、噪点、缩放、着色器参数与实景配置编码为紧凑 URL 参数，打开即 100% 还原；「Copy for AI」跟随界面语言生成 5 段式工程化集成提示词（安全防覆盖边界、单行 JSON 配置快照、零依赖自包含 TSX 组件源码、标准容器挂载写法与 3 项验收自检清单），可直接粘贴给 Cursor / Claude Code 落地。",
+          "「复制链接」使用 UTF-8 安全的 Base64URL 将模式、配色、Mix、噪点、Zoom、标准画幅索引（0~3）、暂停状态与精确 4 位小数运行时间编码为 ?edit=<base64url> 分享链接；「Copy for AI」实时采集当前帧并生成含 initialTime/paused 默认 Props 与防覆写（wx）规则的 5 段式工程化集成提示词。",
       },
       {
         title: "独立 HTML、原生 WebM 视频录制与含实景 4K PNG 导出",

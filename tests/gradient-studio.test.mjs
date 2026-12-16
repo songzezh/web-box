@@ -6,6 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   applyPaletteColorsToState,
+  aspectToRatioIndex,
   buildBasicGradientCss,
   buildGrainSvgDataUri,
   buildMeshGradientLayers,
@@ -14,8 +15,10 @@ import {
   createStopsFromColors,
   evaluateHeroContrast,
   extractColorsForPalette,
+  getEffectiveStops,
   getWallpaperResolution,
   randomizeMeshPositions,
+  ratioIndexToAspect,
   reverseStops,
   stateFromPreset,
 } from "../src/utils/gradientStudio/engine.ts";
@@ -30,6 +33,8 @@ import { getWallpaperFileName } from "../src/utils/gradientStudio/gradientImageE
 import { hexColorsToFloatArray } from "../src/utils/gradientStudio/webgl/shaderRenderer.ts";
 import {
   buildShareableGradientUrl,
+  decodeBase64Url,
+  encodeBase64Url,
   parseGradientFromQuery,
   serializeGradientToQuery,
 } from "../src/utils/gradientStudio/urlState.ts";
@@ -236,26 +241,51 @@ test("Phase 3 URL state round-trip, malformed fallback, HTML export, Copy for AI
     overlayOpacity: 40,
   };
 
-  const query = serializeGradientToQuery({ state, scene: "glass", overlay });
-  assert.ok(query.includes("m=aurora"));
+  const query = serializeGradientToQuery({
+    state,
+    slug: "halo",
+    language: "zh",
+    ratio: 3,
+    time: 89.7945,
+    scene: "glass",
+    overlay,
+  });
+  assert.ok(query.includes("edit="));
   assert.ok(query.includes("sc=glass"));
   assert.ok(query.includes("ov=40"));
 
+  // UTF-8 Base64URL safety
+  const utf8RoundTrip = decodeBase64Url(encodeBase64Url('{"name":"渐变实验室"}'));
+  assert.equal(utf8RoundTrip, '{"name":"渐变实验室"}');
+
   const url = buildShareableGradientUrl(
-    { state, scene: "glass", overlay },
+    {
+      state,
+      slug: "halo",
+      language: "zh",
+      ratio: 3,
+      time: 89.7945,
+      scene: "glass",
+      overlay,
+    },
     "https://example.test/",
   );
-  assert.ok(url.startsWith("https://example.test/#/design/gradient-studio?"));
+  assert.ok(url.startsWith("https://example.test/#/design/gradient-studio?edit="));
 
   const parsed = parseGradientFromQuery(query, stateFromPreset(GRADIENT_PRESETS[0]));
   assert.ok(parsed);
   assert.equal(parsed.state.mode, "aurora");
+  assert.equal(parsed.slug, "halo");
+  assert.equal(parsed.ratio, 3);
+  assert.equal(parsed.aspectRatio, "9:16");
+  assert.equal(parsed.initialTime, 89.7945);
   assert.equal(parsed.state.animation.zoom, 185);
   assert.equal(parsed.state.animation.seed, 321);
   assert.equal(parsed.scene, "glass");
   assert.equal(parsed.overlayPatch?.overlayOpacity, 40);
 
-  // Malformed query safely falls back without throwing
+  // Malformed Base64URL and legacy malformed query safely fall back without throwing
+  assert.equal(parseGradientFromQuery("?edit=!!!not-valid-base64!!!", state), null);
   const malformed = parseGradientFromQuery(
     "?m=invalid&c=ZZZZZZ&an=bad,NaN,999,-5,abc,9999&ov=999",
     stateFromPreset(GRADIENT_PRESETS[0]),
@@ -300,28 +330,36 @@ test("Copy for AI 5-section engineering prompt covers all 5 modes in en and zh w
       animation: { ...base.animation, zoom: 165, speed: 1.4, seed: 77 },
     };
     assert.equal(resolveSemanticComponentName(modeState), expectedName);
-    const snap = buildGradientAiSnapshot(modeState, { aspectRatio: "16:9" });
-    assert.equal(snap.mode, mode);
-    assert.equal(snap.componentName, expectedName);
-    assert.equal(snap.zoom, 165);
+    const snap = buildGradientAiSnapshot(modeState, {
+      aspectRatio: "4:5",
+      time: 103.3192,
+    });
+    assert.equal(snap.ratio, 2);
+    assert.equal(snap.time, 103.3192);
+    assert.equal(snap.params.zoom, 165);
 
     for (const lang of ["en", "zh"]) {
       const prompt = generateAiIntegrationPrompt(modeState, {
         lang,
-        aspectRatio: "16:9",
+        aspectRatio: "4:5",
+        time: 103.3192,
       });
       assert.ok(prompt.includes("Keep the existing layout, copy and links."));
       assert.ok(prompt.includes(`${expectedName}.tsx`));
       assert.ok(prompt.includes(`export default ${expectedName};`));
       assert.ok(prompt.includes(`import ${expectedName} from "./${expectedName}";`));
+      assert.ok(prompt.includes('flag: "wx"'));
 
-      // Verify embedded JSON snapshot is valid single-line JSON
+      // Verify embedded JSON snapshot is valid single-line JSON with exact ratio & time
       const jsonMatch = prompt.match(/```json\n([^\n]+)\n```/);
       assert.ok(jsonMatch, `Expected single-line JSON snapshot for ${mode}/${lang}`);
       const parsed = JSON.parse(jsonMatch[1]);
-      assert.equal(parsed.mode, mode);
-      assert.equal(parsed.componentName, expectedName);
+      assert.equal(parsed.ratio, 2);
+      assert.equal(parsed.time, 103.3192);
 
+      if (mode === "aurora" || mode === "liquid") {
+        assert.ok(prompt.includes("initialTime = 103.3192"));
+      }
       if (mode === "text") {
         assert.ok(prompt.includes(`<${expectedName}>`));
       } else {
@@ -329,4 +367,27 @@ test("Copy for AI 5-section engineering prompt covers all 5 modes in en and zh w
       }
     }
   }
+
+  // Halo preset, ratio mapping, and mix color blending
+  const halo = GRADIENT_PRESETS.find((p) => p.id === "halo");
+  assert.ok(halo);
+  assert.deepEqual(
+    halo.stops.map((s) => s.color),
+    ["#211642", "#BB68EE", "#FFDFB9"],
+  );
+  const haloState = stateFromPreset(halo);
+  assert.equal(resolveSemanticComponentName(haloState, "halo"), "HaloGradientBackground");
+  const customMixed = {
+    ...haloState,
+    stops: haloState.stops.map((s) => ({ ...s, color: "#FFFFFF" })),
+    mix: 50,
+  };
+  const blended = getEffectiveStops(customMixed);
+  assert.notEqual(blended[0].color, "#211642");
+  assert.notEqual(blended[0].color, "#FFFFFF");
+  assert.equal(aspectToRatioIndex("16:9"), 0);
+  assert.equal(aspectToRatioIndex("1:1"), 1);
+  assert.equal(aspectToRatioIndex("4:5"), 2);
+  assert.equal(aspectToRatioIndex("9:16"), 3);
+  assert.equal(ratioIndexToAspect(2), "4:5");
 });

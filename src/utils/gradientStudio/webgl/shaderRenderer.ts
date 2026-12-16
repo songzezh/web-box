@@ -309,7 +309,7 @@ export class WebGLGradientRenderer {
   }
 
   public getCurrentTime(): number {
-    return this.elapsedSeconds;
+    return Math.round(this.elapsedSeconds * 10000) / 10000;
   }
 
   private shouldAnimate(): boolean {

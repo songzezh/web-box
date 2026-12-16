@@ -213,7 +213,35 @@ export const GRADIENT_PRESETS: readonly GradientPreset[] = [
     ],
     grain: { enabled: true, opacity: 0.22, scale: 0.85 },
   },
-  // ── Phase 2: Aurora & Liquid WebGL Shader Presets ──
+  // ── Phase 2 & 3: Halo, Aurora & Liquid WebGL Shader Presets ──
+  {
+    id: "halo",
+    name: { zh: "Halo 柔和光晕", en: "Halo" },
+    category: "aurora",
+    mode: "aurora",
+    basicType: "linear",
+    angle: 135,
+    stops: [
+      { color: "#211642", position: 0 },
+      { color: "#BB68EE", position: 50 },
+      { color: "#FFDFB9", position: 100 },
+    ],
+    meshBaseColor: "#211642",
+    meshNodes: [
+      { color: "#211642", x: 18, y: 24, spread: 60 },
+      { color: "#BB68EE", x: 54, y: 46, spread: 58 },
+      { color: "#FFDFB9", x: 80, y: 72, spread: 56 },
+    ],
+    grain: { enabled: true, opacity: 0.12, scale: 1.0 },
+    animation: {
+      enabled: true,
+      speed: 1.0,
+      complexity: 2.5,
+      scale: 1.15,
+      seed: 42,
+      zoom: 100,
+    },
+  },
   {
     id: "aurora-borealis-violet",
     name: { zh: "北极光青紫幕帘", en: "Aurora Borealis Violet" },

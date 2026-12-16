@@ -20,6 +20,7 @@ import type {
   GrainConfig,
   GradientMode,
   GradientPreset,
+  GradientRatioIndex,
   GradientStop,
   GradientStudioState,
   GradientTextConfig,
@@ -82,7 +83,7 @@ export function normalizeAnimationConfig(
  * Extract 2..6 canonical HEX colors for WebGL shader uniforms.
  */
 export function getShaderColors(state: GradientStudioState): string[] {
-  const ordered = sortStops(state.stops)
+  const ordered = getEffectiveStops(state)
     .map((s) => normalizeHex(s.color))
     .filter((c): c is string => Boolean(c))
     .slice(0, MAX_SHADER_COLORS);
@@ -92,11 +93,74 @@ export function getShaderColors(state: GradientStudioState): string[] {
 
 export const WALLPAPER_RESOLUTIONS: readonly WallpaperResolution[] = [
   { aspect: "16:9", width: 1920, height: 1080, label: "16:9 (FHD)" },
-  { aspect: "4k", width: 3840, height: 2160, label: "4K (UHD)" },
-  { aspect: "9:16", width: 1080, height: 1920, label: "9:16 (Mobile)" },
   { aspect: "1:1", width: 1440, height: 1440, label: "1:1 (Square)" },
+  { aspect: "4:5", width: 1080, height: 1350, label: "4:5 (Social)" },
+  { aspect: "9:16", width: 1080, height: 1920, label: "9:16 (Mobile)" },
   { aspect: "3:4", width: 1440, height: 1920, label: "3:4 (Poster)" },
+  { aspect: "4k", width: 3840, height: 2160, label: "4K (UHD)" },
 ] as const;
+
+export function aspectToRatioIndex(aspect: WallpaperAspect): GradientRatioIndex {
+  switch (aspect) {
+    case "1:1":
+      return 1;
+    case "4:5":
+    case "3:4":
+      return 2;
+    case "9:16":
+      return 3;
+    case "16:9":
+    case "4k":
+    default:
+      return 0;
+  }
+}
+
+export function ratioIndexToAspect(ratio: GradientRatioIndex): WallpaperAspect {
+  switch (ratio) {
+    case 1:
+      return "1:1";
+    case 2:
+      return "4:5";
+    case 3:
+      return "9:16";
+    case 0:
+    default:
+      return "16:9";
+  }
+}
+
+export function roundTime4(seconds: number): number {
+  if (!Number.isFinite(seconds) || seconds < 0) return 0;
+  return Math.round(seconds * 10000) / 10000;
+}
+
+export function blendHexColors(baseHex: string, targetHex: string, t: number): string {
+  const f = clamp(t, 0, 1);
+  if (f <= 0.001) return normalizeHex(baseHex) ?? DEFAULT_BASE_COLOR;
+  if (f >= 0.999) return normalizeHex(targetHex) ?? DEFAULT_BASE_COLOR;
+  const a = hexToRgb(baseHex);
+  const b = hexToRgb(targetHex);
+  return rgbToHex({
+    r: a.r + (b.r - a.r) * f,
+    g: a.g + (b.g - a.g) * f,
+    b: a.b + (b.b - a.b) * f,
+  });
+}
+
+export function getEffectiveStops(state: GradientStudioState): GradientStop[] {
+  const ordered = sortStops(state.stops);
+  const baseList = state.presetBaseColors;
+  if (!baseList || baseList.length === 0) return ordered;
+  const t = clamp(state.mix ?? 100, 0, 100) / 100;
+  return ordered.map((stop, idx) => {
+    const baseHex = baseList[idx % baseList.length] ?? stop.color;
+    return {
+      ...stop,
+      color: blendHexColors(baseHex, stop.color, t),
+    };
+  });
+}
 
 export const QUICK_ANGLES: readonly number[] = [
   0, 45, 90, 135, 180, 225, 270, 315,
@@ -309,13 +373,14 @@ export function getActiveGradientBackground(state: GradientStudioState): {
       ),
     };
   }
-  const primary = state.stops[0]?.color ?? DEFAULT_BASE_COLOR;
+  const effectiveStops = getEffectiveStops(state);
+  const primary = effectiveStops[0]?.color ?? DEFAULT_BASE_COLOR;
   return {
     backgroundColor: normalizeHex(primary) ?? DEFAULT_BASE_COLOR,
     backgroundImage:
       state.mode === "text"
-        ? buildTextGradientCss(state.textConfig.angle, state.stops)
-        : buildBasicGradientCss(state.basicType, state.angle, state.stops),
+        ? buildTextGradientCss(state.textConfig.angle, effectiveStops)
+        : buildBasicGradientCss(state.basicType, state.angle, effectiveStops),
   };
 }
 
@@ -413,17 +478,22 @@ export function stateFromPreset(
   preset: GradientPreset,
   preserveText?: GradientTextConfig,
   reducedMotion: boolean = false,
+  presetIndex: number = 0,
 ): GradientStudioState {
   const defaultAnimEnabled = isShaderMode(preset.mode) ? !reducedMotion : false;
+  const normalizedStops = preset.stops.map((s, idx) => ({
+    id: createGradientId("stop", idx),
+    color: normalizeHex(s.color) ?? DEFAULT_BASE_COLOR,
+    position: clamp(s.position, 0, 100),
+  }));
   return {
     mode: preset.mode,
     basicType: preset.basicType,
     angle: preset.angle,
-    stops: preset.stops.map((s, idx) => ({
-      id: createGradientId("stop", idx),
-      color: normalizeHex(s.color) ?? DEFAULT_BASE_COLOR,
-      position: clamp(s.position, 0, 100),
-    })),
+    stops: normalizedStops,
+    presetBaseColors: normalizedStops.map((s) => s.color),
+    mix: 0,
+    presetIndex,
     meshBaseColor: normalizeHex(preset.meshBaseColor) ?? "#0F172A",
     meshNodes: preset.meshNodes.map((n, idx) => ({
       id: createGradientId("mesh", idx),
@@ -447,10 +517,6 @@ export function stateFromPreset(
   };
 }
 
-/**
- * Apply an external palette (array of HEX strings) onto an existing GradientStudioState,
- * updating both basic stops and mesh nodes so switching modes stays cohesive.
- */
 export function applyPaletteColorsToState(
   prev: GradientStudioState,
   colors: readonly string[],
@@ -462,6 +528,7 @@ export function applyPaletteColorsToState(
     ...prev,
     mode: targetMode ?? prev.mode,
     stops,
+    mix: 100,
     meshBaseColor,
     meshNodes,
   };

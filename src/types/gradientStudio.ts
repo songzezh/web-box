@@ -22,8 +22,11 @@ export type PreviewScene =
   | "app"
   | "poster";
 
+/** Standard ratio index: 0 (16:9), 1 (1:1), 2 (4:5), 3 (9:16). */
+export type GradientRatioIndex = 0 | 1 | 2 | 3;
+
 /** Supported high-resolution PNG wallpaper export ratios. */
-export type WallpaperAspect = "16:9" | "4k" | "9:16" | "1:1" | "3:4";
+export type WallpaperAspect = "16:9" | "4k" | "1:1" | "4:5" | "3:4" | "9:16";
 
 /** Supported code export formats (Phase 3 adds standalone 'html'). */
 export type GradientExportFormat = "css" | "tailwind" | "react" | "glsl" | "html";
@@ -109,11 +112,35 @@ export interface GradientStudioState {
   basicType: BasicGradientType;
   angle: number;
   stops: GradientStop[];
+  /** Original preset colors used as the 0% anchor for the `mix` slider. */
+  presetBaseColors: string[];
+  /** Blend factor (0 ~ 100%) between `presetBaseColors` (0%) and custom `stops` (100%). */
+  mix: number;
+  /** Active preset index in GRADIENT_PRESETS. */
+  presetIndex: number;
   meshBaseColor: string;
   meshNodes: MeshNode[];
   grain: GrainConfig;
   animation: AnimationConfig;
   textConfig: GradientTextConfig;
+}
+
+/** Unified Base64URL serialized state snapshot for `?edit=<base64url>` and Copy for AI. */
+export interface SerializedGradientSnapshot {
+  slug: string;
+  language: "zh" | "en";
+  params: {
+    uniforms: Record<string, number>;
+    preset: number;
+    mix: number; // 0 ~ 100
+    colors: string[]; // HEX array
+    zoom: number; // 100 ~ 300
+    grain: number; // 0 ~ 100
+    speed: number; // 0 ~ 250 (100 = 1.00x)
+  };
+  paused: boolean;
+  ratio: GradientRatioIndex;
+  time: number; // 4-decimal captured animation timestamp
 }
 
 /** Route state payload when navigating from Color Palette -> Gradient Studio. */

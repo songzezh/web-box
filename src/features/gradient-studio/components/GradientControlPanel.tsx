@@ -91,6 +91,7 @@ export interface GradientControlPanelProps {
   onRegenerateMeshFromColors: () => void;
   onUpdateGrain: (patch: Partial<GrainConfig>) => void;
   onUpdateAnimation: (patch: Partial<AnimationConfig>) => void;
+  onUpdateMix: (mix: number) => void;
   onRandomizeSeed: () => void;
   onUpdateTextConfig: (patch: Partial<GradientTextConfig>) => void;
   onUpdateSceneOverlay: (patch: Partial<SceneOverlayConfig>) => void;
@@ -136,6 +137,7 @@ export default function GradientControlPanel({
   onRegenerateMeshFromColors,
   onUpdateGrain,
   onUpdateAnimation,
+  onUpdateMix,
   onRandomizeSeed,
   onUpdateTextConfig,
   onUpdateSceneOverlay,
@@ -391,6 +393,41 @@ export default function GradientControlPanel({
             </button>
           )}
         </div>
+
+        {/* Palette Mix slider (0% Original Preset <-> 100% Custom Colors) */}
+        {!isMesh && (
+          <div className="gs-field">
+            <div className="gs-slider-head">
+              <label className="gs-field-label" htmlFor="gs-color-mix">
+                {label("mixLabel")}
+              </label>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span className="gs-mono gs-slider-val">
+                  {Math.round(state.mix)}%
+                </span>
+                {state.mix > 0 && (
+                  <button
+                    type="button"
+                    className="gs-mini-btn"
+                    onClick={() => onUpdateMix(0)}
+                  >
+                    {label("mixOriginal")}
+                  </button>
+                )}
+              </div>
+            </div>
+            <input
+              id="gs-color-mix"
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={Math.round(state.mix)}
+              onChange={(e) => onUpdateMix(Number(e.target.value))}
+              className="gs-range"
+            />
+          </div>
+        )}
 
         {/* Lightweight Single Color Tray integration strip */}
         <div className="gs-tray-strip">

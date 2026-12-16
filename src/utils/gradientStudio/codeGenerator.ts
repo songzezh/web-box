@@ -16,9 +16,15 @@ import {
   buildGrainSvgDataUri,
   buildMeshGradientLayers,
   buildTextGradientCss,
+  getEffectiveStops,
   getShaderColors,
   isShaderMode,
+  roundTime4,
 } from "./engine.ts";
+
+export interface GradientCodegenOptions {
+  time?: number;
+}
 import {
   AURORA_FRAGMENT_SHADER,
   buildStandaloneAuroraGlsl,
@@ -229,12 +235,17 @@ function generateTailwindCode(state: GradientStudioState): string {
 </div>`;
 }
 
-function generateReactShaderComponent(state: GradientStudioState): string {
+function generateReactShaderComponent(
+  state: GradientStudioState,
+  timeSeconds: number = 0,
+): string {
   const isLiquid = state.mode === "liquid";
   const compName = isLiquid ? "LiquidGradient" : "AuroraGradient";
   const colors = getShaderColors(state);
   const fragSource = isLiquid ? LIQUID_FRAGMENT_SHADER : AURORA_FRAGMENT_SHADER;
   const grainOpacity = state.grain.enabled ? state.grain.opacity : 0;
+  const initialTime = roundTime4(timeSeconds);
+  const paused = !state.animation.enabled;
 
   return `import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
@@ -247,7 +258,8 @@ interface ${compName}Props {
   zoom?: number;
   grainOpacity?: number;
   grainScale?: number;
-  playing?: boolean;
+  initialTime?: number;
+  paused?: boolean;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -273,7 +285,8 @@ export function ${compName}({
   zoom = ${(state.animation.zoom / 100).toFixed(2)},
   grainOpacity = ${grainOpacity.toFixed(2)},
   grainScale = ${state.grain.scale.toFixed(1)},
-  playing = ${state.animation.enabled ? "true" : "false"},
+  initialTime = ${initialTime},
+  paused = ${paused ? "true" : "false"},
   className = "",
   style,
   children,
@@ -314,7 +327,7 @@ export function ${compName}({
     }
 
     let raf = 0;
-    let t = 0;
+    let t = initialTime;
     let last = performance.now();
 
     const resize = () => {
@@ -350,14 +363,14 @@ export function ${compName}({
         draw();
       }
       last = now;
-      if (playing) raf = requestAnimationFrame(loop);
+      if (!paused) raf = requestAnimationFrame(loop);
     };
 
     const ro = new ResizeObserver(() => { resize(); draw(); });
     ro.observe(canvas);
     resize();
     draw();
-    if (playing) raf = requestAnimationFrame(loop);
+    if (!paused) raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -367,7 +380,7 @@ export function ${compName}({
       gl.deleteShader(fs);
       gl.deleteBuffer(buf);
     };
-  }, [colors, speed, complexity, scale, seed, zoom, grainOpacity, grainScale, playing]);
+  }, [colors, speed, complexity, scale, seed, zoom, grainOpacity, grainScale, initialTime, paused]);
 
   return (
     <div className={className} style={{ position: "relative", overflow: "hidden", ...style }}>
@@ -378,9 +391,12 @@ export function ${compName}({
 }`;
 }
 
-function generateReactCode(state: GradientStudioState): string {
+function generateReactCode(
+  state: GradientStudioState,
+  timeSeconds: number = 0,
+): string {
   if (isShaderMode(state.mode)) {
-    return generateReactShaderComponent(state);
+    return generateReactShaderComponent(state, timeSeconds);
   }
 
   if (state.mode === "text") {
@@ -521,12 +537,16 @@ void main() {
 }`;
 }
 
-function generateHtmlCode(state: GradientStudioState): string {
+function generateHtmlCode(
+  state: GradientStudioState,
+  timeSeconds: number = 0,
+): string {
   if (isShaderMode(state.mode)) {
     const colors = getShaderColors(state);
     const fragSource =
       state.mode === "liquid" ? LIQUID_FRAGMENT_SHADER : AURORA_FRAGMENT_SHADER;
     const grainOpacity = state.grain.enabled ? state.grain.opacity : 0;
+    const initialTime = roundTime4(timeSeconds);
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -555,7 +575,8 @@ function generateHtmlCode(state: GradientStudioState): string {
       zoom: ${(state.animation.zoom / 100).toFixed(2)},
       grainAmount: ${grainOpacity.toFixed(2)},
       grainScale: ${state.grain.scale.toFixed(2)},
-      playing: ${state.animation.enabled ? "true" : "false"}
+      initialTime: ${initialTime},
+      paused: ${!state.animation.enabled ? "true" : "false"}
     };
     if (gl) {
       const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -575,7 +596,7 @@ function generateHtmlCode(state: GradientStudioState): string {
         colorData[i*3+1] = ((n >> 8) & 255) / 255;
         colorData[i*3+2] = (n & 255) / 255;
       }
-      let t = 0, last = performance.now();
+      let t = CFG.initialTime, last = performance.now();
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
@@ -603,11 +624,11 @@ function generateHtmlCode(state: GradientStudioState): string {
       const loop = (now) => {
         if (document.visibilityState !== "hidden") { t += Math.min(0.1, (now - last) / 1000); draw(); }
         last = now;
-        if (CFG.playing) requestAnimationFrame(loop);
+        if (!CFG.paused) requestAnimationFrame(loop);
       };
       window.addEventListener("resize", () => { resize(); draw(); });
       resize(); draw();
-      if (CFG.playing) requestAnimationFrame(loop);
+      if (!CFG.paused) requestAnimationFrame(loop);
     }
   </script>
 </body>
@@ -650,18 +671,24 @@ ${css
 export function generateGradientCode(
   state: GradientStudioState,
   format: GradientExportFormat,
+  options?: GradientCodegenOptions,
 ): string {
+  const effectiveState: GradientStudioState = {
+    ...state,
+    stops: getEffectiveStops(state),
+  };
+  const timeSeconds = options?.time ?? 0;
   switch (format) {
     case "tailwind":
-      return generateTailwindCode(state);
+      return generateTailwindCode(effectiveState);
     case "react":
-      return generateReactCode(state);
+      return generateReactCode(effectiveState, timeSeconds);
     case "glsl":
-      return generateGlslCode(state);
+      return generateGlslCode(effectiveState);
     case "html":
-      return generateHtmlCode(state);
+      return generateHtmlCode(effectiveState, timeSeconds);
     case "css":
     default:
-      return generateCssCode(state);
+      return generateCssCode(effectiveState);
   }
 }

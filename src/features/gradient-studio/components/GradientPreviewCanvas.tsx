@@ -65,6 +65,7 @@ export interface GradientPreviewCanvasProps {
   wallpaperAspect: WallpaperAspect;
   selectedMeshIndex: number;
   showMeshHandles: boolean;
+  initialShaderTime?: number;
   onChangeScene: (scene: PreviewScene) => void;
   onUpdateSceneOverlay: (patch: Partial<SceneOverlayConfig>) => void;
   onChangeWallpaperAspect: (aspect: WallpaperAspect) => void;
@@ -85,6 +86,7 @@ export default function GradientPreviewCanvas({
   wallpaperAspect,
   selectedMeshIndex,
   showMeshHandles,
+  initialShaderTime = 0,
   onChangeScene,
   onUpdateSceneOverlay,
   onChangeWallpaperAspect,
@@ -511,6 +513,7 @@ export default function GradientPreviewCanvas({
                 <WebGLShaderCanvas
                   mode={state.mode as "aurora" | "liquid"}
                   state={state}
+                  initialTime={initialShaderTime}
                   onTimeUpdate={onShaderTimeUpdate}
                   onCanvasReady={onWebGLCanvasReady}
                 />
@@ -545,6 +548,7 @@ export default function GradientPreviewCanvas({
               <WebGLShaderCanvas
                 mode={state.mode as "aurora" | "liquid"}
                 state={state}
+                initialTime={initialShaderTime}
                 onTimeUpdate={onShaderTimeUpdate}
                 onCanvasReady={onWebGLCanvasReady}
               />
