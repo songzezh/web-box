@@ -19,10 +19,12 @@ import {
   reverseStops,
   stateFromPreset,
 } from "../src/utils/gradientStudio/engine.ts";
+import { generateGradientCode } from "../src/utils/gradientStudio/codeGenerator.ts";
 import {
-  buildAiIntegrationPrompt,
-  generateGradientCode,
-} from "../src/utils/gradientStudio/codeGenerator.ts";
+  buildGradientAiSnapshot,
+  generateAiIntegrationPrompt,
+  resolveSemanticComponentName,
+} from "../src/utils/gradientStudio/aiPromptGenerator.ts";
 import { GRADIENT_PRESETS } from "../src/utils/gradientStudio/presets.ts";
 import { getWallpaperFileName } from "../src/utils/gradientStudio/gradientImageExporter.ts";
 import { hexColorsToFloatArray } from "../src/utils/gradientStudio/webgl/shaderRenderer.ts";
@@ -277,8 +279,54 @@ test("Phase 3 URL state round-trip, malformed fallback, HTML export, Copy for AI
   const html = generateGradientCode(state, "html");
   assert.ok(html.includes("<!DOCTYPE html>"));
   assert.ok(html.includes('gl.getUniformLocation(prog, "u_zoom")'));
-  const aiPrompt = buildAiIntegrationPrompt(state, "glass", overlay);
-  assert.ok(aiPrompt.includes("# Gradient Studio Integration Prompt"));
-  assert.ok(aiPrompt.includes("zoom: 185%"));
   assert.equal(getVideoFileName("liquid", 10), "gradient-liquid-10s.webm");
+});
+
+test("Copy for AI 5-section engineering prompt covers all 5 modes in en and zh with valid JSON snapshot", () => {
+  const base = stateFromPreset(GRADIENT_PRESETS[0]);
+  const modes = [
+    { mode: "basic", expectedName: "LinearGradientBackground" },
+    { mode: "mesh", expectedName: "MeshGradientBackground" },
+    { mode: "aurora", expectedName: "AuroraGradientBackground" },
+    { mode: "liquid", expectedName: "LiquidGradientBackground" },
+    { mode: "text", expectedName: "GradientText" },
+  ];
+
+  for (const { mode, expectedName } of modes) {
+    const modeState = {
+      ...base,
+      mode,
+      basicType: "linear",
+      animation: { ...base.animation, zoom: 165, speed: 1.4, seed: 77 },
+    };
+    assert.equal(resolveSemanticComponentName(modeState), expectedName);
+    const snap = buildGradientAiSnapshot(modeState, { aspectRatio: "16:9" });
+    assert.equal(snap.mode, mode);
+    assert.equal(snap.componentName, expectedName);
+    assert.equal(snap.zoom, 165);
+
+    for (const lang of ["en", "zh"]) {
+      const prompt = generateAiIntegrationPrompt(modeState, {
+        lang,
+        aspectRatio: "16:9",
+      });
+      assert.ok(prompt.includes("Keep the existing layout, copy and links."));
+      assert.ok(prompt.includes(`${expectedName}.tsx`));
+      assert.ok(prompt.includes(`export default ${expectedName};`));
+      assert.ok(prompt.includes(`import ${expectedName} from "./${expectedName}";`));
+
+      // Verify embedded JSON snapshot is valid single-line JSON
+      const jsonMatch = prompt.match(/```json\n([^\n]+)\n```/);
+      assert.ok(jsonMatch, `Expected single-line JSON snapshot for ${mode}/${lang}`);
+      const parsed = JSON.parse(jsonMatch[1]);
+      assert.equal(parsed.mode, mode);
+      assert.equal(parsed.componentName, expectedName);
+
+      if (mode === "text") {
+        assert.ok(prompt.includes(`<${expectedName}>`));
+      } else {
+        assert.ok(prompt.includes('pointerEvents: "none"'));
+      }
+    }
+  }
 });

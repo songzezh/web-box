@@ -10,8 +10,6 @@ import { hexToRgb } from "../../features/color-palette/colorMath.ts";
 import type {
   GradientExportFormat,
   GradientStudioState,
-  PreviewScene,
-  SceneOverlayConfig,
 } from "../../types/gradientStudio.ts";
 import {
   buildBasicGradientCss,
@@ -647,48 +645,6 @@ ${css
   ${bodyContent}
 </body>
 </html>`;
-}
-
-/**
- * Build a structured prompt ready to paste into AI coding assistants with
- * current gradient specifications, parameters, and self-contained implementation code.
- */
-export function buildAiIntegrationPrompt(
-  state: GradientStudioState,
-  scene: PreviewScene,
-  overlay: SceneOverlayConfig,
-): string {
-  const colors =
-    state.mode === "mesh"
-      ? [state.meshBaseColor, ...state.meshNodes.map((n) => n.color)]
-      : state.stops.map((s) => s.color);
-  const reactCode = generateReactCode(state);
-  const cssCode = generateCssCode(state);
-
-  return `# Gradient Studio Integration Prompt
-
-Implement the following gradient surface in my project without adding heavy 3D libraries:
-
-## Visual Specification
-- **Mode**: \`${state.mode}\`${state.mode === "basic" ? ` (${state.basicType}, ${state.angle}°)` : ""}
-- **Colors (HEX)**: ${colors.map((c) => `\`${c}\``).join(", ")}
-- **Grain / Noise**: ${state.grain.enabled ? `Enabled (opacity: ${state.grain.opacity.toFixed(2)}, scale: ${state.grain.scale.toFixed(1)}x)` : "Disabled"}
-- **Motion & Shader**: ${state.animation.enabled ? `Animated (speed: ${state.animation.speed.toFixed(1)}x)` : "Static / Paused"}${isShaderMode(state.mode) ? `, complexity: ${state.animation.complexity.toFixed(1)}, scale: ${state.animation.scale.toFixed(1)}x, zoom: ${state.animation.zoom}%, seed: ${state.animation.seed}` : ""}
-- **Preview Scene**: \`${scene}\`${scene !== "clean" && scene !== "wallpaper" ? ` (text theme: ${overlay.theme}, overlay scrim: ${overlay.overlayOpacity}%)` : ""}
-
-## Reference React (TSX) Implementation
-\`\`\`tsx
-${reactCode}
-\`\`\`
-
-## Equivalent CSS Reference
-\`\`\`css
-${cssCode}
-\`\`\`
-
-## Integration Notes
-- Keep the component responsive with \`position: relative; overflow: hidden;\` and place foreground content inside a \`z-index: 1\` wrapper.
-- Respect \`prefers-reduced-motion: reduce\` and pause \`requestAnimationFrame\` when \`document.visibilityState === "hidden"\`.`;
 }
 
 export function generateGradientCode(

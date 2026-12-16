@@ -47,7 +47,7 @@ import type {
   VideoDurationSeconds,
   WallpaperAspect,
 } from "../../types/gradientStudio.ts";
-import { buildAiIntegrationPrompt } from "../../utils/gradientStudio/codeGenerator.ts";
+import { generateAiIntegrationPrompt } from "../../utils/gradientStudio/aiPromptGenerator.ts";
 import {
   MAX_GRADIENT_STOPS,
   MAX_MESH_NODES,
@@ -485,14 +485,19 @@ export default function GradientStudioPage() {
   }, [state, scene, sceneOverlay, label]);
 
   const handleCopyForAi = useCallback(async () => {
-    const prompt = buildAiIntegrationPrompt(state, scene, sceneOverlay);
+    const prompt = generateAiIntegrationPrompt(state, {
+      lang: isZh ? "zh" : "en",
+      aspectRatio: wallpaperAspect,
+      scene,
+      overlay: sceneOverlay,
+    });
     const ok = await copyTextToClipboard(prompt);
     if (ok) {
       toast.success(label("copiedForAi"));
     } else {
       toast.error(label("copyFailed"));
     }
-  }, [state, scene, sceneOverlay, label]);
+  }, [state, isZh, wallpaperAspect, scene, sceneOverlay, label]);
 
   const handleDownloadHtml = useCallback(
     (html: string) => {

@@ -26,9 +26,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card (backdrop-filter blur), App Mobile Frame, and Editorial Poster; adjust Overlay opacity (0%–75%) with live WCAG 2.1 contrast recalculation, or launch native Fullscreen with auto-fading controls.",
       },
       {
-        title: "URL Link Sharing & Copy for AI",
+        title: "URL Link Sharing & Engineering Copy for AI",
         description:
-          "Serialize your active mode, colors, grain, zoom, shader parameters, scene, and overlay into a compact shareable URL (Copy link) that restores 100% faithfully in a new tab, or copy a structured integration prompt (Copy for AI) for coding assistants.",
+          "Serialize your active mode, colors, grain, zoom, shader parameters, scene, and overlay into a compact shareable URL (Copy link) that restores 100% faithfully, or click Copy for AI to copy a 5-section integration prompt (safety guard, single-line JSON snapshot, zero-dependency TSX component, mount rules, and verification checklist) following your active locale.",
       },
       {
         title: "HTML Single-File, Native WebM Video & Scene-Aware 4K PNG",
@@ -77,9 +77,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "内置纯净、首屏、壁纸及「更多场景」（毛玻璃卡片、极简 App 手机框、杂志海报），支持 0%–75% Overlay 遮罩实时联动 WCAG 2.1 对比度徽章，并支持原生全屏预览（静止 2 秒自动淡出悬浮控件）。",
       },
       {
-        title: "URL 参数分享与 Copy for AI 提示词生成",
+        title: "URL 参数分享与工程化 Copy for AI 集成指令",
         description:
-          "「复制链接」将当前模式、颜色、噪点、缩放、着色器参数与实景配置编码为紧凑 URL 参数，打开即 100% 还原（非法参数安全降级）；「Copy for AI」一键生成含规范参数与自包含代码的结构化提示词。",
+          "「复制链接」将当前模式、颜色、噪点、缩放、着色器参数与实景配置编码为紧凑 URL 参数，打开即 100% 还原；「Copy for AI」跟随界面语言生成 5 段式工程化集成提示词（安全防覆盖边界、单行 JSON 配置快照、零依赖自包含 TSX 组件源码、标准容器挂载写法与 3 项验收自检清单），可直接粘贴给 Cursor / Claude Code 落地。",
       },
       {
         title: "独立 HTML、原生 WebM 视频录制与含实景 4K PNG 导出",
