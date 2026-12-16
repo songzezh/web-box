@@ -1,0 +1,238 @@
+{
+  "preserveProtocol": true,
+  "createdAt": "2026-12-16T00:00:00.000Z",
+  "categoryPaths": [
+    {
+      "id": "taxonomy:general:ui-assets-&-examples",
+      "spaceId": "general",
+      "path": ["Design & Images", "UI Assets & Examples"]
+    },
+    {
+      "id": "taxonomy:software-engineering:css-&-responsive-layout",
+      "spaceId": "software-engineering",
+      "path": ["Development", "Frontend", "CSS & Responsive Layout"]
+    },
+    {
+      "id": "taxonomy:software-engineering:ui-component-libraries",
+      "spaceId": "software-engineering",
+      "path": ["Development", "Frontend", "UI Component Libraries"]
+    }
+  ],
+  "resources": [
+    {
+      "i18nKey": "talizen-mesh-gradient",
+      "title": "Talizen Mesh Gradient Generator",
+      "url": "https://gradient.talizen.com/mesh-gradient",
+      "description": "Blend colors freely across a multi-point mesh grid to create smooth, organic modern mesh gradient backgrounds.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "mesh",
+        "弥散渐变",
+        "网格渐变",
+        "背景",
+        "UI"
+      ],
+      "originalTitle": "Mesh Gradient Generator",
+      "originalUrl": "https://gradient.talizen.com/mesh-gradient",
+      "originalPath": ["Talizen Gradient Tools", "Visual Style Generators"],
+      "identityUrls": ["https://gradient.talizen.com/mesh-gradient"]
+    },
+    {
+      "i18nKey": "talizen-grainy-gradient",
+      "title": "Talizen Grainy Gradient Generator",
+      "url": "https://gradient.talizen.com/grainy-gradient",
+      "description": "Layer fine film grain noise over gradients to eliminate color banding and craft a retro frosted texture.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "grain",
+        "noise",
+        "噪点渐变",
+        "颗粒感",
+        "海报"
+      ],
+      "originalTitle": "Grainy Gradient Generator",
+      "originalUrl": "https://gradient.talizen.com/grainy-gradient",
+      "originalPath": ["Talizen Gradient Tools", "Visual Style Generators"],
+      "identityUrls": ["https://gradient.talizen.com/grainy-gradient"]
+    },
+    {
+      "i18nKey": "talizen-aurora-gradient",
+      "title": "Talizen Aurora Gradient Generator",
+      "url": "https://gradient.talizen.com/aurora-gradient",
+      "description": "Simulate flowing aurora light bands and luminous color blends ideal for tech-oriented and dark-mode ambient backgrounds.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "aurora",
+        "极光渐变",
+        "光效",
+        "暗黑模式"
+      ],
+      "originalTitle": "Aurora Gradient Generator",
+      "originalUrl": "https://gradient.talizen.com/aurora-gradient",
+      "originalPath": ["Talizen Gradient Tools", "Visual Style Generators"],
+      "identityUrls": ["https://gradient.talizen.com/aurora-gradient"]
+    },
+    {
+      "i18nKey": "talizen-liquid-gradient",
+      "title": "Talizen Liquid Gradient Generator",
+      "url": "https://gradient.talizen.com/liquid-gradient",
+      "description": "Generate warped, fluid gradient blends reminiscent of liquid metal and flowing ink for creative visuals and portfolios.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "liquid",
+        "流体渐变",
+        "液态",
+        "创意背景"
+      ],
+      "originalTitle": "Liquid Gradient Generator",
+      "originalUrl": "https://gradient.talizen.com/liquid-gradient",
+      "originalPath": ["Talizen Gradient Tools", "Visual Style Generators"],
+      "identityUrls": ["https://gradient.talizen.com/liquid-gradient"]
+    },
+    {
+      "i18nKey": "talizen-animated-backgrounds",
+      "title": "Talizen Animated Backgrounds",
+      "url": "https://gradient.talizen.com/animated-backgrounds",
+      "description": "Create smoothly looping animated gradient backgrounds with customizable motion speed and pacing ready for export.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:software-engineering:css-&-responsive-layout"],
+      "tags": [
+        "Frontend",
+        "Talizen",
+        "gradient",
+        "animated",
+        "动态背景",
+        "动效",
+        "CSS"
+      ],
+      "originalTitle": "Animated Backgrounds",
+      "originalUrl": "https://gradient.talizen.com/animated-backgrounds",
+      "originalPath": ["Talizen Gradient Tools", "Motion & Rendering"],
+      "identityUrls": ["https://gradient.talizen.com/animated-backgrounds"]
+    },
+    {
+      "i18nKey": "talizen-shader-backgrounds",
+      "title": "Talizen WebGL Shader Backgrounds",
+      "url": "https://gradient.talizen.com/shader-backgrounds",
+      "description": "Real-time GPU-accelerated GLSL shader gradient backgrounds delivering high frame rates with low CPU overhead.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:software-engineering:css-&-responsive-layout"],
+      "tags": [
+        "Frontend",
+        "Talizen",
+        "gradient",
+        "webgl",
+        "shader",
+        "glsl",
+        "着色器",
+        "前端"
+      ],
+      "originalTitle": "WebGL Shader Backgrounds",
+      "originalUrl": "https://gradient.talizen.com/shader-backgrounds",
+      "originalPath": ["Talizen Gradient Tools", "Motion & Rendering"],
+      "identityUrls": ["https://gradient.talizen.com/shader-backgrounds"]
+    },
+    {
+      "i18nKey": "talizen-hero-backgrounds",
+      "title": "Talizen Website Hero Backgrounds",
+      "url": "https://gradient.talizen.com/hero-backgrounds",
+      "description": "Preview landing-page hero sections with live headline and button overlays to test readability and export background code.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "hero",
+        "首屏背景",
+        "落地页",
+        "网页设计"
+      ],
+      "originalTitle": "Website Hero Backgrounds",
+      "originalUrl": "https://gradient.talizen.com/hero-backgrounds",
+      "originalPath": ["Talizen Gradient Tools", "Applied Outputs"],
+      "identityUrls": ["https://gradient.talizen.com/hero-backgrounds"]
+    },
+    {
+      "i18nKey": "talizen-gradient-text",
+      "title": "Talizen Gradient Text Generator",
+      "url": "https://gradient.talizen.com/gradient-text",
+      "description": "Customize gradient typography colors and angles online to generate ready-to-use CSS with background-clip: text.",
+      "type": "web-app",
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "text",
+        "CSS",
+        "渐变文字",
+        "字体特效"
+      ],
+      "originalTitle": "Gradient Text Generator",
+      "originalUrl": "https://gradient.talizen.com/gradient-text",
+      "originalPath": ["Talizen Gradient Tools", "Applied Outputs"],
+      "identityUrls": ["https://gradient.talizen.com/gradient-text"]
+    },
+    {
+      "i18nKey": "talizen-gradient-wallpapers",
+      "title": "Talizen Gradient Wallpapers",
+      "url": "https://gradient.talizen.com/gradient-wallpapers",
+      "description": "Generate and export distraction-free high-resolution gradient wallpapers using desktop and mobile size presets.",
+      "type": "web-app",
+      "accessModes": ["browser", "download"],
+      "categoryIds": ["taxonomy:general:ui-assets-&-examples"],
+      "tags": [
+        "Design",
+        "Talizen",
+        "gradient",
+        "wallpaper",
+        "渐变壁纸",
+        "高清壁纸",
+        "4K"
+      ],
+      "originalTitle": "Gradient Wallpapers",
+      "originalUrl": "https://gradient.talizen.com/gradient-wallpapers",
+      "originalPath": ["Talizen Gradient Tools", "Applied Outputs"],
+      "identityUrls": ["https://gradient.talizen.com/gradient-wallpapers"]
+    },
+    {
+      "i18nKey": "talizen-react-gradients",
+      "title": "Talizen React Gradient Backgrounds",
+      "url": "https://gradient.talizen.com/react-gradients",
+      "description": "Ready-to-use React animated gradient and WebGL shader background components configurable through clean props.",
+      "type": "library",
+      "accessModes": ["browser", "package-manager"],
+      "categoryIds": ["taxonomy:software-engineering:ui-component-libraries"],
+      "tags": [
+        "Frontend",
+        "Talizen",
+        "gradient",
+        "react",
+        "component",
+        "React组件",
+        "前端"
+      ],
+      "originalTitle": "React Gradient Backgrounds",
+      "originalUrl": "https://gradient.talizen.com/react-gradients",
+      "originalPath": ["Talizen Gradient Tools", "Frontend Engineering"],
+      "identityUrls": ["https://gradient.talizen.com/react-gradients"]
+    }
+  ]
+}

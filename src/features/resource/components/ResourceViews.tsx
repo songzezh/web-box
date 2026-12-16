@@ -24,6 +24,7 @@ import { descendants, now, reorderResource } from "../domain";
 import { normalizeUrl } from "../bookmarkParser";
 import { Modal } from "./Modal";
 import { resources as legacyResources } from "../../../registry";
+import { gradientToolI18nEntries } from "../gradientTools";
 import { fileUrl, openResource } from "../files";
 import {
   categoryPath,
@@ -279,11 +280,27 @@ export function ResourceViews({
     </div>
   );
   /*
-   * Translate untouched migrated descriptions only; user edits remain literal even when a
-   * legacy source is still attached.
-   * 仅翻译未修改的迁移说明；即使仍有关联旧来源，用户编辑内容也保持原文。
+   * Translate untouched migrated/built-in titles & descriptions only; user edits remain
+   * literal even when an original source is still attached.
+   * 仅翻译未修改的迁移/内置标题与说明；即使仍有关联原来源，用户编辑内容也保持原文。
    */
+  const localizedEntry = (r: Resource) =>
+    gradientToolI18nEntries.find((item) =>
+      db.sources.some(
+        (source) =>
+          source.resourceId === r.id && source.id === item.sourceId,
+      ),
+    );
+  const title = (r: Resource) => {
+    const entry = localizedEntry(r);
+    return entry && entry.title === r.title
+      ? t("items." + entry.i18nKey + ".title")
+      : r.title;
+  };
   const description = (r: Resource) => {
+    const entry = localizedEntry(r);
+    if (entry && entry.description === r.description)
+      return t("items." + entry.i18nKey + ".description");
     const legacy = legacyResources.find((item) =>
       db.sources.some(
         (source) =>
@@ -321,7 +338,7 @@ export function ResourceViews({
           )}
         </span>
         <span className="rl-resource-text">
-          <strong>{r.title}</strong>
+          <strong>{title(r)}</strong>
           <small>
             {resourceTypeLabel(r.type, zh)}
             {context ? ` · ${context}` : ""}
@@ -433,7 +450,7 @@ export function ResourceViews({
                 <tr key={r.id}>
                   <td>
                     <input
-                      aria-label={r.title}
+                      aria-label={title(r)}
                       type="checkbox"
                       checked={selected.includes(r.id)}
                       onChange={() => toggleSelect(r.id)}
@@ -473,7 +490,7 @@ export function ResourceViews({
             <article key={r.id}>
               <input
                 type="checkbox"
-                aria-label={r.title}
+                aria-label={title(r)}
                 checked={selected.includes(r.id)}
                 onChange={() => toggleSelect(r.id)}
               />
@@ -510,7 +527,7 @@ export function ResourceViews({
           .map((mode) => t("lib.access." + mode))
           .join(zh ? "、" : ", ");
         return (
-          <Modal title={details.title} close={() => setDetails(undefined)}>
+          <Modal title={title(details)} close={() => setDetails(undefined)}>
             <div className="rl-form">
               {description(details) && <p>{description(details)}</p>}
               <dl className="rl-details-meta">

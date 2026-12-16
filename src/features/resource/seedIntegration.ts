@@ -1,6 +1,6 @@
 import { ensureTag, stableId } from "./domain.ts";
 import { resourceUrlKey } from "./urlIdentity.ts";
-import type { Library, ResourceType } from "./types.ts";
+import type { Library, ResourceAccessMode, ResourceType } from "./types.ts";
 
 // Explicit equivalent spellings only; broader topics such as AI and ML stay distinct.
 const tagAliases: Record<string, string> = {
@@ -44,12 +44,14 @@ function tagKey(name: string) {
 
 export interface IncrementalResourceSeed {
   preserveProtocol?: boolean;
+  createdAt?: string;
   categoryPaths: { id: string; path: string[]; spaceId?: string }[];
   resources: {
     title: string;
     url: string;
     description: string;
     type: string;
+    accessModes?: ResourceAccessMode[];
     categoryIds: string[];
     tags: string[];
     originalTitle: string;
@@ -152,15 +154,19 @@ export function applyResourceSeed(
       summary.deferred++;
       continue;
     }
+    const timestamp = seed.createdAt ?? "2026-12-03T00:00:00.000Z";
     db.resources.push({
       id,
       title: entry.title,
       url: entry.url,
       description: entry.description,
       type: entry.type as ResourceType,
+      ...(entry.accessModes?.length
+        ? { accessModes: [...entry.accessModes] }
+        : {}),
       status: "active",
-      createdAt: "2026-12-03T00:00:00.000Z",
-      updatedAt: "2026-12-03T00:00:00.000Z",
+      createdAt: timestamp,
+      updatedAt: timestamp,
       visitCount: 0,
     });
     for (const categoryId of categoryIds)

@@ -629,8 +629,8 @@ test("ordered design upgrade persists revisions once, survives reload and rolls 
       repository.upgradeResourceLibrary(),
     ]);
     const raw = localStorage.getItem(repository.LIBRARY_KEY);
-    assert.equal(JSON.parse(raw).seedVersion, 4);
-    assert.equal(JSON.parse(raw).resources.length, 635);
+    assert.equal(JSON.parse(raw).seedVersion, 5);
+    assert.equal(JSON.parse(raw).resources.length, 645);
     window.dispatchEvent(
       new window.StorageEvent("storage", { key: repository.LIBRARY_KEY }),
     );
@@ -662,10 +662,83 @@ test("ordered design upgrade persists revisions once, survives reload and rolls 
       );
     }
     await repository.upgradeResourceLibrary();
-    assert.equal(repository.getLibrary().seedVersion, 4);
+    assert.equal(repository.getLibrary().seedVersion, 5);
   } finally {
     repository.commitLibrary(original);
   }
+});
+
+test("gradient tools append 10 Talizen resources with bilingual search keywords, valid categories and idempotency", async () => {
+  const { addSoftwarePatterns } = await server.ssrLoadModule(
+    "/src/features/resource/softwarePatterns.ts",
+  );
+  const { addDesignSystems } = await server.ssrLoadModule(
+    "/src/features/resource/designSystems.ts",
+  );
+  const { applyTaxonomyRevision } = await server.ssrLoadModule(
+    "/src/features/resource/taxonomy.ts",
+  );
+  const { addGradientTools } = await server.ssrLoadModule(
+    "/src/features/resource/gradientTools.ts",
+  );
+  const db = repository.createLibrary();
+  addSoftwarePatterns(db);
+  addDesignSystems(db);
+  applyTaxonomyRevision(db);
+  const before = structuredClone(db);
+  const summary = addGradientTools(db);
+  repository.validateLibrary(db);
+  assert.equal(summary.added, 10);
+  assert.equal(summary.duplicates, 0);
+  assert.equal(summary.deferred, 0);
+  assert.equal(db.seedVersion, 5);
+  assert.equal(db.resources.length - before.resources.length, 10);
+  assert.equal(db.categories.length, before.categories.length);
+  const expectedUrls = [
+    "https://gradient.talizen.com/mesh-gradient",
+    "https://gradient.talizen.com/grainy-gradient",
+    "https://gradient.talizen.com/aurora-gradient",
+    "https://gradient.talizen.com/liquid-gradient",
+    "https://gradient.talizen.com/animated-backgrounds",
+    "https://gradient.talizen.com/shader-backgrounds",
+    "https://gradient.talizen.com/hero-backgrounds",
+    "https://gradient.talizen.com/gradient-text",
+    "https://gradient.talizen.com/gradient-wallpapers",
+    "https://gradient.talizen.com/react-gradients",
+  ];
+  for (const url of expectedUrls) {
+    assert.ok(
+      db.resources.some((r) => r.url === url),
+      "missing gradient tool URL: " + url,
+    );
+  }
+  const keywordExpectations = [
+    ["弥散渐变", "https://gradient.talizen.com/mesh-gradient"],
+    ["噪点", "https://gradient.talizen.com/grainy-gradient"],
+    ["极光", "https://gradient.talizen.com/aurora-gradient"],
+    ["流体渐变", "https://gradient.talizen.com/liquid-gradient"],
+    ["动态背景", "https://gradient.talizen.com/animated-backgrounds"],
+    ["WebGL", "https://gradient.talizen.com/shader-backgrounds"],
+    ["首屏背景", "https://gradient.talizen.com/hero-backgrounds"],
+    ["渐变文字", "https://gradient.talizen.com/gradient-text"],
+    ["壁纸", "https://gradient.talizen.com/gradient-wallpapers"],
+    ["React", "https://gradient.talizen.com/react-gradients"],
+  ];
+  for (const [q, url] of keywordExpectations) {
+    assert.ok(
+      filterResources(db, { q }).some((r) => r.url === url),
+      `search query "${q}" should match ${url}`,
+    );
+  }
+  assert.equal(filterResources(db, { q: "Talizen" }).length, 10);
+  const saved = structuredClone(db);
+  addGradientTools(db);
+  assert.deepEqual(db, saved);
+  db.seedVersion = 4;
+  const replay = addGradientTools(db);
+  assert.equal(replay.added, 0);
+  assert.equal(replay.duplicates, 10);
+  assert.deepEqual(db, saved);
 });
 
 test("membership counts equal existing category and space filtering, including shared ancestors and tags", async () => {

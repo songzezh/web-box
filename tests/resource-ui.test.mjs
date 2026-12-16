@@ -251,9 +251,14 @@ test("overview handles an empty library and retains raw recovery access on stora
 test("resource creation, editing, bulk archive and confirmed deletion persist", async () => {
   await act(async () => repository.upgradeResourceLibrary());
   await mount();
-  assert.equal(document.querySelectorAll(".rl-results article").length, 635);
+  assert.equal(document.querySelectorAll(".rl-results article").length, 645);
   assert.ok(
     document.querySelector(".rl-results").textContent.includes("Ant Design"),
+  );
+  assert.ok(
+    document
+      .querySelector(".rl-results")
+      .textContent.includes("Talizen Mesh Gradient Generator"),
   );
   await click(button("Add Resource"));
   assert.ok(document.querySelector("dialog[open]"));
