@@ -1,21 +1,28 @@
 /**
- * @file Fixed-height Zero Layout Shift Quick Export panel sitting directly beneath
- * the preview canvas in Gradient Studio:
- * - Fixed 36px header with CSS / Tailwind / React / GLSL / HTML tabs, Copy Code,
- *   Download HTML (when HTML tab active), Include Scene in PNG checkbox (in real-world
- *   scenes), Download PNG, and native WebM Video recording (in Aurora/Liquid modes).
- * - Fixed-height code box (162px desktop, 130px mobile) with overflow: auto and
- *   scrollbar-gutter: stable, resetting scrollTop/scrollLeft on format switch.
+ * @file Left-sidebar "Code & Export" tab content for Gradient Studio.
+ * Contains Image/Video delivery (HD/4K toggle, Include scene in PNG, PNG download/copy,
+ * native WebM recording), prominent Copy for AI CTA, and fixed-height zero-shift code
+ * preview (CSS / Tailwind / React / GLSL / HTML) with scroll reset on format switch.
  *
- * 渐变实验室定高零抖动快捷导出区：支持 CSS / Tailwind / React / GLSL / HTML 五格式切换与复制、单文件 HTML 下载、含实景 PNG 导出与原生 WebM 动态视频录制。
+ * 渐变实验室左边栏「代码与下载」面板：包含高清 PNG/图片复制/WebM 视频交付、Copy for AI 按钮与固定高度零抖动多格式代码预览区。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Download, FileCode, Square, Video } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  FileCode,
+  Image as ImageIcon,
+  Square,
+  Video,
+  WandSparkles,
+} from "lucide-react";
 import type {
   GradientExportFormat,
   GradientStudioState,
   PreviewScene,
   VideoDurationSeconds,
+  WallpaperAspect,
 } from "../../../types/gradientStudio.ts";
 import {
   GRADIENT_EXPORT_FORMATS,
@@ -28,15 +35,21 @@ import { useGradientStudioTranslation } from "../i18n.ts";
 export interface GradientQuickExportProps {
   state: GradientStudioState;
   scene: PreviewScene;
+  format: GradientExportFormat;
+  wallpaperAspect: WallpaperAspect;
   includeSceneInPng: boolean;
   videoDuration: VideoDurationSeconds;
   recordingProgress: { elapsed: number; total: number } | null;
   getCurrentTime: () => number;
-  onToggleIncludeSceneInPng: (checked: boolean) => void;
+  onChangeFormat: (format: GradientExportFormat) => void;
+  onChangeWallpaperAspect: (aspect: WallpaperAspect) => void;
+  onToggleIncludeSceneInPng: (value: boolean) => void;
   onChangeVideoDuration: (duration: VideoDurationSeconds) => void;
   onCopyCode: (code: string, formatLabel: string) => void;
+  onCopyForAi: () => void;
   onDownloadHtml: (html: string) => void;
   onDownloadWallpaper: () => void;
+  onCopyWallpaper: () => void;
   onStartVideoRecording: () => void;
   onCancelVideoRecording: () => void;
 }
@@ -44,20 +57,25 @@ export interface GradientQuickExportProps {
 export default function GradientQuickExport({
   state,
   scene,
+  format,
+  wallpaperAspect,
   includeSceneInPng,
   videoDuration,
   recordingProgress,
   getCurrentTime,
+  onChangeFormat,
+  onChangeWallpaperAspect,
   onToggleIncludeSceneInPng,
   onChangeVideoDuration,
   onCopyCode,
+  onCopyForAi,
   onDownloadHtml,
   onDownloadWallpaper,
+  onCopyWallpaper,
   onStartVideoRecording,
   onCancelVideoRecording,
 }: GradientQuickExportProps) {
   const { label } = useGradientStudioTranslation();
-  const [format, setFormat] = useState<GradientExportFormat>("css");
   const [copied, setCopied] = useState(false);
   const preRef = useRef<HTMLPreElement>(null);
   const timerRef = useRef<number | null>(null);
@@ -112,13 +130,168 @@ export default function GradientQuickExport({
       scene === "app" ||
       scene === "poster");
   const webmSupported = isWebMRecordingSupported();
+  const is4k = wallpaperAspect === "4k";
 
   return (
-    <section
-      className="gs-quick-export"
+    <div
+      className="gs-export-pane"
       aria-label={label("exportSectionLabel")}
     >
-      <div className="gs-qe-header">
+      {/* 1. Image & Video Delivery */}
+      <section className="gs-section">
+        <div className="gs-section-head">
+          <h3 className="gs-section-title">{label("exportMediaHeading")}</h3>
+          <div className="gs-quality-toggle" role="group" aria-label={label("exportResolutionLabel")}>
+            <button
+              type="button"
+              className={`gs-quality-btn${!is4k ? " is-active" : ""}`}
+              aria-pressed={!is4k}
+              onClick={() => {
+                if (is4k) onChangeWallpaperAspect("16:9");
+              }}
+            >
+              HD
+            </button>
+            <button
+              type="button"
+              className={`gs-quality-btn${is4k ? " is-active" : ""}`}
+              aria-pressed={is4k}
+              onClick={() => onChangeWallpaperAspect("4k")}
+            >
+              4K
+            </button>
+          </div>
+        </div>
+
+        {isRealWorldScene && (
+          <label className="gs-include-scene-label">
+            <input
+              type="checkbox"
+              checked={includeSceneInPng}
+              onChange={(e) => onToggleIncludeSceneInPng(e.target.checked)}
+            />
+            <span>{label("includeSceneInPng")}</span>
+          </label>
+        )}
+
+        <div className="gs-export-btn-grid">
+          <button
+            type="button"
+            className="gs-qe-btn gs-qe-btn-primary"
+            onClick={onDownloadWallpaper}
+          >
+            <Download size={13} aria-hidden="true" />
+            <span>{label("downloadPng")}</span>
+          </button>
+          <button
+            type="button"
+            className="gs-qe-btn"
+            onClick={onCopyWallpaper}
+          >
+            <ImageIcon size={13} aria-hidden="true" />
+            <span>{label("copyImage")}</span>
+          </button>
+        </div>
+
+        {isShader &&
+          (recordingProgress ? (
+            <button
+              type="button"
+              className="gs-qe-btn gs-qe-btn-danger gs-full-width"
+              onClick={onCancelVideoRecording}
+            >
+              <Square size={12} aria-hidden="true" />
+              <span>
+                {label("recordingProgress", {
+                  elapsed: recordingProgress.elapsed,
+                  total: recordingProgress.total,
+                })}{" "}
+                · {label("cancelRecording")}
+              </span>
+            </button>
+          ) : (
+            <div className="gs-video-row">
+              <select
+                className="gs-video-dur-select gs-mono"
+                value={videoDuration}
+                onChange={(e) =>
+                  onChangeVideoDuration(
+                    Number(e.target.value) as VideoDurationSeconds,
+                  )
+                }
+                disabled={!webmSupported}
+                aria-label="Video duration"
+              >
+                <option value={5}>5s</option>
+                <option value={10}>10s</option>
+              </select>
+              <button
+                type="button"
+                className="gs-qe-btn gs-flex-1"
+                disabled={!webmSupported}
+                title={
+                  webmSupported
+                    ? label("exportVideo")
+                    : label("videoUnsupported")
+                }
+                onClick={onStartVideoRecording}
+              >
+                <Video size={13} aria-hidden="true" />
+                <span>{label("exportVideo")}</span>
+              </button>
+            </div>
+          ))}
+      </section>
+
+      {/* 2. Prominent Copy for AI CTA */}
+      <section className="gs-section">
+        <button
+          type="button"
+          className="gs-ai-cta-btn"
+          onClick={onCopyForAi}
+        >
+          <WandSparkles size={14} aria-hidden="true" />
+          <span>{label("copyForAi")}</span>
+        </button>
+      </section>
+
+      {/* 3. Multi-Format Fixed-Height Code Preview */}
+      <section className="gs-section gs-code-section">
+        <div className="gs-section-head">
+          <h3 className="gs-section-title">{label("exportCodeHeading")}</h3>
+          <div className="gs-head-actions">
+            {format === "html" && (
+              <button
+                type="button"
+                className="gs-mini-btn"
+                onClick={() =>
+                  onDownloadHtml(
+                    generateGradientCode(state, "html", {
+                      time: getCurrentTime(),
+                    }),
+                  )
+                }
+                title={label("downloadHtml")}
+              >
+                <FileCode size={12} aria-hidden="true" />
+                <span>.html</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="gs-mini-btn"
+              onClick={handleCopy}
+            >
+              {copied ? (
+                <Check size={12} aria-hidden="true" />
+              ) : (
+                <Copy size={12} aria-hidden="true" />
+              )}
+              <span>{label("copyCode")}</span>
+            </button>
+          </div>
+        </div>
+
         <div
           className="gs-qe-tabs"
           role="tablist"
@@ -132,114 +305,17 @@ export default function GradientQuickExport({
               aria-selected={format === fmt.id}
               data-gs-export-format={fmt.id}
               className={`gs-qe-tab${format === fmt.id ? " is-active" : ""}`}
-              onClick={() => setFormat(fmt.id)}
+              onClick={() => onChangeFormat(fmt.id)}
             >
               {fmt.label}
             </button>
           ))}
         </div>
 
-        <div className="gs-qe-actions">
-          {isRealWorldScene && (
-            <label className="gs-include-scene-label">
-              <input
-                type="checkbox"
-                checked={includeSceneInPng}
-                onChange={(e) => onToggleIncludeSceneInPng(e.target.checked)}
-              />
-              <span>{label("includeSceneInPng")}</span>
-            </label>
-          )}
-
-          {isShader &&
-            (recordingProgress ? (
-              <button
-                type="button"
-                className="gs-qe-btn gs-qe-btn-danger"
-                onClick={onCancelVideoRecording}
-              >
-                <Square size={12} aria-hidden="true" />
-                <span>
-                  {label("recordingProgress", {
-                    elapsed: recordingProgress.elapsed,
-                    total: recordingProgress.total,
-                  })}{" "}
-                  · {label("cancelRecording")}
-                </span>
-              </button>
-            ) : (
-              <div className="gs-video-group">
-                <select
-                  className="gs-video-dur-select gs-mono"
-                  value={videoDuration}
-                  onChange={(e) =>
-                    onChangeVideoDuration(
-                      Number(e.target.value) as VideoDurationSeconds,
-                    )
-                  }
-                  disabled={!webmSupported}
-                  aria-label="Video duration"
-                >
-                  <option value={5}>5s</option>
-                  <option value={10}>10s</option>
-                </select>
-                <button
-                  type="button"
-                  className="gs-qe-btn"
-                  disabled={!webmSupported}
-                  title={
-                    webmSupported
-                      ? label("exportVideo")
-                      : label("videoUnsupported")
-                  }
-                  onClick={onStartVideoRecording}
-                >
-                  <Video size={13} aria-hidden="true" />
-                  <span className="gs-hide-sm">{label("exportVideo")}</span>
-                </button>
-              </div>
-            ))}
-
-          {format === "html" && (
-            <button
-              type="button"
-              className="gs-qe-btn"
-              onClick={() =>
-                onDownloadHtml(
-                  generateGradientCode(state, "html", {
-                    time: getCurrentTime(),
-                  }),
-                )
-              }
-            >
-              <FileCode size={13} aria-hidden="true" />
-              <span className="gs-hide-sm">{label("downloadHtml")}</span>
-            </button>
-          )}
-
-          <button type="button" className="gs-qe-btn" onClick={handleCopy}>
-            {copied ? (
-              <Check size={13} aria-hidden="true" />
-            ) : (
-              <Copy size={13} aria-hidden="true" />
-            )}
-            <span>{label("copyCode")}</span>
-          </button>
-
-          <button
-            type="button"
-            className="gs-qe-btn gs-qe-btn-primary"
-            onClick={onDownloadWallpaper}
-          >
-            <Download size={13} aria-hidden="true" />
-            <span>{label("downloadPng")}</span>
-          </button>
-        </div>
-      </div>
-
-      <pre ref={preRef} className="gs-qe-code gs-mono">
-        <code>{code}</code>
-      </pre>
-    </section>
+        <pre ref={preRef} className="gs-qe-code gs-mono">
+          <code>{code}</code>
+        </pre>
+      </section>
+    </div>
   );
 }

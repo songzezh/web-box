@@ -23,8 +23,6 @@ import {
 import {
   Check,
   ChevronDown,
-  Copy,
-  Download,
   Droplet,
   Eye,
   EyeOff,
@@ -50,7 +48,6 @@ import type {
   WallpaperAspect,
 } from "../../../types/gradientStudio.ts";
 import {
-  WALLPAPER_RESOLUTIONS,
   buildGrainSvgDataUri,
   evaluateHeroContrast,
   getActiveGradientBackground,
@@ -100,8 +97,6 @@ export interface GradientPreviewCanvasProps {
   onTogglePlay: () => void;
   onShaderTimeUpdate: (timeSeconds: number) => void;
   onWebGLCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
-  onDownloadWallpaper: () => void;
-  onCopyWallpaper: () => void;
 }
 
 export default function GradientPreviewCanvas({
@@ -121,8 +116,6 @@ export default function GradientPreviewCanvas({
   onTogglePlay,
   onShaderTimeUpdate,
   onWebGLCanvasReady,
-  onDownloadWallpaper,
-  onCopyWallpaper,
 }: GradientPreviewCanvasProps) {
   const { label } = useGradientStudioTranslation();
   const stageRef = useRef<HTMLDivElement>(null);
@@ -141,6 +134,13 @@ export default function GradientPreviewCanvas({
   );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fsHudVisible, setFsHudVisible] = useState(true);
+  const ASPECT_BAR_OPTIONS: readonly WallpaperAspect[] = [
+    "16:9",
+    "1:1",
+    "4:5",
+    "9:16",
+    "4k",
+  ];
 
   const isTextMode = state.mode === "text";
   const isShader = isShaderMode(state.mode);
@@ -606,42 +606,6 @@ export default function GradientPreviewCanvas({
             </>
           )}
 
-          {(!isTextMode && scene === "wallpaper") || isTextMode ? (
-            <div className="gs-wallpaper-toolbar">
-              <div className="gs-aspect-group" role="group">
-                {WALLPAPER_RESOLUTIONS.map((res) => (
-                  <button
-                    key={res.aspect}
-                    type="button"
-                    className={`gs-aspect-btn gs-mono${wallpaperAspect === res.aspect ? " is-active" : ""}`}
-                    aria-pressed={wallpaperAspect === res.aspect}
-                    onClick={() => onChangeWallpaperAspect(res.aspect)}
-                  >
-                    {res.aspect.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="gs-scene-action-btn"
-                onClick={onCopyWallpaper}
-                title={label("copyImage")}
-              >
-                <Copy size={13} aria-hidden="true" />
-                <span className="gs-hide-sm">{label("copyImage")}</span>
-              </button>
-              <button
-                type="button"
-                className="gs-scene-action-btn is-primary"
-                onClick={onDownloadWallpaper}
-                title={label("downloadPng")}
-              >
-                <Download size={13} aria-hidden="true" />
-                <span className="gs-hide-sm">{label("downloadPng")}</span>
-              </button>
-            </div>
-          ) : null}
-
           <button
             type="button"
             className="gs-scene-action-btn"
@@ -913,6 +877,33 @@ export default function GradientPreviewCanvas({
             </button>
           </div>
         )}
+      </div>
+
+      {/* Bottom compact aspect ratio & target export pixel bar */}
+      <div className="gs-aspect-bar">
+        <div
+          className="gs-aspect-group"
+          role="group"
+          aria-label={label("sceneWallpaper")}
+        >
+          {ASPECT_BAR_OPTIONS.map((aspect) => (
+            <button
+              key={aspect}
+              type="button"
+              className={`gs-aspect-btn gs-mono${wallpaperAspect === aspect ? " is-active" : ""}`}
+              aria-pressed={wallpaperAspect === aspect}
+              onClick={() => onChangeWallpaperAspect(aspect)}
+            >
+              {aspect.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <span className="gs-aspect-meta gs-mono">
+          {label("aspectOutputPng", {
+            width: wallpaperRes.width,
+            height: wallpaperRes.height,
+          })}
+        </span>
       </div>
     </div>
   );

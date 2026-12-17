@@ -16,12 +16,12 @@ import {
   Blend,
   FolderInput,
   Grid2x2,
+  LayoutGrid,
   Link2,
   Palette,
-  Shuffle,
+  RotateCcw,
   Sparkles,
   Type,
-  WandSparkles,
   Waves,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -84,8 +84,8 @@ import {
   type VideoRecordingHandle,
 } from "../../utils/gradientStudio/videoRecorder.ts";
 import GradientControlPanel from "./components/GradientControlPanel.tsx";
+import GradientPresetsSidebar from "./components/GradientPresetsSidebar.tsx";
 import GradientPreviewCanvas from "./components/GradientPreviewCanvas.tsx";
-import GradientQuickExport from "./components/GradientQuickExport.tsx";
 import ImportPaletteModal from "./components/ImportPaletteModal.tsx";
 import { useGradientStudioTranslation } from "./i18n.ts";
 import "./gradient-studio.css";
@@ -198,6 +198,67 @@ export default function GradientStudioPage() {
   const [selectedMeshIndex, setSelectedMeshIndex] = useState<number>(0);
   const [showMeshHandles, setShowMeshHandles] = useState<boolean>(true);
   const [importOpen, setImportOpen] = useState<boolean>(false);
+  const [presetsDrawerOpen, setPresetsDrawerOpen] = useState<boolean>(false);
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
+  const [customFavorites, setCustomFavorites] = useState<GradientPreset[]>([]);
+
+  const handleToggleFavorite = useCallback(
+    (id: string) => {
+      // If it's a custom favorite, remove it from customFavorites
+      const isCustom = customFavorites.some((f) => f.id === id);
+      if (isCustom) {
+        setCustomFavorites((prev) => prev.filter((f) => f.id !== id));
+        toast.info(label("presetsRemovedFavToast"));
+        return;
+      }
+      setFavoriteIds((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) {
+          next.delete(id);
+          toast.info(label("presetsRemovedFavToast"));
+        } else {
+          next.add(id);
+          toast.success(label("presetsAddedFavToast"));
+        }
+        return next;
+      });
+    },
+    [customFavorites, label],
+  );
+
+  const handleSaveCurrentAsFavorite = useCallback(() => {
+    const id = createGradientId("fav", customFavorites.length + 1);
+    const num = customFavorites.length + 1;
+    const savedPreset: GradientPreset = {
+      id,
+      name: {
+        en: `Custom ${num}`,
+        zh: `自定义收藏 ${num}`,
+      },
+      category:
+        state.mode === "aurora"
+          ? "aurora"
+          : state.mode === "liquid"
+            ? "liquid"
+            : "mesh",
+      mode: state.mode,
+      basicType: state.basicType,
+      angle: state.angle,
+      stops: state.stops.map(({ color, position }) => ({ color, position })),
+      meshBaseColor: state.meshBaseColor,
+      meshNodes: state.meshNodes.map(({ color, x, y, spread }) => ({
+        color,
+        x,
+        y,
+        spread,
+      })),
+      grain: { ...state.grain },
+      animation: { ...state.animation },
+    };
+    setCustomFavorites((prev) => [savedPreset, ...prev]);
+    setActivePresetId(id);
+    toast.success(label("presetsSavedToast"));
+  }, [customFavorites.length, state, label]);
 
   const consumedRouteKeyRef = useRef<string | null>(null);
 
@@ -818,26 +879,6 @@ export default function GradientStudioPage() {
             <button
               type="button"
               className="gs-toolbar-btn"
-              onClick={handleCopyShareLink}
-              title={label("copyLink")}
-            >
-              <Link2 size={14} aria-hidden="true" />
-              <span className="gs-hide-sm">{label("copyLink")}</span>
-            </button>
-
-            <button
-              type="button"
-              className="gs-toolbar-btn"
-              onClick={handleCopyForAi}
-              title={label("copyForAi")}
-            >
-              <WandSparkles size={14} aria-hidden="true" />
-              <span className="gs-hide-sm">{label("copyForAi")}</span>
-            </button>
-
-            <button
-              type="button"
-              className="gs-toolbar-btn"
               onClick={() => setImportOpen(true)}
             >
               <FolderInput size={14} aria-hidden="true" />
@@ -856,52 +897,88 @@ export default function GradientStudioPage() {
             <button
               type="button"
               className="gs-toolbar-btn"
-              onClick={handleRandomPreset}
+              onClick={handleCopyShareLink}
+              title={label("copyLink")}
             >
-              <Shuffle size={14} aria-hidden="true" />
-              <span>{label("randomPreset")}</span>
+              <Link2 size={14} aria-hidden="true" />
+              <span className="gs-hide-sm">{label("copyLink")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
+              onClick={handleResetCurrentPreset}
+              title={label("resetBtn")}
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span className="gs-hide-sm">{label("resetBtn")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn gs-tablet-presets-btn"
+              onClick={() => setPresetsDrawerOpen(true)}
+              aria-expanded={presetsDrawerOpen}
+            >
+              <LayoutGrid size={14} aria-hidden="true" />
+              <span>{label("presetsDrawerBtn")}</span>
             </button>
 
             <ToolHelpButton toolId="gradient-studio" />
           </div>
         </div>
 
-        {/* Two-column desktop workbench */}
-        <div className="gs-split">
-          <GradientControlPanel
-            state={state}
-            scene={scene}
-            sceneOverlay={sceneOverlay}
-            selectedStopIndex={selectedStopIndex}
-            selectedMeshIndex={selectedMeshIndex}
-            trayColors={colorTray.colors}
-            isSavedInTray={colorTray.hasHex}
-            onSelectStopIndex={setSelectedStopIndex}
-            onSelectMeshIndex={setSelectedMeshIndex}
-            onUpdateStop={handleUpdateStop}
-            onAddStop={handleAddStop}
-            onRemoveStop={handleRemoveStop}
-            onReverseStops={handleReverseStops}
-            onUpdateBasicType={handleUpdateBasicType}
-            onUpdateAngle={handleUpdateAngle}
-            onUpdateMeshBaseColor={handleUpdateMeshBaseColor}
-            onUpdateMeshNode={handleUpdateMeshNode}
-            onAddMeshNode={handleAddMeshNode}
-            onRemoveMeshNode={handleRemoveMeshNode}
-            onShuffleMeshPositions={handleShuffleMeshPositions}
-            onRegenerateMeshFromColors={handleRegenerateMeshFromColors}
-            onUpdateGrain={handleUpdateGrain}
-            onUpdateAnimation={handleUpdateAnimation}
-            onUpdateMix={handleUpdateMix}
-            onRandomizeSeed={handleRandomizeSeed}
-            onUpdateTextConfig={handleUpdateTextConfig}
-            onUpdateSceneOverlay={handleUpdateSceneOverlay}
-            onResetCurrentPreset={handleResetCurrentPreset}
-            onApplyPreset={handleApplyPreset}
-            onSaveToTray={handleSaveToTray}
-          />
+        {/* Three-column desktop workbench (Left: Params/Export, Center: Preview Stage, Right: Presets Library) */}
+        <div className="gs-workbench">
+          <div className="gs-col-left">
+            <GradientControlPanel
+              state={state}
+              scene={scene}
+              sceneOverlay={sceneOverlay}
+              wallpaperAspect={wallpaperAspect}
+              selectedStopIndex={selectedStopIndex}
+              selectedMeshIndex={selectedMeshIndex}
+              trayColors={colorTray.colors}
+              isSavedInTray={colorTray.hasHex}
+              includeSceneInPng={includeSceneInPng}
+              videoDuration={videoDuration}
+              recordingProgress={recordingProgress}
+              getCurrentTime={getCurrentTime}
+              onSelectStopIndex={setSelectedStopIndex}
+              onSelectMeshIndex={setSelectedMeshIndex}
+              onUpdateStop={handleUpdateStop}
+              onAddStop={handleAddStop}
+              onRemoveStop={handleRemoveStop}
+              onReverseStops={handleReverseStops}
+              onUpdateBasicType={handleUpdateBasicType}
+              onUpdateAngle={handleUpdateAngle}
+              onUpdateMeshBaseColor={handleUpdateMeshBaseColor}
+              onUpdateMeshNode={handleUpdateMeshNode}
+              onAddMeshNode={handleAddMeshNode}
+              onRemoveMeshNode={handleRemoveMeshNode}
+              onShuffleMeshPositions={handleShuffleMeshPositions}
+              onRegenerateMeshFromColors={handleRegenerateMeshFromColors}
+              onUpdateGrain={handleUpdateGrain}
+              onUpdateAnimation={handleUpdateAnimation}
+              onUpdateMix={handleUpdateMix}
+              onRandomizeSeed={handleRandomizeSeed}
+              onUpdateTextConfig={handleUpdateTextConfig}
+              onUpdateSceneOverlay={handleUpdateSceneOverlay}
+              onChangeWallpaperAspect={setWallpaperAspect}
+              onToggleIncludeSceneInPng={setIncludeSceneInPng}
+              onChangeVideoDuration={setVideoDuration}
+              onCopyCode={handleCopyCode}
+              onCopyForAi={handleCopyForAi}
+              onDownloadHtml={handleDownloadHtml}
+              onDownloadWallpaper={handleDownloadWallpaper}
+              onCopyWallpaper={handleCopyWallpaper}
+              onStartVideoRecording={handleStartVideoRecording}
+              onCancelVideoRecording={handleCancelVideoRecording}
+              onSaveToTray={handleSaveToTray}
+            />
+          </div>
 
-          <div className="gs-right-column">
+          <div className="gs-col-center">
             <GradientPreviewCanvas
               state={state}
               scene={scene}
@@ -919,28 +996,55 @@ export default function GradientStudioPage() {
               onTogglePlay={handleTogglePlay}
               onShaderTimeUpdate={handleShaderTimeUpdate}
               onWebGLCanvasReady={handleWebGLCanvasReady}
-              onDownloadWallpaper={handleDownloadWallpaper}
-              onCopyWallpaper={handleCopyWallpaper}
             />
+          </div>
 
-            <GradientQuickExport
-              state={state}
-              scene={scene}
-              includeSceneInPng={includeSceneInPng}
-              videoDuration={videoDuration}
-              recordingProgress={recordingProgress}
-              getCurrentTime={getCurrentTime}
-              onToggleIncludeSceneInPng={setIncludeSceneInPng}
-              onChangeVideoDuration={setVideoDuration}
-              onCopyCode={handleCopyCode}
-              onDownloadHtml={handleDownloadHtml}
-              onDownloadWallpaper={handleDownloadWallpaper}
-              onStartVideoRecording={handleStartVideoRecording}
-              onCancelVideoRecording={handleCancelVideoRecording}
+          <div className="gs-col-right">
+            <GradientPresetsSidebar
+              presets={GRADIENT_PRESETS}
+              customFavorites={customFavorites}
+              favoriteIds={favoriteIds}
+              activePresetId={activePresetId}
+              onApplyPreset={handleApplyPreset}
+              onToggleFavorite={handleToggleFavorite}
+              onSaveCurrentAsFavorite={handleSaveCurrentAsFavorite}
+              onRandomPreset={handleRandomPreset}
+              onOpenImportModal={() => setImportOpen(true)}
             />
           </div>
         </div>
       </div>
+
+      {/* Tablet slide-over drawer for Presets Library (768px - 1279px) */}
+      {presetsDrawerOpen && (
+        <div
+          className="gs-presets-drawer-backdrop"
+          role="presentation"
+          onClick={() => setPresetsDrawerOpen(false)}
+        >
+          <div
+            className="gs-presets-drawer-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GradientPresetsSidebar
+              presets={GRADIENT_PRESETS}
+              customFavorites={customFavorites}
+              favoriteIds={favoriteIds}
+              activePresetId={activePresetId}
+              onApplyPreset={(preset) => {
+                handleApplyPreset(preset);
+                setPresetsDrawerOpen(false);
+              }}
+              onToggleFavorite={handleToggleFavorite}
+              onSaveCurrentAsFavorite={handleSaveCurrentAsFavorite}
+              onRandomPreset={handleRandomPreset}
+              onOpenImportModal={() => setImportOpen(true)}
+              isDrawer
+              onCloseDrawer={() => setPresetsDrawerOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {importOpen && (
         <ImportPaletteModal

@@ -9,10 +9,10 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "Design Linear, Radial, Conic, draggable Mesh, and native WebGL Aurora / Liquid gradients with Grainy noise, Zoom, real-world scenes (Hero / Glass / App / Poster) + Overlay scrim, Fullscreen preview, URL sharing, Copy for AI, standalone HTML, native WebM video recording, and 4K PNG export.",
     quickStart: [
       "Pick one of 5 modes in the top toolbar: Basic, Mesh, Aurora (WebGL), Liquid (WebGL), or Gradient Text—or click Copy link / Copy for AI / Import Palette / Send to Color Palette.",
-      "Edit stops or mesh nodes in the left panel (Aurora/Liquid highlight Shadows, Midtones, and Highlights roles); use Reset to restore the active preset defaults at any time.",
-      "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Color Mix (0%–100% between preset & custom colors), Random Seed, and Grain / Noise texture, or apply any of the 18 curated presets (including Halo).",
-      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), Glass Card, Refractive Droplet, 3D Dev Pass Ticket, App Preview, or Poster (the scene bar adapts dynamically via ResizeObserver, overflowing into a custom More popover only when space is tight), or click Full screen ↗.",
-      "Export CSS, Tailwind, React (including zero-dependency native WebGL components), GLSL, or standalone offline HTML; download 4K PNGs (with optional Include scene in PNG) or record 5s/10s WebM videos natively.",
+      "Edit colors in the left sidebar's compact single-row swatch strip (click any swatch to focus its picker, HEX, tray save, and stop/mesh sliders without long vertical scrolling), and switch between the Parameters and Code & Export tabs.",
+      "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Color Mix (0%–100% between preset & custom colors), Random Seed, and Grain / Noise texture, or browse, search, filter, and favorite pure-gradient preview swatches in the dedicated right-hand Presets sidebar (hover for preset names; slide-over drawer on tablets).",
+      "Preview in the expanded center stage across Clean Canvas, Hero, Wallpaper, Glass Card, Refractive Droplet, 3D Dev Pass Ticket, App Preview, or Poster (with ResizeObserver dynamic More overflow and bottom 16:9 / 1:1 / 4:5 / 9:16 / 4K aspect bar), or click Full screen ↗.",
+      "Switch to the left Code & Export tab for the unified Download PNG / Copy Image controls (with HD/4K and optional Include scene in PNG), native 5s/10s WebM recording, Copy for AI, and single-entry Copy Code across CSS, Tailwind, React (native WebGL), GLSL, and standalone HTML.",
     ],
     features: [
       {
@@ -60,10 +60,10 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "集基础渐变、可拖拽弥散网格、原生 WebGL 极光/流体着色器、画面缩放（Zoom）、多场景实景预览（首屏/毛玻璃/App/海报）与 Overlay 遮罩、全屏沉浸预览、URL 参数分享、Copy for AI、单文件 HTML、原生 WebM 视频录制与含实景 4K PNG 导出于一体的本地视觉工作台。",
     quickStart: [
       "在顶部单行工具栏切换五种模式（基础 / 弥散 / 极光 / 流体 / 渐变文字），或使用「复制链接」「Copy for AI」「导入配色」「发送到配色工具」。",
-      "在左侧控制面板编辑颜色节点（极光/流体模式前 3 色自带暗部 / 中间调 / 高光语义标注），随时可点击「重置」还原当前预设初始参数。",
-      "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、配色混合 Mix（0%–100%）、随机相位种子与噪点颗粒，或应用 18 套精选预设（含 Halo 柔和光晕）。",
-      "在右侧画布顶部切换纯净、首屏、壁纸（16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）、毛玻璃、水滴（Droplet）、3D 通行证（Pass）、App 或海报（场景栏随宽度自动溢出收纳至自定义「更多」浮层菜单，宽屏零多余按钮），或点击「全屏 ↗」沉浸预览。",
-      "在下方定高快捷导出区复制 CSS / Tailwind / React（原生 WebGL 组件）/ GLSL / 独立 HTML（支持下载 .html），按需勾选「导出 PNG 包含实景」，或在极光/流体模式下录制 5s/10s 原生 WebM 视频。",
+      "在左边栏顶部切换「参数调整 | 代码与下载」：单行缩略色块条集中展示全部颜色，点击任意色块仅在下方聚焦展开该单色的拾色器、HEX、暂存与专属滑块。",
+      "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、配色混合 Mix（0%–100%）、随机相位种子与噪点颗粒，或在右边栏预设库（3 列纯渐变视觉色块，悬停查看名称；中屏自动收纳为抽屉）中检索、筛选、上下切换或收藏渐变组合。",
+      "在中间大占比预览舞台切换纯净、首屏、壁纸、毛玻璃、水滴（Droplet）、3D 通行证（Pass）、App 或海报（顶部场景栏随宽度自动溢出至「更多」浮层，底部直切 16:9 / 1:1 / 4:5 / 9:16 / 4K 画幅并显示像素标注），或点击「全屏 ↗」。",
+      "切至左边栏「代码与下载」Tab 即可使用唯一的下载 PNG / 复制图片交付组（含 HD/4K 与导出 PNG 包含实景）、原生 5s/10s WebM 视频录制、醒目 Copy for AI 及代码区唯一复制按钮（覆盖 CSS / Tailwind / React / GLSL / 独立 HTML）。",
     ],
     features: [
       {

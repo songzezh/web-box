@@ -102,31 +102,529 @@
   background: var(--color-surface-hover);
 }
 
-/* ── Desktop two-column split workbench ── */
-.gs-split {
+/* ── Desktop three-column workbench (>= 1280px) ── */
+.gs-tablet-presets-btn {
+  display: none;
+}
+
+.gs-workbench {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: 306px minmax(0, 1fr) 244px;
+  gap: 12px;
+  align-items: stretch;
   width: 100%;
   min-width: 0;
 }
 
-/* ── Left fixed-width scrollable control panel ── */
+.gs-col-left,
+.gs-col-center,
+.gs-col-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Left fixed-width independently scrollable control + export sidebar ── */
 .gs-control-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 616px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  padding: 14px;
+  height: 620px;
+  overflow: hidden;
   background: var(--color-background-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   min-width: 0;
+}
+
+.gs-left-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.gs-left-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.gs-left-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.gs-left-tab.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-left-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 12px;
+}
+
+.gs-params-pane,
+.gs-export-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gs-left-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.gs-flex-1 {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gs-full-width {
+  width: 100%;
+}
+
+/* Compact single-row swatch strip & focused single-color editor */
+.gs-swatch-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gs-swatch-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gs-swatch-dot {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgb(128 128 128 / 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gs-swatch-dot:hover {
+  transform: translateY(-1px);
+}
+
+.gs-swatch-dot.is-selected {
+  box-shadow:
+    0 0 0 2px var(--color-background-subtle),
+    0 0 0 4px var(--color-accent-foreground);
+}
+
+.gs-active-color-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.gs-active-color-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gs-active-role-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.gs-mesh-compact-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gs-theme-mini {
+  width: auto;
+}
+
+.gs-theme-mini .gs-seg-btn {
+  padding: 0 8px;
+}
+
+/* Left sidebar Export Pane helpers */
+.gs-quality-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+}
+
+.gs-quality-btn {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gs-quality-btn.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.gs-export-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gs-video-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-ai-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-accent-foreground);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.gs-ai-cta-btn:hover {
+  background: var(--color-surface-hover);
+}
+
+.gs-code-section .gs-qe-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gs-code-section .gs-qe-code {
+  height: 216px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  scrollbar-gutter: stable;
+}
+
+/* Center column preview card & bottom aspect ratio bar */
+.gs-col-center .gs-preview-card {
+  display: flex;
+  flex-direction: column;
+  height: 620px;
+}
+
+.gs-col-center .gs-canvas-stage {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 460px;
+}
+
+.gs-aspect-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.gs-aspect-meta {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Right fixed-width Presets & Favorites Sidebar ── */
+.gs-presets-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 620px;
+  overflow: hidden;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+
+.gs-presets-sidebar.is-drawer {
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+.gs-presets-header {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.gs-presets-top-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gs-presets-tabs {
+  flex: 1 1 0;
+  padding: 2px;
+  border-bottom: 0;
+  border-radius: 7px;
+}
+
+.gs-presets-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.gs-presets-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.gs-presets-search-icon {
+  position: absolute;
+  left: 8px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.gs-presets-search-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px 0 24px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  outline: none;
+}
+
+.gs-presets-search-input:focus {
+  border-color: var(--color-accent-foreground);
+}
+
+.gs-presets-mode-select {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gs-presets-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gs-presets-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 10px;
+}
+
+.gs-presets-grid-side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.gs-preset-item {
+  position: relative;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 7px;
+  background: transparent;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.gs-preset-item:hover {
+  transform: scale(1.03);
+  border-color: var(--color-text-secondary);
+}
+
+.gs-preset-item.is-active {
+  border-color: var(--color-accent-foreground);
+  box-shadow:
+    0 0 0 2px var(--color-background-subtle),
+    0 0 0 3.5px var(--color-accent-foreground);
+}
+
+.gs-preset-item-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gs-preset-thumb-side {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.gs-preset-fav-btn {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.48);
+  color: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.gs-preset-item:hover .gs-preset-fav-btn,
+.gs-preset-fav-btn.is-fav,
+.gs-preset-fav-btn:focus-visible {
+  opacity: 1;
+}
+
+.gs-preset-fav-btn.is-fav {
+  color: #fb7185;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.gs-presets-empty {
+  margin: 16px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.gs-presets-footer {
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.gs-presets-import-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.gs-presets-import-link:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-foreground);
+  background: var(--color-surface-hover);
+}
+
+/* Tablet Slide-over Presets Drawer */
+.gs-presets-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gs-presets-drawer-panel {
+  width: min(300px, 86vw);
+  height: 100%;
+  background: var(--color-background-subtle);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.28);
 }
 
 .gs-section {
@@ -2575,23 +3073,72 @@
   border-radius: var(--radius-control);
 }
 
-/* ── Responsive mobile layout ── */
-@media (max-width: 960px) {
-  .gs-split {
-    grid-template-columns: minmax(0, 1fr);
+/* ── Responsive tablet (768px - 1279px): 2 columns + slide-over presets drawer ── */
+@media (max-width: 1279px) and (min-width: 768px) {
+  .gs-workbench {
+    grid-template-columns: 300px minmax(0, 1fr);
   }
 
-  .gs-control-panel {
+  .gs-col-right {
+    display: none;
+  }
+
+  .gs-tablet-presets-btn {
+    display: inline-flex;
+  }
+}
+
+/* ── Responsive mobile (< 768px): Preview first -> Params/Export -> Horizontal presets strip ── */
+@media (max-width: 767px) {
+  .gs-workbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .gs-col-center {
+    order: 1;
+  }
+
+  .gs-col-left {
+    order: 2;
+  }
+
+  .gs-col-right {
+    order: 3;
+    display: flex;
+  }
+
+  .gs-col-center .gs-preview-card,
+  .gs-control-panel,
+  .gs-presets-sidebar {
+    height: auto;
     max-height: none;
+  }
+
+  .gs-col-center .gs-canvas-stage {
+    min-height: 310px;
+    height: 310px;
+  }
+
+  .gs-left-scroll,
+  .gs-presets-scroll {
     overflow-y: visible;
   }
 
-  .gs-canvas-stage {
-    height: 280px;
+  .gs-presets-grid-side {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
   }
 
-  .gs-qe-code {
-    height: 130px;
+  .gs-preset-item {
+    flex: 0 0 88px;
+  }
+
+  .gs-code-section .gs-qe-code {
+    height: 160px;
   }
 
   .gs-palette-grid {
