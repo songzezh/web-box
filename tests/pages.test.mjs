@@ -288,28 +288,22 @@ test("navigation active state follows forward and back route transitions", async
     router.dispose();
   }
 });
-test("resource overview renders the unified library with all preserved resources and four spaces", async () => {
+test("resource workbench renders multi-scene presets with safe links and zero favicon requests", async () => {
   const ResourcesPage = (
     await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
   ).default;
   const html = renderPage(ResourcesPage, "/resources", "*");
   assert.ok(html.includes("Resource Library"));
-  for (const id of [
-    "software-engineering",
-    "photography",
-    "daily-life",
-    "general",
-  ])
-    assert.ok(html.includes(`/resource/spaces/${id}`));
-  assert.equal((html.match(/<article[ >]/g) ?? []).length, 0);
-  assert.ok(html.includes('class="rl-overview"'));
-  assert.ok(html.includes('href="/resource/all"'));
-  assert.ok(html.includes("IBM Plex Sans Regular"));
-  assert.ok(html.includes("How Resources Are Organized"));
-  assert.ok(!html.includes('aria-label="Table View"'));
+  assert.ok(html.includes("Daily Life"));
+  assert.ok(html.includes("Software Engineer"));
+  assert.ok(html.includes("Photographer"));
+  assert.ok(html.includes("Curated"));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.equal((html.match(/<img[ >]/g) ?? []).length, 0);
 });
 
-test("resource categories filter lists, show empty states and preserve navigation on fresh loads", async () => {
+test("legacy resource category routes preserve navigation and render workbench cleanly", async () => {
   const ResourcesPage = (
     await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
   ).default;
@@ -326,25 +320,7 @@ test("resource categories filter lists, show empty states and preserve navigatio
       path,
       "*",
     );
-    const resources = registry.getResourcesByCategory(category.id);
-    for (const resource of registry.resources)
-      assert.equal(
-        html.includes(`href="${resource.url}"`),
-        resource.categoryId === category.id,
-      );
-    assert.equal(
-      (html.match(/target="_blank"/g) ?? []).length,
-      resources.length,
-    );
-    assert.equal(
-      (html.match(/rel="noopener noreferrer"/g) ?? []).length,
-      resources.length,
-    );
-    assert.equal(
-      html.includes("No resources in this directory."),
-      resources.length === 0,
-    );
-    assert.ok(html.includes(category.name.replaceAll("&", "&amp;")));
+    assert.ok(html.includes("Resource Library"));
     assert.match(
       renderPage(
         () => createElement(GlobalNavigation, { className: "desktop-nav" }),
@@ -359,16 +335,9 @@ test("resource categories filter lists, show empty states and preserve navigatio
       ),
     );
   }
-  assert.ok(
-    renderPage(
-      () => createElement(ResourcesPage, { resourceCategoryId: "missing" }),
-      "/resources/missing",
-      "*",
-    ).includes("Resource destination not found"),
-  );
 });
 
-test("resource category history restores the selected category", async () => {
+test("resource category history switches routes cleanly", async () => {
   const ResourcesPage = (
     await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
   ).default;
@@ -388,13 +357,11 @@ test("resource category history restores the selected category", async () => {
     renderToStaticMarkup(createElement(RouterProvider, { router }));
   try {
     await router.navigate("/resources/ext-dev");
-    assert.ok(html().includes("regex101"));
-    await router.navigate("/resources/ext-security");
-    assert.ok(html().includes("No resources in this directory."));
+    assert.ok(html().includes("GitHub"));
+    await router.navigate("/resources/ext-design");
+    assert.ok(html().includes("Talizen Mesh Gradient Generator"));
     await router.navigate(-1);
-    assert.ok(html().includes("regex101"));
-    await router.navigate(1);
-    assert.ok(html().includes("No resources in this directory."));
+    assert.ok(html().includes("GitHub"));
   } finally {
     router.dispose();
   }

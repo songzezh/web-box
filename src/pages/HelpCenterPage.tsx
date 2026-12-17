@@ -7,7 +7,7 @@
  * 全局帮助中心页面：内容优先双栏布局（紧凑搜索栏 + 左侧固定宽度可折叠模块树形目录 + 右侧指南正文），
  * 移动端复用同一套树形目录组件并在抽屉中展示，点击具体工具后自动收起抽屉。
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
   useNavigate,
@@ -51,11 +51,19 @@ function matchesGuideQuery(
 }
 
 export default function HelpCenterPage() {
-  const { t, i18n } = useTranslation("common");
+  const { t, i18n } = useTranslation(["common", "resources"]);
   const copy = useCatalogTranslation();
   const { toolId: routeToolId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const resolveModuleName = useCallback(
+    (moduleId: string) =>
+      moduleId === "resources"
+        ? t("resources:lib.title")
+        : copy.category(moduleId, "name"),
+    [copy, t],
+  );
 
   const [query, setQuery] = useState("");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -66,13 +74,15 @@ export default function HelpCenterPage() {
     [i18n.resolvedLanguage],
   );
 
-  const allModuleIds = useMemo(
-    () =>
-      categories
-        .filter((category) => allGuides.some((g) => g.module === category.id))
-        .map((category) => category.id),
-    [allGuides],
-  );
+  const allModuleIds = useMemo(() => {
+    const ids = categories
+      .filter((category) => allGuides.some((g) => g.module === category.id))
+      .map((category) => category.id);
+    if (allGuides.some((g) => g.module === "resources")) {
+      ids.push("resources");
+    }
+    return ids;
+  }, [allGuides]);
 
   const normalizedQuery = query.trim().toLowerCase();
   const isSearching = normalizedQuery.length > 0;
@@ -82,11 +92,11 @@ export default function HelpCenterPage() {
       allGuides.filter((guide) =>
         matchesGuideQuery(
           guide,
-          copy.category(guide.module, "name"),
+          resolveModuleName(guide.module),
           normalizedQuery,
         ),
       ),
-    [allGuides, copy, normalizedQuery],
+    [allGuides, resolveModuleName, normalizedQuery],
   );
 
   const groupedGuides = useMemo<HelpGuideGroup[]>(() => {
@@ -96,13 +106,21 @@ export default function HelpCenterPage() {
       if (items.length > 0) {
         groups.push({
           moduleId: category.id,
-          moduleName: copy.category(category.id, "name"),
+          moduleName: resolveModuleName(category.id),
           guides: items,
         });
       }
     }
+    const resourceItems = filteredGuides.filter((g) => g.module === "resources");
+    if (resourceItems.length > 0) {
+      groups.push({
+        moduleId: "resources",
+        moduleName: resolveModuleName("resources"),
+        guides: resourceItems,
+      });
+    }
     return groups;
-  }, [filteredGuides, copy]);
+  }, [filteredGuides, resolveModuleName]);
 
   const requestedId = routeToolId ?? searchParams.get("tool") ?? "";
   const canonicalRequestedId = requestedId
@@ -349,14 +367,17 @@ export default function HelpCenterPage() {
               <header className="hc-detail-header">
                 <div className="hc-detail-heading">
                   <span className="hc-module-badge">
-                    {copy.category(activeGuide.module, "name")}
+                    {resolveModuleName(activeGuide.module)}
                   </span>
                   <h2 id="hc-detail-title" className="hc-detail-title">
                     {activeGuide.name}
                   </h2>
                 </div>
-                {activeTool && (
-                  <Link to={activeTool.path} className="hc-launch-btn">
+                {(activeTool || activeGuide.toolId === "resources") && (
+                  <Link
+                    to={activeTool ? activeTool.path : "/resources"}
+                    className="hc-launch-btn"
+                  >
                     <span>{t("help.openToolNow")}</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>

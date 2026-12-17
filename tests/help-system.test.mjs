@@ -37,8 +37,10 @@ test("every available tool in registry has complete en and zh-CN structured guid
 
   const enGuides = toolGuides.getToolGuides("en");
   const zhGuides = toolGuides.getToolGuides("zh-CN");
-  assert.equal(enGuides.length, availableTools.length);
-  assert.equal(zhGuides.length, availableTools.length);
+  assert.equal(enGuides.length, availableTools.length + 1);
+  assert.equal(zhGuides.length, availableTools.length + 1);
+  assert.ok(toolGuides.getToolGuideById("resources", "en"));
+  assert.ok(toolGuides.getToolGuideById("resources", "zh-CN"));
 
   for (const tool of availableTools) {
     for (const locale of ["en", "zh-CN"]) {
@@ -151,7 +153,7 @@ test("HelpCenterPage tree supports independent collapse, expand/collapse all, se
       Array.from(container.querySelectorAll(".hc-sidebar .hc-tree-group-btn"));
 
     const initialGroups = getGroupButtons();
-    assert.equal(initialGroups.length, 3);
+    assert.equal(initialGroups.length, 4);
     assert.ok(
       initialGroups.every((btn) => btn.getAttribute("aria-expanded") === "true"),
     );
@@ -205,10 +207,11 @@ test("HelpCenterPage tree supports independent collapse, expand/collapse all, se
     await act(async () => clearBtn.click());
 
     const restoredGroups = getGroupButtons();
-    assert.equal(restoredGroups.length, 3);
+    assert.equal(restoredGroups.length, 4);
     assert.equal(restoredGroups[0].getAttribute("aria-expanded"), "true");
     assert.equal(restoredGroups[1].getAttribute("aria-expanded"), "false");
     assert.equal(restoredGroups[2].getAttribute("aria-expanded"), "false");
+    assert.equal(restoredGroups[3].getAttribute("aria-expanded"), "false");
 
     // 5. Navigating via route to a tool in a collapsed module (color-palette in Design) auto-expands that module
     await act(async () => navigateTo("/help/color-palette"));

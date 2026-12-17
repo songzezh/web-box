@@ -17,6 +17,7 @@ import {
   designPromptSkillGuide,
   developmentPromptSkillGuide,
 } from "./guides/promptSkill";
+import { resourcesGuide } from "./guides/resources";
 
 export type {
   LocalizedToolGuide,
@@ -39,7 +40,10 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   designMdGuide,
   colorPaletteGuide,
   gradientStudioGuide,
+  resourcesGuide,
 ];
+
+const STANDALONE_GUIDE_IDS = new Set<string>(["resources"]);
 
 const guideEntryById = new Map<string, LocalizedToolGuide>(
   toolGuideEntries.map((entry) => [entry.en.toolId, entry]),
@@ -61,6 +65,13 @@ export function validateToolGuides(): void {
       throw new Error(`Duplicate tool guide ID: ${enId}`);
     }
     seen.add(enId);
+
+    if (STANDALONE_GUIDE_IDS.has(enId)) {
+      if (entry.en.module !== enId || entry["zh-CN"].module !== enId) {
+        throw new Error(`Standalone guide module mismatch for ${enId}`);
+      }
+      continue;
+    }
 
     const registered = getToolById(enId);
     if (!registered) {

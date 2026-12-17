@@ -1,16 +1,15 @@
 /**
- * @file Compatibility adapter for old resource-category routes and the unified library.
+ * @file Entry page for the in-memory, file-driven multi-scene Resource workbench.
  *
- * 旧资源分类路由与统一资源库的兼容适配层。
+ * 纯内存、文件驱动的多场景资源工作台入口页面。
  */
-import '../i18n/index'
-import ResourceLibrary from '../features/resource/ResourceLibrary'
+import "../i18n/index";
+import ResourceWorkbench from "../features/resource/workbench/ResourceWorkbench";
 
-/**
- * Legacy catalog URLs and the library share one implementation.
- *
- * 旧目录地址与资源库共用同一实现。
- */
-export default function ResourcesPage({ resourceCategoryId }: { resourceCategoryId?: string }) {
-  return <ResourceLibrary legacyCategory={resourceCategoryId}/>
+export default function ResourcesPage({
+  resourceCategoryId,
+}: {
+  resourceCategoryId?: string;
+}) {
+  return <ResourceWorkbench legacyCategory={resourceCategoryId} />;
 }
