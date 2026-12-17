@@ -298,7 +298,8 @@ function drawSceneOverlayOnCanvas(
     : "rgba(22, 22, 22, 0.8)";
   const scrimAlpha = clamp(overlay.overlayOpacity, 0, 75) / 100;
 
-  if (scrimAlpha > 0.001) {
+  // For 'app' scene, scrim is applied strictly inside the phone screen viewport
+  if (scene !== "app" && scrimAlpha > 0.001) {
     ctx.fillStyle = isLightText
       ? `rgba(0, 0, 0, ${scrimAlpha.toFixed(3)})`
       : `rgba(255, 255, 255, ${scrimAlpha.toFixed(3)})`;
@@ -470,33 +471,153 @@ function drawSceneOverlayOnCanvas(
     ctx.font = `700 ${Math.round(cardW * 0.12)}px ${fontStack}`;
     ctx.fillText("42", cardX + cardW - padX, stubY + Math.round(barH * 0.85));
   } else if (scene === "app") {
-    const phoneH = Math.round(height * 0.78);
-    const phoneW = Math.round(Math.min(width * 0.42, phoneH * 0.52));
+    // Realistic phone mockup: outer stage dim + live gradient screen + scrim + Dynamic Island + Lock Screen UI
+    const phoneH = Math.round(height * 0.8);
+    const phoneW = Math.round(Math.min(width * 0.44, phoneH * (180 / 350)));
     const phoneX = Math.round((width - phoneW) / 2);
     const phoneY = Math.round((height - phoneH) / 2);
-    const radius = Math.round(phoneW * 0.12);
+    const outerRadius = Math.round(phoneW * 0.175);
+    const bezelW = Math.max(4, Math.round(phoneW * 0.022));
+    const innerX = phoneX + bezelW;
+    const innerY = phoneY + bezelW;
+    const innerW = phoneW - bezelW * 2;
+    const innerH = phoneH - bezelW * 2;
+    const innerRadius = Math.max(4, outerRadius - bezelW);
 
-    drawRoundedRectPath(ctx, phoneX, phoneY, phoneW, phoneH, radius);
+    // 1. Softly dim the outer stage outside the phone bezel (leaving screen crisp)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    drawRoundedRectPath(ctx, innerX, innerY, innerW, innerH, innerRadius);
     ctx.fillStyle = isLightText
-      ? "rgba(15, 23, 42, 0.42)"
-      : "rgba(255, 255, 255, 0.55)";
-    ctx.fill();
-    ctx.lineWidth = Math.max(4, Math.round(minSide * 0.006));
-    ctx.strokeStyle = isLightText
-      ? "rgba(255, 255, 255, 0.42)"
-      : "rgba(22, 22, 22, 0.28)";
-    ctx.stroke();
+      ? "rgba(8, 10, 18, 0.34)"
+      : "rgba(15, 23, 42, 0.22)";
+    ctx.fill("evenodd");
+    ctx.restore();
 
+    // 2. Side physical buttons
+    const btnW = Math.max(3, Math.round(phoneW * 0.018));
+    ctx.fillStyle = "#374151";
+    // Right power button
+    ctx.fillRect(phoneX + phoneW + 1, Math.round(phoneY + phoneH * 0.185), btnW, Math.round(phoneH * 0.115));
+    // Left mute + vol up + vol down
+    ctx.fillRect(phoneX - btnW - 1, Math.round(phoneY + phoneH * 0.135), btnW, Math.round(phoneH * 0.068));
+    ctx.fillRect(phoneX - btnW - 1, Math.round(phoneY + phoneH * 0.23), btnW, Math.round(phoneH * 0.115));
+    ctx.fillRect(phoneX - btnW - 1, Math.round(phoneY + phoneH * 0.365), btnW, Math.round(phoneH * 0.115));
+
+    // 3. Apply overlayOpacity scrim inside the phone screen viewport
+    ctx.save();
+    drawRoundedRectPath(ctx, innerX, innerY, innerW, innerH, innerRadius);
+    ctx.clip();
+    if (scrimAlpha > 0.001) {
+      ctx.fillStyle = isLightText
+        ? `rgba(0, 0, 0, ${scrimAlpha.toFixed(3)})`
+        : `rgba(255, 255, 255, ${scrimAlpha.toFixed(3)})`;
+      ctx.fillRect(innerX, innerY, innerW, innerH);
+    }
+
+    const phoneInk = isLightText ? "rgba(255, 255, 255, 0.94)" : "rgba(15, 23, 42, 0.92)";
+    const phoneMuted = isLightText ? "rgba(255, 255, 255, 0.78)" : "rgba(15, 23, 42, 0.76)";
+    const glassFill = isLightText ? "rgba(255, 255, 255, 0.16)" : "rgba(255, 255, 255, 0.58)";
+    const glassStroke = isLightText ? "rgba(255, 255, 255, 0.22)" : "rgba(15, 23, 42, 0.16)";
+
+    // Status bar
+    const statusY = Math.round(innerY + innerH * 0.042);
+    ctx.fillStyle = phoneInk;
+    ctx.font = `600 ${Math.max(10, Math.round(innerW * 0.048))}px ${fontStack}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("9:41", Math.round(innerX + innerW * 0.09), statusY);
+
+    // Battery & signal indicator on top-right
+    const batW = Math.round(innerW * 0.095);
+    const batH = Math.round(batW * 0.52);
+    const batX = Math.round(innerX + innerW * 0.91 - batW);
+    const batY = Math.round(statusY - batH / 2);
+    drawRoundedRectPath(ctx, batX, batY, batW, batH, Math.max(2, Math.round(batH * 0.25)));
+    ctx.fillStyle = phoneInk;
+    ctx.fill();
+    ctx.fillRect(batX + batW + 2, Math.round(batY + batH * 0.25), Math.max(2, Math.round(batW * 0.12)), Math.round(batH * 0.5));
+
+    // Top Dynamic Island black pill
+    const islandW = Math.round(innerW * 0.36);
+    const islandH = Math.round(innerH * 0.056);
+    const islandX = Math.round(innerX + (innerW - islandW) / 2);
+    const islandY = Math.round(innerY + innerH * 0.028);
+    drawRoundedRectPath(ctx, islandX, islandY, islandW, islandH, Math.round(islandH / 2));
+    ctx.fillStyle = "#09090B";
+    ctx.fill();
+
+    // Lock Screen Date & Large Clock
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = ink;
-    ctx.font = `600 ${Math.round(phoneW * 0.095)}px ${fontStack}`;
-    ctx.fillText(title, width / 2, phoneY + phoneH * 0.46, phoneW * 0.82);
-    if (subtitle) {
-      ctx.fillStyle = subInk;
-      ctx.font = `400 ${Math.round(phoneW * 0.052)}px ${fontStack}`;
-      ctx.fillText(subtitle, width / 2, phoneY + phoneH * 0.58, phoneW * 0.8);
+    ctx.fillStyle = phoneMuted;
+    ctx.font = `600 ${Math.max(10, Math.round(innerW * 0.048))}px ${fontStack}`;
+    ctx.fillText("TUESDAY, 10 DEC", width / 2, Math.round(innerY + innerH * 0.165));
+
+    ctx.fillStyle = phoneInk;
+    ctx.font = `200 ${Math.round(innerW * 0.32)}px ${fontStack}`;
+    ctx.fillText("09:41", width / 2, Math.round(innerY + innerH * 0.27));
+
+    // Bottom frosted circular buttons (Flashlight & Camera)
+    const btnR = Math.round(innerW * 0.092);
+    const btnY = Math.round(innerY + innerH * 0.875);
+    const leftBtnX = Math.round(innerX + innerW * 0.21);
+    const rightBtnX = Math.round(innerX + innerW * 0.79);
+    for (const cx of [leftBtnX, rightBtnX]) {
+      ctx.beginPath();
+      ctx.arc(cx, btnY, btnR, 0, Math.PI * 2);
+      ctx.fillStyle = glassFill;
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.5, Math.round(innerW * 0.006));
+      ctx.strokeStyle = glassStroke;
+      ctx.stroke();
     }
+
+    // Minimal glyphs inside circular lock buttons
+    ctx.strokeStyle = phoneInk;
+    ctx.lineWidth = Math.max(1.5, Math.round(innerW * 0.01));
+    // Flashlight glyph
+    ctx.strokeRect(
+      Math.round(leftBtnX - btnR * 0.22),
+      Math.round(btnY - btnR * 0.32),
+      Math.round(btnR * 0.44),
+      Math.round(btnR * 0.64),
+    );
+    // Camera glyph
+    ctx.strokeRect(
+      Math.round(rightBtnX - btnR * 0.36),
+      Math.round(btnY - btnR * 0.24),
+      Math.round(btnR * 0.72),
+      Math.round(btnR * 0.48),
+    );
+    ctx.beginPath();
+    ctx.arc(rightBtnX, btnY, Math.round(btnR * 0.14), 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Home indicator pill
+    const homeW = Math.round(innerW * 0.4);
+    const homeH = Math.max(3, Math.round(innerH * 0.009));
+    drawRoundedRectPath(
+      ctx,
+      Math.round(innerX + (innerW - homeW) / 2),
+      Math.round(innerY + innerH - homeH * 3.2),
+      homeW,
+      homeH,
+      Math.round(homeH / 2),
+    );
+    ctx.fillStyle = isLightText ? "rgba(255, 255, 255, 0.55)" : "rgba(15, 23, 42, 0.45)";
+    ctx.fill();
+    ctx.restore();
+
+    // 4. Outer metallic phone bezel stroke + inner subtle ring
+    drawRoundedRectPath(ctx, phoneX, phoneY, phoneW, phoneH, outerRadius);
+    ctx.lineWidth = bezelW * 2;
+    ctx.strokeStyle = "#262934";
+    ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, Math.round(minSide * 0.002));
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.stroke();
   } else if (scene === "poster") {
     const padX = Math.round(width * 0.09);
     const padY = Math.round(height * 0.11);

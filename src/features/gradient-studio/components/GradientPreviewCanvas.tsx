@@ -60,6 +60,7 @@ import {
   useGradientStudioTranslation,
   type GradientStudioMessageKey,
 } from "../i18n.ts";
+import { AppPhoneMockup } from "./AppPhoneMockup.tsx";
 import DevPassTicket from "./DevPassTicket.tsx";
 import WebGLShaderCanvas from "./WebGLShaderCanvas.tsx";
 
@@ -774,8 +775,8 @@ export default function GradientPreviewCanvas({
               )
             )}
 
-            {/* Overlay Scrim between gradient and real-world UI */}
-            {isRealWorldScene && scrimAlpha > 0.001 && (
+            {/* Overlay Scrim between gradient and real-world UI (App scene renders scrim inside phone screen) */}
+            {isRealWorldScene && scene !== "app" && scrimAlpha > 0.001 && (
               <span
                 className="gs-scene-scrim"
                 aria-hidden="true"
@@ -848,18 +849,14 @@ export default function GradientPreviewCanvas({
               <DevPassTicket state={state} overlay={sceneOverlay} />
             )}
 
-            {/* Minimal Mobile App Frame Overlay */}
+            {/* Realistic Interactive Phone Mockup Overlay */}
             {scene === "app" && (
-              <div className={`gs-scene-center-wrap is-${sceneOverlay.theme}`}>
-                <div className="gs-app-frame">
-                  <div className="gs-app-notch" aria-hidden="true" />
-                  <div className="gs-app-content">
-                    <span className="gs-hero-badge">APP</span>
-                    <h2 className="gs-app-title">{sceneOverlay.title}</h2>
-                    <p className="gs-app-sub">{sceneOverlay.subtitle}</p>
-                  </div>
-                </div>
-              </div>
+              <AppPhoneMockup
+                state={state}
+                overlay={sceneOverlay}
+                scrimAlpha={scrimAlpha}
+                scrimColor={scrimColor}
+              />
             )}
 
             {/* Editorial Poster Overlay */}

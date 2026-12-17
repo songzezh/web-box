@@ -907,54 +907,536 @@
   opacity: 0.9;
 }
 
-.gs-app-frame {
-  width: 186px;
-  height: 316px;
-  padding: 14px 16px;
-  border-radius: 26px;
-  border: 3px solid rgb(255 255 255 / 0.45);
-  background: rgb(15 23 42 / 0.35);
-  backdrop-filter: blur(12px);
+/* ── Realistic Interactive Phone Mockup Scene (scoped .gs-phone-*) ── */
+.gs-phone-stage {
+  --gs-phone-ink: rgba(255, 255, 255, 0.94);
+  --gs-phone-ink-muted: rgba(255, 255, 255, 0.78);
+  --gs-phone-glass-bg: rgba(255, 255, 255, 0.14);
+  --gs-phone-glass-border: rgba(255, 255, 255, 0.16);
+  --gs-phone-dock-bg: rgba(255, 255, 255, 0.18);
+  --gs-phone-home-ind: rgba(255, 255, 255, 0.55);
+  --gs-phone-stage-dim: rgba(8, 10, 18, 0.34);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  overflow: hidden;
+}
+
+.gs-phone-stage.is-dark-ink {
+  --gs-phone-ink: rgba(15, 23, 42, 0.92);
+  --gs-phone-ink-muted: rgba(15, 23, 42, 0.76);
+  --gs-phone-glass-bg: rgba(255, 255, 255, 0.58);
+  --gs-phone-glass-border: rgba(15, 23, 42, 0.14);
+  --gs-phone-dock-bg: rgba(255, 255, 255, 0.62);
+  --gs-phone-home-ind: rgba(15, 23, 42, 0.45);
+  --gs-phone-stage-dim: rgba(15, 23, 42, 0.22);
+}
+
+.gs-phone-scale-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(var(--gs-phone-scale, 0.92));
+  transform-origin: center center;
+}
+
+.gs-phone-device {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 180px;
+  height: 350px;
+  border: 3px solid #262934;
+  border-radius: 32px;
+  background: transparent;
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(17, 24, 39, 0.55),
+    0 0 0 9999px var(--gs-phone-stage-dim);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.gs-phone-device:hover,
+.gs-phone-device.is-unlocked {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 9999px var(--gs-phone-stage-dim);
+}
+
+.gs-phone-device:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-accent-foreground),
+    0 22px 46px rgba(0, 0, 0, 0.42),
+    0 0 0 9999px var(--gs-phone-stage-dim);
+}
+
+.gs-phone-bezel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 29px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.gs-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.gs-phone-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Status bar */
+.gs-phone-status-bar {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  padding: 4px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 15;
+  color: var(--gs-phone-ink);
+  font-size: 8px;
+  font-weight: 600;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.gs-phone-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gs-phone-sig-icon {
+  width: 10px;
+  height: 10px;
+}
+
+.gs-phone-bat-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Lock Screen Layer */
+.gs-phone-lock-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  padding-top: 48px;
+  color: var(--gs-phone-ink);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
-.gs-scene-center-wrap.is-dark .gs-app-frame {
-  border-color: rgb(22 22 22 / 0.32);
-  background: rgb(255 255 255 / 0.48);
+.gs-phone-device:hover .gs-phone-lock-layer,
+.gs-phone-device.is-unlocked .gs-phone-lock-layer {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.95);
+  pointer-events: none;
 }
 
-.gs-app-notch {
-  width: 56px;
-  height: 6px;
-  border-radius: 99px;
-  background: currentColor;
-  opacity: 0.45;
-}
-
-.gs-app-content {
-  margin: auto 0;
+.gs-phone-clock-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+}
+
+.gs-phone-date {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gs-phone-ink-muted);
+}
+
+.gs-phone-time {
+  margin-top: -6px;
+  font-size: 56px;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-phone-lock-actions {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gs-phone-lock-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--gs-phone-glass-bg);
+  border: 1px solid var(--gs-phone-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gs-phone-ink);
+}
+
+.gs-phone-lock-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gs-phone-home-bar {
+  position: absolute;
+  bottom: 8px;
+  width: 40%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--gs-phone-home-ind);
+}
+
+/* Home Screen Layer */
+.gs-phone-home-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  padding: 44px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(16px) scale(1.05);
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.gs-phone-device:hover .gs-phone-home-layer,
+.gs-phone-device.is-unlocked .gs-phone-home-layer {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gs-phone-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  padding: 0 2px;
 }
 
-.gs-app-title {
-  margin: 0;
-  font-size: 15px;
+.gs-phone-app-tile {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.gs-phone-app-tile svg,
+.gs-phone-dock-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gs-phone-app-tile.is-blue {
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+}
+
+.gs-phone-app-tile.is-amber {
+  background: linear-gradient(145deg, #f59e0b, #ea580c);
+}
+
+.gs-phone-app-tile.is-rose {
+  background: linear-gradient(145deg, #f43f5e, #be123c);
+}
+
+.gs-phone-app-tile.is-slate {
+  background: linear-gradient(145deg, #64748b, #334155);
+}
+
+.gs-phone-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 7px 10px;
+  border-radius: 16px;
+  background: var(--gs-phone-dock-bg);
+  border: 1px solid var(--gs-phone-glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.gs-phone-dock-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.gs-phone-dock-icon.is-emerald {
+  background: linear-gradient(145deg, #10b981, #047857);
+}
+
+.gs-phone-dock-icon.is-sky {
+  background: linear-gradient(145deg, #0ea5e9, #0369a1);
+}
+
+.gs-phone-dock-icon.is-fuchsia {
+  background: linear-gradient(145deg, #ec4899, #9333ea);
+}
+
+/* Diagonal Glass Reflection Sweep */
+.gs-phone-sheen {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: skewX(-12deg) translateX(45%);
+  transition: transform 1s ease-in-out;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.gs-phone-device:hover .gs-phone-sheen,
+.gs-phone-device.is-unlocked .gs-phone-sheen {
+  transform: skewX(-12deg) translateX(-115%);
+}
+
+/* Expandable Dynamic Island */
+.gs-phone-island {
+  position: absolute;
+  top: 10px;
+  z-index: 30;
+  width: 64px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #09090b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: width 0.34s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    height 0.34s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    border-radius 0.34s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    padding 0.34s ease;
+}
+
+.gs-phone-island:hover,
+.gs-phone-island.is-expanded,
+.gs-phone-island:focus-visible {
+  width: 150px;
+  height: 48px;
+  padding: 0 9px;
+  border-radius: 18px;
+  outline: none;
+}
+
+.gs-phone-island-art {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: opacity 0.25s ease 0.06s, transform 0.25s ease 0.06s;
+}
+
+.gs-phone-island-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.08s;
+}
+
+.gs-phone-island-title {
+  width: 100%;
+  font-size: 9px;
   font-weight: 600;
   line-height: 1.25;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.gs-app-sub {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.4;
-  opacity: 0.88;
+.gs-phone-island-sub {
+  width: 100%;
+  font-size: 7.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-phone-island-waves {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.08s;
+}
+
+.gs-phone-island:hover .gs-phone-island-art,
+.gs-phone-island.is-expanded .gs-phone-island-art,
+.gs-phone-island:focus-visible .gs-phone-island-art {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gs-phone-island:hover .gs-phone-island-meta,
+.gs-phone-island.is-expanded .gs-phone-island-meta,
+.gs-phone-island:focus-visible .gs-phone-island-meta,
+.gs-phone-island:hover .gs-phone-island-waves,
+.gs-phone-island.is-expanded .gs-phone-island-waves,
+.gs-phone-island:focus-visible .gs-phone-island-waves {
+  opacity: 1;
+}
+
+.gs-phone-wave-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gs-phone-accent, #a78bfa);
+  transform-origin: bottom center;
+  animation: gs-phone-wave-bounce 0.85s ease-in-out infinite;
+}
+
+.gs-phone-wave-bar.is-b1 {
+  animation-delay: 0s;
+}
+
+.gs-phone-wave-bar.is-b2 {
+  animation-delay: 0.2s;
+}
+
+.gs-phone-wave-bar.is-b3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes gs-phone-wave-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Physical Side Buttons */
+.gs-phone-btn-power,
+.gs-phone-btn-mute,
+.gs-phone-btn-vol-up,
+.gs-phone-btn-vol-down {
+  position: absolute;
+  width: 3px;
+  background: #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.gs-phone-btn-power {
+  right: -5px;
+  top: 64px;
+  height: 40px;
+  border-radius: 0 3px 3px 0;
+  border-left: 1px solid #111827;
+}
+
+.gs-phone-btn-mute {
+  left: -5px;
+  top: 48px;
+  height: 24px;
+  border-radius: 3px 0 0 3px;
+  border-right: 1px solid #111827;
+}
+
+.gs-phone-btn-vol-up {
+  left: -5px;
+  top: 80px;
+  height: 40px;
+  border-radius: 3px 0 0 3px;
+  border-right: 1px solid #111827;
+}
+
+.gs-phone-btn-vol-down {
+  left: -5px;
+  top: 128px;
+  height: 40px;
+  border-radius: 3px 0 0 3px;
+  border-right: 1px solid #111827;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-phone-device,
+  .gs-phone-lock-layer,
+  .gs-phone-home-layer,
+  .gs-phone-sheen,
+  .gs-phone-island {
+    transition-duration: 0.01ms !important;
+  }
+
+  .gs-phone-wave-bar {
+    animation: none !important;
+    transform: scaleY(0.75);
+  }
+
+  .gs-phone-sheen {
+    display: none;
+  }
 }
 
 .gs-poster-overlay {

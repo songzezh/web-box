@@ -21,9 +21,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "Supports Basic (Linear/Radial/Conic), draggable Mesh, zero-dependency WebGL Aurora & Liquid shaders (with Shadows/Midtones/Highlights color labels and 100%–300% center Zoom), and Gradient Text.",
       },
       {
-        title: "Extended Real-World Scenes (incl. 3D Pass), Dynamic Overflow Bar & Fullscreen",
+        title: "Extended Real-World Scenes (3D Pass & Interactive Phone), Dynamic Overflow Bar & Fullscreen",
         description:
-          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card, interactive 3D Dev Pass Ticket (with live gradient-driven accent, grid, title gradient, and holographic hover), App Frame, and Poster; the scene bar auto-overflows excess items into an accessible custom More menu only when width is constrained, with 0%–75% Overlay scrim and native Fullscreen.",
+          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card, interactive 3D Dev Pass Ticket, realistic App Phone Mockup (live gradient screen, hover/tap Lock Screen ↔ Home Screen transition, glass sheen, physical side buttons, and expandable Dynamic Island music capsule synced with Title/Subtitle), and Poster; the scene bar auto-overflows into an accessible custom More menu only when width is constrained, with 0%–75% Overlay scrim and native Fullscreen.",
       },
       {
         title: "Base64URL Link Sharing & Exact-Frame Copy for AI",
@@ -72,9 +72,9 @@ export const gradientStudioGuide: LocalizedToolGuide = {
           "支持基础渐变、可拖拽弥散网格、零重型依赖的原生 WebGL 极光与流体着色器（前 3 色标注暗部/中间调/高光，内置 100%–300% 中心 Zoom 缩放）及渐变文字。",
       },
       {
-        title: "多实景预览（含 3D 通行证）、自适应溢出场景栏与全屏模式",
+        title: "多实景预览（3D 通行证与拟真手机样机）、自适应溢出场景栏与全屏模式",
         description:
-          "内置纯净、首屏、壁纸、毛玻璃卡片、3D 开发者通行证（Pass，实时联动当前渐变强调色/标题渐变/滚动网格与全息扫光）、App 手机框与杂志海报；顶部场景栏通过 ResizeObserver 按可用宽度自动收纳超出项至自定义无障碍浮层菜单（支持图标/勾号/键盘导航/Esc 关闭），并支持 Overlay 遮罩与原生全屏。",
+          "内置纯净、首屏、壁纸、毛玻璃卡片、3D 开发者通行证（Pass）、拟真 App 手机样机（屏幕直透实时渐变、悬停/点击平滑切换锁屏 ↔ 桌面与玻璃扫光、侧边物理按键、可展开灵动岛音乐胶囊实时绑定标题/副标题）与杂志海报；顶部场景栏通过 ResizeObserver 按可用宽度自动收纳超出项至自定义无障碍浮层菜单，并支持 Overlay 遮罩与原生全屏。",
       },
       {
         title: "Base64URL 状态协议与精准帧 Copy for AI",
