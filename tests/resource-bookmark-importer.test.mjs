@@ -1,0 +1,198 @@
+/**
+ * @file Unit tests for resourceBookmarkImporter.ts (HTML parsing, protocol filtering,
+ * scope merging with URL deduplication, system JSON/TS serialization, Chrome HTML export)
+ * and integrity verification of the three built-in Usage Scope JSON datasets.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import {
+  countScopeStats,
+  extractDomain,
+  mergeResourceScopes,
+  normalizeBookmarkUrl,
+  parseChromeBookmarksHtml,
+  parseChromeBookmarksHtmlDetailed,
+  sanitizeHttpUrl,
+  serializeScopesToChromeHtml,
+  serializeScopeToSystemJson,
+  serializeScopeToSystemTs,
+} from "../src/utils/resourceBookmarkImporter.ts";
+import {
+  RESOURCE_SCOPES,
+  dailyLifeScope,
+  photographerScope,
+  softwareEngineerScope,
+} from "../src/data/resources/index.ts";
+
+function getDomParser() {
+  const dom = new JSDOM("");
+  return {
+    DOMParserCtor: dom.window.DOMParser,
+    cleanup: () => dom.window.close(),
+  };
+}
+
+test("built-in usage scope JSON files preserve complete 00–11 hierarchy and all links without entity corruption", () => {
+  assert.equal(RESOURCE_SCOPES.length, 3);
+  assert.deepEqual(
+    RESOURCE_SCOPES.map((s) => s.id),
+    ["daily-life", "software-engineer", "photographer"],
+  );
+
+  const daily = countScopeStats([dailyLifeScope]);
+  assert.deepEqual(daily, {
+    scopes: 1,
+    categories: 12,
+    subCategories: 60,
+    links: 120,
+  });
+
+  const swe = countScopeStats([softwareEngineerScope]);
+  assert.deepEqual(swe, {
+    scopes: 1,
+    categories: 12,
+    subCategories: 76,
+    links: 165, // 150 from software_engineer_chrome_bookmarks_full.html + 15 preserved frontend/gradient tools
+  });
+
+  const photo = countScopeStats([photographerScope]);
+  assert.deepEqual(photo, {
+    scopes: 1,
+    categories: 12,
+    subCategories: 69,
+    links: 138,
+  });
+
+  const allLabels = RESOURCE_SCOPES.flatMap((scope) =>
+    scope.categories.flatMap((cat) => [
+      cat.name,
+      ...cat.subCategories.flatMap((sub) => [
+        sub.name,
+        ...sub.links.map((link) => link.title),
+      ]),
+    ]),
+  );
+  assert.ok(allLabels.includes("API & SDK"));
+  assert.ok(allLabels.includes("O’Reilly Learning"));
+  assert.ok(allLabels.includes("The Photographer’s Ephemeris"));
+  assert.ok(allLabels.includes("B&H Explora"));
+  assert.ok(allLabels.includes("Talizen Mesh Gradient Generator"));
+  assert.ok(!allLabels.some((label) => label.includes("&amp;")));
+
+  for (const scope of RESOURCE_SCOPES) {
+    for (const cat of scope.categories) {
+      for (const sub of cat.subCategories) {
+        for (const link of sub.links) {
+          assert.ok(sanitizeHttpUrl(link.url), `Invalid URL: ${link.url}`);
+        }
+      }
+    }
+  }
+});
+
+test("sanitizeHttpUrl and normalizeBookmarkUrl filter unsafe protocols and normalize URLs", () => {
+  assert.equal(sanitizeHttpUrl("https://example.com/a"), "https://example.com/a");
+  assert.equal(sanitizeHttpUrl("http://highscalability.com/"), "http://highscalability.com/");
+  assert.equal(sanitizeHttpUrl("javascript:alert(1)"), null);
+  assert.equal(sanitizeHttpUrl("chrome://bookmarks"), null);
+  assert.equal(sanitizeHttpUrl("data:text/html,hi"), null);
+  assert.equal(sanitizeHttpUrl("https://user:pass@example.com/"), null);
+
+  assert.equal(
+    normalizeBookmarkUrl("https://www.notion.so/"),
+    normalizeBookmarkUrl("https://notion.so"),
+  );
+  assert.equal(extractDomain("https://www.google.com/maps"), "google.com");
+});
+
+test("parseChromeBookmarksHtmlDetailed handles 1/2/3-level trees and counts filtered unsafe links", () => {
+  const { DOMParserCtor, cleanup } = getDomParser();
+  try {
+    const flatHtml = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+<TITLE>My Flat Links</TITLE>
+<DL><p>
+  <DT><A HREF="https://example.com/a?x=1&amp;y=2" ADD_DATE="1700000000">Alpha &amp; Beta</A>
+  <DT><A HREF="javascript:alert(1)">XSS</A>
+  <DT><A HREF="chrome://settings">Chrome Settings</A>
+  <DT><A HREF="http://test.org/">Test Org</A>
+</DL><p>`;
+    const parsed = parseChromeBookmarksHtmlDetailed(flatHtml, { DOMParserCtor });
+    assert.equal(parsed.scopes.length, 1);
+    assert.equal(parsed.stats.validLinks, 2);
+    assert.equal(parsed.stats.filteredInvalidLinks, 2);
+    assert.equal(
+      parsed.scopes[0].categories[0].subCategories[0].links[0].title,
+      "Alpha & Beta",
+    );
+  } finally {
+    cleanup();
+  }
+});
+
+test("mergeResourceScopes deduplicates against existing scopes, preserves custom metadata, and serializes valid system JSON/TS", () => {
+  const { DOMParserCtor, cleanup } = getDomParser();
+  try {
+    // Round-trip existing dailyLifeScope into Chrome HTML and merge back -> 0 added, 120 skipped duplicates
+    const exportedHtml = serializeScopesToChromeHtml([dailyLifeScope], "Daily Life");
+    const reparsed = parseChromeBookmarksHtml(exportedHtml, { DOMParserCtor });
+    const dupMerge = mergeResourceScopes(RESOURCE_SCOPES, reparsed, {
+      mode: "merge-into-existing",
+      targetScopeId: "daily-life",
+    });
+    assert.equal(dupMerge.stats.addedLinks, 0);
+    assert.equal(dupMerge.stats.skippedDuplicates, 120);
+
+    // Merge incremental HTML containing 1 duplicate (with trailing slash variance) + 1 new link + 1 new category
+    const deltaHtml = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<DL><p>
+  <DT><H3>Daily Life</H3>
+  <DL><p>
+    <DT><H3>00 - 日常工作台 Dashboard</H3>
+    <DL><p>
+      <DT><H3>搜索与导航 Search</H3>
+      <DL><p>
+        <DT><A HREF="https://google.com">Google Duplicate</A>
+        <DT><A HREF="https://kagi.com/">Kagi Search</A>
+      </DL><p>
+    </DL><p>
+    <DT><H3>12 - 家庭相册 Family</H3>
+    <DL><p>
+      <DT><H3>云相册 Photos</H3>
+      <DL><p>
+        <DT><A HREF="https://photos.google.com/">Google Photos</A>
+      </DL><p>
+    </DL><p>
+  </DL><p>
+</DL><p>`;
+    const deltaScopes = parseChromeBookmarksHtml(deltaHtml, { DOMParserCtor });
+    const merged = mergeResourceScopes(RESOURCE_SCOPES, deltaScopes, {
+      mode: "merge-into-existing",
+      targetScopeId: "daily-life",
+    });
+    assert.equal(merged.stats.addedCategories, 1);
+    assert.equal(merged.stats.addedSubCategories, 1);
+    assert.equal(merged.stats.addedLinks, 2);
+    assert.equal(merged.stats.skippedDuplicates, 1);
+
+    // Serialized JSON parses cleanly back into an identical ResourceScope
+    const jsonText = serializeScopeToSystemJson(merged.outputScope);
+    const parsedJson = JSON.parse(jsonText);
+    assert.deepEqual(parsedJson, merged.outputScope);
+
+    // Standalone mode with TS output
+    const standalone = mergeResourceScopes(RESOURCE_SCOPES, deltaScopes, {
+      mode: "standalone",
+      standaloneId: "my-custom",
+      standaloneName: "自定义范围 Custom",
+    });
+    assert.equal(standalone.outputScope.id, "my-custom");
+    assert.equal(standalone.stats.addedLinks, 3);
+    const tsText = serializeScopeToSystemTs(standalone.outputScope);
+    assert.ok(tsText.includes('import type { ResourceScope } from "../../types/resource";'));
+    assert.ok(tsText.includes("export const myCustomScope: ResourceScope ="));
+  } finally {
+    cleanup();
+  }
+});

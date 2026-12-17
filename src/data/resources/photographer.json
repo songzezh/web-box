@@ -1,9 +1,7 @@
-import type { ResourceCollection } from "../../types/resource";
-
-export const photographerCollection: ResourceCollection = {
+{
   "id": "photographer",
   "name": "摄影师 Photographer",
-  "isPreset": true,
+  "description": "摄影学习、器材评测、后期调色、拍摄策划、创意素材与客户交付工作流。",
   "categories": [
     {
       "id": "photographer-cat-00-工作台-workspace",
@@ -1332,4 +1330,4 @@ export const photographerCollection: ResourceCollection = {
       ]
     }
   ]
-};
+}

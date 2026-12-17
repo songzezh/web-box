@@ -1,24 +1,23 @@
 /**
- * @file Unified export of all built-in preset resource collections (decoupled from UI).
+ * @file Unified Usage Scope registry for the Resource navigation module.
+ * Each JSON file matches the exact format output by src/utils/resourceBookmarkImporter.ts.
  *
- * 内置预设资源库统一导出入口（与 UI 组件完全解耦）。
+ * 按「使用范围（Usage Scope）」组织的资源数据统一注册入口。
+ * 每个 JSON 文件均与导入解析器输出的格式 100% 一致，维护者可直接替换或新增 JSON 文件后在此注册。
  */
-import type { ResourceCollection } from "../../types/resource.ts";
-import { dailyLifeCollection } from "./dailyLife.ts";
-import { softwareEngineerCollection } from "./softwareEngineer.ts";
-import { photographerCollection } from "./photographer.ts";
-import { curatedCollection } from "./curated.ts";
+import type { ResourceScope } from "../../types/resource.ts";
+import dailyLifeData from "./daily-life.json" with { type: "json" };
+import softwareEngineerData from "./software-engineer.json" with { type: "json" };
+import photographerData from "./photographer.json" with { type: "json" };
 
-export {
-  dailyLifeCollection,
-  softwareEngineerCollection,
-  photographerCollection,
-  curatedCollection,
-};
+export const dailyLifeScope: ResourceScope = dailyLifeData as ResourceScope;
+export const softwareEngineerScope: ResourceScope =
+  softwareEngineerData as ResourceScope;
+export const photographerScope: ResourceScope =
+  photographerData as ResourceScope;
 
-export const PRESET_COLLECTIONS: readonly ResourceCollection[] = [
-  dailyLifeCollection,
-  softwareEngineerCollection,
-  photographerCollection,
-  curatedCollection,
+export const RESOURCE_SCOPES: readonly ResourceScope[] = [
+  dailyLifeScope,
+  softwareEngineerScope,
+  photographerScope,
 ];

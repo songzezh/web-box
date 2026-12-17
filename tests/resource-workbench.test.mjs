@@ -1,9 +1,9 @@
 /**
- * @file End-to-end & pure-memory compliance tests for the upgraded Resource Workbench:
- * - Zero localStorage / sessionStorage / IndexedDB writes
- * - Cross-scene deduplicated fuzzy search (Notion / Raindrop.io) with multi-path badges
- * - beforeunload guard lifecycle (active after in-memory edits, cleared after export)
- * - In-memory CRUD, temporary pinning, and collapsible sidebar tree
+ * @file End-to-end & pure-memory compliance tests for the Usage-Scope Resource Workbench:
+ * - Zero Pinned / Curated remnants
+ * - Zero localStorage / sessionStorage writes & zero external favicon <img> tags
+ * - Cross-scope deduplicated fuzzy search (Notion / Raindrop.io) with multi-scope badges
+ * - Import & Parse HTML modal renders fixed-size workflow cleanly
  */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -11,12 +11,10 @@ import { createElement, act } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
-import { PRESET_COLLECTIONS } from "../src/data/resources/index.ts";
+import { RESOURCE_SCOPES } from "../src/data/resources/index.ts";
 import {
-  deleteResourceFromCollections,
   getSiteBadge,
-  searchDeduplicatedLinks,
-  upsertResourceInCollections,
+  searchDeduplicatedScopes,
 } from "../src/features/resource/workbench/workbenchDomain.ts";
 
 let dom, server, ResourceWorkbench, i18n, createRoot;
@@ -55,12 +53,12 @@ after(async () => {
   dom?.window.close();
 });
 
-test("cross-scene deduplicated search merges duplicate URLs (Notion, Raindrop.io) with multi-path badges", () => {
-  const notionHits = searchDeduplicatedLinks(PRESET_COLLECTIONS, "Notion");
+test("cross-scope deduplicated search merges overlapping URLs (Notion, Raindrop.io) with multi-scope badges", () => {
+  const notionHits = searchDeduplicatedScopes(RESOURCE_SCOPES, "Notion");
   assert.equal(notionHits.length, 1);
   assert.ok(notionHits[0].paths.length >= 3);
 
-  const raindropHits = searchDeduplicatedLinks(PRESET_COLLECTIONS, "Raindrop");
+  const raindropHits = searchDeduplicatedScopes(RESOURCE_SCOPES, "Raindrop");
   assert.equal(raindropHits.length, 1);
   assert.ok(raindropHits[0].paths.length >= 3);
 
@@ -69,47 +67,11 @@ test("cross-scene deduplicated search merges duplicate URLs (Notion, Raindrop.io
   assert.equal(badge.domain, "github.com");
 });
 
-test("in-memory upsert and delete helpers validate URLs and mutate immutably", () => {
-  const invalid = upsertResourceInCollections(PRESET_COLLECTIONS, {
-    collectionId: "daily-life",
-    title: "Bad",
-    url: "javascript:alert(1)",
-  });
-  assert.equal(invalid.error, "INVALID_URL");
-
-  const added = upsertResourceInCollections(PRESET_COLLECTIONS, {
-    collectionId: "daily-life",
-    categoryId: PRESET_COLLECTIONS[0].categories[0].id,
-    subCategoryId: PRESET_COLLECTIONS[0].categories[0].subCategories[0].id,
-    title: "Example Site",
-    url: "https://example.org/docs",
-    tags: ["test"],
-  });
-  assert.equal(added.error, undefined);
-  const newLink =
-    added.collections[0].categories[0].subCategories[0].links[0];
-  assert.equal(newLink.title, "Example Site");
-  assert.equal(newLink.url, "https://example.org/docs");
-
-  const deleted = deleteResourceFromCollections(added.collections, newLink.id);
-  assert.equal(
-    deleted[0].categories[0].subCategories[0].links.some(
-      (l) => l.id === newLink.id,
-    ),
-    false,
-  );
-});
-
-test("ResourceWorkbench renders with zero persistence, supports deduplicated search, and guards beforeunload until export", async () => {
+test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero persistence, cross-scope search, and import modal", async () => {
   localStorage.clear();
   sessionStorage.clear();
   const container = document.getElementById("root");
   const root = createRoot(container);
-
-  const origCreateObjUrl = URL.createObjectURL;
-  const origRevokeObjUrl = URL.revokeObjectURL;
-  URL.createObjectURL = () => "blob:mock-bookmarks";
-  URL.revokeObjectURL = () => {};
 
   try {
     await act(async () => {
@@ -122,11 +84,18 @@ test("ResourceWorkbench renders with zero persistence, supports deduplicated sea
       );
     });
 
-    // Zero storage writes on initial render
+    // Strictly 3 Usage Scope tabs (no Pinned, no Curated)
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    assert.equal(tabs.length, 3);
+    const fullText = container.textContent ?? "";
+    assert.ok(!fullText.includes("本次置顶"));
+    assert.ok(!fullText.includes("Pinned"));
+    assert.ok(!fullText.includes("Curated"));
+    assert.ok(!fullText.includes("精选工具"));
+
+    // Zero storage writes & zero external favicon <img> tags
     assert.equal(localStorage.length, 0);
     assert.equal(sessionStorage.length, 0);
-
-    // No third-party favicon img tags
     assert.equal(container.querySelectorAll("img").length, 0);
 
     // Every external anchor has safe attributes
@@ -137,10 +106,10 @@ test("ResourceWorkbench renders with zero persistence, supports deduplicated sea
       assert.equal(a.getAttribute("rel"), "noopener noreferrer");
     }
 
-    // Switch to All scene and search Notion -> 1 deduplicated card with multiple path badges
-    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    // Enable cross-scope search and query "Notion" -> 1 deduplicated card with >= 3 scope badges
+    const crossToggle = container.querySelector("button.rw-scope-toggle-btn");
     await act(async () => {
-      tabs[0].click();
+      crossToggle.click();
     });
     const searchInput = container.querySelector("input.rw-search-input");
     await act(async () => {
@@ -156,45 +125,21 @@ test("ResourceWorkbench renders with zero persistence, supports deduplicated sea
     assert.equal(cards.length, 1);
     assert.ok(cards[0].querySelectorAll(".rw-path-badge").length >= 3);
 
-    // Before any edit, beforeunload should NOT preventDefault
-    const cleanEvt = new dom.window.Event("beforeunload", { cancelable: true });
-    window.dispatchEvent(cleanEvt);
-    assert.equal(cleanEvt.defaultPrevented, false);
-
-    // Delete a resource -> triggers unsaved changes -> beforeunload prevents default
-    const deleteBtn = cards[0].querySelector("button.rw-danger");
-    await act(async () => {
-      deleteBtn.click();
-    });
-    const dirtyEvt = new dom.window.Event("beforeunload", { cancelable: true });
-    window.dispatchEvent(dirtyEvt);
-    assert.equal(dirtyEvt.defaultPrevented, true);
-
-    // Export HTML -> clears unsaved changes -> beforeunload no longer prevents default
-    const exportBtn = [...container.querySelectorAll("button")].find((b) =>
-      b.textContent.includes("导出书签"),
+    // Open "导入 HTML 解析" fixed-dimension modal
+    const importBtn = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent.includes("导入 HTML 解析"),
     );
     await act(async () => {
-      exportBtn.click();
+      importBtn.click();
     });
-    const exportAllItem = container.querySelectorAll('[role="menuitem"]')[1];
-    await act(async () => {
-      exportAllItem.click();
-    });
-    const afterExportEvt = new dom.window.Event("beforeunload", {
-      cancelable: true,
-    });
-    window.dispatchEvent(afterExportEvt);
-    assert.equal(afterExportEvt.defaultPrevented, false);
+    assert.ok(container.querySelector('[role="dialog"].rw-import-modal'));
 
-    // Still strictly zero localStorage / sessionStorage writes after all interactions
+    // Still strictly zero localStorage / sessionStorage writes
     assert.equal(localStorage.length, 0);
     assert.equal(sessionStorage.length, 0);
   } finally {
     await act(async () => {
       root.unmount();
     });
-    URL.createObjectURL = origCreateObjUrl;
-    URL.revokeObjectURL = origRevokeObjUrl;
   }
 });

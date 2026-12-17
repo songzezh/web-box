@@ -1,7 +1,9 @@
 /**
- * @file Standardized hierarchical data model for the in-memory, file-driven Resource workbench.
+ * @file Standardized Usage Scope data model for the Resource navigation module.
+ * Strict 4-level hierarchy: Usage Scope → Primary Category (00~11) → SubCategory → Link.
  *
- * 纯内存、文件驱动的多场景资源工作台标准化层级数据模型。
+ * 按「使用范围（Usage Scope）」组织的资源导航标准数据模型：
+ * 使用范围 → 一级分类（00~11）→ 二级子分类 → 资源链接。
  */
 
 export interface ResourceLink {
@@ -10,7 +12,7 @@ export interface ResourceLink {
   title: string;
   /** Validated absolute http:// or https:// URL. */
   url: string;
-  /** Optional concise note. */
+  /** Optional concise description. */
   description?: string;
   /** Optional search tags (supports Chinese & English keywords). */
   tags?: string[];
@@ -34,35 +36,35 @@ export interface ResourceCategory {
   subCategories: ResourceSubCategory[];
 }
 
-export interface ResourceCollection {
-  /** Collection identifier (e.g., "daily-life" | "software-engineer" | "photographer" | imported ID). */
+export interface ResourceScope {
+  /** Unique scope identifier, e.g. "daily-life" | "software-engineer" | "photographer". */
   id: string;
-  /** Display name of the scene/workspace. */
+  /** Display name of the usage scope, e.g. "日常生活 Daily Life". */
   name: string;
-  /** Distinguishes built-in presets from session-imported or custom collections. */
-  isPreset?: boolean;
+  /** Optional one-sentence description of the scope. */
+  description?: string;
   categories: ResourceCategory[];
 }
 
-/** Provenance path used when deduplicating links across collections during global search. */
-export interface ResourcePathBadge {
-  collectionId: string;
-  collectionName: string;
+/** Provenance path badge shown when deduplicating URLs during cross-scope search. */
+export interface ResourceScopePathBadge {
+  scopeId: string;
+  scopeName: string;
   categoryId: string;
   categoryName: string;
   subCategoryId: string;
   subCategoryName: string;
 }
 
-/** Flattened entry enriched with collection/category context for search & pinned views. */
-export interface EnrichedResourceLink {
+/** Flattened link enriched with scope/category context for cross-scope deduplicated search. */
+export interface EnrichedScopeLink {
   link: ResourceLink;
   normalizedUrl: string;
-  collectionId: string;
-  collectionName: string;
+  scopeId: string;
+  scopeName: string;
   categoryId: string;
   categoryName: string;
   subCategoryId: string;
   subCategoryName: string;
-  paths: ResourcePathBadge[];
+  paths: ResourceScopePathBadge[];
 }
