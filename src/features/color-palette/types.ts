@@ -85,7 +85,14 @@ export type ColorFormat = "hex" | "rgb" | "hsl" | "hsv" | "cmyk" | "oklch";
 
 export type PaletteDisplayFormat = "hex" | "rgb" | "hsl" | "hsv";
 
-export type ExportFormat = "css" | "tailwind" | "scss" | "json";
+export type ExportFormat =
+  | "css"
+  | "tailwind-v4"
+  | "tailwind"
+  | "tokens"
+  | "scss"
+  | "json"
+  | "svg";
 
 export type WcagLevel = "AAA" | "AA" | "AA-Large" | "Fail";
 

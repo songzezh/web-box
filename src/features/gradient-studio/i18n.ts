@@ -166,6 +166,10 @@ const MESSAGES = {
     wallpaperResLabel: "Export Size",
     dragHandleHint: "Drag node {{index}} ({{hex}})",
     closeDrawer: "Close presets drawer",
+    undoAction: "Undo (Ctrl+Z)",
+    redoAction: "Redo (Ctrl+Shift+Z)",
+    extractFromImage: "Extract from image",
+    applyExtractedGradient: "Apply to Gradient",
     localNotice: "Local · Zero Persistence",
   },
   "zh-CN": {
@@ -325,6 +329,10 @@ const MESSAGES = {
     wallpaperResLabel: "导出尺寸",
     dragHandleHint: "拖拽节点 {{index}} ({{hex}})",
     closeDrawer: "关闭预设抽屉",
+    undoAction: "撤销 (Ctrl+Z)",
+    redoAction: "重做 (Ctrl+Shift+Z)",
+    extractFromImage: "图片取色",
+    applyExtractedGradient: "生成渐变",
     localNotice: "纯本地运行 · 零持久化",
   },
 } as const;

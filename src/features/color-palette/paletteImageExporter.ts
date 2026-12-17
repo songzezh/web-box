@@ -37,7 +37,7 @@ export interface PaletteImageInput {
 }
 
 export type PaletteImageTheme = "light" | "dark";
-export type PaletteImageLayoutMode = "standard" | "primary-bg";
+export type PaletteImageLayoutMode = "standard" | "primary-bg" | "gradient-card";
 export type PaletteImageAspectRatio = "auto" | "16:9" | "1:1" | "3:4" | "9:16";
 export type PaletteImageLabelMode = "hex" | "hex-name" | "none";
 export type PaletteBarOrientation = "vertical-bars" | "horizontal-bars";
@@ -830,11 +830,122 @@ function renderStandardPoster(
 }
 
 /**
+ * Render the "gradient-card" layout: top smooth multi-color gradient hero banner
+ * paired with a clean bottom swatch strip showing circular color chips + HEX/name labels.
+ */
+function renderGradientCardPoster(
+  ctx: CanvasRenderingContext2D,
+  input: PaletteImageInput,
+  safeColors: readonly PaletteImageColor[],
+  layout: PaletteImageLayout,
+  theme: PaletteImageTheme,
+): void {
+  const tokens = STANDARD_THEME_TOKENS[theme];
+  const W = layout.logicalWidth;
+  const H = layout.logicalHeight;
+  const pad = Math.round(Math.min(W, H) * 0.06);
+  const cardBg = tokens.canvasBg;
+
+  ctx.fillStyle = cardBg;
+  ctx.fillRect(0, 0, W, H);
+
+  const hasLabels = layout.labelMode !== "none";
+  const footerH = hasLabels ? Math.round(Math.max(116, Math.min(180, H * 0.28))) : Math.round(Math.max(56, H * 0.14));
+  const heroX = pad;
+  const heroY = pad;
+  const heroW = W - pad * 2;
+  const heroH = Math.max(120, H - pad * 2 - footerH - Math.round(pad * 0.45));
+  const heroRadius = Math.round(Math.max(14, Math.min(28, Math.min(W, H) * 0.025)));
+
+  // 1. Multi-color smooth linear gradient hero card
+  const grad = ctx.createLinearGradient(heroX, heroY, heroX + heroW, heroY + heroH);
+  const hexes = safeColors.map(
+    (c) => normalizeHex(c.hex ?? DEFAULT_BASE_COLOR) ?? DEFAULT_BASE_COLOR,
+  );
+  if (hexes.length === 1) {
+    grad.addColorStop(0, hexes[0]);
+    grad.addColorStop(1, hexes[0]);
+  } else {
+    hexes.forEach((hex, idx) => {
+      grad.addColorStop(idx / (hexes.length - 1), hex);
+    });
+  }
+
+  traceRoundedRect(ctx, heroX, heroY, heroW, heroH, heroRadius);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle =
+    theme === "dark" ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Optional title badge inside top-left of gradient card
+  const paletteName = input.name.trim();
+  if (hasLabels && paletteName) {
+    const titleSize = Math.round(Math.max(20, Math.min(34, Math.min(W, H) * 0.036)));
+    ctx.font = `700 ${titleSize}px ${SANS_FONT_STACK}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    const textColor = getReadableTextColor(hexes[0]);
+    ctx.fillStyle = textColor;
+    ctx.fillText(
+      truncateCanvasText(paletteName, heroW - pad * 1.4, (s) => ctx.measureText(s).width),
+      heroX + Math.round(pad * 0.65),
+      heroY + Math.round(pad * 0.55),
+    );
+  }
+
+  // 2. Bottom swatch chips row
+  const stripY = heroY + heroH + Math.round(pad * 0.5);
+  const count = safeColors.length;
+  const colW = heroW / count;
+  const chipRadius = Math.round(Math.max(14, Math.min(26, Math.min(colW * 0.28, footerH * 0.26))));
+  const chipCy = stripY + chipRadius + 8;
+
+  safeColors.forEach((item, idx) => {
+    const hex = hexes[idx];
+    const cx = heroX + colW * idx + colW / 2;
+
+    ctx.beginPath();
+    ctx.arc(cx, chipCy, chipRadius, 0, Math.PI * 2);
+    ctx.fillStyle = hex;
+    ctx.fill();
+    if (getContrastRatio(hex, cardBg) < 1.35) {
+      ctx.strokeStyle =
+        theme === "dark" ? "rgba(255,255,255,0.28)" : "rgba(0,0,0,0.18)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    if (hasLabels) {
+      const hexSize = Math.round(Math.max(11, Math.min(16, colW * 0.14)));
+      ctx.font = `700 ${hexSize}px ${MONO_FONT_STACK}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = tokens.headlineColor;
+      ctx.fillText(hex, cx, chipCy + chipRadius + 10);
+
+      if (layout.labelMode === "hex-name" && item.name?.trim()) {
+        const nameSize = Math.round(Math.max(10, hexSize - 2));
+        ctx.font = `500 ${nameSize}px ${SANS_FONT_STACK}`;
+        ctx.fillStyle = tokens.footerMutedColor;
+        ctx.fillText(
+          truncateCanvasText(item.name.trim(), colW - 8, (s) => ctx.measureText(s).width),
+          cx,
+          chipCy + chipRadius + 14 + hexSize,
+        );
+      }
+    }
+  });
+}
+
+/**
  * Render a 2x high-DPI palette PNG onto an HTMLCanvasElement using native Canvas 2D API.
  * - `standard`: editorial magazine poster with full-bleed bands and left-aligned grid.
  * - `primary-bg`: full-bleed primary color canvas with slim rounded bars & outside labels.
+ * - `gradient-card`: multi-color smooth gradient hero paired with bottom swatch chips.
  *
- * 使用原生 HTML5 Canvas 2D API 绘制 2x 高清色卡图（支持「极简标准」杂志海报版式与「主色背景」条形版式）。
+ * 使用原生 HTML5 Canvas 2D API 绘制 2x 高清色卡图（支持「极简标准」「主色背景」「渐变色卡」三版式）。
  */
 export function renderPaletteToCanvas(
   input: PaletteImageInput,
@@ -865,6 +976,19 @@ export function renderPaletteToCanvas(
 
   if (layout.layoutMode === "standard") {
     renderStandardPoster(
+      ctx,
+      input,
+      safeColors,
+      layout,
+      options.theme ?? "light",
+    );
+    ctx.textAlign = "left";
+    ctx.restore();
+    return canvas;
+  }
+
+  if (layout.layoutMode === "gradient-card") {
+    renderGradientCardPoster(
       ctx,
       input,
       safeColors,

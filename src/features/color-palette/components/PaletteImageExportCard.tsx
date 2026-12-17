@@ -9,6 +9,7 @@
  */
 import { useMemo, useState } from "react";
 import {
+  Blend,
   Copy,
   Download,
   Image as ImageIcon,
@@ -206,9 +207,18 @@ export default function PaletteImageExportCard({
               <Palette size={12} aria-hidden="true" />
               <span>{label("imageExportLayoutPrimaryBg")}</span>
             </button>
+            <button
+              type="button"
+              className={`cp-seg-btn${layoutMode === "gradient-card" ? " is-active" : ""}`}
+              aria-pressed={layoutMode === "gradient-card"}
+              onClick={() => setLayoutMode("gradient-card")}
+            >
+              <Blend size={12} aria-hidden="true" />
+              <span>{label("imageExportLayoutGradient")}</span>
+            </button>
           </div>
 
-          {layoutMode === "standard" ? (
+          {layoutMode !== "primary-bg" ? (
             <div
               className="cp-segmented"
               role="group"

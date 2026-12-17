@@ -11,7 +11,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { EXPORT_FORMATS, formatPaletteExport } from "../exporters.ts";
+import { formatPaletteExport } from "../exporters.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import type { ExportFormat, HarmonyRule } from "../types.ts";
 
@@ -24,11 +24,22 @@ export interface CompactQuickExportProps {
   onOpenFullExport: () => void;
 }
 
+const QUICK_EXPORT_FORMATS: readonly ExportFormat[] = [
+  "css",
+  "tailwind",
+  "tailwind-v4",
+  "tokens",
+  "json",
+] as const;
+
 const SHORT_FORMAT_LABELS: Record<ExportFormat, string> = {
   css: "CSS",
-  tailwind: "Tailwind",
+  "tailwind-v4": "TW v4",
+  tailwind: "TW v3",
+  tokens: "Tokens",
   scss: "SCSS",
   json: "JSON",
+  svg: "SVG",
 };
 
 export default function CompactQuickExport({
@@ -95,7 +106,7 @@ export default function CompactQuickExport({
           role="tablist"
           aria-label={label("exportSection")}
         >
-          {EXPORT_FORMATS.map((fmt) => (
+          {QUICK_EXPORT_FORMATS.map((fmt) => (
             <button
               key={fmt}
               type="button"

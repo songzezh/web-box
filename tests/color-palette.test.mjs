@@ -108,6 +108,17 @@ import {
   resolveCanvasLogicalSize,
   resolvePrimaryBgTokens,
 } from "../src/features/color-palette/paletteImageExporter.ts";
+import {
+  COLOR_VISION_MODES,
+  countSimulatedCollisions,
+  simulateColorBlindness,
+} from "../src/features/color-palette/colorBlindness.ts";
+import {
+  parsePaletteFromQuery,
+  serializePaletteToQuery,
+} from "../src/features/color-palette/paletteUrlState.ts";
+import { HistoryStack } from "../src/hooks/useUndoRedo.ts";
+import { extractPaletteFromRgba } from "../src/utils/color/imageColorExtractor.ts";
 
 test("color math converts and parses HEX, RGB, and HSL values accurately", () => {
   assert.deepEqual(hexToRgb("#3B82F6"), { r: 59, g: 130, b: 246 });
@@ -1919,4 +1930,108 @@ test("ColorPalettePage supports locking, Space shortcut gating, swatch resizing,
     host.remove();
     localStorage.clear();
   }
+});
+
+test("Stage B: Undo/Redo HistoryStack, URL sharing, image color clustering, CVD simulation, modern exports & gradient-card PNG", () => {
+  // 1. HistoryStack undo/redo/dedupe/cap
+  const stack = new HistoryStack({ maxHistory: 3 });
+  assert.equal(stack.canUndo, false);
+  stack.push(["#111111"]);
+  stack.push(["#111111"]); // duplicate ignored
+  assert.equal(stack.size, 1);
+  stack.push(["#222222"]);
+  stack.push(["#333333"]);
+  stack.push(["#444444"]); // caps at 3
+  assert.equal(stack.size, 3);
+  const undone = stack.undo(["#555555"]);
+  assert.deepEqual(undone, ["#444444"]);
+  assert.equal(stack.canRedo, true);
+  assert.deepEqual(stack.redo(["#444444"]), ["#555555"]);
+
+  // 2. Palette URL sharing round-trip & malformed/oversized guard
+  const query = serializePaletteToQuery({
+    colors: ["#0F62FE", "#10B981", "#F59E0B"],
+    rule: "triadic",
+    name: "Brand Trio",
+  });
+  const parsedUrl = parsePaletteFromQuery(`?${query}`);
+  assert.deepEqual(parsedUrl?.colors, ["#0F62FE", "#10B981", "#F59E0B"]);
+  assert.equal(parsedUrl?.rule, "triadic");
+  assert.equal(parsedUrl?.name, "Brand Trio");
+  assert.equal(parsePaletteFromQuery("?p=INVALID"), null);
+  assert.equal(parsePaletteFromQuery(`?p=${"FF0000-".repeat(120)}`), null);
+
+  // 3. Pure RGBA median-cut image color extraction
+  const rgba = new Uint8ClampedArray(300 * 4);
+  for (let i = 0; i < 100; i += 1) {
+    rgba[i * 4] = 220; rgba[i * 4 + 1] = 38; rgba[i * 4 + 2] = 38; rgba[i * 4 + 3] = 255;
+  }
+  for (let i = 100; i < 200; i += 1) {
+    rgba[i * 4] = 15; rgba[i * 4 + 1] = 98; rgba[i * 4 + 2] = 254; rgba[i * 4 + 3] = 255;
+  }
+  for (let i = 200; i < 300; i += 1) {
+    rgba[i * 4] = 16; rgba[i * 4 + 1] = 185; rgba[i * 4 + 2] = 129; rgba[i * 4 + 3] = 255;
+  }
+  const extracted = extractPaletteFromRgba(rgba, 3);
+  assert.equal(extracted.length, 3);
+  for (const hex of extracted) {
+    assert.match(hex, /^#[0-9A-F]{6}$/);
+  }
+
+  // 4. Color Vision Deficiency simulation (all 5 modes)
+  assert.equal(COLOR_VISION_MODES.length, 5);
+  assert.equal(simulateColorBlindness("#FF0000", "normal"), "#FF0000");
+  const achrom = simulateColorBlindness("#FF0000", "achromatopsia");
+  assert.equal(achrom.slice(1, 3), achrom.slice(3, 5));
+  assert.equal(achrom.slice(3, 5), achrom.slice(5, 7));
+  for (const mode of COLOR_VISION_MODES) {
+    assert.match(simulateColorBlindness("#2A9D8F", mode), /^#[0-9A-F]{6}$/);
+  }
+  assert.ok(countSimulatedCollisions(["#CC3333", "#339933"], "achromatopsia") >= 0);
+
+  // 5. Modern exporters: Tailwind v4 @theme, W3C Design Tokens (DTCG), SVG swatches
+  const expCtx = {
+    name: "Sunset",
+    harmony: "analogous",
+    baseColor: "#F97316",
+    colors: ["#F97316", "#EC4899", "#8B5CF6"],
+  };
+  const tw4 = formatPaletteExport(expCtx, "tailwind-v4");
+  assert.ok(tw4.includes("@theme {") && tw4.includes("--color-palette-primary: #F97316;"));
+  const tokens = JSON.parse(formatPaletteExport(expCtx, "tokens"));
+  assert.equal(tokens.palette.primary.$type, "color");
+  assert.equal(tokens.palette.primary.$value, "#F97316");
+  const svg = formatPaletteExport(expCtx, "svg");
+  assert.ok(svg.startsWith("<svg ") && svg.includes('fill="#F97316"'));
+
+  // 6. Gradient-card PNG layout render (with mocked 2D context)
+  const ops = [];
+  const fakeCanvas = {
+    width: 0,
+    height: 0,
+    getContext: () => ({
+      save: () => {},
+      restore: () => {},
+      scale: () => {},
+      fillRect: () => ops.push("fillRect"),
+      strokeRect: () => {},
+      beginPath: () => {},
+      moveTo: () => {},
+      lineTo: () => {},
+      quadraticCurveTo: () => {},
+      closePath: () => {},
+      arc: () => ops.push("arc"),
+      fill: () => ops.push("fill"),
+      stroke: () => {},
+      fillText: () => ops.push("fillText"),
+      measureText: (s) => ({ width: s.length * 8 }),
+      createLinearGradient: () => ({ addColorStop: () => ops.push("stop") }),
+    }),
+  };
+  renderPaletteToCanvas(
+    { name: "Sunset", colors: [{ hex: "#F97316" }, { hex: "#EC4899" }] },
+    { layout: "gradient-card", aspectRatio: "16:9", scale: 2 },
+    fakeCanvas,
+  );
+  assert.ok(ops.includes("stop") && ops.includes("arc") && ops.includes("fillText"));
 });

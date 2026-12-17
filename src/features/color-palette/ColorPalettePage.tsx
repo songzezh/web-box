@@ -21,8 +21,18 @@ import {
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { ToolHelpButton } from "../../components/help";
+import ImagePaletteExtractorModal from "../../components/ui/ImagePaletteExtractorModal.tsx";
 import { useTheme } from "../../hooks/useTheme";
+import {
+  isEditableKeyboardTarget,
+  useUndoRedo,
+} from "../../hooks/useUndoRedo.ts";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
+import type { ColorVisionMode } from "./colorBlindness.ts";
+import {
+  buildShareablePaletteUrl,
+  parsePaletteFromQuery,
+} from "./paletteUrlState.ts";
 import {
   DEFAULT_BASE_COLOR,
   DEFAULT_SWATCH_COUNT,
@@ -180,8 +190,19 @@ export default function ColorPalettePage() {
     };
   })();
 
-  const initialRestoredSnapshot = (() => {
+  const initialUrlImport = (() => {
     if (initialRouteImport) return null;
+    const parsed = parsePaletteFromQuery(location.search);
+    if (!parsed) return null;
+    return {
+      colors: parsed.colors,
+      paletteName: parsed.name ?? "",
+      rule: parsed.rule,
+    };
+  })();
+
+  const initialRestoredSnapshot = (() => {
+    if (initialRouteImport || initialUrlImport) return null;
     const recent = getRecentPaletteSnapshot();
     if (!recent || recent.colors.length < MIN_PALETTE_BARS) return null;
     const valid = recent.colors
@@ -195,7 +216,8 @@ export default function ColorPalettePage() {
     };
   })();
 
-  const initialSeed = initialRouteImport ?? initialRestoredSnapshot;
+  const initialSeed =
+    initialRouteImport ?? initialUrlImport ?? initialRestoredSnapshot;
 
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
   const [generatorMode, setGeneratorMode] =
@@ -230,7 +252,7 @@ export default function ColorPalettePage() {
     hexToHsl(initialSeed?.colors[0] ?? DEFAULT_BASE_COLOR),
   );
   const [wheelRule, setWheelRule] = useState<WheelHarmonyModalRule>(() =>
-    initialSeed ? "custom" : "analogous",
+    initialUrlImport?.rule ?? (initialSeed ? "custom" : "analogous"),
   );
   const [lastHarmonyRule, setLastHarmonyRule] =
     useState<HarmonyRule>("analogous");
@@ -256,6 +278,100 @@ export default function ColorPalettePage() {
 
   const [converterHex, setConverterHex] = useState<string>(DEFAULT_BASE_COLOR);
   const [converterAlpha, setConverterAlpha] = useState<number>(1);
+  const [visionMode, setVisionMode] = useState<ColorVisionMode>("normal");
+  const [imageExtractorOpen, setImageExtractorOpen] = useState<boolean>(false);
+
+  interface PaletteHistoryEntry {
+    swatches: PaletteSwatch[];
+    wheelRule: WheelHarmonyModalRule;
+    baseColor: string;
+    baseHsl: HslColor;
+  }
+
+  const history = useUndoRedo<PaletteHistoryEntry>({ maxHistory: 30 });
+  const lastHistoryBurstRef = useRef<number>(0);
+
+  const captureHistoryEntry = useCallback(
+    (): PaletteHistoryEntry => ({
+      swatches: swatches.map((s) => ({ ...s, hsl: s.hsl ? { ...s.hsl } : undefined })),
+      wheelRule,
+      baseColor,
+      baseHsl: { ...baseHsl },
+    }),
+    [swatches, wheelRule, baseColor, baseHsl],
+  );
+
+  const pushHistory = useCallback(
+    (coalesceMs: number = 0) => {
+      const now = Date.now();
+      if (coalesceMs > 0 && now - lastHistoryBurstRef.current < coalesceMs) {
+        return;
+      }
+      lastHistoryBurstRef.current = now;
+      history.pushSnapshot(captureHistoryEntry());
+    },
+    [history, captureHistoryEntry],
+  );
+
+  const handleUndo = useCallback(() => {
+    const prev = history.undo(captureHistoryEntry());
+    if (!prev) return;
+    setSwatches(prev.swatches);
+    setWheelRule(prev.wheelRule);
+    setBaseColor(prev.baseColor);
+    setBaseHsl(prev.baseHsl);
+  }, [history, captureHistoryEntry]);
+
+  const handleRedo = useCallback(() => {
+    const next = history.redo(captureHistoryEntry());
+    if (!next) return;
+    setSwatches(next.swatches);
+    setWheelRule(next.wheelRule);
+    setBaseColor(next.baseColor);
+    setBaseHsl(next.baseHsl);
+  }, [history, captureHistoryEntry]);
+
+  const handleCopyShareLink = useCallback(async () => {
+    const url = buildShareablePaletteUrl({
+      colors: swatches.map((s) => s.hex),
+      rule: wheelRule,
+      name: activePaletteName || undefined,
+    });
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      toast.success(label("copiedShareLink"));
+    } else {
+      toast.error(label("copyFailed"));
+    }
+  }, [swatches, wheelRule, activePaletteName, label]);
+
+  const handleApplyImageColors = useCallback(
+    (colors: string[], sourceName?: string) => {
+      const valid = colors
+        .map((c) => normalizeHex(c))
+        .filter((c): c is string => Boolean(c))
+        .slice(0, MAX_PALETTE_BARS);
+      if (valid.length < MIN_PALETTE_BARS) return;
+      pushHistory();
+      const firstHsl = hexToHsl(valid[0]);
+      setWheelRule("custom");
+      setBaseColor(valid[0]);
+      setBaseHsl(firstHsl);
+      setActivePaletteName(sourceName ?? "");
+      setActivePaletteMeta(null);
+      setSwatches(
+        valid.map((hex, idx) => ({
+          id: createSwatchId(idx),
+          hex,
+          hsl: hexToHsl(hex),
+          locked: false,
+        })),
+      );
+      setSelectedIndex(0);
+      toast.success(label("imageExtractedToast", { count: valid.length }));
+    },
+    [pushHistory, label],
+  );
 
   // Prewarm in-memory JSON catalogs on mount so switching to Classics, Singles, or Data
   // Builder renders synchronously from cache without loading-skeleton layout collapse.
@@ -397,6 +513,7 @@ export default function ColorPalettePage() {
   );
 
   const handleRandomize = useCallback(() => {
+    pushHistory();
     const nextHex = generateRandomHex();
     const nextHsl = hexToHsl(nextHex);
     setBaseColor(nextHex);
@@ -429,30 +546,59 @@ export default function ColorPalettePage() {
         ),
       );
     }
-  }, [wheelRule, generatorMode, analogousSpread]);
+  }, [pushHistory, wheelRule, generatorMode, analogousSpread]);
 
-  // Global Space shortcut runs in Generator tab (both Palette & Wheel modes) when no modal/dialog or input has focus.
+  // Global Space + Undo/Redo shortcuts in Generator tab when no modal/dialog or input has focus.
   useEffect(() => {
-    if (activeTab !== "generator" || detailTarget || trayPantoneTarget) {
+    if (
+      activeTab !== "generator" ||
+      detailTarget ||
+      trayPantoneTarget ||
+      imageExtractorOpen
+    ) {
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.code !== "Space" && event.key !== " ") return;
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
-        return;
       if (
         typeof document !== "undefined" &&
         document.querySelector("dialog[open]")
       ) {
         return;
       }
+
+      if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+        if (isEditableKeyboardTarget(event.target)) return;
+        const lower = event.key.toLowerCase();
+        if (lower === "z" && !event.shiftKey) {
+          event.preventDefault();
+          handleUndo();
+          return;
+        }
+        if ((lower === "z" && event.shiftKey) || lower === "y") {
+          event.preventDefault();
+          handleRedo();
+          return;
+        }
+      }
+
+      if (event.code !== "Space" && event.key !== " ") return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat)
+        return;
       if (isInteractiveShortcutTarget(event.target)) return;
       event.preventDefault();
       handleRandomize();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, detailTarget, trayPantoneTarget, handleRandomize]);
+  }, [
+    activeTab,
+    detailTarget,
+    trayPantoneTarget,
+    imageExtractorOpen,
+    handleRandomize,
+    handleUndo,
+    handleRedo,
+  ]);
 
   const handleToggleLock = useCallback((index: number) => {
     setSwatches((prev) =>
@@ -465,6 +611,7 @@ export default function ColorPalettePage() {
   // Direct manual parameter tuning (allowed even if swatch is locked; switches rule to "custom" to prevent wheel overwrite)
   const handleParameterHslChange = useCallback(
     (index: number, nextHsl: HslColor) => {
+      pushHistory(350);
       const clean = sanitizeHsl(nextHsl);
       const nextHex = hslToHex(clean);
       setWheelRule("custom");
@@ -480,11 +627,12 @@ export default function ColorPalettePage() {
         setBaseHsl(clean);
       }
     },
-    [],
+    [pushHistory],
   );
 
   const handleParameterHexChange = useCallback(
     (index: number, nextHex: string, preservedHsl?: HslColor) => {
+      pushHistory(350);
       const nextHsl = sanitizeHsl(preservedHsl ?? hexToHsl(nextHex));
       setWheelRule("custom");
       setActivePaletteName("");
@@ -499,7 +647,7 @@ export default function ColorPalettePage() {
         setBaseHsl(nextHsl);
       }
     },
-    [],
+    [pushHistory],
   );
 
   // Wheel Free Pick drag respects `locked`
@@ -530,6 +678,7 @@ export default function ColorPalettePage() {
         toast.info(label("wheelFreeMaxToast", { max: MAX_FREE_PICK_COLORS }));
         return null;
       }
+      pushHistory();
       const nextHsl = hsl ? sanitizeHsl(hsl) : hexToHsl(generateRandomHex());
       const nextHex = hslToHex(nextHsl);
       const id = createSwatchId(swatches.length);
@@ -543,7 +692,7 @@ export default function ColorPalettePage() {
       setSelectedIndex(swatches.length);
       return id;
     },
-    [swatches.length, label],
+    [swatches.length, label, pushHistory],
   );
 
   const handleRemoveSwatch = useCallback(
@@ -558,6 +707,7 @@ export default function ColorPalettePage() {
         toast.info(label("vbarsMinToast", { min: MIN_PALETTE_BARS }));
         return;
       }
+      pushHistory();
       setWheelRule("custom");
       setActivePaletteName("");
       setActivePaletteMeta(null);
@@ -566,7 +716,7 @@ export default function ColorPalettePage() {
         Math.min(prev, Math.max(0, swatches.length - 2)),
       );
     },
-    [swatches, label],
+    [swatches, label, pushHistory],
   );
 
   const handleReorderSwatches = useCallback(
@@ -1071,6 +1221,14 @@ export default function ColorPalettePage() {
                     }
                     onSaveAllToTray={handleSaveAllToTray}
                     onRandomize={handleRandomize}
+                    canUndo={history.canUndo}
+                    canRedo={history.canRedo}
+                    onUndo={handleUndo}
+                    onRedo={handleRedo}
+                    onCopyShareLink={handleCopyShareLink}
+                    onOpenImageExtractor={() => setImageExtractorOpen(true)}
+                    visionMode={visionMode}
+                    onChangeVisionMode={setVisionMode}
                   />
 
                   <CompactQuickExport
@@ -1162,6 +1320,14 @@ export default function ColorPalettePage() {
           onSaveToTray={(hex, name) =>
             handleSaveToTray(hex, name, trayPantoneTarget.source)
           }
+        />
+      )}
+      {imageExtractorOpen && (
+        <ImagePaletteExtractorModal
+          isZh={isZh}
+          initialCount={Math.max(3, Math.min(8, swatches.length))}
+          onApplyColors={handleApplyImageColors}
+          onClose={() => setImageExtractorOpen(false)}
         />
       )}
     </ToolPageLayout>

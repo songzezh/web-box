@@ -9,9 +9,12 @@ import type { ExportFormat, HarmonyRule } from "./types.ts";
 
 export const EXPORT_FORMATS: readonly ExportFormat[] = [
   "css",
+  "tailwind-v4",
   "tailwind",
+  "tokens",
   "scss",
   "json",
+  "svg",
 ] as const;
 
 const SEMANTIC_TOKEN_NAMES = [
@@ -56,6 +59,68 @@ export function formatPaletteExport(
         (hex, idx) => `  --color-${getSwatchTokenName(idx)}: ${hex};`,
       );
       return `/* ${label} (${harmony}) */\n:root {\n${lines.join("\n")}\n}`;
+    }
+
+    case "tailwind-v4": {
+      const lines = colors.map(
+        (hex, idx) => `  --color-palette-${getSwatchTokenName(idx)}: ${hex};`,
+      );
+      return `/* ${label} (${harmony}) — Tailwind CSS v4 @theme */\n@theme {\n${lines.join("\n")}\n}`;
+    }
+
+    case "tokens": {
+      const group: Record<
+        string,
+        { $value: string; $type: "color"; $description: string }
+      > = {};
+      colors.forEach((hex, idx) => {
+        const token = getSwatchTokenName(idx);
+        group[token] = {
+          $value: hex,
+          $type: "color",
+          $description: `${label} · ${token} (${formatRgb(hex)} / ${formatHsl(hex)})`,
+        };
+      });
+      return JSON.stringify(
+        {
+          $schema: "https://design-tokens.github.io/community-group/format/",
+          palette: {
+            $description: `${label} (${harmony})`,
+            ...group,
+          },
+        },
+        null,
+        2,
+      );
+    }
+
+    case "svg": {
+      const count = Math.max(1, colors.length);
+      const swatchW = 160;
+      const swatchH = 200;
+      const totalW = count * swatchW;
+      const safeTitle = label
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const rects = colors
+        .map((hex, idx) => {
+          const x = idx * swatchW;
+          const token = getSwatchTokenName(idx);
+          return [
+            `  <g id="${token}">`,
+            `    <rect x="${x}" y="0" width="${swatchW}" height="${swatchH}" fill="${hex}" />`,
+            `    <text x="${x + 12}" y="${swatchH - 16}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.35" stroke-width="2" paint-order="stroke">${hex}</text>`,
+            `  </g>`,
+          ].join("\n");
+        })
+        .join("\n");
+      return [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${swatchH}" viewBox="0 0 ${totalW} ${swatchH}">`,
+        `  <title>${safeTitle}</title>`,
+        rects,
+        `</svg>`,
+      ].join("\n");
     }
 
     case "tailwind": {
@@ -127,10 +192,20 @@ export function getExportFileMeta(
   switch (format) {
     case "css":
       return { fileName: `${slug}.css`, mimeType: "text/css;charset=utf-8" };
+    case "tailwind-v4":
+      return {
+        fileName: `${slug}.theme.css`,
+        mimeType: "text/css;charset=utf-8",
+      };
     case "tailwind":
       return {
         fileName: `${slug}.tailwind.config.js`,
         mimeType: "text/javascript;charset=utf-8",
+      };
+    case "tokens":
+      return {
+        fileName: `${slug}.tokens.json`,
+        mimeType: "application/json;charset=utf-8",
       };
     case "scss":
       return {
@@ -141,6 +216,11 @@ export function getExportFileMeta(
       return {
         fileName: `${slug}.json`,
         mimeType: "application/json;charset=utf-8",
+      };
+    case "svg":
+      return {
+        fileName: `${slug}.svg`,
+        mimeType: "image/svg+xml;charset=utf-8",
       };
   }
 }

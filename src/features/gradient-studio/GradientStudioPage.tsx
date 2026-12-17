@@ -10,24 +10,31 @@
  *
  * 渐变实验室主页面：紧凑单行工具栏 + 左右双栏零抖动工作台，支持基础渐变、弥散网格、噪点质感、渐变文字、首屏预览、多比例高清壁纸导出、代码导出及与配色工具的双向联动。
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Blend,
   FolderInput,
   Grid2x2,
+  ImagePlus,
   LayoutGrid,
   Link2,
   Palette,
+  Redo2,
   RotateCcw,
   Sparkles,
   Type,
+  Undo2,
   Waves,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { ToolHelpButton } from "../../components/help";
+import ImagePaletteExtractorModal from "../../components/ui/ImagePaletteExtractorModal.tsx";
 import { useTheme } from "../../hooks/useTheme";
+import {
+  isEditableKeyboardTarget,
+} from "../../hooks/useUndoRedo.ts";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import { generateRandomHex, normalizeHex } from "../color-palette/colorMath.ts";
 import { useColorTray } from "../color-palette/useColorTray.ts";
@@ -146,9 +153,80 @@ export default function GradientStudioPage() {
   const [activePresetId, setActivePresetId] = useState<string>(
     () => initialHydration.presetId,
   );
-  const [state, setState] = useState<GradientStudioState>(
-    () => initialHydration.state,
+  interface GradientHistoryState {
+    present: GradientStudioState;
+    past: GradientStudioState[];
+    future: GradientStudioState[];
+    lastPushAt: number;
+  }
+
+  type GradientHistoryAction =
+    | GradientStudioState
+    | ((prev: GradientStudioState) => GradientStudioState)
+    | { readonly __historyAction: "undo" | "redo" };
+
+  const [historyState, setState] = useReducer(
+    (
+      curr: GradientHistoryState,
+      action: GradientHistoryAction,
+    ): GradientHistoryState => {
+      if (
+        typeof action === "object" &&
+        action !== null &&
+        "__historyAction" in action
+      ) {
+        if (action.__historyAction === "undo") {
+          if (curr.past.length === 0) return curr;
+          const previous = curr.past[curr.past.length - 1];
+          return {
+            present: previous,
+            past: curr.past.slice(0, -1),
+            future: [...curr.future, curr.present].slice(-30),
+            lastPushAt: 0,
+          };
+        }
+        if (curr.future.length === 0) return curr;
+        const next = curr.future[curr.future.length - 1];
+        return {
+          present: next,
+          past: [...curr.past, curr.present].slice(-30),
+          future: curr.future.slice(0, -1),
+          lastPushAt: 0,
+        };
+      }
+      const next = typeof action === "function" ? action(curr.present) : action;
+      if (next === curr.present) return curr;
+      const now = Date.now();
+      const shouldPush = now - curr.lastPushAt >= 350;
+      return {
+        present: next,
+        past: shouldPush
+          ? [...curr.past, curr.present].slice(-30)
+          : curr.past,
+        future: [],
+        lastPushAt: shouldPush ? now : curr.lastPushAt,
+      };
+    },
+    initialHydration.state,
+    (initial): GradientHistoryState => ({
+      present: initial,
+      past: [],
+      future: [],
+      lastPushAt: 0,
+    }),
   );
+
+  const state = historyState.present;
+  const canUndo = historyState.past.length > 0;
+  const canRedo = historyState.future.length > 0;
+
+  const handleUndo = useCallback(() => {
+    setState({ __historyAction: "undo" });
+  }, []);
+
+  const handleRedo = useCallback(() => {
+    setState({ __historyAction: "redo" });
+  }, []);
   const shaderTimeRef = useRef<number>(initialHydration.initialTime);
   const webglCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const recordingHandleRef = useRef<VideoRecordingHandle | null>(null);
@@ -174,6 +252,7 @@ export default function GradientStudioPage() {
   const [selectedMeshIndex, setSelectedMeshIndex] = useState<number>(0);
   const [showMeshHandles, setShowMeshHandles] = useState<boolean>(false);
   const [importOpen, setImportOpen] = useState<boolean>(false);
+  const [imageExtractorOpen, setImageExtractorOpen] = useState<boolean>(false);
   const [presetsDrawerOpen, setPresetsDrawerOpen] = useState<boolean>(false);
   const [shaderTimeSeed, setShaderTimeSeed] = useState<number>(
     () => initialHydration.initialTime,
@@ -625,6 +704,31 @@ export default function GradientStudioPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [presetsDrawerOpen]);
 
+  // Global Undo / Redo keyboard shortcuts (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y)
+  useEffect(() => {
+    if (importOpen || imageExtractorOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (
+        typeof document !== "undefined" &&
+        document.querySelector("dialog[open]")
+      ) {
+        return;
+      }
+      if (isEditableKeyboardTarget(e.target)) return;
+      const lower = e.key.toLowerCase();
+      if (lower === "z" && !e.shiftKey) {
+        e.preventDefault();
+        handleUndo();
+      } else if ((lower === "z" && e.shiftKey) || lower === "y") {
+        e.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [importOpen, imageExtractorOpen, handleUndo, handleRedo]);
+
   const handleChangeScene = useCallback((nextScene: PreviewScene) => {
     setShaderTimeSeed(shaderTimeRef.current);
     setScene(nextScene);
@@ -836,6 +940,39 @@ export default function GradientStudioPage() {
             <button
               type="button"
               className="gs-toolbar-btn"
+              onClick={handleUndo}
+              disabled={!canUndo}
+              title={label("undoAction")}
+              aria-label={label("undoAction")}
+            >
+              <Undo2 size={14} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
+              onClick={handleRedo}
+              disabled={!canRedo}
+              title={label("redoAction")}
+              aria-label={label("redoAction")}
+            >
+              <Redo2 size={14} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
+              onClick={() => setImageExtractorOpen(true)}
+              title={label("extractFromImage")}
+              aria-label={label("extractFromImage")}
+            >
+              <ImagePlus size={14} aria-hidden="true" />
+              <span className="gs-hide-sm">{label("extractFromImage")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="gs-toolbar-btn"
               onClick={() => setImportOpen(true)}
             >
               <FolderInput size={14} aria-hidden="true" />
@@ -999,6 +1136,16 @@ export default function GradientStudioPage() {
           onClose={() => setImportOpen(false)}
           onApplyColors={handleApplyImportedColors}
           onOpenColorPalette={() => navigate("/design/color-palette")}
+        />
+      )}
+
+      {imageExtractorOpen && (
+        <ImagePaletteExtractorModal
+          isZh={isZh}
+          applyLabel={label("applyExtractedGradient")}
+          initialCount={Math.max(3, Math.min(6, state.stops.length))}
+          onApplyColors={handleApplyImportedColors}
+          onClose={() => setImageExtractorOpen(false)}
         />
       )}
     </ToolPageLayout>

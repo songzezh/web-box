@@ -15,12 +15,22 @@ import {
   Copy,
   Eye,
   GripVertical,
+  ImagePlus,
+  Link2,
   Lock,
   Plus,
+  Redo2,
   Shuffle,
+  Undo2,
   Unlock,
   X,
 } from "lucide-react";
+import {
+  COLOR_VISION_MODES,
+  countSimulatedCollisions,
+  simulateColorBlindness,
+  type ColorVisionMode,
+} from "../colorBlindness.ts";
 import {
   formatColorBySpace,
   getReadableTextColor,
@@ -56,6 +66,14 @@ export interface ColorSwatchRailProps {
   onOpenInGradientStudio?: () => void;
   onSaveAllToTray: () => void;
   onRandomize: () => void;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onCopyShareLink?: () => void;
+  onOpenImageExtractor?: () => void;
+  visionMode?: ColorVisionMode;
+  onChangeVisionMode?: (mode: ColorVisionMode) => void;
 }
 
 export default function ColorSwatchRail({
@@ -73,6 +91,14 @@ export default function ColorSwatchRail({
   onOpenInGradientStudio,
   onSaveAllToTray,
   onRandomize,
+  canUndo = false,
+  canRedo = false,
+  onUndo,
+  onRedo,
+  onCopyShareLink,
+  onOpenImageExtractor,
+  visionMode = "normal",
+  onChangeVisionMode,
 }: ColorSwatchRailProps) {
   const { label } = useColorPaletteTranslation();
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -136,6 +162,74 @@ export default function ColorSwatchRail({
         </div>
 
         <div className="cp-rail-toolbar-actions">
+          {onChangeVisionMode && (
+            <select
+              className="cp-rail-tool-btn"
+              value={visionMode}
+              onChange={(e) =>
+                onChangeVisionMode(e.target.value as ColorVisionMode)
+              }
+              aria-label={label("visionLabel")}
+              title={label("visionLabel")}
+              style={{ maxWidth: 124, paddingRight: 6 }}
+            >
+              {COLOR_VISION_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {label(`vision.${m}`)}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {onUndo && onRedo && (
+            <>
+              <button
+                type="button"
+                className="cp-rail-tool-btn"
+                onClick={onUndo}
+                disabled={!canUndo}
+                title={label("undoAction")}
+                aria-label={label("undoAction")}
+              >
+                <Undo2 size={14} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="cp-rail-tool-btn"
+                onClick={onRedo}
+                disabled={!canRedo}
+                title={label("redoAction")}
+                aria-label={label("redoAction")}
+              >
+                <Redo2 size={14} aria-hidden="true" />
+              </button>
+            </>
+          )}
+
+          {onOpenImageExtractor && (
+            <button
+              type="button"
+              className="cp-rail-tool-btn"
+              onClick={onOpenImageExtractor}
+              title={label("extractFromImage")}
+              aria-label={label("extractFromImage")}
+            >
+              <ImagePlus size={14} aria-hidden="true" />
+            </button>
+          )}
+
+          {onCopyShareLink && (
+            <button
+              type="button"
+              className="cp-rail-tool-btn"
+              onClick={onCopyShareLink}
+              title={label("copyShareLink")}
+              aria-label={label("copyShareLink")}
+            >
+              <Link2 size={14} aria-hidden="true" />
+            </button>
+          )}
+
           <button
             type="button"
             className="cp-rail-tool-btn is-primary"
@@ -191,8 +285,9 @@ export default function ColorSwatchRail({
           const isSelected = index === activeIndex;
           const isDragging = dragIndex === index;
           const isDragOver = dragOverIndex === index;
-          const ink = getReadableTextColor(swatch.hex);
-          const lum = getRelativeLuminance(swatch.hex);
+          const displayHex = simulateColorBlindness(swatch.hex, visionMode);
+          const ink = getReadableTextColor(displayHex);
+          const lum = getRelativeLuminance(displayHex);
           const edgeClass =
             lum > 0.85 ? " is-light-edge" : lum < 0.08 ? " is-dark-edge" : "";
           const formattedValue = formatColorBySpace(swatch.hex, displayFormat);
@@ -208,7 +303,7 @@ export default function ColorSwatchRail({
               className={`cp-rail-swatch cp-swatch-card${edgeClass}${isSelected ? " is-selected" : ""}${swatch.locked ? " is-locked" : ""}${isDragging ? " is-dragging" : ""}${isDragOver ? " is-drag-over" : ""}`}
               data-swatch-index={index}
               data-swatch-hex={swatch.hex}
-              style={{ backgroundColor: swatch.hex, color: ink }}
+              style={{ backgroundColor: displayHex, color: ink }}
               onClick={() => onSelectIndex(index)}
               onDragStart={(e) => handleDragStart(e, index)}
               onDragOver={(e) => handleDragOver(e, index)}
@@ -307,6 +402,40 @@ export default function ColorSwatchRail({
           </button>
         )}
       </div>
+
+      {visionMode !== "normal" && (() => {
+        const collisions = countSimulatedCollisions(
+          swatches.map((s) => s.hex),
+          visionMode,
+        );
+        return (
+          <div
+            role="status"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              padding: "6px 12px",
+              fontSize: 12,
+              borderTop: "1px solid var(--color-border)",
+              background: "var(--color-background-subtle)",
+              color: "var(--color-text-secondary)",
+            }}
+          >
+            <span>
+              {label("visionSimActiveNotice", {
+                mode: label(`vision.${visionMode}`),
+              })}
+            </span>
+            {collisions > 0 && (
+              <strong style={{ color: "var(--color-warning, #b45309)" }}>
+                {label("visionCollisionWarning", { count: collisions })}
+              </strong>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }
