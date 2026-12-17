@@ -1439,6 +1439,146 @@
   }
 }
 
+/* ── Transparent Refractive Droplet Scene (scoped .gs-droplet-*) ── */
+.gs-droplet-stage {
+  --gs-droplet-ink: rgba(255, 255, 255, 0.94);
+  --gs-droplet-sub: rgba(255, 255, 255, 0.8);
+  --gs-droplet-shadow:
+    inset 10px 10px 12px 10px rgba(0, 0, 0, 0.18),
+    12px 14px 24px rgba(0, 0, 0, 0.48),
+    inset -10px -10px 12px 10px rgba(255, 255, 255, 0.92);
+  --gs-droplet-spec: rgba(255, 255, 255, 0.88);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  user-select: none;
+}
+
+.gs-droplet-stage.is-dark-ink {
+  --gs-droplet-ink: rgba(15, 23, 42, 0.9);
+  --gs-droplet-sub: rgba(15, 23, 42, 0.72);
+  --gs-droplet-shadow:
+    inset 10px 10px 10px 10px rgba(0, 0, 0, 0.13),
+    10px 10px 20px rgba(0, 0, 0, 0.3),
+    inset -10px -10px 10px 10px rgba(255, 255, 255, 0.9);
+  --gs-droplet-spec: rgba(255, 255, 255, 0.86);
+}
+
+.gs-droplet-scale-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(var(--gs-droplet-scale, 1));
+  transform-origin: center center;
+}
+
+.gs-droplet-card {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  background-color: transparent;
+  box-shadow: var(--gs-droplet-shadow);
+  border-radius: 51% 49% 62% 38% / 25% 57% 43% 75%;
+  backdrop-filter: saturate(1.15) brightness(1.05);
+  -webkit-backdrop-filter: saturate(1.15) brightness(1.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gs-droplet-card:hover {
+  border-radius: 44% 56% 52% 48% / 36% 48% 52% 64%;
+  transform: scale(1.04);
+}
+
+.gs-droplet-card:active {
+  transform: scale(0.97);
+}
+
+.gs-droplet-card::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  background-color: var(--gs-droplet-spec);
+  border-radius: 48% 52% 45% 55% / 48% 67% 33% 52%;
+  top: 35px;
+  left: 60px;
+  pointer-events: none;
+}
+
+.gs-droplet-card::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  background-color: var(--gs-droplet-spec);
+  border-radius: 80% 20% 91% 9% / 48% 67% 33% 52%;
+  top: 40px;
+  left: 40px;
+  pointer-events: none;
+}
+
+.gs-droplet-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 144px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.gs-droplet-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gs-droplet-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.gs-droplet-sub {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--gs-droplet-sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-droplet-card {
+    transition: none;
+  }
+
+  .gs-droplet-card:hover,
+  .gs-droplet-card:active {
+    border-radius: 51% 49% 62% 38% / 25% 57% 43% 75%;
+    transform: none;
+  }
+}
+
 .gs-poster-overlay {
   position: relative;
   z-index: 2;

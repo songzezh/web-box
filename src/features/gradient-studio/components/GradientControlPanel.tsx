@@ -953,10 +953,11 @@ export default function GradientControlPanel({
         </section>
       )}
 
-      {/* 2d. Real-World Scene Overlay & Copy Controls (Hero / Glass / Pass / App / Poster) */}
+      {/* 2d. Real-World Scene Overlay & Copy Controls (Hero / Glass / Droplet / Pass / App / Poster) */}
       {!isText &&
         (scene === "hero" ||
           scene === "glass" ||
+          scene === "droplet" ||
           scene === "pass" ||
           scene === "app" ||
           scene === "poster") && (

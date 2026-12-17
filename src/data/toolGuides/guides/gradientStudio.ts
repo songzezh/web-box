@@ -11,7 +11,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "Pick one of 5 modes in the top toolbar: Basic, Mesh, Aurora (WebGL), Liquid (WebGL), or Gradient Text—or click Copy link / Copy for AI / Import Palette / Send to Color Palette.",
       "Edit stops or mesh nodes in the left panel (Aurora/Liquid highlight Shadows, Midtones, and Highlights roles); use Reset to restore the active preset defaults at any time.",
       "Tune Play/Pause, Flow Speed, Complexity, Scale, Zoom (100%–300%), Color Mix (0%–100% between preset & custom colors), Random Seed, and Grain / Noise texture, or apply any of the 18 curated presets (including Halo).",
-      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), Glass Card, 3D Dev Pass Ticket, App Preview, or Poster (the scene bar adapts dynamically via ResizeObserver, overflowing into a custom More popover only when space is tight), or click Full screen ↗.",
+      "Preview on Clean Canvas, Hero, Wallpaper (16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K), Glass Card, Refractive Droplet, 3D Dev Pass Ticket, App Preview, or Poster (the scene bar adapts dynamically via ResizeObserver, overflowing into a custom More popover only when space is tight), or click Full screen ↗.",
       "Export CSS, Tailwind, React (including zero-dependency native WebGL components), GLSL, or standalone offline HTML; download 4K PNGs (with optional Include scene in PNG) or record 5s/10s WebM videos natively.",
     ],
     features: [
@@ -23,7 +23,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       {
         title: "Extended Real-World Scenes (3D Pass & Interactive Phone), Dynamic Overflow Bar & Fullscreen",
         description:
-          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card, interactive 3D Dev Pass Ticket, realistic App Phone Mockup (live gradient screen, hover/tap Lock Screen ↔ Home Screen transition, glass sheen, physical side buttons, and expandable Dynamic Island music capsule synced with Title/Subtitle), and Poster; the scene bar auto-overflows into an accessible custom More menu only when width is constrained, with 0%–75% Overlay scrim and native Fullscreen.",
+          "Switch seamlessly across Clean, Hero, Wallpaper, Glass Card, transparent refractive Droplet (with organic hover morph, specular highlights, and optional centered copy), interactive 3D Dev Pass Ticket, realistic App Phone Mockup (live gradient screen, hover/tap Lock Screen ↔ Home Screen transition, glass sheen, physical side buttons, and expandable Dynamic Island music capsule synced with Title/Subtitle), and Poster; the scene bar auto-overflows into an accessible custom More menu only when width is constrained, with 0%–75% Overlay scrim and native Fullscreen.",
       },
       {
         title: "Base64URL Link Sharing & Exact-Frame Copy for AI",
@@ -62,7 +62,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       "在顶部单行工具栏切换五种模式（基础 / 弥散 / 极光 / 流体 / 渐变文字），或使用「复制链接」「Copy for AI」「导入配色」「发送到配色工具」。",
       "在左侧控制面板编辑颜色节点（极光/流体模式前 3 色自带暗部 / 中间调 / 高光语义标注），随时可点击「重置」还原当前预设初始参数。",
       "实时调节播放/暂停、流动速度、复杂度、纹理缩放、Zoom 画面缩放（100%–300%）、配色混合 Mix（0%–100%）、随机相位种子与噪点颗粒，或应用 18 套精选预设（含 Halo 柔和光晕）。",
-      "在右侧画布顶部切换纯净、首屏、壁纸（16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）、毛玻璃、3D 通行证（Pass）、App 或海报（场景栏随宽度自动溢出收纳至自定义「更多」浮层菜单，宽屏零多余按钮），或点击「全屏 ↗」沉浸预览。",
+      "在右侧画布顶部切换纯净、首屏、壁纸（16:9 / 1:1 / 4:5 / 9:16 / 3:4 / 4K）、毛玻璃、水滴（Droplet）、3D 通行证（Pass）、App 或海报（场景栏随宽度自动溢出收纳至自定义「更多」浮层菜单，宽屏零多余按钮），或点击「全屏 ↗」沉浸预览。",
       "在下方定高快捷导出区复制 CSS / Tailwind / React（原生 WebGL 组件）/ GLSL / 独立 HTML（支持下载 .html），按需勾选「导出 PNG 包含实景」，或在极光/流体模式下录制 5s/10s 原生 WebM 视频。",
     ],
     features: [
@@ -74,7 +74,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       {
         title: "多实景预览（3D 通行证与拟真手机样机）、自适应溢出场景栏与全屏模式",
         description:
-          "内置纯净、首屏、壁纸、毛玻璃卡片、3D 开发者通行证（Pass）、拟真 App 手机样机（屏幕直透实时渐变、悬停/点击平滑切换锁屏 ↔ 桌面与玻璃扫光、侧边物理按键、可展开灵动岛音乐胶囊实时绑定标题/副标题）与杂志海报；顶部场景栏通过 ResizeObserver 按可用宽度自动收纳超出项至自定义无障碍浮层菜单，并支持 Overlay 遮罩与原生全屏。",
+          "内置纯净、首屏、壁纸、毛玻璃卡片、透明折射水滴（Droplet，透出底层实时渐变并带立体高光与悬停有机形变）、3D 开发者通行证（Pass）、拟真 App 手机样机（屏幕直透实时渐变、悬停/点击平滑切换锁屏 ↔ 桌面与玻璃扫光、侧边物理按键、可展开灵动岛音乐胶囊实时绑定标题/副标题）与杂志海报；顶部场景栏通过 ResizeObserver 按可用宽度自动收纳超出项至自定义无障碍浮层菜单，并支持 Overlay 遮罩与原生全屏。",
       },
       {
         title: "Base64URL 状态协议与精准帧 Copy for AI",

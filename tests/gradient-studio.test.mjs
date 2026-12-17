@@ -284,6 +284,19 @@ test("Phase 3 URL state round-trip, malformed fallback, HTML export, Copy for AI
   assert.equal(parsed.scene, "glass");
   assert.equal(parsed.overlayPatch?.overlayOpacity, 40);
 
+  // Droplet refractive scene URL round-trip
+  const dropletQuery = serializeGradientToQuery({
+    state,
+    scene: "droplet",
+    overlay,
+  });
+  const parsedDroplet = parseGradientFromQuery(
+    dropletQuery,
+    stateFromPreset(GRADIENT_PRESETS[0]),
+  );
+  assert.ok(parsedDroplet);
+  assert.equal(parsedDroplet.scene, "droplet");
+
   // Malformed Base64URL and legacy malformed query safely fall back without throwing
   assert.equal(parseGradientFromQuery("?edit=!!!not-valid-base64!!!", state), null);
   const malformed = parseGradientFromQuery(

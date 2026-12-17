@@ -19,6 +19,7 @@ export type PreviewScene =
   | "hero"
   | "wallpaper"
   | "glass"
+  | "droplet"
   | "pass"
   | "app"
   | "poster";

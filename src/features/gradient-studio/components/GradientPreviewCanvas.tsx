@@ -25,6 +25,7 @@ import {
   ChevronDown,
   Copy,
   Download,
+  Droplet,
   Eye,
   EyeOff,
   FileImage,
@@ -62,6 +63,7 @@ import {
 } from "../i18n.ts";
 import { AppPhoneMockup } from "./AppPhoneMockup.tsx";
 import DevPassTicket from "./DevPassTicket.tsx";
+import { DropletPreview } from "./DropletPreview.tsx";
 import WebGLShaderCanvas from "./WebGLShaderCanvas.tsx";
 
 interface SceneMeta {
@@ -75,6 +77,7 @@ const ALL_SCENES: readonly SceneMeta[] = [
   { id: "hero", labelKey: "sceneHero", Icon: Layout },
   { id: "wallpaper", labelKey: "sceneWallpaper", Icon: Image },
   { id: "glass", labelKey: "sceneGlass", Icon: Layers },
+  { id: "droplet", labelKey: "sceneDroplet", Icon: Droplet },
   { id: "pass", labelKey: "scenePass", Icon: Ticket },
   { id: "app", labelKey: "sceneApp", Icon: Smartphone },
   { id: "poster", labelKey: "scenePoster", Icon: FileImage },
@@ -144,6 +147,7 @@ export default function GradientPreviewCanvas({
   const isRealWorldScene =
     scene === "hero" ||
     scene === "glass" ||
+    scene === "droplet" ||
     scene === "pass" ||
     scene === "app" ||
     scene === "poster";
@@ -843,6 +847,9 @@ export default function GradientPreviewCanvas({
                 </div>
               </div>
             )}
+
+            {/* Transparent Refractive Droplet Overlay */}
+            {scene === "droplet" && <DropletPreview overlay={sceneOverlay} />}
 
             {/* 3D Developer Pass Ticket Overlay */}
             {scene === "pass" && (

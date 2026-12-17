@@ -340,6 +340,157 @@ function drawSceneOverlayOnCanvas(
       ctx.font = `400 ${Math.round(minSide * 0.026)}px ${fontStack}`;
       ctx.fillText(subtitle, width / 2, cardY + cardH * 0.62, cardW * 0.82);
     }
+  } else if (scene === "droplet") {
+    // Organic transparent refractive droplet contour + outer shadow + inner rim highlight + 2 specular spots
+    const dropSize = Math.round(minSide * 0.56);
+    const cx = width / 2;
+    const cy = height / 2;
+    const r = dropSize / 2;
+
+    const traceDropletPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx + r * 0.02, cy - r * 0.98);
+      ctx.bezierCurveTo(
+        cx + r * 0.72,
+        cy - r * 0.98,
+        cx + r * 1.02,
+        cy - r * 0.22,
+        cx + r * 0.94,
+        cy + r * 0.28,
+      );
+      ctx.bezierCurveTo(
+        cx + r * 0.86,
+        cy + r * 0.86,
+        cx + r * 0.34,
+        cy + r * 1.02,
+        cx - r * 0.14,
+        cy + r * 0.96,
+      );
+      ctx.bezierCurveTo(
+        cx - r * 0.82,
+        cy + r * 0.9,
+        cx - r * 1.04,
+        cy + r * 0.24,
+        cx - r * 0.92,
+        cy - r * 0.36,
+      );
+      ctx.bezierCurveTo(
+        cx - r * 0.8,
+        cy - r * 0.86,
+        cx - r * 0.44,
+        cy - r * 0.98,
+        cx + r * 0.02,
+        cy - r * 0.98,
+      );
+      ctx.closePath();
+    };
+
+    // 1. Soft drop shadow beneath droplet
+    ctx.save();
+    traceDropletPath();
+    ctx.shadowColor = isLightText
+      ? "rgba(0, 0, 0, 0.48)"
+      : "rgba(0, 0, 0, 0.3)";
+    ctx.shadowBlur = Math.round(dropSize * 0.14);
+    ctx.shadowOffsetX = Math.round(dropSize * 0.055);
+    ctx.shadowOffsetY = Math.round(dropSize * 0.065);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Clipped interior: subtle inner dark top-left vignette + bright bottom-right rim highlight
+    ctx.save();
+    traceDropletPath();
+    ctx.clip();
+
+    const innerDark = ctx.createRadialGradient(
+      cx - r * 0.55,
+      cy - r * 0.55,
+      r * 0.1,
+      cx - r * 0.2,
+      cy - r * 0.2,
+      r * 1.35,
+    );
+    innerDark.addColorStop(0, "rgba(0, 0, 0, 0.16)");
+    innerDark.addColorStop(0.55, "rgba(0, 0, 0, 0.02)");
+    innerDark.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = innerDark;
+    ctx.fillRect(cx - r * 1.2, cy - r * 1.2, dropSize * 1.2, dropSize * 1.2);
+
+    const innerLight = ctx.createRadialGradient(
+      cx + r * 0.52,
+      cy + r * 0.55,
+      r * 0.08,
+      cx + r * 0.2,
+      cy + r * 0.2,
+      r * 1.15,
+    );
+    innerLight.addColorStop(0, "rgba(255, 255, 255, 0.58)");
+    innerLight.addColorStop(0.5, "rgba(255, 255, 255, 0.14)");
+    innerLight.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = innerLight;
+    ctx.fillRect(cx - r * 1.2, cy - r * 1.2, dropSize * 1.2, dropSize * 1.2);
+
+    // Inner bright specular rim stroke
+    traceDropletPath();
+    ctx.lineWidth = Math.max(4, Math.round(dropSize * 0.045));
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
+    ctx.stroke();
+
+    // 3. Two top-left white specular reflection spots
+    ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+    ctx.beginPath();
+    ctx.ellipse(
+      cx - r * 0.3,
+      cy - r * 0.52,
+      r * 0.1,
+      r * 0.095,
+      -0.25,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(
+      cx - r * 0.54,
+      cy - r * 0.48,
+      r * 0.052,
+      r * 0.048,
+      0.2,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+
+    // 4. Optional centered title & subtitle (if non-empty)
+    const rawTitle = overlay.title.trim();
+    const rawSub = overlay.subtitle.trim();
+    if (rawTitle || rawSub) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (rawTitle) {
+        ctx.fillStyle = ink;
+        ctx.font = `600 ${Math.round(dropSize * 0.08)}px ${fontStack}`;
+        ctx.fillText(
+          rawTitle,
+          cx,
+          rawSub ? cy - dropSize * 0.035 : cy,
+          dropSize * 0.72,
+        );
+      }
+      if (rawSub) {
+        ctx.fillStyle = subInk;
+        ctx.font = `400 ${Math.round(dropSize * 0.052)}px ${fontStack}`;
+        ctx.fillText(
+          rawSub,
+          cx,
+          rawTitle ? cy + dropSize * 0.065 : cy,
+          dropSize * 0.68,
+        );
+      }
+    }
+    ctx.restore();
   } else if (scene === "pass") {
     // 3D Dev Pass Ticket vector rendering (notch card + perforation + details + barcode + seat)
     const isDarkCard = overlay.theme === "light";
