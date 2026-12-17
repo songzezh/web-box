@@ -134,6 +134,53 @@ test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero p
     });
     assert.ok(container.querySelector('[role="dialog"].rw-import-modal'));
 
+    // Close modal, clear search, switch to Software Engineer scope & verify selective level-3 tree
+    const closeBtn = container.querySelector('.rw-import-modal .rw-sidebar-icon-btn');
+    await act(async () => {
+      closeBtn.click();
+    });
+    const clearSearchBtn = container.querySelector("button.rw-search-clear");
+    await act(async () => {
+      clearSearchBtn.click();
+    });
+    await act(async () => {
+      crossToggle.click(); // back to single-scope search
+    });
+    await act(async () => {
+      tabs[1].click(); // Software Engineer
+    });
+    // Compact dual-axis facet selects render for Software Engineer
+    assert.equal(container.querySelectorAll("select.rw-facet-select").length, 2);
+
+    // Expand 02 - 应用开发技术栈 Application Development
+    const appDevToggle = [...container.querySelectorAll(".rw-tree-toggle")].find(
+      (btn) => btn.getAttribute("aria-label")?.includes("02 - 应用开发技术栈"),
+    );
+    await act(async () => {
+      appDevToggle.click();
+    });
+    // Exactly 3 subcategories under 02 have expand toggles (Frontend, Backend, Mobile); flat ones have none
+    const subToggles = [...container.querySelectorAll(".rw-tree-sub-toggle")];
+    assert.equal(subToggles.length, 3);
+    assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "前端技术栈 Frontend"));
+    assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "后端技术栈 Backend"));
+    assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "移动端开发 Mobile"));
+
+    // Search a level-3 / tech-stack keyword ("Cross-Platform") -> auto-expands & matches Flutter / React Native / Expo
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        dom.window.HTMLInputElement.prototype,
+        "value",
+      ).set;
+      setter.call(searchInput, "Cross-Platform");
+      searchInput.dispatchEvent(new dom.window.InputEvent("input", { bubbles: true, data: "Cross-Platform" }));
+      searchInput.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    });
+    const tertHeadings = [...container.querySelectorAll("h4.rw-tert-heading")];
+    assert.equal(tertHeadings.length, 1);
+    assert.ok(tertHeadings[0].textContent.includes("跨平台 Cross-Platform"));
+    assert.ok(container.querySelectorAll("article.rw-card").length >= 3);
+
     // Still strictly zero localStorage / sessionStorage writes
     assert.equal(localStorage.length, 0);
     assert.equal(sessionStorage.length, 0);

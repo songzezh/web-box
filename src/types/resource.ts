@@ -1,10 +1,12 @@
 /**
  * @file Standardized Usage Scope data model for the Resource navigation module.
- * Strict 4-level hierarchy: Usage Scope → Primary Category (00~11) → SubCategory → Link.
+ * Supports optional Level-3 subcategories and dual-axis metadata (techStack & toolType).
  *
  * 按「使用范围（Usage Scope）」组织的资源导航标准数据模型：
- * 使用范围 → 一级分类（00~11）→ 二级子分类 → 资源链接。
+ * 支持可选三级子类与「技术栈（techStack）+ 工具类型（toolType）」双维度元数据。
  */
+
+export type CategoryAxis = "tech-stack" | "tool-type";
 
 export interface ResourceLink {
   id: string;
@@ -12,19 +14,37 @@ export interface ResourceLink {
   title: string;
   /** Validated absolute http:// or https:// URL. */
   url: string;
-  /** Optional concise description. */
+  /** Optional concise one-sentence description. */
   description?: string;
-  /** Optional search tags (supports Chinese & English keywords). */
+  /** Optional bilingual search tags. */
   tags?: string[];
+  /** Optional technology stacks (e.g., ["TypeScript", "React"], ["Rust"]). */
+  techStack?: string[];
+  /** Optional tool category label (e.g., "官方文档", "框架/库", "构建工具", "AI 编码"). */
+  toolType?: string;
   /** Optional Unix timestamp in seconds (compatible with Chrome ADD_DATE). */
   addedAt?: number;
 }
 
+export interface ResourceTertiaryCategory {
+  id: string;
+  /** Bilingual tertiary category name (e.g., "样式与 UI Styling & UI"). */
+  name: string;
+  /** Optional axis indicator ("tech-stack" | "tool-type"). */
+  axis?: CategoryAxis;
+  links: ResourceLink[];
+}
+
 export interface ResourceSubCategory {
   id: string;
-  /** Bilingual subcategory name (e.g., "前端 Frontend", "日出日落 Golden Hour"). */
+  /** Bilingual subcategory name (e.g., "前端技术栈 Frontend"). */
   name: string;
-  links: ResourceLink[];
+  /** Optional axis indicator ("tech-stack" | "tool-type"). */
+  axis?: CategoryAxis;
+  /** Direct links when no tertiary subdivision is used (or ungrouped direct links). */
+  links?: ResourceLink[];
+  /** Optional level-3 subcategories; omitted when a subcategory stays flat. */
+  subCategories?: ResourceTertiaryCategory[];
 }
 
 export interface ResourceCategory {
@@ -39,7 +59,7 @@ export interface ResourceCategory {
 export interface ResourceScope {
   /** Unique scope identifier, e.g. "daily-life" | "software-engineer" | "photographer". */
   id: string;
-  /** Display name of the usage scope, e.g. "日常生活 Daily Life". */
+  /** Display name of the usage scope, e.g. "软件工程师 Software Engineer". */
   name: string;
   /** Optional one-sentence description of the scope. */
   description?: string;
@@ -54,6 +74,8 @@ export interface ResourceScopePathBadge {
   categoryName: string;
   subCategoryId: string;
   subCategoryName: string;
+  tertiaryCategoryId?: string;
+  tertiaryCategoryName?: string;
 }
 
 /** Flattened link enriched with scope/category context for cross-scope deduplicated search. */
@@ -66,5 +88,7 @@ export interface EnrichedScopeLink {
   categoryName: string;
   subCategoryId: string;
   subCategoryName: string;
+  tertiaryCategoryId?: string;
+  tertiaryCategoryName?: string;
   paths: ResourceScopePathBadge[];
 }

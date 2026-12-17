@@ -27,11 +27,14 @@ import { useTranslation } from "react-i18next";
 import { RESOURCE_SCOPES } from "../../../data/resources/index.ts";
 import type { ResourceLink } from "../../../types/resource.ts";
 import {
+  countCategoryLinks,
   countScopeStats,
+  countSubCategoryLinks,
   serializeScopesToChromeHtml,
 } from "../../../utils/resourceBookmarkImporter.ts";
 import { ToolHelpButton } from "../../../components/help/ToolHelpButton.tsx";
 import {
+  collectFacetOptions,
   filterScopeCategories,
   formatBilingualLabel,
   getBadgeColors,
@@ -92,17 +95,28 @@ export default function ResourceWorkbench({
   const [selectedSubCategoryId, setSelectedSubCategoryId] = useState<
     string | null
   >(null);
+  const [selectedTertiaryCategoryId, setSelectedTertiaryCategoryId] = useState<
+    string | null
+  >(null);
+  const [selectedTechStack, setSelectedTechStack] = useState<string>("");
+  const [selectedToolType, setSelectedToolType] = useState<string>("");
   const [expandedCatIds, setExpandedCatIds] = useState<Set<string>>(() => {
     const first = RESOURCE_SCOPES.find((s) => s.id === initial.scopeId)
       ?.categories[0];
     return first ? new Set([first.id]) : new Set();
   });
+  const [expandedSubIds, setExpandedSubIds] = useState<Set<string>>(
+    () => new Set(),
+  );
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>("");
 
   const toastTimerRef = useRef<number | undefined>(undefined);
-  const preSearchExpandedRef = useRef<Set<string> | null>(null);
+  const preSearchExpandedRef = useRef<{
+    cats: Set<string>;
+    subs: Set<string>;
+  } | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -140,6 +154,28 @@ export default function ResourceWorkbench({
     [activeScope, crossScopeSearch, query],
   );
 
+  // Scope-level facet options (only shown when current scope/category carries techStack/toolType metadata)
+  const facetSourceCategories = useMemo(
+    () =>
+      filterScopeCategories(activeScope, {
+        query: "",
+        selectedCategoryId,
+        selectedSubCategoryId,
+        selectedTertiaryCategoryId,
+      }),
+    [
+      activeScope,
+      selectedCategoryId,
+      selectedSubCategoryId,
+      selectedTertiaryCategoryId,
+    ],
+  );
+
+  const facetOptions = useMemo(
+    () => collectFacetOptions(facetSourceCategories),
+    [facetSourceCategories],
+  );
+
   // Main pane categories for single-scope browsing
   const visibleCategories = useMemo(() => {
     if (showCrossScopeGrid) return [];
@@ -147,6 +183,9 @@ export default function ResourceWorkbench({
       query,
       selectedCategoryId,
       selectedSubCategoryId,
+      selectedTertiaryCategoryId,
+      selectedTechStack,
+      selectedToolType,
     });
   }, [
     showCrossScopeGrid,
@@ -154,6 +193,9 @@ export default function ResourceWorkbench({
     query,
     selectedCategoryId,
     selectedSubCategoryId,
+    selectedTertiaryCategoryId,
+    selectedTechStack,
+    selectedToolType,
   ]);
 
   // Cross-scope deduplicated search results with multi-scope provenance path badges
@@ -167,9 +209,13 @@ export default function ResourceWorkbench({
     const willSearch = nextQuery.trim().length > 0;
 
     if (!wasSearching && willSearch) {
-      preSearchExpandedRef.current = new Set(expandedCatIds);
+      preSearchExpandedRef.current = {
+        cats: new Set(expandedCatIds),
+        subs: new Set(expandedSubIds),
+      };
     } else if (wasSearching && !willSearch && preSearchExpandedRef.current) {
-      setExpandedCatIds(preSearchExpandedRef.current);
+      setExpandedCatIds(preSearchExpandedRef.current.cats);
+      setExpandedSubIds(preSearchExpandedRef.current.subs);
       preSearchExpandedRef.current = null;
     }
 
@@ -180,11 +226,15 @@ export default function ResourceWorkbench({
     setActiveScopeId(scopeId);
     setSelectedCategoryId(null);
     setSelectedSubCategoryId(null);
+    setSelectedTertiaryCategoryId(null);
+    setSelectedTechStack("");
+    setSelectedToolType("");
     setMobileNavOpen(false);
     const nextScope = RESOURCE_SCOPES.find((s) => s.id === scopeId);
     if (nextScope?.categories[0]) {
       setExpandedCatIds(new Set([nextScope.categories[0].id]));
     }
+    setExpandedSubIds(new Set());
   };
 
   const toggleCategoryExpand = (catId: string) => {
@@ -196,20 +246,42 @@ export default function ResourceWorkbench({
     });
   };
 
+  const toggleSubExpand = (subId: string) => {
+    setExpandedSubIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(subId)) next.delete(subId);
+      else next.add(subId);
+      return next;
+    });
+  };
+
   const allSidebarCategoryIds = useMemo(
     () => sidebarCategories.map((c) => c.id),
     [sidebarCategories],
   );
 
+  const allExpandableSubIds = useMemo(
+    () =>
+      sidebarCategories.flatMap((c) =>
+        c.subCategories
+          .filter((s) => s.subCategories && s.subCategories.length > 0)
+          .map((s) => s.id),
+      ),
+    [sidebarCategories],
+  );
+
   const allExpanded =
     allSidebarCategoryIds.length > 0 &&
-    allSidebarCategoryIds.every((id) => expandedCatIds.has(id));
+    allSidebarCategoryIds.every((id) => expandedCatIds.has(id)) &&
+    allExpandableSubIds.every((id) => expandedSubIds.has(id));
 
   const toggleExpandAll = () => {
     if (allExpanded) {
       setExpandedCatIds(new Set());
+      setExpandedSubIds(new Set());
     } else {
       setExpandedCatIds(new Set(allSidebarCategoryIds));
+      setExpandedSubIds(new Set(allExpandableSubIds));
     }
   };
 
@@ -292,6 +364,27 @@ export default function ResourceWorkbench({
         </div>
 
         {link.description && <p className="rw-card-desc">{link.description}</p>}
+
+        {!pathBadges &&
+          (link.toolType ||
+            (link.techStack &&
+              link.techStack.some((s) => s !== "General"))) && (
+            <div className="rw-micro-tags">
+              {link.toolType && (
+                <span className="rw-micro-tag rw-micro-tag-type">
+                  {link.toolType}
+                </span>
+              )}
+              {(link.techStack ?? [])
+                .filter((s) => s !== "General")
+                .slice(0, 2)
+                .map((stack) => (
+                  <span key={stack} className="rw-micro-tag">
+                    {stack}
+                  </span>
+                ))}
+            </div>
+          )}
 
         {pathBadges && pathBadges.length > 0 && (
           <div className="rw-path-badges">
@@ -452,14 +545,13 @@ export default function ResourceWorkbench({
 
           <nav className="rw-tree-scroll" aria-label={t("wb.categoryTree")}>
             {sidebarCategories.map((cat) => {
-              const catLinkCount = cat.subCategories.reduce(
-                (sum, s) => sum + s.links.length,
-                0,
-              );
+              const catLinkCount = countCategoryLinks(cat);
               const expanded =
                 (!crossScopeSearch && isSearching) || expandedCatIds.has(cat.id);
               const isCatSelected =
-                selectedCategoryId === cat.id && !selectedSubCategoryId;
+                selectedCategoryId === cat.id &&
+                !selectedSubCategoryId &&
+                !selectedTertiaryCategoryId;
 
               return (
                 <div key={cat.id}>
@@ -486,9 +578,11 @@ export default function ResourceWorkbench({
                         if (isCatSelected) {
                           setSelectedCategoryId(null);
                           setSelectedSubCategoryId(null);
+                          setSelectedTertiaryCategoryId(null);
                         } else {
                           setSelectedCategoryId(cat.id);
                           setSelectedSubCategoryId(null);
+                          setSelectedTertiaryCategoryId(null);
                           setExpandedCatIds((prev) => new Set(prev).add(cat.id));
                         }
                         setMobileNavOpen(false);
@@ -502,29 +596,110 @@ export default function ResourceWorkbench({
                   {expanded && cat.subCategories.length > 0 && (
                     <div className="rw-tree-sub-list">
                       {cat.subCategories.map((sub) => {
-                        const isSubSelected = selectedSubCategoryId === sub.id;
+                        const hasTertiaries = Boolean(
+                          sub.subCategories && sub.subCategories.length > 0,
+                        );
+                        const subExpanded =
+                          hasTertiaries &&
+                          ((!crossScopeSearch && isSearching) ||
+                            expandedSubIds.has(sub.id));
+                        const subLinkCount = countSubCategoryLinks(sub);
+                        const isSubSelected =
+                          selectedSubCategoryId === sub.id &&
+                          !selectedTertiaryCategoryId;
+
                         return (
-                          <button
-                            key={sub.id}
-                            type="button"
-                            className="rw-tree-sub-btn"
-                            aria-current={isSubSelected ? "true" : undefined}
-                            title={sub.name}
-                            onClick={() => {
-                              if (isSubSelected) {
-                                setSelectedSubCategoryId(null);
-                              } else {
-                                setSelectedCategoryId(cat.id);
-                                setSelectedSubCategoryId(sub.id);
-                              }
-                              setMobileNavOpen(false);
-                            }}
-                          >
-                            <span className="rw-tree-label">{sub.name}</span>
-                            <span className="rw-tree-count">
-                              {sub.links.length}
-                            </span>
-                          </button>
+                          <div key={sub.id}>
+                            <div className="rw-tree-sub-row">
+                              {hasTertiaries && (
+                                <button
+                                  type="button"
+                                  className="rw-tree-toggle rw-tree-sub-toggle"
+                                  aria-expanded={subExpanded}
+                                  aria-label={sub.name}
+                                  onClick={() => toggleSubExpand(sub.id)}
+                                >
+                                  {subExpanded ? (
+                                    <ChevronDown size={12} />
+                                  ) : (
+                                    <ChevronRight size={12} />
+                                  )}
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="rw-tree-sub-btn"
+                                aria-current={isSubSelected ? "true" : undefined}
+                                title={sub.name}
+                                onClick={() => {
+                                  if (isSubSelected) {
+                                    setSelectedSubCategoryId(null);
+                                    setSelectedTertiaryCategoryId(null);
+                                  } else {
+                                    setSelectedCategoryId(cat.id);
+                                    setSelectedSubCategoryId(sub.id);
+                                    setSelectedTertiaryCategoryId(null);
+                                    if (hasTertiaries) {
+                                      setExpandedSubIds((prev) =>
+                                        new Set(prev).add(sub.id),
+                                      );
+                                    }
+                                  }
+                                  setMobileNavOpen(false);
+                                }}
+                              >
+                                <span className="rw-tree-label">{sub.name}</span>
+                                <span className="rw-tree-count">
+                                  {subLinkCount}
+                                </span>
+                              </button>
+                            </div>
+
+                            {subExpanded && sub.subCategories && (
+                              <div className="rw-tree-tert-list">
+                                {sub.subCategories.map((tert) => {
+                                  const isTertSelected =
+                                    selectedTertiaryCategoryId === tert.id;
+                                  return (
+                                    <button
+                                      key={tert.id}
+                                      type="button"
+                                      className="rw-tree-tert-btn"
+                                      aria-current={
+                                        isTertSelected ? "true" : undefined
+                                      }
+                                      title={tert.name}
+                                      onClick={() => {
+                                        if (isTertSelected) {
+                                          setSelectedTertiaryCategoryId(null);
+                                        } else {
+                                          setSelectedCategoryId(cat.id);
+                                          setSelectedSubCategoryId(sub.id);
+                                          setSelectedTertiaryCategoryId(tert.id);
+                                          window.requestAnimationFrame(() => {
+                                            document
+                                              .getElementById(`rw-tert-${tert.id}`)
+                                              ?.scrollIntoView({
+                                                behavior: "smooth",
+                                                block: "start",
+                                              });
+                                          });
+                                        }
+                                        setMobileNavOpen(false);
+                                      }}
+                                    >
+                                      <span className="rw-tree-label">
+                                        {tert.name}
+                                      </span>
+                                      <span className="rw-tree-count">
+                                        {tert.links.length}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
@@ -537,21 +712,85 @@ export default function ResourceWorkbench({
 
         {/* Right Main Card Area */}
         <section className="rw-main" aria-label={t("lib.title")}>
-          {(selectedCategoryId || selectedSubCategoryId) && !showCrossScopeGrid && (
-            <div className="rw-active-filter-bar">
-              <span>{t("wb.filteredView")}</span>
-              <button
-                type="button"
-                className="rw-active-filter-clear"
-                onClick={() => {
-                  setSelectedCategoryId(null);
-                  setSelectedSubCategoryId(null);
-                }}
-              >
-                {t("lib.resetFilters")}
-              </button>
-            </div>
-          )}
+          {!showCrossScopeGrid &&
+            (facetOptions.techStacks.length > 0 ||
+              facetOptions.toolTypes.length > 0) && (
+              <div className="rw-facet-bar">
+                {facetOptions.techStacks.length > 0 && (
+                  <select
+                    className="rw-facet-select"
+                    aria-label={t("wb.techStackFilter")}
+                    value={selectedTechStack}
+                    onChange={(e) => setSelectedTechStack(e.target.value)}
+                  >
+                    <option value="">{t("wb.allTechStacks")}</option>
+                    {facetOptions.techStacks.map((stack) => (
+                      <option key={stack} value={stack}>
+                        {stack}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
+                {facetOptions.toolTypes.length > 0 && (
+                  <select
+                    className="rw-facet-select"
+                    aria-label={t("wb.toolTypeFilter")}
+                    value={selectedToolType}
+                    onChange={(e) => setSelectedToolType(e.target.value)}
+                  >
+                    <option value="">{t("wb.allToolTypes")}</option>
+                    {facetOptions.toolTypes.map((tt) => (
+                      <option key={tt} value={tt}>
+                        {tt}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
+                {(selectedTechStack ||
+                  selectedToolType ||
+                  selectedCategoryId ||
+                  selectedSubCategoryId ||
+                  selectedTertiaryCategoryId) && (
+                  <button
+                    type="button"
+                    className="rw-active-filter-clear"
+                    onClick={() => {
+                      setSelectedCategoryId(null);
+                      setSelectedSubCategoryId(null);
+                      setSelectedTertiaryCategoryId(null);
+                      setSelectedTechStack("");
+                      setSelectedToolType("");
+                    }}
+                  >
+                    {t("lib.resetFilters")}
+                  </button>
+                )}
+              </div>
+            )}
+
+          {(selectedCategoryId ||
+            selectedSubCategoryId ||
+            selectedTertiaryCategoryId) &&
+            !showCrossScopeGrid &&
+            facetOptions.techStacks.length === 0 &&
+            facetOptions.toolTypes.length === 0 && (
+              <div className="rw-active-filter-bar">
+                <span>{t("wb.filteredView")}</span>
+                <button
+                  type="button"
+                  className="rw-active-filter-clear"
+                  onClick={() => {
+                    setSelectedCategoryId(null);
+                    setSelectedSubCategoryId(null);
+                    setSelectedTertiaryCategoryId(null);
+                  }}
+                >
+                  {t("lib.resetFilters")}
+                </button>
+              </div>
+            )}
 
           {showCrossScopeGrid ? (
             crossScopeResults.length === 0 ? (
@@ -572,10 +811,12 @@ export default function ResourceWorkbench({
                   {crossScopeResults.map((item) =>
                     renderCard(
                       item.link,
-                      item.subCategoryId,
+                      item.tertiaryCategoryId ?? item.subCategoryId,
                       item.paths.map((p) => ({
-                        key: `${p.scopeId}-${p.categoryId}-${p.subCategoryId}`,
-                        label: `${formatBilingualLabel(p.scopeName, isZh)} · ${p.subCategoryName}`,
+                        key: `${p.scopeId}-${p.categoryId}-${p.subCategoryId}-${p.tertiaryCategoryId ?? ""}`,
+                        label: p.tertiaryCategoryName
+                          ? `${formatBilingualLabel(p.scopeName, isZh)} · ${p.subCategoryName} / ${p.tertiaryCategoryName}`
+                          : `${formatBilingualLabel(p.scopeName, isZh)} · ${p.subCategoryName}`,
                       })),
                     ),
                   )}
@@ -604,11 +845,36 @@ export default function ResourceWorkbench({
                   >
                     <h3 className="rw-sub-heading">
                       <span>{sub.name}</span>
-                      <span className="rw-tree-count">({sub.links.length})</span>
+                      <span className="rw-tree-count">
+                        ({countSubCategoryLinks(sub)})
+                      </span>
                     </h3>
-                    <div className="rw-card-grid">
-                      {sub.links.map((link) => renderCard(link, sub.id))}
-                    </div>
+
+                    {sub.links && sub.links.length > 0 && (
+                      <div className="rw-card-grid">
+                        {sub.links.map((link) => renderCard(link, sub.id))}
+                      </div>
+                    )}
+
+                    {sub.subCategories &&
+                      sub.subCategories.length > 0 &&
+                      sub.subCategories.map((tert) => (
+                        <div
+                          key={tert.id}
+                          id={`rw-tert-${tert.id}`}
+                          className="rw-tert-block"
+                        >
+                          <h4 className="rw-tert-heading">
+                            <span>{tert.name}</span>
+                            <span className="rw-tree-count">
+                              ({tert.links.length})
+                            </span>
+                          </h4>
+                          <div className="rw-card-grid">
+                            {tert.links.map((link) => renderCard(link, tert.id))}
+                          </div>
+                        </div>
+                      ))}
                   </div>
                 ))}
               </div>

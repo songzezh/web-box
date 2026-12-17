@@ -1,546 +1,2127 @@
 {
   "id": "software-engineer",
   "name": "软件工程师 Software Engineer",
-  "description": "软件工程开发技术、文档工具、云原生运维、架构设计、AI/LLM 与前端视觉资源。",
+  "description": "按技术栈与工具类型双维度组织的软件工程全栈导航：覆盖主流编程语言、应用开发、数据库、开发工具、云原生运维、架构设计、AI & LLM、测试质量、学习成长与工程效率。",
   "categories": [
     {
-      "id": "software-engineer-cat-00-工作台-workspace",
+      "id": "swe-cat-00-工作台-workspace",
       "order": "00",
       "name": "00 - 工作台 Workspace",
       "subCategories": [
         {
-          "id": "software-engineer-sub-每日必用-daily",
+          "id": "swe-sub-每日必用-daily",
           "name": "每日必用 Daily",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-github",
+              "id": "swe-link-github",
               "title": "GitHub",
               "url": "https://github.com/",
-              "addedAt": 1794866234
+              "description": "全球主流开源与团队代码托管协作平台。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "代码托管"
             },
             {
-              "id": "software-engineer-link-google-calendar",
-              "title": "Google Calendar",
-              "url": "https://calendar.google.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-当前项目-projects",
-          "name": "当前项目 Projects",
-          "links": [
-            {
-              "id": "software-engineer-link-github-projects",
-              "title": "GitHub Projects",
-              "url": "https://github.com/features/issues",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-linear",
-              "title": "Linear",
-              "url": "https://linear.app/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-公司内部-internal",
-          "name": "公司内部 Internal",
-          "links": [
-            {
-              "id": "software-engineer-link-confluence",
-              "title": "Confluence",
-              "url": "https://www.atlassian.com/software/confluence",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-gitlab",
+              "id": "swe-link-gitlab",
               "title": "GitLab",
               "url": "https://gitlab.com/",
-              "addedAt": 1794866234
+              "description": "一体化 DevSecOps 代码托管与流水线平台。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "代码托管"
+            },
+            {
+              "id": "swe-link-google-calendar",
+              "title": "Google Calendar",
+              "url": "https://calendar.google.com/",
+              "description": "团队会议与研发排期日历。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "日程管理"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-开发环境-environments",
-          "name": "开发环境 Environments",
+          "id": "swe-sub-项目管理与协作-projects",
+          "name": "项目管理与协作 Projects",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-github-codespaces",
+              "id": "swe-link-linear",
+              "title": "Linear",
+              "url": "https://linear.app/",
+              "description": "高响应现代软件研发需求与缺陷追踪工具。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "项目管理"
+            },
+            {
+              "id": "swe-link-jira",
+              "title": "Jira",
+              "url": "https://www.atlassian.com/software/jira",
+              "description": "敏捷迭代与企业级项目追踪平台。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "项目管理"
+            },
+            {
+              "id": "swe-link-github-projects",
+              "title": "GitHub Projects",
+              "url": "https://github.com/features/issues",
+              "description": "与 GitHub Issues/PR 原生联动的看板工具。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "项目管理"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-团队知识与内部文档-internal",
+          "name": "团队知识与内部文档 Internal",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-confluence",
+              "title": "Confluence",
+              "url": "https://www.atlassian.com/software/confluence",
+              "description": "企业级技术方案与团队文档协作空间。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "知识库"
+            },
+            {
+              "id": "swe-link-notion",
+              "title": "Notion",
+              "url": "https://www.notion.so/",
+              "description": "模块化文档、数据库与研发知识管理平台。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "知识库"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-云端开发环境-cloud-environments",
+          "name": "云端开发环境 Cloud Environments",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-github-codespaces",
               "title": "GitHub Codespaces",
               "url": "https://github.com/features/codespaces",
-              "addedAt": 1794866234
+              "description": "基于容器的即开即用云端开发环境。",
+              "techStack": [
+                "Cloud",
+                "DevContainer"
+              ],
+              "toolType": "云端 IDE"
             },
             {
-              "id": "software-engineer-link-stackblitz",
+              "id": "swe-link-stackblitz",
               "title": "StackBlitz",
               "url": "https://stackblitz.com/",
-              "addedAt": 1794866234
+              "description": "基于 WebContainers 的浏览器端全栈开发沙盒。",
+              "techStack": [
+                "Web",
+                "Node.js"
+              ],
+              "toolType": "云端 IDE"
+            },
+            {
+              "id": "swe-link-gitpod",
+              "title": "Gitpod",
+              "url": "https://www.gitpod.io/",
+              "description": "自动化云端开发工作空间平台。",
+              "techStack": [
+                "Cloud",
+                "DevContainer"
+              ],
+              "toolType": "云端 IDE"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-待读阅读-read-later",
-          "name": "待读阅读 Read Later",
+          "id": "swe-sub-稍后阅读-read-later",
+          "name": "稍后阅读 Read Later",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-raindrop-io",
+              "id": "swe-link-raindrop-io",
               "title": "Raindrop.io",
               "url": "https://raindrop.io/",
-              "addedAt": 1794866234
+              "description": "跨平台书签整理与全文检索服务。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "书签管理"
             },
             {
-              "id": "software-engineer-link-instapaper",
+              "id": "swe-link-instapaper",
               "title": "Instapaper",
               "url": "https://www.instapaper.com/",
-              "addedAt": 1794866234
+              "description": "极简技术文章离线保存与阅读工具。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "稍后阅读"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-01-开发技术-development",
+      "id": "swe-cat-01-编程语言与核心文档-languages-specs",
       "order": "01",
-      "name": "01 - 开发技术 Development",
+      "name": "01 - 编程语言与核心文档 Languages & Specs",
       "subCategories": [
         {
-          "id": "software-engineer-sub-前端-frontend",
-          "name": "前端 Frontend",
-          "links": [
+          "id": "swe-sub-web-与脚本语言-web-scripting",
+          "name": "Web 与脚本语言 Web & Scripting",
+          "axis": "tech-stack",
+          "subCategories": [
             {
-              "id": "software-engineer-link-mdn-web-docs",
-              "title": "MDN Web Docs",
-              "url": "https://developer.mozilla.org/",
-              "addedAt": 1794866234
+              "id": "swe-tert-javascript-typescript",
+              "name": "JavaScript / TypeScript",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-mdn-javascript",
+                  "title": "MDN JavaScript",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+                  "description": "JavaScript 语言核心参考与教程。",
+                  "techStack": [
+                    "JavaScript"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-typescript-handbook",
+                  "title": "TypeScript Handbook",
+                  "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+                  "description": "TypeScript 类型系统与官方权威手册。",
+                  "techStack": [
+                    "TypeScript"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-ecmascript-specification",
+                  "title": "ECMAScript Specification",
+                  "url": "https://tc39.es/ecma262/",
+                  "description": "TC39 维护的 ECMAScript 官方标准规范。",
+                  "techStack": [
+                    "JavaScript"
+                  ],
+                  "toolType": "语言规范"
+                },
+                {
+                  "id": "swe-link-node-js-docs",
+                  "title": "Node.js Docs",
+                  "url": "https://nodejs.org/en/docs",
+                  "description": "Node.js 服务端运行时官方 API 文档。",
+                  "techStack": [
+                    "Node.js",
+                    "JavaScript"
+                  ],
+                  "toolType": "运行时文档"
+                },
+                {
+                  "id": "swe-link-deno-docs",
+                  "title": "Deno Docs",
+                  "url": "https://docs.deno.com/",
+                  "description": "现代安全 TypeScript/JavaScript 运行时文档。",
+                  "techStack": [
+                    "Deno",
+                    "TypeScript"
+                  ],
+                  "toolType": "运行时文档"
+                },
+                {
+                  "id": "swe-link-bun-docs",
+                  "title": "Bun Docs",
+                  "url": "https://bun.sh/docs",
+                  "description": "高性能一体化 JS/TS 运行时与打包器文档。",
+                  "techStack": [
+                    "Bun",
+                    "TypeScript"
+                  ],
+                  "toolType": "运行时文档"
+                }
+              ]
             },
             {
-              "id": "software-engineer-link-web-dev",
-              "title": "web.dev",
-              "url": "https://web.dev/",
-              "addedAt": 1794866234
+              "id": "swe-tert-python",
+              "name": "Python",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-python-documentation",
+                  "title": "Python Documentation",
+                  "url": "https://docs.python.org/3/",
+                  "description": "Python 3 标准库与语言官方文档。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-python-peps",
+                  "title": "Python PEPs",
+                  "url": "https://peps.python.org/",
+                  "description": "Python 增强提案索引与演进规范。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "语言规范"
+                },
+                {
+                  "id": "swe-link-uv-astral",
+                  "title": "uv (Astral)",
+                  "url": "https://docs.astral.sh/uv/",
+                  "description": "Rust 编写的极速 Python 包与项目管理工具。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "包管理工具"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-php-ruby",
+              "name": "PHP & Ruby",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-php-manual",
+                  "title": "PHP Manual",
+                  "url": "https://www.php.net/manual/en/",
+                  "description": "PHP 官方手册与函数参考。",
+                  "techStack": [
+                    "PHP"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-ruby-documentation",
+                  "title": "Ruby Documentation",
+                  "url": "https://www.ruby-lang.org/en/documentation/",
+                  "description": "Ruby 语言官方参考与指南。",
+                  "techStack": [
+                    "Ruby"
+                  ],
+                  "toolType": "官方文档"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "software-engineer-sub-后端-backend",
-          "name": "后端 Backend",
-          "links": [
+          "id": "swe-sub-企业级与云原生后端-backend-cloud-languages",
+          "name": "企业级与云原生后端 Backend & Cloud Languages",
+          "axis": "tech-stack",
+          "subCategories": [
             {
-              "id": "software-engineer-link-node-js-docs",
-              "title": "Node.js Docs",
-              "url": "https://nodejs.org/en/docs",
-              "addedAt": 1794866234
+              "id": "swe-tert-java-jvm",
+              "name": "Java / JVM",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-oracle-java-docs",
+                  "title": "Oracle Java Docs",
+                  "url": "https://docs.oracle.com/en/java/",
+                  "description": "Java SE 与 JDK 官方技术文档。",
+                  "techStack": [
+                    "Java",
+                    "JVM"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-openjdk",
+                  "title": "OpenJDK",
+                  "url": "https://openjdk.org/",
+                  "description": "Java 开源参考实现与 JEP 提案门户。",
+                  "techStack": [
+                    "Java",
+                    "JVM"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-kotlin-docs",
+                  "title": "Kotlin Docs",
+                  "url": "https://kotlinlang.org/docs/home.html",
+                  "description": "Kotlin 跨平台与 JVM 语言官方文档。",
+                  "techStack": [
+                    "Kotlin",
+                    "JVM"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-scala-docs",
+                  "title": "Scala Docs",
+                  "url": "https://docs.scala-lang.org/",
+                  "description": "Scala 函数式与面向对象 JVM 语言文档。",
+                  "techStack": [
+                    "Scala",
+                    "JVM"
+                  ],
+                  "toolType": "官方文档"
+                }
+              ]
             },
             {
-              "id": "software-engineer-link-spring-framework",
-              "title": "Spring Framework",
-              "url": "https://spring.io/projects/spring-framework",
-              "addedAt": 1794866234
+              "id": "swe-tert-go",
+              "name": "Go",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-go-official-docs",
+                  "title": "Go Official Docs",
+                  "url": "https://go.dev/doc/",
+                  "description": "Go 语言官方文档、规范与 Effective Go。",
+                  "techStack": [
+                    "Go"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-go-by-example",
+                  "title": "Go by Example",
+                  "url": "https://gobyexample.com/",
+                  "description": "基于简洁代码示例的 Go 快速上手指南。",
+                  "techStack": [
+                    "Go"
+                  ],
+                  "toolType": "教程示例"
+                },
+                {
+                  "id": "swe-link-pkg-go-dev",
+                  "title": "pkg.go.dev",
+                  "url": "https://pkg.go.dev/",
+                  "description": "Go 标准库与开源模块官方索引。",
+                  "techStack": [
+                    "Go"
+                  ],
+                  "toolType": "包注册表"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-c-net",
+              "name": "C# / .NET",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-microsoft-net-docs",
+                  "title": "Microsoft .NET Docs",
+                  "url": "https://learn.microsoft.com/en-us/dotnet/",
+                  "description": ".NET 平台与运行时官方开发文档。",
+                  "techStack": [
+                    "C#",
+                    ".NET"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-c-documentation",
+                  "title": "C# Documentation",
+                  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+                  "description": "C# 语言规范、语法与现代特性文档。",
+                  "techStack": [
+                    "C#",
+                    ".NET"
+                  ],
+                  "toolType": "官方文档"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "software-engineer-sub-全栈-full-stack",
-          "name": "全栈 Full Stack",
-          "links": [
+          "id": "swe-sub-系统级与高性能语言-systems-languages",
+          "name": "系统级与高性能语言 Systems Languages",
+          "axis": "tech-stack",
+          "subCategories": [
             {
-              "id": "software-engineer-link-next-js-docs",
-              "title": "Next.js Docs",
-              "url": "https://nextjs.org/docs",
-              "addedAt": 1794866234
+              "id": "swe-tert-rust",
+              "name": "Rust",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-the-rust-programming-language",
+                  "title": "The Rust Programming Language",
+                  "url": "https://doc.rust-lang.org/book/",
+                  "description": "Rust 官方权威教材（The Book）。",
+                  "techStack": [
+                    "Rust"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-docs-rs",
+                  "title": "docs.rs",
+                  "url": "https://docs.rs/",
+                  "description": "Rust 开源 Crate 自动构建文档平台。",
+                  "techStack": [
+                    "Rust"
+                  ],
+                  "toolType": "包注册表"
+                },
+                {
+                  "id": "swe-link-the-cargo-book",
+                  "title": "The Cargo Book",
+                  "url": "https://doc.rust-lang.org/cargo/",
+                  "description": "Rust 包管理器与构建系统官方文档。",
+                  "techStack": [
+                    "Rust"
+                  ],
+                  "toolType": "构建工具"
+                }
+              ]
             },
             {
-              "id": "software-engineer-link-nuxt-docs",
-              "title": "Nuxt Docs",
-              "url": "https://nuxt.com/docs",
-              "addedAt": 1794866234
+              "id": "swe-tert-c-c",
+              "name": "C / C++",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-cppreference-com",
+                  "title": "cppreference.com",
+                  "url": "https://en.cppreference.com/",
+                  "description": "最权威的 C 与现代 C++ 标准库在线参考。",
+                  "techStack": [
+                    "C",
+                    "C++"
+                  ],
+                  "toolType": "参考手册"
+                },
+                {
+                  "id": "swe-link-iso-c",
+                  "title": "ISO C++",
+                  "url": "https://isocpp.org/",
+                  "description": "C++ 标准委员会与 Core Guidelines 门户。",
+                  "techStack": [
+                    "C++"
+                  ],
+                  "toolType": "语言规范"
+                },
+                {
+                  "id": "swe-link-learn-c",
+                  "title": "Learn C++",
+                  "url": "https://www.learncpp.com/",
+                  "description": "系统化的现代 C++ 免费学习教程。",
+                  "techStack": [
+                    "C++"
+                  ],
+                  "toolType": "教程示例"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "software-engineer-sub-移动端-mobile",
-          "name": "移动端 Mobile",
+          "id": "swe-sub-移动端原生语言-mobile-languages",
+          "name": "移动端原生语言 Mobile Languages",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-android-developers",
-              "title": "Android Developers",
-              "url": "https://developer.android.com/",
-              "addedAt": 1794866234
+              "id": "swe-link-swift-org",
+              "title": "Swift.org",
+              "url": "https://www.swift.org/documentation/",
+              "description": "Swift 语言官方文档与演进说明。",
+              "techStack": [
+                "Swift",
+                "iOS"
+              ],
+              "toolType": "官方文档"
             },
             {
-              "id": "software-engineer-link-apple-developer-documentation",
-              "title": "Apple Developer Documentation",
-              "url": "https://developer.apple.com/documentation/",
-              "addedAt": 1794866234
+              "id": "swe-link-dart-dev",
+              "title": "Dart.dev",
+              "url": "https://dart.dev/docs",
+              "description": "Flutter 底层语言 Dart 官方文档。",
+              "techStack": [
+                "Dart",
+                "Flutter"
+              ],
+              "toolType": "官方文档"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-桌面端-desktop",
-          "name": "桌面端 Desktop",
+          "id": "swe-sub-查询-标记与-shell-query-shell",
+          "name": "查询、标记与 Shell Query & Shell",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-electron",
-              "title": "Electron",
-              "url": "https://www.electronjs.org/docs/latest/",
-              "addedAt": 1794866234
+              "id": "swe-link-postgresql-sql-docs",
+              "title": "PostgreSQL SQL Docs",
+              "url": "https://www.postgresql.org/docs/current/sql.html",
+              "description": "标准 SQL 语法与 PostgreSQL 查询参考。",
+              "techStack": [
+                "SQL",
+                "PostgreSQL"
+              ],
+              "toolType": "官方文档"
             },
             {
-              "id": "software-engineer-link-tauri",
-              "title": "Tauri",
-              "url": "https://tauri.app/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-api-sdk",
-          "name": "API & SDK",
-          "links": [
-            {
-              "id": "software-engineer-link-postman-api-network",
-              "title": "Postman API Network",
-              "url": "https://www.postman.com/explore",
-              "addedAt": 1794866234
+              "id": "swe-link-gnu-bash-manual",
+              "title": "GNU Bash Manual",
+              "url": "https://www.gnu.org/software/bash/manual/",
+              "description": "GNU Bash Shell 官方完整手册。",
+              "techStack": [
+                "Shell",
+                "Bash"
+              ],
+              "toolType": "官方文档"
             },
             {
-              "id": "software-engineer-link-openapi-initiative",
-              "title": "OpenAPI Initiative",
-              "url": "https://www.openapis.org/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-开发规范-standards",
-          "name": "开发规范 Standards",
-          "links": [
-            {
-              "id": "software-engineer-link-google-engineering-practices",
-              "title": "Google Engineering Practices",
-              "url": "https://google.github.io/eng-practices/",
-              "addedAt": 1794866234
+              "id": "swe-link-powershell-docs",
+              "title": "PowerShell Docs",
+              "url": "https://learn.microsoft.com/en-us/powershell/",
+              "description": "跨平台 PowerShell 自动化脚本官方文档。",
+              "techStack": [
+                "Shell",
+                "PowerShell"
+              ],
+              "toolType": "官方文档"
             },
             {
-              "id": "software-engineer-link-conventional-commits",
-              "title": "Conventional Commits",
-              "url": "https://www.conventionalcommits.org/",
-              "addedAt": 1794866234
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "software-engineer-cat-02-技术文档-documentation",
-      "order": "02",
-      "name": "02 - 技术文档 Documentation",
-      "subCategories": [
-        {
-          "id": "software-engineer-sub-编程语言-languages",
-          "name": "编程语言 Languages",
-          "links": [
-            {
-              "id": "software-engineer-link-python-documentation",
-              "title": "Python Documentation",
-              "url": "https://docs.python.org/3/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-typescript-handbook",
-              "title": "TypeScript Handbook",
-              "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-框架与库-frameworks",
-          "name": "框架与库 Frameworks",
-          "links": [
-            {
-              "id": "software-engineer-link-react-docs",
-              "title": "React Docs",
-              "url": "https://react.dev/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-vue-docs",
-              "title": "Vue Docs",
-              "url": "https://vuejs.org/guide/introduction.html",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-数据库-databases",
-          "name": "数据库 Databases",
-          "links": [
-            {
-              "id": "software-engineer-link-postgresql-documentation",
-              "title": "PostgreSQL Documentation",
-              "url": "https://www.postgresql.org/docs/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-redis-documentation",
-              "title": "Redis Documentation",
-              "url": "https://redis.io/docs/latest/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-api-文档-references",
-          "name": "API 文档 References",
-          "links": [
-            {
-              "id": "software-engineer-link-devdocs",
-              "title": "DevDocs",
-              "url": "https://devdocs.io/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-mdn-web-apis",
-              "title": "MDN Web APIs",
-              "url": "https://developer.mozilla.org/en-US/docs/Web/API",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-官方规范-specifications",
-          "name": "官方规范 Specifications",
-          "links": [
-            {
-              "id": "software-engineer-link-whatwg-html-living-standard",
+              "id": "swe-link-whatwg-html-living-standard",
               "title": "WHATWG HTML Living Standard",
               "url": "https://html.spec.whatwg.org/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-ecmascript-specification",
-              "title": "ECMAScript Specification",
-              "url": "https://tc39.es/ecma262/",
-              "addedAt": 1794866234
+              "description": "HTML 现行官方标准规范。",
+              "techStack": [
+                "HTML",
+                "Web"
+              ],
+              "toolType": "语言规范"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-cheat-sheets",
-          "name": "Cheat Sheets",
+          "id": "swe-sub-聚合文档与速查-cheat-sheets-references",
+          "name": "聚合文档与速查 Cheat Sheets & References",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-devhints",
-              "title": "Devhints",
-              "url": "https://devhints.io/",
-              "addedAt": 1794866234
+              "id": "swe-link-devdocs",
+              "title": "DevDocs",
+              "url": "https://devdocs.io/",
+              "description": "支持离线检索的多语言 API 聚合文档。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "文档聚合"
             },
             {
-              "id": "software-engineer-link-quickref-me",
+              "id": "swe-link-mdn-web-apis",
+              "title": "MDN Web APIs",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+              "description": "浏览器 Web APIs 完整接口参考。",
+              "techStack": [
+                "Web",
+                "JavaScript"
+              ],
+              "toolType": "官方文档"
+            },
+            {
+              "id": "swe-link-devhints",
+              "title": "Devhints",
+              "url": "https://devhints.io/",
+              "description": "高密度开发者常用技术速查卡片。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "速查表"
+            },
+            {
+              "id": "swe-link-quickref-me",
               "title": "QuickRef.ME",
               "url": "https://quickref.me/",
-              "addedAt": 1794866234
+              "description": "覆盖语言、工具与命令的开源速查集合。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "速查表"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-03-开发工具-developer-tools",
-      "order": "03",
-      "name": "03 - 开发工具 Developer Tools",
+      "id": "swe-cat-02-应用开发技术栈-application-development",
+      "order": "02",
+      "name": "02 - 应用开发技术栈 Application Development",
       "subCategories": [
         {
-          "id": "software-engineer-sub-git-github",
-          "name": "Git & GitHub",
+          "id": "swe-sub-前端技术栈-frontend",
+          "name": "前端技术栈 Frontend",
+          "axis": "tech-stack",
+          "subCategories": [
+            {
+              "id": "swe-tert-web-基础与性能-web-fundamentals",
+              "name": "Web 基础与性能 Web Fundamentals",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-mdn-web-docs",
+                  "title": "MDN Web Docs",
+                  "url": "https://developer.mozilla.org/",
+                  "description": "Web 平台标准、HTML/CSS/JS 权威文档。",
+                  "techStack": [
+                    "Web",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-web-dev",
+                  "title": "web.dev",
+                  "url": "https://web.dev/",
+                  "description": "Google Web 性能、Core Web Vitals 与现代能力指南。",
+                  "techStack": [
+                    "Web",
+                    "Performance"
+                  ],
+                  "toolType": "最佳实践"
+                },
+                {
+                  "id": "swe-link-can-i-use",
+                  "title": "Can I Use",
+                  "url": "https://caniuse.com/",
+                  "description": "浏览器对现代 Web 特性支持度速查表。",
+                  "techStack": [
+                    "Web",
+                    "CSS",
+                    "JavaScript"
+                  ],
+                  "toolType": "兼容性查询"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-ui-框架与库-ui-frameworks",
+              "name": "UI 框架与库 UI Frameworks",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-react-docs",
+                  "title": "React Docs",
+                  "url": "https://react.dev/",
+                  "description": "React 官方现代文档与 Hooks 指南。",
+                  "techStack": [
+                    "React",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-vue-docs",
+                  "title": "Vue Docs",
+                  "url": "https://vuejs.org/guide/introduction.html",
+                  "description": "Vue 3 渐进式前端框架官方文档。",
+                  "techStack": [
+                    "Vue",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-angular-docs",
+                  "title": "Angular Docs",
+                  "url": "https://angular.dev/",
+                  "description": "Angular 企业级前端平台官方文档。",
+                  "techStack": [
+                    "Angular",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-svelte-docs",
+                  "title": "Svelte Docs",
+                  "url": "https://svelte.dev/docs",
+                  "description": "编译期响应式 UI 框架 Svelte 文档。",
+                  "techStack": [
+                    "Svelte",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-solidjs-docs",
+                  "title": "SolidJS Docs",
+                  "url": "https://docs.solidjs.com/",
+                  "description": "细粒度响应式高性能 UI 库文档。",
+                  "techStack": [
+                    "SolidJS",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-样式与组件生态-styling-ui",
+              "name": "样式与组件生态 Styling & UI",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "swe-link-tailwind-css",
+                  "title": "Tailwind CSS",
+                  "url": "https://tailwindcss.com/docs",
+                  "description": "原子化实用优先 CSS 框架官方文档。",
+                  "techStack": [
+                    "CSS",
+                    "Tailwind"
+                  ],
+                  "toolType": "样式框架"
+                },
+                {
+                  "id": "swe-link-radix-ui",
+                  "title": "Radix UI",
+                  "url": "https://www.radix-ui.com/",
+                  "description": "无样式、高无障碍标准的 React 原语组件库。",
+                  "techStack": [
+                    "React",
+                    "UI"
+                  ],
+                  "toolType": "组件库"
+                },
+                {
+                  "id": "swe-link-shadcn-ui",
+                  "title": "shadcn/ui",
+                  "url": "https://ui.shadcn.com/",
+                  "description": "可复制定制的现代 React + Tailwind 组件集合。",
+                  "techStack": [
+                    "React",
+                    "Tailwind"
+                  ],
+                  "toolType": "组件库"
+                },
+                {
+                  "id": "swe-link-css-tricks",
+                  "title": "CSS-Tricks",
+                  "url": "https://css-tricks.com/",
+                  "description": "经典 CSS 布局（Flexbox/Grid）与前端技巧参考。",
+                  "techStack": [
+                    "CSS",
+                    "Web"
+                  ],
+                  "toolType": "最佳实践"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-构建与包管理-build-package-tools",
+              "name": "构建与包管理 Build & Package Tools",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "swe-link-vite",
+                  "title": "Vite",
+                  "url": "https://vite.dev/",
+                  "description": "新一代极速前端构建与开发服务器。",
+                  "techStack": [
+                    "TypeScript",
+                    "Web"
+                  ],
+                  "toolType": "构建工具"
+                },
+                {
+                  "id": "swe-link-webpack",
+                  "title": "Webpack",
+                  "url": "https://webpack.js.org/",
+                  "description": "成熟生态的静态模块打包工具文档。",
+                  "techStack": [
+                    "JavaScript",
+                    "Web"
+                  ],
+                  "toolType": "构建工具"
+                },
+                {
+                  "id": "swe-link-esbuild",
+                  "title": "esbuild",
+                  "url": "https://esbuild.github.io/",
+                  "description": "Go 编写的极速 JS/TS 打包与压缩器。",
+                  "techStack": [
+                    "Go",
+                    "TypeScript"
+                  ],
+                  "toolType": "构建工具"
+                },
+                {
+                  "id": "swe-link-npm-docs",
+                  "title": "npm Docs",
+                  "url": "https://docs.npmjs.com/",
+                  "description": "Node.js 默认包注册表与 CLI 官方文档。",
+                  "techStack": [
+                    "Node.js",
+                    "JavaScript"
+                  ],
+                  "toolType": "包管理工具"
+                },
+                {
+                  "id": "swe-link-pnpm-docs",
+                  "title": "pnpm Docs",
+                  "url": "https://pnpm.io/",
+                  "description": "节省磁盘空间的高效 Monorepo 包管理器。",
+                  "techStack": [
+                    "Node.js",
+                    "TypeScript"
+                  ],
+                  "toolType": "包管理工具"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-后端技术栈-backend",
+          "name": "后端技术栈 Backend",
+          "axis": "tech-stack",
+          "subCategories": [
+            {
+              "id": "swe-tert-node-js-ts-生态",
+              "name": "Node.js / TS 生态",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-express",
+                  "title": "Express",
+                  "url": "https://expressjs.com/",
+                  "description": "极简灵活的 Node.js Web 应用框架。",
+                  "techStack": [
+                    "Node.js",
+                    "JavaScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-fastify",
+                  "title": "Fastify",
+                  "url": "https://fastify.dev/",
+                  "description": "低开销高性能 Node.js Web 框架。",
+                  "techStack": [
+                    "Node.js",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-nestjs",
+                  "title": "NestJS",
+                  "url": "https://docs.nestjs.com/",
+                  "description": "模块化企业级 TypeScript 服务端框架。",
+                  "techStack": [
+                    "Node.js",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-hono",
+                  "title": "Hono",
+                  "url": "https://hono.dev/",
+                  "description": "面向边缘计算与多运行时的超轻量 Web 框架。",
+                  "techStack": [
+                    "TypeScript",
+                    "Edge"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-java-jvm-生态",
+              "name": "Java / JVM 生态",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-spring-framework",
+                  "title": "Spring Framework",
+                  "url": "https://spring.io/projects/spring-framework",
+                  "description": "Java 企业级核心应用框架。",
+                  "techStack": [
+                    "Java",
+                    "Spring"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-spring-boot",
+                  "title": "Spring Boot",
+                  "url": "https://spring.io/projects/spring-boot",
+                  "description": "约定优于配置的 Spring 生产级开发框架。",
+                  "techStack": [
+                    "Java",
+                    "Spring"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-quarkus",
+                  "title": "Quarkus",
+                  "url": "https://quarkus.io/guides/",
+                  "description": "云原生 Kubernetes 优先的高性能 Java 框架。",
+                  "techStack": [
+                    "Java",
+                    "JVM"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-gradle-docs",
+                  "title": "Gradle Docs",
+                  "url": "https://docs.gradle.org/",
+                  "description": "灵活高效的 JVM 多项目构建自动化工具。",
+                  "techStack": [
+                    "Java",
+                    "Kotlin"
+                  ],
+                  "toolType": "构建工具"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-python-服务端生态",
+              "name": "Python 服务端生态",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-fastapi",
+                  "title": "FastAPI",
+                  "url": "https://fastapi.tiangolo.com/",
+                  "description": "基于类型提示的高性能现代 Python API 框架。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-django-docs",
+                  "title": "Django Docs",
+                  "url": "https://docs.djangoproject.com/",
+                  "description": "开箱即用的全功能 Python Web 框架。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-flask-docs",
+                  "title": "Flask Docs",
+                  "url": "https://flask.palletsprojects.com/",
+                  "description": "轻量灵活的 Python 微型 Web 框架。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-pydantic",
+                  "title": "Pydantic",
+                  "url": "https://docs.pydantic.dev/",
+                  "description": "Rust 核心驱动的 Python 数据校验与序列化库。",
+                  "techStack": [
+                    "Python"
+                  ],
+                  "toolType": "数据校验"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-go-rust-net-生态",
+              "name": "Go / Rust / .NET 生态",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-gin-web-framework",
+                  "title": "Gin Web Framework",
+                  "url": "https://gin-gonic.com/docs/",
+                  "description": "高性能 Go HTTP Web 框架。",
+                  "techStack": [
+                    "Go"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-echo-framework",
+                  "title": "Echo Framework",
+                  "url": "https://echo.labstack.com/docs",
+                  "description": "简洁可扩展的 Go Web 框架。",
+                  "techStack": [
+                    "Go"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-axum-rust",
+                  "title": "Axum (Rust)",
+                  "url": "https://docs.rs/axum/latest/axum/",
+                  "description": "Tokio 生态的模块化异步 Rust Web 框架。",
+                  "techStack": [
+                    "Rust"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-asp-net-core",
+                  "title": "ASP.NET Core",
+                  "url": "https://learn.microsoft.com/en-us/aspnet/core/",
+                  "description": "跨平台高性能 .NET 云原生 Web 框架。",
+                  "techStack": [
+                    "C#",
+                    ".NET"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-全栈框架-full-stack",
+          "name": "全栈框架 Full Stack",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-git-documentation",
+              "id": "swe-link-next-js-docs",
+              "title": "Next.js Docs",
+              "url": "https://nextjs.org/docs",
+              "description": "React 生产级全栈与服务端渲染框架。",
+              "techStack": [
+                "React",
+                "TypeScript"
+              ],
+              "toolType": "全栈框架"
+            },
+            {
+              "id": "swe-link-nuxt-docs",
+              "title": "Nuxt Docs",
+              "url": "https://nuxt.com/docs",
+              "description": "Vue 生态全栈与混合渲染框架。",
+              "techStack": [
+                "Vue",
+                "TypeScript"
+              ],
+              "toolType": "全栈框架"
+            },
+            {
+              "id": "swe-link-react-router",
+              "title": "React Router",
+              "url": "https://reactrouter.com/",
+              "description": "支持 SPA 与全栈数据路由的 React 路由框架。",
+              "techStack": [
+                "React",
+                "TypeScript"
+              ],
+              "toolType": "全栈框架"
+            },
+            {
+              "id": "swe-link-astro-docs",
+              "title": "Astro Docs",
+              "url": "https://docs.astro.build/",
+              "description": "内容驱动、岛屿架构的高性能 Web 框架。",
+              "techStack": [
+                "Web",
+                "TypeScript"
+              ],
+              "toolType": "全栈框架"
+            },
+            {
+              "id": "swe-link-sveltekit",
+              "title": "SvelteKit",
+              "url": "https://svelte.dev/docs/kit",
+              "description": "Svelte 官方全栈应用开发框架。",
+              "techStack": [
+                "Svelte",
+                "TypeScript"
+              ],
+              "toolType": "全栈框架"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-移动端开发-mobile",
+          "name": "移动端开发 Mobile",
+          "axis": "tech-stack",
+          "subCategories": [
+            {
+              "id": "swe-tert-android",
+              "name": "Android",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-android-developers",
+                  "title": "Android Developers",
+                  "url": "https://developer.android.com/",
+                  "description": "Android 官方 SDK、架构与 Jetpack 文档。",
+                  "techStack": [
+                    "Android",
+                    "Kotlin"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-jetpack-compose",
+                  "title": "Jetpack Compose",
+                  "url": "https://developer.android.com/compose",
+                  "description": "Android 现代声明式 UI 工具包。",
+                  "techStack": [
+                    "Android",
+                    "Kotlin"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-ios-apple",
+              "name": "iOS / Apple",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-apple-developer-documentation",
+                  "title": "Apple Developer Documentation",
+                  "url": "https://developer.apple.com/documentation/",
+                  "description": "Apple 全平台框架与 API 官方文档。",
+                  "techStack": [
+                    "iOS",
+                    "Swift"
+                  ],
+                  "toolType": "官方文档"
+                },
+                {
+                  "id": "swe-link-swiftui",
+                  "title": "SwiftUI",
+                  "url": "https://developer.apple.com/xcode/swiftui/",
+                  "description": "Apple 全平台声明式界面框架。",
+                  "techStack": [
+                    "iOS",
+                    "Swift"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-跨平台-cross-platform",
+              "name": "跨平台 Cross-Platform",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-flutter-docs",
+                  "title": "Flutter Docs",
+                  "url": "https://docs.flutter.dev/",
+                  "description": "Google 跨移动端/桌面/Web 的 UI 工具包。",
+                  "techStack": [
+                    "Flutter",
+                    "Dart"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-react-native",
+                  "title": "React Native",
+                  "url": "https://reactnative.dev/docs/getting-started",
+                  "description": "使用 React 构建原生 iOS/Android 应用。",
+                  "techStack": [
+                    "React",
+                    "Mobile"
+                  ],
+                  "toolType": "框架/库"
+                },
+                {
+                  "id": "swe-link-expo-docs",
+                  "title": "Expo Docs",
+                  "url": "https://docs.expo.dev/",
+                  "description": "React Native 通用构建、路由与发布平台。",
+                  "techStack": [
+                    "React Native",
+                    "TypeScript"
+                  ],
+                  "toolType": "框架/库"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-桌面端开发-desktop",
+          "name": "桌面端开发 Desktop",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-electron",
+              "title": "Electron",
+              "url": "https://www.electronjs.org/docs/latest/",
+              "description": "基于 Chromium 与 Node.js 的跨平台桌面框架。",
+              "techStack": [
+                "TypeScript",
+                "Node.js"
+              ],
+              "toolType": "桌面框架"
+            },
+            {
+              "id": "swe-link-tauri",
+              "title": "Tauri",
+              "url": "https://tauri.app/",
+              "description": "Rust 驱动的轻量安全跨平台桌面应用框架。",
+              "techStack": [
+                "Rust",
+                "Web"
+              ],
+              "toolType": "桌面框架"
+            },
+            {
+              "id": "swe-link-qt-documentation",
+              "title": "Qt Documentation",
+              "url": "https://doc.qt.io/",
+              "description": "跨平台高性能 C++ 桌面与嵌入式 GUI 框架。",
+              "techStack": [
+                "C++",
+                "Qt"
+              ],
+              "toolType": "桌面框架"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-api-设计与开发规范-api-standards",
+          "name": "API 设计与开发规范 API & Standards",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-openapi-initiative",
+              "title": "OpenAPI Initiative",
+              "url": "https://www.openapis.org/",
+              "description": "RESTful API 机器可读契约标准规范。",
+              "techStack": [
+                "REST",
+                "API"
+              ],
+              "toolType": "接口规范"
+            },
+            {
+              "id": "swe-link-graphql",
+              "title": "GraphQL",
+              "url": "https://graphql.org/learn/",
+              "description": "强类型声明式 API 查询语言与运行时规范。",
+              "techStack": [
+                "GraphQL",
+                "API"
+              ],
+              "toolType": "接口规范"
+            },
+            {
+              "id": "swe-link-grpc-docs",
+              "title": "gRPC Docs",
+              "url": "https://grpc.io/docs/",
+              "description": "高性能跨语言 RPC 框架与 Protobuf 文档。",
+              "techStack": [
+                "gRPC",
+                "Protobuf"
+              ],
+              "toolType": "接口规范"
+            },
+            {
+              "id": "swe-link-trpc",
+              "title": "tRPC",
+              "url": "https://trpc.io/docs",
+              "description": "端到端类型安全的 TypeScript RPC 工具库。",
+              "techStack": [
+                "TypeScript",
+                "API"
+              ],
+              "toolType": "框架/库"
+            },
+            {
+              "id": "swe-link-postman-api-network",
+              "title": "Postman API Network",
+              "url": "https://www.postman.com/explore",
+              "description": "全球公共 API 集合与接口调试生态。",
+              "techStack": [
+                "API"
+              ],
+              "toolType": "API 平台"
+            },
+            {
+              "id": "swe-link-google-engineering-practices",
+              "title": "Google Engineering Practices",
+              "url": "https://google.github.io/eng-practices/",
+              "description": "Google 代码评审与工程实践公开指南。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "工程规范"
+            },
+            {
+              "id": "swe-link-conventional-commits",
+              "title": "Conventional Commits",
+              "url": "https://www.conventionalcommits.org/",
+              "description": "语义化 Git 提交信息规范。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "工程规范"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe-cat-03-数据存储与数据库-databases-storage",
+      "order": "03",
+      "name": "03 - 数据存储与数据库 Databases & Storage",
+      "subCategories": [
+        {
+          "id": "swe-sub-关系型数据库-relational-sql",
+          "name": "关系型数据库 Relational (SQL)",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-postgresql-documentation",
+              "title": "PostgreSQL Documentation",
+              "url": "https://www.postgresql.org/docs/",
+              "description": "最先进的开源对象关系型数据库官方文档。",
+              "techStack": [
+                "PostgreSQL",
+                "SQL"
+              ],
+              "toolType": "数据库"
+            },
+            {
+              "id": "swe-link-mysql-documentation",
+              "title": "MySQL Documentation",
+              "url": "https://dev.mysql.com/doc/",
+              "description": "广泛使用的开源关系型数据库参考手册。",
+              "techStack": [
+                "MySQL",
+                "SQL"
+              ],
+              "toolType": "数据库"
+            },
+            {
+              "id": "swe-link-sqlite-documentation",
+              "title": "SQLite Documentation",
+              "url": "https://www.sqlite.org/docs.html",
+              "description": "零配置嵌入式关系型数据库官方文档。",
+              "techStack": [
+                "SQLite",
+                "SQL"
+              ],
+              "toolType": "数据库"
+            },
+            {
+              "id": "swe-link-mariadb-knowledge-base",
+              "title": "MariaDB Knowledge Base",
+              "url": "https://mariadb.com/kb/en/",
+              "description": "MySQL 开源分支数据库知识库。",
+              "techStack": [
+                "MariaDB",
+                "SQL"
+              ],
+              "toolType": "数据库"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-缓存与键值存储-key-value-cache",
+          "name": "缓存与键值存储 Key-Value & Cache",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-redis-documentation",
+              "title": "Redis Documentation",
+              "url": "https://redis.io/docs/latest/",
+              "description": "内存数据结构存储、缓存与消息代理文档。",
+              "techStack": [
+                "Redis"
+              ],
+              "toolType": "缓存/KV"
+            },
+            {
+              "id": "swe-link-valkey",
+              "title": "Valkey",
+              "url": "https://valkey.io/documentation/",
+              "description": "Linux 基金会维护的开源高性能键值存储。",
+              "techStack": [
+                "Valkey",
+                "Redis"
+              ],
+              "toolType": "缓存/KV"
+            },
+            {
+              "id": "swe-link-memcached",
+              "title": "Memcached",
+              "url": "https://memcached.org/",
+              "description": "轻量分布式内存对象缓存系统。",
+              "techStack": [
+                "Memcached"
+              ],
+              "toolType": "缓存/KV"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-文档与宽列数据库-nosql",
+          "name": "文档与宽列数据库 NoSQL",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-mongodb-docs",
+              "title": "MongoDB Docs",
+              "url": "https://www.mongodb.com/docs/",
+              "description": "面向文档的通用分布式 NoSQL 数据库。",
+              "techStack": [
+                "MongoDB",
+                "NoSQL"
+              ],
+              "toolType": "数据库"
+            },
+            {
+              "id": "swe-link-apache-cassandra",
+              "title": "Apache Cassandra",
+              "url": "https://cassandra.apache.org/doc/latest/",
+              "description": "高可用线性扩展宽列分布式数据库。",
+              "techStack": [
+                "Cassandra",
+                "NoSQL"
+              ],
+              "toolType": "数据库"
+            },
+            {
+              "id": "swe-link-amazon-dynamodb",
+              "title": "Amazon DynamoDB",
+              "url": "https://docs.aws.amazon.com/dynamodb/",
+              "description": "全托管毫秒级键值与文档云数据库。",
+              "techStack": [
+                "AWS",
+                "NoSQL"
+              ],
+              "toolType": "云数据库"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-搜索引擎与分析-search-olap",
+          "name": "搜索引擎与分析 Search & OLAP",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-elasticsearch-docs",
+              "title": "Elasticsearch Docs",
+              "url": "https://www.elastic.co/guide/index.html",
+              "description": "分布式全文搜索与日志分析引擎文档。",
+              "techStack": [
+                "Elasticsearch"
+              ],
+              "toolType": "搜索引擎"
+            },
+            {
+              "id": "swe-link-opensearch-docs",
+              "title": "OpenSearch Docs",
+              "url": "https://opensearch.org/docs/latest/",
+              "description": "开源分布式搜索与分析套件。",
+              "techStack": [
+                "OpenSearch"
+              ],
+              "toolType": "搜索引擎"
+            },
+            {
+              "id": "swe-link-clickhouse-docs",
+              "title": "ClickHouse Docs",
+              "url": "https://clickhouse.com/docs",
+              "description": "实时列式 OLAP 高性能分析数据库。",
+              "techStack": [
+                "ClickHouse",
+                "SQL"
+              ],
+              "toolType": "分析数据库"
+            },
+            {
+              "id": "swe-link-duckdb-docs",
+              "title": "DuckDB Docs",
+              "url": "https://duckdb.org/docs/",
+              "description": "进程内极速分析型 SQL 数据库。",
+              "techStack": [
+                "DuckDB",
+                "SQL"
+              ],
+              "toolType": "分析数据库"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-orm-与数据访问工具-data-access-orm",
+          "name": "ORM 与数据访问工具 Data Access & ORM",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-prisma-docs",
+              "title": "Prisma Docs",
+              "url": "https://www.prisma.io/docs",
+              "description": "声明式 Schema 与类型安全的 Node.js/TS ORM。",
+              "techStack": [
+                "TypeScript",
+                "SQL"
+              ],
+              "toolType": "ORM"
+            },
+            {
+              "id": "swe-link-drizzle-orm",
+              "title": "Drizzle ORM",
+              "url": "https://orm.drizzle.team/docs/overview",
+              "description": "贴近原生 SQL 的轻量无头 TypeScript ORM。",
+              "techStack": [
+                "TypeScript",
+                "SQL"
+              ],
+              "toolType": "ORM"
+            },
+            {
+              "id": "swe-link-sqlalchemy",
+              "title": "SQLAlchemy",
+              "url": "https://docs.sqlalchemy.org/",
+              "description": "Python 最权威的 SQL 工具包与 ORM 框架。",
+              "techStack": [
+                "Python",
+                "SQL"
+              ],
+              "toolType": "ORM"
+            },
+            {
+              "id": "swe-link-hibernate-orm",
+              "title": "Hibernate ORM",
+              "url": "https://hibernate.org/orm/documentation/",
+              "description": "Java/JPA 生态主流对象关系映射框架。",
+              "techStack": [
+                "Java",
+                "SQL"
+              ],
+              "toolType": "ORM"
+            },
+            {
+              "id": "swe-link-typeorm",
+              "title": "TypeORM",
+              "url": "https://typeorm.io/",
+              "description": "支持装饰器与 ActiveRecord/DataMapper 的 TS ORM。",
+              "techStack": [
+                "TypeScript",
+                "SQL"
+              ],
+              "toolType": "ORM"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-向量与图数据库-vector-graph",
+          "name": "向量与图数据库 Vector & Graph",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-pgvector",
+              "title": "pgvector",
+              "url": "https://github.com/pgvector/pgvector",
+              "description": "PostgreSQL 开源向量相似度检索扩展。",
+              "techStack": [
+                "PostgreSQL",
+                "AI"
+              ],
+              "toolType": "向量数据库"
+            },
+            {
+              "id": "swe-link-qdrant-docs",
+              "title": "Qdrant Docs",
+              "url": "https://qdrant.tech/documentation/",
+              "description": "Rust 编写的高性能向量搜索引擎。",
+              "techStack": [
+                "Rust",
+                "AI"
+              ],
+              "toolType": "向量数据库"
+            },
+            {
+              "id": "swe-link-milvus-docs",
+              "title": "Milvus Docs",
+              "url": "https://milvus.io/docs",
+              "description": "云原生分布式开源向量数据库。",
+              "techStack": [
+                "AI",
+                "Vector"
+              ],
+              "toolType": "向量数据库"
+            },
+            {
+              "id": "swe-link-neo4j-docs",
+              "title": "Neo4j Docs",
+              "url": "https://neo4j.com/docs/",
+              "description": "原生图数据库与 Cypher 查询语言文档。",
+              "techStack": [
+                "Neo4j",
+                "Graph"
+              ],
+              "toolType": "图数据库"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swe-cat-04-开发工具-developer-tools",
+      "order": "04",
+      "name": "04 - 开发工具 Developer Tools",
+      "subCategories": [
+        {
+          "id": "swe-sub-版本控制-git-hosting",
+          "name": "版本控制 Git & Hosting",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-git-documentation",
               "title": "Git Documentation",
               "url": "https://git-scm.com/doc",
-              "addedAt": 1794866234
+              "description": "Git 分布式版本控制官方参考手册与 Pro Git。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "版本控制"
             },
             {
-              "id": "software-engineer-link-github-docs",
+              "id": "swe-link-github-docs",
               "title": "GitHub Docs",
               "url": "https://docs.github.com/",
-              "addedAt": 1794866234
+              "description": "GitHub 协作、安全与工作流官方文档。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "代码托管"
+            },
+            {
+              "id": "swe-link-gitlab-docs",
+              "title": "GitLab Docs",
+              "url": "https://docs.gitlab.com/",
+              "description": "GitLab 平台运维与开发文档。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "代码托管"
+            },
+            {
+              "id": "swe-link-oh-shit-git",
+              "title": "Oh Shit, Git!?!",
+              "url": "https://ohshitgit.com/",
+              "description": "常见 Git 误操作快速急救手册。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "排错指南"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-ide-editor",
-          "name": "IDE & Editor",
+          "id": "swe-sub-ide-与编辑器-ides-editors",
+          "name": "IDE 与编辑器 IDEs & Editors",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-visual-studio-code-docs",
+              "id": "swe-link-visual-studio-code-docs",
               "title": "Visual Studio Code Docs",
               "url": "https://code.visualstudio.com/docs",
-              "addedAt": 1794866234
+              "description": "VS Code 配置、调试与扩展开发文档。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "编辑器"
             },
             {
-              "id": "software-engineer-link-jetbrains-guide",
+              "id": "swe-link-jetbrains-guide",
               "title": "JetBrains Guide",
               "url": "https://www.jetbrains.com/guide/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-在线开发工具",
-          "name": "在线开发工具",
-          "links": [
-            {
-              "id": "software-engineer-link-codesandbox",
-              "title": "CodeSandbox",
-              "url": "https://codesandbox.io/",
-              "addedAt": 1794866234
+              "description": "IntelliJ IDEA / WebStorm / PyCharm 高效技巧指南。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "IDE"
             },
             {
-              "id": "software-engineer-link-replit",
-              "title": "Replit",
-              "url": "https://replit.com/",
-              "addedAt": 1794866234
+              "id": "swe-link-neovim-docs",
+              "title": "Neovim Docs",
+              "url": "https://neovim.io/doc/",
+              "description": "现代化可扩展 Vim 分支编辑器文档。",
+              "techStack": [
+                "Lua",
+                "CLI"
+              ],
+              "toolType": "编辑器"
+            },
+            {
+              "id": "swe-link-zed-docs",
+              "title": "Zed Docs",
+              "url": "https://zed.dev/docs/",
+              "description": "Rust 编写的高性能多人协作代码编辑器。",
+              "techStack": [
+                "Rust"
+              ],
+              "toolType": "编辑器"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-api-调试",
-          "name": "API 调试",
+          "id": "swe-sub-api-调试与抓包-api-debugging",
+          "name": "API 调试与抓包 API Debugging",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-postman",
+              "id": "swe-link-postman",
               "title": "Postman",
               "url": "https://www.postman.com/",
-              "addedAt": 1794866234
+              "description": "主流 API 调试、自动化测试与文档平台。",
+              "techStack": [
+                "API"
+              ],
+              "toolType": "API 调试"
             },
             {
-              "id": "software-engineer-link-hoppscotch",
+              "id": "swe-link-hoppscotch",
               "title": "Hoppscotch",
               "url": "https://hoppscotch.io/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-json-regex-encoding",
-          "name": "JSON / Regex / Encoding",
-          "links": [
-            {
-              "id": "software-engineer-link-regex101",
-              "title": "Regex101",
-              "url": "https://regex101.com/",
-              "addedAt": 1794866234
+              "description": "轻量开源的浏览器端 API 请求测试工具。",
+              "techStack": [
+                "API"
+              ],
+              "toolType": "API 调试"
             },
             {
-              "id": "software-engineer-link-cyberchef",
-              "title": "CyberChef",
-              "url": "https://gchq.github.io/CyberChef/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-性能分析-profiling",
-          "name": "性能分析 Profiling",
-          "links": [
-            {
-              "id": "software-engineer-link-chrome-devtools",
-              "title": "Chrome DevTools",
-              "url": "https://developer.chrome.com/docs/devtools/",
-              "addedAt": 1794866234
+              "id": "swe-link-insomnia",
+              "title": "Insomnia",
+              "url": "https://insomnia.rest/",
+              "description": "支持 REST/GraphQL/gRPC 的桌面 API 客户端。",
+              "techStack": [
+                "API"
+              ],
+              "toolType": "API 调试"
             },
             {
-              "id": "software-engineer-link-pagespeed-insights",
-              "title": "PageSpeed Insights",
-              "url": "https://pagespeed.web.dev/",
-              "addedAt": 1794866234
+              "id": "swe-link-bruno",
+              "title": "Bruno",
+              "url": "https://www.usebruno.com/",
+              "description": "基于纯文本本地文件、Git 友好的开源 API 客户端。",
+              "techStack": [
+                "API",
+                "Git"
+              ],
+              "toolType": "API 调试"
+            },
+            {
+              "id": "swe-link-swagger-editor",
+              "title": "Swagger Editor",
+              "url": "https://editor.swagger.io/",
+              "description": "OpenAPI 规范在线编写与实时校验编辑器。",
+              "techStack": [
+                "API",
+                "OpenAPI"
+              ],
+              "toolType": "在线工具"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-在线-playground",
-          "name": "在线 Playground",
+          "id": "swe-sub-在线编码与-playground",
+          "name": "在线编码与 Playground",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-typescript-playground",
+              "id": "swe-link-codesandbox",
+              "title": "CodeSandbox",
+              "url": "https://codesandbox.io/",
+              "description": "即开即用的云端前端与全栈代码沙盒。",
+              "techStack": [
+                "Web",
+                "TypeScript"
+              ],
+              "toolType": "在线沙盒"
+            },
+            {
+              "id": "swe-link-replit",
+              "title": "Replit",
+              "url": "https://replit.com/",
+              "description": "多语言浏览器端编程与即时部署平台。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "在线沙盒"
+            },
+            {
+              "id": "swe-link-typescript-playground",
               "title": "TypeScript Playground",
               "url": "https://www.typescriptlang.org/play",
-              "addedAt": 1794866234
+              "description": "官方在线 TypeScript 类型推导与编译测试工具。",
+              "techStack": [
+                "TypeScript"
+              ],
+              "toolType": "在线沙盒"
             },
             {
-              "id": "software-engineer-link-jsfiddle",
+              "id": "swe-link-jsfiddle",
               "title": "JSFiddle",
               "url": "https://jsfiddle.net/",
-              "addedAt": 1794866234
+              "description": "经典 HTML/CSS/JS 最小复现演示工具。",
+              "techStack": [
+                "Web",
+                "JavaScript"
+              ],
+              "toolType": "在线沙盒"
+            },
+            {
+              "id": "swe-link-rust-playground",
+              "title": "Rust Playground",
+              "url": "https://play.rust-lang.org/",
+              "description": "Rust 官方在线编译、运行与 MIR/ASM 检查工具。",
+              "techStack": [
+                "Rust"
+              ],
+              "toolType": "在线沙盒"
+            },
+            {
+              "id": "swe-link-go-playground",
+              "title": "Go Playground",
+              "url": "https://go.dev/play/",
+              "description": "Go 官方在线运行与代码片段分享工具。",
+              "techStack": [
+                "Go"
+              ],
+              "toolType": "在线沙盒"
+            },
+            {
+              "id": "swe-link-compiler-explorer-godbolt",
+              "title": "Compiler Explorer (Godbolt)",
+              "url": "https://godbolt.org/",
+              "description": "多语言编译器汇编输出实时对比分析工具。",
+              "techStack": [
+                "C++",
+                "Rust",
+                "Go"
+              ],
+              "toolType": "在线沙盒"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-frontend-visual-tools",
-          "name": "前端与视觉工具 Frontend & Visual Tools",
+          "id": "swe-sub-编码-正则与数据处理-encoding-regex",
+          "name": "编码、正则与数据处理 Encoding & Regex",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-caniuse",
-              "title": "Can I Use",
-              "url": "https://caniuse.com/",
-              "description": "Browser support tables for web platform features.",
-              "tags": [
-                "Browser",
-                "Compatibility",
-                "CSS",
-                "Web"
-              ]
+              "id": "swe-link-regex101",
+              "title": "Regex101",
+              "url": "https://regex101.com/",
+              "description": "多方言正则表达式在线测试与逐步解释器。",
+              "techStack": [
+                "Regex"
+              ],
+              "toolType": "在线工具"
             },
             {
-              "id": "software-engineer-link-jsonlint",
+              "id": "swe-link-cyberchef",
+              "title": "CyberChef",
+              "url": "https://gchq.github.io/CyberChef/",
+              "description": "GCHQ 开源的编解码、加密与数据转换瑞士军刀。",
+              "techStack": [
+                "Security"
+              ],
+              "toolType": "在线工具"
+            },
+            {
+              "id": "swe-link-json-schema",
+              "title": "JSON Schema",
+              "url": "https://json-schema.org/",
+              "description": "JSON 数据结构校验标准规范与文档。",
+              "techStack": [
+                "JSON"
+              ],
+              "toolType": "接口规范"
+            },
+            {
+              "id": "swe-link-jsonlint",
               "title": "JSONLint",
               "url": "https://jsonlint.com/",
-              "description": "Validate and format JSON documents.",
-              "tags": [
-                "JSON",
-                "Format",
-                "Validate"
-              ]
+              "description": "在线 JSON 语法校验与格式化工具。",
+              "techStack": [
+                "JSON"
+              ],
+              "toolType": "在线工具"
             },
             {
-              "id": "software-engineer-link-squoosh",
+              "id": "swe-link-jwt-io",
+              "title": "JWT.io",
+              "url": "https://jwt.io/",
+              "description": "JSON Web Token 在线解码、验签与库索引。",
+              "techStack": [
+                "Security",
+                "API"
+              ],
+              "toolType": "在线工具"
+            },
+            {
+              "id": "swe-link-crontab-guru",
+              "title": "Crontab.guru",
+              "url": "https://crontab.guru/",
+              "description": "Cron 定时表达式语义解析与调试工具。",
+              "techStack": [
+                "Linux",
+                "Cron"
+              ],
+              "toolType": "在线工具"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-浏览器调试与性能分析-profiling",
+          "name": "浏览器调试与性能分析 Profiling",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-chrome-devtools",
+              "title": "Chrome DevTools",
+              "url": "https://developer.chrome.com/docs/devtools/",
+              "description": "Chrome 开发者工具调试与性能剖析官方文档。",
+              "techStack": [
+                "Web",
+                "Chrome"
+              ],
+              "toolType": "性能分析"
+            },
+            {
+              "id": "swe-link-pagespeed-insights",
+              "title": "PageSpeed Insights",
+              "url": "https://pagespeed.web.dev/",
+              "description": "真实用户体验与 Lighthouse 网页性能评测工具。",
+              "techStack": [
+                "Web",
+                "Performance"
+              ],
+              "toolType": "性能分析"
+            },
+            {
+              "id": "swe-link-webpagetest",
+              "title": "WebPageTest",
+              "url": "https://www.webpagetest.org/",
+              "description": "多地域真实浏览器瀑布流与渲染性能测试平台。",
+              "techStack": [
+                "Web",
+                "Performance"
+              ],
+              "toolType": "性能分析"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-终端与命令行工具-cli-terminal",
+          "name": "终端与命令行工具 CLI & Terminal",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-windows-terminal",
+              "title": "Windows Terminal",
+              "url": "https://learn.microsoft.com/en-us/windows/terminal/",
+              "description": "微软开源现代化多标签 Windows 终端。",
+              "techStack": [
+                "CLI",
+                "Windows"
+              ],
+              "toolType": "终端工具"
+            },
+            {
+              "id": "swe-link-ghostty",
+              "title": "Ghostty",
+              "url": "https://ghostty.org/docs",
+              "description": "GPU 加速、原生体验的跨平台终端模拟器。",
+              "techStack": [
+                "CLI",
+                "Zig"
+              ],
+              "toolType": "终端工具"
+            },
+            {
+              "id": "swe-link-oh-my-zsh",
+              "title": "Oh My Zsh",
+              "url": "https://ohmyz.sh/",
+              "description": "社区驱动的 Zsh 配置与插件管理框架。",
+              "techStack": [
+                "Shell",
+                "CLI"
+              ],
+              "toolType": "终端工具"
+            },
+            {
+              "id": "swe-link-tmux-wiki",
+              "title": "tmux Wiki",
+              "url": "https://github.com/tmux/tmux/wiki",
+              "description": "终端复用器会话与分屏管理手册。",
+              "techStack": [
+                "CLI",
+                "Linux"
+              ],
+              "toolType": "终端工具"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-前端与视觉工具-frontend-visual-tools",
+          "name": "前端与视觉工具 Frontend & Visual Tools",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-squoosh",
               "title": "Squoosh",
               "url": "https://squoosh.app/",
-              "description": "Compress images and compare output settings.",
-              "tags": [
-                "Image",
-                "Compress",
-                "图片压缩"
-              ]
+              "description": "本地浏览器图片压缩与编解码对比工具。",
+              "techStack": [
+                "Web",
+                "Image"
+              ],
+              "toolType": "在线工具"
             },
             {
-              "id": "software-engineer-link-svgomg",
+              "id": "swe-link-svgomg",
               "title": "SVGOMG",
               "url": "https://svgomg.net/",
-              "description": "Optimize SVG markup with a visual interface for SVGO.",
-              "tags": [
-                "SVG",
-                "Optimize",
-                "矢量优化"
-              ]
+              "description": "SVGO 可视化 SVG 体积压缩与清理工具。",
+              "techStack": [
+                "Web",
+                "SVG"
+              ],
+              "toolType": "在线工具"
             },
             {
-              "id": "software-engineer-link-uiverse",
+              "id": "swe-link-uiverse",
               "title": "Uiverse",
               "url": "https://uiverse.io/",
-              "description": "Explore community-built UI elements and copy their code.",
-              "tags": [
-                "UI",
+              "description": "开源社区 CSS/Tailwind UI 动效组件库。",
+              "techStack": [
                 "CSS",
-                "组件灵感"
-              ]
+                "UI"
+              ],
+              "toolType": "组件灵感"
             },
             {
-              "id": "software-engineer-link-talizen-mesh-gradient",
+              "id": "swe-link-talizen-mesh-gradient-generator",
               "title": "Talizen Mesh Gradient Generator",
               "url": "https://gradient.talizen.com/mesh-gradient",
               "description": "Blend colors freely across a multi-point mesh grid to create smooth, organic modern mesh gradient backgrounds.",
@@ -553,10 +2134,15 @@
                 "网格渐变",
                 "背景",
                 "UI"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-grainy-gradient",
+              "id": "swe-link-talizen-grainy-gradient-generator",
               "title": "Talizen Grainy Gradient Generator",
               "url": "https://gradient.talizen.com/grainy-gradient",
               "description": "Layer fine film grain noise over gradients to eliminate color banding and craft a retro frosted texture.",
@@ -569,10 +2155,15 @@
                 "噪点渐变",
                 "颗粒感",
                 "海报"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-aurora-gradient",
+              "id": "swe-link-talizen-aurora-gradient-generator",
               "title": "Talizen Aurora Gradient Generator",
               "url": "https://gradient.talizen.com/aurora-gradient",
               "description": "Simulate flowing aurora light bands and luminous color blends ideal for tech-oriented and dark-mode ambient backgrounds.",
@@ -584,10 +2175,15 @@
                 "极光渐变",
                 "光效",
                 "暗黑模式"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-liquid-gradient",
+              "id": "swe-link-talizen-liquid-gradient-generator",
               "title": "Talizen Liquid Gradient Generator",
               "url": "https://gradient.talizen.com/liquid-gradient",
               "description": "Generate warped, fluid gradient blends reminiscent of liquid metal and flowing ink for creative visuals and portfolios.",
@@ -599,10 +2195,15 @@
                 "流体渐变",
                 "液态",
                 "创意背景"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-animated-backgrounds",
+              "id": "swe-link-talizen-animated-backgrounds",
               "title": "Talizen Animated Backgrounds",
               "url": "https://gradient.talizen.com/animated-backgrounds",
               "description": "Create smoothly looping animated gradient backgrounds with customizable motion speed and pacing ready for export.",
@@ -614,10 +2215,15 @@
                 "动态背景",
                 "动效",
                 "CSS"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-shader-backgrounds",
+              "id": "swe-link-talizen-webgl-shader-backgrounds",
               "title": "Talizen WebGL Shader Backgrounds",
               "url": "https://gradient.talizen.com/shader-backgrounds",
               "description": "Real-time GPU-accelerated GLSL shader gradient backgrounds delivering high frame rates with low CPU overhead.",
@@ -630,10 +2236,15 @@
                 "glsl",
                 "着色器",
                 "前端"
-              ]
+              ],
+              "techStack": [
+                "WebGL",
+                "GLSL"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-hero-backgrounds",
+              "id": "swe-link-talizen-website-hero-backgrounds",
               "title": "Talizen Website Hero Backgrounds",
               "url": "https://gradient.talizen.com/hero-backgrounds",
               "description": "Preview landing-page hero sections with live headline and button overlays to test readability and export background code.",
@@ -645,10 +2256,15 @@
                 "首屏背景",
                 "落地页",
                 "网页设计"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-gradient-text",
+              "id": "swe-link-talizen-gradient-text-generator",
               "title": "Talizen Gradient Text Generator",
               "url": "https://gradient.talizen.com/gradient-text",
               "description": "Customize gradient typography colors and angles online to generate ready-to-use CSS with background-clip: text.",
@@ -660,10 +2276,15 @@
                 "CSS",
                 "渐变文字",
                 "字体特效"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-gradient-wallpapers",
+              "id": "swe-link-talizen-gradient-wallpapers",
               "title": "Talizen Gradient Wallpapers",
               "url": "https://gradient.talizen.com/gradient-wallpapers",
               "description": "Generate and export distraction-free high-resolution gradient wallpapers using desktop and mobile size presets.",
@@ -675,10 +2296,15 @@
                 "渐变壁纸",
                 "高清壁纸",
                 "4K"
-              ]
+              ],
+              "techStack": [
+                "CSS",
+                "Web"
+              ],
+              "toolType": "视觉生成工具"
             },
             {
-              "id": "software-engineer-link-talizen-react-gradients",
+              "id": "swe-link-talizen-react-gradient-backgrounds",
               "title": "Talizen React Gradient Backgrounds",
               "url": "https://gradient.talizen.com/react-gradients",
               "description": "Ready-to-use React animated gradient and WebGL shader background components configurable through clean props.",
@@ -690,963 +2316,2043 @@
                 "component",
                 "React组件",
                 "前端"
-              ]
+              ],
+              "techStack": [
+                "React",
+                "CSS"
+              ],
+              "toolType": "视觉生成工具"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-04-云计算与运维-cloud-devops",
-      "order": "04",
-      "name": "04 - 云计算与运维 Cloud & DevOps",
+      "id": "swe-cat-05-云计算与运维-cloud-devops",
+      "order": "05",
+      "name": "05 - 云计算与运维 Cloud & DevOps",
       "subCategories": [
         {
-          "id": "software-engineer-sub-云平台-cloud-providers",
-          "name": "云平台 Cloud Providers",
+          "id": "swe-sub-主流云平台-cloud-providers",
+          "name": "主流云平台 Cloud Providers",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-aws-documentation",
+              "id": "swe-link-aws-documentation",
               "title": "AWS Documentation",
               "url": "https://docs.aws.amazon.com/",
-              "addedAt": 1794866234
+              "description": "Amazon Web Services 全栈云服务官方文档。",
+              "techStack": [
+                "AWS",
+                "Cloud"
+              ],
+              "toolType": "云平台"
             },
             {
-              "id": "software-engineer-link-google-cloud-documentation",
+              "id": "swe-link-google-cloud-documentation",
               "title": "Google Cloud Documentation",
               "url": "https://cloud.google.com/docs",
-              "addedAt": 1794866234
+              "description": "Google Cloud 基础设施与数据服务文档。",
+              "techStack": [
+                "GCP",
+                "Cloud"
+              ],
+              "toolType": "云平台"
+            },
+            {
+              "id": "swe-link-microsoft-azure-docs",
+              "title": "Microsoft Azure Docs",
+              "url": "https://learn.microsoft.com/en-us/azure/",
+              "description": "Microsoft Azure 企业云平台文档。",
+              "techStack": [
+                "Azure",
+                "Cloud"
+              ],
+              "toolType": "云平台"
+            },
+            {
+              "id": "swe-link-cloudflare-docs",
+              "title": "Cloudflare Docs",
+              "url": "https://developers.cloudflare.com/",
+              "description": "全球边缘网络、CDN、DNS 与安全开发文档。",
+              "techStack": [
+                "Cloudflare",
+                "Edge"
+              ],
+              "toolType": "云平台"
+            },
+            {
+              "id": "swe-link-vercel-docs",
+              "title": "Vercel Docs",
+              "url": "https://vercel.com/docs",
+              "description": "前端与全栈应用自动化部署托管平台。",
+              "techStack": [
+                "Web",
+                "Cloud"
+              ],
+              "toolType": "云平台"
+            },
+            {
+              "id": "swe-link-fly-io-docs",
+              "title": "Fly.io Docs",
+              "url": "https://fly.io/docs/",
+              "description": "全球多区域轻量容器边缘部署平台。",
+              "techStack": [
+                "Docker",
+                "Cloud"
+              ],
+              "toolType": "云平台"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-docker-kubernetes",
-          "name": "Docker & Kubernetes",
+          "id": "swe-sub-容器与编排-containers-k8s",
+          "name": "容器与编排 Containers & K8s",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-docker-docs",
+              "id": "swe-link-docker-docs",
               "title": "Docker Docs",
               "url": "https://docs.docker.com/",
-              "addedAt": 1794866234
+              "description": "Docker 镜像、Compose 与容器引擎官方文档。",
+              "techStack": [
+                "Docker",
+                "Linux"
+              ],
+              "toolType": "容器工具"
             },
             {
-              "id": "software-engineer-link-kubernetes-docs",
+              "id": "swe-link-kubernetes-docs",
               "title": "Kubernetes Docs",
               "url": "https://kubernetes.io/docs/",
-              "addedAt": 1794866234
+              "description": "Kubernetes 容器编排概念与生产运维文档。",
+              "techStack": [
+                "Kubernetes",
+                "Cloud"
+              ],
+              "toolType": "容器编排"
+            },
+            {
+              "id": "swe-link-helm-docs",
+              "title": "Helm Docs",
+              "url": "https://helm.sh/docs/",
+              "description": "Kubernetes 应用 Chart 包管理器文档。",
+              "techStack": [
+                "Kubernetes"
+              ],
+              "toolType": "包管理工具"
+            },
+            {
+              "id": "swe-link-podman-docs",
+              "title": "Podman Docs",
+              "url": "https://docs.podman.io/",
+              "description": "无守护进程、Rootless OCI 容器引擎。",
+              "techStack": [
+                "Linux",
+                "Containers"
+              ],
+              "toolType": "容器工具"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-ci-cd",
-          "name": "CI / CD",
+          "id": "swe-sub-ci-cd-流水线",
+          "name": "CI / CD 流水线",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-github-actions-docs",
+              "id": "swe-link-github-actions-docs",
               "title": "GitHub Actions Docs",
               "url": "https://docs.github.com/en/actions",
-              "addedAt": 1794866234
+              "description": "GitHub 原生自动化构建与发布工作流。",
+              "techStack": [
+                "Git",
+                "CI/CD"
+              ],
+              "toolType": "CI/CD"
             },
             {
-              "id": "software-engineer-link-gitlab-ci-cd-docs",
+              "id": "swe-link-gitlab-ci-cd-docs",
               "title": "GitLab CI/CD Docs",
               "url": "https://docs.gitlab.com/ci/",
-              "addedAt": 1794866234
+              "description": "GitLab 声明式持续集成与部署流水线。",
+              "techStack": [
+                "Git",
+                "CI/CD"
+              ],
+              "toolType": "CI/CD"
+            },
+            {
+              "id": "swe-link-jenkins-docs",
+              "title": "Jenkins Docs",
+              "url": "https://www.jenkins.io/doc/",
+              "description": "插件生态丰富的开源自动化构建服务器。",
+              "techStack": [
+                "Java",
+                "CI/CD"
+              ],
+              "toolType": "CI/CD"
+            },
+            {
+              "id": "swe-link-argo-cd-docs",
+              "title": "Argo CD Docs",
+              "url": "https://argo-cd.readthedocs.io/",
+              "description": "面向 Kubernetes 的声明式 GitOps 持续交付工具。",
+              "techStack": [
+                "Kubernetes",
+                "GitOps"
+              ],
+              "toolType": "CI/CD"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-iac-基础设施即代码",
-          "name": "IaC 基础设施即代码",
+          "id": "swe-sub-基础设施即代码-iac",
+          "name": "基础设施即代码 IaC",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-terraform-docs",
+              "id": "swe-link-terraform-docs",
               "title": "Terraform Docs",
               "url": "https://developer.hashicorp.com/terraform/docs",
-              "addedAt": 1794866234
+              "description": "多云声明式基础设施编排工具文档。",
+              "techStack": [
+                "IaC",
+                "Cloud"
+              ],
+              "toolType": "IaC 工具"
             },
             {
-              "id": "software-engineer-link-opentofu-docs",
+              "id": "swe-link-opentofu-docs",
               "title": "OpenTofu Docs",
               "url": "https://opentofu.org/docs/",
-              "addedAt": 1794866234
+              "description": "Linux 基金会维护的开源 Terraform 兼容分支。",
+              "techStack": [
+                "IaC",
+                "Cloud"
+              ],
+              "toolType": "IaC 工具"
+            },
+            {
+              "id": "swe-link-pulumi-docs",
+              "title": "Pulumi Docs",
+              "url": "https://www.pulumi.com/docs/",
+              "description": "使用通用编程语言编写基础设施的 IaC 平台。",
+              "techStack": [
+                "TypeScript",
+                "Go",
+                "IaC"
+              ],
+              "toolType": "IaC 工具"
+            },
+            {
+              "id": "swe-link-ansible-docs",
+              "title": "Ansible Docs",
+              "url": "https://docs.ansible.com/",
+              "description": "无代理 SSH 自动化配置与运维工具。",
+              "techStack": [
+                "Python",
+                "Linux"
+              ],
+              "toolType": "配置管理"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-监控与日志-observability",
-          "name": "监控与日志 Observability",
+          "id": "swe-sub-可观测性-observability",
+          "name": "可观测性 Observability",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-grafana-docs",
+              "id": "swe-link-grafana-docs",
               "title": "Grafana Docs",
               "url": "https://grafana.com/docs/",
-              "addedAt": 1794866234
+              "description": "多数据源指标仪表盘与告警平台文档。",
+              "techStack": [
+                "Observability"
+              ],
+              "toolType": "监控可视化"
             },
             {
-              "id": "software-engineer-link-opentelemetry-docs",
+              "id": "swe-link-prometheus-docs",
+              "title": "Prometheus Docs",
+              "url": "https://prometheus.io/docs/",
+              "description": "云原生拉取式时序指标监控与 PromQL 文档。",
+              "techStack": [
+                "Observability",
+                "Go"
+              ],
+              "toolType": "监控系统"
+            },
+            {
+              "id": "swe-link-opentelemetry-docs",
               "title": "OpenTelemetry Docs",
               "url": "https://opentelemetry.io/docs/",
-              "addedAt": 1794866234
+              "description": "Traces/Metrics/Logs 统一可观测性标准与 SDK。",
+              "techStack": [
+                "Observability"
+              ],
+              "toolType": "遥测标准"
+            },
+            {
+              "id": "swe-link-sentry-docs",
+              "title": "Sentry Docs",
+              "url": "https://docs.sentry.io/",
+              "description": "全栈应用异常捕获与性能监控平台。",
+              "techStack": [
+                "Observability"
+              ],
+              "toolType": "错误追踪"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-网络与安全-networking",
-          "name": "网络与安全 Networking",
+          "id": "swe-sub-网络-代理与安全-networking-security",
+          "name": "网络、代理与安全 Networking & Security",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-cloudflare-learning-center",
+              "id": "swe-link-nginx-docs",
+              "title": "Nginx Docs",
+              "url": "https://nginx.org/en/docs/",
+              "description": "高性能 Web 服务器与反向代理官方配置手册。",
+              "techStack": [
+                "Nginx",
+                "Networking"
+              ],
+              "toolType": "反向代理"
+            },
+            {
+              "id": "swe-link-caddy-docs",
+              "title": "Caddy Docs",
+              "url": "https://caddyserver.com/docs/",
+              "description": "默认自动 HTTPS 的现代化开源 Web 服务器。",
+              "techStack": [
+                "Go",
+                "Networking"
+              ],
+              "toolType": "反向代理"
+            },
+            {
+              "id": "swe-link-cloudflare-learning-center",
               "title": "Cloudflare Learning Center",
               "url": "https://www.cloudflare.com/learning/",
-              "addedAt": 1794866234
+              "description": "DNS、TLS、DDoS 与零信任网络原理科普。",
+              "techStack": [
+                "Networking",
+                "Security"
+              ],
+              "toolType": "学习参考"
             },
             {
-              "id": "software-engineer-link-owasp-cheat-sheet-series",
+              "id": "swe-link-owasp-cheat-sheet-series",
               "title": "OWASP Cheat Sheet Series",
               "url": "https://cheatsheetseries.owasp.org/",
-              "addedAt": 1794866234
+              "description": "Web 应用安全防护权威速查手册。",
+              "techStack": [
+                "Security"
+              ],
+              "toolType": "安全规范"
+            },
+            {
+              "id": "swe-link-let-s-encrypt-docs",
+              "title": "Let's Encrypt Docs",
+              "url": "https://letsencrypt.org/docs/",
+              "description": "免费自动化 ACME TLS 证书签发机构文档。",
+              "techStack": [
+                "Security",
+                "TLS"
+              ],
+              "toolType": "证书服务"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-serverless",
-          "name": "Serverless",
+          "id": "swe-sub-serverless-与边缘计算",
+          "name": "Serverless 与边缘计算",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-aws-lambda-docs",
+              "id": "swe-link-aws-lambda-docs",
               "title": "AWS Lambda Docs",
               "url": "https://docs.aws.amazon.com/lambda/",
-              "addedAt": 1794866234
+              "description": "事件驱动无服务器函数计算平台文档。",
+              "techStack": [
+                "AWS",
+                "Serverless"
+              ],
+              "toolType": "Serverless"
             },
             {
-              "id": "software-engineer-link-cloudflare-workers-docs",
+              "id": "swe-link-cloudflare-workers-docs",
               "title": "Cloudflare Workers Docs",
               "url": "https://developers.cloudflare.com/workers/",
-              "addedAt": 1794866234
+              "description": "V8 Isolate 全球边缘无服务器计算平台。",
+              "techStack": [
+                "TypeScript",
+                "Edge"
+              ],
+              "toolType": "Serverless"
+            },
+            {
+              "id": "swe-link-supabase-docs",
+              "title": "Supabase Docs",
+              "url": "https://supabase.com/docs",
+              "description": "基于 PostgreSQL 的开源后端即服务平台。",
+              "techStack": [
+                "PostgreSQL",
+                "TypeScript"
+              ],
+              "toolType": "BaaS 平台"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-05-架构与系统设计-architecture",
-      "order": "05",
-      "name": "05 - 架构与系统设计 Architecture",
+      "id": "swe-cat-06-架构与系统设计-architecture",
+      "order": "06",
+      "name": "06 - 架构与系统设计 Architecture",
       "subCategories": [
         {
-          "id": "software-engineer-sub-系统设计-system-design",
+          "id": "swe-sub-系统设计-system-design",
           "name": "系统设计 System Design",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-system-design-primer",
+              "id": "swe-link-system-design-primer",
               "title": "System Design Primer",
               "url": "https://github.com/donnemartin/system-design-primer",
-              "addedAt": 1794866234
+              "description": "经典大规模分布式系统设计学习与面试宝典。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "开源指南"
             },
             {
-              "id": "software-engineer-link-bytebytego",
+              "id": "swe-link-bytebytego",
               "title": "ByteByteGo",
               "url": "https://bytebytego.com/",
-              "addedAt": 1794866234
+              "description": "可视化系统设计与大型互联网架构拆解。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "架构图解"
+            },
+            {
+              "id": "swe-link-aws-architecture-center",
+              "title": "AWS Architecture Center",
+              "url": "https://aws.amazon.com/architecture/",
+              "description": "云上高可用、安全与成本优化参考架构集。",
+              "techStack": [
+                "AWS",
+                "Architecture"
+              ],
+              "toolType": "参考架构"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-分布式系统-distributed-systems",
+          "id": "swe-sub-分布式系统-distributed-systems",
           "name": "分布式系统 Distributed Systems",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-mit-6-5840-distributed-systems",
+              "id": "swe-link-mit-6-5840-distributed-systems",
               "title": "MIT 6.5840 Distributed Systems",
               "url": "https://pdos.csail.mit.edu/6.5840/",
-              "addedAt": 1794866234
+              "description": "MIT 经典分布式系统课程讲义与 Raft 实验。",
+              "techStack": [
+                "Distributed",
+                "Go"
+              ],
+              "toolType": "公开课"
             },
             {
-              "id": "software-engineer-link-martin-kleppmann",
+              "id": "swe-link-martin-kleppmann",
               "title": "Martin Kleppmann",
               "url": "https://martin.kleppmann.com/",
-              "addedAt": 1794866234
+              "description": "DDIA 作者关于分布式一致性与本地优先软件的文章。",
+              "techStack": [
+                "Distributed"
+              ],
+              "toolType": "技术博客"
+            },
+            {
+              "id": "swe-link-jepsen",
+              "title": "Jepsen",
+              "url": "https://jepsen.io/analyses",
+              "description": "知名分布式数据库一致性与容错实测报告。",
+              "techStack": [
+                "Distributed"
+              ],
+              "toolType": "一致性分析"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-微服务-microservices",
-          "name": "微服务 Microservices",
+          "id": "swe-sub-微服务与领域驱动-microservices-ddd",
+          "name": "微服务与领域驱动 Microservices & DDD",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-microservices-io",
+              "id": "swe-link-microservices-io",
               "title": "microservices.io",
               "url": "https://microservices.io/",
-              "addedAt": 1794866234
+              "description": "Chris Richardson 整理的微服务架构模式库。",
+              "techStack": [
+                "Microservices",
+                "Architecture"
+              ],
+              "toolType": "模式目录"
             },
             {
-              "id": "software-engineer-link-martin-fowler-microservices",
+              "id": "swe-link-martin-fowler-microservices",
               "title": "Martin Fowler Microservices",
               "url": "https://martinfowler.com/microservices/",
-              "addedAt": 1794866234
+              "description": "微服务架构核心定义与演进原则文章集。",
+              "techStack": [
+                "Microservices",
+                "Architecture"
+              ],
+              "toolType": "技术文章"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-设计模式-design-patterns",
-          "name": "设计模式 Design Patterns",
+          "id": "swe-sub-设计模式与重构-design-patterns",
+          "name": "设计模式与重构 Design Patterns",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-refactoring-guru",
+              "id": "swe-link-refactoring-guru",
               "title": "Refactoring.Guru",
               "url": "https://refactoring.guru/design-patterns",
-              "addedAt": 1794866234
+              "description": "图文并茂的 22 种设计模式与重构手法教程。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "模式目录"
             },
             {
-              "id": "software-engineer-link-patterns-of-enterprise-application-architecture",
+              "id": "swe-link-patterns-of-enterprise-application-architecture",
               "title": "Patterns of Enterprise Application Architecture",
               "url": "https://martinfowler.com/eaaCatalog/",
-              "addedAt": 1794866234
+              "description": "Martin Fowler 企业应用架构模式在线索引。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "模式目录"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-高并发与性能",
-          "name": "高并发与性能",
+          "id": "swe-sub-高并发与性能优化-performance",
+          "name": "高并发与性能优化 Performance",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-high-scalability",
+              "id": "swe-link-high-scalability",
               "title": "High Scalability",
               "url": "http://highscalability.com/",
-              "addedAt": 1794866234
+              "description": "高并发网站真实架构案例与扩展经验集。",
+              "techStack": [
+                "Performance",
+                "Architecture"
+              ],
+              "toolType": "案例库"
             },
             {
-              "id": "software-engineer-link-brendan-gregg",
+              "id": "swe-link-brendan-gregg",
               "title": "Brendan Gregg",
               "url": "https://www.brendangregg.com/",
-              "addedAt": 1794866234
+              "description": "Linux 系统性能分析、eBPF 与火焰图权威博客。",
+              "techStack": [
+                "Linux",
+                "Performance"
+              ],
+              "toolType": "性能剖析"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-消息队列-缓存",
-          "name": "消息队列 & 缓存",
+          "id": "swe-sub-消息队列与流处理-messaging-streaming",
+          "name": "消息队列与流处理 Messaging & Streaming",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-apache-kafka-docs",
+              "id": "swe-link-apache-kafka-docs",
               "title": "Apache Kafka Docs",
               "url": "https://kafka.apache.org/documentation/",
-              "addedAt": 1794866234
+              "description": "高吞吐分布式事件流平台官方文档。",
+              "techStack": [
+                "Kafka",
+                "Distributed"
+              ],
+              "toolType": "消息队列"
             },
             {
-              "id": "software-engineer-link-redis-docs",
-              "title": "Redis Docs",
-              "url": "https://redis.io/docs/latest/",
-              "addedAt": 1794866234
+              "id": "swe-link-rabbitmq-docs",
+              "title": "RabbitMQ Docs",
+              "url": "https://www.rabbitmq.com/docs",
+              "description": "成熟可靠的多协议开源消息代理文档。",
+              "techStack": [
+                "RabbitMQ"
+              ],
+              "toolType": "消息队列"
+            },
+            {
+              "id": "swe-link-nats-docs",
+              "title": "NATS Docs",
+              "url": "https://docs.nats.io/",
+              "description": "轻量高性能云原生微服务连接与消息系统。",
+              "techStack": [
+                "NATS",
+                "Go"
+              ],
+              "toolType": "消息队列"
+            },
+            {
+              "id": "swe-link-apache-flink-docs",
+              "title": "Apache Flink Docs",
+              "url": "https://nightlies.apache.org/flink/flink-docs-stable/",
+              "description": "有状态大规模实时流计算引擎文档。",
+              "techStack": [
+                "Flink",
+                "Java"
+              ],
+              "toolType": "流处理"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-技术选型与-adr",
-          "name": "技术选型与 ADR",
+          "id": "swe-sub-技术选型与决策-adr",
+          "name": "技术选型与决策 ADR",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-architecture-decision-records",
+              "id": "swe-link-architecture-decision-records",
               "title": "Architecture Decision Records",
               "url": "https://adr.github.io/",
-              "addedAt": 1794866234
+              "description": "轻量级架构决策记录（ADR）模板与实践指南。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "工程规范"
             },
             {
-              "id": "software-engineer-link-thoughtworks-technology-radar",
+              "id": "swe-link-thoughtworks-technology-radar",
               "title": "Thoughtworks Technology Radar",
               "url": "https://www.thoughtworks.com/radar",
-              "addedAt": 1794866234
+              "description": "Thoughtworks 半年期技术趋势与采纳建议报告。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "技术雷达"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-06-ai-llm",
-      "order": "06",
-      "name": "06 - AI & LLM",
+      "id": "swe-cat-07-ai-llm-工程",
+      "order": "07",
+      "name": "07 - AI & LLM 工程",
       "subCategories": [
         {
-          "id": "software-engineer-sub-ai-助手-assistants",
+          "id": "swe-sub-ai-助手-assistants",
           "name": "AI 助手 Assistants",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-chatgpt",
+              "id": "swe-link-chatgpt",
               "title": "ChatGPT",
               "url": "https://chatgpt.com/",
-              "addedAt": 1794866234
+              "description": "OpenAI 对话式通用推理与编程助手。",
+              "techStack": [
+                "AI",
+                "LLM"
+              ],
+              "toolType": "AI 助手"
             },
             {
-              "id": "software-engineer-link-claude",
+              "id": "swe-link-claude",
               "title": "Claude",
               "url": "https://claude.ai/",
-              "addedAt": 1794866234
+              "description": "Anthropic 擅长长上下文与代码工程的 AI 助手。",
+              "techStack": [
+                "AI",
+                "LLM"
+              ],
+              "toolType": "AI 助手"
+            },
+            {
+              "id": "swe-link-google-gemini",
+              "title": "Google Gemini",
+              "url": "https://gemini.google.com/",
+              "description": "Google 多模态大语言模型助手。",
+              "techStack": [
+                "AI",
+                "LLM"
+              ],
+              "toolType": "AI 助手"
+            },
+            {
+              "id": "swe-link-perplexity",
+              "title": "Perplexity",
+              "url": "https://www.perplexity.ai/",
+              "description": "带实时引用的 AI 联网问答与研究引擎。",
+              "techStack": [
+                "AI",
+                "Search"
+              ],
+              "toolType": "AI 搜索"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-llm-模型与平台",
-          "name": "LLM 模型与平台",
+          "id": "swe-sub-模型平台与-api-providers",
+          "name": "模型平台与 API Providers",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-openai-platform",
+              "id": "swe-link-openai-platform",
               "title": "OpenAI Platform",
               "url": "https://platform.openai.com/docs/",
-              "addedAt": 1794866234
+              "description": "OpenAI API、Function Calling 与模型文档。",
+              "techStack": [
+                "AI",
+                "API"
+              ],
+              "toolType": "模型平台"
             },
             {
-              "id": "software-engineer-link-hugging-face-models",
+              "id": "swe-link-anthropic-docs",
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "description": "Claude API、Tool Use 与工程最佳实践文档。",
+              "techStack": [
+                "AI",
+                "API"
+              ],
+              "toolType": "模型平台"
+            },
+            {
+              "id": "swe-link-google-ai-for-developers",
+              "title": "Google AI for Developers",
+              "url": "https://ai.google.dev/gemini-api/docs",
+              "description": "Gemini API 与多模态开发者文档。",
+              "techStack": [
+                "AI",
+                "API"
+              ],
+              "toolType": "模型平台"
+            },
+            {
+              "id": "swe-link-hugging-face-models",
               "title": "Hugging Face Models",
               "url": "https://huggingface.co/models",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-prompt-engineering",
-          "name": "Prompt Engineering",
-          "links": [
-            {
-              "id": "software-engineer-link-openai-prompting-guide",
-              "title": "OpenAI Prompting Guide",
-              "url": "https://platform.openai.com/docs/guides/prompt-engineering",
-              "addedAt": 1794866234
+              "description": "全球最大开源权重模型与数据集社区。",
+              "techStack": [
+                "AI",
+                "Python"
+              ],
+              "toolType": "模型平台"
             },
             {
-              "id": "software-engineer-link-prompt-engineering-guide",
-              "title": "Prompt Engineering Guide",
-              "url": "https://www.promptingguide.ai/",
-              "addedAt": 1794866234
+              "id": "swe-link-openrouter",
+              "title": "OpenRouter",
+              "url": "https://openrouter.ai/docs",
+              "description": "统一接口聚合主流闭源与开源大模型 API。",
+              "techStack": [
+                "AI",
+                "API"
+              ],
+              "toolType": "模型路由"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-ai-coding",
-          "name": "AI Coding",
+          "id": "swe-sub-ai-编程工具-ai-coding",
+          "name": "AI 编程工具 AI Coding",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-github-copilot",
+              "id": "swe-link-github-copilot",
               "title": "GitHub Copilot",
               "url": "https://github.com/features/copilot",
-              "addedAt": 1794866234
+              "description": "深度集成于 IDE 与 GitHub 工作流的 AI 编程助手。",
+              "techStack": [
+                "AI",
+                "IDE"
+              ],
+              "toolType": "AI 编码"
             },
             {
-              "id": "software-engineer-link-cursor",
+              "id": "swe-link-cursor",
               "title": "Cursor",
               "url": "https://cursor.com/",
-              "addedAt": 1794866234
+              "description": "AI 原生代码编辑器与多文件智能体协作工具。",
+              "techStack": [
+                "AI",
+                "IDE"
+              ],
+              "toolType": "AI 编码"
+            },
+            {
+              "id": "swe-link-claude-code-docs",
+              "title": "Claude Code Docs",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+              "description": "Anthropic 终端级自主编码智能体工具文档。",
+              "techStack": [
+                "AI",
+                "CLI"
+              ],
+              "toolType": "AI 编码"
+            },
+            {
+              "id": "swe-link-windsurf",
+              "title": "Windsurf",
+              "url": "https://windsurf.com/",
+              "description": "面向大型代码库的 Agentic IDE。",
+              "techStack": [
+                "AI",
+                "IDE"
+              ],
+              "toolType": "AI 编码"
+            },
+            {
+              "id": "swe-link-aider",
+              "title": "Aider",
+              "url": "https://aider.chat/",
+              "description": "开源终端 Git 协同 AI 结对编程工具。",
+              "techStack": [
+                "AI",
+                "CLI",
+                "Python"
+              ],
+              "toolType": "AI 编码"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-agent-rag",
-          "name": "Agent & RAG",
+          "id": "swe-sub-agent-rag-与编排框架",
+          "name": "Agent、RAG 与编排框架",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-langchain-documentation",
+              "id": "swe-link-langchain-documentation",
               "title": "LangChain Documentation",
               "url": "https://docs.langchain.com/",
-              "addedAt": 1794866234
+              "description": "LLM 应用与 LangGraph 智能体编排框架文档。",
+              "techStack": [
+                "Python",
+                "TypeScript",
+                "AI"
+              ],
+              "toolType": "Agent 框架"
             },
             {
-              "id": "software-engineer-link-llamaindex-documentation",
+              "id": "swe-link-llamaindex-documentation",
               "title": "LlamaIndex Documentation",
               "url": "https://docs.llamaindex.ai/",
-              "addedAt": 1794866234
+              "description": "面向私有数据检索增强（RAG）的上下文框架。",
+              "techStack": [
+                "Python",
+                "TypeScript",
+                "AI"
+              ],
+              "toolType": "RAG 框架"
+            },
+            {
+              "id": "swe-link-vercel-ai-sdk",
+              "title": "Vercel AI SDK",
+              "url": "https://ai-sdk.dev/docs/introduction",
+              "description": "TypeScript 生态统一流式 AI 与结构化输出 SDK。",
+              "techStack": [
+                "TypeScript",
+                "React",
+                "AI"
+              ],
+              "toolType": "Agent 框架"
+            },
+            {
+              "id": "swe-link-model-context-protocol-mcp",
+              "title": "Model Context Protocol (MCP)",
+              "url": "https://modelcontextprotocol.io/",
+              "description": "连接大模型与外部工具/数据源的开放标准协议。",
+              "techStack": [
+                "AI",
+                "API"
+              ],
+              "toolType": "协议规范"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-ai-开源项目",
-          "name": "AI 开源项目",
+          "id": "swe-sub-prompt-engineering",
+          "name": "Prompt Engineering",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-hugging-face",
+              "id": "swe-link-openai-prompting-guide",
+              "title": "OpenAI Prompting Guide",
+              "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+              "description": "OpenAI 官方提示词工程策略与技巧指南。",
+              "techStack": [
+                "AI"
+              ],
+              "toolType": "最佳实践"
+            },
+            {
+              "id": "swe-link-anthropic-prompt-library",
+              "title": "Anthropic Prompt Library",
+              "url": "https://docs.anthropic.com/en/prompt-library/library",
+              "description": "Anthropic 官方场景化高质量提示词示例库。",
+              "techStack": [
+                "AI"
+              ],
+              "toolType": "提示词库"
+            },
+            {
+              "id": "swe-link-prompt-engineering-guide",
+              "title": "Prompt Engineering Guide",
+              "url": "https://www.promptingguide.ai/",
+              "description": "系统化提示词技术（CoT/ReAct/RAG）开源教程。",
+              "techStack": [
+                "AI"
+              ],
+              "toolType": "开源指南"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-本地推理与开源生态-open-source-local-llm",
+          "name": "本地推理与开源生态 Open Source & Local LLM",
+          "axis": "tech-stack",
+          "links": [
+            {
+              "id": "swe-link-hugging-face",
               "title": "Hugging Face",
               "url": "https://huggingface.co/",
-              "addedAt": 1794866234
+              "description": "Transformers、Diffusers 与开源 AI 基础设施门户。",
+              "techStack": [
+                "AI",
+                "Python"
+              ],
+              "toolType": "开源社区"
             },
             {
-              "id": "software-engineer-link-ollama",
+              "id": "swe-link-ollama",
               "title": "Ollama",
               "url": "https://ollama.com/",
-              "addedAt": 1794866234
+              "description": "一键本地拉取与运行开源大模型的轻量引擎。",
+              "techStack": [
+                "AI",
+                "CLI"
+              ],
+              "toolType": "本地推理"
+            },
+            {
+              "id": "swe-link-vllm-docs",
+              "title": "vLLM Docs",
+              "url": "https://docs.vllm.ai/",
+              "description": "PagedAttention 驱动的高吞吐开源 LLM 推理服务。",
+              "techStack": [
+                "Python",
+                "AI"
+              ],
+              "toolType": "推理引擎"
+            },
+            {
+              "id": "swe-link-llama-cpp",
+              "title": "llama.cpp",
+              "url": "https://github.com/ggml-org/llama.cpp",
+              "description": "纯 C/C++ 高效量化本地大模型推理引擎。",
+              "techStack": [
+                "C++",
+                "AI"
+              ],
+              "toolType": "本地推理"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-机器学习-ml",
-          "name": "机器学习 ML",
+          "id": "swe-sub-机器学习与数据科学-ml-data",
+          "name": "机器学习与数据科学 ML & Data",
+          "axis": "tech-stack",
           "links": [
             {
-              "id": "software-engineer-link-pytorch-docs",
+              "id": "swe-link-pytorch-docs",
               "title": "PyTorch Docs",
               "url": "https://pytorch.org/docs/stable/index.html",
-              "addedAt": 1794866234
+              "description": "学术与工业界主流深度学习框架官方文档。",
+              "techStack": [
+                "Python",
+                "PyTorch"
+              ],
+              "toolType": "ML 框架"
             },
             {
-              "id": "software-engineer-link-scikit-learn",
+              "id": "swe-link-scikit-learn",
               "title": "scikit-learn",
               "url": "https://scikit-learn.org/stable/",
-              "addedAt": 1794866234
+              "description": "经典 Python 机器学习算法库与用户指南。",
+              "techStack": [
+                "Python",
+                "ML"
+              ],
+              "toolType": "ML 框架"
+            },
+            {
+              "id": "swe-link-jax-docs",
+              "title": "JAX Docs",
+              "url": "https://docs.jax.dev/",
+              "description": "Google 高性能自动微分与 XLA 数值计算库。",
+              "techStack": [
+                "Python",
+                "ML"
+              ],
+              "toolType": "ML 框架"
+            },
+            {
+              "id": "swe-link-kaggle",
+              "title": "Kaggle",
+              "url": "https://www.kaggle.com/",
+              "description": "全球数据科学竞赛、公开数据集与 Notebook 平台。",
+              "techStack": [
+                "Python",
+                "Data"
+              ],
+              "toolType": "数据社区"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-07-测试与质量-testing",
-      "order": "07",
-      "name": "07 - 测试与质量 Testing",
+      "id": "swe-cat-08-测试与质量保障-testing-quality",
+      "order": "08",
+      "name": "08 - 测试与质量保障 Testing & Quality",
       "subCategories": [
         {
-          "id": "software-engineer-sub-单元测试-unit-testing",
+          "id": "swe-sub-单元测试-unit-testing",
           "name": "单元测试 Unit Testing",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-jest",
+              "id": "swe-link-vitest",
+              "title": "Vitest",
+              "url": "https://vitest.dev/",
+              "description": "Vite 原生兼容的极速现代前端单元测试框架。",
+              "techStack": [
+                "TypeScript",
+                "Vite"
+              ],
+              "toolType": "测试框架"
+            },
+            {
+              "id": "swe-link-jest",
               "title": "Jest",
               "url": "https://jestjs.io/docs/getting-started",
-              "addedAt": 1794866234
+              "description": "零配置生态完善的 JavaScript 单元测试框架。",
+              "techStack": [
+                "JavaScript",
+                "TypeScript"
+              ],
+              "toolType": "测试框架"
             },
             {
-              "id": "software-engineer-link-pytest",
+              "id": "swe-link-pytest",
               "title": "pytest",
               "url": "https://docs.pytest.org/",
-              "addedAt": 1794866234
+              "description": "Python 生态最流行的简洁可扩展测试框架。",
+              "techStack": [
+                "Python"
+              ],
+              "toolType": "测试框架"
+            },
+            {
+              "id": "swe-link-junit-5",
+              "title": "JUnit 5",
+              "url": "https://junit.org/junit5/docs/current/user-guide/",
+              "description": "Java/JVM 平台标准单元测试框架用户指南。",
+              "techStack": [
+                "Java"
+              ],
+              "toolType": "测试框架"
+            },
+            {
+              "id": "swe-link-go-testing-package",
+              "title": "Go testing Package",
+              "url": "https://pkg.go.dev/testing",
+              "description": "Go 标准库内置单元测试与基准测试文档。",
+              "techStack": [
+                "Go"
+              ],
+              "toolType": "测试框架"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-集成测试-integration",
-          "name": "集成测试 Integration",
+          "id": "swe-sub-集成与契约测试-integration",
+          "name": "集成与契约测试 Integration",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-testcontainers",
+              "id": "swe-link-testcontainers",
               "title": "Testcontainers",
               "url": "https://testcontainers.com/",
-              "addedAt": 1794866234
+              "description": "在测试中按需拉起真实容器依赖的开源框架。",
+              "techStack": [
+                "Docker",
+                "Testing"
+              ],
+              "toolType": "集成测试"
             },
             {
-              "id": "software-engineer-link-spring-testing",
+              "id": "swe-link-spring-testing",
               "title": "Spring Testing",
               "url": "https://docs.spring.io/spring-framework/reference/testing.html",
-              "addedAt": 1794866234
+              "description": "Spring 上下文切片测试与集成测试指南。",
+              "techStack": [
+                "Java",
+                "Spring"
+              ],
+              "toolType": "集成测试"
+            },
+            {
+              "id": "swe-link-msw-mock-service-worker",
+              "title": "MSW (Mock Service Worker)",
+              "url": "https://mswjs.io/docs/",
+              "description": "网络层拦截 REST/GraphQL 请求的 API Mock 库。",
+              "techStack": [
+                "TypeScript",
+                "API"
+              ],
+              "toolType": "Mock 工具"
+            },
+            {
+              "id": "swe-link-pact-docs",
+              "title": "Pact Docs",
+              "url": "https://docs.pact.io/",
+              "description": "微服务消费者驱动契约测试框架文档。",
+              "techStack": [
+                "API",
+                "Microservices"
+              ],
+              "toolType": "契约测试"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-e2e-测试",
-          "name": "E2E 测试",
+          "id": "swe-sub-端到端测试-e2e",
+          "name": "端到端测试 E2E",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-playwright",
+              "id": "swe-link-playwright",
               "title": "Playwright",
               "url": "https://playwright.dev/",
-              "addedAt": 1794866234
+              "description": "微软开源跨浏览器高可靠自动化 E2E 测试框架。",
+              "techStack": [
+                "TypeScript",
+                "Web"
+              ],
+              "toolType": "E2E 框架"
             },
             {
-              "id": "software-engineer-link-cypress",
+              "id": "swe-link-cypress",
               "title": "Cypress",
               "url": "https://www.cypress.io/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-自动化测试-automation",
-          "name": "自动化测试 Automation",
-          "links": [
+              "description": "交互式调试体验出色的前端 E2E 测试框架。",
+              "techStack": [
+                "JavaScript",
+                "Web"
+              ],
+              "toolType": "E2E 框架"
+            },
             {
-              "id": "software-engineer-link-selenium",
+              "id": "swe-link-selenium",
               "title": "Selenium",
               "url": "https://www.selenium.dev/documentation/",
-              "addedAt": 1794866234
+              "description": "多语言 WebDriver 浏览器自动化标准框架。",
+              "techStack": [
+                "Web",
+                "Testing"
+              ],
+              "toolType": "E2E 框架"
             },
             {
-              "id": "software-engineer-link-robot-framework",
+              "id": "swe-link-robot-framework",
               "title": "Robot Framework",
               "url": "https://robotframework.org/",
-              "addedAt": 1794866234
+              "description": "关键字驱动的通用验收测试自动化框架。",
+              "techStack": [
+                "Python",
+                "Testing"
+              ],
+              "toolType": "E2E 框架"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-性能与压力测试",
-          "name": "性能与压力测试",
+          "id": "swe-sub-性能与压测-load-testing",
+          "name": "性能与压测 Load Testing",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-k6",
-              "title": "k6",
+              "id": "swe-link-grafana-k6",
+              "title": "Grafana k6",
               "url": "https://grafana.com/docs/k6/latest/",
-              "addedAt": 1794866234
+              "description": "面向开发者的现代脚本化负载与压力测试工具。",
+              "techStack": [
+                "Go",
+                "JavaScript"
+              ],
+              "toolType": "压测工具"
             },
             {
-              "id": "software-engineer-link-apache-jmeter",
+              "id": "swe-link-apache-jmeter",
               "title": "Apache JMeter",
               "url": "https://jmeter.apache.org/",
-              "addedAt": 1794866234
+              "description": "经典多协议企业级负载与性能测试工具。",
+              "techStack": [
+                "Java"
+              ],
+              "toolType": "压测工具"
+            },
+            {
+              "id": "swe-link-locust",
+              "title": "Locust",
+              "url": "https://docs.locust.io/",
+              "description": "纯 Python 代码编写的分布式用户行为压测框架。",
+              "techStack": [
+                "Python"
+              ],
+              "toolType": "压测工具"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-代码质量-安全扫描",
-          "name": "代码质量 & 安全扫描",
+          "id": "swe-sub-代码质量-lint-与安全扫描",
+          "name": "代码质量、Lint 与安全扫描",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-sonarqube",
+              "id": "swe-link-sonarqube",
               "title": "SonarQube",
               "url": "https://www.sonarsource.com/products/sonarqube/",
-              "addedAt": 1794866234
+              "description": "多语言代码质量、技术债与安全漏洞扫描平台。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "静态分析"
             },
             {
-              "id": "software-engineer-link-owasp-dependency-check",
+              "id": "swe-link-eslint",
+              "title": "ESLint",
+              "url": "https://eslint.org/docs/latest/",
+              "description": "可插拔 JavaScript/TypeScript 静态代码检查工具。",
+              "techStack": [
+                "JavaScript",
+                "TypeScript"
+              ],
+              "toolType": "Linter"
+            },
+            {
+              "id": "swe-link-biome",
+              "title": "Biome",
+              "url": "https://biomejs.dev/",
+              "description": "Rust 编写的一体化极速前端 Formatter 与 Linter。",
+              "techStack": [
+                "Rust",
+                "TypeScript"
+              ],
+              "toolType": "Linter"
+            },
+            {
+              "id": "swe-link-ruff",
+              "title": "Ruff",
+              "url": "https://docs.astral.sh/ruff/",
+              "description": "Rust 编写的极速 Python Linter 与代码格式化器。",
+              "techStack": [
+                "Rust",
+                "Python"
+              ],
+              "toolType": "Linter"
+            },
+            {
+              "id": "swe-link-owasp-dependency-check",
               "title": "OWASP Dependency-Check",
               "url": "https://owasp.org/www-project-dependency-check/",
-              "addedAt": 1794866234
+              "description": "开源项目第三方依赖已知 CVE 漏洞检测工具。",
+              "techStack": [
+                "Security"
+              ],
+              "toolType": "安全扫描"
+            },
+            {
+              "id": "swe-link-snyk-docs",
+              "title": "Snyk Docs",
+              "url": "https://docs.snyk.io/",
+              "description": "代码、开源依赖与容器镜像开发者安全扫描平台。",
+              "techStack": [
+                "Security"
+              ],
+              "toolType": "安全扫描"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-08-学习与成长-learning",
-      "order": "08",
-      "name": "08 - 学习与成长 Learning",
+      "id": "swe-cat-09-学习与成长-learning",
+      "order": "09",
+      "name": "09 - 学习与成长 Learning",
       "subCategories": [
         {
-          "id": "software-engineer-sub-算法与数据结构",
-          "name": "算法与数据结构",
+          "id": "swe-sub-算法与数据结构-algorithms",
+          "name": "算法与数据结构 Algorithms",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-leetcode",
+              "id": "swe-link-leetcode",
               "title": "LeetCode",
               "url": "https://leetcode.com/",
-              "addedAt": 1794866234
+              "description": "经典算法题库与周赛练习平台。",
+              "techStack": [
+                "Algorithms"
+              ],
+              "toolType": "刷题平台"
             },
             {
-              "id": "software-engineer-link-visualgo",
+              "id": "swe-link-visualgo",
               "title": "VisuAlgo",
               "url": "https://visualgo.net/en",
-              "addedAt": 1794866234
+              "description": "数据结构与经典算法步骤动态可视化网站。",
+              "techStack": [
+                "Algorithms"
+              ],
+              "toolType": "可视化学习"
+            },
+            {
+              "id": "swe-link-neetcode",
+              "title": "NeetCode",
+              "url": "https://neetcode.io/",
+              "description": "按题型分类的高频算法路线图与讲解。",
+              "techStack": [
+                "Algorithms"
+              ],
+              "toolType": "刷题路线"
+            },
+            {
+              "id": "swe-link-cp-algorithms",
+              "title": "CP-Algorithms",
+              "url": "https://cp-algorithms.com/",
+              "description": "高质量竞赛与工程算法原理详尽百科。",
+              "techStack": [
+                "Algorithms",
+                "C++"
+              ],
+              "toolType": "算法百科"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-技术课程-courses",
-          "name": "技术课程 Courses",
+          "id": "swe-sub-系统化课程-courses",
+          "name": "系统化课程 Courses",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-mit-opencourseware",
+              "id": "swe-link-mit-opencourseware",
               "title": "MIT OpenCourseWare",
               "url": "https://ocw.mit.edu/",
-              "addedAt": 1794866234
+              "description": "麻省理工学院计算机科学免费公开课程库。",
+              "techStack": [
+                "CS"
+              ],
+              "toolType": "公开课"
             },
             {
-              "id": "software-engineer-link-freecodecamp",
+              "id": "swe-link-freecodecamp",
               "title": "freeCodeCamp",
               "url": "https://www.freecodecamp.org/",
-              "addedAt": 1794866234
+              "description": "免费交互式全栈与数据科学认证课程。",
+              "techStack": [
+                "Web",
+                "Python"
+              ],
+              "toolType": "互动课程"
+            },
+            {
+              "id": "swe-link-the-odin-project",
+              "title": "The Odin Project",
+              "url": "https://www.theodinproject.com/",
+              "description": "项目驱动的开源全栈 Web 开发自学路线。",
+              "techStack": [
+                "Web",
+                "JavaScript"
+              ],
+              "toolType": "开源课程"
+            },
+            {
+              "id": "swe-link-roadmap-sh",
+              "title": "Roadmap.sh",
+              "url": "https://roadmap.sh/",
+              "description": "社区维护的各方向软件工程师技能树与路线图。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "学习路线"
+            },
+            {
+              "id": "swe-link-full-stack-open",
+              "title": "Full Stack Open",
+              "url": "https://fullstackopen.com/en/",
+              "description": "赫尔辛基大学现代 JavaScript 全栈高质量公开课。",
+              "techStack": [
+                "React",
+                "Node.js",
+                "TypeScript"
+              ],
+              "toolType": "公开课"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-技术博客-blogs",
-          "name": "技术博客 Blogs",
+          "id": "swe-sub-经典技术博客-blogs",
+          "name": "经典技术博客 Blogs",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-martin-fowler",
+              "id": "swe-link-martin-fowler",
               "title": "Martin Fowler",
               "url": "https://martinfowler.com/",
-              "addedAt": 1794866234
+              "description": "软件架构、重构与敏捷工程思想殿堂级博客。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "技术博客"
             },
             {
-              "id": "software-engineer-link-julia-evans",
+              "id": "swe-link-julia-evans",
               "title": "Julia Evans",
               "url": "https://jvns.ca/",
-              "addedAt": 1794866234
+              "description": "生动漫画图解 Linux、网络、Git 与底层系统原理。",
+              "techStack": [
+                "Linux",
+                "Networking"
+              ],
+              "toolType": "技术博客"
+            },
+            {
+              "id": "swe-link-overreacted-dan-abramov",
+              "title": "Overreacted (Dan Abramov)",
+              "url": "https://overreacted.io/",
+              "description": "深入浅出的 React 设计哲学与前端心智模型文章。",
+              "techStack": [
+                "React",
+                "JavaScript"
+              ],
+              "toolType": "技术博客"
+            },
+            {
+              "id": "swe-link-the-pragmatic-engineer",
+              "title": "The Pragmatic Engineer",
+              "url": "https://blog.pragmaticengineer.com/",
+              "description": "大型科技公司工程文化、架构与研发管理深度分析。",
+              "techStack": [
+                "Engineering"
+              ],
+              "toolType": "工程专栏"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-开源项目-open-source",
-          "name": "开源项目 Open Source",
+          "id": "swe-sub-开源社区与发现-open-source",
+          "name": "开源社区与发现 Open Source",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-github-trending",
+              "id": "swe-link-github-trending",
               "title": "GitHub Trending",
               "url": "https://github.com/trending",
-              "addedAt": 1794866234
+              "description": "每日/每周热门开源项目榜单。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "开源趋势"
             },
             {
-              "id": "software-engineer-link-good-first-issue",
+              "id": "swe-link-good-first-issue",
               "title": "Good First Issue",
               "url": "https://goodfirstissue.dev/",
-              "addedAt": 1794866234
+              "description": "面向新手的友好开源贡献 Issue 聚合导航。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "开源入门"
+            },
+            {
+              "id": "swe-link-awesome-lists",
+              "title": "Awesome Lists",
+              "url": "https://github.com/sindresorhus/awesome",
+              "description": "GitHub 最权威的各技术领域精选资源总索引。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "精选索引"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-技术社区-communities",
-          "name": "技术社区 Communities",
+          "id": "swe-sub-问答与开发者社区-communities",
+          "name": "问答与开发者社区 Communities",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-stack-overflow",
+              "id": "swe-link-stack-overflow",
               "title": "Stack Overflow",
               "url": "https://stackoverflow.com/",
-              "addedAt": 1794866234
+              "description": "全球开发者技术问题问答知识库。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "问答社区"
             },
             {
-              "id": "software-engineer-link-dev-community",
+              "id": "swe-link-dev-community",
               "title": "DEV Community",
               "url": "https://dev.to/",
-              "addedAt": 1794866234
+              "description": "活跃的开发者经验分享与技术文章社区。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "开发者社区"
+            },
+            {
+              "id": "swe-link-lobste-rs",
+              "title": "Lobste.rs",
+              "url": "https://lobste.rs/",
+              "description": "高信噪比邀请制计算机技术讨论社区。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术社区"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-面试准备-interviews",
-          "name": "面试准备 Interviews",
+          "id": "swe-sub-面试与职业准备-interviews",
+          "name": "面试与职业准备 Interviews",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-leetcode-2",
-              "title": "LeetCode",
-              "url": "https://leetcode.com/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-tech-interview-handbook",
+              "id": "swe-link-tech-interview-handbook",
               "title": "Tech Interview Handbook",
               "url": "https://www.techinterviewhandbook.org/",
-              "addedAt": 1794866234
+              "description": "开源系统化软件工程师算法与行为面试指南。",
+              "techStack": [
+                "Algorithms",
+                "Career"
+              ],
+              "toolType": "面试指南"
+            },
+            {
+              "id": "swe-link-system-design-interview-guide",
+              "title": "System Design Interview Guide",
+              "url": "https://github.com/karanpratapsingh/system-design",
+              "description": "开源系统设计核心概念与高频架构面试题册。",
+              "techStack": [
+                "Architecture",
+                "Career"
+              ],
+              "toolType": "面试指南"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-书籍-books",
-          "name": "书籍 Books",
+          "id": "swe-sub-技术出版与书籍-books",
+          "name": "技术出版与书籍 Books",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-the-pragmatic-bookshelf",
+              "id": "swe-link-the-pragmatic-bookshelf",
               "title": "The Pragmatic Bookshelf",
               "url": "https://pragprog.com/",
-              "addedAt": 1794866234
+              "description": "聚焦实用软件工程与编程技艺的知名出版社。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术出版"
             },
             {
-              "id": "software-engineer-link-o-reilly-learning",
+              "id": "swe-link-o-reilly-learning",
               "title": "O’Reilly Learning",
               "url": "https://www.oreilly.com/",
-              "addedAt": 1794866234
+              "description": "动物书系列与在线技术图书学习平台。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术出版"
+            },
+            {
+              "id": "swe-link-manning-publications",
+              "title": "Manning Publications",
+              "url": "https://www.manning.com/",
+              "description": "In Action 系列实战技术图书出版社。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术出版"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-09-协作与效率-productivity",
-      "order": "09",
-      "name": "09 - 协作与效率 Productivity",
+      "id": "swe-cat-10-协作与工程效率-productivity",
+      "order": "10",
+      "name": "10 - 协作与工程效率 Productivity",
       "subCategories": [
         {
-          "id": "software-engineer-sub-项目管理-project-management",
-          "name": "项目管理 Project Management",
-          "links": [
-            {
-              "id": "software-engineer-link-linear-2",
-              "title": "Linear",
-              "url": "https://linear.app/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-jira",
-              "title": "Jira",
-              "url": "https://www.atlassian.com/software/jira",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-知识管理-knowledge-base",
+          "id": "swe-sub-知识管理-knowledge-base",
           "name": "知识管理 Knowledge Base",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-notion",
-              "title": "Notion",
-              "url": "https://www.notion.so/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-obsidian",
+              "id": "swe-link-obsidian",
               "title": "Obsidian",
               "url": "https://obsidian.md/",
-              "addedAt": 1794866234
+              "description": "基于本地 Markdown 双向链接的个人知识库。",
+              "techStack": [
+                "Markdown"
+              ],
+              "toolType": "笔记工具"
+            },
+            {
+              "id": "swe-link-logseq",
+              "title": "Logseq",
+              "url": "https://logseq.com/",
+              "description": "开源本地优先大纲式双链笔记工具。",
+              "techStack": [
+                "Markdown"
+              ],
+              "toolType": "笔记工具"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-在线协作-collaboration",
-          "name": "在线协作 Collaboration",
+          "id": "swe-sub-在线白板与协作-collaboration",
+          "name": "在线白板与协作 Collaboration",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-google-docs",
+              "id": "swe-link-google-docs",
               "title": "Google Docs",
               "url": "https://docs.google.com/",
-              "addedAt": 1794866234
+              "description": "实时多人协作云端文档编辑器。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "文档协作"
             },
             {
-              "id": "software-engineer-link-miro",
+              "id": "swe-link-miro",
               "title": "Miro",
               "url": "https://miro.com/",
-              "addedAt": 1794866234
+              "description": "团队头脑风暴、事件风暴与流程梳理白板。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "在线白板"
+            },
+            {
+              "id": "swe-link-figma",
+              "title": "Figma",
+              "url": "https://www.figma.com/",
+              "description": "研发与设计协同评审、标注与原型工具。",
+              "techStack": [
+                "UI",
+                "Design"
+              ],
+              "toolType": "设计协作"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-图表与设计-diagrams",
-          "name": "图表与设计 Diagrams",
+          "id": "swe-sub-架构图表与绘图-diagrams",
+          "name": "架构图表与绘图 Diagrams",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-diagrams-net",
-              "title": "diagrams.net",
+              "id": "swe-link-diagrams-net-draw-io",
+              "title": "diagrams.net (draw.io)",
               "url": "https://app.diagrams.net/",
-              "addedAt": 1794866234
+              "description": "免费开源、支持本地存储的专业架构流程图工具。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "绘图工具"
             },
             {
-              "id": "software-engineer-link-excalidraw",
+              "id": "swe-link-excalidraw",
               "title": "Excalidraw",
               "url": "https://excalidraw.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-时间管理",
-          "name": "时间管理",
-          "links": [
-            {
-              "id": "software-engineer-link-google-calendar-2",
-              "title": "Google Calendar",
-              "url": "https://calendar.google.com/",
-              "addedAt": 1794866234
+              "description": "手绘风格开源虚拟白板与系统草图工具。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "绘图工具"
             },
             {
-              "id": "software-engineer-link-todoist",
-              "title": "Todoist",
-              "url": "https://todoist.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-写作与文档",
-          "name": "写作与文档",
-          "links": [
-            {
-              "id": "software-engineer-link-markdown-guide",
-              "title": "Markdown Guide",
-              "url": "https://www.markdownguide.org/",
-              "addedAt": 1794866234
-            },
-            {
-              "id": "software-engineer-link-mermaid",
+              "id": "swe-link-mermaid",
               "title": "Mermaid",
               "url": "https://mermaid.js.org/",
-              "addedAt": 1794866234
+              "description": "基于 Markdown 文本语法生成流程图/时序图/架构图。",
+              "techStack": [
+                "Markdown",
+                "Architecture"
+              ],
+              "toolType": "文本绘图"
+            },
+            {
+              "id": "swe-link-plantuml",
+              "title": "PlantUML",
+              "url": "https://plantuml.com/",
+              "description": "文本驱动的 UML 时序图、类图与组件图生成工具。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "文本绘图"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-时间与任务管理-time-management",
+          "name": "时间与任务管理 Time Management",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-todoist",
+              "title": "Todoist",
+              "url": "https://todoist.com/",
+              "description": "简洁高效的个人与项目待办清单工具。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "任务管理"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-技术写作与文档工具-tech-writing",
+          "name": "技术写作与文档工具 Tech Writing",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-markdown-guide",
+              "title": "Markdown Guide",
+              "url": "https://www.markdownguide.org/",
+              "description": "完整 Markdown 与 GFM 扩展语法参考手册。",
+              "techStack": [
+                "Markdown"
+              ],
+              "toolType": "语法参考"
+            },
+            {
+              "id": "swe-link-docusaurus",
+              "title": "Docusaurus",
+              "url": "https://docusaurus.io/",
+              "description": "Meta 开源的现代技术文档与博客静态站生成器。",
+              "techStack": [
+                "React",
+                "Markdown"
+              ],
+              "toolType": "文档站点"
+            },
+            {
+              "id": "swe-link-vitepress",
+              "title": "VitePress",
+              "url": "https://vitepress.dev/",
+              "description": "Vite 与 Vue 驱动的极速 Markdown 技术文档框架。",
+              "techStack": [
+                "Vue",
+                "Vite"
+              ],
+              "toolType": "文档站点"
+            },
+            {
+              "id": "swe-link-mintlify",
+              "title": "Mintlify",
+              "url": "https://mintlify.com/docs",
+              "description": "面向开发者 API 与 SDK 的现代托管文档平台。",
+              "techStack": [
+                "API",
+                "Markdown"
+              ],
+              "toolType": "文档站点"
             }
           ]
         }
       ]
     },
     {
-      "id": "software-engineer-cat-10-技术资讯-tech-news",
-      "order": "10",
-      "name": "10 - 技术资讯 Tech News",
+      "id": "swe-cat-11-技术资讯与归档-tech-news-archive",
+      "order": "11",
+      "name": "11 - 技术资讯与归档 Tech News & Archive",
       "subCategories": [
         {
-          "id": "software-engineer-sub-技术新闻-news",
-          "name": "技术新闻 News",
+          "id": "swe-sub-技术新闻与社区-news",
+          "name": "技术新闻与社区 News",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-hacker-news",
+              "id": "swe-link-hacker-news",
               "title": "Hacker News",
               "url": "https://news.ycombinator.com/",
-              "addedAt": 1794866234
+              "description": "Y Combinator 旗下全球工程师前沿资讯社区。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术新闻"
             },
             {
-              "id": "software-engineer-link-infoq",
+              "id": "swe-link-infoq",
               "title": "InfoQ",
               "url": "https://www.infoq.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-技术趋势-trends",
-          "name": "技术趋势 Trends",
-          "links": [
-            {
-              "id": "software-engineer-link-github-trending-2",
-              "title": "GitHub Trending",
-              "url": "https://github.com/trending",
-              "addedAt": 1794866234
+              "description": "企业软件架构、云原生与工程实践深度媒体。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "技术新闻"
             },
             {
-              "id": "software-engineer-link-thoughtworks-technology-radar-2",
-              "title": "Thoughtworks Technology Radar",
-              "url": "https://www.thoughtworks.com/radar",
-              "addedAt": 1794866234
+              "id": "swe-link-ars-technica",
+              "title": "Ars Technica",
+              "url": "https://arstechnica.com/",
+              "description": "硬核科技、系统底层与开源生态深度报道。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术新闻"
+            },
+            {
+              "id": "swe-link-the-new-stack",
+              "title": "The New Stack",
+              "url": "https://thenewstack.io/",
+              "description": "云原生、Kubernetes 与现代开发工具资讯。",
+              "techStack": [
+                "Cloud",
+                "DevOps"
+              ],
+              "toolType": "技术新闻"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-weekly-newsletters",
-          "name": "Weekly Newsletters",
+          "id": "swe-sub-技术趋势与周刊-newsletters",
+          "name": "技术趋势与周刊 Newsletters",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-javascript-weekly",
+              "id": "swe-link-javascript-weekly",
               "title": "JavaScript Weekly",
               "url": "https://javascriptweekly.com/",
-              "addedAt": 1794866234
+              "description": "每周精选前端与 JavaScript 生态动态。",
+              "techStack": [
+                "JavaScript",
+                "TypeScript"
+              ],
+              "toolType": "技术周刊"
             },
             {
-              "id": "software-engineer-link-tldr-newsletter",
+              "id": "swe-link-tldr-newsletter",
               "title": "TLDR Newsletter",
               "url": "https://tldr.tech/",
-              "addedAt": 1794866234
+              "description": "每日 5 分钟科技、AI 与编程要闻速递。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术周刊"
+            },
+            {
+              "id": "swe-link-bytebytego-newsletter",
+              "title": "ByteByteGo Newsletter",
+              "url": "https://blog.bytebytego.com/",
+              "description": "每周深度图解一篇分布式系统或工程架构专题。",
+              "techStack": [
+                "Architecture"
+              ],
+              "toolType": "技术周刊"
+            },
+            {
+              "id": "swe-link-statuscode-weekly",
+              "title": "StatusCode Weekly",
+              "url": "https://weekly.statuscode.com/",
+              "description": "覆盖全栈工程与后端架构的精选周刊。",
+              "techStack": [
+                "General"
+              ],
+              "toolType": "技术周刊"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-产品与创业",
-          "name": "产品与创业",
+          "id": "swe-sub-产品与独立开发-products",
+          "name": "产品与独立开发 Products",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-product-hunt",
+              "id": "swe-link-product-hunt",
               "title": "Product Hunt",
               "url": "https://www.producthunt.com/",
-              "addedAt": 1794866234
+              "description": "每日新上线开发者工具与科技产品榜。",
+              "techStack": [
+                "Product"
+              ],
+              "toolType": "产品发现"
             },
             {
-              "id": "software-engineer-link-y-combinator",
+              "id": "swe-link-y-combinator",
               "title": "Y Combinator",
               "url": "https://www.ycombinator.com/",
-              "addedAt": 1794866234
+              "description": "YC 创业文章、开源项目与初创公司目录。",
+              "techStack": [
+                "Product"
+              ],
+              "toolType": "创业社区"
+            },
+            {
+              "id": "swe-link-indie-hackers",
+              "title": "Indie Hackers",
+              "url": "https://www.indiehackers.com/",
+              "description": "独立开发者产品增长与变现经验社区。",
+              "techStack": [
+                "Product"
+              ],
+              "toolType": "独立开发"
             }
           ]
         },
         {
-          "id": "software-engineer-sub-开发者大会-conferences",
+          "id": "swe-sub-开发者大会-conferences",
           "name": "开发者大会 Conferences",
+          "axis": "tool-type",
           "links": [
             {
-              "id": "software-engineer-link-google-i-o",
+              "id": "swe-link-google-i-o",
               "title": "Google I/O",
               "url": "https://io.google/",
-              "addedAt": 1794866234
+              "description": "Google 年度 Web、Android、Cloud 与 AI 大会。",
+              "techStack": [
+                "Web",
+                "Android",
+                "AI"
+              ],
+              "toolType": "开发者大会"
             },
             {
-              "id": "software-engineer-link-microsoft-build",
+              "id": "swe-link-microsoft-build",
               "title": "Microsoft Build",
               "url": "https://build.microsoft.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "software-engineer-cat-11-临时与归档-archive",
-      "order": "11",
-      "name": "11 - 临时与归档 Archive",
-      "subCategories": [
-        {
-          "id": "software-engineer-sub-inbox-待整理",
-          "name": "Inbox 待整理",
-          "links": [
-            {
-              "id": "software-engineer-link-raindrop-io-2",
-              "title": "Raindrop.io",
-              "url": "https://raindrop.io/",
-              "addedAt": 1794866234
+              "description": "微软年度开发者与云/AI 生态大会。",
+              "techStack": [
+                "Azure",
+                ".NET",
+                "AI"
+              ],
+              "toolType": "开发者大会"
             },
             {
-              "id": "software-engineer-link-github-stars",
+              "id": "swe-link-apple-wwdc",
+              "title": "Apple WWDC",
+              "url": "https://developer.apple.com/wwdc/",
+              "description": "Apple 全球开发者大会主题演讲与技术视频库。",
+              "techStack": [
+                "iOS",
+                "Swift"
+              ],
+              "toolType": "开发者大会"
+            },
+            {
+              "id": "swe-link-kubecon-cloudnativecon",
+              "title": "KubeCon + CloudNativeCon",
+              "url": "https://www.cncf.io/kubecon-cloudnativecon-events/",
+              "description": "CNCF 云原生旗舰技术大会与演讲资料。",
+              "techStack": [
+                "Kubernetes",
+                "Cloud"
+              ],
+              "toolType": "开发者大会"
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-网页存档与书签维护-archive",
+          "name": "网页存档与书签维护 Archive",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "swe-link-github-stars",
               "title": "GitHub Stars",
               "url": "https://github.com/stars",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-本周阅读",
-          "name": "本周阅读",
-          "links": [
+              "description": "个人 GitHub 开源项目收藏列表管理。",
+              "techStack": [
+                "Git"
+              ],
+              "toolType": "收藏管理"
+            },
             {
-              "id": "software-engineer-link-feedly",
+              "id": "swe-link-feedly",
               "title": "Feedly",
               "url": "https://feedly.com/",
-              "addedAt": 1794866234
+              "description": "技术博客与资讯源 RSS 订阅聚合器。",
+              "techStack": [
+                "RSS"
+              ],
+              "toolType": "RSS 阅读"
             },
             {
-              "id": "software-engineer-link-inoreader",
+              "id": "swe-link-inoreader",
               "title": "Inoreader",
               "url": "https://www.inoreader.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-历史项目",
-          "name": "历史项目",
-          "links": [
-            {
-              "id": "software-engineer-link-github-repositories",
-              "title": "GitHub Repositories",
-              "url": "https://github.com/",
-              "addedAt": 1794866234
+              "description": "支持规则过滤的高级 RSS 技术资讯阅读器。",
+              "techStack": [
+                "RSS"
+              ],
+              "toolType": "RSS 阅读"
             },
             {
-              "id": "software-engineer-link-gitlab-projects",
-              "title": "GitLab Projects",
-              "url": "https://gitlab.com/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-低频资源",
-          "name": "低频资源",
-          "links": [
-            {
-              "id": "software-engineer-link-internet-archive",
+              "id": "swe-link-internet-archive",
               "title": "Internet Archive",
               "url": "https://archive.org/",
-              "addedAt": 1794866234
+              "description": "全球数字图书馆与公开技术资料档案馆。",
+              "techStack": [
+                "Archive"
+              ],
+              "toolType": "网页存档"
             },
             {
-              "id": "software-engineer-link-wayback-machine",
+              "id": "swe-link-wayback-machine",
               "title": "Wayback Machine",
               "url": "https://web.archive.org/",
-              "addedAt": 1794866234
-            }
-          ]
-        },
-        {
-          "id": "software-engineer-sub-过期待清理",
-          "name": "过期待清理",
-          "links": [
-            {
-              "id": "software-engineer-link-raindrop-io-3",
-              "title": "Raindrop.io",
-              "url": "https://raindrop.io/",
-              "addedAt": 1794866234
+              "description": "历史网页快照回溯与失效文档抢救工具。",
+              "techStack": [
+                "Archive"
+              ],
+              "toolType": "网页存档"
             },
             {
-              "id": "software-engineer-link-bookmark-os",
+              "id": "swe-link-bookmark-os",
               "title": "Bookmark OS",
               "url": "https://bookmarkos.com/",
-              "addedAt": 1794866234
+              "description": "在线书签整理与失效链接清理工具。",
+              "techStack": [
+                "Archive"
+              ],
+              "toolType": "书签管理"
             }
           ]
         }

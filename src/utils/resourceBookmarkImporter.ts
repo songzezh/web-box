@@ -9,6 +9,7 @@ import type {
   ResourceLink,
   ResourceScope,
   ResourceSubCategory,
+  ResourceTertiaryCategory,
 } from "../types/resource.ts";
 
 export interface ParseBookmarksOptions {
@@ -273,6 +274,7 @@ function buildCategoriesFromNodes(
 ): ResourceCategory[] {
   const nextCatId = createStableIdFactory(`${scopeId}-cat`);
   const nextSubId = createStableIdFactory(`${scopeId}-sub`);
+  const nextTertId = createStableIdFactory(`${scopeId}-tert`);
   const nextLinkId = createStableIdFactory(`${scopeId}-link`);
 
   const categories: ResourceCategory[] = [];
@@ -301,12 +303,43 @@ function buildCategoriesFromNodes(
           ...(child.addedAt !== undefined ? { addedAt: child.addedAt } : {}),
         });
       } else {
-        const subLinks = collectAllLinks(child.children, nextLinkId);
-        subCategories.push({
-          id: nextSubId(child.name, "sub"),
-          name: child.name,
-          links: subLinks,
-        });
+        // Optional level-3: only populate subCategories when child actually contains subfolders
+        const childFolders = child.children.filter(
+          (grandChild): grandChild is RawFolderNode => grandChild.kind === "folder",
+        );
+        const childDirectLinks = child.children
+          .filter(
+            (grandChild): grandChild is RawBookmarkNode => grandChild.kind === "link",
+          )
+          .map((linkNode) => ({
+            id: nextLinkId(linkNode.title, "link"),
+            title: linkNode.title,
+            url: linkNode.url,
+            ...(linkNode.addedAt !== undefined ? { addedAt: linkNode.addedAt } : {}),
+          }));
+
+        if (childFolders.length > 0) {
+          const tertiaries: ResourceTertiaryCategory[] = childFolders.map(
+            (tertFolder) => ({
+              id: nextTertId(tertFolder.name, "tert"),
+              name: tertFolder.name,
+              links: collectAllLinks(tertFolder.children, nextLinkId),
+            }),
+          );
+          const subEntry: ResourceSubCategory = {
+            id: nextSubId(child.name, "sub"),
+            name: child.name,
+            ...(childDirectLinks.length > 0 ? { links: childDirectLinks } : {}),
+            subCategories: tertiaries,
+          };
+          subCategories.push(subEntry);
+        } else {
+          subCategories.push({
+            id: nextSubId(child.name, "sub"),
+            name: child.name,
+            links: childDirectLinks,
+          });
+        }
       }
     }
 
@@ -344,21 +377,53 @@ function buildCategoriesFromNodes(
   return categories;
 }
 
-/** Count scopes, primary categories, subcategories, and links. */
+/** Count links under one subcategory (including optional level-3 subcategories). */
+export function countSubCategoryLinks(sub: ResourceSubCategory): number {
+  let count = sub.links?.length ?? 0;
+  if (sub.subCategories) {
+    for (const tert of sub.subCategories) {
+      count += tert.links.length;
+    }
+  }
+  return count;
+}
+
+/** Count links under one primary category recursively. */
+export function countCategoryLinks(cat: ResourceCategory): number {
+  return cat.subCategories.reduce(
+    (sum, sub) => sum + countSubCategoryLinks(sub),
+    0,
+  );
+}
+
+/** Count scopes, primary categories, subcategories, tertiary categories, and links. */
 export function countScopeStats(scopes: readonly ResourceScope[]) {
   let categories = 0;
   let subCategories = 0;
+  let tertiaryCategories = 0;
   let links = 0;
   for (const scope of scopes) {
     categories += scope.categories.length;
     for (const cat of scope.categories) {
       subCategories += cat.subCategories.length;
       for (const sub of cat.subCategories) {
-        links += sub.links.length;
+        links += sub.links?.length ?? 0;
+        if (sub.subCategories) {
+          tertiaryCategories += sub.subCategories.length;
+          for (const tert of sub.subCategories) {
+            links += tert.links.length;
+          }
+        }
       }
     }
   }
-  return { scopes: scopes.length, categories, subCategories, links };
+  return {
+    scopes: scopes.length,
+    categories,
+    subCategories,
+    tertiaryCategories,
+    links,
+  };
 }
 
 /**
@@ -547,9 +612,17 @@ export function mergeResourceScopes(
   const existingSubIds = new Set(
     baseScope.categories.flatMap((c) => c.subCategories.map((s) => s.id)),
   );
+  const existingTertIds = new Set(
+    baseScope.categories.flatMap((c) =>
+      c.subCategories.flatMap((s) => (s.subCategories ?? []).map((t) => t.id)),
+    ),
+  );
   const existingLinkIds = new Set(
     baseScope.categories.flatMap((c) =>
-      c.subCategories.flatMap((s) => s.links.map((l) => l.id)),
+      c.subCategories.flatMap((s) => [
+        ...(s.links ?? []).map((l) => l.id),
+        ...(s.subCategories ?? []).flatMap((t) => t.links.map((l) => l.id)),
+      ]),
     ),
   );
 
@@ -561,6 +634,49 @@ export function mergeResourceScopes(
     }
     set.add(id);
     return id;
+  };
+
+  const mergeLinksIntoList = (
+    targetList: ResourceLink[],
+    incomingLinks: readonly ResourceLink[],
+  ): boolean => {
+    let changed = false;
+    const existingUrlSet = new Set(
+      targetList.map((l) => normalizeBookmarkUrl(l.url)),
+    );
+    for (const incomingLink of incomingLinks) {
+      const safeUrl = sanitizeHttpUrl(incomingLink.url);
+      if (!safeUrl) continue;
+      const normUrl = normalizeBookmarkUrl(safeUrl);
+      if (existingUrlSet.has(normUrl)) {
+        stats.skippedDuplicates++;
+        continue;
+      }
+      existingUrlSet.add(normUrl);
+      const linkId = ensureUniqueId(
+        existingLinkIds,
+        `${baseScope.id}-link-${toKebabId(incomingLink.title, "link")}`,
+      );
+      targetList.push({
+        id: linkId,
+        title: incomingLink.title,
+        url: safeUrl,
+        ...(incomingLink.description
+          ? { description: incomingLink.description }
+          : {}),
+        ...(incomingLink.tags?.length ? { tags: [...incomingLink.tags] } : {}),
+        ...(incomingLink.techStack?.length
+          ? { techStack: [...incomingLink.techStack] }
+          : {}),
+        ...(incomingLink.toolType ? { toolType: incomingLink.toolType } : {}),
+        ...(incomingLink.addedAt !== undefined
+          ? { addedAt: incomingLink.addedAt }
+          : {}),
+      });
+      stats.addedLinks++;
+      changed = true;
+    }
+    return changed;
   };
 
   const touchedCategoryIds = new Set<string>();
@@ -604,44 +720,49 @@ export function mergeResourceScopes(
           targetSub = {
             id: subId,
             name: incomingSub.name,
-            links: [],
+            ...(incomingSub.axis ? { axis: incomingSub.axis } : {}),
+            ...(incomingSub.subCategories?.length ? {} : { links: [] }),
           };
           targetCat.subCategories.push(targetSub);
           stats.addedSubCategories++;
           catModified = true;
         }
 
-        const existingUrlSet = new Set(
-          targetSub.links.map((l) => normalizeBookmarkUrl(l.url)),
-        );
-
-        for (const incomingLink of incomingSub.links) {
-          const safeUrl = sanitizeHttpUrl(incomingLink.url);
-          if (!safeUrl) continue;
-          const normUrl = normalizeBookmarkUrl(safeUrl);
-          if (existingUrlSet.has(normUrl)) {
-            stats.skippedDuplicates++;
-            continue;
+        // Merge direct links on the subcategory if present
+        if (incomingSub.links && incomingSub.links.length > 0) {
+          if (!targetSub.links) targetSub.links = [];
+          if (mergeLinksIntoList(targetSub.links, incomingSub.links)) {
+            catModified = true;
           }
-          existingUrlSet.add(normUrl);
-          const linkId = ensureUniqueId(
-            existingLinkIds,
-            `${baseScope.id}-link-${toKebabId(incomingLink.title, "link")}`,
-          );
-          targetSub.links.push({
-            id: linkId,
-            title: incomingLink.title,
-            url: safeUrl,
-            ...(incomingLink.description
-              ? { description: incomingLink.description }
-              : {}),
-            ...(incomingLink.tags?.length ? { tags: [...incomingLink.tags] } : {}),
-            ...(incomingLink.addedAt !== undefined
-              ? { addedAt: incomingLink.addedAt }
-              : {}),
-          });
-          stats.addedLinks++;
-          catModified = true;
+        }
+
+        // Merge optional level-3 subcategories if present
+        if (incomingSub.subCategories && incomingSub.subCategories.length > 0) {
+          if (!targetSub.subCategories) targetSub.subCategories = [];
+          for (const incomingTert of incomingSub.subCategories) {
+            const tertKey = normalizeLabelKey(incomingTert.name);
+            let targetTert = targetSub.subCategories.find(
+              (t) => normalizeLabelKey(t.name) === tertKey,
+            );
+            if (!targetTert) {
+              const tertId = ensureUniqueId(
+                existingTertIds,
+                `${baseScope.id}-tert-${toKebabId(incomingTert.name, "tert")}`,
+              );
+              targetTert = {
+                id: tertId,
+                name: incomingTert.name,
+                ...(incomingTert.axis ? { axis: incomingTert.axis } : {}),
+                links: [],
+              };
+              targetSub.subCategories.push(targetTert);
+              stats.addedSubCategories++;
+              catModified = true;
+            }
+            if (mergeLinksIntoList(targetTert.links, incomingTert.links)) {
+              catModified = true;
+            }
+          }
         }
       }
 
@@ -723,13 +844,29 @@ export function serializeScopesToChromeHtml(
         );
         lines.push("            <DL><p>");
 
-        for (const link of subCategory.links) {
+        for (const link of subCategory.links ?? []) {
           const safeUrl = sanitizeHttpUrl(link.url);
           if (!safeUrl) continue;
           const addDate = link.addedAt ?? nowSeconds;
           lines.push(
             `                <DT><A HREF="${escapeHtml(safeUrl)}" ADD_DATE="${addDate}">${escapeHtml(link.title)}</A>`,
           );
+        }
+
+        for (const tert of subCategory.subCategories ?? []) {
+          lines.push(
+            `                <DT><H3 ADD_DATE="${nowSeconds}" LAST_MODIFIED="${nowSeconds}">${escapeHtml(tert.name)}</H3>`,
+          );
+          lines.push("                <DL><p>");
+          for (const link of tert.links) {
+            const safeUrl = sanitizeHttpUrl(link.url);
+            if (!safeUrl) continue;
+            const addDate = link.addedAt ?? nowSeconds;
+            lines.push(
+              `                    <DT><A HREF="${escapeHtml(safeUrl)}" ADD_DATE="${addDate}">${escapeHtml(link.title)}</A>`,
+            );
+          }
+          lines.push("                </DL><p>");
         }
 
         lines.push("            </DL><p>");

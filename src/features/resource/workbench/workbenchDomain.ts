@@ -1,11 +1,8 @@
 /**
  * @file Pure-function domain helpers for the Usage-Scope Resource Workbench:
- * scope-level & cross-scope fuzzy search with normalized URL deduplication,
- * deterministic domain monogram badges (zero third-party favicon requests),
+ * scope-level & cross-scope fuzzy search (including optional level-3 categories)
+ * with normalized URL deduplication, deterministic domain monogram badges,
  * and bilingual label formatting.
- *
- * 按使用范围组织的资源工作台纯函数领域逻辑：范围过滤、跨范围 URL 去重模糊检索、
- * 本地确定性字母配色徽标（零第三方 Favicon 请求）与双语名称格式化。
  */
 import type {
   EnrichedScopeLink,
@@ -14,6 +11,7 @@ import type {
   ResourceScope,
   ResourceScopePathBadge,
   ResourceSubCategory,
+  ResourceTertiaryCategory,
 } from "../../../types/resource.ts";
 import {
   extractDomain,
@@ -38,10 +36,7 @@ export interface SiteBadgeInfo {
   domain: string;
 }
 
-/**
- * Derive a deterministic monogram and color index locally from domain/title
- * without issuing any external network or favicon requests.
- */
+/** Derive a deterministic monogram and color index locally from domain/title. */
 export function getSiteBadge(title: string, url: string): SiteBadgeInfo {
   const domain = extractDomain(url);
   let hash = 0;
@@ -61,13 +56,14 @@ export function getBadgeColors(colorIndex: number) {
   return BADGE_PALETTE[colorIndex % BADGE_PALETTE.length];
 }
 
-/** Check whether a link and its scope/category context match space-separated query tokens. */
+/** Check whether a link and its hierarchy context (up to optional level-3) match query tokens. */
 export function matchesScopeQuery(
   entry: {
     link: ResourceLink;
     scopeName: string;
     categoryName: string;
     subCategoryName: string;
+    tertiaryCategoryName?: string;
   },
   rawQuery: string,
 ): boolean {
@@ -84,9 +80,12 @@ export function matchesScopeQuery(
     extractDomain(entry.link.url),
     entry.link.description ?? "",
     ...(entry.link.tags ?? []),
+    ...(entry.link.techStack ?? []),
+    entry.link.toolType ?? "",
     entry.scopeName,
     entry.categoryName,
     entry.subCategoryName,
+    entry.tertiaryCategoryName ?? "",
   ]
     .join(" ")
     .toLowerCase();
@@ -95,8 +94,8 @@ export function matchesScopeQuery(
 }
 
 /**
- * Search across multiple ResourceScopes, deduplicating links by normalized URL and
- * collecting every scope/category provenance path onto each unique result.
+ * Search across multiple ResourceScopes (including optional level-3 subcategories),
+ * deduplicating links by normalized URL and collecting all provenance paths.
  */
 export function searchDeduplicatedScopes(
   scopes: readonly ResourceScope[],
@@ -104,56 +103,87 @@ export function searchDeduplicatedScopes(
 ): EnrichedScopeLink[] {
   const map = new Map<string, EnrichedScopeLink>();
 
+  const visitLink = (
+    link: ResourceLink,
+    ctx: {
+      scope: ResourceScope;
+      cat: ResourceCategory;
+      sub: ResourceSubCategory;
+      tert?: ResourceTertiaryCategory;
+    },
+  ) => {
+    if (
+      rawQuery.trim() &&
+      !matchesScopeQuery(
+        {
+          link,
+          scopeName: ctx.scope.name,
+          categoryName: ctx.cat.name,
+          subCategoryName: ctx.sub.name,
+          tertiaryCategoryName: ctx.tert?.name,
+        },
+        rawQuery,
+      )
+    ) {
+      return;
+    }
+
+    const norm = normalizeBookmarkUrl(link.url);
+    const badge: ResourceScopePathBadge = {
+      scopeId: ctx.scope.id,
+      scopeName: ctx.scope.name,
+      categoryId: ctx.cat.id,
+      categoryName: ctx.cat.name,
+      subCategoryId: ctx.sub.id,
+      subCategoryName: ctx.sub.name,
+      ...(ctx.tert
+        ? {
+            tertiaryCategoryId: ctx.tert.id,
+            tertiaryCategoryName: ctx.tert.name,
+          }
+        : {}),
+    };
+
+    const existing = map.get(norm);
+    if (existing) {
+      const dup = existing.paths.some(
+        (p) =>
+          p.scopeId === badge.scopeId &&
+          p.categoryId === badge.categoryId &&
+          p.subCategoryId === badge.subCategoryId &&
+          p.tertiaryCategoryId === badge.tertiaryCategoryId,
+      );
+      if (!dup) existing.paths.push(badge);
+    } else {
+      map.set(norm, {
+        link,
+        normalizedUrl: norm,
+        scopeId: ctx.scope.id,
+        scopeName: ctx.scope.name,
+        categoryId: ctx.cat.id,
+        categoryName: ctx.cat.name,
+        subCategoryId: ctx.sub.id,
+        subCategoryName: ctx.sub.name,
+        ...(ctx.tert
+          ? {
+              tertiaryCategoryId: ctx.tert.id,
+              tertiaryCategoryName: ctx.tert.name,
+            }
+          : {}),
+        paths: [badge],
+      });
+    }
+  };
+
   for (const scope of scopes) {
     for (const cat of scope.categories) {
       for (const sub of cat.subCategories) {
-        for (const link of sub.links) {
-          if (
-            rawQuery.trim() &&
-            !matchesScopeQuery(
-              {
-                link,
-                scopeName: scope.name,
-                categoryName: cat.name,
-                subCategoryName: sub.name,
-              },
-              rawQuery,
-            )
-          ) {
-            continue;
-          }
-
-          const norm = normalizeBookmarkUrl(link.url);
-          const badge: ResourceScopePathBadge = {
-            scopeId: scope.id,
-            scopeName: scope.name,
-            categoryId: cat.id,
-            categoryName: cat.name,
-            subCategoryId: sub.id,
-            subCategoryName: sub.name,
-          };
-
-          const existing = map.get(norm);
-          if (existing) {
-            const dup = existing.paths.some(
-              (p) =>
-                p.scopeId === badge.scopeId &&
-                p.categoryId === badge.categoryId &&
-                p.subCategoryId === badge.subCategoryId,
-            );
-            if (!dup) existing.paths.push(badge);
-          } else {
-            map.set(norm, {
-              link,
-              normalizedUrl: norm,
-              scopeId: scope.id,
-              scopeName: scope.name,
-              categoryId: cat.id,
-              categoryName: cat.name,
-              subCategoryId: sub.id,
-              subCategoryName: sub.name,
-              paths: [badge],
-            });
+        for (const link of sub.links ?? []) {
+          visitLink(link, { scope, cat, sub });
+        }
+        for (const tert of sub.subCategories ?? []) {
+          for (const link of tert.links) {
+            visitLink(link, { scope, cat, sub, tert });
           }
         }
       }
@@ -163,20 +193,86 @@ export function searchDeduplicatedScopes(
   return Array.from(map.values());
 }
 
-/** Filter a single scope's category tree by search query and optional selected category/subcategory. */
+/** Collect unique techStack & toolType facet options sorted by frequency descending. */
+export function collectFacetOptions(categories: readonly ResourceCategory[]): {
+  techStacks: string[];
+  toolTypes: string[];
+} {
+  const stackCounts = new Map<string, number>();
+  const typeCounts = new Map<string, number>();
+
+  const record = (link: ResourceLink) => {
+    for (const s of link.techStack ?? []) {
+      const trimmed = s.trim();
+      if (!trimmed || trimmed === "General") continue;
+      stackCounts.set(trimmed, (stackCounts.get(trimmed) ?? 0) + 1);
+    }
+    const tt = link.toolType?.trim();
+    if (tt) {
+      typeCounts.set(tt, (typeCounts.get(tt) ?? 0) + 1);
+    }
+  };
+
+  for (const cat of categories) {
+    for (const sub of cat.subCategories) {
+      for (const l of sub.links ?? []) record(l);
+      for (const t of sub.subCategories ?? []) {
+        for (const l of t.links) record(l);
+      }
+    }
+  }
+
+  const sortByFreq = (map: Map<string, number>) =>
+    Array.from(map.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([key]) => key);
+
+  return {
+    techStacks: sortByFreq(stackCounts),
+    toolTypes: sortByFreq(typeCounts),
+  };
+}
+
+/** Filter a single scope's category tree (supporting optional level-3 & techStack/toolType facets). */
 export function filterScopeCategories(
   scope: ResourceScope,
   options: {
     query: string;
     selectedCategoryId?: string | null;
     selectedSubCategoryId?: string | null;
+    selectedTertiaryCategoryId?: string | null;
+    selectedTechStack?: string;
+    selectedToolType?: string;
   },
 ): ResourceCategory[] {
-  const { query, selectedCategoryId, selectedSubCategoryId } = options;
+  const {
+    query,
+    selectedCategoryId,
+    selectedSubCategoryId,
+    selectedTertiaryCategoryId,
+    selectedTechStack,
+    selectedToolType,
+  } = options;
   const hasFilter =
     Boolean(query.trim()) ||
     Boolean(selectedCategoryId) ||
-    Boolean(selectedSubCategoryId);
+    Boolean(selectedSubCategoryId) ||
+    Boolean(selectedTertiaryCategoryId) ||
+    Boolean(selectedTechStack) ||
+    Boolean(selectedToolType);
+
+  const matchesFacets = (link: ResourceLink): boolean => {
+    if (
+      selectedTechStack &&
+      !(link.techStack ?? []).includes(selectedTechStack)
+    ) {
+      return false;
+    }
+    if (selectedToolType && link.toolType !== selectedToolType) {
+      return false;
+    }
+    return true;
+  };
 
   const result: ResourceCategory[] = [];
 
@@ -187,22 +283,74 @@ export function filterScopeCategories(
     for (const sub of cat.subCategories) {
       if (selectedSubCategoryId && sub.id !== selectedSubCategoryId) continue;
 
-      const nextLinks = query.trim()
-        ? sub.links.filter((link) =>
-            matchesScopeQuery(
-              {
-                link,
-                scopeName: scope.name,
-                categoryName: cat.name,
-                subCategoryName: sub.name,
-              },
-              query,
-            ),
-          )
-        : sub.links;
+      const hasTertiaries = Boolean(sub.subCategories && sub.subCategories.length > 0);
 
-      if (nextLinks.length > 0 || !hasFilter) {
-        nextSubs.push({ ...sub, links: nextLinks });
+      // Direct links (hidden if user explicitly selected a tertiary category)
+      const directLinks =
+        selectedTertiaryCategoryId || !sub.links
+          ? undefined
+          : sub.links.filter(
+              (link) =>
+                matchesFacets(link) &&
+                (!query.trim() ||
+                  matchesScopeQuery(
+                    {
+                      link,
+                      scopeName: scope.name,
+                      categoryName: cat.name,
+                      subCategoryName: sub.name,
+                    },
+                    query,
+                  )),
+            );
+
+      // Optional level-3 subcategories
+      let nextTertiaries: ResourceTertiaryCategory[] | undefined;
+      if (hasTertiaries && sub.subCategories) {
+        const filteredTerts: ResourceTertiaryCategory[] = [];
+        for (const tert of sub.subCategories) {
+          if (selectedTertiaryCategoryId && tert.id !== selectedTertiaryCategoryId) {
+            continue;
+          }
+          const nextTertLinks = tert.links.filter(
+            (link) =>
+              matchesFacets(link) &&
+              (!query.trim() ||
+                matchesScopeQuery(
+                  {
+                    link,
+                    scopeName: scope.name,
+                    categoryName: cat.name,
+                    subCategoryName: sub.name,
+                    tertiaryCategoryName: tert.name,
+                  },
+                  query,
+                )),
+          );
+          if (nextTertLinks.length > 0 || !hasFilter) {
+            filteredTerts.push({ ...tert, links: nextTertLinks });
+          }
+        }
+        nextTertiaries = filteredTerts;
+      }
+
+      const totalMatched =
+        (directLinks?.length ?? 0) +
+        (nextTertiaries?.reduce((sum, t) => sum + t.links.length, 0) ?? 0);
+
+      if (totalMatched > 0 || !hasFilter) {
+        const entry: ResourceSubCategory = {
+          id: sub.id,
+          name: sub.name,
+          ...(sub.axis ? { axis: sub.axis } : {}),
+          ...(directLinks && (directLinks.length > 0 || !hasTertiaries)
+            ? { links: directLinks }
+            : {}),
+          ...(nextTertiaries && nextTertiaries.length > 0
+            ? { subCategories: nextTertiaries }
+            : {}),
+        };
+        nextSubs.push(entry);
       }
     }
 

@@ -21,19 +21,19 @@ export const resourcesGuide: LocalizedToolGuide = {
     ],
     features: [
       {
-        title: "Strict Usage Scope Architecture",
+        title: "Strict Usage Scope & Dual-Axis Taxonomy",
         description:
-          "Organizes all resources into a clean 4-level hierarchy (Usage Scope → 00–11 Primary Category → SubCategory → Link) stored as decoupled JSON files under src/data/resources/.",
+          "Organizes all resources into a clean hierarchy (Usage Scope → 00–11 Primary Category → SubCategory → optional Level-3 SubCategory → Link). Software Engineer covers 12 full-stack modules (331 official resources across all major languages, frameworks, databases, DevOps, AI/LLM, and testing) with structured Tech Stack and Tool Type metadata.",
       },
       {
-        title: "Cross-Scope Deduplicated Search",
+        title: "Dual-Axis Filtering & Cross-Scope Deduplicated Search",
         description:
-          "Fuzzy-matches titles, domains, descriptions, tags, and bilingual category names. Enabling All Scopes deduplicates overlapping URLs (such as Notion or Raindrop.io) and badges every matching scope path.",
+          "Fuzzy-matches titles, domains, descriptions, tags, Tech Stack, Tool Type, and bilingual 1/2/3-level category names, with on-demand Tech Stack / Tool Type dropdown filters and cross-scope URL deduplication.",
       },
       {
         title: "Chrome Bookmarks HTML Parser & Merger",
         description:
-          "Parses NETSCAPE-Bookmark-file-1 files locally via DOMParser (supporting 1-, 2-, or 3-level trees), filters non-HTTP(S) protocols, deduplicates by normalized URL against existing scopes, and outputs ready-to-commit JSON or TypeScript files.",
+          "Parses NETSCAPE-Bookmark-file-1 files locally via DOMParser (supporting 1- to 4-level trees with optional level-3 folders), filters non-HTTP(S) protocols, deduplicates by normalized URL against existing scopes, and outputs ready-to-commit JSON or TypeScript files.",
       },
       {
         title: "Zero-Favicon Cards & One-Click URL Copy",
@@ -72,19 +72,19 @@ export const resourcesGuide: LocalizedToolGuide = {
     ],
     features: [
       {
-        title: "严格按使用范围组织",
+        title: "严格按使用范围组织与技术栈/工具类型双维度分类",
         description:
-          "遵循「使用范围 → 00～11 一级分类 → 二级子分类 → 资源链接」四级结构，三大预设范围以纯 JSON 数据解耦存放于 src/data/resources/。",
+          "遵循「使用范围 → 00～11 一级分类 → 二级分类 → 可选三级子类 → 资源链接」结构。Software Engineer 全面覆盖 12 大全栈模块（331 条权威官方资源，涵盖全主流编程语言、应用开发、数据库、云原生、AI/LLM 与测试质量），每条资源均带 techStack 与 toolType 结构化元数据。",
       },
       {
-        title: "跨范围去重模糊检索",
+        title: "双维度筛选与跨范围去重模糊检索",
         description:
-          "支持按站点名、域名、简介、标签及中英文分类名实时搜索；开启跨范围检索时自动合并重复 URL（如 Notion、Raindrop.io），并以徽章标注所有归属范围与子分类。",
+          "支持按站点名、域名、简介、标签、技术栈、工具类型及中英文一/二/三级分类名实时搜索；内容区顶部按需提供技术栈与工具类型紧凑下拉筛选，开启跨范围检索时自动合并重复 URL 并标注完整归属路径。",
       },
       {
         title: "Chrome 书签 HTML 解析、合并与系统格式输出",
         description:
-          "基于原生 DOMParser 本地解析标准 NETSCAPE-Bookmark-file-1（兼容 1/2/3 层目录），过滤非 HTTP(S) 协议，按规范化 URL 去重合并并直接输出与系统目录 100% 一致的 JSON 或 TypeScript 文件。",
+          "基于原生 DOMParser 本地解析标准 NETSCAPE-Bookmark-file-1（兼容 1～4 层目录及可选三级子类），过滤非 HTTP(S) 协议，按规范化 URL 去重合并并直接输出与系统目录 100% 一致的 JSON 或 TypeScript 文件。",
       },
       {
         title: "零外部图标卡片与一键复制",

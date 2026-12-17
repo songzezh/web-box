@@ -323,5 +323,9 @@
   "wb.downloadOutput": "下载数据文件",
   "wb.outputCopied": "已复制系统标准格式内容。",
   "wb.outputDownloaded": "已下载 {{file}}。",
-  "wb.manualMergeHint": "请手动将 {{file}} 放入 src/data/resources/ 目录并在 index.ts 中注册。"
+  "wb.manualMergeHint": "请手动将 {{file}} 放入 src/data/resources/ 目录并在 index.ts 中注册。",
+  "wb.techStackFilter": "按技术栈筛选",
+  "wb.toolTypeFilter": "按工具类型筛选",
+  "wb.allTechStacks": "全部技术栈",
+  "wb.allToolTypes": "全部工具类型"
 }

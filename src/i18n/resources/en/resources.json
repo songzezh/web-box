@@ -324,5 +324,9 @@
   "wb.downloadOutput": "Download File",
   "wb.outputCopied": "System format output copied to clipboard.",
   "wb.outputDownloaded": "Downloaded {{file}}.",
-  "wb.manualMergeHint": "Place {{file}} into src/data/resources/ and register it in index.ts."
+  "wb.manualMergeHint": "Place {{file}} into src/data/resources/ and register it in index.ts.",
+  "wb.techStackFilter": "Filter by Tech Stack",
+  "wb.toolTypeFilter": "Filter by Tool Type",
+  "wb.allTechStacks": "All Tech Stacks",
+  "wb.allToolTypes": "All Tool Types"
 }
