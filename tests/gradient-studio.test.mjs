@@ -417,4 +417,43 @@ test("Copy for AI 5-section engineering prompt covers all 5 modes in en and zh w
   const passParsed = parseGradientFromQuery(passQuery, haloState);
   assert.equal(passParsed?.scene, "pass");
   assert.equal(passParsed?.overlayPatch?.overlayOpacity, 20);
+
+  // Stage A regressions: mix round-trip does not double-blend, speed preserves 3.0x, oversized query rejected
+  const mixedWithHighSpeed = {
+    ...customMixed,
+    animation: { ...customMixed.animation, speed: 3.0 },
+  };
+  const mixedQuery = serializeGradientToQuery({
+    state: mixedWithHighSpeed,
+    slug: "halo",
+    language: "en",
+    ratio: 0,
+    time: 1.5,
+  });
+  const mixedRestored = parseGradientFromQuery(mixedQuery, haloState);
+  assert.ok(mixedRestored);
+  assert.equal(mixedRestored.state.stops[0].color, "#FFFFFF");
+  assert.equal(mixedRestored.state.mix, 50);
+  assert.equal(mixedRestored.state.animation.speed, 3.0);
+  assert.equal(decodeBase64Url("A".repeat(9000)), null);
+
+  // extractColorsForPalette consumes effective mixed stops
+  const extractedMixed = extractColorsForPalette(customMixed);
+  assert.equal(extractedMixed[0], blended[0].color);
+
+  // Tailwind & HTML code export escape user text safely, and React shader uses stable DEFAULT_COLORS
+  const xssTextState = {
+    ...haloState,
+    mode: "text",
+    textConfig: { ...haloState.textConfig, text: "A & B <script>alert(1)</script>" },
+  };
+  const twEscaped = generateGradientCode(xssTextState, "tailwind");
+  assert.ok(twEscaped.includes("&lt;script&gt;"));
+  assert.ok(!twEscaped.includes("<script>"));
+  const htmlEscaped = generateGradientCode(xssTextState, "html");
+  assert.ok(htmlEscaped.includes("&lt;script&gt;"));
+  assert.ok(!htmlEscaped.includes("<script>alert(1)</script>"));
+  const reactAurora = generateGradientCode(haloState, "react");
+  assert.ok(reactAurora.includes("const DEFAULT_COLORS: string[] ="));
+  assert.ok(reactAurora.includes("colors = DEFAULT_COLORS"));
 });

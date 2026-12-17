@@ -83,38 +83,14 @@ import {
   recordCanvasToWebM,
   type VideoRecordingHandle,
 } from "../../utils/gradientStudio/videoRecorder.ts";
+import { copyTextToClipboard } from "../../utils/browser/clipboard.ts";
+import { downloadBlob } from "../../utils/browser/fileExport.ts";
 import GradientControlPanel from "./components/GradientControlPanel.tsx";
 import GradientPresetsSidebar from "./components/GradientPresetsSidebar.tsx";
 import GradientPreviewCanvas from "./components/GradientPreviewCanvas.tsx";
 import ImportPaletteModal from "./components/ImportPaletteModal.tsx";
 import { useGradientStudioTranslation } from "./i18n.ts";
 import "./gradient-studio.css";
-
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      /* Fallback below */
-    }
-  }
-  if (typeof document === "undefined") return false;
-  try {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
-}
 
 export default function GradientStudioPage() {
   const copy = useCatalogTranslation();
@@ -196,11 +172,15 @@ export default function GradientStudioPage() {
   );
   const [selectedStopIndex, setSelectedStopIndex] = useState<number>(0);
   const [selectedMeshIndex, setSelectedMeshIndex] = useState<number>(0);
-  const [showMeshHandles, setShowMeshHandles] = useState<boolean>(true);
+  const [showMeshHandles, setShowMeshHandles] = useState<boolean>(false);
   const [importOpen, setImportOpen] = useState<boolean>(false);
   const [presetsDrawerOpen, setPresetsDrawerOpen] = useState<boolean>(false);
+  const [shaderTimeSeed, setShaderTimeSeed] = useState<number>(
+    () => initialHydration.initialTime,
+  );
 
   const consumedRouteKeyRef = useRef<string | null>(null);
+  const pngExportBusyRef = useRef<boolean>(false);
 
   // Notify user when navigated from Color Palette or ClassicPaletteDetailModal
   useEffect(() => {
@@ -485,14 +465,22 @@ export default function GradientStudioPage() {
       GRADIENT_PRESETS.findIndex((p) => p.id === activePresetId),
     );
     const preset = GRADIENT_PRESETS[presetIdx] ?? GRADIENT_PRESETS[0];
+    const reducedMotion = prefersReducedMotion();
     setState((prev) => {
       const reset = stateFromPreset(
         preset,
         prev.textConfig,
-        prefersReducedMotion(),
+        reducedMotion,
         presetIdx,
       );
-      return { ...reset, mode: prev.mode, mix: 0 };
+      return {
+        ...reset,
+        mode: prev.mode,
+        mix: 0,
+        animation: isShaderMode(prev.mode)
+          ? { ...reset.animation, enabled: !reducedMotion }
+          : reset.animation,
+      };
     });
     setSceneOverlay((prev) => ({ ...prev, overlayOpacity: 0 }));
     setSelectedStopIndex(0);
@@ -562,14 +550,7 @@ export default function GradientStudioPage() {
       try {
         const fileName = `gradient-${state.mode}.html`;
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const anchor = document.createElement("a");
-        anchor.href = url;
-        anchor.download = fileName;
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        URL.revokeObjectURL(url);
+        downloadBlob(blob, fileName);
         toast.success(label("downloadedHtml", { fileName }));
       } catch {
         toast.error(label("exportFailed"));
@@ -621,6 +602,32 @@ export default function GradientStudioPage() {
     return () => {
       recordingHandleRef.current?.cancel();
     };
+  }, []);
+
+  // Cancel active WebM recording if user leaves shader mode or swaps scene
+  useEffect(() => {
+    if (recordingHandleRef.current) {
+      recordingHandleRef.current.cancel();
+      recordingHandleRef.current = null;
+      setRecordingProgress(null);
+    }
+  }, [state.mode, scene]);
+
+  // Close tablet presets slide-over drawer on Escape
+  useEffect(() => {
+    if (!presetsDrawerOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPresetsDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [presetsDrawerOpen]);
+
+  const handleChangeScene = useCallback((nextScene: PreviewScene) => {
+    setShaderTimeSeed(shaderTimeRef.current);
+    setScene(nextScene);
   }, []);
 
   const handleUpdateTextConfig = useCallback(
@@ -714,6 +721,8 @@ export default function GradientStudioPage() {
   );
 
   const handleDownloadWallpaper = useCallback(async () => {
+    if (pngExportBusyRef.current) return;
+    pngExportBusyRef.current = true;
     try {
       const fileName = await downloadGradientWallpaper(
         state,
@@ -724,22 +733,30 @@ export default function GradientStudioPage() {
       toast.success(label("downloadedPng", { fileName }));
     } catch {
       toast.error(label("exportFailed"));
+    } finally {
+      pngExportBusyRef.current = false;
     }
   }, [state, wallpaperAspect, includeSceneInPng, scene, sceneOverlay, label]);
 
   const handleCopyWallpaper = useCallback(async () => {
-    const result = await copyGradientWallpaperToClipboard(
-      state,
-      wallpaperAspect,
-      shaderTimeRef.current,
-      includeSceneInPng ? { scene, overlay: sceneOverlay } : undefined,
-    );
-    if (result === "copied") {
-      toast.success(label("copiedImage"));
-    } else if (result === "unsupported") {
-      toast.info(label("copyImageUnsupported"));
-    } else {
-      toast.error(label("copyImageFailed"));
+    if (pngExportBusyRef.current) return;
+    pngExportBusyRef.current = true;
+    try {
+      const result = await copyGradientWallpaperToClipboard(
+        state,
+        wallpaperAspect,
+        shaderTimeRef.current,
+        includeSceneInPng ? { scene, overlay: sceneOverlay } : undefined,
+      );
+      if (result === "copied") {
+        toast.success(label("copiedImage"));
+      } else if (result === "unsupported") {
+        toast.info(label("copyImageUnsupported"));
+      } else {
+        toast.error(label("copyImageFailed"));
+      }
+    } finally {
+      pngExportBusyRef.current = false;
     }
   }, [state, wallpaperAspect, includeSceneInPng, scene, sceneOverlay, label]);
 
@@ -926,8 +943,8 @@ export default function GradientStudioPage() {
               wallpaperAspect={wallpaperAspect}
               selectedMeshIndex={selectedMeshIndex}
               showMeshHandles={showMeshHandles}
-              initialShaderTime={initialHydration.initialTime}
-              onChangeScene={setScene}
+              initialShaderTime={shaderTimeSeed}
+              onChangeScene={handleChangeScene}
               onUpdateSceneOverlay={handleUpdateSceneOverlay}
               onChangeWallpaperAspect={setWallpaperAspect}
               onToggleMeshHandles={() => setShowMeshHandles((v) => !v)}
@@ -945,7 +962,6 @@ export default function GradientStudioPage() {
               activePresetId={activePresetId}
               onApplyPreset={handleApplyPreset}
               onRandomPreset={handleRandomPreset}
-              onOpenImportModal={() => setImportOpen(true)}
             />
           </div>
         </div>
@@ -970,7 +986,6 @@ export default function GradientStudioPage() {
                 setPresetsDrawerOpen(false);
               }}
               onRandomPreset={handleRandomPreset}
-              onOpenImportModal={() => setImportOpen(true)}
               isDrawer
               onCloseDrawer={() => setPresetsDrawerOpen(false)}
             />

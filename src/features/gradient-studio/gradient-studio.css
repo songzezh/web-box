@@ -544,37 +544,6 @@
   text-align: center;
 }
 
-.gs-presets-footer {
-  padding: 8px 10px;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
-  flex-shrink: 0;
-}
-
-.gs-presets-import-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-}
-
-.gs-presets-import-link:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-accent-foreground);
-  background: var(--color-surface-hover);
-}
-
 /* Tablet Slide-over Presets Drawer */
 .gs-presets-drawer-backdrop {
   position: fixed;

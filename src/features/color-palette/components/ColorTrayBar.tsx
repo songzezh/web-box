@@ -123,11 +123,23 @@ export default function ColorTrayBar({
       }
     };
 
+    const handleScrollOrResize = () => {
+      setOpenMenuId(null);
+      setManualOpen(false);
+    };
+
     document.addEventListener("mousedown", handlePointerDown);
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScrollOrResize, {
+      passive: true,
+      capture: true,
+    });
     return () => {
       document.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
     };
   }, [openMenuId, manualOpen]);
 

@@ -406,6 +406,10 @@ export class WebGLGradientRenderer {
       );
     }
     this.disposePipeline();
+    if (this.gl) {
+      const loseExt = this.gl.getExtension("WEBGL_lose_context");
+      loseExt?.loseContext();
+    }
     this.gl = null;
   }
 }

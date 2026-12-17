@@ -70,6 +70,7 @@ export default function WebGLShaderCanvas({
       return () => {
         renderer.destroy();
         rendererRef.current = null;
+        onCanvasReadyRef.current?.(null);
       };
     }
 

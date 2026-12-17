@@ -27,6 +27,7 @@ interface ExportPanelProps {
   baseColor: string;
   paletteId?: string;
   paletteName?: string;
+  categoryLabel?: string;
   swatchDetails?: readonly PaletteImageColor[];
   onCopyCode: (code: string, formatLabel: string) => void;
   onDownloadCode: (code: string, fileName: string, mimeType: string) => void;
@@ -38,6 +39,7 @@ export default function ExportPanel({
   baseColor,
   paletteId,
   paletteName,
+  categoryLabel,
   swatchDetails,
   onCopyCode,
   onDownloadCode,
@@ -66,9 +68,10 @@ export default function ExportPanel({
     return {
       id: paletteId,
       name: paletteName?.trim() || label("imageExportDefaultName"),
+      categoryLabel,
       colors: resolvedColors,
     };
-  }, [swatchDetails, colors, paletteId, paletteName, label]);
+  }, [swatchDetails, colors, paletteId, paletteName, categoryLabel, label]);
 
   return (
     <section className="cp-section cp-card" aria-labelledby="cp-export-heading">

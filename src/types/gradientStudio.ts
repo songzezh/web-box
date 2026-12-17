@@ -32,7 +32,6 @@ export type WallpaperAspect = "16:9" | "4k" | "1:1" | "4:5" | "3:4" | "9:16";
 
 /** Supported code export formats (Phase 3 adds standalone 'html'). */
 export type GradientExportFormat = "css" | "tailwind" | "react" | "glsl" | "html";
-export type ExportCodeFormat = GradientExportFormat;
 
 /** Supported WebM video recording durations in seconds. */
 export type VideoDurationSeconds = 5 | 10;

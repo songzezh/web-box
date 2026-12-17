@@ -2,10 +2,11 @@
  * @file Unified Color Palette workbench under the Design category:
  * merges Palette Mode and Color Wheel Mode under a single "Palette Generator" top tab
  * with a unified two-column skeleton (Left: ColorParameterPanel <-> ColorWheelPanel;
- * Right: constant VerticalPaletteBars + ExportPanel; Bottom: shared PreviewAndContrast)
- * backed by a Single Source of Truth. Strictly zero localStorage persistence.
+ * Right: constant ColorSwatchRail + CompactQuickExport; Details/UI Preview/WCAG/Gradients
+ * & 2x PNG export consolidated inside ClassicPaletteDetailModal) backed by a Single
+ * Source of Truth. Strictly zero localStorage persistence.
  *
- * 配色工具主页面：统一「配色生成」左右双栏骨架——左侧按需切换「色彩设计参数面板 / 交互式色轮」，右侧常驻「竖向颜色条色盘 + 多格式/PNG 导出区」纹丝不动，底部共享实时 UI 预览与 WCAG 对比度检查；纯内存运行，不写入 localStorage。
+ * 配色工具主页面：统一「配色生成」左右双栏骨架——左侧按需切换「色彩设计参数面板 / 交互式色轮」，右侧常驻「极简响应式色盘 + 定高快捷导出区」，详情/UI 预览/WCAG/过渡渐变与 2x PNG 导出收拢至详情弹窗；纯内存运行，不写入 localStorage。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -33,7 +34,12 @@ import {
   hslToHex,
   normalizeHex,
 } from "./colorMath.ts";
-import { setRecentPaletteSnapshot } from "./colorBridge.ts";
+import {
+  getRecentPaletteSnapshot,
+  setRecentPaletteSnapshot,
+} from "./colorBridge.ts";
+import { copyTextToClipboard } from "../../utils/browser/clipboard.ts";
+import { downloadBlob } from "../../utils/browser/fileExport.ts";
 import type {
   ColorPaletteRouteState,
   GradientStudioRouteState,
@@ -105,50 +111,43 @@ function isInteractiveShortcutTarget(target: EventTarget | null): boolean {
   );
 }
 
-async function copyTextToClipboard(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      /* Fall back to manual execCommand below. */
-    }
-  }
-  if (typeof document === "undefined") return false;
-  try {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
 function mergeWheelHarmonyWithLocks(
   nextBaseHsl: HslColor,
   rule: HarmonyRule,
   spread: number,
   current: readonly PaletteSwatch[],
 ): PaletteSwatch[] {
+  const targetCount = Math.max(
+    MIN_PALETTE_BARS,
+    Math.min(MAX_PALETTE_BARS, current.length || DEFAULT_SWATCH_COUNT),
+  );
   const generated = generateWheelHarmonyPalette(nextBaseHsl, rule, {
     analogousSpread: spread,
   });
-  return generated.map((slot, idx) => {
+  const extendedHexes =
+    targetCount > generated.length
+      ? generateHarmonyColors(hslToHex(nextBaseHsl), rule, targetCount)
+      : null;
+
+  return Array.from({ length: targetCount }, (_, idx) => {
     const existing = current[idx];
     if (existing?.locked) {
       return existing;
     }
+    const slot = generated[idx];
+    if (slot) {
+      return {
+        id: existing?.id ?? createSwatchId(idx),
+        hex: slot.hex,
+        hsl: slot.hsl,
+        locked: false,
+      };
+    }
+    const fallbackHex = extendedHexes?.[idx] ?? hslToHex(nextBaseHsl);
     return {
       id: existing?.id ?? createSwatchId(idx),
-      hex: slot.hex,
-      hsl: slot.hsl,
+      hex: fallbackHex,
+      hsl: hexToHsl(fallbackHex),
       locked: false,
     };
   });
@@ -181,6 +180,23 @@ export default function ColorPalettePage() {
     };
   })();
 
+  const initialRestoredSnapshot = (() => {
+    if (initialRouteImport) return null;
+    const recent = getRecentPaletteSnapshot();
+    if (!recent || recent.colors.length < MIN_PALETTE_BARS) return null;
+    const valid = recent.colors
+      .map((c) => normalizeHex(c))
+      .filter((c): c is string => Boolean(c))
+      .slice(0, MAX_PALETTE_BARS);
+    if (valid.length < MIN_PALETTE_BARS) return null;
+    return {
+      colors: valid,
+      paletteName: recent.name ?? "",
+    };
+  })();
+
+  const initialSeed = initialRouteImport ?? initialRestoredSnapshot;
+
   const [activeTab, setActiveTab] = useState<PaletteWorkspaceTab>("generator");
   const [generatorMode, setGeneratorMode] =
     useState<GeneratorViewMode>("palette");
@@ -188,7 +204,7 @@ export default function ColorPalettePage() {
     useState<PaletteDisplayFormat>("hex");
 
   const [activePaletteName, setActivePaletteName] = useState<string>(
-    () => initialRouteImport?.paletteName ?? "",
+    () => initialSeed?.paletteName ?? "",
   );
   const [activePaletteMeta, setActivePaletteMeta] = useState<{
     id: string;
@@ -206,15 +222,15 @@ export default function ColorPalettePage() {
   const colorTray = useColorTray();
 
   // Single Source of Truth for the active palette across Palette Mode, Color Wheel Mode,
-  // VerticalPaletteBars, ExportPanel, PreviewAndContrast, and Data Builder.
+  // ColorSwatchRail, CompactQuickExport, Detail Modal, and Data Builder.
   const [baseColor, setBaseColor] = useState<string>(
-    () => initialRouteImport?.colors[0] ?? DEFAULT_BASE_COLOR,
+    () => initialSeed?.colors[0] ?? DEFAULT_BASE_COLOR,
   );
   const [baseHsl, setBaseHsl] = useState<HslColor>(() =>
-    hexToHsl(initialRouteImport?.colors[0] ?? DEFAULT_BASE_COLOR),
+    hexToHsl(initialSeed?.colors[0] ?? DEFAULT_BASE_COLOR),
   );
   const [wheelRule, setWheelRule] = useState<WheelHarmonyModalRule>(() =>
-    initialRouteImport ? "custom" : "analogous",
+    initialSeed ? "custom" : "analogous",
   );
   const [lastHarmonyRule, setLastHarmonyRule] =
     useState<HarmonyRule>("analogous");
@@ -223,7 +239,7 @@ export default function ColorPalettePage() {
   );
   const [swatches, setSwatches] = useState<PaletteSwatch[]>(() => {
     const initialColors =
-      initialRouteImport?.colors ??
+      initialSeed?.colors ??
       generateHarmonyColors(
         DEFAULT_BASE_COLOR,
         "analogous",
@@ -688,14 +704,7 @@ export default function ColorPalettePage() {
   ) => {
     try {
       const blob = new Blob([code], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = fileName;
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, fileName);
       toast.success(label("fileDownloaded", { fileName }));
     } catch {
       toast.error(label("copyFailed"));

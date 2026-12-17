@@ -25,13 +25,11 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  MAX_SWATCH_COUNT,
-  MIN_SWATCH_COUNT,
-  normalizeHex,
-} from "../colorMath.ts";
+import { normalizeHex } from "../colorMath.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import {
+  CLASSIC_PALETTE_MAX_COLORS,
+  CLASSIC_PALETTE_MIN_COLORS,
   CUSTOM_CATEGORY_VALUE,
   buildPreviewPaletteFromDraft,
   createColorDraftKey,
@@ -136,7 +134,7 @@ export default function PaletteDataBuilderPanel({
     const usable = editorColors
       .map((h) => normalizeHex(h))
       .filter((h): h is string => Boolean(h))
-      .slice(0, MAX_SWATCH_COUNT);
+      .slice(0, CLASSIC_PALETTE_MAX_COLORS);
     if (usable.length === 0) return;
     setDraft((prev) => ({
       ...prev,
@@ -239,7 +237,7 @@ export default function PaletteDataBuilderPanel({
   };
 
   const handleAddColor = () => {
-    if (draft.colors.length >= MAX_SWATCH_COUNT) return;
+    if (draft.colors.length >= CLASSIC_PALETTE_MAX_COLORS) return;
     setDraft((prev) => ({
       ...prev,
       colors: [
@@ -250,7 +248,7 @@ export default function PaletteDataBuilderPanel({
   };
 
   const handleRemoveColor = (key: string) => {
-    if (draft.colors.length <= MIN_SWATCH_COUNT) return;
+    if (draft.colors.length <= CLASSIC_PALETTE_MIN_COLORS) return;
     setDraft((prev) => ({
       ...prev,
       colors: prev.colors.filter((c) => c.key !== key),
@@ -693,13 +691,13 @@ export default function PaletteDataBuilderPanel({
             <div className="cp-builder-block-head">
               <span className="cp-builder-block-label">
                 {label("builderColorsSection")} ({draft.colors.length}/
-                {MAX_SWATCH_COUNT})
+                {CLASSIC_PALETTE_MAX_COLORS})
               </span>
               <button
                 type="button"
                 className="cp-btn cp-btn-secondary cp-btn-sm"
                 onClick={handleAddColor}
-                disabled={draft.colors.length >= MAX_SWATCH_COUNT}
+                disabled={draft.colors.length >= CLASSIC_PALETTE_MAX_COLORS}
               >
                 <Plus size={13} aria-hidden="true" />
                 <span>{label("builderAddColor")}</span>
@@ -787,7 +785,7 @@ export default function PaletteDataBuilderPanel({
                     <button
                       type="button"
                       className="cp-icon-mini-btn cp-icon-danger"
-                      disabled={draft.colors.length <= MIN_SWATCH_COUNT}
+                      disabled={draft.colors.length <= CLASSIC_PALETTE_MIN_COLORS}
                       onClick={() => handleRemoveColor(item.key)}
                       aria-label={`${label("builderRemoveColor")} #${idx + 1}`}
                       title={label("builderRemoveColor")}

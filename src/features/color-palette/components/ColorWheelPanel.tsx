@@ -42,28 +42,9 @@ import type {
   HslColor,
   PaletteSwatch,
 } from "../types.ts";
+import { getEyeDropperCtor } from "../../../utils/browser/eyeDropper.ts";
 import ColorHarmonyModal from "./ColorHarmonyModal.tsx";
 import ColorWheel from "./ColorWheel.tsx";
-
-interface EyeDropperResult {
-  sRGBHex: string;
-}
-
-interface EyeDropperInstance {
-  open: () => Promise<EyeDropperResult>;
-}
-
-type EyeDropperConstructor = new () => EyeDropperInstance;
-
-interface WindowWithEyeDropper extends Window {
-  EyeDropper?: EyeDropperConstructor;
-}
-
-function getEyeDropperCtor(): EyeDropperConstructor | null {
-  if (typeof window === "undefined") return null;
-  const ctor = (window as WindowWithEyeDropper).EyeDropper;
-  return typeof ctor === "function" ? ctor : null;
-}
 
 const HARMONY_ANGLE_HINTS: Record<HarmonyRule, string> = {
   complementary: "180°",
@@ -194,8 +175,16 @@ export default function ColorWheelPanel({
     [swatches],
   );
 
+  const resolvePreservedHsl = (nextHex: string): HslColor => {
+    const derived = hexToHsl(nextHex);
+    const isChromatic = derived.s > 0 && derived.l > 0 && derived.l < 100;
+    return isChromatic
+      ? derived
+      : { h: controlHsl.h, s: derived.s, l: derived.l };
+  };
+
   const applyControlledHex = (nextHex: string) => {
-    const nextHsl = hexToHsl(nextHex);
+    const nextHsl = resolvePreservedHsl(nextHex);
     if (mode === "free") {
       onUpdateSwatchHsl(safeActiveIndex, nextHsl);
     } else {
@@ -207,7 +196,7 @@ export default function ColorWheelPanel({
   const handleHexInputChange = (raw: string) => {
     const parsed = parseColorInput(raw);
     if (parsed) {
-      const nextHsl = hexToHsl(parsed);
+      const nextHsl = resolvePreservedHsl(parsed);
       if (mode === "free") {
         onUpdateSwatchHsl(safeActiveIndex, nextHsl);
       } else {

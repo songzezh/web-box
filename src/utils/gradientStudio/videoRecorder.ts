@@ -5,6 +5,7 @@
  *
  * 零依赖原生 WebM 视频录制引擎：基于浏览器原生 `canvas.captureStream(30)` 与 `MediaRecorder` 录制 5s / 10s 动态视频并自动触发下载。
  */
+import { downloadBlob } from "../browser/fileExport.ts";
 import type {
   GradientMode,
   VideoDurationSeconds,
@@ -169,16 +170,6 @@ export function downloadVideoBlob(
   durationSeconds: VideoDurationSeconds,
 ): string {
   const fileName = getVideoFileName(mode, durationSeconds);
-  const url = URL.createObjectURL(blob);
-  try {
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = fileName;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  downloadBlob(blob, fileName);
   return fileName;
 }

@@ -11,8 +11,13 @@ import {
   normalizeHex,
 } from "../../features/color-palette/colorMath.ts";
 import {
-  exportPaletteCanvasToBlob,
+  copyBlobImageToClipboard,
+  downloadBlob,
   isClipboardImageSupported,
+  releaseCanvas,
+} from "../browser/fileExport.ts";
+import {
+  exportPaletteCanvasToBlob,
   type CopyImageResult,
 } from "../../features/color-palette/paletteImageExporter.ts";
 import type {
@@ -98,15 +103,19 @@ function drawGrainOverlay(
 ): void {
   if (opacity <= 0) return;
   const tile = createGrainTileCanvas(scale);
-  const pattern = ctx.createPattern(tile, "repeat");
-  if (!pattern) return;
+  try {
+    const pattern = ctx.createPattern(tile, "repeat");
+    if (!pattern) return;
 
-  ctx.save();
-  ctx.globalAlpha = clamp(opacity, 0, 0.45);
-  ctx.globalCompositeOperation = "overlay";
-  ctx.fillStyle = pattern;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = clamp(opacity, 0, 0.45);
+    ctx.globalCompositeOperation = "overlay";
+    ctx.fillStyle = pattern;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
+  } finally {
+    releaseCanvas(tile);
+  }
 }
 
 /**
@@ -163,7 +172,7 @@ export function renderGradientToCanvas(
     return canvas;
   }
 
-  const ordered = sortStops(state.stops);
+  const ordered = sortStops(getEffectiveStops(state));
 
   if (state.mode === "text") {
     ctx.fillStyle =
@@ -842,20 +851,24 @@ async function encodeGradientStateToBlob(
         const composite = document.createElement("canvas");
         composite.width = width;
         composite.height = height;
-        const cCtx = composite.getContext("2d");
-        if (cCtx) {
-          cCtx.drawImage(offscreen.canvas, 0, 0, width, height);
-          drawSceneOverlayOnCanvas(
-            cCtx,
-            width,
-            height,
-            sceneExport!.scene,
-            sceneExport!.overlay,
-            accentHex,
-          );
-          return await exportPaletteCanvasToBlob(composite);
+        try {
+          const cCtx = composite.getContext("2d");
+          if (cCtx) {
+            cCtx.drawImage(offscreen.canvas, 0, 0, width, height);
+            drawSceneOverlayOnCanvas(
+              cCtx,
+              width,
+              height,
+              sceneExport!.scene,
+              sceneExport!.overlay,
+              accentHex,
+            );
+            return await exportPaletteCanvasToBlob(composite);
+          }
+          return await exportPaletteCanvasToBlob(offscreen.canvas);
+        } finally {
+          releaseCanvas(composite);
         }
-        return await exportPaletteCanvasToBlob(offscreen.canvas);
       } finally {
         offscreen.release();
       }
@@ -863,20 +876,24 @@ async function encodeGradientStateToBlob(
   }
 
   const canvas = renderGradientToCanvas(state, aspect);
-  if (shouldCompositeScene) {
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      drawSceneOverlayOnCanvas(
-        ctx,
-        canvas.width,
-        canvas.height,
-        sceneExport!.scene,
-        sceneExport!.overlay,
-        accentHex,
-      );
+  try {
+    if (shouldCompositeScene) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        drawSceneOverlayOnCanvas(
+          ctx,
+          canvas.width,
+          canvas.height,
+          sceneExport!.scene,
+          sceneExport!.overlay,
+          accentHex,
+        );
+      }
     }
+    return await exportPaletteCanvasToBlob(canvas);
+  } finally {
+    releaseCanvas(canvas);
   }
-  return exportPaletteCanvasToBlob(canvas);
 }
 
 export async function downloadGradientWallpaper(
@@ -892,17 +909,7 @@ export async function downloadGradientWallpaper(
     sceneExport,
   );
   const fileName = getWallpaperFileName(state.mode, aspect);
-  const url = URL.createObjectURL(blob);
-  try {
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = fileName;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  downloadBlob(blob, fileName);
   return fileName;
 }
 
@@ -922,8 +929,8 @@ export async function copyGradientWallpaperToClipboard(
       timeSeconds,
       sceneExport,
     );
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    return "copied";
+    const copied = await copyBlobImageToClipboard(blob);
+    return copied ? "copied" : "failed";
   } catch {
     return "failed";
   }

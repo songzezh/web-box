@@ -18,7 +18,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       {
         title: "Five Modes + Semantic Roles & WebGL Zoom",
         description:
-          "Supports Basic (Linear/Radial/Conic), draggable Mesh, zero-dependency WebGL Aurora & Liquid shaders (with Shadows/Midtones/Highlights color labels and 100%–300% center Zoom), and Gradient Text.",
+          "Supports Basic (Linear/Radial/Conic), draggable Mesh (canvas handles are hidden by default for a clean preview and can be toggled on demand), zero-dependency WebGL Aurora & Liquid shaders (with Shadows/Midtones/Highlights color labels and 100%–300% center Zoom), and Gradient Text.",
       },
       {
         title: "Extended Real-World Scenes (3D Pass & Interactive Phone), Dynamic Overflow Bar & Fullscreen",
@@ -47,8 +47,8 @@ export const gradientStudioGuide: LocalizedToolGuide = {
         a: "Click Copy link in the top toolbar to copy a compact URL encoding your mode, colors, grain, zoom, shader params, and scene. Opening the link restores the exact canvas, and malformed URL params safely fall back to defaults.",
       },
       {
-        q: "Can exported PNG wallpapers include my Hero, Glass, App, or Poster UI?",
-        a: "Yes. Switch to any real-world scene (Hero, Glass, App, or Poster), check Include scene in PNG in the Quick Export bar, and click Download PNG.",
+        q: "Can exported PNG wallpapers include my Hero, Glass, Droplet, 3D Pass, App, or Poster UI?",
+        a: "Yes. Switch to any real-world scene (Hero, Glass, Droplet, 3D Pass, App, or Poster), switch the left sidebar to the Code & Export tab, check Include scene in PNG, and click Download PNG.",
       },
     ],
   },
@@ -69,7 +69,7 @@ export const gradientStudioGuide: LocalizedToolGuide = {
       {
         title: "五模式合一、语义化取色标注与 WebGL Zoom 缩放",
         description:
-          "支持基础渐变、可拖拽弥散网格、零重型依赖的原生 WebGL 极光与流体着色器（前 3 色标注暗部/中间调/高光，内置 100%–300% 中心 Zoom 缩放）及渐变文字。",
+          "支持基础渐变、可拖拽弥散网格（画布控制点默认隐藏以呈现纯净画面，可按需点击开关开启拖拽）、零重型依赖的原生 WebGL 极光与流体着色器（前 3 色标注暗部/中间调/高光，内置 100%–300% 中心 Zoom 缩放）及渐变文字。",
       },
       {
         title: "多实景预览（3D 通行证与拟真手机样机）、自适应溢出场景栏与全屏模式",
@@ -98,8 +98,8 @@ export const gradientStudioGuide: LocalizedToolGuide = {
         a: "点击顶部工具栏的「复制链接」，即可复制包含模式、颜色、噪点、缩放与场景参数的紧凑链接；打开后自动 100% 还原画面，篡改非法参数会安全回退默认值。",
       },
       {
-        q: "导出的高清 PNG 壁纸可以连同毛玻璃卡片或海报文案一起导出吗？",
-        a: "可以。切换至首屏、毛玻璃、App 或海报实景模式后，在下方导出栏勾选「导出 PNG 包含实景」再点击「下载 PNG」即可。",
+        q: "导出的高清 PNG 壁纸可以连同首屏、毛玻璃、水滴、通行证或海报实景一起导出吗？",
+        a: "可以。切换至任意实景模式（首屏 / 毛玻璃 / 水滴 / 3D 通行证 / App / 海报）后，在左边栏「代码与下载」Tab 勾选「导出 PNG 包含实景」再点击「下载 PNG」即可。",
       },
     ],
   },

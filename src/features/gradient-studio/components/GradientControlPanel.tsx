@@ -52,23 +52,9 @@ import {
   QUICK_ANGLES,
   isShaderMode,
 } from "../../../utils/gradientStudio/engine.ts";
+import { getEyeDropperCtor } from "../../../utils/browser/eyeDropper.ts";
 import { useGradientStudioTranslation } from "../i18n.ts";
 import GradientQuickExport from "./GradientQuickExport.tsx";
-
-interface EyeDropperResult {
-  sRGBHex: string;
-}
-
-interface EyeDropperConstructor {
-  new (): { open: () => Promise<EyeDropperResult> };
-}
-
-function getEyeDropperCtor(): EyeDropperConstructor | null {
-  if (typeof window === "undefined") return null;
-  const ctor = (window as unknown as { EyeDropper?: EyeDropperConstructor })
-    .EyeDropper;
-  return typeof ctor === "function" ? ctor : null;
-}
 
 export type LeftSidebarTab = "params" | "export";
 
@@ -709,14 +695,6 @@ export default function GradientControlPanel({
                 </div>
 
                 <div className="gs-mesh-btn-row">
-                  <button
-                    type="button"
-                    className="gs-secondary-btn"
-                    onClick={onShuffleMeshPositions}
-                  >
-                    <Shuffle size={12} aria-hidden="true" />
-                    <span>{label("meshRandomPos")}</span>
-                  </button>
                   <button
                     type="button"
                     className="gs-secondary-btn"

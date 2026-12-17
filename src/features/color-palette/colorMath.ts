@@ -29,8 +29,8 @@ export const GRADIENT_DIRECTIONS: readonly GradientDirection[] = [
   "radial",
 ] as const;
 
-export const MIN_SWATCH_COUNT = 3;
-export const MAX_SWATCH_COUNT = 6;
+export const MIN_SWATCH_COUNT = 2;
+export const MAX_SWATCH_COUNT = 8;
 export const DEFAULT_SWATCH_COUNT = 5;
 export const DEFAULT_BASE_COLOR = "#3B82F6";
 
@@ -943,6 +943,7 @@ export function generateHarmonyColors(
   switch (rule) {
     case "monochromatic": {
       const lStepsByCount: Record<number, number[]> = {
+        2: [base.l, clamp(base.l > 55 ? base.l - 28 : base.l + 28, 16, 88)],
         3: [clamp(base.l - 22, 14, 42), base.l, clamp(base.l + 24, 58, 90)],
         4: [
           clamp(base.l - 26, 14, 34),
@@ -965,6 +966,25 @@ export function generateHarmonyColors(
           clamp(base.l + 16, 58, 76),
           clamp(base.l + 30, 76, 92),
         ],
+        7: [
+          clamp(base.l - 34, 12, 24),
+          clamp(base.l - 22, 20, 34),
+          clamp(base.l - 10, 30, 46),
+          base.l,
+          clamp(base.l + 12, 54, 70),
+          clamp(base.l + 24, 68, 82),
+          clamp(base.l + 34, 80, 93),
+        ],
+        8: [
+          clamp(base.l - 36, 12, 22),
+          clamp(base.l - 26, 18, 30),
+          clamp(base.l - 16, 26, 40),
+          clamp(base.l - 6, 36, 50),
+          base.l,
+          clamp(base.l + 12, 56, 70),
+          clamp(base.l + 24, 70, 82),
+          clamp(base.l + 34, 82, 93),
+        ],
       };
       const steps = lStepsByCount[targetCount];
       candidates = steps.map((lVal, index) => {
@@ -982,17 +1002,20 @@ export function generateHarmonyColors(
         });
       });
       // Ensure exact base color appears cleanly.
-      const baseIndex = Math.floor(targetCount / 2);
+      const baseIndex = targetCount === 2 ? 0 : Math.floor(targetCount / 2);
       candidates[baseIndex] = normalizedBase;
       return candidates;
     }
 
     case "analogous": {
       const offsets: Record<number, number[]> = {
+        2: [0, 30],
         3: [-30, 0, 30],
         4: [-36, -12, 12, 36],
         5: [-40, -20, 0, 20, 40],
         6: [-45, -27, -9, 9, 27, 45],
+        7: [-48, -32, -16, 0, 16, 32, 48],
+        8: [-52, -37, -22, -7, 8, 23, 38, 53],
       };
       const hues = offsets[targetCount];
       candidates = hues.map((offset, idx) => {
@@ -1006,6 +1029,7 @@ export function generateHarmonyColors(
       });
       if (targetCount === 4) candidates[1] = normalizedBase;
       if (targetCount === 6) candidates[2] = normalizedBase;
+      if (targetCount === 8) candidates[3] = normalizedBase;
       return candidates;
     }
 
@@ -1015,14 +1039,21 @@ export function generateHarmonyColors(
       const compMain = make(180, 0, clamp(base.l, 32, 62));
       const compLight = make(180, -8, clamp(base.l + 22, 66, 88));
       const compDark = make(180, 6, clamp(base.l - 18, 18, 42));
-      const full = [
-        normalizedBase,
-        baseLight,
-        compMain,
-        compLight,
-        baseDark,
-        compDark,
-      ];
+      const baseSoft = make(0, -22, clamp(base.l + 32, 78, 93));
+      const compSoft = make(180, -20, clamp(base.l + 30, 76, 92));
+      const full =
+        targetCount === 2
+          ? [normalizedBase, compMain]
+          : [
+              normalizedBase,
+              baseLight,
+              compMain,
+              compLight,
+              baseDark,
+              compDark,
+              baseSoft,
+              compSoft,
+            ];
       return full.slice(0, targetCount);
     }
 
@@ -1032,6 +1063,8 @@ export function generateHarmonyColors(
       const baseTint = make(0, -12, clamp(base.l + 24, 68, 90));
       const baseShade = make(0, 6, clamp(base.l - 20, 16, 38));
       const splitATint = make(150, -10, clamp(base.l + 20, 64, 86));
+      const splitBTint = make(210, -10, clamp(base.l + 20, 64, 86));
+      const splitAShade = make(150, 4, clamp(base.l - 18, 18, 40));
       const full = [
         normalizedBase,
         splitA,
@@ -1039,6 +1072,8 @@ export function generateHarmonyColors(
         baseTint,
         baseShade,
         splitATint,
+        splitBTint,
+        splitAShade,
       ];
       return full.slice(0, targetCount);
     }
@@ -1049,6 +1084,8 @@ export function generateHarmonyColors(
       const baseTint = make(0, -10, clamp(base.l + 24, 68, 90));
       const triadATint = make(120, -10, clamp(base.l + 20, 64, 86));
       const triadBShade = make(240, 4, clamp(base.l - 18, 18, 42));
+      const baseShade = make(0, 6, clamp(base.l - 20, 16, 38));
+      const triadBTint = make(240, -10, clamp(base.l + 22, 66, 88));
       const full = [
         normalizedBase,
         triadA,
@@ -1056,6 +1093,8 @@ export function generateHarmonyColors(
         baseTint,
         triadATint,
         triadBShade,
+        baseShade,
+        triadBTint,
       ];
       return full.slice(0, targetCount);
     }
@@ -1066,6 +1105,8 @@ export function generateHarmonyColors(
       const quadC = make(270, -4, clamp(base.l - 4, 28, 62));
       const baseTint = make(0, -12, clamp(base.l + 24, 68, 90));
       const compShade = make(180, 4, clamp(base.l - 18, 18, 42));
+      const quadATint = make(90, -12, clamp(base.l + 22, 66, 88));
+      const quadCShade = make(270, 4, clamp(base.l - 20, 16, 38));
       const full = [
         normalizedBase,
         quadA,
@@ -1073,6 +1114,8 @@ export function generateHarmonyColors(
         quadC,
         baseTint,
         compShade,
+        quadATint,
+        quadCShade,
       ];
       return full.slice(0, targetCount);
     }
@@ -1083,6 +1126,8 @@ export function generateHarmonyColors(
       const flankB = make(195, -6, clamp(base.l - 6, 26, 60));
       const baseTint = make(0, -14, clamp(base.l + 24, 70, 92));
       const deepAnchor = make(195, 2, clamp(base.l - 22, 16, 38));
+      const adjTint = make(30, -12, clamp(base.l + 22, 68, 90));
+      const flankATint = make(150, -10, clamp(base.l + 20, 66, 88));
       const full = [
         normalizedBase,
         adj,
@@ -1090,12 +1135,15 @@ export function generateHarmonyColors(
         flankB,
         baseTint,
         deepAnchor,
+        adjTint,
+        flankATint,
       ];
       return full.slice(0, targetCount);
     }
 
     case "shades": {
       const lStepsByCount: Record<number, number[]> = {
+        2: [base.l, clamp(base.l > 55 ? base.l - 26 : base.l + 26, 14, 88)],
         3: [clamp(base.l + 24, 68, 90), base.l, clamp(base.l - 24, 14, 38)],
         4: [
           clamp(base.l + 26, 72, 92),
@@ -1118,9 +1166,28 @@ export function generateHarmonyColors(
           clamp(base.l - 22, 22, 36),
           clamp(base.l - 32, 11, 24),
         ],
+        7: [
+          clamp(base.l + 34, 82, 94),
+          clamp(base.l + 22, 70, 82),
+          clamp(base.l + 10, 56, 68),
+          base.l,
+          clamp(base.l - 12, 32, 46),
+          clamp(base.l - 24, 20, 34),
+          clamp(base.l - 34, 10, 22),
+        ],
+        8: [
+          clamp(base.l + 36, 84, 94),
+          clamp(base.l + 26, 74, 84),
+          clamp(base.l + 16, 62, 74),
+          clamp(base.l + 6, 52, 62),
+          base.l,
+          clamp(base.l - 12, 32, 46),
+          clamp(base.l - 24, 20, 34),
+          clamp(base.l - 34, 10, 22),
+        ],
       };
       const steps = lStepsByCount[targetCount];
-      const baseIndex = Math.floor(targetCount / 2);
+      const baseIndex = targetCount === 2 ? 0 : Math.floor(targetCount / 2);
       candidates = steps.map((lVal, idx) =>
         idx === baseIndex
           ? normalizedBase

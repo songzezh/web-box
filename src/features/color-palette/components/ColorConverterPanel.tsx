@@ -34,23 +34,10 @@ import {
   normalizeHex,
   parseColorSmart,
 } from "../colorMath.ts";
+import { getEyeDropperCtor } from "../../../utils/browser/eyeDropper.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import type { ColorFormat, ConverterColorFormat } from "../types.ts";
 import SingleColorPantoneModal from "./SingleColorPantoneModal.tsx";
-
-interface EyeDropperResult {
-  sRGBHex: string;
-}
-
-interface EyeDropperInstance {
-  open: () => Promise<EyeDropperResult>;
-}
-
-type EyeDropperConstructor = new () => EyeDropperInstance;
-
-interface WindowWithEyeDropper extends Window {
-  EyeDropper?: EyeDropperConstructor;
-}
 
 export interface ColorConverterPanelProps {
   hex: string;
@@ -88,12 +75,6 @@ function findNamedColor(canonicalHex: string): string | undefined {
     if (value === canonicalHex) return name;
   }
   return undefined;
-}
-
-function getEyeDropperCtor(): EyeDropperConstructor | null {
-  if (typeof window === "undefined") return null;
-  const ctor = (window as WindowWithEyeDropper).EyeDropper;
-  return typeof ctor === "function" ? ctor : null;
 }
 
 export default function ColorConverterPanel({

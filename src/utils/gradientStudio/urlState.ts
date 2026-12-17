@@ -26,7 +26,6 @@ import {
   createGradientId,
   createMeshNodesFromColors,
   createStopsFromColors,
-  getEffectiveStops,
   normalizeAnimationConfig,
   normalizeGrainConfig,
   ratioIndexToAspect,
@@ -81,11 +80,19 @@ export function encodeBase64Url(input: string): string {
     .replace(/=+$/g, "");
 }
 
-/** UTF-8 safe Base64URL decoder; returns null on malformed input. */
+const MAX_ENCODED_QUERY_LENGTH = 8192;
+
+/** UTF-8 safe Base64URL decoder; returns null on malformed or oversized input. */
 export function decodeBase64Url(encoded: string): string | null {
   try {
     const cleaned = encoded.trim();
-    if (!cleaned || !/^[A-Za-z0-9\-_]+$/.test(cleaned)) return null;
+    if (
+      !cleaned ||
+      cleaned.length > MAX_ENCODED_QUERY_LENGTH ||
+      !/^[A-Za-z0-9\-_]+$/.test(cleaned)
+    ) {
+      return null;
+    }
     const base64 = cleaned.replace(/-/g, "+").replace(/_/g, "/");
     const pad = base64.length % 4 === 0 ? "" : "=".repeat(4 - (base64.length % 4));
     const binary = atob(base64 + pad);
@@ -128,11 +135,10 @@ export function buildSerializedSnapshot(
   payload: ShareableGradientPayload,
 ): SerializedGradientSnapshot {
   const { state } = payload;
-  const effectiveStops = getEffectiveStops(state);
   const colors =
     state.mode === "mesh"
       ? [state.meshBaseColor, ...state.meshNodes.map((n) => n.color)]
-      : effectiveStops.map((s) => s.color);
+      : state.stops.map((s) => s.color);
 
   const ratio: GradientRatioIndex =
     payload.ratio !== undefined
@@ -158,7 +164,7 @@ export function buildSerializedSnapshot(
       colors,
       zoom: Math.round(clamp(state.animation.zoom, 100, 300)),
       grain: grainPct,
-      speed: Math.round(clamp(state.animation.speed * 100, 0, 250)),
+      speed: Math.round(clamp(state.animation.speed * 100, 0, 300)),
     },
     paused: !state.animation.enabled,
     ratio,
@@ -221,7 +227,7 @@ export function decodeSnapshotFromBase64Url(
           ? Math.round(clamp(Number(p.grain), 0, 100))
           : 0,
         speed: Number.isFinite(Number(p.speed))
-          ? Math.round(clamp(Number(p.speed), 0, 250))
+          ? Math.round(clamp(Number(p.speed), 0, 300))
           : 100,
       },
       paused: Boolean(raw.paused),

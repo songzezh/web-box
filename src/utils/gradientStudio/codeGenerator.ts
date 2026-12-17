@@ -158,10 +158,20 @@ function generateCssCode(state: GradientStudioState): string {
   return lines.join("\n");
 }
 
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function generateTailwindCode(state: GradientStudioState): string {
   if (state.mode === "text") {
     const gradient = buildTextGradientCss(state.textConfig.angle, state.stops);
     const escaped = gradient.replace(/\s+/g, "_");
+    const safeText = escapeHtmlText(state.textConfig.text);
     const weightClass =
       state.textConfig.fontWeight === 300
         ? "font-light"
@@ -172,7 +182,7 @@ function generateTailwindCode(state: GradientStudioState): string {
             : "font-semibold";
 
     return `<h1 class="inline-block bg-clip-text text-transparent ${weightClass} leading-tight text-[${state.textConfig.fontSize}px] bg-[${escaped}]">
-  ${state.textConfig.text}
+  ${safeText}
 </h1>`;
   }
 
@@ -270,6 +280,8 @@ void main() { gl_Position = vec4(a_position, 0.0, 1.0); }\`;
 
 const FRAG_SRC = ${JSON.stringify(fragSource)};
 
+const DEFAULT_COLORS: string[] = ${JSON.stringify(colors)};
+
 function hexToRgb01(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");
   const n = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16) || 0;
@@ -277,7 +289,7 @@ function hexToRgb01(hex: string): [number, number, number] {
 }
 
 export function ${compName}({
-  colors = ${JSON.stringify(colors)},
+  colors = DEFAULT_COLORS,
   speed = ${state.animation.speed.toFixed(1)},
   complexity = ${state.animation.complexity.toFixed(1)},
   scale = ${state.animation.scale.toFixed(1)},
@@ -638,7 +650,7 @@ function generateHtmlCode(
   const css = generateCssCode(state);
   const bodyContent =
     state.mode === "text"
-      ? `<h1 class="gradient-text">${state.textConfig.text}</h1>`
+      ? `<h1 class="gradient-text">${escapeHtmlText(state.textConfig.text)}</h1>`
       : `<div class="gradient-bg" style="width:100vw;height:100vh;"></div>`;
   const pageBg =
     state.mode === "text"

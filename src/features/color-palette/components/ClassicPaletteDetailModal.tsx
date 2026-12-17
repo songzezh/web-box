@@ -84,7 +84,15 @@ export default function ClassicPaletteDetailModal({
   const { isZh, label } = useColorPaletteTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState<ClassicDetailTab>(initialTab);
+  const targetKey = `${palette.id}:${initialTab}`;
+  const [tabState, setTabState] = useState<{
+    key: string;
+    tab: ClassicDetailTab;
+  }>(() => ({ key: targetKey, tab: initialTab }));
+  const activeTab = tabState.key === targetKey ? tabState.tab : initialTab;
+  const setActiveTab = (nextTab: ClassicDetailTab) => {
+    setTabState({ key: targetKey, tab: nextTab });
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -339,6 +347,7 @@ export default function ClassicPaletteDetailModal({
             baseColor={hexColors[0] ?? DEFAULT_BASE_COLOR}
             paletteId={palette.id}
             paletteName={title}
+            categoryLabel={categoryLabel}
             swatchDetails={swatchDetails}
             onCopyCode={onCopyExport}
             onDownloadCode={onDownloadExport}

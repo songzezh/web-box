@@ -7,12 +7,14 @@
  */
 import {
   DEFAULT_BASE_COLOR,
-  MAX_SWATCH_COUNT,
-  MIN_SWATCH_COUNT,
   normalizeHex,
 } from "./colorMath.ts";
 import { validatePalette } from "./paletteCatalog.ts";
 import type { ClassicPalette, ClassicPaletteColor } from "./types.ts";
+
+/** Classic palette JSON schema color count bounds (data/schema.json: 3..6). */
+export const CLASSIC_PALETTE_MIN_COLORS = 3;
+export const CLASSIC_PALETTE_MAX_COLORS = 6;
 
 export const CUSTOM_CATEGORY_VALUE = "__custom__";
 export const PALETTE_COLLECTION_SCHEMA_REF = "../schema.json";
@@ -82,9 +84,9 @@ export function createInitialBuilderDraft(
   const usableHexes = seedHexes
     .map((h) => normalizeHex(h))
     .filter((h): h is string => Boolean(h))
-    .slice(0, MAX_SWATCH_COUNT);
+    .slice(0, CLASSIC_PALETTE_MAX_COLORS);
   const colors = (
-    usableHexes.length >= MIN_SWATCH_COUNT
+    usableHexes.length >= CLASSIC_PALETTE_MIN_COLORS
       ? usableHexes
       : ["#264653", "#2A9D8F", "#E9C46A"]
   ).map((hex) => ({
@@ -153,7 +155,7 @@ export function slugifyPaletteId(input: string): string {
 
 /**
  * Extract valid HEX colors (#RRGGBB or #RGB) from arbitrary pasted text and normalize
- * them to uppercase #RRGGBB, capped to MAX_SWATCH_COUNT (6).
+ * them to uppercase #RRGGBB, capped to CLASSIC_PALETTE_MAX_COLORS (6).
  *
  * 从粘贴文本中正则提取 HEX 色值并规范化为大写 #RRGGBB（最多 6 个）。
  */
@@ -165,7 +167,7 @@ export function extractHexColorsFromText(raw: string): string[] {
     if (normalized) {
       extracted.push(normalized);
     }
-    if (extracted.length >= MAX_SWATCH_COUNT) break;
+    if (extracted.length >= CLASSIC_PALETTE_MAX_COLORS) break;
   }
   return extracted;
 }
@@ -232,8 +234,8 @@ export function validateBuilderDraft(
   if (errors.invalidColorKeys.length > 0) {
     errors.colors = "invalidHex";
   } else if (
-    validColors.length < MIN_SWATCH_COUNT ||
-    validColors.length > MAX_SWATCH_COUNT
+    validColors.length < CLASSIC_PALETTE_MIN_COLORS ||
+    validColors.length > CLASSIC_PALETTE_MAX_COLORS
   ) {
     errors.colors = "count";
   }
@@ -291,11 +293,11 @@ export function buildPreviewPaletteFromDraft(
   });
 
   const safeColors =
-    colors.length >= MIN_SWATCH_COUNT
-      ? colors.slice(0, MAX_SWATCH_COUNT)
+    colors.length >= CLASSIC_PALETTE_MIN_COLORS
+      ? colors.slice(0, CLASSIC_PALETTE_MAX_COLORS)
       : [
           ...colors,
-          ...Array.from({ length: MIN_SWATCH_COUNT - colors.length }, () => ({
+          ...Array.from({ length: CLASSIC_PALETTE_MIN_COLORS - colors.length }, () => ({
             hex: DEFAULT_BASE_COLOR,
           })),
         ];

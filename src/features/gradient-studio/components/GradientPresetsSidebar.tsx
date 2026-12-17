@@ -11,7 +11,6 @@ import { useMemo, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
-  FolderInput,
   Search,
   Shuffle,
   X,
@@ -31,7 +30,6 @@ export interface GradientPresetsSidebarProps {
   activePresetId: string;
   onApplyPreset: (preset: GradientPreset) => void;
   onRandomPreset: () => void;
-  onOpenImportModal: () => void;
   isDrawer?: boolean;
   onCloseDrawer?: () => void;
 }
@@ -67,7 +65,6 @@ export default function GradientPresetsSidebar({
   activePresetId,
   onApplyPreset,
   onRandomPreset,
-  onOpenImportModal,
   isDrawer = false,
   onCloseDrawer,
 }: GradientPresetsSidebarProps) {
@@ -120,7 +117,7 @@ export default function GradientPresetsSidebar({
               type="button"
               className="gs-icon-btn"
               onClick={onCloseDrawer}
-              aria-label={label("cancelRecording")}
+              aria-label={label("closeDrawer")}
             >
               <X size={15} aria-hidden="true" />
             </button>
@@ -151,7 +148,6 @@ export default function GradientPresetsSidebar({
             <option value="mesh">{label("modeMesh")}</option>
             <option value="aurora">{label("modeAurora")}</option>
             <option value="liquid">{label("modeLiquid")}</option>
-            <option value="text">{label("modeText")}</option>
           </select>
         </div>
 
@@ -227,21 +223,6 @@ export default function GradientPresetsSidebar({
             })}
           </div>
         )}
-      </div>
-
-      {/* Footer link to Import Palette Modal */}
-      <div className="gs-presets-footer">
-        <button
-          type="button"
-          className="gs-presets-import-link"
-          onClick={() => {
-            onOpenImportModal();
-            onCloseDrawer?.();
-          }}
-        >
-          <FolderInput size={13} aria-hidden="true" />
-          <span>{label("presetsImportFromPalette")}</span>
-        </button>
       </div>
     </aside>
   );

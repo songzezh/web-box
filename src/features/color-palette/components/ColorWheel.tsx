@@ -345,6 +345,21 @@ export default function ColorWheel({
     }
   };
 
+  const dragRafRef = useRef<number | null>(null);
+  const pendingDragPointRef = useRef<{
+    clientX: number;
+    clientY: number;
+  } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (dragRafRef.current !== null) {
+        cancelAnimationFrame(dragRafRef.current);
+        dragRafRef.current = null;
+      }
+    };
+  }, []);
+
   const handleStagePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const activeDrag = dragRef.current;
     if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
@@ -358,30 +373,50 @@ export default function ColorWheel({
       activeDrag.moved = true;
     }
 
-    if (activeDrag.mode === "free") {
-      if (activeDrag.moved && activeDrag.targetId) {
-        updateFreePointFromClient(
-          event.clientX,
-          event.clientY,
-          activeDrag.targetId,
-          activeDrag.swatch?.hsl.h ?? baseHsl.h,
+    pendingDragPointRef.current = {
+      clientX: event.clientX,
+      clientY: event.clientY,
+    };
+
+    if (dragRafRef.current !== null) return;
+
+    dragRafRef.current = requestAnimationFrame(() => {
+      dragRafRef.current = null;
+      const latestDrag = dragRef.current;
+      const latestPoint = pendingDragPointRef.current;
+      if (!latestDrag || !latestPoint) return;
+
+      if (latestDrag.mode === "free") {
+        if (latestDrag.moved && latestDrag.targetId) {
+          updateFreePointFromClient(
+            latestPoint.clientX,
+            latestPoint.clientY,
+            latestDrag.targetId,
+            latestDrag.swatch?.hsl.h ?? baseHsl.h,
+          );
+        }
+        return;
+      }
+
+      if (latestDrag.moved || !latestDrag.swatch || latestDrag.swatch.isBase) {
+        updateHarmonyFromClient(
+          latestPoint.clientX,
+          latestPoint.clientY,
+          latestDrag.hueOffset,
         );
       }
-      return;
-    }
-
-    if (activeDrag.moved || !activeDrag.swatch || activeDrag.swatch.isBase) {
-      updateHarmonyFromClient(
-        event.clientX,
-        event.clientY,
-        activeDrag.hueOffset,
-      );
-    }
+    });
   };
 
   const finishDrag = (event: PointerEvent<HTMLDivElement>) => {
     const activeDrag = dragRef.current;
     if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current);
+      dragRafRef.current = null;
+    }
+    pendingDragPointRef.current = null;
 
     if (
       activeDrag.mode === "harmony" &&

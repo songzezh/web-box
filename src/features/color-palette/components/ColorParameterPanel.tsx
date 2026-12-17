@@ -24,29 +24,10 @@ import {
   rgbToHex,
   rgbToHsl,
 } from "../colorMath.ts";
+import { getEyeDropperCtor } from "../../../utils/browser/eyeDropper.ts";
 import { sanitizeHsl } from "../colorWheelHarmony.ts";
 import { useColorPaletteTranslation } from "../i18n.ts";
 import type { HslColor, PaletteSwatch } from "../types.ts";
-
-interface EyeDropperResult {
-  sRGBHex: string;
-}
-
-interface EyeDropperInstance {
-  open: () => Promise<EyeDropperResult>;
-}
-
-type EyeDropperConstructor = new () => EyeDropperInstance;
-
-interface WindowWithEyeDropper extends Window {
-  EyeDropper?: EyeDropperConstructor;
-}
-
-function getEyeDropperCtor(): EyeDropperConstructor | null {
-  if (typeof window === "undefined") return null;
-  const ctor = (window as WindowWithEyeDropper).EyeDropper;
-  return typeof ctor === "function" ? ctor : null;
-}
 
 export interface ColorParameterPanelProps {
   swatch: PaletteSwatch;

@@ -90,9 +90,9 @@
   "design-md.name": "Design.md 生成工具",
   "design-md.description": "记录、管理并生成规范的 Design.md 设计系统文档。",
   "color-palette.name": "配色工具",
-  "color-palette.description": "生成、预览与导出设计配色方案，内置全格式色彩转换（HEX / RGB / HSL / HSV / CMYK / OKLCH）与经典色卡库。",
+  "color-palette.description": "集交互式色轮、2~8 色和谐生成、经典色卡与 Pantone 单色库、全格式色彩转换（HEX/RGB/HSL/HSV/CMYK/OKLCH）、单色暂存条与 2x PNG 导出于一体，支持与渐变实验室双向联动。",
   "gradient-studio.name": "渐变实验室",
-  "gradient-studio.description": "支持线性/径向/弥散网格渐变、噪点质感、渐变文字、网站首屏预览，导出 CSS/Tailwind/React 与高清壁纸。",
+  "gradient-studio.description": "支持基础/弥散/WebGL 极光与流体着色器/渐变文字、8 种实景预览与全屏、URL 分享、Copy for AI、CSS/Tailwind/React/GLSL/HTML 导出、含实景 4K PNG 与原生 WebM 视频录制。",
   "api-client.name": "RESTful API 调试工具",
   "api-client.description": "轻量级纯内存 RESTful API 调试工具，支持 Postman 集合与环境导入导出及结果导出。"
 }

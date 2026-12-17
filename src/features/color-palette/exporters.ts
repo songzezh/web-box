@@ -59,9 +59,13 @@ export function formatPaletteExport(
     }
 
     case "tailwind": {
-      const entries = colors.map(
-        (hex, idx) => `        ${getSwatchTokenName(idx)}: "${hex}",`,
-      );
+      const entries = colors.map((hex, idx) => {
+        const token = getSwatchTokenName(idx);
+        const key = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(token)
+          ? token
+          : `"${token}"`;
+        return `        ${key}: "${hex}",`;
+      });
       return [
         `// ${label} (${harmony})`,
         "export default {",

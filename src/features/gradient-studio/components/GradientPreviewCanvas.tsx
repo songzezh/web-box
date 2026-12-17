@@ -252,10 +252,15 @@ export default function GradientPreviewCanvas({
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScrollOrResize, {
+      passive: true,
+      capture: true,
+    });
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
     };
   }, [moreMenuOpen, closeMoreMenu]);
 
@@ -393,13 +398,40 @@ export default function GradientPreviewCanvas({
     updatePointerCoords(event.clientX, event.clientY, idx);
   };
 
+  const dragRafRef = useRef<number | null>(null);
+  const pendingDragRef = useRef<{
+    clientX: number;
+    clientY: number;
+    idx: number;
+  } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (dragRafRef.current !== null) {
+        cancelAnimationFrame(dragRafRef.current);
+        dragRafRef.current = null;
+      }
+    };
+  }, []);
+
   const handlePointerMove = (
     event: ReactPointerEvent<HTMLButtonElement>,
     idx: number,
   ) => {
     if (draggingIdxRef.current !== idx) return;
     event.preventDefault();
-    updatePointerCoords(event.clientX, event.clientY, idx);
+    pendingDragRef.current = {
+      clientX: event.clientX,
+      clientY: event.clientY,
+      idx,
+    };
+    if (dragRafRef.current !== null) return;
+    dragRafRef.current = requestAnimationFrame(() => {
+      dragRafRef.current = null;
+      const latest = pendingDragRef.current;
+      if (!latest || draggingIdxRef.current !== latest.idx) return;
+      updatePointerCoords(latest.clientX, latest.clientY, latest.idx);
+    });
   };
 
   const handlePointerUp = (
@@ -407,6 +439,11 @@ export default function GradientPreviewCanvas({
     idx: number,
   ) => {
     if (draggingIdxRef.current !== idx) return;
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current);
+      dragRafRef.current = null;
+    }
+    pendingDragRef.current = null;
     draggingIdxRef.current = null;
     try {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -560,15 +597,16 @@ export default function GradientPreviewCanvas({
               className={`gs-scene-action-btn${showMeshHandles ? " is-active" : ""}`}
               onClick={onToggleMeshHandles}
               aria-pressed={showMeshHandles}
+              title={
+                showMeshHandles ? label("hideHandles") : label("showHandlesHint")
+              }
             >
               {showMeshHandles ? (
                 <Eye size={13} aria-hidden="true" />
               ) : (
                 <EyeOff size={13} aria-hidden="true" />
               )}
-              <span>
-                {showMeshHandles ? label("showHandles") : label("hideHandles")}
-              </span>
+              <span>{label("showHandles")}</span>
             </button>
           )}
 

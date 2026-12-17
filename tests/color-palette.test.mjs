@@ -239,10 +239,10 @@ test("colorTray pure state helpers normalize, deduplicate, cap at 16, reorder, a
   assert.equal(overflow.list.length, MAX_TRAY_COLORS);
 });
 
-test("harmony generator produces valid hex palettes across all 8 rules and counts 3..6", () => {
+test("harmony generator produces valid hex palettes across all 8 rules and counts 2..8", () => {
   assert.equal(HARMONY_RULES.length, 8);
   for (const rule of HARMONY_RULES) {
-    for (const count of [3, 4, 5, 6]) {
+    for (const count of [2, 3, 4, 5, 6, 7, 8]) {
       const colors = generateHarmonyColors("#3B82F6", rule, count);
       assert.equal(colors.length, count, `${rule} count=${count}`);
       for (const hex of colors) {
@@ -367,7 +367,7 @@ test("colorWheelHarmony engine maps polar coordinates accurately and generates b
   assert.equal(minGuard.points.length, 1);
 });
 
-test("applyHarmonyWithLocks preserves locked swatches and resizeSwatches clamps to 3..6", () => {
+test("applyHarmonyWithLocks preserves locked swatches and resizeSwatches clamps to 2..8", () => {
   const initial = [
     { id: "s1", hex: "#111111", locked: true },
     { id: "s2", hex: "#222222", locked: false },
@@ -381,12 +381,24 @@ test("applyHarmonyWithLocks preserves locked swatches and resizeSwatches clamps 
   assert.equal(next[2].locked, true);
   assert.notEqual(next[1].hex, "#222222");
 
-  const grown = resizeSwatches(next, 6, "#FE551B", "triadic");
-  assert.equal(grown.length, 6);
+  const grown = resizeSwatches(next, 8, "#FE551B", "triadic");
+  assert.equal(grown.length, 8);
   assert.equal(grown[0].hex, "#111111");
 
-  const shrunk = resizeSwatches(grown, 2, "#FE551B", "triadic");
-  assert.equal(shrunk.length, 3);
+  // 8-swatch locked preservation during harmony refresh
+  const withLocked8 = grown.map((s, idx) =>
+    idx === 7 ? { ...s, hex: "#ABCDEF", locked: true } : s,
+  );
+  const refreshed8 = applyHarmonyWithLocks("#FE551B", "analogous", withLocked8, 8);
+  assert.equal(refreshed8.length, 8);
+  assert.equal(refreshed8[7].hex, "#ABCDEF");
+  assert.equal(refreshed8[7].locked, true);
+
+  // Clamp min to 2 and max to 8
+  const shrunk = resizeSwatches(grown, 1, "#FE551B", "triadic");
+  assert.equal(shrunk.length, 2);
+  const capped = resizeSwatches(grown, 12, "#FE551B", "triadic");
+  assert.equal(capped.length, 8);
 });
 
 test("WCAG 2.1 contrast calculation classifies AAA, AA, AA-Large and Fail accurately", () => {
@@ -460,6 +472,24 @@ test("exporters produce valid CSS, Tailwind, SCSS, and JSON outputs", () => {
   assert.equal(parsed.name, "Ocean Breeze");
   assert.equal(parsed.colors.length, 3);
   assert.equal(parsed.colors[1].hex, "#3B82F6");
+
+  // 7..8 swatches quote hyphenated keys in Tailwind export for valid JS syntax
+  const eightCtx = {
+    ...ctx,
+    colors: [
+      "#111111",
+      "#222222",
+      "#333333",
+      "#444444",
+      "#555555",
+      "#666666",
+      "#777777",
+      "#888888",
+    ],
+  };
+  const tw8 = formatPaletteExport(eightCtx, "tailwind");
+  assert.ok(tw8.includes('"color-7": "#777777"'));
+  assert.ok(tw8.includes('"color-8": "#888888"'));
 });
 
 test("JSON palette files and schemas validate cleanly with 5 categories, 25 palettes, and resilient runtime checks", () => {

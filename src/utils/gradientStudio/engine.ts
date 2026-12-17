@@ -363,13 +363,14 @@ export function getActiveGradientBackground(state: GradientStudioState): {
     };
   }
   if (isShaderMode(state.mode)) {
+    const effectiveStops = getEffectiveStops(state);
     const shaderColors = getShaderColors(state);
     return {
       backgroundColor: shaderColors[0] ?? "#0B1026",
       backgroundImage: buildBasicGradientCss(
         "linear",
         state.angle,
-        state.stops,
+        effectiveStops,
       ),
     };
   }
@@ -391,7 +392,7 @@ export function estimateAverageGradientHex(state: GradientStudioState): string {
   const hexes =
     state.mode === "mesh"
       ? [state.meshBaseColor, ...state.meshNodes.map((n) => n.color)]
-      : state.stops.map((s) => s.color);
+      : getEffectiveStops(state).map((s) => s.color);
 
   const valid = hexes
     .map((h) => normalizeHex(h))
@@ -452,7 +453,7 @@ export function extractColorsForPalette(state: GradientStudioState): string[] {
   const raw =
     state.mode === "mesh"
       ? [state.meshBaseColor, ...state.meshNodes.map((n) => n.color)]
-      : sortStops(state.stops).map((s) => s.color);
+      : sortStops(getEffectiveStops(state)).map((s) => s.color);
 
   const unique: string[] = [];
   const seen = new Set<string>();

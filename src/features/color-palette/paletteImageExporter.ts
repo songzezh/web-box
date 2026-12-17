@@ -8,6 +8,12 @@
  * 零依赖原生 Canvas 2D 极简高清色卡渲染与导出引擎：采用比例克制的精致条形色块与低侵略性外侧文字标记，支持「极简标准 / 主色背景」双版式、5 种自适应画布比例、3 种文字标记模式及 2x 高清 PNG 导出/复制。
  */
 import {
+  copyBlobImageToClipboard,
+  downloadBlob,
+  isClipboardImageSupported,
+  releaseCanvas,
+} from "../../utils/browser/fileExport.ts";
+import {
   DEFAULT_BASE_COLOR,
   getContrastRatio,
   getReadableTextColor,
@@ -1043,7 +1049,11 @@ export function renderPaletteToDataUrl(
   options: PaletteImageOptions = {},
 ): string {
   const canvas = renderPaletteToCanvas(input, options);
-  return canvas.toDataURL("image/png");
+  try {
+    return canvas.toDataURL("image/png");
+  } finally {
+    releaseCanvas(canvas);
+  }
 }
 
 export function exportPaletteCanvasToBlob(
@@ -1069,33 +1079,21 @@ export async function downloadPaletteImage(
   options: PaletteImageOptions = {},
 ): Promise<string> {
   const canvas = renderPaletteToCanvas(input, options);
-  const blob = await exportPaletteCanvasToBlob(canvas);
-  const fileName = getPaletteImageFileName(
-    input,
-    options.layout ?? "standard",
-    options.aspectRatio ?? "auto",
-  );
-  const url = URL.createObjectURL(blob);
   try {
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = fileName;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    const blob = await exportPaletteCanvasToBlob(canvas);
+    const fileName = getPaletteImageFileName(
+      input,
+      options.layout ?? "standard",
+      options.aspectRatio ?? "auto",
+    );
+    downloadBlob(blob, fileName);
+    return fileName;
   } finally {
-    URL.revokeObjectURL(url);
+    releaseCanvas(canvas);
   }
-  return fileName;
 }
 
-export function isClipboardImageSupported(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    typeof navigator.clipboard?.write === "function" &&
-    typeof ClipboardItem !== "undefined"
-  );
-}
+export { isClipboardImageSupported };
 
 export async function copyPaletteImageToClipboard(
   input: PaletteImageInput,
@@ -1104,12 +1102,14 @@ export async function copyPaletteImageToClipboard(
   if (!isClipboardImageSupported()) {
     return "unsupported";
   }
+  const canvas = renderPaletteToCanvas(input, options);
   try {
-    const canvas = renderPaletteToCanvas(input, options);
     const blob = await exportPaletteCanvasToBlob(canvas);
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    return "copied";
+    const copied = await copyBlobImageToClipboard(blob);
+    return copied ? "copied" : "failed";
   } catch {
     return "failed";
+  } finally {
+    releaseCanvas(canvas);
   }
 }

@@ -90,9 +90,9 @@
   "design-md.name": "Design.md Generator",
   "design-md.description": "Record, manage, and generate standardized Design.md design system specifications.",
   "color-palette.name": "Color Palette",
-  "color-palette.description": "Generate, preview, and export color palettes with built-in bidirectional Color Converter (HEX, RGB, HSL, HSV, CMYK, OKLCH).",
+  "color-palette.description": "Interactive color wheel, 2–8 swatch harmony generator, classic palettes & Pantone single colors, bidirectional converter (HEX/RGB/HSL/HSV/CMYK/OKLCH), Color Tray, 2x PNG export, and Gradient Studio bridge.",
   "gradient-studio.name": "Gradient Studio",
-  "gradient-studio.description": "Craft linear, radial, conic, and mesh gradients with grain noise, gradient text, Hero preview, high-res wallpaper export, and CSS / Tailwind / React code.",
+  "gradient-studio.description": "Craft Basic, Mesh, native WebGL Aurora & Liquid shaders, and Gradient Text with 8 live scenes, Copy link, Copy for AI, CSS/Tailwind/React/GLSL/HTML export, 4K PNG, and native WebM video recording.",
   "api-client.name": "API Client",
   "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export."
 }
