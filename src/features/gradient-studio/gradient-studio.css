@@ -394,7 +394,7 @@
   white-space: nowrap;
 }
 
-/* ── Right fixed-width Presets & Favorites Sidebar ── */
+/* ── Right fixed-width Presets Sidebar ── */
 .gs-presets-sidebar {
   display: flex;
   flex-direction: column;
@@ -422,17 +422,11 @@
   flex-shrink: 0;
 }
 
-.gs-presets-top-row {
+.gs-presets-drawer-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-
-.gs-presets-tabs {
-  flex: 1 1 0;
-  padding: 2px;
-  border-bottom: 0;
-  border-radius: 7px;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .gs-presets-filter-row {
@@ -540,35 +534,6 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-}
-
-.gs-preset-fav-btn {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 19px;
-  height: 19px;
-  border-radius: 5px;
-  border: 0;
-  background: rgba(15, 23, 42, 0.48);
-  color: rgba(255, 255, 255, 0.9);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
-}
-
-.gs-preset-item:hover .gs-preset-fav-btn,
-.gs-preset-fav-btn.is-fav,
-.gs-preset-fav-btn:focus-visible {
-  opacity: 1;
-}
-
-.gs-preset-fav-btn.is-fav {
-  color: #fb7185;
-  background: rgba(15, 23, 42, 0.72);
 }
 
 .gs-presets-empty {

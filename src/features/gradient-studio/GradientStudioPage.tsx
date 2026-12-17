@@ -199,66 +199,6 @@ export default function GradientStudioPage() {
   const [showMeshHandles, setShowMeshHandles] = useState<boolean>(true);
   const [importOpen, setImportOpen] = useState<boolean>(false);
   const [presetsDrawerOpen, setPresetsDrawerOpen] = useState<boolean>(false);
-  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
-  const [customFavorites, setCustomFavorites] = useState<GradientPreset[]>([]);
-
-  const handleToggleFavorite = useCallback(
-    (id: string) => {
-      // If it's a custom favorite, remove it from customFavorites
-      const isCustom = customFavorites.some((f) => f.id === id);
-      if (isCustom) {
-        setCustomFavorites((prev) => prev.filter((f) => f.id !== id));
-        toast.info(label("presetsRemovedFavToast"));
-        return;
-      }
-      setFavoriteIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) {
-          next.delete(id);
-          toast.info(label("presetsRemovedFavToast"));
-        } else {
-          next.add(id);
-          toast.success(label("presetsAddedFavToast"));
-        }
-        return next;
-      });
-    },
-    [customFavorites, label],
-  );
-
-  const handleSaveCurrentAsFavorite = useCallback(() => {
-    const id = createGradientId("fav", customFavorites.length + 1);
-    const num = customFavorites.length + 1;
-    const savedPreset: GradientPreset = {
-      id,
-      name: {
-        en: `Custom ${num}`,
-        zh: `自定义收藏 ${num}`,
-      },
-      category:
-        state.mode === "aurora"
-          ? "aurora"
-          : state.mode === "liquid"
-            ? "liquid"
-            : "mesh",
-      mode: state.mode,
-      basicType: state.basicType,
-      angle: state.angle,
-      stops: state.stops.map(({ color, position }) => ({ color, position })),
-      meshBaseColor: state.meshBaseColor,
-      meshNodes: state.meshNodes.map(({ color, x, y, spread }) => ({
-        color,
-        x,
-        y,
-        spread,
-      })),
-      grain: { ...state.grain },
-      animation: { ...state.animation },
-    };
-    setCustomFavorites((prev) => [savedPreset, ...prev]);
-    setActivePresetId(id);
-    toast.success(label("presetsSavedToast"));
-  }, [customFavorites.length, state, label]);
 
   const consumedRouteKeyRef = useRef<string | null>(null);
 
@@ -1002,12 +942,8 @@ export default function GradientStudioPage() {
           <div className="gs-col-right">
             <GradientPresetsSidebar
               presets={GRADIENT_PRESETS}
-              customFavorites={customFavorites}
-              favoriteIds={favoriteIds}
               activePresetId={activePresetId}
               onApplyPreset={handleApplyPreset}
-              onToggleFavorite={handleToggleFavorite}
-              onSaveCurrentAsFavorite={handleSaveCurrentAsFavorite}
               onRandomPreset={handleRandomPreset}
               onOpenImportModal={() => setImportOpen(true)}
             />
@@ -1028,15 +964,11 @@ export default function GradientStudioPage() {
           >
             <GradientPresetsSidebar
               presets={GRADIENT_PRESETS}
-              customFavorites={customFavorites}
-              favoriteIds={favoriteIds}
               activePresetId={activePresetId}
               onApplyPreset={(preset) => {
                 handleApplyPreset(preset);
                 setPresetsDrawerOpen(false);
               }}
-              onToggleFavorite={handleToggleFavorite}
-              onSaveCurrentAsFavorite={handleSaveCurrentAsFavorite}
               onRandomPreset={handleRandomPreset}
               onOpenImportModal={() => setImportOpen(true)}
               isDrawer
