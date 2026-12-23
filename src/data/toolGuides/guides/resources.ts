@@ -11,9 +11,9 @@ export const resourcesGuide: LocalizedToolGuide = {
     module: "resources",
     name: "Resource Library",
     summary:
-      "A pure in-memory resource navigation workbench organized strictly by Usage Scope (Daily Life, Software Engineer, Photographer), featuring collapsible 00–11 directories, cross-scope deduplicated search, and a Chrome Bookmarks HTML parser/merger for manual repository updates.",
+      "A pure in-memory resource navigation workbench organized strictly by Usage Scope (Daily Life, Software Engineer, Photographer, Video Editing), featuring collapsible category trees, cross-scope deduplicated search, and a Chrome Bookmarks HTML parser/merger for manual repository updates.",
     quickStart: [
-      "Switch between Daily Life, Software Engineer, and Photographer usage scopes in the compact top toolbar.",
+      "Switch between Daily Life, Software Engineer, Photographer, and Video Editing usage scopes in the compact top toolbar.",
       "Use the left collapsible 00–11 category tree to jump directly to any primary or secondary category.",
       "Type any Chinese or English site name, domain, or category keyword in the search box; toggle All Scopes to search across every scope with automatic URL deduplication and scope provenance badges.",
       "Click Import & Parse HTML to upload or drag one or more Chrome bookmark .html files, merge with an existing scope or generate a standalone scope, then copy or download the standard JSON/TS file to place into src/data/resources/.",
@@ -23,7 +23,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "Strict Usage Scope & Dual-Axis Taxonomy",
         description:
-          "Organizes all resources into a clean hierarchy (Usage Scope → 00–11 Primary Category → SubCategory → optional Level-3 SubCategory → Link). Software Engineer covers 12 full-stack modules (331 official resources across all major languages, frameworks, databases, DevOps, AI/LLM, and testing) with structured Tech Stack and Tool Type metadata.",
+          "Organizes all resources into a clean hierarchy (Usage Scope → Primary Category → SubCategory → optional Level-3 SubCategory → Link). Includes Daily Life (00–11), Software Engineer (00–11 with 331 full-stack resources and Tech Stack / Tool Type metadata), Photographer (00–11), and Video Editing (00–07 covering scenepacks, SFX/BGM, typography, downloaders, YouTube channels, Discord servers, and Instagram scenepacks).",
       },
       {
         title: "Dual-Axis Filtering & Cross-Scope Deduplicated Search",
@@ -62,9 +62,9 @@ export const resourcesGuide: LocalizedToolGuide = {
     module: "resources",
     name: "资源库",
     summary:
-      "严格按「使用范围（Usage Scope）」组织的纯内存资源导航工作台，内置日常生活、软件工程师、摄影师三大 00～11 三级双语目录，支持跨范围去重检索及 Chrome 书签 HTML 解析合并为系统标准格式文件。",
+      "严格按「使用范围（Usage Scope）」组织的纯内存资源导航工作台，内置日常生活、软件工程师、摄影师、视频剪辑四大使用范围双语目录，支持跨范围去重检索及 Chrome 书签 HTML 解析合并为系统标准格式文件。",
     quickStart: [
-      "在顶部单行紧凑工具栏中切换「日常生活」「软件工程师」「摄影师」三大使用范围。",
+      "在顶部单行紧凑工具栏中切换「日常生活」「软件工程师」「摄影师」「视频剪辑」四大使用范围。",
       "通过左侧可折叠 00～11 二级分类目录树快速筛选任意一级或二级分类。",
       "在搜索框输入中英文站点名、域名或分类关键词实时模糊检索；开启「跨范围检索」即可在全部使用范围中按规范化 URL 自动去重并展示归属范围徽章。",
       "点击「导入 HTML 解析」，上传或拖拽一份/多份 Chrome 书签 .html 文件，选择合并到现有使用范围或生成独立新范围，一键复制或下载标准 JSON/TS 文件后手动放入 src/data/resources/。",
@@ -74,7 +74,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "严格按使用范围组织与技术栈/工具类型双维度分类",
         description:
-          "遵循「使用范围 → 00～11 一级分类 → 二级分类 → 可选三级子类 → 资源链接」结构。Software Engineer 全面覆盖 12 大全栈模块（331 条权威官方资源，涵盖全主流编程语言、应用开发、数据库、云原生、AI/LLM 与测试质量），每条资源均带 techStack 与 toolType 结构化元数据。",
+          "遵循「使用范围 → 一级分类 → 二级分类 → 可选三级子类 → 资源链接」结构。内置日常生活（00～11）、软件工程师（00～11，331 条全栈资源含 techStack 与 toolType 元数据）、摄影师（00～11）及视频剪辑（00～07，涵盖影视动漫素材、音效与 TikTok BGM、字体美学、解析转换工具、YouTube/Discord 与 Instagram 素材包账号）。",
       },
       {
         title: "双维度筛选与跨范围去重模糊检索",

@@ -288,7 +288,7 @@ test("navigation active state follows forward and back route transitions", async
     router.dispose();
   }
 });
-test("resource workbench renders three usage scopes with safe links and zero favicon requests", async () => {
+test("resource workbench renders four usage scopes with safe links and zero favicon requests", async () => {
   const ResourcesPage = (
     await server.ssrLoadModule("/src/pages/ResourcesPage.tsx")
   ).default;
@@ -297,6 +297,7 @@ test("resource workbench renders three usage scopes with safe links and zero fav
   assert.ok(html.includes("Daily Life"));
   assert.ok(html.includes("Software Engineer"));
   assert.ok(html.includes("Photographer"));
+  assert.ok(html.includes("Video Editing"));
   assert.ok(!html.includes("Curated"));
   assert.ok(!html.includes("Pinned"));
   assert.ok(html.includes('target="_blank"'));

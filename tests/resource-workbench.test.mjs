@@ -62,12 +62,26 @@ test("cross-scope deduplicated search merges overlapping URLs (Notion, Raindrop.
   assert.equal(raindropHits.length, 1);
   assert.ok(raindropHits[0].paths.length >= 3);
 
+  // Pinterest (www.pinterest.com) overlaps photographer & video-editing -> deduplicated into 1 card with both scope paths
+  const pinterestHits = searchDeduplicatedScopes(RESOURCE_SCOPES, "Pinterest");
+  const mainPinterest = pinterestHits.find(
+    (h) => h.link.url === "https://www.pinterest.com/",
+  );
+  assert.ok(mainPinterest);
+  assert.ok(mainPinterest.paths.some((p) => p.scopeId === "photographer"));
+  assert.ok(mainPinterest.paths.some((p) => p.scopeId === "video-editing"));
+
+  // Video Editing specific keywords: AE, Twixtor, 音效, 去水印, @valxoaudios
+  assert.ok(searchDeduplicatedScopes(RESOURCE_SCOPES, "Twixtor").some((h) => h.scopeId === "video-editing"));
+  assert.ok(searchDeduplicatedScopes(RESOURCE_SCOPES, "去水印").some((h) => h.scopeId === "video-editing"));
+  assert.ok(searchDeduplicatedScopes(RESOURCE_SCOPES, "@valxoaudios").some((h) => h.link.title === "VALXO"));
+
   const badge = getSiteBadge("GitHub", "https://github.com/");
   assert.equal(badge.letter, "G");
   assert.equal(badge.domain, "github.com");
 });
 
-test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero persistence, cross-scope search, and import modal", async () => {
+test("ResourceWorkbench renders 4 usage scopes with no Pinned/Curated UI, zero persistence, cross-scope search, and import modal", async () => {
   localStorage.clear();
   sessionStorage.clear();
   const container = document.getElementById("root");
@@ -84,9 +98,9 @@ test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero p
       );
     });
 
-    // Strictly 3 Usage Scope tabs (no Pinned, no Curated)
+    // Strictly 4 Usage Scope tabs (no Pinned, no Curated)
     const tabs = [...container.querySelectorAll('[role="tab"]')];
-    assert.equal(tabs.length, 3);
+    assert.equal(tabs.length, 4);
     const fullText = container.textContent ?? "";
     assert.ok(!fullText.includes("本次置顶"));
     assert.ok(!fullText.includes("Pinned"));
@@ -133,6 +147,25 @@ test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero p
       importBtn.click();
     });
     assert.ok(container.querySelector('[role="dialog"].rw-import-modal'));
+    // Upload a minimal Chrome bookmark HTML to reveal Step 2 target scope selector and verify video-editing is listed
+    const fileInput = container.querySelector('.rw-import-modal input[type="file"]');
+    const sampleHtml = `<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><p><DT><A HREF="https://example.com/">Example</A></DL><p>`;
+    const mockFile = {
+      name: "sample.html",
+      text: async () => sampleHtml,
+    };
+    await act(async () => {
+      Object.defineProperty(fileInput, "files", {
+        value: [mockFile],
+        configurable: true,
+      });
+      fileInput.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    const scopeOptions = [
+      ...container.querySelectorAll("#rw-target-scope-select option"),
+    ].map((opt) => opt.getAttribute("value"));
+    assert.ok(scopeOptions.includes("video-editing"));
 
     // Close modal, clear search, switch to Software Engineer scope & verify selective level-3 tree
     const closeBtn = container.querySelector('.rw-import-modal .rw-sidebar-icon-btn');
@@ -180,6 +213,22 @@ test("ResourceWorkbench renders 3 usage scopes with no Pinned/Curated UI, zero p
     assert.equal(tertHeadings.length, 1);
     assert.ok(tertHeadings[0].textContent.includes("跨平台 Cross-Platform"));
     assert.ok(container.querySelectorAll("article.rw-card").length >= 3);
+
+    // Switch to Video Editing scope and verify keywords ("AE", "音效") & zero <img> tags
+    await act(async () => {
+      tabs[3].click(); // Video Editing
+    });
+    assert.equal(container.querySelectorAll("img").length, 0);
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        dom.window.HTMLInputElement.prototype,
+        "value",
+      ).set;
+      setter.call(searchInput, "音效");
+      searchInput.dispatchEvent(new dom.window.InputEvent("input", { bubbles: true, data: "音效" }));
+      searchInput.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    });
+    assert.ok((container.textContent ?? "").includes("BBC SFX"));
 
     // Still strictly zero localStorage / sessionStorage writes
     assert.equal(localStorage.length, 0);

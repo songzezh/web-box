@@ -23,6 +23,7 @@ import {
   dailyLifeScope,
   photographerScope,
   softwareEngineerScope,
+  videoEditingScope,
 } from "../src/data/resources/index.ts";
 
 function getDomParser() {
@@ -33,11 +34,11 @@ function getDomParser() {
   };
 }
 
-test("built-in usage scope JSON files preserve complete 00–11 hierarchy and all links without entity corruption", () => {
-  assert.equal(RESOURCE_SCOPES.length, 3);
+test("built-in usage scope JSON files preserve complete hierarchy and all links without entity corruption", () => {
+  assert.equal(RESOURCE_SCOPES.length, 4);
   assert.deepEqual(
     RESOURCE_SCOPES.map((s) => s.id),
-    ["daily-life", "software-engineer", "photographer"],
+    ["daily-life", "software-engineer", "photographer", "video-editing"],
   );
 
   const daily = countScopeStats([dailyLifeScope]);
@@ -66,6 +67,23 @@ test("built-in usage scope JSON files preserve complete 00–11 hierarchy and al
     tertiaryCategories: 0,
     links: 138,
   });
+
+  const videoEditing = countScopeStats([videoEditingScope]);
+  assert.deepEqual(videoEditing, {
+    scopes: 1,
+    categories: 8,
+    subCategories: 20,
+    tertiaryCategories: 0,
+    links: 215,
+  });
+
+  // Verify video-editing excludes commercial promo & contact links and has no relative avatar paths
+  const videoEditingJson = JSON.stringify(videoEditingScope);
+  assert.ok(!videoEditingJson.includes("wp-content"));
+  assert.ok(!videoEditingJson.includes("/api.php"));
+  assert.ok(!videoEditingJson.includes("Color Library"));
+  assert.ok(!videoEditingJson.includes("lyr124423132"));
+  assert.ok(!videoEditingJson.includes("space.bilibili.com/8667019"));
 
   // Verify every link in softwareEngineerScope carries techStack and toolType metadata
   for (const cat of softwareEngineerScope.categories) {
@@ -117,6 +135,11 @@ test("built-in usage scope JSON files preserve complete 00–11 hierarchy and al
     "Ruby Documentation",
     "cppreference.com",
     "C# Documentation",
+    "LookAE",
+    "RingWitDa",
+    "BBC SFX",
+    "VALXO",
+    "megaawrld",
   ]) {
     assert.ok(allLabels.includes(expected), `Missing expected label: ${expected}`);
   }
@@ -304,6 +327,17 @@ test("4-level Chrome Bookmarks HTML round-trips optional level-3 categories and 
       (t) => t.name === "构建与包管理 Build & Package Tools",
     );
     assert.ok(buildTert?.links.some((l) => l.url === "https://parceljs.org/"));
+
+    // Round-trip videoEditingScope into Chrome HTML and merge back -> 0 added, 215 skipped duplicates
+    const veHtml = serializeScopesToChromeHtml([videoEditingScope], videoEditingScope.name);
+    const veReparsed = parseChromeBookmarksHtml(veHtml, { DOMParserCtor });
+    assert.deepEqual(countScopeStats(veReparsed), countScopeStats([videoEditingScope]));
+    const veMerge = mergeResourceScopes(RESOURCE_SCOPES, veReparsed, {
+      mode: "merge-into-existing",
+      targetScopeId: "video-editing",
+    });
+    assert.equal(veMerge.stats.addedLinks, 0);
+    assert.equal(veMerge.stats.skippedDuplicates, 215);
   } finally {
     cleanup();
   }
