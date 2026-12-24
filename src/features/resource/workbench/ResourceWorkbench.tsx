@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowRight,
   ChevronDown,
   ChevronRight,
   ChevronsDownUp,
@@ -319,17 +320,28 @@ export default function ResourceWorkbench({
   ) => {
     const badge = getSiteBadge(link.title, link.url);
     const colors = getBadgeColors(badge.colorIndex);
+    const stacks = (link.techStack ?? [])
+      .filter((s) => s !== "General")
+      .slice(0, 2);
+    const previewTags =
+      !link.toolType && stacks.length === 0
+        ? (link.tags ?? [])
+            .filter((tag) => !tag.startsWith("@"))
+            .slice(0, 2)
+        : [];
+    const hasMicroTags =
+      !pathBadges &&
+      (Boolean(link.toolType) || stacks.length > 0 || previewTags.length > 0);
 
     return (
       <article key={`${keyPrefix}-${link.id}`} className="rw-card">
-        <div className="rw-card-top">
-          <a
-            className="rw-card-link"
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={link.url}
-          >
+        {/* Subtle GPU-composited hover ambient layers (zero backdrop-blur / zero pulse) */}
+        <span className="rw-card-glow-diag" aria-hidden="true" />
+        <span className="rw-card-glow-radial" aria-hidden="true" />
+
+        {/* Header: badge + stretched-link title + copy action & subtle 3-dot accent */}
+        <div className="rw-card-header">
+          <div className="rw-card-title-wrap">
             <span
               className="rw-card-badge"
               aria-hidden="true"
@@ -344,13 +356,18 @@ export default function ResourceWorkbench({
             >
               {badge.letter}
             </span>
-            <span className="rw-card-meta">
+            <a
+              className="rw-card-link"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={link.url}
+            >
               <span className="rw-card-title">{link.title}</span>
-              <span className="rw-card-domain">{badge.domain}</span>
-            </span>
-          </a>
+            </a>
+          </div>
 
-          <div className="rw-card-actions">
+          <div className="rw-card-header-right">
             <button
               type="button"
               className="rw-card-icon-btn"
@@ -360,41 +377,61 @@ export default function ResourceWorkbench({
             >
               <Copy size={13} />
             </button>
+            <span className="rw-card-dots" aria-hidden="true">
+              <span className="rw-card-dot rw-card-dot-1" />
+              <span className="rw-card-dot rw-card-dot-2" />
+              <span className="rw-card-dot rw-card-dot-3" />
+            </span>
           </div>
         </div>
 
-        {link.description && <p className="rw-card-desc">{link.description}</p>}
+        {/* Middle: concise 2-line description + compact monospace domain */}
+        <div className="rw-card-body">
+          {link.description && <p className="rw-card-desc">{link.description}</p>}
+          <span className="rw-card-domain" title={link.url}>
+            {badge.domain}
+          </span>
+        </div>
 
-        {!pathBadges &&
-          (link.toolType ||
-            (link.techStack &&
-              link.techStack.some((s) => s !== "General"))) && (
-            <div className="rw-micro-tags">
-              {link.toolType && (
-                <span className="rw-micro-tag rw-micro-tag-type">
-                  {link.toolType}
-                </span>
-              )}
-              {(link.techStack ?? [])
-                .filter((s) => s !== "General")
-                .slice(0, 2)
-                .map((stack) => (
+        {/* Footer: single-row tags / cross-scope badges + icon-only sheen-sweep capsule */}
+        <div className="rw-card-footer">
+          <div className="rw-card-footer-tags">
+            {hasMicroTags && (
+              <div className="rw-micro-tags">
+                {link.toolType && (
+                  <span className="rw-micro-tag rw-micro-tag-type">
+                    {link.toolType}
+                  </span>
+                )}
+                {stacks.map((stack) => (
                   <span key={stack} className="rw-micro-tag">
                     {stack}
                   </span>
                 ))}
-            </div>
-          )}
+                {previewTags.map((tag) => (
+                  <span key={tag} className="rw-micro-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
 
-        {pathBadges && pathBadges.length > 0 && (
-          <div className="rw-path-badges">
-            {pathBadges.map((b) => (
-              <span key={b.key} className="rw-path-badge" title={b.label}>
-                {b.label}
-              </span>
-            ))}
+            {pathBadges && pathBadges.length > 0 && (
+              <div className="rw-path-badges">
+                {pathBadges.map((b) => (
+                  <span key={b.key} className="rw-path-badge" title={b.label}>
+                    {b.label}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+
+          <span className="rw-visit-pill" aria-hidden="true">
+            <span className="rw-visit-sheen" />
+            <ArrowRight size={13} className="rw-visit-arrow" />
+          </span>
+        </div>
       </article>
     );
   };

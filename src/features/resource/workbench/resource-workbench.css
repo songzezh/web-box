@@ -576,51 +576,127 @@
 /* Dense Responsive Card Grid: 3-4 cols desktop, 2 cols tablet, 1-2 cols mobile */
 .rw-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 12px;
 }
 
 .rw-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  background: var(--cds-layer-01, #f4f4f4);
-  border: 1px solid transparent;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card, 12px);
+  background: var(--cds-layer-01, #fafaf9);
+  border: 1px solid var(--cds-border-subtle, #efeeed);
   min-width: 0;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .rw-card:hover {
-  background: var(--cds-layer-hover, #e8e8e8);
-  border-color: var(--cds-border-subtle, #c6c6c6);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-accent, #fe551b) 38%, var(--cds-border-subtle, #efeeed));
+  box-shadow:
+    0 8px 20px -10px color-mix(in srgb, var(--color-accent, #fe551b) 20%, transparent),
+    0 2px 6px -2px rgba(28, 25, 23, 0.06);
 }
 
-.rw-card-top {
+[data-theme="dark"] .rw-card:hover {
+  border-color: color-mix(in srgb, var(--color-accent, #fe551b) 48%, var(--cds-border-subtle, #2a2825));
+  box-shadow:
+    0 10px 24px -10px color-mix(in srgb, var(--color-accent, #fe551b) 28%, transparent),
+    0 2px 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+.rw-card:has(.rw-card-link:focus-visible) {
+  outline: 2px solid var(--cds-focus, #b8380b);
+  outline-offset: 2px;
+  border-color: color-mix(in srgb, var(--color-accent, #fe551b) 45%, var(--cds-border-subtle, #efeeed));
+}
+
+/* Subtle GPU-composited hover ambient layers (light: 4%–8%, dark: 8%–15%) */
+.rw-card-glow-diag,
+.rw-card-glow-radial {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rw-card-glow-diag {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent, #fe551b) 6%, transparent) 0%,
+    color-mix(in srgb, var(--cds-link-primary, #b8380b) 3%, transparent) 48%,
+    transparent 100%
+  );
+}
+
+.rw-card-glow-radial {
+  background: radial-gradient(
+    circle at 8% 96%,
+    color-mix(in srgb, var(--color-accent, #fe551b) 7%, transparent) 0%,
+    transparent 58%
+  );
+}
+
+[data-theme="dark"] .rw-card-glow-diag {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent, #fe551b) 13%, transparent) 0%,
+    color-mix(in srgb, var(--cds-link-primary, #ff986f) 7%, transparent) 48%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] .rw-card-glow-radial {
+  background: radial-gradient(
+    circle at 8% 96%,
+    color-mix(in srgb, var(--color-accent, #fe551b) 14%, transparent) 0%,
+    transparent 60%
+  );
+}
+
+.rw-card:hover .rw-card-glow-diag,
+.rw-card:hover .rw-card-glow-radial,
+.rw-card:focus-within .rw-card-glow-diag,
+.rw-card:focus-within .rw-card-glow-radial {
+  opacity: 1;
+}
+
+/* Card Header (stays position: static so .rw-card-link::after stretches to full .rw-card) */
+.rw-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
 }
 
-.rw-card-link {
+.rw-card-title-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex: 1;
   min-width: 0;
-  text-decoration: none;
-  color: inherit;
 }
 
 .rw-card-badge {
-  width: 30px;
-  height: 30px;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   flex-shrink: 0;
   background: var(--rw-badge-bg, #edf5ff);
@@ -632,58 +708,92 @@
   color: var(--rw-badge-dark-fg, #78a9ff);
 }
 
-.rw-card-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+/* Stretched link makes the entire card clickable while keeping copy button independent */
+.rw-card-link {
   flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.rw-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .rw-card-title {
-  font-size: 13px;
+  display: block;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--cds-text-primary, #161616);
+  color: var(--cds-text-primary, #1c1917);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   line-height: 1.35;
+  transition: color 0.18s ease;
 }
 
-.rw-card-link:hover .rw-card-title {
-  color: var(--cds-link-primary, #0f62fe);
+.rw-card:hover .rw-card-title,
+.rw-card:focus-within .rw-card-title {
+  color: var(--cds-link-primary, #b8380b);
 }
 
-.rw-card-domain {
-  font-size: 11px;
-  color: var(--cds-text-secondary, #525252);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  line-height: 1.3;
-}
-
-.rw-card-desc {
-  font-size: 12px;
-  color: var(--cds-text-secondary, #525252);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.35;
-}
-
-.rw-card-actions {
-  display: flex;
+.rw-card-header-right {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
   flex-shrink: 0;
-  opacity: 0;
-  transition: opacity 0.12s ease;
 }
 
-.rw-card:hover .rw-card-actions,
-.rw-card:focus-within .rw-card-actions {
+/* Subtle 3-dot theme-accent micro-decoration */
+.rw-card-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  opacity: 0.72;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.rw-card:hover .rw-card-dots,
+.rw-card:focus-within .rw-card-dots {
   opacity: 1;
+}
+
+.rw-card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--color-accent, #fe551b);
+}
+
+.rw-card-dot-1 {
+  opacity: 0.52;
+}
+
+.rw-card-dot-2 {
+  opacity: 0.3;
+}
+
+.rw-card-dot-3 {
+  opacity: 0.14;
+}
+
+[data-theme="dark"] .rw-card-dot-1 {
+  opacity: 0.65;
+}
+
+[data-theme="dark"] .rw-card-dot-2 {
+  opacity: 0.38;
+}
+
+[data-theme="dark"] .rw-card-dot-3 {
+  opacity: 0.18;
 }
 
 .rw-card-icon-btn {
@@ -693,39 +803,76 @@
   width: 24px;
   height: 24px;
   border: 0;
+  border-radius: 6px;
   background: transparent;
-  color: var(--cds-text-secondary, #525252);
+  color: var(--cds-text-secondary, #57534d);
   cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.16s ease,
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.rw-card:hover .rw-card-icon-btn,
+.rw-card:focus-within .rw-card-icon-btn {
+  opacity: 1;
 }
 
 .rw-card-icon-btn:hover {
   background: var(--cds-background, #ffffff);
-  color: var(--cds-text-primary, #161616);
+  color: var(--cds-text-primary, #1c1917);
+}
+
+.rw-card-icon-btn:focus-visible {
+  outline: 2px solid var(--cds-focus, #b8380b);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+/* Middle Content: description + single-row tags / cross-scope badges */
+.rw-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rw-card-desc {
+  font-size: 12.5px;
+  color: var(--cds-text-secondary, #57534d);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.48;
 }
 
 /* Micro tech-stack & tool-type tags on cards (single-row, non-wrapping) */
 .rw-micro-tags {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   overflow: hidden;
   white-space: nowrap;
-  margin-top: 2px;
 }
 
 .rw-micro-tag {
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.25;
-  padding: 1px 6px;
-  border-radius: 24px;
-  background: var(--cds-background, #ffffff);
-  color: var(--cds-text-secondary, #525252);
+  padding: 2px 7px;
+  border: 0;
+  border-radius: var(--radius-pill, 99px);
+  background: var(--color-surface-chip, #f5f5f5);
+  color: var(--cds-text-secondary, #57534d);
   flex-shrink: 0;
 }
 
 .rw-micro-tag-type {
-  background: var(--cds-selected, #edf5ff);
-  color: var(--cds-link-primary, #0f62fe);
+  background: var(--cds-selected, #fff6f3);
+  color: var(--cds-link-primary, #b8380b);
 }
 
 /* Cross-scope provenance badges during deduplicated search */
@@ -733,20 +880,142 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 2px;
 }
 
 .rw-path-badge {
   font-size: 11px;
   line-height: 1.25;
   padding: 2px 7px;
-  border-radius: 24px;
-  background: var(--cds-selected, #edf5ff);
-  color: var(--cds-link-primary, #0f62fe);
+  border: 0;
+  border-radius: var(--radius-pill, 99px);
+  background: var(--cds-selected, #fff6f3);
+  color: var(--cds-link-primary, #b8380b);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Card Footer: tags / provenance badges + borderless sheen-sweep visit icon */
+.rw-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--cds-border-subtle, #efeeed) 85%, transparent);
+  min-width: 0;
+}
+
+.rw-card-footer-tags {
+  flex: 1;
+  min-width: 0;
+}
+
+.rw-card-domain {
+  font-family: var(--font-mono, "IBM Plex Mono", Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  color: var(--color-text-tertiary, #79716b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rw-visit-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--radius-pill, 99px);
+  background: color-mix(in srgb, var(--color-accent, #fe551b) 10%, transparent);
+  color: var(--cds-link-primary, #b8380b);
+  flex-shrink: 0;
+  transition:
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+[data-theme="dark"] .rw-visit-pill {
+  background: color-mix(in srgb, var(--color-accent, #fe551b) 16%, transparent);
+}
+
+.rw-card:hover .rw-visit-pill,
+.rw-card:focus-within .rw-visit-pill {
+  background: color-mix(in srgb, var(--color-accent, #fe551b) 15%, transparent);
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--color-accent, #fe551b) 32%, transparent);
+}
+
+[data-theme="dark"] .rw-card:hover .rw-visit-pill,
+[data-theme="dark"] .rw-card:focus-within .rw-visit-pill {
+  background: color-mix(in srgb, var(--color-accent, #fe551b) 24%, transparent);
+}
+
+.rw-visit-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-accent, #fe551b) 24%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-115%) skewX(-18deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .rw-visit-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--cds-link-primary, #ff986f) 30%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.rw-card:hover .rw-visit-sheen,
+.rw-card:focus-within .rw-visit-sheen {
+  transform: translateX(125%) skewX(-18deg);
+}
+
+.rw-visit-arrow {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rw-card:hover .rw-visit-arrow,
+.rw-card:focus-within .rw-visit-arrow {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-card,
+  .rw-card-glow-diag,
+  .rw-card-glow-radial,
+  .rw-card-title,
+  .rw-card-dots,
+  .rw-visit-pill,
+  .rw-visit-sheen,
+  .rw-visit-arrow {
+    transition: none;
+  }
+
+  .rw-card:hover {
+    transform: none;
+  }
+
+  .rw-card:hover .rw-visit-sheen,
+  .rw-card:focus-within .rw-visit-sheen,
+  .rw-card:hover .rw-visit-arrow,
+  .rw-card:focus-within .rw-visit-arrow {
+    transform: none;
+  }
 }
 
 /* Empty State */
@@ -1078,7 +1347,7 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
 
-  .rw-card-actions {
+  .rw-card-icon-btn {
     opacity: 1;
   }
 }
@@ -1089,7 +1358,7 @@
   }
 
   .rw-card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   }
 
   .rw-modal-dialog {
