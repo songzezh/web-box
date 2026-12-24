@@ -95,6 +95,8 @@
   "gradient-studio.description": "Craft Basic, Mesh, native WebGL Aurora & Liquid shaders, and Gradient Text with 8 live scenes, Copy link, Copy for AI, CSS/Tailwind/React/GLSL/HTML export, 4K PNG, and native WebM video recording.",
   "typography.name": "Typography",
   "typography.description": "Modular type scale & fluid CSS clamp() engine, zero-dependency CJK & Latin font stacks, 4 isolated live specimens with WCAG contrast checks, multi-format export, and Design.md / Frontend Specs bridge.",
+  "font-studio.name": "Font Studio",
+  "font-studio.description": "Inspect local TTF/OTF/WOFF/WOFF2 font files in memory: binary metadata & metrics, Variable Font axes & OpenType features, paginated CJK glyph map, vector outline & Bezier anchor inspector with SVG export, and Typography Lab handoff.",
   "api-client.name": "API Client",
   "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export.",
   "frontend-specs.name": "Frontend Specs",

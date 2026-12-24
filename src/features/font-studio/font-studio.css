@@ -1,0 +1,1026 @@
+/*
+ * Scoped styles for Font Studio (/design/font-studio).
+ * Follows DESIGN.md Content-First & Zero Layout Shift standards:
+ * - No oversized visual headings; single-row compact top toolbar
+ * - Desktop two-column workbench (320px fixed-width left panel + flex-1 right stage)
+ * - Fixed viewport-friendly height with independent scroll & scrollbar-gutter: stable
+ * - Constant font-weight on segmented view switches to prevent horizontal micro-jitter
+ */
+
+.fs-workspace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.fs-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Top single-row compact toolbar ── */
+.fs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.fs-toolbar-left,
+.fs-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fs-toolbar-left {
+  flex: 1 1 320px;
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.fs-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.fs-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.fs-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.fs-btn--primary:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--color-primary);
+}
+
+.fs-btn--sm {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.fs-btn.is-active {
+  background: var(--color-accent-subtle);
+  border-color: var(--palette-accent-line);
+  color: var(--color-accent-foreground);
+}
+
+/* ── Loaded font pill switcher ── */
+.fs-font-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fs-font-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.fs-font-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  max-width: 220px;
+  padding: 0 4px 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fs-font-pill.is-active {
+  border-color: var(--palette-accent-line);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-foreground);
+}
+
+.fs-font-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.fs-font-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+.fs-format-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.fs-format-badge--vf {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.fs-font-pill-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fs-font-pill-close:hover {
+  background: rgb(128 128 128 / 0.18);
+}
+
+/* ── Full-area Drag Overlay ── */
+.fs-drag-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.fs-drag-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 40px;
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-modal);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ── Empty State Dropzone ── */
+.fs-empty-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 460px;
+  padding: 36px 24px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fs-empty-dropzone.is-dragover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+}
+
+.fs-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent-foreground);
+}
+
+.fs-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.fs-empty-sub {
+  max-width: 520px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.fs-empty-formats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fs-empty-privacy {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* ── Two-Column Workbench (Zero Layout Shift) ── */
+.fs-workbench {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Left fixed-width independently scrollable sidebar */
+.fs-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  height: 684px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.fs-sidebar-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.fs-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fs-card-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.fs-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.fs-kv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fs-kv-label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.fs-kv-val {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-accent-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.fs-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+.fs-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fs-metric-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  font-size: 11.5px;
+}
+
+.fs-metric-chip-label {
+  color: var(--color-text-secondary);
+}
+
+.fs-metric-chip-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Variable Axes */
+.fs-axis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fs-axis-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fs-axis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.fs-axis-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+}
+
+.fs-range {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* OpenType Features */
+.fs-feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.fs-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.fs-feature-pill:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-secondary);
+}
+
+.fs-feature-pill.is-on {
+  background: var(--color-accent-subtle);
+  border-color: var(--palette-accent-line);
+  color: var(--color-accent-foreground);
+}
+
+/* ── Right Main Stage ── */
+.fs-stage-shell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 684px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.fs-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 5px 10px;
+  background: var(--color-background-subtle);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.fs-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fs-segmented::-webkit-scrollbar {
+  display: none;
+}
+
+.fs-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.fs-seg-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.fs-seg-btn.is-active {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+/* Stage Body */
+.fs-stage-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fs-stage-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 16px;
+}
+
+/* Preview theme isolation inside stage */
+.fs-preview-theme[data-preview-theme="light"] {
+  --fs-canvas-bg: #ffffff;
+  --fs-canvas-surface: #f8fafc;
+  --fs-canvas-text: #0f172a;
+  --fs-canvas-muted: #64748b;
+  --fs-canvas-border: #e2e8f0;
+  --fs-guide-baseline: #ef4444;
+  --fs-guide-metric: #3b82f6;
+  --fs-guide-advance: #10b981;
+  --fs-handle-line: #94a3b8;
+  --fs-anchor-on: #2563eb;
+  --fs-anchor-off: #f97316;
+  background: var(--fs-canvas-bg);
+  color: var(--fs-canvas-text);
+}
+
+.fs-preview-theme[data-preview-theme="dark"] {
+  --fs-canvas-bg: #0f172a;
+  --fs-canvas-surface: #1e293b;
+  --fs-canvas-text: #f8fafc;
+  --fs-canvas-muted: #94a3b8;
+  --fs-canvas-border: #334155;
+  --fs-guide-baseline: #f87171;
+  --fs-guide-metric: #60a5fa;
+  --fs-guide-advance: #34d399;
+  --fs-handle-line: #64748b;
+  --fs-anchor-on: #60a5fa;
+  --fs-anchor-off: #fb923c;
+  background: var(--fs-canvas-bg);
+  color: var(--fs-canvas-text);
+}
+
+/* ── View 1: Live Tester & Waterfall ── */
+.fs-tester-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.fs-inline-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.fs-inline-control input[type="range"] {
+  width: 84px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.fs-preset-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.fs-tester-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px solid var(--fs-canvas-border);
+  border-radius: 8px;
+  background: var(--fs-canvas-surface);
+  color: var(--fs-canvas-text);
+  resize: vertical;
+  outline: none;
+  word-break: break-word;
+}
+
+.fs-tester-textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.fs-waterfall-section {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fs-waterfall-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fs-canvas-muted);
+}
+
+.fs-waterfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--fs-canvas-border);
+  border-radius: 8px;
+  background: var(--fs-canvas-surface);
+}
+
+.fs-waterfall-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fs-canvas-border);
+}
+
+.fs-waterfall-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.fs-waterfall-size {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fs-canvas-muted);
+}
+
+.fs-waterfall-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fs-canvas-text);
+}
+
+/* ── View 2: Glyph Map ── */
+.fs-glyph-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.fs-select,
+.fs-search-input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+}
+
+.fs-search-input {
+  flex: 1 1 180px;
+  min-width: 140px;
+}
+
+.fs-glyph-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.fs-glyph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+}
+
+.fs-glyph-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+  padding: 6px 4px;
+  border: 1px solid var(--fs-canvas-border);
+  border-radius: 6px;
+  background: var(--fs-canvas-surface);
+  color: var(--fs-canvas-text);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.fs-glyph-cell:hover {
+  border-color: var(--color-accent);
+}
+
+.fs-glyph-cell.is-selected {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.fs-glyph-char {
+  font-size: 28px;
+  line-height: 1.2;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fs-glyph-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fs-canvas-muted);
+}
+
+.fs-glyph-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--fs-canvas-muted);
+}
+
+/* ── View 3: Vector Inspector (GlyphCanvas) ── */
+.fs-inspector-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.fs-canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.fs-canvas-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fs-canvas-viewport {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.fs-canvas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fs-canvas-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--fs-canvas-border);
+  background: var(--fs-canvas-surface);
+  font-size: 11px;
+  color: var(--fs-canvas-muted);
+}
+
+.fs-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fs-legend-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.fs-legend-dot--on {
+  background: var(--fs-anchor-on);
+}
+
+.fs-legend-dot--off {
+  border-radius: 50%;
+  border: 1.5px solid var(--fs-anchor-off);
+  background: transparent;
+}
+
+.fs-inspector-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.fs-inspector-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fs-inspector-metric-label {
+  color: var(--color-text-tertiary);
+}
+
+.fs-inspector-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* ── View 4: Metadata Tables ── */
+.fs-tables-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.fs-table-section {
+  margin-bottom: 16px;
+}
+
+.fs-table-section:last-child {
+  margin-bottom: 0;
+}
+
+.fs-table-heading {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.fs-kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  border: 1px solid var(--color-border);
+}
+
+.fs-kv-table th,
+.fs-kv-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fs-kv-table tr:last-child th,
+.fs-kv-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fs-kv-table th {
+  width: 200px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-background-subtle);
+}
+
+.fs-kv-table td {
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+/* Notice banner for degraded WOFF2 */
+.fs-notice-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+  color: var(--fs-canvas-muted);
+}
+
+.fs-notice-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fs-canvas-text);
+}
+
+.fs-notice-desc {
+  max-width: 480px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Responsive mobile / tablet stack */
+@media (max-width: 960px) {
+  .fs-workbench {
+    flex-direction: column;
+  }
+
+  .fs-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+  }
+
+  .fs-stage-shell {
+    height: 620px;
+  }
+
+  .fs-kv-table th {
+    width: 130px;
+  }
+}

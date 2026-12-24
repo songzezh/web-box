@@ -49,6 +49,9 @@ const GradientStudioPage = lazy(
 const TypographyPage = lazy(
   () => import("./features/typography/TypographyPage"),
 );
+const FontStudioPage = lazy(
+  () => import("./features/font-studio/FontStudioPage"),
+);
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const CommandCheatSheet = lazy(
   () => import("./features/command-cheatsheet/CommandCheatSheet"),
@@ -253,6 +256,7 @@ export default function App() {
               element={<GradientStudioPage />}
             />
             <Route path="/design/typography" element={<TypographyPage />} />
+            <Route path="/design/font-studio" element={<FontStudioPage />} />
             <Route
               path="/development/prompt-skill"
               element={<PromptSkill domain="development" />}

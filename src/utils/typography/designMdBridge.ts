@@ -274,10 +274,32 @@ export function hydrateTypographyState(
   state: TypographyState;
   linkContext: TypographyLinkContext | null;
   fromDesignMdTitle?: string;
+  fromFontStudioName?: string;
 } {
   const fallback = createStateFromPreset("modern-sans-cjk");
   if (!routeState) {
     return { state: fallback, linkContext: null };
+  }
+
+  // Pure in-memory handoff from Font Studio (/design/font-studio)
+  if (routeState.source === "font-studio" && routeState.fontFamily) {
+    const safeFamily = routeState.fontFamily.replace(/["\\]/g, "").trim();
+    const quoted = `"${safeFamily}"`;
+    const nextFonts = {
+      headingStack: `${quoted}, ${fallback.fonts.headingStack}`,
+      bodyStack: `${quoted}, ${fallback.fonts.bodyStack}`,
+      monoStack: routeState.isMonoHint
+        ? `${quoted}, ${fallback.fonts.monoStack}`
+        : fallback.fonts.monoStack,
+    };
+    return {
+      state: {
+        ...fallback,
+        fonts: nextFonts,
+      },
+      linkContext: null,
+      fromFontStudioName: routeState.displayName || safeFamily,
+    };
   }
 
   const specName = routeState.specName ?? routeState.sourceTitle ?? "";

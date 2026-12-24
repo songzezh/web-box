@@ -22,6 +22,7 @@ declare module 'i18next' {
       jsonFormatter: typeof import('../features/json-formatter/i18n').en
       frontendSpecs: typeof import('../features/frontend-specs/i18n').en
       typography: typeof import('../features/typography/i18n').en
+      fontStudio: typeof import('../features/font-studio/i18n').en
     }
     keySeparator: false
   }

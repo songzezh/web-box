@@ -21,6 +21,9 @@ export const en = {
   reset: "Reset",
   resetDone: "Reset to preset defaults",
   hydratedFromDesignMd: 'Loaded typography from "{{title}}"',
+  localFontBadge: "Testing local font: {{name}}",
+  clearLocalFont: "Clear local font",
+  hydratedFromFontStudio: 'Testing local font "{{name}}" from Font Studio',
 
   // Left control panel
   sectionScale: "Type Scale",
@@ -100,6 +103,9 @@ export const zh = {
   reset: "重置",
   resetDone: "已重置为当前预设默认参数",
   hydratedFromDesignMd: "已从「{{title}}」载入排版参数",
+  localFontBadge: "正在试用本地字体：{{name}}",
+  clearLocalFont: "清除本地字体试用",
+  hydratedFromFontStudio: "已从字体工坊载入本地字体「{{name}}」",
 
   // Left control panel
   sectionScale: "字阶比例配置",

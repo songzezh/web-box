@@ -20,6 +20,7 @@ import {
   Send,
   Layers,
   Type,
+  PenTool,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -40,6 +41,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   send: Send,
   layers: Layers,
   type: Type,
+  "pen-tool": PenTool,
 };
 
 /**

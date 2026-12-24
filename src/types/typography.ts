@@ -173,10 +173,10 @@ export interface FontStackOption {
 }
 
 /**
- * Route state passed from Design.md Generator to /design/typography (purely in-memory).
+ * Route state passed from Design.md Generator or Font Studio to /design/typography (purely in-memory).
  */
 export interface TypographyRouteState {
-  source?: "design-md";
+  source?: "design-md" | "font-studio";
   specId?: string;
   specName?: string;
   sourceTitle?: string;
@@ -186,6 +186,12 @@ export interface TypographyRouteState {
   previewColors?: TypographyPreviewColors;
   typographyPatch?: Partial<TypographyState>;
   designMdContent?: string;
+  /** Runtime FontFace family name registered in memory by Font Studio */
+  fontFamily?: string;
+  /** Human-readable font display name from Font Studio */
+  displayName?: string;
+  /** Hint indicating the local font is monospaced */
+  isMonoHint?: boolean;
 }
 
 /**

@@ -59,6 +59,9 @@ export default function TypographyPage() {
   const [linkContext, setLinkContext] = useState<TypographyLinkContext | null>(
     () => initialHydration.linkContext,
   );
+  const [localFontName, setLocalFontName] = useState<string | null>(
+    () => initialHydration.fromFontStudioName ?? null,
+  );
   const lastHydratedKeyRef = useRef<string | null>(null);
   const tRef = useRef(t);
   useEffect(() => {
@@ -70,7 +73,13 @@ export default function TypographyPage() {
     if (!routeState || lastHydratedKeyRef.current === location.key) return;
     lastHydratedKeyRef.current = location.key;
     const hydrated = hydrateTypographyState(routeState);
-    if (hydrated.fromDesignMdTitle) {
+    if (hydrated.fromFontStudioName) {
+      toast.success(
+        tRef.current("hydratedFromFontStudio", {
+          name: hydrated.fromFontStudioName,
+        }),
+      );
+    } else if (hydrated.fromDesignMdTitle) {
       toast.success(
         tRef.current("hydratedFromDesignMd", { title: hydrated.fromDesignMdTitle }),
       );
@@ -80,6 +89,7 @@ export default function TypographyPage() {
   const levels = useMemo(() => computeTypeScale(state), [state]);
 
   function handleSelectPreset(presetId: string) {
+    setLocalFontName(null);
     setState((prev) => {
       const next = createStateFromPreset(presetId);
       return {
@@ -97,6 +107,7 @@ export default function TypographyPage() {
   }
 
   function handleReset() {
+    setLocalFontName(null);
     setState((prev) => {
       const resetState = createStateFromPreset(prev.presetId);
       return {
@@ -105,6 +116,17 @@ export default function TypographyPage() {
       };
     });
     toast.success(t("resetDone"));
+  }
+
+  function handleClearLocalFont() {
+    setLocalFontName(null);
+    setState((prev) => {
+      const resetState = createStateFromPreset(prev.presetId);
+      return {
+        ...prev,
+        fonts: resetState.fonts,
+      };
+    });
   }
 
   function handleSendToDesignMd() {
@@ -169,6 +191,26 @@ export default function TypographyPage() {
                 {t("modeFluid")}
               </button>
             </div>
+
+            {localFontName && (
+              <span
+                className="tp-link-pill"
+                title={t("localFontBadge", { name: localFontName })}
+              >
+                <span className="tp-link-pill-text">
+                  {t("localFontBadge", { name: localFontName })}
+                </span>
+                <button
+                  type="button"
+                  className="tp-link-pill-close"
+                  aria-label={t("clearLocalFont")}
+                  title={t("clearLocalFont")}
+                  onClick={handleClearLocalFont}
+                >
+                  <X size={12} aria-hidden="true" />
+                </button>
+              </span>
+            )}
 
             {linkContext && (
               <span

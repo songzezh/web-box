@@ -13,6 +13,7 @@ import { commandCheatsheetGuide } from "./guides/commandCheatsheet";
 import { designMdGuide } from "./guides/designMd";
 import { gradientStudioGuide } from "./guides/gradientStudio";
 import { typographyGuide } from "./guides/typography";
+import { fontStudioGuide } from "./guides/fontStudio";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import {
@@ -44,6 +45,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   colorPaletteGuide,
   gradientStudioGuide,
   typographyGuide,
+  fontStudioGuide,
   resourcesGuide,
 ];
 

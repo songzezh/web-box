@@ -37,7 +37,8 @@ export type ToolIcon =
   | "file-code"
   | "send"
   | "layers"
-  | "type";
+  | "type"
+  | "pen-tool";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -551,6 +552,33 @@ export const tools: ToolDefinition[] = [
       "字阶",
     ],
   },
+  {
+    id: "font-studio",
+    icon: "pen-tool",
+    name: "Font Studio",
+    description:
+      "Inspect local TTF/OTF/WOFF/WOFF2 font files in memory: binary metadata & metrics, Variable Font axes & OpenType features, paginated CJK glyph map, vector outline & Bezier anchor inspector with SVG export, and Typography Lab handoff.",
+    categoryId: "design",
+    path: "/design/font-studio",
+    status: "available",
+    tags: [
+      "font",
+      "font-studio",
+      "ttf",
+      "otf",
+      "woff",
+      "woff2",
+      "opentype",
+      "variable-font",
+      "glyph",
+      "bezier",
+      "svg",
+      "design",
+      "字体工坊",
+      "字形",
+      "矢量轮廓",
+    ],
+  },
 ];
 /*
  * Official resource verification dates are recorded in docs/resources.md.
@@ -699,6 +727,7 @@ export function validateRegistry(
     "color-palette": "/design/color-palette",
     "gradient-studio": "/design/gradient-studio",
     typography: "/design/typography",
+    "font-studio": "/design/font-studio",
     "api-client": "/dev/api-client",
     "frontend-specs": "/dev/frontend-specs",
   };
