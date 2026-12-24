@@ -139,6 +139,19 @@
   cursor: pointer;
 }
 
+.fs-theme-select--stage {
+  height: 26px;
+  max-width: 190px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.fs-segmented--stage .fs-seg-btn {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
 .fs-custom-badge {
   display: inline-flex;
   align-items: center;
@@ -350,9 +363,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  height: 36px;
-  padding: 0 12px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 38px;
+  padding: 4px 12px;
   border-bottom: 1px solid var(--color-border);
   background: var(--color-surface);
 }

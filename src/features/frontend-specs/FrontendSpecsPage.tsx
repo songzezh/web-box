@@ -285,61 +285,6 @@ export default function FrontendSpecsPage() {
             </span>
           )}
 
-          <div className="fs-theme-select-wrap">
-            <select
-              className="fs-theme-select"
-              aria-label={t("themeLabel")}
-              value={selectedThemeId}
-              onChange={(e) => setSelectedThemeId(e.target.value)}
-            >
-              {customSpec && (
-                <option value={CUSTOM_THEME_ID}>
-                  ★ {t("themeCustomPrefix")}:{" "}
-                  {customSourceTitle || customSpec.name}
-                </option>
-              )}
-              <optgroup label={t("themeBuiltinGroup")}>
-                {builtinPresets.map((preset) => (
-                  <option key={preset.id} value={preset.id}>
-                    {isZh ? preset.nameZh : preset.name}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label={t("themeDesignMdGroup")}>
-                {designMdPresets.map((preset) => (
-                  <option key={preset.id} value={preset.id}>
-                    {isZh ? preset.nameZh : preset.name}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-          </div>
-
-          <div
-            className="fs-segmented"
-            role="group"
-            aria-label={t("viewportAria")}
-          >
-            <button
-              type="button"
-              className="fs-seg-btn"
-              aria-pressed={viewport === "desktop"}
-              onClick={() => setViewport("desktop")}
-            >
-              <Monitor size={13} aria-hidden="true" />
-              &nbsp;{t("viewportDesktop")}
-            </button>
-            <button
-              type="button"
-              className="fs-seg-btn"
-              aria-pressed={viewport === "mobile"}
-              onClick={() => setViewport("mobile")}
-            >
-              <Smartphone size={13} aria-hidden="true" />
-              &nbsp;{t("viewportMobile")}
-            </button>
-          </div>
-
           <ToolHelpButton toolId="frontend-specs" />
         </div>
       </div>
@@ -433,7 +378,59 @@ export default function FrontendSpecsPage() {
               )}
             </div>
             <div className="fs-stage-actions">
-              <span className="fs-theme-pill">{activeTheme.name}</span>
+              <select
+                className="fs-theme-select fs-theme-select--stage"
+                aria-label={t("themeLabel")}
+                value={selectedThemeId}
+                onChange={(e) => setSelectedThemeId(e.target.value)}
+              >
+                {customSpec && (
+                  <option value={CUSTOM_THEME_ID}>
+                    ★ {t("themeCustomPrefix")}:{" "}
+                    {customSourceTitle || customSpec.name}
+                  </option>
+                )}
+                <optgroup label={t("themeBuiltinGroup")}>
+                  {builtinPresets.map((preset) => (
+                    <option key={preset.id} value={preset.id}>
+                      {isZh ? preset.nameZh : preset.name}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label={t("themeDesignMdGroup")}>
+                  {designMdPresets.map((preset) => (
+                    <option key={preset.id} value={preset.id}>
+                      {isZh ? preset.nameZh : preset.name}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+
+              <div
+                className="fs-segmented fs-segmented--stage"
+                role="group"
+                aria-label={t("viewportAria")}
+              >
+                <button
+                  type="button"
+                  className="fs-seg-btn"
+                  aria-pressed={viewport === "desktop"}
+                  onClick={() => setViewport("desktop")}
+                >
+                  <Monitor size={13} aria-hidden="true" />
+                  &nbsp;{t("viewportDesktop")}
+                </button>
+                <button
+                  type="button"
+                  className="fs-seg-btn"
+                  aria-pressed={viewport === "mobile"}
+                  onClick={() => setViewport("mobile")}
+                >
+                  <Smartphone size={13} aria-hidden="true" />
+                  &nbsp;{t("viewportMobile")}
+                </button>
+              </div>
+
               <button
                 type="button"
                 className="fs-btn"
@@ -442,14 +439,6 @@ export default function FrontendSpecsPage() {
               >
                 <Code2 size={13} aria-hidden="true" />
                 {t("openInspector")}
-              </button>
-              <button
-                type="button"
-                className="fs-btn fs-btn--primary"
-                onClick={() => void handleCopyForAi()}
-              >
-                <Sparkles size={13} aria-hidden="true" />
-                {t("copyForAi")}
               </button>
               <button
                 type="button"
