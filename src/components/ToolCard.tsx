@@ -19,6 +19,7 @@ import {
   FileCode,
   Send,
   Layers,
+  Type,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -38,6 +39,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   "file-code": FileCode,
   send: Send,
   layers: Layers,
+  type: Type,
 };
 
 /**

@@ -6,8 +6,9 @@
  */
 import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Copy, Download, ExternalLink, FileCode, Layers } from "lucide-react";
+import { Copy, Download, ExternalLink, FileCode, Layers, Type } from "lucide-react";
 import { parseDesignMdToSpec } from "../../../utils/designTokens";
+import { buildTypographyRouteStateFromDesignMd } from "../../../utils/typography/designMdBridge";
 import type { FrontendSpecsRouteState } from "../../../types/designTokens";
 import { Modal } from "../../resource/components/Modal";
 import { download } from "../../resource/exporter";
@@ -187,6 +188,29 @@ export default function DesignMdDetailModal({
               >
                 <Layers size={15} aria-hidden="true" />
                 <span>{label("verifyInSpecs")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const sourceTitle = zh
+                    ? record.titleZh || record.title
+                    : record.title;
+                  const isPreset =
+                    record.tags.includes("preset") ||
+                    record.tags.includes("readonly");
+                  const state = buildTypographyRouteStateFromDesignMd({
+                    specId: record.id,
+                    specName: sourceTitle,
+                    content: record.content,
+                    isPreset,
+                  });
+                  close();
+                  navigate("/design/typography", { state });
+                }}
+                title={label("tuneInTypography")}
+              >
+                <Type size={15} aria-hidden="true" />
+                <span>{label("tuneInTypography")}</span>
               </button>
               <button
                 type="button"

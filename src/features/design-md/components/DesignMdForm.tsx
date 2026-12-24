@@ -8,6 +8,7 @@
 import { useId, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { parseDesignMdToSpec } from "../../../utils/designTokens";
+import { buildTypographyRouteStateFromDesignMd } from "../../../utils/typography/designMdBridge";
 import type { FrontendSpecsRouteState } from "../../../types/designTokens";
 import { Modal } from "../../resource/components/Modal";
 import { importMarkdown } from "../../prompt-skill/markdownFile";
@@ -208,6 +209,26 @@ export default function DesignMdForm({
             }}
           >
             {label("verifyInSpecs")}
+          </button>
+          <button
+            type="button"
+            disabled={!draft.content.trim()}
+            onClick={() => {
+              const sourceTitle = draft.title.trim() || "Design.md";
+              const isPreset =
+                draft.tags.includes("preset") ||
+                draft.tags.includes("readonly");
+              const state = buildTypographyRouteStateFromDesignMd({
+                specId: draft.id,
+                specName: sourceTitle,
+                content: draft.content,
+                isPreset,
+              });
+              close();
+              navigate("/design/typography", { state });
+            }}
+          >
+            {label("tuneInTypography")}
           </button>
         </div>
 

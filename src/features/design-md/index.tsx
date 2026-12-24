@@ -16,8 +16,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowDownWideNarrow, Menu } from "lucide-react";
+import { Toaster, toast } from "sonner";
 import { ToolHelpButton } from "../../components/help";
+import { useTheme } from "../../hooks/useTheme";
+import { mergeTypographySectionIntoDesignMd } from "../../utils/typography/designMdBridge";
+import type { DesignMdRouteState } from "../../types/typography";
 import {
   SidebarContainer,
   SidebarDrawer,
@@ -27,6 +32,7 @@ import {
   DEFAULT_DESIGN_MD_MODE,
   DESIGN_MD_STORAGE_KEY,
   LEGACY_DEVELOPMENT_STORAGE_KEY,
+  designMdStarterTemplate,
   enabledDesignMdModes,
   getDesignMdModeConfig,
 } from "./config";
@@ -56,8 +62,18 @@ const DesignMdForm = lazy(() => import("./components/DesignMdForm"));
 
 export default function DesignMdGenerator() {
   const { label } = useDesignMdTranslation();
+  const { resolvedTheme } = useTheme();
+  const location = useLocation();
+  const navigate = useNavigate();
   const pageId = useId();
+  const consumedLocationKey = useRef<string | null>(null);
   const [library, setLibrary] = useState<DesignMdLibrary>(emptyDesignMdLibrary);
+  const libraryRef = useRef(library);
+  const labelRef = useRef(label);
+  useEffect(() => {
+    libraryRef.current = library;
+    labelRef.current = label;
+  });
   const [query, setQuery] = useState(emptyDesignMdQuery);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [tagsOpen, setTagsOpen] = useState(false);
@@ -89,6 +105,146 @@ export default function DesignMdGenerator() {
   }, []);
 
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    const routeState = (location.state ?? null) as DesignMdRouteState | null;
+    if (
+      !routeState ||
+      (routeState.source !== "typography-writeback" &&
+        routeState.source !== "typography-send") ||
+      consumedLocationKey.current === location.key
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || consumedLocationKey.current === location.key) return;
+      consumedLocationKey.current = location.key;
+
+      const currentLib = libraryRef.current;
+      const translate = labelRef.current;
+
+      if (routeState.source === "typography-writeback") {
+        const target = currentLib.records.find(
+          (item) =>
+            item.id === routeState.targetSpecId &&
+            !currentLib.deletedIds.includes(item.id),
+        );
+        if (target) {
+          const isReadOnlyPreset =
+            Boolean(routeState.isPreset) ||
+            target.tags.includes("preset") ||
+            target.tags.includes("readonly");
+          const nextContent = mergeTypographySectionIntoDesignMd(
+            target.content,
+            routeState.markdownSection,
+          );
+          const now = new Date().toISOString();
+
+          if (isReadOnlyPreset) {
+            // Fork a mutable copy and apply partial typography update without mutating the preset
+            const forked: DesignMdRecord = {
+              ...structuredClone(target),
+              id: crypto.randomUUID(),
+              title: `${target.title} (Copy)`,
+              titleZh: target.titleZh ? `${target.titleZh}（副本）` : undefined,
+              tags: target.tags.filter(
+                (tag) => tag !== "preset" && tag !== "readonly",
+              ),
+              content: nextContent,
+              createdAt: now,
+              updatedAt: now,
+            };
+            const nextLib: DesignMdLibrary = {
+              ...currentLib,
+              records: [...currentLib.records, forked],
+              deletedIds: currentLib.deletedIds.filter((id) => id !== forked.id),
+            };
+            try {
+              writeDesignMdLibrary(nextLib);
+              setLibrary(nextLib);
+              setDetail(forked);
+              toast.success(translate("writebackPresetForked"));
+            } catch {
+              setEditor({ isNew: true, record: forked });
+              toast.success(translate("writebackPresetForked"));
+            }
+          } else {
+            // Partial in-place typography update preserving colors, radii, shadows, and Do's/Don'ts
+            const updated: DesignMdRecord = {
+              ...target,
+              content: nextContent,
+              updatedAt: now,
+            };
+            const nextLib: DesignMdLibrary = {
+              ...currentLib,
+              records: [
+                ...currentLib.records.filter((item) => item.id !== updated.id),
+                updated,
+              ],
+              deletedIds: currentLib.deletedIds.filter((id) => id !== updated.id),
+            };
+            try {
+              writeDesignMdLibrary(nextLib);
+              setLibrary(nextLib);
+              setDetail(updated);
+              toast.success(
+                translate("writebackApplied", { title: updated.title }),
+              );
+            } catch {
+              setEditor({ isNew: false, record: updated });
+              toast.success(
+                translate("writebackApplied", { title: updated.title }),
+              );
+            }
+          }
+        } else {
+          const mergedContent = mergeTypographySectionIntoDesignMd(
+            designMdStarterTemplate,
+            routeState.markdownSection,
+          );
+          setEditor({
+            isNew: true,
+            record: newDesignMdRecord({
+              mode: DEFAULT_DESIGN_MD_MODE,
+              categoryId: "typography",
+              title: routeState.targetSpecName || "Typography Spec",
+              description: translate("importedFromTypography"),
+              tags: ["typography", "design-tokens"],
+              content: mergedContent,
+            }),
+          });
+          toast.success(translate("importedFromTypography"));
+        }
+      } else {
+        const mergedContent = mergeTypographySectionIntoDesignMd(
+          designMdStarterTemplate,
+          routeState.markdownSection,
+        );
+        setEditor({
+          isNew: true,
+          record: newDesignMdRecord({
+            mode: DEFAULT_DESIGN_MD_MODE,
+            categoryId: "typography",
+            title: `${routeState.presetName} — Typography`,
+            description: translate("importedFromTypography"),
+            tags: ["typography", "design-tokens"],
+            content: mergedContent,
+          }),
+        });
+        toast.success(translate("importedFromTypography"));
+      }
+
+      // Clear route state immediately after consumption to prevent duplicate overwrite on refresh
+      navigate(location.pathname, { replace: true, state: null });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storageReady, location.key, location.pathname, location.state, navigate]);
 
   useEffect(() => {
     const load = () => {
@@ -328,6 +484,7 @@ export default function DesignMdGenerator() {
       className="ip-page dm-page sidebar-layout"
       aria-label={label("title")}
     >
+      <Toaster position="bottom-right" theme={resolvedTheme} richColors />
       <SidebarContainer className="ip-sidebar">{navigation()}</SidebarContainer>
 
       <div className="ip-main">

@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 10);
+  assert.equal(statistics.available, 11);
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),
@@ -49,6 +49,9 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("gradient-studio")?.path, "/design/gradient-studio");
   assert.equal(getToolById("gradient-studio")?.categoryId, "design");
   assert.equal(getToolById("gradient-studio")?.status, "available");
+  assert.equal(getToolById("typography")?.path, "/design/typography");
+  assert.equal(getToolById("typography")?.categoryId, "design");
+  assert.equal(getToolById("typography")?.status, "available");
   assert.equal(getToolById("api-client")?.path, "/dev/api-client");
   assert.equal(getToolById("api-client")?.categoryId, "dev-test");
   assert.equal(getToolById("api-client")?.status, "available");

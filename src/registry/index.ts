@@ -36,7 +36,8 @@ export type ToolIcon =
   | "blend"
   | "file-code"
   | "send"
-  | "layers";
+  | "layers"
+  | "type";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -525,6 +526,31 @@ export const tools: ToolDefinition[] = [
       "流体",
     ],
   },
+  {
+    id: "typography",
+    icon: "type",
+    name: "Typography",
+    description:
+      "Modular type scale & fluid CSS clamp() engine, zero-dependency CJK & Latin font stacks, 4 isolated live specimens with WCAG contrast checks, multi-format export, and Design.md / Frontend Specs bridge.",
+    categoryId: "design",
+    path: "/design/typography",
+    status: "available",
+    tags: [
+      "typography",
+      "type-scale",
+      "clamp",
+      "fluid-type",
+      "cjk",
+      "font-stack",
+      "css-variables",
+      "tailwind",
+      "design-md",
+      "design",
+      "字体",
+      "排版",
+      "字阶",
+    ],
+  },
 ];
 /*
  * Official resource verification dates are recorded in docs/resources.md.
@@ -672,6 +698,7 @@ export function validateRegistry(
     "design-md": "/design/design-md",
     "color-palette": "/design/color-palette",
     "gradient-studio": "/design/gradient-studio",
+    typography: "/design/typography",
     "api-client": "/dev/api-client",
     "frontend-specs": "/dev/frontend-specs",
   };
