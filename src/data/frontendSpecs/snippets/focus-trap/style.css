@@ -1,7 +1,12 @@
 .ft-demo {
+  max-width: 640px;
+  width: 100%;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);

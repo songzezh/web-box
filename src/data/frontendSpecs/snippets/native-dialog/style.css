@@ -1,8 +1,11 @@
 .nd-demo {
+  min-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);
@@ -47,8 +50,8 @@
 
 /* 锁定外框尺寸 + Flex 内部滚动骨架 */
 .nd-dialog {
-  width: min(440px, 92vw);
-  height: min(260px, 84vh);
+  width: min(500px, 90vw);
+  height: min(360px, 78vh);
   margin: auto;
   padding: 0;
   border: 1px solid var(--color-border, #e2e8f0);

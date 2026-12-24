@@ -1,7 +1,12 @@
 .ime-demo {
+  max-width: 640px;
+  width: 100%;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);
@@ -56,8 +61,8 @@
   margin: 0;
   padding: 8px 10px;
   list-style: none;
-  min-height: 72px;
-  max-height: 96px;
+  min-height: 140px;
+  max-height: 240px;
   overflow-y: auto;
   scrollbar-gutter: stable;
   border: 1px solid var(--color-border, #e2e8f0);

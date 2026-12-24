@@ -152,11 +152,15 @@ export default function FrontendSpecsPage() {
 
   const isMobileOnlySpec =
     activeItem.platforms.length === 1 && activeItem.platforms[0] === "mobile";
-  const showPhoneMockup = viewport === "mobile" || isMobileOnlySpec;
+  const showPhoneMockup = viewport === "mobile";
 
   const sandboxSrcdoc = useMemo(
-    () => buildSandboxSrcdoc(activeItem, activeCssVars, isMobileOnlySpec),
-    [activeItem, activeCssVars, isMobileOnlySpec],
+    () =>
+      buildSandboxSrcdoc(activeItem, activeCssVars, {
+        isMobileFrame: showPhoneMockup,
+        isMobileOnly: isMobileOnlySpec,
+      }),
+    [activeItem, activeCssVars, showPhoneMockup, isMobileOnlySpec],
   );
 
   const catalogTree = useMemo(() => {
@@ -515,6 +519,12 @@ export default function FrontendSpecsPage() {
                                           setActiveId(item.id);
                                           setOpenCategoryId(item.category);
                                           setOpenSubgroupId(item.subgroup);
+                                          const onlyMobile =
+                                            item.platforms.length === 1 &&
+                                            item.platforms[0] === "mobile";
+                                          setViewport(
+                                            onlyMobile ? "mobile" : "desktop",
+                                          );
                                         }}
                                       >
                                         <span className="fs-nav-top">
@@ -527,27 +537,8 @@ export default function FrontendSpecsPage() {
                                               : t("pureCss")}
                                           </span>
                                         </span>
-                                        <span className="fs-nav-sub-row">
-                                          <span className="fs-nav-sub">
-                                            {item.title}
-                                          </span>
-                                          <span className="fs-platform-dots">
-                                            {item.platforms.map((platId) => {
-                                              const meta = SPEC_PLATFORMS.find(
-                                                (p) => p.id === platId,
-                                              );
-                                              return (
-                                                <span
-                                                  key={platId}
-                                                  className={`fs-plat-tag is-${platId}`}
-                                                >
-                                                  {isZh
-                                                    ? meta?.shortZh
-                                                    : meta?.shortEn}
-                                                </span>
-                                              );
-                                            })}
-                                          </span>
+                                        <span className="fs-nav-sub">
+                                          {item.title}
                                         </span>
                                       </button>
                                     );
@@ -579,14 +570,6 @@ export default function FrontendSpecsPage() {
             >
               <span className="fs-meta-term">{activeItem.term}</span>
               <span className="fs-meta-title">{activeItem.title}</span>
-              {activeItem.platforms.map((platId) => {
-                const meta = SPEC_PLATFORMS.find((p) => p.id === platId);
-                return (
-                  <span key={platId} className={`fs-plat-tag is-${platId}`}>
-                    {isZh ? meta?.labelZh : meta?.labelEn}
-                  </span>
-                );
-              })}
               {activeItem.browserSupport && (
                 <span className="fs-badge">{activeItem.browserSupport}</span>
               )}

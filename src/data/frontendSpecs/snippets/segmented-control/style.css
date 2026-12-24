@@ -1,8 +1,11 @@
 .sc-demo {
+  min-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);

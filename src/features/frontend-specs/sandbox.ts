@@ -55,6 +55,11 @@ function escapeInlineScript(js: string): string {
   return js.replace(/<\/script/gi, "<\\/script");
 }
 
+export interface SandboxViewportOptions {
+  isMobileFrame?: boolean;
+  isMobileOnly?: boolean;
+}
+
 /**
  * Build a complete isolated HTML document for `<iframe srcdoc="..." sandbox="allow-scripts">`.
  * Injects the active `:root` CSS variables without polluting the host page.
@@ -62,8 +67,17 @@ function escapeInlineScript(js: string): string {
 export function buildSandboxSrcdoc(
   item: FrontendSpecItem,
   cssVars: string,
-  edgeToEdge = false,
+  options: SandboxViewportOptions | boolean = {},
 ): string {
+  const opts: SandboxViewportOptions =
+    typeof options === "boolean"
+      ? { isMobileFrame: options, isMobileOnly: options }
+      : options;
+  const bodyPadding = opts.isMobileFrame
+    ? opts.isMobileOnly
+      ? "0"
+      : "32px 12px 16px"
+    : "20px 24px";
   const safeJs = item.files.js ? escapeInlineScript(item.files.js) : "";
   return `<!doctype html>
 <html lang="zh-CN">
@@ -86,7 +100,7 @@ export function buildSandboxSrcdoc(
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding: ${edgeToEdge ? "0" : "16px"};
+      padding: ${bodyPadding};
     }
     ${item.files.css}
   </style>

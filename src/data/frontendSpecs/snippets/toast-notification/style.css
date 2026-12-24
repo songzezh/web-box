@@ -1,9 +1,12 @@
 .tn-demo {
   position: relative;
-  min-height: 210px;
+  min-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);

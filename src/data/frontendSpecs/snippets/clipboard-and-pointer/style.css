@@ -1,7 +1,12 @@
 .cp-demo {
+  max-width: 720px;
+  width: 100%;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);
@@ -42,7 +47,7 @@
 
 .cp-stage {
   position: relative;
-  height: 120px;
+  height: clamp(220px, 48vh, 360px);
   border: 1px dashed var(--color-border, #e2e8f0);
   border-radius: var(--radius-md, 8px);
   background: var(--color-surface, #f8fafc);

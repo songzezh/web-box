@@ -16,20 +16,42 @@
       <div class="shell-nav-item">Accessibility</div>
       <div class="shell-nav-item">Shortcuts</div>
       <div class="shell-nav-item">Changelog</div>
+      <div class="shell-sidebar-extra">
+        <div class="shell-nav-item">Layout Grid</div>
+        <div class="shell-nav-item">Typography</div>
+        <div class="shell-nav-item">Color System</div>
+        <div class="shell-nav-item">Elevation</div>
+        <div class="shell-nav-item">Motion</div>
+        <div class="shell-nav-item">Buttons</div>
+        <div class="shell-nav-item">Inputs &amp; Forms</div>
+        <div class="shell-nav-item">Dialogs</div>
+        <div class="shell-nav-item">Popovers</div>
+        <div class="shell-nav-item">Drawers</div>
+        <div class="shell-nav-item">Toasts</div>
+        <div class="shell-nav-item">Navigation</div>
+        <div class="shell-nav-item">Data Tables</div>
+        <div class="shell-nav-item">Empty States</div>
+        <div class="shell-nav-item">Focus Trap</div>
+        <div class="shell-nav-item">IME Guard</div>
+      </div>
     </aside>
 
     <main class="shell-main">
       <p class="shell-lead">
-        外层采用 <code>min-height: 100%</code> Flex 列布局，内容不足时 Footer
-        自动吸底；主区开启
-        <code>min-height: 0; overflow-y: auto; scrollbar-gutter: stable</code>
-        实现双栏独立滚动。
+        外层采用 <code>height: calc(100vh - 40px)</code> Flex 列布局，内容不足时 Footer
+        自动吸底；点击右上角切换长内容后，左侧目录与右侧主区各自触发独立滚动，页头与页脚始终稳固锁定。
       </p>
       <div class="shell-extra">
-        <div class="shell-block">主工作区内容块 01（独立滚动）</div>
-        <div class="shell-block">主工作区内容块 02（独立滚动）</div>
-        <div class="shell-block">主工作区内容块 03（独立滚动）</div>
-        <div class="shell-block">主工作区内容块 04（独立滚动）</div>
+        <article class="shell-block"><strong>01 · Flex 骨架基线</strong><p>外层设置 flex-direction: column 与 overflow: hidden，杜绝双滚动条。</p></article>
+        <article class="shell-block"><strong>02 · 关键 min-height: 0</strong><p>中间主体区声明 flex: 1; min-height: 0，防止子内容把 Footer 挤出视口。</p></article>
+        <article class="shell-block"><strong>03 · 侧栏独立滚动</strong><p>左侧目录区开启 overflow-y: auto 与 scrollbar-gutter: stable，滚动互不干扰。</p></article>
+        <article class="shell-block"><strong>04 · 主区独立滚动</strong><p>右侧主工作区独立承载长文档、列表或编辑器，保持首屏上下文清晰。</p></article>
+        <article class="shell-block"><strong>05 · 零布局偏移</strong><p>滚动条出现前后内容宽度保持恒定，切换长短内容 0px 横向抖动。</p></article>
+        <article class="shell-block"><strong>06 · 语义化地标</strong><p>严格区分 header、aside、main、footer 语义标签，便于键盘与读屏导航。</p></article>
+        <article class="shell-block"><strong>07 · 纯 CSS 状态演示</strong><p>利用隐藏 checkbox 与 ~ 兄弟选择器实现零 JS 交互切换。</p></article>
+        <article class="shell-block"><strong>08 · 响应式窄屏适配</strong><p>在 Mobile 视口下侧栏自动收窄，保持主区可读空间。</p></article>
+        <article class="shell-block"><strong>09 · 主题变量解耦</strong><p>所有背景、文字、圆角与分隔线统一消费通用 CSS 变量并内置回退值。</p></article>
+        <article class="shell-block"><strong>10 · 底部吸底验证</strong><p>滚动到此处时观察底栏 Global Sticky Footer 始终固定在工作台最底部。</p></article>
       </div>
     </main>
   </div>

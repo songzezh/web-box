@@ -1,4 +1,7 @@
 .zls-demo {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing-unit, 4px) * 3);
@@ -75,7 +78,7 @@
 }
 
 .zls-viewport {
-  height: 170px;
+  height: clamp(240px, 52vh, 440px);
   overflow-y: auto;
   overflow-x: hidden;
   padding: 12px;
