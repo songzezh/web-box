@@ -150,9 +150,13 @@ export default function FrontendSpecsPage() {
     [activeTheme.spec],
   );
 
+  const isMobileOnlySpec =
+    activeItem.platforms.length === 1 && activeItem.platforms[0] === "mobile";
+  const showPhoneMockup = viewport === "mobile" || isMobileOnlySpec;
+
   const sandboxSrcdoc = useMemo(
-    () => buildSandboxSrcdoc(activeItem, activeCssVars),
-    [activeItem, activeCssVars],
+    () => buildSandboxSrcdoc(activeItem, activeCssVars, isMobileOnlySpec),
+    [activeItem, activeCssVars, isMobileOnlySpec],
   );
 
   const catalogTree = useMemo(() => {
@@ -676,17 +680,42 @@ export default function FrontendSpecsPage() {
             </div>
           </div>
 
-          {/* 2. Edge-to-Edge Live Sandbox Stage */}
+          {/* 2. Edge-to-Edge Live Sandbox Stage (or realistic Phone Frame for mobile components) */}
           <div
-            className={`fs-sandbox-stage${viewport === "mobile" ? " is-mobile-stage" : ""}`}
+            className={`fs-sandbox-stage${showPhoneMockup ? " is-mobile-stage" : ""}`}
           >
-            <iframe
-              key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
-              title={`${activeItem.term} Sandbox`}
-              className={`fs-iframe${viewport === "mobile" ? " is-mobile" : ""}`}
-              sandbox="allow-scripts"
-              srcDoc={sandboxSrcdoc}
-            />
+            {showPhoneMockup ? (
+              /* Adapted from Uiverse.io by Rodrypaladin */
+              <div className="fs-phone-frame">
+                <div className="fs-phone-btn fs-phone-btn1" aria-hidden="true" />
+                <div className="fs-phone-btn fs-phone-btn2" aria-hidden="true" />
+                <div className="fs-phone-btn fs-phone-btn3" aria-hidden="true" />
+                <div className="fs-phone-btn fs-phone-btn4" aria-hidden="true" />
+                <div className="fs-phone-screen">
+                  <iframe
+                    key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                    title={`${activeItem.term} Mobile Sandbox`}
+                    className="fs-iframe fs-iframe--in-phone"
+                    sandbox="allow-scripts"
+                    srcDoc={sandboxSrcdoc}
+                  />
+                </div>
+                <div className="fs-phone-top" aria-hidden="true">
+                  <div className="fs-phone-camera">
+                    <div className="fs-phone-cam-int" />
+                  </div>
+                  <div className="fs-phone-speaker" />
+                </div>
+              </div>
+            ) : (
+              <iframe
+                key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                title={`${activeItem.term} Sandbox`}
+                className="fs-iframe"
+                sandbox="allow-scripts"
+                srcDoc={sandboxSrcdoc}
+              />
+            )}
           </div>
         </section>
       </div>

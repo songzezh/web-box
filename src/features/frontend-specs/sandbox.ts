@@ -62,6 +62,7 @@ function escapeInlineScript(js: string): string {
 export function buildSandboxSrcdoc(
   item: FrontendSpecItem,
   cssVars: string,
+  edgeToEdge = false,
 ): string {
   const safeJs = item.files.js ? escapeInlineScript(item.files.js) : "";
   return `<!doctype html>
@@ -85,7 +86,7 @@ export function buildSandboxSrcdoc(
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding: 16px;
+      padding: ${edgeToEdge ? "0" : "16px"};
     }
     ${item.files.css}
   </style>
