@@ -242,25 +242,99 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.fs-cat-group {
+  padding: 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.fs-cat-title {
-  padding: 2px 8px;
-  font-size: 11.5px;
+/* Two-level collapsible category tree */
+.fs-tree-cat,
+.fs-tree-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fs-tree-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.fs-tree-toggle:hover {
+  background: var(--color-surface-hover);
+}
+
+.fs-tree-toggle--l1 {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.fs-tree-toggle--l2 {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.fs-tree-toggle--l2[aria-expanded="true"] {
+  color: var(--color-text-primary);
+}
+
+.fs-tree-chevron {
+  flex-shrink: 0;
   color: var(--color-text-tertiary);
+  transition: transform 150ms ease;
+}
+
+.fs-tree-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.fs-tree-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-tree-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-text-tertiary);
+}
+
+.fs-tree-children {
+  margin-left: 11px;
+  padding-left: 8px;
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fs-tree-leaves {
+  margin-left: 10px;
+  padding-left: 8px;
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 2px;
 }
 
 .fs-nav-item {
@@ -269,7 +343,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;

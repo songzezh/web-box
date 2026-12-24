@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import {
+  ChevronRight,
   Code2,
   Copy,
   FileCode2,
@@ -32,9 +33,11 @@ import {
   FRONTEND_SPECS,
   SPEC_CATEGORIES,
   SPEC_PLATFORMS,
+  SPEC_SUBGROUPS,
   type FrontendSpecItem,
   type SpecCategory,
   type SpecPlatform,
+  type SpecSubgroup,
 } from "../../data/frontendSpecs";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
@@ -84,6 +87,12 @@ export default function FrontendSpecsPage() {
   const [platform, setPlatform] = useState<"all" | SpecPlatform>("all");
   const [search, setSearch] = useState("");
   const [activeId, setActiveId] = useState<string>(FRONTEND_SPECS[0].id);
+  const [openCategoryId, setOpenCategoryId] = useState<SpecCategory | null>(
+    FRONTEND_SPECS[0].category,
+  );
+  const [openSubgroupId, setOpenSubgroupId] = useState<SpecSubgroup | null>(
+    FRONTEND_SPECS[0].subgroup,
+  );
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [demoSeed, setDemoSeed] = useState(0);
   const [codeTab, setCodeTab] = useState<CodeTab>("html");
@@ -146,12 +155,70 @@ export default function FrontendSpecsPage() {
     [activeItem, activeCssVars],
   );
 
-  const groupedCatalog = useMemo(() => {
-    return SPEC_CATEGORIES.map((cat) => ({
-      ...cat,
-      items: filteredItems.filter((item) => item.category === cat.id),
-    })).filter((group) => group.items.length > 0);
+  const catalogTree = useMemo(() => {
+    return SPEC_CATEGORIES.map((cat) => {
+      const subgroups = SPEC_SUBGROUPS.filter((sg) => sg.category === cat.id)
+        .map((sg) => ({
+          ...sg,
+          items: filteredItems.filter((item) => item.subgroup === sg.id),
+        }))
+        .filter((sg) => sg.items.length > 0);
+      const total = subgroups.reduce((sum, sg) => sum + sg.items.length, 0);
+      return {
+        ...cat,
+        subgroups,
+        total,
+      };
+    }).filter((cat) => cat.total > 0);
   }, [filteredItems]);
+
+  const isSearching = search.trim().length > 0;
+
+  function handleSelectCategoryFilter(nextCat: "all" | SpecCategory) {
+    setCategory(nextCat);
+    const nextFiltered = filterFrontendSpecs(
+      FRONTEND_SPECS,
+      nextCat,
+      search,
+      platform,
+    );
+    if (nextFiltered.length > 0) {
+      setOpenCategoryId(nextFiltered[0].category);
+      setOpenSubgroupId(nextFiltered[0].subgroup);
+    }
+  }
+
+  function handleSelectPlatformFilter(nextPlat: "all" | SpecPlatform) {
+    setPlatform(nextPlat);
+    const nextFiltered = filterFrontendSpecs(
+      FRONTEND_SPECS,
+      category,
+      search,
+      nextPlat,
+    );
+    if (nextFiltered.length > 0) {
+      setOpenCategoryId(nextFiltered[0].category);
+      setOpenSubgroupId(nextFiltered[0].subgroup);
+    }
+  }
+
+  function toggleCategoryNode(
+    catId: SpecCategory,
+    firstSubgroupId?: SpecSubgroup,
+  ) {
+    if (openCategoryId === catId) {
+      setOpenCategoryId(null);
+      return;
+    }
+    setOpenCategoryId(catId);
+    if (firstSubgroupId) {
+      setOpenSubgroupId(firstSubgroupId);
+    }
+  }
+
+  function toggleSubgroupNode(subgroupId: SpecSubgroup) {
+    setOpenSubgroupId((prev) => (prev === subgroupId ? null : subgroupId));
+  }
 
   const activeCodeContent = useMemo(() => {
     switch (effectiveCodeTab) {
@@ -239,7 +306,7 @@ export default function FrontendSpecsPage() {
               type="button"
               className="fs-seg-btn"
               aria-pressed={category === "all"}
-              onClick={() => setCategory("all")}
+              onClick={() => handleSelectCategoryFilter("all")}
             >
               {t("all")}
             </button>
@@ -249,7 +316,7 @@ export default function FrontendSpecsPage() {
                 type="button"
                 className="fs-seg-btn"
                 aria-pressed={category === cat.id}
-                onClick={() => setCategory(cat.id)}
+                onClick={() => handleSelectCategoryFilter(cat.id)}
               >
                 {isZh ? cat.labelZh : cat.labelEn}
               </button>
@@ -265,7 +332,7 @@ export default function FrontendSpecsPage() {
               type="button"
               className="fs-seg-btn"
               aria-pressed={platform === "all"}
-              onClick={() => setPlatform("all")}
+              onClick={() => handleSelectPlatformFilter("all")}
             >
               {t("allPlatforms")}
             </button>
@@ -275,7 +342,7 @@ export default function FrontendSpecsPage() {
                 type="button"
                 className="fs-seg-btn"
                 aria-pressed={platform === plat.id}
-                onClick={() => setPlatform(plat.id)}
+                onClick={() => handleSelectPlatformFilter(plat.id)}
               >
                 {isZh ? plat.labelZh : plat.labelEn}
               </button>
@@ -342,8 +409,8 @@ export default function FrontendSpecsPage() {
             </button>
           </div>
 
-          <div className="fs-catalog-scroll">
-            {groupedCatalog.length === 0 ? (
+          <div className="fs-catalog-scroll" role="tree">
+            {catalogTree.length === 0 ? (
               <div className="fs-empty-catalog">
                 <p>{t("emptyCatalog")}</p>
                 <button
@@ -353,56 +420,144 @@ export default function FrontendSpecsPage() {
                     setCategory("all");
                     setPlatform("all");
                     setSearch("");
+                    setOpenCategoryId(FRONTEND_SPECS[0].category);
+                    setOpenSubgroupId(FRONTEND_SPECS[0].subgroup);
                   }}
                 >
                   {t("resetFilters")}
                 </button>
               </div>
             ) : (
-              groupedCatalog.map((group) => (
-                <div key={group.id} className="fs-cat-group">
-                  <div className="fs-cat-title">
-                    {isZh ? group.labelZh : group.labelEn}
-                  </div>
-                  {group.items.map((item) => {
-                    const isCurrent = item.id === activeItem.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className="fs-nav-item"
-                        aria-current={isCurrent ? "true" : undefined}
-                        onClick={() => setActiveId(item.id)}
-                      >
-                        <span className="fs-nav-top">
-                          <span className="fs-nav-term">{item.term}</span>
-                          <span className="fs-nav-pill">
-                            {item.files.js ? t("vanillaJs") : t("pureCss")}
-                          </span>
-                        </span>
-                        <span className="fs-nav-sub-row">
-                          <span className="fs-nav-sub">{item.title}</span>
-                          <span className="fs-platform-dots">
-                            {item.platforms.map((platId) => {
-                              const meta = SPEC_PLATFORMS.find(
-                                (p) => p.id === platId,
-                              );
-                              return (
-                                <span
-                                  key={platId}
-                                  className={`fs-plat-tag is-${platId}`}
-                                >
-                                  {isZh ? meta?.shortZh : meta?.shortEn}
+              catalogTree.map((catNode) => {
+                const catExpanded =
+                  isSearching || openCategoryId === catNode.id;
+                return (
+                  <div
+                    key={catNode.id}
+                    className="fs-tree-cat"
+                    role="treeitem"
+                    aria-expanded={catExpanded}
+                  >
+                    <button
+                      type="button"
+                      className="fs-tree-toggle fs-tree-toggle--l1"
+                      aria-expanded={catExpanded}
+                      onClick={() =>
+                        toggleCategoryNode(
+                          catNode.id,
+                          catNode.subgroups[0]?.id,
+                        )
+                      }
+                    >
+                      <ChevronRight
+                        size={14}
+                        className={`fs-tree-chevron${catExpanded ? " is-open" : ""}`}
+                        aria-hidden="true"
+                      />
+                      <span className="fs-tree-label">
+                        {isZh ? catNode.labelZh : catNode.labelEn}
+                      </span>
+                      <span className="fs-tree-count">{catNode.total}</span>
+                    </button>
+
+                    {catExpanded && (
+                      <div className="fs-tree-children" role="group">
+                        {catNode.subgroups.map((subNode) => {
+                          const subExpanded =
+                            isSearching || openSubgroupId === subNode.id;
+                          return (
+                            <div
+                              key={subNode.id}
+                              className="fs-tree-sub"
+                              role="treeitem"
+                              aria-expanded={subExpanded}
+                            >
+                              <button
+                                type="button"
+                                className="fs-tree-toggle fs-tree-toggle--l2"
+                                aria-expanded={subExpanded}
+                                onClick={() => toggleSubgroupNode(subNode.id)}
+                              >
+                                <ChevronRight
+                                  size={13}
+                                  className={`fs-tree-chevron${subExpanded ? " is-open" : ""}`}
+                                  aria-hidden="true"
+                                />
+                                <span className="fs-tree-label">
+                                  {isZh ? subNode.labelZh : subNode.labelEn}
                                 </span>
-                              );
-                            })}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ))
+                                <span className="fs-tree-count">
+                                  {subNode.items.length}
+                                </span>
+                              </button>
+
+                              {subExpanded && (
+                                <div
+                                  className="fs-tree-leaves"
+                                  role="group"
+                                >
+                                  {subNode.items.map((item) => {
+                                    const isCurrent =
+                                      item.id === activeItem.id;
+                                    return (
+                                      <button
+                                        key={item.id}
+                                        type="button"
+                                        className="fs-nav-item"
+                                        aria-current={
+                                          isCurrent ? "true" : undefined
+                                        }
+                                        onClick={() => {
+                                          setActiveId(item.id);
+                                          setOpenCategoryId(item.category);
+                                          setOpenSubgroupId(item.subgroup);
+                                        }}
+                                      >
+                                        <span className="fs-nav-top">
+                                          <span className="fs-nav-term">
+                                            {item.term}
+                                          </span>
+                                          <span className="fs-nav-pill">
+                                            {item.files.js
+                                              ? t("vanillaJs")
+                                              : t("pureCss")}
+                                          </span>
+                                        </span>
+                                        <span className="fs-nav-sub-row">
+                                          <span className="fs-nav-sub">
+                                            {item.title}
+                                          </span>
+                                          <span className="fs-platform-dots">
+                                            {item.platforms.map((platId) => {
+                                              const meta = SPEC_PLATFORMS.find(
+                                                (p) => p.id === platId,
+                                              );
+                                              return (
+                                                <span
+                                                  key={platId}
+                                                  className={`fs-plat-tag is-${platId}`}
+                                                >
+                                                  {isZh
+                                                    ? meta?.shortZh
+                                                    : meta?.shortEn}
+                                                </span>
+                                              );
+                                            })}
+                                          </span>
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })
             )}
           </div>
         </aside>

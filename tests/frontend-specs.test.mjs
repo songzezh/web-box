@@ -77,6 +77,7 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
     term: "Native Dialog Modal",
     title: "原生模态框",
     category: "component",
+    subgroup: "basic-controls",
     platforms: ["web", "desktop"],
     tags: ["原生API", "A11y"],
     summary: "固定外框原生模态框。",

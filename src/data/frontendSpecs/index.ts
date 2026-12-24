@@ -114,6 +114,16 @@ import mobileNavFloatingGlassJs from "./snippets/mobile-nav-floating-glass/scrip
 
 export type SpecCategory = "layout" | "component" | "mechanism";
 
+export type SpecSubgroup =
+  | "page-shell"
+  | "toolbar"
+  | "basic-controls"
+  | "login-patterns"
+  | "overlay-layers"
+  | "mobile-bottom-nav"
+  | "focus-input"
+  | "browser-interaction";
+
 export type SpecPlatform = "web" | "desktop" | "mobile";
 
 export interface FrontendSpecItem {
@@ -122,6 +132,7 @@ export interface FrontendSpecItem {
   title: string;
   aliases?: string[];
   category: SpecCategory;
+  subgroup: SpecSubgroup;
   platforms: readonly SpecPlatform[];
   tags: string[];
   summary: string;
@@ -138,6 +149,22 @@ export interface FrontendSpecItem {
     js?: string;
   };
 }
+
+export const SPEC_SUBGROUPS: readonly {
+  id: SpecSubgroup;
+  category: SpecCategory;
+  labelZh: string;
+  labelEn: string;
+}[] = [
+  { id: "page-shell", category: "layout", labelZh: "页面骨架与滚动", labelEn: "Page Shell & Scroll" },
+  { id: "toolbar", category: "layout", labelZh: "工具栏与溢出", labelEn: "Toolbar & Overflow" },
+  { id: "basic-controls", category: "component", labelZh: "基础交互组件", labelEn: "Core Controls" },
+  { id: "login-patterns", category: "component", labelZh: "登录界面模式", labelEn: "Login Patterns" },
+  { id: "overlay-layers", category: "component", labelZh: "遮罩层", labelEn: "Overlay Layers" },
+  { id: "mobile-bottom-nav", category: "component", labelZh: "移动端底部导航", labelEn: "Mobile Bottom Nav" },
+  { id: "focus-input", category: "mechanism", labelZh: "焦点与输入保护", labelEn: "Focus & Input Guards" },
+  { id: "browser-interaction", category: "mechanism", labelZh: "剪贴板与指针", labelEn: "Clipboard & Pointer" },
+];
 
 export const SPEC_PLATFORMS: readonly {
   id: SpecPlatform;
@@ -168,6 +195,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "零抖动滚动容器",
     aliases: ["scrollbar-gutter", "防抖动", "布局稳定", "CLS"],
     category: "layout",
+    subgroup: "page-shell",
     platforms: ["web", "desktop"],
     tags: ["零抖动", "纯原生", "CSS"],
     summary:
@@ -202,6 +230,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "全局 Sticky Footer 与双栏独立滚动骨架",
     aliases: ["App Shell", "吸底页脚", "双栏布局", "Flex", "Grid"],
     category: "layout",
+    subgroup: "page-shell",
     platforms: ["web", "desktop"],
     tags: ["纯 CSS", "吸底页脚", "零抖动"],
     summary:
@@ -234,6 +263,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "单行紧凑工具栏与动态溢出收纳",
     aliases: ["Toolbar", "ResizeObserver", "溢出菜单", "More"],
     category: "layout",
+    subgroup: "toolbar",
     platforms: ["web", "desktop"],
     tags: ["原生 JS", "ResizeObserver", "响应式"],
     summary:
@@ -267,6 +297,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "原生模态框与固定外框滚动",
     aliases: ["Dialog", "Modal", "弹窗", "模态框", "Top Layer"],
     category: "component",
+    subgroup: "basic-controls",
     platforms: ["web", "desktop"],
     tags: ["原生 API", "A11y", "零抖动"],
     summary:
@@ -300,6 +331,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "原生浮层与气泡（Popover API）",
     aliases: ["Popover", "气泡", "浮层", "Light Dismiss"],
     category: "component",
+    subgroup: "basic-controls",
     platforms: ["web", "desktop"],
     tags: ["纯 CSS", "原生 API", "零 JS"],
     summary:
@@ -332,6 +364,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "分段控制器与键盘方向键导航",
     aliases: ["RadioGroup", "分段切换", "选项卡", "Slider"],
     category: "component",
+    subgroup: "basic-controls",
     platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "A11y", "零抖动"],
     summary:
@@ -365,6 +398,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "轻量 Toast 通知队列",
     aliases: ["Toast", "Snackbar", "提示", "aria-live"],
     category: "component",
+    subgroup: "basic-controls",
     platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "A11y", "队列管理"],
     summary:
@@ -398,6 +432,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 居中弹窗",
     aliases: ["登录", "Login", "Auth", "居中弹窗", "模态登录"],
     category: "component",
+    subgroup: "login-patterns",
     platforms: ["web", "desktop"],
     tags: ["登录模式", "原生 Dialog", "A11y"],
     summary:
@@ -431,6 +466,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 侧边抽屉",
     aliases: ["登录", "Login", "Auth", "侧边抽屉", "Slide-over"],
     category: "component",
+    subgroup: "login-patterns",
     platforms: ["web", "desktop"],
     tags: ["登录模式", "抽屉", "保留上下文"],
     summary:
@@ -464,6 +500,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 整页分屏",
     aliases: ["登录", "Login", "Auth", "整页分屏", "左右分栏"],
     category: "component",
+    subgroup: "login-patterns",
     platforms: ["web"],
     tags: ["登录模式", "分屏布局", "响应式"],
     summary:
@@ -497,6 +534,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 按钮展开",
     aliases: ["登录", "Login", "Auth", "按钮展开", "下拉登录", "Popover"],
     category: "component",
+    subgroup: "login-patterns",
     platforms: ["web"],
     tags: ["登录模式", "轻量浮层", "低打扰"],
     summary:
@@ -530,6 +568,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 卡墙让位",
     aliases: ["登录", "Login", "Auth", "卡墙让位", "内容墙", "Paywall"],
     category: "component",
+    subgroup: "login-patterns",
     platforms: ["web"],
     tags: ["登录模式", "内容引导", "渐进解锁"],
     summary:
@@ -563,6 +602,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 提示气泡",
     aliases: ["遮罩层", "Overlay", "Tooltip", "提示气泡", "悬停提示"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["web", "desktop"],
     tags: ["遮罩层", "无阻塞", "A11y"],
     summary:
@@ -596,6 +636,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 气泡菜单",
     aliases: ["遮罩层", "Overlay", "Menu", "气泡菜单", "下拉菜单", "Dropdown"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["web", "desktop"],
     tags: ["遮罩层", "菜单", "键盘导航"],
     summary:
@@ -629,6 +670,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 侧边抽屉",
     aliases: ["遮罩层", "Overlay", "Drawer", "侧边抽屉", "Slide-over"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["web", "desktop"],
     tags: ["遮罩层", "抽屉", "独立滚动"],
     summary:
@@ -662,6 +704,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 底部弹层",
     aliases: ["遮罩层", "Overlay", "Bottom Sheet", "底部弹层", "ActionSheet"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["mobile"],
     tags: ["遮罩层", "移动端友好", "单手操作"],
     summary:
@@ -695,6 +738,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 模态弹窗",
     aliases: ["遮罩层", "Overlay", "Modal", "模态弹窗", "确认框", "AlertDialog"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["web", "desktop", "mobile"],
     tags: ["遮罩层", "强确认", "原生 Dialog"],
     summary:
@@ -728,6 +772,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 全屏遮罩",
     aliases: ["遮罩层", "Overlay", "Fullscreen", "全屏遮罩", "灯箱", "Spotlight"],
     category: "component",
+    subgroup: "overlay-layers",
     platforms: ["web", "desktop", "mobile"],
     tags: ["遮罩层", "全屏沉浸", "命令搜索"],
     summary:
@@ -761,6 +806,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 胶囊滑块",
     aliases: ["移动端", "底部导航栏", "TabBar", "胶囊滑块", "Bottom Nav"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "滑块动效", "Material"],
     summary:
@@ -794,6 +840,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 指示点滑动",
     aliases: ["移动端", "底部导航栏", "TabBar", "指示点滑动", "Dot Indicator"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "极简", "弹性动效"],
     summary:
@@ -827,6 +874,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 描边变实心",
     aliases: ["移动端", "底部导航栏", "TabBar", "描边变实心", "iOS"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "原生手感", "SVG"],
     summary:
@@ -860,6 +908,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 图标上跳",
     aliases: ["移动端", "底部导航栏", "TabBar", "图标上跳", "浮起图标"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "趣味动效", "主色强调"],
     summary:
@@ -893,6 +942,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 选中项展开文字",
     aliases: ["移动端", "底部导航栏", "TabBar", "选中项展开文字", "手风琴底栏"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "空间高效", "胶囊展开"],
     summary:
@@ -926,6 +976,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 悬浮玻璃栏",
     aliases: ["移动端", "底部导航栏", "TabBar", "悬浮玻璃栏", "Glassmorphism", "毛玻璃"],
     category: "component",
+    subgroup: "mobile-bottom-nav",
     platforms: ["mobile"],
     tags: ["移动底栏", "毛玻璃", "悬浮沉浸"],
     summary:
@@ -959,6 +1010,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "焦点锁定与触发源恢复",
     aliases: ["焦点循环", "键盘陷阱", "Tab", "A11y"],
     category: "mechanism",
+    subgroup: "focus-input",
     platforms: ["web", "desktop"],
     tags: ["原生 JS", "A11y", "键盘导航"],
     summary:
@@ -992,6 +1044,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "输入法安全快捷键保护",
     aliases: ["IME", "中文输入法", "compositionstart", "Enter", "快捷键"],
     category: "mechanism",
+    subgroup: "focus-input",
     platforms: ["web", "desktop"],
     tags: ["原生 JS", "中文体验", "快捷键"],
     summary:
@@ -1025,6 +1078,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "剪贴板安全复制与 Pointer 拖拽",
     aliases: ["Clipboard", "PointerCapture", "拖拽", "复制降级"],
     category: "mechanism",
+    subgroup: "browser-interaction",
     platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "Pointer API", "降级兜底"],
     summary:
