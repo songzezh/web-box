@@ -8,6 +8,7 @@ import {
 } from "../src/utils/designTokens/index.ts";
 import {
   buildSandboxSrcdoc,
+  filterFrontendSpecs,
   formatCopyForAi,
   formatDesignMdSnippet,
 } from "../src/features/frontend-specs/sandbox.ts";
@@ -76,6 +77,7 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
     term: "Native Dialog Modal",
     title: "原生模态框",
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["原生API", "A11y"],
     summary: "固定外框原生模态框。",
     summaryEn: "Native dialog modal.",
@@ -105,6 +107,24 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
   const ai = formatCopyForAi(sampleItem, cssVars, "Default Light");
   assert.match(ai, /## 1\. Active Design Tokens/);
   assert.match(ai, /## 5\. Native JavaScript Reference/);
+
+  const mobileOnly = {
+    ...sampleItem,
+    id: "mobile-only",
+    platforms: ["mobile"],
+  };
+  assert.equal(
+    filterFrontendSpecs([sampleItem, mobileOnly], "all", "", "mobile").length,
+    1,
+  );
+  assert.equal(
+    filterFrontendSpecs([sampleItem, mobileOnly], "all", "", "web").length,
+    1,
+  );
+  assert.equal(
+    filterFrontendSpecs([sampleItem, mobileOnly], "all", "", "desktop").length,
+    1,
+  );
 });
 
 test("Frontend Specs page and design token utils enforce zero persistence", () => {

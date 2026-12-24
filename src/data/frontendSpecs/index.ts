@@ -114,12 +114,15 @@ import mobileNavFloatingGlassJs from "./snippets/mobile-nav-floating-glass/scrip
 
 export type SpecCategory = "layout" | "component" | "mechanism";
 
+export type SpecPlatform = "web" | "desktop" | "mobile";
+
 export interface FrontendSpecItem {
   id: string;
   term: string;
   title: string;
   aliases?: string[];
   category: SpecCategory;
+  platforms: readonly SpecPlatform[];
   tags: string[];
   summary: string;
   summaryEn: string;
@@ -135,6 +138,18 @@ export interface FrontendSpecItem {
     js?: string;
   };
 }
+
+export const SPEC_PLATFORMS: readonly {
+  id: SpecPlatform;
+  labelZh: string;
+  shortZh: string;
+  labelEn: string;
+  shortEn: string;
+}[] = [
+  { id: "web", labelZh: "Web 页面", shortZh: "Web", labelEn: "Web Page", shortEn: "Web" },
+  { id: "desktop", labelZh: "PC 端应用", shortZh: "PC 应用", labelEn: "Desktop App", shortEn: "PC" },
+  { id: "mobile", labelZh: "移动端 APP", shortZh: "移动端", labelEn: "Mobile App", shortEn: "Mobile" },
+];
 
 export const SPEC_CATEGORIES: readonly {
   id: SpecCategory;
@@ -153,6 +168,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "零抖动滚动容器",
     aliases: ["scrollbar-gutter", "防抖动", "布局稳定", "CLS"],
     category: "layout",
+    platforms: ["web", "desktop"],
     tags: ["零抖动", "纯原生", "CSS"],
     summary:
       "对比演示 scrollbar-gutter: stable 预留滚动槽与 ::after 固定字重占位，消除切换内容时的水平微抖。",
@@ -186,6 +202,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "全局 Sticky Footer 与双栏独立滚动骨架",
     aliases: ["App Shell", "吸底页脚", "双栏布局", "Flex", "Grid"],
     category: "layout",
+    platforms: ["web", "desktop"],
     tags: ["纯 CSS", "吸底页脚", "零抖动"],
     summary:
       "纯 CSS Flex/Grid 应用壳：内容不足时 Footer 稳固吸底，超出时侧栏与主工作区各自独立滚动。",
@@ -217,6 +234,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "单行紧凑工具栏与动态溢出收纳",
     aliases: ["Toolbar", "ResizeObserver", "溢出菜单", "More"],
     category: "layout",
+    platforms: ["web", "desktop"],
     tags: ["原生 JS", "ResizeObserver", "响应式"],
     summary:
       "结合 ResizeObserver 实时监听可用宽度，单行展示高频操作并自动将溢出按钮收入 More 菜单。",
@@ -249,6 +267,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "原生模态框与固定外框滚动",
     aliases: ["Dialog", "Modal", "弹窗", "模态框", "Top Layer"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["原生 API", "A11y", "零抖动"],
     summary:
       "基于原生 <dialog> showModal()，锁定显式外框尺寸 + 内部 Flex 滚动 + Esc 关闭与触发源焦点恢复。",
@@ -281,6 +300,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "原生浮层与气泡（Popover API）",
     aliases: ["Popover", "气泡", "浮层", "Light Dismiss"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["纯 CSS", "原生 API", "零 JS"],
     summary:
       "零 JavaScript 实现顶层渲染（Top Layer）、点击外部自动关闭（Light Dismiss）与 Esc 关闭的原生气泡。",
@@ -312,6 +332,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "分段控制器与键盘方向键导航",
     aliases: ["RadioGroup", "分段切换", "选项卡", "Slider"],
     category: "component",
+    platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "A11y", "零抖动"],
     summary:
       "遵循 WAI-ARIA radiogroup 规范，支持左右方向键 / Home / End 切换与平滑滑块指示器，切换零宽度抖动。",
@@ -344,6 +365,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "轻量 Toast 通知队列",
     aliases: ["Toast", "Snackbar", "提示", "aria-live"],
     category: "component",
+    platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "A11y", "队列管理"],
     summary:
       "基于 aria-live=\"polite\" 的非阻塞通知队列：限制最大可见条数、自动消失与鼠标悬停暂停计时。",
@@ -376,6 +398,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 居中弹窗",
     aliases: ["登录", "Login", "Auth", "居中弹窗", "模态登录"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["登录模式", "原生 Dialog", "A11y"],
     summary:
       "基于原生 <dialog> 的居中模态登录：聚焦核心认证任务，支持密码显隐、Esc/遮罩关闭与焦点恢复。",
@@ -408,6 +431,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 侧边抽屉",
     aliases: ["登录", "Login", "Auth", "侧边抽屉", "Slide-over"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["登录模式", "抽屉", "保留上下文"],
     summary:
       "右侧滑出抽屉式登录：保留左侧主页面阅读/操作上下文，支持账密与 OAuth 快捷入口及 Esc 关闭。",
@@ -440,6 +464,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 整页分屏",
     aliases: ["登录", "Login", "Auth", "整页分屏", "左右分栏"],
     category: "component",
+    platforms: ["web"],
     tags: ["登录模式", "分屏布局", "响应式"],
     summary:
       "经典左右分屏独立登录页：左侧承载品牌主张与核心卖点，右侧专注纯净登录表单，窄屏自动折叠为单列。",
@@ -472,6 +497,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 按钮展开",
     aliases: ["登录", "Login", "Auth", "按钮展开", "下拉登录", "Popover"],
     category: "component",
+    platforms: ["web"],
     tags: ["登录模式", "轻量浮层", "低打扰"],
     summary:
       "点击顶栏登录按钮就地展开紧凑登录浮层：零页面跳转、不遮挡主画布，点击外部或 Esc 自动收起。",
@@ -504,6 +530,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "登录界面 · 卡墙让位",
     aliases: ["登录", "Login", "Auth", "卡墙让位", "内容墙", "Paywall"],
     category: "component",
+    platforms: ["web"],
     tags: ["登录模式", "内容引导", "渐进解锁"],
     summary:
       "先展示部分可读内容建立价值预期，后续正文渐隐虚化让位于嵌入式登录卡片，验证后原地无缝解锁全文。",
@@ -536,6 +563,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 提示气泡",
     aliases: ["遮罩层", "Overlay", "Tooltip", "提示气泡", "悬停提示"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["遮罩层", "无阻塞", "A11y"],
     summary:
       "轻量非阻塞提示气泡：支持四方向定位、鼠标悬停与键盘聚焦双触发及 Esc 即时隐藏，仅承载简短辅助文案。",
@@ -568,6 +596,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 气泡菜单",
     aliases: ["遮罩层", "Overlay", "Menu", "气泡菜单", "下拉菜单", "Dropdown"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["遮罩层", "菜单", "键盘导航"],
     summary:
       "锚定触发按钮展开的轻量操作菜单：支持 ↑/↓ 方向键导航、危险项语义色、点击外部与 Esc 自动收起。",
@@ -600,6 +629,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 侧边抽屉",
     aliases: ["遮罩层", "Overlay", "Drawer", "侧边抽屉", "Slide-over"],
     category: "component",
+    platforms: ["web", "desktop"],
     tags: ["遮罩层", "抽屉", "独立滚动"],
     summary:
       "从视口边缘滑出的侧边遮罩抽屉：保留主列表上下文、固定头尾 + 中间独立滚动区，支持遮罩与 Esc 关闭。",
@@ -632,6 +662,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 底部弹层",
     aliases: ["遮罩层", "Overlay", "Bottom Sheet", "底部弹层", "ActionSheet"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["遮罩层", "移动端友好", "单手操作"],
     summary:
       "贴合底部拇指热区的向上滑出弹层：含顶部把手指示条、大触控热区操作项与遮罩/Esc 快捷关闭。",
@@ -664,6 +695,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 模态弹窗",
     aliases: ["遮罩层", "Overlay", "Modal", "模态弹窗", "确认框", "AlertDialog"],
     category: "component",
+    platforms: ["web", "desktop", "mobile"],
     tags: ["遮罩层", "强确认", "原生 Dialog"],
     summary:
       "基于原生 <dialog> 的阻断式模态确认弹窗：带 ::backdrop 模糊遮罩、清晰危险操作层级与焦点自动归还。",
@@ -696,6 +728,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "遮罩层 · 全屏遮罩",
     aliases: ["遮罩层", "Overlay", "Fullscreen", "全屏遮罩", "灯箱", "Spotlight"],
     category: "component",
+    platforms: ["web", "desktop", "mobile"],
     tags: ["遮罩层", "全屏沉浸", "命令搜索"],
     summary:
       "覆盖 100% 视口的毛玻璃全屏遮罩：屏蔽全部页面干扰，适用于全局命令搜索、图片灯箱或沉浸式引导。",
@@ -728,6 +761,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 胶囊滑块",
     aliases: ["移动端", "底部导航栏", "TabBar", "胶囊滑块", "Bottom Nav"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "滑块动效", "Material"],
     summary:
       "半透明主色胶囊滑块平滑跟随激活项移动，兼顾高辨识度与柔和视觉层级，适合通用型移动应用。",
@@ -760,6 +794,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 指示点滑动",
     aliases: ["移动端", "底部导航栏", "TabBar", "指示点滑动", "Dot Indicator"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "极简", "弹性动效"],
     summary:
       "无底色负担的极简底栏：一枚 5px 主色圆点沿底部轨道弹性滑行至当前激活图标正下方。",
@@ -792,6 +827,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 描边变实心",
     aliases: ["移动端", "底部导航栏", "TabBar", "描边变实心", "iOS"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "原生手感", "SVG"],
     summary:
       "经典原生 App 交互范式：未选中项采用轻量线性描边 SVG，选中后瞬时转为高对比实心填充与微缩放。",
@@ -824,6 +860,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 图标上跳",
     aliases: ["移动端", "底部导航栏", "TabBar", "图标上跳", "浮起图标"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "趣味动效", "主色强调"],
     summary:
       "选中项图标沿 Y 轴轻盈跃起并落入主色圆形浮雕底座，下方文字同步淡入显影，强化品牌活力。",
@@ -856,6 +893,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 选中项展开文字",
     aliases: ["移动端", "底部导航栏", "TabBar", "选中项展开文字", "手风琴底栏"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "空间高效", "胶囊展开"],
     summary:
       "非激活项仅展示精简图标节省横向空间，点击选中后平滑展开主色浅底胶囊与文字标签。",
@@ -888,6 +926,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "移动底栏 · 悬浮玻璃栏",
     aliases: ["移动端", "底部导航栏", "TabBar", "悬浮玻璃栏", "Glassmorphism", "毛玻璃"],
     category: "component",
+    platforms: ["mobile"],
     tags: ["移动底栏", "毛玻璃", "悬浮沉浸"],
     summary:
       "悬浮于内容之上的圆角毛玻璃胶囊底栏：滚动正文时实时透出底层色彩，正文底部预留安全滚动缓冲。",
@@ -920,6 +959,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "焦点锁定与触发源恢复",
     aliases: ["焦点循环", "键盘陷阱", "Tab", "A11y"],
     category: "mechanism",
+    platforms: ["web", "desktop"],
     tags: ["原生 JS", "A11y", "键盘导航"],
     summary:
       "纯 JS 拦截容器内 Tab / Shift+Tab 实现首尾焦点循环，并在按 Esc 或退出时精准恢复进入前的触发源焦点。",
@@ -952,6 +992,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "输入法安全快捷键保护",
     aliases: ["IME", "中文输入法", "compositionstart", "Enter", "快捷键"],
     category: "mechanism",
+    platforms: ["web", "desktop"],
     tags: ["原生 JS", "中文体验", "快捷键"],
     summary:
       "同时结合 event.isComposing、compositionstart/end 与 keyCode === 229 防护，避免中文拼写按 Enter/Esc 误触快捷键。",
@@ -984,6 +1025,7 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
     title: "剪贴板安全复制与 Pointer 拖拽",
     aliases: ["Clipboard", "PointerCapture", "拖拽", "复制降级"],
     category: "mechanism",
+    platforms: ["web", "desktop", "mobile"],
     tags: ["原生 JS", "Pointer API", "降级兜底"],
     summary:
       "演示 navigator.clipboard + textarea execCommand 降级复制，以及 setPointerCapture 实现跨鼠标/触控 60fps 拖拽。",

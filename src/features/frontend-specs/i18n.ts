@@ -8,6 +8,8 @@ import { useTranslation } from "react-i18next";
 
 export const en = {
   all: "All",
+  allPlatforms: "All Scenarios",
+  platformAria: "Filter by target scenario",
   searchPlaceholder: "Search term, title, alias, tag…",
   searchAria: "Search frontend specs",
   themeLabel: "Theme",
@@ -55,6 +57,8 @@ export const en = {
 
 export const zh = {
   all: "全部",
+  allPlatforms: "全部场景",
+  platformAria: "按适用场景筛选",
   searchPlaceholder: "搜索术语、中文名、别名、标签…",
   searchAria: "搜索前端规范与组件",
   themeLabel: "样式主题",

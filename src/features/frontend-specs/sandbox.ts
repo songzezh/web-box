@@ -7,21 +7,30 @@
 import type {
   FrontendSpecItem,
   SpecCategory,
+  SpecPlatform,
 } from "../../data/frontendSpecs/index.ts";
 
+const PLATFORM_LABELS: Record<SpecPlatform, string> = {
+  web: "Web 页面 (Web Page)",
+  desktop: "PC 端应用 (Desktop App)",
+  mobile: "移动端 APP (Mobile App)",
+};
+
 /**
- * Filter Frontend Specs by category and multi-term search across English term,
- * Chinese title, aliases, tags, and summaries.
+ * Filter Frontend Specs by category, target platform scenario, and multi-term search
+ * across English term, Chinese title, aliases, tags, platforms, and summaries.
  */
 export function filterFrontendSpecs(
   items: readonly FrontendSpecItem[],
   category: "all" | SpecCategory,
   search: string,
+  platform: "all" | SpecPlatform = "all",
 ): FrontendSpecItem[] {
   const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
   return items.filter((item) => {
     if (category !== "all" && item.category !== category) return false;
+    if (platform !== "all" && !item.platforms.includes(platform)) return false;
     if (terms.length === 0) return true;
     const haystack = [
       item.id,
@@ -29,6 +38,7 @@ export function filterFrontendSpecs(
       item.title,
       ...(item.aliases ?? []),
       ...item.tags,
+      ...item.platforms.map((p) => PLATFORM_LABELS[p]),
       item.summary,
       item.summaryEn,
     ]
@@ -108,6 +118,11 @@ export function formatDesignMdSnippet(item: FrontendSpecItem): string {
     "",
     `- **Summary**: ${item.summary}`,
   ];
+  if (item.platforms.length > 0) {
+    lines.push(
+      `- **Target Scenarios**: ${item.platforms.map((p) => PLATFORM_LABELS[p]).join(" / ")}`,
+    );
+  }
   if (item.browserSupport) {
     lines.push(`- **Browser Support**: ${item.browserSupport}`);
   }

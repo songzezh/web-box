@@ -31,8 +31,10 @@ import { Modal } from "../resource/components/Modal";
 import {
   FRONTEND_SPECS,
   SPEC_CATEGORIES,
+  SPEC_PLATFORMS,
   type FrontendSpecItem,
   type SpecCategory,
+  type SpecPlatform,
 } from "../../data/frontendSpecs";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
@@ -79,6 +81,7 @@ export default function FrontendSpecsPage() {
   const setSelectedThemeId = (themeId: string) =>
     setThemeSelection({ locationKey: location.key, themeId });
   const [category, setCategory] = useState<"all" | SpecCategory>("all");
+  const [platform, setPlatform] = useState<"all" | SpecPlatform>("all");
   const [search, setSearch] = useState("");
   const [activeId, setActiveId] = useState<string>(FRONTEND_SPECS[0].id);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
@@ -99,8 +102,8 @@ export default function FrontendSpecsPage() {
   }, [isFullscreen, inspectorOpen]);
 
   const filteredItems = useMemo(
-    () => filterFrontendSpecs(FRONTEND_SPECS, category, search),
-    [category, search],
+    () => filterFrontendSpecs(FRONTEND_SPECS, category, search, platform),
+    [category, search, platform],
   );
 
   const activeItem: FrontendSpecItem = useMemo(() => {
@@ -253,6 +256,32 @@ export default function FrontendSpecsPage() {
             ))}
           </div>
 
+          <div
+            className="fs-segmented"
+            role="group"
+            aria-label={t("platformAria")}
+          >
+            <button
+              type="button"
+              className="fs-seg-btn"
+              aria-pressed={platform === "all"}
+              onClick={() => setPlatform("all")}
+            >
+              {t("allPlatforms")}
+            </button>
+            {SPEC_PLATFORMS.map((plat) => (
+              <button
+                key={plat.id}
+                type="button"
+                className="fs-seg-btn"
+                aria-pressed={platform === plat.id}
+                onClick={() => setPlatform(plat.id)}
+              >
+                {isZh ? plat.labelZh : plat.labelEn}
+              </button>
+            ))}
+          </div>
+
           <div className="fs-search-wrap">
             <Search size={14} className="fs-search-icon" aria-hidden="true" />
             <input
@@ -322,6 +351,7 @@ export default function FrontendSpecsPage() {
                   className="fs-btn"
                   onClick={() => {
                     setCategory("all");
+                    setPlatform("all");
                     setSearch("");
                   }}
                 >
@@ -350,7 +380,24 @@ export default function FrontendSpecsPage() {
                             {item.files.js ? t("vanillaJs") : t("pureCss")}
                           </span>
                         </span>
-                        <span className="fs-nav-sub">{item.title}</span>
+                        <span className="fs-nav-sub-row">
+                          <span className="fs-nav-sub">{item.title}</span>
+                          <span className="fs-platform-dots">
+                            {item.platforms.map((platId) => {
+                              const meta = SPEC_PLATFORMS.find(
+                                (p) => p.id === platId,
+                              );
+                              return (
+                                <span
+                                  key={platId}
+                                  className={`fs-plat-tag is-${platId}`}
+                                >
+                                  {isZh ? meta?.shortZh : meta?.shortEn}
+                                </span>
+                              );
+                            })}
+                          </span>
+                        </span>
                       </button>
                     );
                   })}
@@ -373,6 +420,14 @@ export default function FrontendSpecsPage() {
             >
               <span className="fs-meta-term">{activeItem.term}</span>
               <span className="fs-meta-title">{activeItem.title}</span>
+              {activeItem.platforms.map((platId) => {
+                const meta = SPEC_PLATFORMS.find((p) => p.id === platId);
+                return (
+                  <span key={platId} className={`fs-plat-tag is-${platId}`}>
+                    {isZh ? meta?.labelZh : meta?.labelEn}
+                  </span>
+                );
+              })}
               {activeItem.browserSupport && (
                 <span className="fs-badge">{activeItem.browserSupport}</span>
               )}
