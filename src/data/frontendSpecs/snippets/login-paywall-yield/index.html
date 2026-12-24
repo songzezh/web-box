@@ -1,0 +1,53 @@
+<section
+  class="lpy-article"
+  id="lpy-root"
+  aria-label="Content-Gate Paywall Yield Login Demo"
+>
+  <header class="lpy-head">
+    <div>
+      <h2>2026 前端架构与设计令牌实践报告</h2>
+      <p class="lpy-meta">免费试读前 25% · 登录后解锁完整基准数据与源码</p>
+    </div>
+    <button type="button" class="lpy-relock" id="lpy-relock" hidden>
+      重新锁定
+    </button>
+  </header>
+
+  <p class="lpy-preview">
+    在大型多端产品中，通过将样式变量协议（CSS Custom
+    Properties）与无框架交互组件彻底解耦，团队可以在零全局污染的前提下实现毫秒级多品牌换肤与自动化无障碍回归。
+  </p>
+
+  <div class="lpy-gated-wrap">
+    <div class="lpy-gated-content" id="lpy-content" aria-hidden="true">
+      <p>
+        完整数据章节：基于 12 个真实业务线的性能采样显示，采用原生
+        &lt;dialog&gt;、Popover API 与 scrollbar-gutter: stable
+        后，交互首帧耗时下降 38%，累计布局偏移（CLS）稳定保持为 0.000。
+      </p>
+      <p>
+        实施建议：所有设计令牌应通过单一数据源导出为 :root
+        变量并在组件侧提供安全回退值，确保设计规范更新后无需逐个重写业务组件样式。
+      </p>
+    </div>
+
+    <div class="lpy-wall" id="lpy-wall">
+      <form class="lpy-gate-card" id="lpy-form">
+        <div class="lpy-gate-title">
+          <strong>登录继续阅读全文</strong>
+          <span>正文自动退让虚化，验证后原地无缝解锁</span>
+        </div>
+        <div class="lpy-inline-inputs">
+          <input
+            type="email"
+            required
+            value="reader@example.com"
+            placeholder="输入邮箱快速解锁"
+            aria-label="邮箱"
+          />
+          <button type="submit" class="lpy-btn">登录并解锁</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

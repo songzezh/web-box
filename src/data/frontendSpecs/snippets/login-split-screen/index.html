@@ -1,0 +1,48 @@
+<section class="lss-shell" aria-label="Full-Page Split-Screen Login Demo">
+  <div class="lss-brand">
+    <span class="lss-logo">◆ Studio Cloud</span>
+    <div class="lss-hero">
+      <h1>为现代研发团队打造的统一工作台</h1>
+      <p>集中管理设计规范、组件资产与接口调试，纯前端零冗余。</p>
+    </div>
+    <ul class="lss-points">
+      <li>✓ 统一设计令牌与多主题验证</li>
+      <li>✓ 企业级 SSO 与 Passkey 支持</li>
+      <li>✓ 端到端本地加密与权限审计</li>
+    </ul>
+  </div>
+
+  <div class="lss-panel">
+    <form class="lss-form" id="lss-form">
+      <div class="lss-form-head">
+        <h2>登录 Studio Cloud</h2>
+        <p id="lss-status" role="status">输入团队账号开始使用</p>
+      </div>
+
+      <label class="lss-field">
+        <span>企业邮箱</span>
+        <input
+          type="email"
+          required
+          value="team@studio.dev"
+          placeholder="you@company.com"
+        />
+      </label>
+
+      <label class="lss-field">
+        <span>密码</span>
+        <input
+          type="password"
+          required
+          value="••••••••"
+          placeholder="请输入密码"
+        />
+      </label>
+
+      <button type="submit" class="lss-btn lss-btn--primary">登录工作台</button>
+      <button type="button" class="lss-btn lss-btn--subtle" id="lss-sso">
+        使用企业 SSO 登录
+      </button>
+    </form>
+  </div>
+</section>

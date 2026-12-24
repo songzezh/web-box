@@ -1,0 +1,131 @@
+.lss-shell {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 320px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-size-base, 14px);
+  color: var(--color-text, #0f172a);
+  background: var(--color-bg, #ffffff);
+}
+
+.lss-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  background: var(--color-primary, #2563eb);
+  color: #ffffff;
+}
+
+.lss-logo {
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+.lss-hero h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.lss-hero p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.88;
+  line-height: var(--line-height-base, 1.6);
+}
+
+.lss-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  opacity: 0.92;
+}
+
+.lss-panel {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: var(--color-bg, #ffffff);
+}
+
+.lss-form {
+  width: min(290px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lss-form-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lss-form-head p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted, #64748b);
+}
+
+.lss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lss-field input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+  font: inherit;
+}
+
+.lss-btn {
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-md, 8px);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lss-btn--primary {
+  background: var(--color-primary, #2563eb);
+  color: #ffffff;
+}
+
+.lss-btn--primary:hover {
+  background: var(--color-primary-hover, #1d4ed8);
+}
+
+.lss-btn--subtle {
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+}
+
+@media (max-width: 560px) {
+  .lss-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .lss-points {
+    display: none;
+  }
+}

@@ -1,0 +1,83 @@
+<section class="lsd-stage" aria-label="Side Drawer Login Demo">
+  <header class="lsd-topbar">
+    <strong>Product Docs</strong>
+    <button type="button" class="lsd-btn lsd-btn--primary" id="lsd-open">
+      打开侧边抽屉登录
+    </button>
+  </header>
+
+  <div class="lsd-canvas">
+    <p id="lsd-status" role="status">
+      主页面内容保持上下文可见，右侧滑出抽屉完成登录而不打断当前阅读位置。
+    </p>
+    <div class="lsd-skeleton"></div>
+    <div class="lsd-skeleton is-short"></div>
+  </div>
+
+  <div class="lsd-backdrop is-open" id="lsd-backdrop" aria-hidden="false">
+    <aside
+      class="lsd-drawer"
+      id="lsd-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lsd-title"
+    >
+      <div class="lsd-drawer-head">
+        <div>
+          <h2 id="lsd-title">快捷登录</h2>
+          <p class="lsd-sub">登录后自动同步当前页面收藏与评论</p>
+        </div>
+        <button
+          type="button"
+          class="lsd-close"
+          id="lsd-close"
+          aria-label="关闭抽屉"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form class="lsd-form" id="lsd-form">
+        <label class="lsd-field">
+          <span>手机号 / 邮箱</span>
+          <input
+            type="text"
+            required
+            value="dev@example.com"
+            placeholder="请输入账号"
+          />
+        </label>
+        <label class="lsd-field">
+          <span>密码</span>
+          <input
+            type="password"
+            required
+            value="••••••••"
+            placeholder="请输入密码"
+          />
+        </label>
+        <button type="submit" class="lsd-btn lsd-btn--primary lsd-submit">
+          登录并继续
+        </button>
+      </form>
+
+      <div class="lsd-divider"><span>或使用快捷方式</span></div>
+      <div class="lsd-oauth">
+        <button
+          type="button"
+          class="lsd-btn lsd-btn--ghost"
+          data-oauth="GitHub"
+        >
+          GitHub 登录
+        </button>
+        <button
+          type="button"
+          class="lsd-btn lsd-btn--ghost"
+          data-oauth="Passkey"
+        >
+          Passkey
+        </button>
+      </div>
+    </aside>
+  </div>
+</section>

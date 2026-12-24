@@ -1,0 +1,58 @@
+<section class="lbe-stage" aria-label="Button-Triggered Expandable Login Demo">
+  <header class="lbe-header">
+    <strong>Community Hub</strong>
+    <div class="lbe-anchor">
+      <button
+        type="button"
+        class="lbe-trigger"
+        id="lbe-trigger"
+        aria-expanded="true"
+        aria-controls="lbe-popover"
+      >
+        登录 ▾
+      </button>
+
+      <div
+        class="lbe-popover"
+        id="lbe-popover"
+        role="region"
+        aria-label="快捷登录面板"
+      >
+        <form class="lbe-form" id="lbe-form">
+          <strong>快捷登录</strong>
+          <input
+            type="email"
+            required
+            value="user@hub.dev"
+            placeholder="邮箱地址"
+            aria-label="邮箱地址"
+          />
+          <input
+            type="password"
+            required
+            value="••••••••"
+            placeholder="密码"
+            aria-label="密码"
+          />
+          <div class="lbe-actions">
+            <button
+              type="button"
+              class="lbe-btn lbe-btn--ghost"
+              id="lbe-cancel"
+            >
+              收起
+            </button>
+            <button type="submit" class="lbe-btn lbe-btn--primary">登录</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div class="lbe-body">
+    <p id="lbe-status" role="status">
+      点击右上角「登录」按钮就地展开轻量表单浮层，不遮挡整页，适合低打扰浏览型站点；点击外部或按
+      Esc 自动收起。
+    </p>
+  </div>
+</section>

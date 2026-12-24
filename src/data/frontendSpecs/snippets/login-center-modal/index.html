@@ -1,0 +1,78 @@
+<section class="lcm-page" aria-label="Centered Modal Login Demo">
+  <div class="lcm-bg-shell">
+    <div class="lcm-bg-bar">
+      <strong>Workspace App</strong>
+      <button type="button" class="lcm-btn lcm-btn--primary" id="lcm-open">
+        打开居中登录弹窗
+      </button>
+    </div>
+    <p class="lcm-bg-note" id="lcm-status" role="status">
+      点击按钮或刷新 Demo 查看居中模态登录框；支持 Esc 与点击遮罩关闭。
+    </p>
+  </div>
+
+  <dialog class="lcm-dialog" id="lcm-dialog" aria-labelledby="lcm-title">
+    <header class="lcm-head">
+      <div>
+        <h2 id="lcm-title">登录账号</h2>
+        <p class="lcm-sub">欢迎回来，输入凭证继续访问工作区</p>
+      </div>
+      <button
+        type="button"
+        class="lcm-close"
+        id="lcm-close"
+        aria-label="关闭登录弹窗"
+      >
+        ✕
+      </button>
+    </header>
+
+    <form class="lcm-form" id="lcm-form">
+      <label class="lcm-field">
+        <span>工作邮箱</span>
+        <input
+          type="email"
+          required
+          value="alex@example.com"
+          placeholder="name@company.com"
+          autocomplete="username"
+        />
+      </label>
+
+      <label class="lcm-field">
+        <span>密码</span>
+        <div class="lcm-pass-wrap">
+          <input
+            type="password"
+            id="lcm-pass"
+            required
+            value="demo123456"
+            placeholder="请输入密码"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="lcm-pass-toggle"
+            id="lcm-pass-toggle"
+            aria-label="显示或隐藏密码"
+          >
+            显示
+          </button>
+        </div>
+      </label>
+
+      <div class="lcm-row">
+        <label class="lcm-check"
+          ><input type="checkbox" checked /><span>保持登录状态</span></label
+        >
+        <a href="#forgot" class="lcm-link" onclick="return false;"
+          >忘记密码？</a
+        >
+      </div>
+
+      <button type="submit" class="lcm-btn lcm-btn--primary lcm-submit">
+        立即登录
+      </button>
+    </form>
+  </dialog>
+</section>

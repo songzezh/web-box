@@ -44,6 +44,26 @@ import clipboardPointerHtml from "./snippets/clipboard-and-pointer/index.html?ra
 import clipboardPointerCss from "./snippets/clipboard-and-pointer/style.css?raw";
 import clipboardPointerJs from "./snippets/clipboard-and-pointer/script.js?raw";
 
+import loginCenterModalHtml from "./snippets/login-center-modal/index.html?raw";
+import loginCenterModalCss from "./snippets/login-center-modal/style.css?raw";
+import loginCenterModalJs from "./snippets/login-center-modal/script.js?raw";
+
+import loginSideDrawerHtml from "./snippets/login-side-drawer/index.html?raw";
+import loginSideDrawerCss from "./snippets/login-side-drawer/style.css?raw";
+import loginSideDrawerJs from "./snippets/login-side-drawer/script.js?raw";
+
+import loginSplitScreenHtml from "./snippets/login-split-screen/index.html?raw";
+import loginSplitScreenCss from "./snippets/login-split-screen/style.css?raw";
+import loginSplitScreenJs from "./snippets/login-split-screen/script.js?raw";
+
+import loginButtonExpandHtml from "./snippets/login-button-expand/index.html?raw";
+import loginButtonExpandCss from "./snippets/login-button-expand/style.css?raw";
+import loginButtonExpandJs from "./snippets/login-button-expand/script.js?raw";
+
+import loginPaywallYieldHtml from "./snippets/login-paywall-yield/index.html?raw";
+import loginPaywallYieldCss from "./snippets/login-paywall-yield/style.css?raw";
+import loginPaywallYieldJs from "./snippets/login-paywall-yield/script.js?raw";
+
 export type SpecCategory = "layout" | "component" | "mechanism";
 
 export interface FrontendSpecItem {
@@ -300,6 +320,166 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
       html: toastNotificationHtml,
       css: toastNotificationCss,
       js: toastNotificationJs,
+    },
+  },
+  {
+    id: "login-center-modal",
+    term: "Centered Modal Login",
+    title: "登录界面 · 居中弹窗",
+    aliases: ["登录", "Login", "Auth", "居中弹窗", "模态登录"],
+    category: "component",
+    tags: ["登录模式", "原生 Dialog", "A11y"],
+    summary:
+      "基于原生 <dialog> 的居中模态登录：聚焦核心认证任务，支持密码显隐、Esc/遮罩关闭与焦点恢复。",
+    summaryEn:
+      "Native <dialog> centered modal login focusing user attention with password reveal, Esc/backdrop dismiss, and focus return.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Open / Backdrop：背景加微模糊遮罩弱化干扰，强聚焦登录表单。",
+        "Password Toggle / Submit：支持明文切换与表单原生校验，提交后关闭并反馈状态。",
+      ],
+      accessibility: [
+        "使用原生 <dialog>.showModal() 与 aria-labelledby，自动管理顶层渲染与 Esc 退出。",
+        "输入框配置 autocomplete='username' 与 'current-password' 配合浏览器密码管理器。",
+      ],
+      antiPatterns: [
+        "禁止在未提供明确关闭入口或 Esc 退出的情况下强行弹窗阻断浏览型首页。",
+        "禁止禁用密码输入框的粘贴事件，影响密码管理器自动填充。",
+      ],
+    },
+    files: {
+      html: loginCenterModalHtml,
+      css: loginCenterModalCss,
+      js: loginCenterModalJs,
+    },
+  },
+  {
+    id: "login-side-drawer",
+    term: "Side Drawer Login",
+    title: "登录界面 · 侧边抽屉",
+    aliases: ["登录", "Login", "Auth", "侧边抽屉", "Slide-over"],
+    category: "component",
+    tags: ["登录模式", "抽屉", "保留上下文"],
+    summary:
+      "右侧滑出抽屉式登录：保留左侧主页面阅读/操作上下文，支持账密与 OAuth 快捷入口及 Esc 关闭。",
+    summaryEn:
+      "Right slide-over drawer login preserving background page context with smooth slide transition, OAuth buttons, and Esc close.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Slide In / Out：使用 transform: translateX GPU 合成动画，避免触发重排。",
+        "Context Preserved：半透明遮罩下仍可感知当前页面进度，登录后无缝继续操作。",
+      ],
+      accessibility: [
+        '抽屉声明 role="dialog"、aria-modal="true" 与 aria-labelledby，关闭后焦点归还触发按钮。',
+        "支持点击遮罩与按 Escape 键立即收起。",
+      ],
+      antiPatterns: [
+        "禁止使用 left/right 定位动画替代 transform 导致滑动掉帧。",
+        "禁止在移动端仍固定 400px+ 宽度导致抽屉超出视口（应使用 min(330px, 90%)）。",
+      ],
+    },
+    files: {
+      html: loginSideDrawerHtml,
+      css: loginSideDrawerCss,
+      js: loginSideDrawerJs,
+    },
+  },
+  {
+    id: "login-split-screen",
+    term: "Split-Screen Login",
+    title: "登录界面 · 整页分屏",
+    aliases: ["登录", "Login", "Auth", "整页分屏", "左右分栏"],
+    category: "component",
+    tags: ["登录模式", "分屏布局", "响应式"],
+    summary:
+      "经典左右分屏独立登录页：左侧承载品牌主张与核心卖点，右侧专注纯净登录表单，窄屏自动折叠为单列。",
+    summaryEn:
+      "Full-page two-column split-screen login pairing a brand value panel with a focused sign-in form, collapsing cleanly on narrow viewports.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Desktop Split / Mobile Stack：宽屏采用 CSS Grid 双列，窄屏（≤560px）自动单列并隐藏次要卖点列表。",
+        "Brand Contrast：左侧品牌区消费 --color-primary 呈现品牌识别，右侧保持纯净表单对比度。",
+      ],
+      accessibility: [
+        "合理使用 h1/h2 标题层级与关联 <label>，保证屏幕阅读器按品牌 → 表单顺序朗读。",
+        "状态提示使用 role='status' 实时播报登录结果。",
+      ],
+      antiPatterns: [
+        "禁止在移动端仍保留占满整屏的品牌大图，导致用户必须大幅下滑才能看到登录框。",
+        "禁止在表单区堆砌过多营销文案干扰主操作按钮。",
+      ],
+    },
+    files: {
+      html: loginSplitScreenHtml,
+      css: loginSplitScreenCss,
+      js: loginSplitScreenJs,
+    },
+  },
+  {
+    id: "login-button-expand",
+    term: "Button-Expand Login",
+    title: "登录界面 · 按钮展开",
+    aliases: ["登录", "Login", "Auth", "按钮展开", "下拉登录", "Popover"],
+    category: "component",
+    tags: ["登录模式", "轻量浮层", "低打扰"],
+    summary:
+      "点击顶栏登录按钮就地展开紧凑登录浮层：零页面跳转、不遮挡主画布，点击外部或 Esc 自动收起。",
+    summaryEn:
+      "Compact inline popover login expanding directly from the header Sign-In button with click-outside and Esc dismiss.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Collapsed / Expanded：锚定在触发按钮右下方展开，不挤压导航栏高度（0px 布局抖动）。",
+        "Light Dismiss：点击浮层外部或按 Escape 键自动收起并归还按钮焦点。",
+      ],
+      accessibility: [
+        "触发按钮通过 aria-expanded 与 aria-controls 显式绑定展开浮层状态。",
+        "浮层内输入框均提供可访问标签（aria-label）。",
+      ],
+      antiPatterns: [
+        "禁止在窄屏下让锚定浮层固定宽 360px 溢出左边界（应使用 min(272px, 84vw)）。",
+        "禁止在轻量展开浮层中塞入多步骤注册/找回密码等重型流程。",
+      ],
+    },
+    files: {
+      html: loginButtonExpandHtml,
+      css: loginButtonExpandCss,
+      js: loginButtonExpandJs,
+    },
+  },
+  {
+    id: "login-paywall-yield",
+    term: "Content-Gate Yield Login",
+    title: "登录界面 · 卡墙让位",
+    aliases: ["登录", "Login", "Auth", "卡墙让位", "内容墙", "Paywall"],
+    category: "component",
+    tags: ["登录模式", "内容引导", "渐进解锁"],
+    summary:
+      "先展示部分可读内容建立价值预期，后续正文渐隐虚化让位于嵌入式登录卡片，验证后原地无缝解锁全文。",
+    summaryEn:
+      "Progressive content-wall login: previews opening content while fading/blurring gated copy beneath an inline sign-in card that unlocks in place.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Locked (Yield) / Unlocked：锁定态通过线性渐变遮罩 + 轻微 blur 让位给登录卡片；提交后原地移除遮罩无缝展示正文。",
+        "Relock Demo：提供重新锁定按钮便于反复验证卡墙退让与解锁过渡效果。",
+      ],
+      accessibility: [
+        '锁定态对被遮挡正文设置 aria-hidden="true" 与 pointer-events: none，避免键盘 Tab 落入模糊不可见区域。',
+        "解锁后同步恢复 aria-hidden='false' 与正常文本选择能力。",
+      ],
+      antiPatterns: [
+        "禁止在首屏未展示任何可读价值内容就直接全屏卡墙拦截，导致极高跳出率。",
+        "禁止仅靠前端 CSS 模糊隐藏真实涉密或付费数据（生产环境须由服务端按鉴权下发完整内容）。",
+      ],
+    },
+    files: {
+      html: loginPaywallYieldHtml,
+      css: loginPaywallYieldCss,
+      js: loginPaywallYieldJs,
     },
   },
   {
