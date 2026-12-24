@@ -64,6 +64,30 @@ import loginPaywallYieldHtml from "./snippets/login-paywall-yield/index.html?raw
 import loginPaywallYieldCss from "./snippets/login-paywall-yield/style.css?raw";
 import loginPaywallYieldJs from "./snippets/login-paywall-yield/script.js?raw";
 
+import overlayTooltipHtml from "./snippets/overlay-tooltip/index.html?raw";
+import overlayTooltipCss from "./snippets/overlay-tooltip/style.css?raw";
+import overlayTooltipJs from "./snippets/overlay-tooltip/script.js?raw";
+
+import overlayPopoverMenuHtml from "./snippets/overlay-popover-menu/index.html?raw";
+import overlayPopoverMenuCss from "./snippets/overlay-popover-menu/style.css?raw";
+import overlayPopoverMenuJs from "./snippets/overlay-popover-menu/script.js?raw";
+
+import overlaySideDrawerHtml from "./snippets/overlay-side-drawer/index.html?raw";
+import overlaySideDrawerCss from "./snippets/overlay-side-drawer/style.css?raw";
+import overlaySideDrawerJs from "./snippets/overlay-side-drawer/script.js?raw";
+
+import overlayBottomSheetHtml from "./snippets/overlay-bottom-sheet/index.html?raw";
+import overlayBottomSheetCss from "./snippets/overlay-bottom-sheet/style.css?raw";
+import overlayBottomSheetJs from "./snippets/overlay-bottom-sheet/script.js?raw";
+
+import overlayModalDialogHtml from "./snippets/overlay-modal-dialog/index.html?raw";
+import overlayModalDialogCss from "./snippets/overlay-modal-dialog/style.css?raw";
+import overlayModalDialogJs from "./snippets/overlay-modal-dialog/script.js?raw";
+
+import overlayFullscreenMaskHtml from "./snippets/overlay-fullscreen-mask/index.html?raw";
+import overlayFullscreenMaskCss from "./snippets/overlay-fullscreen-mask/style.css?raw";
+import overlayFullscreenMaskJs from "./snippets/overlay-fullscreen-mask/script.js?raw";
+
 export type SpecCategory = "layout" | "component" | "mechanism";
 
 export interface FrontendSpecItem {
@@ -480,6 +504,198 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
       html: loginPaywallYieldHtml,
       css: loginPaywallYieldCss,
       js: loginPaywallYieldJs,
+    },
+  },
+  {
+    id: "overlay-tooltip",
+    term: "Tooltip Overlay",
+    title: "遮罩层 · 提示气泡",
+    aliases: ["遮罩层", "Overlay", "Tooltip", "提示气泡", "悬停提示"],
+    category: "component",
+    tags: ["遮罩层", "无阻塞", "A11y"],
+    summary:
+      "轻量非阻塞提示气泡：支持四方向定位、鼠标悬停与键盘聚焦双触发及 Esc 即时隐藏，仅承载简短辅助文案。",
+    summaryEn:
+      "Lightweight non-blocking tooltip supporting four placements, hover/focus-visible triggers, and Esc dismiss.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Hover / Focus-Within：鼠标悬停与键盘 Tab 聚焦均可唤起，pointer-events: none 避免边界闪烁。",
+        "Esc Dismiss：符合 WCAG 1.4.13，按 Escape 键可立即隐藏提示。",
+      ],
+      accessibility: [
+        '提示元素使用 role="tooltip" 并由触发器 aria-describedby 关联。',
+        "仅用于补充说明，不得存放按钮、链接或核心必填信息。",
+      ],
+      antiPatterns: [
+        "禁止在 Tooltip 内塞入多段长文本或可点击交互控件（此类场景应使用气泡菜单/Popover）。",
+        "禁止仅支持 :hover 而不支持键盘 :focus-within 触发。",
+      ],
+    },
+    files: {
+      html: overlayTooltipHtml,
+      css: overlayTooltipCss,
+      js: overlayTooltipJs,
+    },
+  },
+  {
+    id: "overlay-popover-menu",
+    term: "Popover Menu",
+    title: "遮罩层 · 气泡菜单",
+    aliases: ["遮罩层", "Overlay", "Menu", "气泡菜单", "下拉菜单", "Dropdown"],
+    category: "component",
+    tags: ["遮罩层", "菜单", "键盘导航"],
+    summary:
+      "锚定触发按钮展开的轻量操作菜单：支持 ↑/↓ 方向键导航、危险项语义色、点击外部与 Esc 自动收起。",
+    summaryEn:
+      "Anchored popover action menu with ArrowUp/ArrowDown keyboard navigation, danger styling, and light-dismiss.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Expanded / Collapsed：紧贴触发源展开，不遮挡整页，选择任意项或点击空白处立即收起。",
+        "Keyboard Navigation：支持 ↑ / ↓ 循环聚焦菜单项，Esc 关闭并归还触发按钮焦点。",
+      ],
+      accessibility: [
+        '触发器声明 aria-haspopup="menu"、aria-expanded 与 aria-controls；菜单与子项采用 role="menu" / "menuitem"。',
+        "分隔线使用 role='separator' 隔离普通操作与破坏性删除操作。",
+      ],
+      antiPatterns: [
+        "禁止在气泡菜单中嵌套超过两级的悬停子菜单，移动端和键盘用户极难操作。",
+        "禁止关闭菜单后丢失触发按钮焦点。",
+      ],
+    },
+    files: {
+      html: overlayPopoverMenuHtml,
+      css: overlayPopoverMenuCss,
+      js: overlayPopoverMenuJs,
+    },
+  },
+  {
+    id: "overlay-side-drawer",
+    term: "Side Drawer Overlay",
+    title: "遮罩层 · 侧边抽屉",
+    aliases: ["遮罩层", "Overlay", "Drawer", "侧边抽屉", "Slide-over"],
+    category: "component",
+    tags: ["遮罩层", "抽屉", "独立滚动"],
+    summary:
+      "从视口边缘滑出的侧边遮罩抽屉：保留主列表上下文、固定头尾 + 中间独立滚动区，支持遮罩与 Esc 关闭。",
+    summaryEn:
+      "Edge-anchored side drawer overlay with fixed header/footer, internal scroll body, backdrop scrim, and Esc dismiss.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Slide Transform：使用 translateX(100% → 0) 合成层动画配合半透明遮罩淡入。",
+        "Internal Scroll：头尾 flex-shrink: 0，正文区 flex: 1; min-height: 0; scrollbar-gutter: stable。",
+      ],
+      accessibility: [
+        '抽屉声明 role="dialog"、aria-modal="true" 与 aria-labelledby，关闭后焦点返回触发按钮。',
+        "同时提供显式关闭按钮、取消按钮、遮罩点击与 Escape 键退出。",
+      ],
+      antiPatterns: [
+        "禁止在抽屉内仅承载一句简单确认提示（应使用轻量模态弹窗）。",
+        "禁止让抽屉内容溢出撑破视口高度而未开启内部独立滚动。",
+      ],
+    },
+    files: {
+      html: overlaySideDrawerHtml,
+      css: overlaySideDrawerCss,
+      js: overlaySideDrawerJs,
+    },
+  },
+  {
+    id: "overlay-bottom-sheet",
+    term: "Bottom Sheet Overlay",
+    title: "遮罩层 · 底部弹层",
+    aliases: ["遮罩层", "Overlay", "Bottom Sheet", "底部弹层", "ActionSheet"],
+    category: "component",
+    tags: ["遮罩层", "移动端友好", "单手操作"],
+    summary:
+      "贴合底部拇指热区的向上滑出弹层：含顶部把手指示条、大触控热区操作项与遮罩/Esc 快捷关闭。",
+    summaryEn:
+      "Bottom-anchored slide-up sheet tailored for thumb reach with grab handle, spacious touch actions, and backdrop/Esc dismiss.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Slide Up / Down：使用 translateY(100% → 0) 平滑弹出，底部自然贴合视口边缘。",
+        "Touch Targets：操作行高度 ≥ 40px，适配移动端单手点击与桌面端窄屏。",
+      ],
+      accessibility: [
+        '弹层容器设置 role="dialog"、aria-modal="true" 与 aria-labelledby，装饰性把手设置 aria-hidden="true"。',
+        "关闭后将焦点恢复至原触发按钮。",
+      ],
+      antiPatterns: [
+        "禁止在底部弹层中塞入超长多栏表格或复杂桌面编辑器。",
+        "禁止在宽屏下让底部弹层无限制拉宽至 100vw（应使用 min(520px, 100%) 居中收敛）。",
+      ],
+    },
+    files: {
+      html: overlayBottomSheetHtml,
+      css: overlayBottomSheetCss,
+      js: overlayBottomSheetJs,
+    },
+  },
+  {
+    id: "overlay-modal-dialog",
+    term: "Modal Dialog Overlay",
+    title: "遮罩层 · 模态弹窗",
+    aliases: ["遮罩层", "Overlay", "Modal", "模态弹窗", "确认框", "AlertDialog"],
+    category: "component",
+    tags: ["遮罩层", "强确认", "原生 Dialog"],
+    summary:
+      "基于原生 <dialog> 的阻断式模态确认弹窗：带 ::backdrop 模糊遮罩、清晰危险操作层级与焦点自动归还。",
+    summaryEn:
+      "Blocking native <dialog> confirmation modal with blurred ::backdrop scrim, clear destructive action hierarchy, and focus restoration.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Blocking Modal：通过 showModal() 阻断背景交互，要求用户完成明确决策（确认 / 取消）。",
+        "Destructive Emphasis：危险主操作使用 --color-danger 明确区分，次要取消操作采用低视觉权重。",
+      ],
+      accessibility: [
+        "通过 aria-labelledby 与 aria-describedby 关联标题与后果说明，原生支持 Escape 取消。",
+        "关闭后自动恢复触发按钮焦点。",
+      ],
+      antiPatterns: [
+        "禁止把非关键成功反馈做成阻断式模态弹窗（应使用 Toast）。",
+        "禁止模糊文案如“确定/取消”，按钮应明确写清动作后果（如“确认删除”）。",
+      ],
+    },
+    files: {
+      html: overlayModalDialogHtml,
+      css: overlayModalDialogCss,
+      js: overlayModalDialogJs,
+    },
+  },
+  {
+    id: "overlay-fullscreen-mask",
+    term: "Fullscreen Mask Overlay",
+    title: "遮罩层 · 全屏遮罩",
+    aliases: ["遮罩层", "Overlay", "Fullscreen", "全屏遮罩", "灯箱", "Spotlight"],
+    category: "component",
+    tags: ["遮罩层", "全屏沉浸", "命令搜索"],
+    summary:
+      "覆盖 100% 视口的毛玻璃全屏遮罩：屏蔽全部页面干扰，适用于全局命令搜索、图片灯箱或沉浸式引导。",
+    summaryEn:
+      "100% viewport frosted-glass fullscreen overlay eliminating distractions for global command search, lightboxes, or immersive flows.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Immersive Mask：position: fixed; inset: 0 配合 backdrop-filter: blur(8px) 呈现纯净高对比深色舞台。",
+        "Instant Exit：顶部显式关闭按钮 + Esc 键立即退出并恢复原焦点。",
+      ],
+      accessibility: [
+        '遮罩声明 role="dialog"、aria-modal="true" 与 aria-label；打开时自动聚焦核心输入框。',
+        "高对比浅色文字与深色半透明底色满足 WCAG AA 可读性要求。",
+      ],
+      antiPatterns: [
+        "禁止在普通表单编辑或轻量筛选中滥用全屏遮罩打断上下文。",
+        "禁止缺失显式关闭按钮或 Esc 退出机制导致用户陷入全屏无法返回。",
+      ],
+    },
+    files: {
+      html: overlayFullscreenMaskHtml,
+      css: overlayFullscreenMaskCss,
+      js: overlayFullscreenMaskJs,
     },
   },
   {

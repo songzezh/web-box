@@ -1,0 +1,53 @@
+<section class="ot-stage" aria-label="Tooltip Overlay Demo">
+  <div class="ot-card">
+    <p class="ot-desc">
+      轻量无遮罩提示气泡：悬停或键盘 Tab
+      聚焦触发器时按四个方向浮出，不阻断页面交互，按 Esc 可立即隐藏。
+    </p>
+    <div class="ot-grid">
+      <div class="ot-item">
+        <button type="button" class="ot-trigger" aria-describedby="ot-tip-top">
+          上方提示
+        </button>
+        <span
+          id="ot-tip-top"
+          role="tooltip"
+          class="ot-tip ot-tip--top is-pinned"
+          >快捷键：Ctrl + S 保存</span
+        >
+      </div>
+      <div class="ot-item">
+        <button
+          type="button"
+          class="ot-trigger"
+          aria-describedby="ot-tip-bottom"
+        >
+          下方提示
+        </button>
+        <span id="ot-tip-bottom" role="tooltip" class="ot-tip ot-tip--bottom"
+          >支持键盘 Focus-Visible 触发</span
+        >
+      </div>
+      <div class="ot-item">
+        <button type="button" class="ot-trigger" aria-describedby="ot-tip-left">
+          左侧提示
+        </button>
+        <span id="ot-tip-left" role="tooltip" class="ot-tip ot-tip--left"
+          >纯静态文本，不放交互按钮</span
+        >
+      </div>
+      <div class="ot-item">
+        <button
+          type="button"
+          class="ot-trigger"
+          aria-describedby="ot-tip-right"
+        >
+          右侧提示
+        </button>
+        <span id="ot-tip-right" role="tooltip" class="ot-tip ot-tip--right"
+          >自动避开指针事件不闪烁</span
+        >
+      </div>
+    </div>
+  </div>
+</section>

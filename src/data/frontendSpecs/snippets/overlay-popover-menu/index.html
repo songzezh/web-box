@@ -1,0 +1,50 @@
+<section class="opm-stage" aria-label="Popover Menu Overlay Demo">
+  <header class="opm-bar">
+    <strong>文档 · 设计规范.md</strong>
+    <div class="opm-anchor">
+      <button
+        type="button"
+        class="opm-trigger"
+        id="opm-trigger"
+        aria-haspopup="menu"
+        aria-expanded="true"
+        aria-controls="opm-menu"
+      >
+        更多操作 ▾
+      </button>
+
+      <div
+        class="opm-menu"
+        id="opm-menu"
+        role="menu"
+        aria-labelledby="opm-trigger"
+      >
+        <button type="button" role="menuitem" data-act="复制链接">
+          复制分享链接
+        </button>
+        <button type="button" role="menuitem" data-act="导出 Markdown">
+          导出 Markdown
+        </button>
+        <button type="button" role="menuitem" data-act="创建副本">
+          创建副本
+        </button>
+        <div class="opm-sep" role="separator"></div>
+        <button
+          type="button"
+          role="menuitem"
+          class="is-danger"
+          data-act="删除文档"
+        >
+          删除文档
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="opm-body">
+    <p id="opm-status" role="status">
+      气泡菜单锚定触发按钮展开，支持 ↑ / ↓ 方向键移动、Enter 执行、点击外部或
+      Esc 自动关闭。
+    </p>
+  </div>
+</section>

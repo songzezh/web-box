@@ -1,0 +1,51 @@
+<section class="ofm-stage" aria-label="Fullscreen Mask Overlay Demo">
+  <header class="ofm-topbar">
+    <strong>沉浸式画廊与搜索</strong>
+    <button type="button" class="ofm-btn ofm-btn--primary" id="ofm-open">
+      开启全屏遮罩
+    </button>
+  </header>
+  <p class="ofm-note" id="ofm-status" role="status">
+    全屏遮罩覆盖 100% 视口，适用于全局命令搜索、图片灯箱或沉浸式引导流程，支持
+    Esc 一键退出。
+  </p>
+
+  <div
+    class="ofm-mask is-open"
+    id="ofm-mask"
+    role="dialog"
+    aria-modal="true"
+    aria-label="全屏沉浸式命令搜索"
+  >
+    <div class="ofm-inner">
+      <div class="ofm-mask-head">
+        <span class="ofm-kicker">FULLSCREEN OVERLAY · ESC 退出</span>
+        <button
+          type="button"
+          class="ofm-close"
+          id="ofm-close"
+          aria-label="退出全屏遮罩"
+        >
+          ✕ 关闭
+        </button>
+      </div>
+      <input
+        type="search"
+        class="ofm-input"
+        id="ofm-input"
+        placeholder="输入命令、组件或页面名称快速跳转…"
+      />
+      <div class="ofm-suggestions">
+        <button type="button" class="ofm-chip" data-cmd="切换暗色主题">
+          切换暗色主题
+        </button>
+        <button type="button" class="ofm-chip" data-cmd="打开 Design.md 规范">
+          打开 Design.md 规范
+        </button>
+        <button type="button" class="ofm-chip" data-cmd="导出全部 CSS 变量">
+          导出全部 CSS 变量
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

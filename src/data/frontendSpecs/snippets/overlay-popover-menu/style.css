@@ -1,0 +1,101 @@
+.opm-stage {
+  min-height: calc(100vh - 32px);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-size-base, 14px);
+}
+
+.opm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--color-bg, #ffffff);
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+}
+
+.opm-anchor {
+  position: relative;
+}
+
+.opm-trigger {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.opm-trigger:hover {
+  color: var(--color-primary, #2563eb);
+}
+
+.opm-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 176px;
+  padding: 5px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-bg, #ffffff);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opm-menu[hidden] {
+  display: none;
+}
+
+.opm-menu [role="menuitem"] {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-sm, 4px);
+  background: transparent;
+  color: var(--color-text, #0f172a);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.opm-menu [role="menuitem"]:hover,
+.opm-menu [role="menuitem"]:focus-visible {
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-primary, #2563eb);
+  outline: none;
+}
+
+.opm-menu [role="menuitem"].is-danger {
+  color: var(--color-danger, #ef4444);
+}
+
+.opm-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--color-border, #e2e8f0);
+}
+
+.opm-body {
+  padding: 20px 16px;
+}
+
+.opm-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted, #64748b);
+}

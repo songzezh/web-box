@@ -1,0 +1,59 @@
+<section class="osd-stage" aria-label="Side Drawer Overlay Demo">
+  <header class="osd-topbar">
+    <strong>资源列表</strong>
+    <button type="button" class="osd-btn osd-btn--primary" id="osd-open">
+      打开右侧详情抽屉
+    </button>
+  </header>
+
+  <div class="osd-list">
+    <div class="osd-row">
+      <span>design-tokens.json</span><span>2.4 KB</span>
+    </div>
+    <div class="osd-row">
+      <span>native-dialog.html</span><span>1.8 KB</span>
+    </div>
+    <div class="osd-row"><span>focus-trap.js</span><span>1.2 KB</span></div>
+  </div>
+
+  <div class="osd-backdrop is-open" id="osd-backdrop" aria-hidden="false">
+    <aside
+      class="osd-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="osd-title"
+    >
+      <header class="osd-drawer-head">
+        <h2 id="osd-title">属性与配置抽屉</h2>
+        <button
+          type="button"
+          class="osd-close"
+          id="osd-close"
+          aria-label="关闭抽屉"
+        >
+          ✕
+        </button>
+      </header>
+      <div class="osd-drawer-body">
+        <p class="osd-muted">
+          适合承载二级详情编辑、筛选面板或复杂表单，保持左侧列表上下文可见，内部独立滚动。
+        </p>
+        <div class="osd-kv">
+          <span>名称</span><strong>design-tokens.json</strong>
+        </div>
+        <div class="osd-kv">
+          <span>协议版本</span><strong>v1.0 Universal</strong>
+        </div>
+        <div class="osd-kv">
+          <span>隔离方式</span><strong>iframe srcdoc</strong>
+        </div>
+      </div>
+      <footer class="osd-drawer-foot">
+        <button type="button" class="osd-btn" id="osd-cancel">取消</button>
+        <button type="button" class="osd-btn osd-btn--primary" id="osd-save">
+          应用更改
+        </button>
+      </footer>
+    </aside>
+  </div>
+</section>

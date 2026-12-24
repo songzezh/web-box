@@ -1,0 +1,48 @@
+<section class="obs-stage" aria-label="Bottom Sheet Overlay Demo">
+  <header class="obs-topbar">
+    <strong>移动端操作面板</strong>
+    <button type="button" class="obs-btn obs-btn--primary" id="obs-open">
+      唤起底部弹层
+    </button>
+  </header>
+
+  <div class="obs-body">
+    <p id="obs-status" role="status">
+      底部弹层（Bottom Sheet）契合单手拇指热区，支持顶部拖拽把手提示、点击遮罩与
+      Esc 收起。
+    </p>
+  </div>
+
+  <div class="obs-backdrop is-open" id="obs-backdrop" aria-hidden="false">
+    <div
+      class="obs-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="obs-title"
+    >
+      <div class="obs-handle" aria-hidden="true"></div>
+      <div class="obs-head">
+        <h2 id="obs-title">导出与分享</h2>
+        <button
+          type="button"
+          class="obs-close"
+          id="obs-close"
+          aria-label="关闭底部弹层"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="obs-actions">
+        <button type="button" class="obs-action" data-choice="复制当前链接">
+          复制当前链接
+        </button>
+        <button type="button" class="obs-action" data-choice="保存为 PNG 图片">
+          保存为 PNG 图片
+        </button>
+        <button type="button" class="obs-action" data-choice="导出 JSON 备份">
+          导出 JSON 备份
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
