@@ -1,0 +1,84 @@
+<section
+  class="mnp-stage"
+  aria-label="Pill Slider Mobile Bottom Navigation Demo"
+>
+  <div class="mnp-phone">
+    <header class="mnp-head">
+      <strong>胶囊滑块导航</strong>
+      <span class="mnp-view" id="mnp-view">首页</span>
+    </header>
+    <main class="mnp-main">
+      <p id="mnp-status" role="status">
+        点击底部标签观察半透明主色胶囊滑块平滑跟随切换。
+      </p>
+      <div class="mnp-card">
+        当前页面：<strong id="mnp-card-title">首页</strong>
+      </div>
+    </main>
+
+    <nav class="mnp-bar" id="mnp-bar" aria-label="底部主导航">
+      <span class="mnp-pill" id="mnp-pill" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="mnp-tab"
+        aria-current="page"
+        data-name="首页"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+          />
+        </svg>
+        <span>首页</span>
+      </button>
+      <button type="button" class="mnp-tab" data-name="发现">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>发现</span>
+      </button>
+      <button type="button" class="mnp-tab" data-name="收藏">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>收藏</span>
+      </button>
+      <button type="button" class="mnp-tab" data-name="我的">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20a8 8 0 0 1 16 0" />
+        </svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </div>
+</section>

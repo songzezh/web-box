@@ -1,0 +1,115 @@
+.mne-stage {
+  min-height: calc(100vh - 32px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--color-surface, #f8fafc);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-size-base, 14px);
+  color: var(--color-text, #0f172a);
+}
+
+.mne-phone {
+  width: min(375px, 100%);
+  height: min(560px, calc(100vh - 64px));
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 22px;
+  background: var(--color-bg, #ffffff);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+  overflow: hidden;
+}
+
+.mne-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mne-view {
+  font-size: 12px;
+  color: var(--color-primary, #2563eb);
+  font-weight: 600;
+}
+
+.mne-main {
+  flex: 1 1 auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--color-surface, #f8fafc);
+}
+
+.mne-main p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted, #64748b);
+}
+
+.mne-card {
+  padding: 16px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-bg, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mne-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--color-bg, #ffffff);
+  border-top: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mne-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--color-text-muted, #64748b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, padding 200ms ease;
+}
+
+.mne-tab svg {
+  flex-shrink: 0;
+}
+
+.mne-text {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 220ms ease, opacity 180ms ease, margin-left 200ms ease;
+}
+
+.mne-tab[aria-current="page"] {
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--color-primary, #2563eb) 14%, transparent);
+  color: var(--color-primary, #2563eb);
+}
+
+.mne-tab[aria-current="page"] .mne-text {
+  max-width: 64px;
+  margin-left: 7px;
+  opacity: 1;
+}

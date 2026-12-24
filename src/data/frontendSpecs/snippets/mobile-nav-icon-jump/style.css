@@ -1,0 +1,117 @@
+.mnj-stage {
+  min-height: calc(100vh - 32px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--color-surface, #f8fafc);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-size-base, 14px);
+  color: var(--color-text, #0f172a);
+}
+
+.mnj-phone {
+  width: min(375px, 100%);
+  height: min(560px, calc(100vh - 64px));
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 22px;
+  background: var(--color-bg, #ffffff);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+  overflow: hidden;
+}
+
+.mnj-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mnj-view {
+  font-size: 12px;
+  color: var(--color-primary, #2563eb);
+  font-weight: 600;
+}
+
+.mnj-main {
+  flex: 1 1 auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--color-surface, #f8fafc);
+}
+
+.mnj-main p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted, #64748b);
+}
+
+.mnj-card {
+  padding: 16px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-bg, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mnj-bar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 60px;
+  padding: 0 6px;
+  background: var(--color-bg, #ffffff);
+  border-top: 1px solid var(--color-border, #e2e8f0);
+}
+
+.mnj-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted, #64748b);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mnj-icon-box {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform 240ms cubic-bezier(0.2, 1.35, 0.35, 1), background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mnj-label {
+  position: absolute;
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-primary, #2563eb);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.mnj-tab[aria-current="page"] .mnj-icon-box {
+  transform: translateY(-18px);
+  background: var(--color-primary, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--color-primary, #2563eb) 36%, transparent);
+}
+
+.mnj-tab[aria-current="page"] .mnj-label {
+  opacity: 1;
+  transform: translateY(0);
+}

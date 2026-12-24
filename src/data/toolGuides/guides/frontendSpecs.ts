@@ -16,9 +16,9 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
     ],
     features: [
       {
-        title: "Three Core Spec Categories (21 Native Examples)",
+        title: "Three Core Spec Categories (27 Native Examples)",
         description:
-          "Covers Layout Skeletons (Zero Layout Shift, Sticky Footer Shell, Responsive Overflow Toolbar), UI Components (Native Dialog, Native Popover API, Segmented Control, Toast Queue, 5 Login Patterns, and 6 Overlay Layers: Tooltip, Popover Menu, Side Drawer, Bottom Sheet, Modal Dialog, Fullscreen Mask), and Engineering Mechanisms (Focus Trap, IME isComposing Guard, Safe Clipboard & Pointer Capture).",
+          "Covers Layout Skeletons (Zero Layout Shift, Sticky Footer Shell, Responsive Overflow Toolbar), UI Components (Native Dialog, Native Popover API, Segmented Control, Toast Queue, 5 Login Patterns, 6 Overlay Layers, and 6 Mobile Bottom Navigation Bars: Pill Slider, Sliding Dot, Outline-to-Solid, Jumping Icon, Expandable Label, Floating Glass), and Engineering Mechanisms (Focus Trap, IME isComposing Guard, Safe Clipboard & Pointer Capture).",
       },
       {
         title: "Zero-Framework File-Based Native Source",
@@ -79,9 +79,9 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
     ],
     features: [
       {
-        title: "三大分类 21 套原生范例",
+        title: "三大分类 27 套原生范例",
         description:
-          "覆盖布局骨架（零抖动滚动容器、Sticky Footer 双栏骨架、ResizeObserver 溢出收纳工具栏）、UI 组件（原生 <dialog>、Popover API、分段控制器、Toast 队列、5 种登录界面模式与 6 种遮罩层：提示气泡、气泡菜单、侧边抽屉、底部弹层、模态弹窗、全屏遮罩）与工程机制（Focus Trap、IME 输入法防误触、剪贴板降级与 PointerCapture 拖拽）。",
+          "覆盖布局骨架（零抖动滚动容器、Sticky Footer 双栏骨架、ResizeObserver 溢出收纳工具栏）、UI 组件（原生 <dialog>、Popover API、分段控制器、Toast 队列、5 种登录界面、6 种遮罩层与 6 种移动底栏：胶囊滑块、指示点滑动、描边变实心、图标上跳、选中项展开文字、悬浮玻璃栏）与工程机制（Focus Trap、IME 输入法防误触、剪贴板降级与 PointerCapture 拖拽）。",
       },
       {
         title: "零框架独立源码文件与安全回退",

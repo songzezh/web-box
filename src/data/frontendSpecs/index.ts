@@ -88,6 +88,30 @@ import overlayFullscreenMaskHtml from "./snippets/overlay-fullscreen-mask/index.
 import overlayFullscreenMaskCss from "./snippets/overlay-fullscreen-mask/style.css?raw";
 import overlayFullscreenMaskJs from "./snippets/overlay-fullscreen-mask/script.js?raw";
 
+import mobileNavPillSliderHtml from "./snippets/mobile-nav-pill-slider/index.html?raw";
+import mobileNavPillSliderCss from "./snippets/mobile-nav-pill-slider/style.css?raw";
+import mobileNavPillSliderJs from "./snippets/mobile-nav-pill-slider/script.js?raw";
+
+import mobileNavDotSliderHtml from "./snippets/mobile-nav-dot-slider/index.html?raw";
+import mobileNavDotSliderCss from "./snippets/mobile-nav-dot-slider/style.css?raw";
+import mobileNavDotSliderJs from "./snippets/mobile-nav-dot-slider/script.js?raw";
+
+import mobileNavOutlineToSolidHtml from "./snippets/mobile-nav-outline-to-solid/index.html?raw";
+import mobileNavOutlineToSolidCss from "./snippets/mobile-nav-outline-to-solid/style.css?raw";
+import mobileNavOutlineToSolidJs from "./snippets/mobile-nav-outline-to-solid/script.js?raw";
+
+import mobileNavIconJumpHtml from "./snippets/mobile-nav-icon-jump/index.html?raw";
+import mobileNavIconJumpCss from "./snippets/mobile-nav-icon-jump/style.css?raw";
+import mobileNavIconJumpJs from "./snippets/mobile-nav-icon-jump/script.js?raw";
+
+import mobileNavExpandLabelHtml from "./snippets/mobile-nav-expand-label/index.html?raw";
+import mobileNavExpandLabelCss from "./snippets/mobile-nav-expand-label/style.css?raw";
+import mobileNavExpandLabelJs from "./snippets/mobile-nav-expand-label/script.js?raw";
+
+import mobileNavFloatingGlassHtml from "./snippets/mobile-nav-floating-glass/index.html?raw";
+import mobileNavFloatingGlassCss from "./snippets/mobile-nav-floating-glass/style.css?raw";
+import mobileNavFloatingGlassJs from "./snippets/mobile-nav-floating-glass/script.js?raw";
+
 export type SpecCategory = "layout" | "component" | "mechanism";
 
 export interface FrontendSpecItem {
@@ -696,6 +720,198 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
       html: overlayFullscreenMaskHtml,
       css: overlayFullscreenMaskCss,
       js: overlayFullscreenMaskJs,
+    },
+  },
+  {
+    id: "mobile-nav-pill-slider",
+    term: "Pill Slider Bottom Nav",
+    title: "移动底栏 · 胶囊滑块",
+    aliases: ["移动端", "底部导航栏", "TabBar", "胶囊滑块", "Bottom Nav"],
+    category: "component",
+    tags: ["移动底栏", "滑块动效", "Material"],
+    summary:
+      "半透明主色胶囊滑块平滑跟随激活项移动，兼顾高辨识度与柔和视觉层级，适合通用型移动应用。",
+    summaryEn:
+      "Mobile bottom navigation with a tinted sliding pill indicator tracking the active tab smoothly via GPU transform.",
+    browserSupport: "Baseline 2023+",
+    specs: {
+      states: [
+        "Sliding Pill：使用 translateX 与动态宽度计算实现连续滑动反馈，响应 resize 自动对齐。",
+        "Active Contrast：选中项文字与图标同步切至 --color-primary。",
+      ],
+      accessibility: [
+        '使用语义化 <nav aria-label="底部主导航"> 与 aria-current="page" 标识当前页面。',
+        "单个触控热区高度 ≥ 48px，满足移动端防误触规范。",
+      ],
+      antiPatterns: [
+        "禁止在底栏塞入超过 5 个导航项导致胶囊挤压与文字换行。",
+        "禁止使用 left 属性动画替代 transform: translateX。",
+      ],
+    },
+    files: {
+      html: mobileNavPillSliderHtml,
+      css: mobileNavPillSliderCss,
+      js: mobileNavPillSliderJs,
+    },
+  },
+  {
+    id: "mobile-nav-dot-slider",
+    term: "Sliding Dot Bottom Nav",
+    title: "移动底栏 · 指示点滑动",
+    aliases: ["移动端", "底部导航栏", "TabBar", "指示点滑动", "Dot Indicator"],
+    category: "component",
+    tags: ["移动底栏", "极简", "弹性动效"],
+    summary:
+      "无底色负担的极简底栏：一枚 5px 主色圆点沿底部轨道弹性滑行至当前激活图标正下方。",
+    summaryEn:
+      "Minimalist bottom bar featuring a 5px accent dot that glides smoothly with subtle spring easing beneath the active tab.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Dot Glide：根据激活项中心点动态计算 translateX，配合轻微过冲贝塞尔曲线增强灵动感。",
+        "Clean Surface：无块状高亮底色，最大程度减轻内容型应用的视觉干扰。",
+      ],
+      accessibility: [
+        '通过 aria-current="page" 表达当前激活态，不仅依赖 5px 指示点传递状态。',
+        "每个按钮提供清晰图标 + 文字双标识，确保可识别性。",
+      ],
+      antiPatterns: [
+        "禁止仅靠 5px 小圆点而无颜色或字重变化作为唯一选中信号。",
+        "禁止忽略 iOS 底部安全区（生产环境需叠加 padding-bottom: env(safe-area-inset-bottom)）。",
+      ],
+    },
+    files: {
+      html: mobileNavDotSliderHtml,
+      css: mobileNavDotSliderCss,
+      js: mobileNavDotSliderJs,
+    },
+  },
+  {
+    id: "mobile-nav-outline-to-solid",
+    term: "Outline-to-Solid Bottom Nav",
+    title: "移动底栏 · 描边变实心",
+    aliases: ["移动端", "底部导航栏", "TabBar", "描边变实心", "iOS"],
+    category: "component",
+    tags: ["移动底栏", "原生手感", "SVG"],
+    summary:
+      "经典原生 App 交互范式：未选中项采用轻量线性描边 SVG，选中后瞬时转为高对比实心填充与微缩放。",
+    summaryEn:
+      "Classic native-app pattern transitioning crisp outlined SVG icons into solid filled icons with subtle scale feedback on selection.",
+    browserSupport: "Baseline 2020+",
+    specs: {
+      states: [
+        "Outline → Solid：通过切换 SVG fill（transparent → currentColor）与 scale(1.06) 提供即时触感反馈。",
+        "Zero Layout Shift：图标宽高恒定 22×22，切换时不产生任何文字位移。",
+      ],
+      accessibility: [
+        "实心与描边形成清晰的形状对比，即便在色觉障碍模式下也能一眼区分激活项。",
+        '使用 aria-current="page" 同步屏幕阅读器状态。',
+      ],
+      antiPatterns: [
+        "禁止在描边与实心两套图标之间使用不同尺寸或不同视觉重心的 SVG 路径。",
+        "禁止在选中态加粗边框导致按钮整体跳动。",
+      ],
+    },
+    files: {
+      html: mobileNavOutlineToSolidHtml,
+      css: mobileNavOutlineToSolidCss,
+      js: mobileNavOutlineToSolidJs,
+    },
+  },
+  {
+    id: "mobile-nav-icon-jump",
+    term: "Jumping Icon Bottom Nav",
+    title: "移动底栏 · 图标上跳",
+    aliases: ["移动端", "底部导航栏", "TabBar", "图标上跳", "浮起图标"],
+    category: "component",
+    tags: ["移动底栏", "趣味动效", "主色强调"],
+    summary:
+      "选中项图标沿 Y 轴轻盈跃起并落入主色圆形浮雕底座，下方文字同步淡入显影，强化品牌活力。",
+    summaryEn:
+      "Playful bottom nav elevating the active icon into a primary circular badge while fading in its label underneath.",
+    browserSupport: "Baseline 2023+",
+    specs: {
+      states: [
+        "Elevated Badge：激活项通过 translateY(-18px) 突破顶边形成空间层次，配合主色柔光投影。",
+        "Label Reveal：未选中时隐藏文字保持图标整齐，激活后下方标签向上淡入。",
+      ],
+      accessibility: [
+        "按钮保持完整文本节点（仅视觉透明度切换），确保屏幕阅读器始终可读全部导航名称。",
+        "需在 prefers-reduced-motion 下降低跳跃幅度或取消弹性过冲。",
+      ],
+      antiPatterns: [
+        "禁止对底栏设置 overflow: hidden 导致上跳图标被顶部裁切。",
+        "禁止在严肃办公/高频数据工具中过度使用大幅跳跃动效分散注意力。",
+      ],
+    },
+    files: {
+      html: mobileNavIconJumpHtml,
+      css: mobileNavIconJumpCss,
+      js: mobileNavIconJumpJs,
+    },
+  },
+  {
+    id: "mobile-nav-expand-label",
+    term: "Expandable Label Bottom Nav",
+    title: "移动底栏 · 选中项展开文字",
+    aliases: ["移动端", "底部导航栏", "TabBar", "选中项展开文字", "手风琴底栏"],
+    category: "component",
+    tags: ["移动底栏", "空间高效", "胶囊展开"],
+    summary:
+      "非激活项仅展示精简图标节省横向空间，点击选中后平滑展开主色浅底胶囊与文字标签。",
+    summaryEn:
+      "Space-saving bottom navigation keeping inactive tabs icon-only and smoothly expanding a tinted pill with label for the active item.",
+    browserSupport: "Baseline 2023+",
+    specs: {
+      states: [
+        "Collapsed / Expanded：通过 max-width + opacity + margin-left 组合过渡实现流畅的横向展开收起。",
+        "Compact Height：单行横向排布使底栏高度更紧凑（约 60px），为内容区让渡更多高度。",
+      ],
+      accessibility: [
+        "每个图标按钮均配置显式 aria-label 与 aria-current='page'，未展开文字时同样无障碍可读。",
+        "确保未展开图标仍具备至少 40×40px 点击热区。",
+      ],
+      antiPatterns: [
+        "禁止使用含糊难懂的自定义抽象图标导致未展开时用户无法辨认入口含义。",
+        "禁止文案过长导致展开时把邻近图标挤出屏幕。",
+      ],
+    },
+    files: {
+      html: mobileNavExpandLabelHtml,
+      css: mobileNavExpandLabelCss,
+      js: mobileNavExpandLabelJs,
+    },
+  },
+  {
+    id: "mobile-nav-floating-glass",
+    term: "Floating Glass Bottom Nav",
+    title: "移动底栏 · 悬浮玻璃栏",
+    aliases: ["移动端", "底部导航栏", "TabBar", "悬浮玻璃栏", "Glassmorphism", "毛玻璃"],
+    category: "component",
+    tags: ["移动底栏", "毛玻璃", "悬浮沉浸"],
+    summary:
+      "悬浮于内容之上的圆角毛玻璃胶囊底栏：滚动正文时实时透出底层色彩，正文底部预留安全滚动缓冲。",
+    summaryEn:
+      "Floating frosted-glass pill navigation bar hovering over scrollable content with backdrop-filter blur and bottom scroll padding.",
+    browserSupport: "Baseline 2023+",
+    specs: {
+      states: [
+        "Frosted Glass：使用半透明背景 + backdrop-filter: blur(16px) saturate(160%) 营造通透悬浮质感。",
+        "Scroll Clearance：滚动容器底部预留 86px padding-bottom，确保末项内容不会被悬浮底栏永久遮挡。",
+      ],
+      accessibility: [
+        "激活态采用实心 --color-primary 胶囊 + 白色文字，确保在任意复杂背景透出时仍满足高对比度。",
+        "在不支持 backdrop-filter 的环境中半透明底色仍保持可读降级。",
+      ],
+      antiPatterns: [
+        "禁止遗漏正文底部缓冲留白导致页面最底部的按钮或卡片被悬浮导航遮死无法点击。",
+        "禁止将毛玻璃底色透明度设得过低（如 < 50%），导致底层花哨内容干扰导航文字辨识。",
+      ],
+    },
+    files: {
+      html: mobileNavFloatingGlassHtml,
+      css: mobileNavFloatingGlassCss,
+      js: mobileNavFloatingGlassJs,
     },
   },
   {
