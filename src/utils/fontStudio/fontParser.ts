@@ -787,3 +787,85 @@ export function formatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+/**
+ * Lightweight LRU cache for parsed FontDocuments (default capacity: 12).
+ * Automatically unregisters least-recently-used FontFace instances from document.fonts
+ * while protecting pinned fonts (e.g. handed off to Typography Lab).
+ */
+export class FontLruCache {
+  private readonly capacity: number;
+  private readonly cache = new Map<string, FontDocument>();
+  private readonly pinnedKeys = new Set<string>();
+
+  constructor(capacity = 12) {
+    this.capacity = Math.max(1, capacity);
+  }
+
+  get size(): number {
+    return this.cache.size;
+  }
+
+  has(key: string): boolean {
+    return this.cache.has(key);
+  }
+
+  get(key: string): FontDocument | undefined {
+    const doc = this.cache.get(key);
+    if (!doc) return undefined;
+    // Refresh recency
+    this.cache.delete(key);
+    this.cache.set(key, doc);
+    return doc;
+  }
+
+  set(key: string, doc: FontDocument): void {
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+    }
+    this.cache.set(key, doc);
+    this.evictIfNeeded();
+  }
+
+  pin(key: string): void {
+    this.pinnedKeys.add(key);
+  }
+
+  delete(key: string): void {
+    const doc = this.cache.get(key);
+    if (doc && !this.pinnedKeys.has(key)) {
+      unregisterFontDocument(doc);
+    }
+    this.cache.delete(key);
+  }
+
+  clear(): void {
+    for (const [key, doc] of this.cache.entries()) {
+      if (!this.pinnedKeys.has(key)) {
+        unregisterFontDocument(doc);
+      }
+    }
+    this.cache.clear();
+  }
+
+  private evictIfNeeded(): void {
+    while (this.cache.size > this.capacity) {
+      let evictedKey: string | undefined;
+      for (const candidateKey of this.cache.keys()) {
+        if (!this.pinnedKeys.has(candidateKey)) {
+          evictedKey = candidateKey;
+          break;
+        }
+      }
+      if (!evictedKey) break;
+      const evictedDoc = this.cache.get(evictedKey);
+      this.cache.delete(evictedKey);
+      if (evictedDoc) {
+        unregisterFontDocument(evictedDoc);
+      }
+    }
+  }
+}
+
+export const fontDocumentLruCache = new FontLruCache(12);
+

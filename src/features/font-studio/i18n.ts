@@ -8,22 +8,63 @@ import { useTranslation } from "react-i18next";
 
 export const en = {
   // Toolbar
-  openFonts: "Open Font",
+  openFolder: "Open Folder",
+  openFonts: "Open Files",
+  exportMetadata: "Export Metadata",
+  exportMetadataDiffHint:
+    "Directory changes detected — click to download updated font-studio.meta.json",
   tryInTypography: "Try in Typography",
   removeFont: "Remove {{name}}",
   loadedCount: "{{count}} loaded",
   variableBadge: "VF",
+  syncVerifiedBadge: "Verified {{count}} fonts",
+  syncVerifyingBadge: "Verifying {{scanned}}/{{total}}…",
+  syncCollectingBadge: "Scanning {{count}}…",
+  syncDiffBadge: "{{count}} fonts (+{{added}} / ~{{modified}} / -{{missing}})",
+  singleFilesRoot: "Selected Files",
+
+  // Sidebar dual-tab & tree
+  sidebarAria: "Font Studio sidebar",
+  tabFiles: "Files",
+  tabSidebarInspector: "Inspector",
+  searchTreePlaceholder: "Filter files, folders, or families…",
+  expandAll: "Expand all folders",
+  collapseAll: "Collapse all folders",
+  treeNavHint: "↑ / ↓",
+  noTreeMatches: "No matching font files.",
+  selectFontFromTree:
+    "Select a font from the Files tree to inspect its metadata, metrics, and axes.",
+  scanningCount: "Scanning {{count}} fonts…",
+  verifyingProgress: "Verifying {{scanned}} / {{total}}…",
+  cancelScan: "Cancel scan",
+  statusAdded: "New font file",
+  statusModified: "Modified since metadata export",
+  statusMissing: "Missing from directory",
+  statusMissingHint: "{{path}} no longer exists in this folder",
+  loadingFontTitle: "Parsing font file…",
 
   // Dropzone / empty state
-  dropTitle: "Drop local font files here to inspect",
+  dropTitle: "Drop a font folder or local font files here",
   dropSubtitle:
-    "Supports .ttf, .otf, .woff, and .woff2 — load multiple fonts to compare side by side",
+    "Supports .ttf, .otf, .woff, and .woff2 — open an entire font directory with instant font-studio.meta.json indexing or pick individual files",
   dropPrivacy: "100% browser-local parsing · Zero upload · Zero persistence",
-  dropAction: "Select Local Font Files",
-  dropActiveOverlay: "Release to load font files into memory",
+  dropActionFolder: "Open Folder",
+  dropAction: "Open Font Files",
+  dropActiveOverlay: "Release to load font folder or files into memory",
 
   // Toasts
   loadedSuccess: "Loaded {{count}} font(s)",
+  loadedFolderMetaInstant:
+    "Instant-loaded {{count}} fonts from font-studio.meta.json; verifying in background…",
+  folderVerifiedClean: "Verified {{count}} fonts — directory matches metadata",
+  folderVerifiedDiff:
+    "Verified {{total}} fonts (+{{added}} new, ~{{modified}} changed, -{{missing}} missing). You can export updated metadata.",
+  folderScannedDone:
+    "Indexed {{count}} fonts. Export font-studio.meta.json for instant loading next time.",
+  folderNoFonts:
+    "No supported font files (.ttf/.otf/.woff/.woff2) found in this folder.",
+  exportedMetadataToast:
+    "Downloaded font-studio.meta.json ({{count}} fonts)",
   loadedPartialError: "Failed to load {{name}}: {{reason}}",
   removedFont: "Removed {{name}} from memory",
   copiedSvgPath: "Copied SVG path d attribute",
@@ -142,22 +183,63 @@ export const en = {
 
 export const zh = {
   // Toolbar
-  openFonts: "打开字体",
+  openFolder: "打开文件夹",
+  openFonts: "打开文件",
+  exportMetadata: "导出元数据",
+  exportMetadataDiffHint:
+    "检测到目录变更 — 点击下载更新后的 font-studio.meta.json",
   tryInTypography: "在 Typography 中试用",
   removeFont: "移除 {{name}}",
   loadedCount: "已加载 {{count}} 款",
   variableBadge: "VF",
+  syncVerifiedBadge: "已校验 {{count}} 字体",
+  syncVerifyingBadge: "校验中 {{scanned}}/{{total}}…",
+  syncCollectingBadge: "扫描中 {{count}}…",
+  syncDiffBadge: "{{count}} 字体 (+{{added}} / ~{{modified}} / -{{missing}})",
+  singleFilesRoot: "单文件列表",
+
+  // Sidebar dual-tab & tree
+  sidebarAria: "字体工坊侧边栏",
+  tabFiles: "文件树",
+  tabSidebarInspector: "属性与轴",
+  searchTreePlaceholder: "搜索文件名、目录或字体家族…",
+  expandAll: "全部展开",
+  collapseAll: "全部折叠",
+  treeNavHint: "↑ / ↓",
+  noTreeMatches: "没有匹配的字体文件。",
+  selectFontFromTree:
+    "请在「文件树」中点击任意字体节点以查看元数据、度量与可变轴。",
+  scanningCount: "正在扫描 {{count}} 个字体…",
+  verifyingProgress: "后台校验 {{scanned}} / {{total}}…",
+  cancelScan: "取消扫描",
+  statusAdded: "目录新增字体",
+  statusModified: "文件已变更",
+  statusMissing: "文件已不存在",
+  statusMissingHint: "{{path}} 在真实目录中已不存在",
+  loadingFontTitle: "正在按需解析字体文件…",
 
   // Dropzone / empty state
-  dropTitle: "拖拽本地字体文件到此处开始检视",
+  dropTitle: "拖拽字体文件夹或本地字体文件到此处",
   dropSubtitle:
-    "支持 .ttf / .otf / .woff / .woff2，可同时加载多款字体并在顶部切换对比",
+    "支持 .ttf / .otf / .woff / .woff2，支持打开整个字体目录（优先读取 font-studio.meta.json 秒开并后台校验）或直接多选单文件",
   dropPrivacy: "纯浏览器本地解析 · 零上传 · 零持久化",
-  dropAction: "选择本地字体文件",
-  dropActiveOverlay: "松开鼠标以载入本地字体到内存",
+  dropActionFolder: "打开文件夹",
+  dropAction: "打开字体文件",
+  dropActiveOverlay: "松开鼠标以载入字体目录或文件到内存",
 
   // Toasts
   loadedSuccess: "已加载 {{count}} 款本地字体",
+  loadedFolderMetaInstant:
+    "已从 font-studio.meta.json 秒开 {{count}} 款字体，正在后台分段校验…",
+  folderVerifiedClean: "已校验 {{count}} 款字体，目录与元数据完全一致",
+  folderVerifiedDiff:
+    "校验完成（共 {{total}} 款：新增 {{added}} / 变更 {{modified}} / 缺失 {{missing}}），可点击「导出元数据」更新索引",
+  folderScannedDone:
+    "已扫描索引 {{count}} 款字体，可导出 font-studio.meta.json 放回根目录供下次秒开",
+  folderNoFonts:
+    "该目录中未找到支持的字体文件（.ttf / .otf / .woff / .woff2）。",
+  exportedMetadataToast:
+    "已下载 font-studio.meta.json（共 {{count}} 款字体）",
   loadedPartialError: "加载 {{name}} 失败：{{reason}}",
   removedFont: "已从内存释放 {{name}}",
   copiedSvgPath: "已复制单字 SVG Path d 属性",

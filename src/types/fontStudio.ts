@@ -149,3 +149,81 @@ export interface FontStudioToTypographyState {
   displayName: string;
   isMonoHint?: boolean;
 }
+
+/**
+ * Directory metadata index schema (font-studio.meta.json) and nested tree model.
+ */
+export const FONT_STUDIO_META_FILENAME = "font-studio.meta.json";
+export const FONT_STUDIO_META_VERSION = 1;
+
+export type FontSyncStatus =
+  | "cached"
+  | "verified"
+  | "added"
+  | "modified"
+  | "missing";
+
+export interface FontMetaEntry {
+  /** Normalized '/' separated relative path, e.g. "Sans/Inter-Regular.ttf" */
+  relativePath: string;
+  fileName: string;
+  fileSize: number;
+  lastModified: number;
+  format: FontFileFormat;
+  /** Lightweight summary populated once parsed or loaded from metadata file */
+  familyName?: string;
+  subfamilyName?: string;
+  glyphCount?: number;
+  isVariable?: boolean;
+  axesTags?: string[];
+}
+
+export interface FontDirectoryMetadata {
+  schemaVersion: number;
+  rootName: string;
+  generatedAt: string;
+  totalFonts: number;
+  entries: FontMetaEntry[];
+}
+
+export interface FontTreeNode {
+  id: string;
+  name: string;
+  relativePath: string;
+  type: "directory" | "font";
+  children?: FontTreeNode[];
+  /** Recursive count of font files inside this directory */
+  fontCount?: number;
+  entry?: FontMetaEntry;
+  /** Lazily read real File handle (only present for real scanned/selected files) */
+  fileRef?: File;
+  syncStatus?: FontSyncStatus;
+}
+
+export interface DirectoryScanProgress {
+  phase: "collecting" | "verifying" | "done" | "cancelled";
+  scanned: number;
+  total: number;
+  added: number;
+  modified: number;
+  missing: number;
+  verified: number;
+}
+
+export interface DirectorySyncResult {
+  rootName: string;
+  tree: FontTreeNode[];
+  entriesByPath: Map<string, FontMetaEntry>;
+  filesByPath: Map<string, File>;
+  statusByPath: Map<string, FontSyncStatus>;
+  hasMetadataFile: boolean;
+  hasDiff: boolean;
+  stats: {
+    total: number;
+    verified: number;
+    added: number;
+    modified: number;
+    missing: number;
+  };
+}
+

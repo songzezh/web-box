@@ -1,8 +1,10 @@
 /**
  * @file Font Studio workbench page (/design/font-studio) — Phase 1:
- * Binary table parsing, multi-font in-memory comparison, Variable Axes & OpenType
- * feature live testing, paginated CJK-friendly Glyph Map, standalone GlyphCanvas
- * vector inspector with SVG export, and pure in-memory handoff to Typography Lab.
+ * Dual-mode Folder & Single/Multi-File loading, font-studio.meta.json instant
+ * indexing + chunked background verification, LRU lazy parsing (max 12 FontFaces),
+ * dual-tab left sidebar (Files | Inspector), 4-view zero-jitter right stage,
+ * standalone GlyphCanvas vector inspector with SVG export, and pure in-memory
+ * handoff to Typography Lab.
  *
  * 字体工坊主页面：遵循 DESIGN.md 内容优先与零布局抖动规范，严格纯内存运行（零上传、零持久化）。
  */
@@ -15,22 +17,49 @@ import {
   type ChangeEvent,
 } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight, FolderOpen, Moon, Sun, Upload, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Download,
+  FilePlus2,
+  FolderOpen,
+  Moon,
+  Sun,
+  Upload,
+} from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { ToolHelpButton } from "../../components/help";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
-import type {
-  FontDocument,
-  FontStudioToTypographyState,
-  FontStudioViewTab,
+import {
+  FONT_STUDIO_META_FILENAME,
+  type DirectoryScanProgress,
+  type FontDocument,
+  type FontMetaEntry,
+  type FontStudioToTypographyState,
+  type FontStudioViewTab,
+  type FontSyncStatus,
+  type FontTreeNode,
 } from "../../types/fontStudio";
 import {
+  fontDocumentLruCache,
   loadFontFile,
-  unregisterFontDocument,
 } from "../../utils/fontStudio/fontParser";
-import FontSidebar from "./components/FontSidebar";
+import {
+  buildDirectoryMetadata,
+  buildFontTreeFromEntries,
+  collectFromWebkitDirectoryInput,
+  inferFormatFromFileName,
+  inspectDroppedDataTransfer,
+  isDirectoryPickerSupported,
+  isSupportedFontFileName,
+  mergeDocumentSummaryIntoEntry,
+  pickDirectoryWithFsAccess,
+  reconcileDirectoryChunked,
+  type CollectedDirectorySource,
+} from "../../utils/fontStudio/directoryScanner";
+import { downloadBlob } from "../../utils/browser/fileExport";
+import FontSidebar, { type FontSidebarTab } from "./components/FontSidebar";
 import LiveTesterView from "./components/LiveTesterView";
 import GlyphMapView from "./components/GlyphMapView";
 import GlyphCanvas from "./components/GlyphCanvas";
@@ -40,7 +69,6 @@ import "./font-studio.css";
 
 function pickDefaultGlyphIndex(doc: FontDocument): number | null {
   if (!doc.vectorSupported || doc.metrics.glyphCount === 0) return null;
-  // Prefer uppercase 'A' (U+0041), then 'a' (U+0061), then first mapped glyph
   const preferred = [0x0041, 0x0061, 0x4e2d, 0x6c38];
   for (const cp of preferred) {
     const matches = doc.searchGlyphs(
@@ -51,6 +79,17 @@ function pickDefaultGlyphIndex(doc: FontDocument): number | null {
   return doc.metrics.glyphCount > 1 ? 1 : 0;
 }
 
+function findFirstSelectableFont(nodes: readonly FontTreeNode[]): FontTreeNode | null {
+  for (const node of nodes) {
+    if (node.type === "font" && node.syncStatus !== "missing") return node;
+    if (node.type === "directory" && node.children) {
+      const found = findFirstSelectableFont(node.children);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 export default function FontStudioPage() {
   const copy = useCatalogTranslation();
   const { t } = useFontStudioTranslation();
@@ -58,87 +97,302 @@ export default function FontStudioPage() {
   const navigate = useNavigate();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const dirInputRef = useRef<HTMLInputElement | null>(null);
   const dragDepthRef = useRef(0);
+  const scanAbortRef = useRef<AbortController | null>(null);
+  const activeLoadTokenRef = useRef(0);
 
-  // Strictly pure in-memory state (zero persistence)
-  const [fonts, setFonts] = useState<FontDocument[]>([]);
-  const [activeFontId, setActiveFontId] = useState<string | null>(null);
+  // In-memory directory & file index refs (for fast async lookups without stale closures)
+  const entriesByPathRef = useRef<Map<string, FontMetaEntry>>(new Map());
+  const filesByPathRef = useRef<Map<string, File>>(new Map());
+  const statusByPathRef = useRef<Map<string, FontSyncStatus>>(new Map());
+
+  // Strictly pure in-memory UI state (zero persistence)
+  const [rootName, setRootName] = useState("");
+  const [isFolderMode, setIsFolderMode] = useState(false);
+  const [tree, setTree] = useState<FontTreeNode[]>([]);
+  const [selectedPath, setSelectedPath] = useState<string | null>(null);
+  const [loadingPath, setLoadingPath] = useState<string | null>(null);
+  const [activeDoc, setActiveDoc] = useState<FontDocument | null>(null);
+
+  const [sidebarTab, setSidebarTab] = useState<FontSidebarTab>("files");
   const [activeView, setActiveView] = useState<FontStudioViewTab>("tester");
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">(() =>
     resolvedTheme === "dark" ? "dark" : "light",
   );
   const [isDragging, setIsDragging] = useState(false);
 
-  const [axisValuesByFont, setAxisValuesByFont] = useState<
+  const [scanProgress, setScanProgress] = useState<DirectoryScanProgress | null>(
+    null,
+  );
+  const [hasMetadataDiff, setHasMetadataDiff] = useState(false);
+  const [syncStats, setSyncStats] = useState<{
+    total: number;
+    verified: number;
+    added: number;
+    modified: number;
+    missing: number;
+  } | null>(null);
+
+  const [axisValuesByPath, setAxisValuesByPath] = useState<
     Record<string, Record<string, number>>
   >({});
-  const [featuresByFont, setFeaturesByFont] = useState<
+  const [featuresByPath, setFeaturesByPath] = useState<
     Record<string, Record<string, boolean>>
   >({});
-  const [selectedGlyphByFont, setSelectedGlyphByFont] = useState<
+  const [selectedGlyphByPath, setSelectedGlyphByPath] = useState<
     Record<string, number | null>
   >({});
 
-  const activeDoc = useMemo(
-    () => fonts.find((f) => f.id === activeFontId) ?? fonts[0] ?? null,
-    [fonts, activeFontId],
-  );
+  const rebuildTreeFromRefs = useCallback(() => {
+    setTree(
+      buildFontTreeFromEntries(
+        Array.from(entriesByPathRef.current.values()),
+        filesByPathRef.current,
+        statusByPathRef.current,
+      ),
+    );
+  }, []);
 
-  const handleFiles = useCallback(
-    async (fileList: FileList | File[]) => {
-      const files = Array.from(fileList);
-      if (files.length === 0) return;
+  /**
+   * Lazily parse & cache a font node on demand via FontLruCache (max 12 FontFaces).
+   * Backfills parsed summary into entriesByPath so exported font-studio.meta.json stays rich.
+   */
+  const activateFontByPath = useCallback(
+    async (relPath: string, explicitFile?: File) => {
+      const status = statusByPathRef.current.get(relPath);
+      if (status === "missing") return;
 
-      const loadedDocs: FontDocument[] = [];
-      for (const file of files) {
-        try {
-          const doc = await loadFontFile(file);
-          loadedDocs.push(doc);
-        } catch (err) {
-          const reason = err instanceof Error ? err.message : String(err);
-          toast.error(t("loadedPartialError", { name: file.name, reason }));
-        }
+      setSelectedPath(relPath);
+      const cachedDoc = fontDocumentLruCache.get(relPath);
+      if (cachedDoc) {
+        setActiveDoc(cachedDoc);
+        setLoadingPath(null);
+        return;
       }
 
-      if (loadedDocs.length === 0) return;
+      const file = explicitFile ?? filesByPathRef.current.get(relPath);
+      if (!file) {
+        // Still verifying metadata-only node; wait for real file handle
+        return;
+      }
 
-      setFonts((prev) => [...prev, ...loadedDocs]);
-      setActiveFontId(loadedDocs[loadedDocs.length - 1].id);
+      const token = ++activeLoadTokenRef.current;
+      setLoadingPath(relPath);
 
-      setAxisValuesByFont((prev) => {
-        const next = { ...prev };
-        for (const doc of loadedDocs) {
+      try {
+        const doc = await loadFontFile(file);
+        if (activeLoadTokenRef.current !== token) {
+          // Newer selection superseded this load; still cache it in LRU for instant back-nav
+          fontDocumentLruCache.set(relPath, doc);
+          return;
+        }
+
+        fontDocumentLruCache.set(relPath, doc);
+        setActiveDoc(doc);
+        setLoadingPath(null);
+
+        // Initialize per-font axes/features/glyph selection if first time
+        setAxisValuesByPath((prev) => {
+          if (prev[relPath]) return prev;
           const defaults: Record<string, number> = {};
           for (const axis of doc.axes) {
             defaults[axis.tag] = axis.defaultValue;
           }
-          next[doc.id] = defaults;
-        }
-        return next;
-      });
+          return { ...prev, [relPath]: defaults };
+        });
+        setFeaturesByPath((prev) =>
+          prev[relPath] ? prev : { ...prev, [relPath]: {} },
+        );
+        setSelectedGlyphByPath((prev) =>
+          prev[relPath] !== undefined
+            ? prev
+            : { ...prev, [relPath]: pickDefaultGlyphIndex(doc) },
+        );
 
-      setFeaturesByFont((prev) => {
-        const next = { ...prev };
-        for (const doc of loadedDocs) {
-          next[doc.id] = {};
+        // Backfill rich summary into in-memory metadata index
+        const existingEntry = entriesByPathRef.current.get(relPath);
+        if (existingEntry) {
+          entriesByPathRef.current.set(
+            relPath,
+            mergeDocumentSummaryIntoEntry(existingEntry, doc),
+          );
+          rebuildTreeFromRefs();
         }
-        return next;
-      });
-
-      setSelectedGlyphByFont((prev) => {
-        const next = { ...prev };
-        for (const doc of loadedDocs) {
-          next[doc.id] = pickDefaultGlyphIndex(doc);
+      } catch (err) {
+        if (activeLoadTokenRef.current === token) {
+          setLoadingPath(null);
         }
-        return next;
-      });
-
-      toast.success(t("loadedSuccess", { count: loadedDocs.length }));
+        const reason = err instanceof Error ? err.message : String(err);
+        toast.error(t("loadedPartialError", { name: file.name, reason }));
+      }
     },
-    [t],
+    [rebuildTreeFromRefs, t],
   );
 
-  // Full-window drag & drop support
+  /**
+   * Process a collected folder source:
+   * 1) Instant-render from font-studio.meta.json if present
+   * 2) Chunked background scan & reconcile against real files (cancellable)
+   */
+  const runDirectorySource = useCallback(
+    async (source: CollectedDirectorySource) => {
+      scanAbortRef.current?.abort();
+      const controller = new AbortController();
+      scanAbortRef.current = controller;
+
+      // Clear previous non-pinned LRU entries for clean memory footprint
+      fontDocumentLruCache.clear();
+      entriesByPathRef.current = new Map();
+      filesByPathRef.current = new Map();
+      statusByPathRef.current = new Map();
+
+      setRootName(source.rootName);
+      setIsFolderMode(true);
+      setActiveDoc(null);
+      setSelectedPath(null);
+      setSidebarTab("files");
+      setHasMetadataDiff(false);
+      setSyncStats(null);
+
+      // Step 1: Instant-load from cached font-studio.meta.json if valid
+      if (source.cachedMetadata && source.cachedMetadata.entries.length > 0) {
+        for (const entry of source.cachedMetadata.entries) {
+          entriesByPathRef.current.set(entry.relativePath, entry);
+          statusByPathRef.current.set(entry.relativePath, "cached");
+        }
+        rebuildTreeFromRefs();
+        toast.success(
+          t("loadedFolderMetaInstant", {
+            count: source.cachedMetadata.entries.length,
+          }),
+        );
+      }
+
+      // Step 2: Background collecting + chunked reconciliation
+      setScanProgress({
+        phase: "collecting",
+        scanned: 0,
+        total: source.cachedMetadata?.totalFonts ?? 0,
+        verified: 0,
+        added: 0,
+        modified: 0,
+        missing: 0,
+      });
+
+      const realFiles = await source.collectRealFiles((count) => {
+        setScanProgress((prev) =>
+          prev ? { ...prev, phase: "collecting", scanned: count } : null,
+        );
+      }, controller.signal);
+
+      if (controller.signal.aborted) {
+        setScanProgress(null);
+        return;
+      }
+
+      if (realFiles.length === 0 && !source.cachedMetadata) {
+        setScanProgress(null);
+        setTree([]);
+        toast.error(t("folderNoFonts"));
+        return;
+      }
+
+      const result = await reconcileDirectoryChunked({
+        rootName: source.rootName,
+        cachedMetadata: source.cachedMetadata,
+        realFiles,
+        chunkSize: 40,
+        signal: controller.signal,
+        onProgress: (progress) => setScanProgress(progress),
+      });
+
+      if (controller.signal.aborted) {
+        setScanProgress(null);
+        return;
+      }
+
+      entriesByPathRef.current = result.entriesByPath;
+      filesByPathRef.current = result.filesByPath;
+      statusByPathRef.current = result.statusByPath;
+      setTree(result.tree);
+      setHasMetadataDiff(result.hasDiff);
+      setSyncStats(result.stats);
+      setScanProgress(null);
+
+      // Notify sync outcome
+      if (result.hasMetadataFile) {
+        if (result.hasDiff) {
+          toast.info(
+            t("folderVerifiedDiff", {
+              total: result.stats.total,
+              added: result.stats.added,
+              modified: result.stats.modified,
+              missing: result.stats.missing,
+            }),
+          );
+        } else {
+          toast.success(
+            t("folderVerifiedClean", { count: result.stats.verified }),
+          );
+        }
+      } else {
+        toast.success(t("folderScannedDone", { count: result.stats.total }));
+      }
+
+      // Auto-select and lazy-load the first valid font if none selected yet
+      const firstFont = findFirstSelectableFont(result.tree);
+      if (firstFont) {
+        void activateFontByPath(firstFont.relativePath, firstFont.fileRef);
+      }
+    },
+    [activateFontByPath, rebuildTreeFromRefs, t],
+  );
+
+  /**
+   * Append single or multiple font files into the in-memory workspace tree.
+   */
+  const handleSingleFiles = useCallback(
+    async (fileList: FileList | File[]) => {
+      const files = Array.from(fileList).filter((f) =>
+        isSupportedFontFileName(f.name),
+      );
+      if (files.length === 0) return;
+
+      if (!rootName) {
+        setRootName(t("singleFilesRoot"));
+        setIsFolderMode(false);
+      }
+
+      let lastPath: string | null = null;
+      let lastFile: File | undefined;
+
+      for (const file of files) {
+        const relPath = file.name;
+        entriesByPathRef.current.set(relPath, {
+          relativePath: relPath,
+          fileName: file.name,
+          fileSize: file.size,
+          lastModified: file.lastModified,
+          format: inferFormatFromFileName(file.name),
+        });
+        filesByPathRef.current.set(relPath, file);
+        statusByPathRef.current.set(relPath, "verified");
+        lastPath = relPath;
+        lastFile = file;
+      }
+
+      rebuildTreeFromRefs();
+      toast.success(t("loadedSuccess", { count: files.length }));
+
+      if (lastPath && lastFile) {
+        await activateFontByPath(lastPath, lastFile);
+      }
+    },
+    [activateFontByPath, rebuildTreeFromRefs, rootName, t],
+  );
+
+  // Full-window drag & drop support (handles both folders and individual files)
   useEffect(() => {
     const onDragEnter = (e: DragEvent) => {
       if (!e.dataTransfer?.types?.includes("Files")) return;
@@ -160,9 +414,16 @@ export default function FontStudioPage() {
       e.preventDefault();
       dragDepthRef.current = 0;
       setIsDragging(false);
-      if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
-        void handleFiles(e.dataTransfer.files);
-      }
+      if (!e.dataTransfer) return;
+      void (async () => {
+        const payload = await inspectDroppedDataTransfer(e.dataTransfer!);
+        if (!payload) return;
+        if (payload.kind === "directory") {
+          await runDirectorySource(payload.source);
+        } else {
+          await handleSingleFiles(payload.files);
+        }
+      })();
     };
 
     window.addEventListener("dragenter", onDragEnter);
@@ -175,45 +436,72 @@ export default function FontStudioPage() {
       window.removeEventListener("dragleave", onDragLeave);
       window.removeEventListener("drop", onDrop);
     };
-  }, [handleFiles]);
+  }, [handleSingleFiles, runDirectorySource]);
 
-  function handleFileInputChange(e: ChangeEvent<HTMLInputElement>) {
+  // Abort any running directory scan on unmount
+  useEffect(() => {
+    return () => {
+      scanAbortRef.current?.abort();
+    };
+  }, []);
+
+  async function handleOpenFolderClick() {
+    if (isDirectoryPickerSupported()) {
+      try {
+        const source = await pickDirectoryWithFsAccess();
+        if (source) {
+          await runDirectorySource(source);
+        }
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        toast.error(reason);
+      }
+      return;
+    }
+    dirInputRef.current?.click();
+  }
+
+  async function handleDirInputChange(e: ChangeEvent<HTMLInputElement>) {
     if (e.target.files && e.target.files.length > 0) {
-      void handleFiles(e.target.files);
+      const source = await collectFromWebkitDirectoryInput(e.target.files);
+      if (source) {
+        await runDirectorySource(source);
+      }
     }
     e.target.value = "";
   }
 
-  function handleRemoveFont(doc: FontDocument) {
-    unregisterFontDocument(doc);
-    setFonts((prev) => {
-      const remaining = prev.filter((item) => item.id !== doc.id);
-      if (activeFontId === doc.id) {
-        setActiveFontId(remaining[0]?.id ?? null);
-      }
-      return remaining;
-    });
-    setAxisValuesByFont((prev) => {
-      const next = { ...prev };
-      delete next[doc.id];
-      return next;
-    });
-    setFeaturesByFont((prev) => {
-      const next = { ...prev };
-      delete next[doc.id];
-      return next;
-    });
-    setSelectedGlyphByFont((prev) => {
-      const next = { ...prev };
-      delete next[doc.id];
-      return next;
-    });
-    toast.success(t("removedFont", { name: doc.metadata.familyName }));
+  function handleFileInputChange(e: ChangeEvent<HTMLInputElement>) {
+    if (e.target.files && e.target.files.length > 0) {
+      void handleSingleFiles(e.target.files);
+    }
+    e.target.value = "";
+  }
+
+  function handleCancelScan() {
+    scanAbortRef.current?.abort();
+    setScanProgress(null);
+  }
+
+  function handleExportMetadata() {
+    const metadata = buildDirectoryMetadata(
+      rootName || "Fonts",
+      entriesByPathRef.current.values(),
+      statusByPathRef.current,
+    );
+    const json = JSON.stringify(metadata, null, 2);
+    downloadBlob(
+      new Blob([json], { type: "application/json;charset=utf-8" }),
+      FONT_STUDIO_META_FILENAME,
+    );
+    setHasMetadataDiff(false);
+    toast.success(t("exportedMetadataToast", { count: metadata.totalFonts }));
   }
 
   function handleTryInTypography() {
-    if (!activeDoc) return;
-    // Keep FontFace registered in document.fonts for Typography Lab to render immediately
+    if (!activeDoc || !selectedPath) return;
+    // Pin in LRU cache so document.fonts keeps this FontFace registered across navigation
+    fontDocumentLruCache.pin(selectedPath);
     const state: FontStudioToTypographyState = {
       source: "font-studio",
       fontFamily: activeDoc.runtimeFamilyName,
@@ -224,15 +512,15 @@ export default function FontStudioPage() {
   }
 
   const activeAxes = useMemo(
-    () => (activeDoc ? (axisValuesByFont[activeDoc.id] ?? {}) : {}),
-    [activeDoc, axisValuesByFont],
+    () => (selectedPath ? (axisValuesByPath[selectedPath] ?? {}) : {}),
+    [selectedPath, axisValuesByPath],
   );
   const activeFeatures = useMemo(
-    () => (activeDoc ? (featuresByFont[activeDoc.id] ?? {}) : {}),
-    [activeDoc, featuresByFont],
+    () => (selectedPath ? (featuresByPath[selectedPath] ?? {}) : {}),
+    [selectedPath, featuresByPath],
   );
-  const activeGlyphIndex = activeDoc
-    ? (selectedGlyphByFont[activeDoc.id] ?? null)
+  const activeGlyphIndex = selectedPath
+    ? (selectedGlyphByPath[selectedPath] ?? null)
     : null;
 
   const activeGlyphModel = useMemo(() => {
@@ -257,36 +545,36 @@ export default function FontStudioPage() {
   }, [activeFeatures]);
 
   function handleAxisChange(tag: string, value: number) {
-    if (!activeDoc) return;
-    setAxisValuesByFont((prev) => ({
+    if (!selectedPath) return;
+    setAxisValuesByPath((prev) => ({
       ...prev,
-      [activeDoc.id]: {
-        ...(prev[activeDoc.id] ?? {}),
+      [selectedPath]: {
+        ...(prev[selectedPath] ?? {}),
         [tag]: value,
       },
     }));
   }
 
   function handleResetAxes() {
-    if (!activeDoc) return;
+    if (!activeDoc || !selectedPath) return;
     const defaults: Record<string, number> = {};
     for (const axis of activeDoc.axes) {
       defaults[axis.tag] = axis.defaultValue;
     }
-    setAxisValuesByFont((prev) => ({
+    setAxisValuesByPath((prev) => ({
       ...prev,
-      [activeDoc.id]: defaults,
+      [selectedPath]: defaults,
     }));
     toast.success(t("resetAxesDone"));
   }
 
   function handleToggleFeature(tag: string) {
-    if (!activeDoc) return;
-    setFeaturesByFont((prev) => {
-      const current = prev[activeDoc.id] ?? {};
+    if (!selectedPath) return;
+    setFeaturesByPath((prev) => {
+      const current = prev[selectedPath] ?? {};
       return {
         ...prev,
-        [activeDoc.id]: {
+        [selectedPath]: {
           ...current,
           [tag]: !current[tag],
         },
@@ -295,13 +583,45 @@ export default function FontStudioPage() {
   }
 
   function handleSelectGlyph(index: number) {
-    if (!activeDoc) return;
-    setSelectedGlyphByFont((prev) => ({
+    if (!selectedPath) return;
+    setSelectedGlyphByPath((prev) => ({
       ...prev,
-      [activeDoc.id]: index,
+      [selectedPath]: index,
     }));
     setActiveView("inspector");
   }
+
+  const hasWorkspaceContent = tree.length > 0 || Boolean(scanProgress);
+  const isScanning =
+    scanProgress &&
+    (scanProgress.phase === "collecting" || scanProgress.phase === "verifying");
+  const canExportMetadata =
+    isFolderMode && tree.length > 0 && !isScanning;
+
+  const syncBadgeLabel = useMemo(() => {
+    if (!isFolderMode) return null;
+    if (scanProgress?.phase === "collecting") {
+      return t("syncCollectingBadge", { count: scanProgress.scanned });
+    }
+    if (scanProgress?.phase === "verifying") {
+      return t("syncVerifyingBadge", {
+        scanned: scanProgress.scanned,
+        total: scanProgress.total,
+      });
+    }
+    if (syncStats) {
+      if (hasMetadataDiff) {
+        return t("syncDiffBadge", {
+          count: syncStats.total,
+          added: syncStats.added,
+          modified: syncStats.modified,
+          missing: syncStats.missing,
+        });
+      }
+      return t("syncVerifiedBadge", { count: syncStats.verified });
+    }
+    return null;
+  }, [hasMetadataDiff, isFolderMode, scanProgress, syncStats, t]);
 
   return (
     <ToolPageLayout
@@ -320,6 +640,17 @@ export default function FontStudioPage() {
         aria-label={t("openFonts")}
         onChange={handleFileInputChange}
       />
+      <input
+        ref={dirInputRef}
+        type="file"
+        multiple
+        className="sr-only"
+        aria-label={t("openFolder")}
+        {...({ webkitdirectory: "", directory: "" } as Record<string, string>)}
+        onChange={(e) => {
+          void handleDirInputChange(e);
+        }}
+      />
 
       {isDragging && (
         <div className="fs-drag-overlay" role="status">
@@ -337,63 +668,66 @@ export default function FontStudioPage() {
             <button
               type="button"
               className="fs-btn fs-btn--primary"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                void handleOpenFolderClick();
+              }}
             >
               <FolderOpen size={14} aria-hidden="true" />
+              {t("openFolder")}
+            </button>
+
+            <button
+              type="button"
+              className="fs-btn"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <FilePlus2 size={14} aria-hidden="true" />
               {t("openFonts")}
             </button>
 
-            {fonts.length > 0 && (
-              <div
-                className="fs-font-pills"
-                role="tablist"
-                aria-label={t("loadedCount", { count: fonts.length })}
+            {activeDoc && (
+              <span
+                className="fs-font-pill is-active"
+                title={`${activeDoc.metadata.fullName} (${activeDoc.fileName})`}
               >
-                {fonts.map((doc) => {
-                  const isActive = activeDoc?.id === doc.id;
-                  return (
-                    <div
-                      key={doc.id}
-                      className={`fs-font-pill${isActive ? " is-active" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        className="fs-font-pill-btn"
-                        title={`${doc.metadata.fullName} (${doc.fileName})`}
-                        onClick={() => setActiveFontId(doc.id)}
-                      >
-                        <span className="fs-font-pill-name">
-                          {doc.metadata.familyName}
-                        </span>
-                        <span className="fs-format-badge">
-                          {doc.format.toUpperCase()}
-                        </span>
-                        {doc.axes.length > 0 && (
-                          <span className="fs-format-badge fs-format-badge--vf">
-                            {t("variableBadge")}
-                          </span>
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        className="fs-font-pill-close"
-                        aria-label={t("removeFont", {
-                          name: doc.metadata.familyName,
-                        })}
-                        onClick={() => handleRemoveFont(doc)}
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
+                <span className="fs-font-pill-name">
+                  {activeDoc.metadata.familyName}
+                </span>
+                <span className="fs-format-badge">
+                  {activeDoc.format.toUpperCase()}
+                </span>
+                {activeDoc.axes.length > 0 && (
+                  <span className="fs-format-badge fs-format-badge--vf">
+                    {t("variableBadge")}
+                  </span>
+                )}
+              </span>
+            )}
+
+            {syncBadgeLabel && (
+              <span className="fs-sync-badge fs-mono">{syncBadgeLabel}</span>
             )}
           </div>
 
           <div className="fs-toolbar-right">
+            {isFolderMode && (
+              <button
+                type="button"
+                className="fs-btn"
+                disabled={!canExportMetadata}
+                title={
+                  hasMetadataDiff ? t("exportMetadataDiffHint") : undefined
+                }
+                onClick={handleExportMetadata}
+              >
+                <Download size={14} aria-hidden="true" />
+                {t("exportMetadata")}
+                {hasMetadataDiff && (
+                  <span className="fs-btn-badge-dot" aria-hidden="true" />
+                )}
+              </button>
+            )}
+
             <button
               type="button"
               className="fs-btn"
@@ -407,8 +741,8 @@ export default function FontStudioPage() {
           </div>
         </div>
 
-        {/* Empty State vs Two-Column Workbench */}
-        {!activeDoc ? (
+        {/* Empty State vs Dual-Column Workbench */}
+        {!hasWorkspaceContent ? (
           <div
             className={`fs-empty-dropzone${isDragging ? " is-dragover" : ""}`}
           >
@@ -423,19 +757,42 @@ export default function FontStudioPage() {
               <span className="fs-format-badge">.WOFF</span>
               <span className="fs-format-badge">.WOFF2</span>
             </div>
-            <button
-              type="button"
-              className="fs-btn fs-btn--primary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <FolderOpen size={14} aria-hidden="true" />
-              {t("dropAction")}
-            </button>
+            <div className="fs-empty-actions">
+              <button
+                type="button"
+                className="fs-btn fs-btn--primary"
+                onClick={() => {
+                  void handleOpenFolderClick();
+                }}
+              >
+                <FolderOpen size={14} aria-hidden="true" />
+                {t("dropActionFolder")}
+              </button>
+              <button
+                type="button"
+                className="fs-btn"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <FilePlus2 size={14} aria-hidden="true" />
+                {t("dropAction")}
+              </button>
+            </div>
             <span className="fs-empty-privacy">{t("dropPrivacy")}</span>
           </div>
         ) : (
           <div className="fs-workbench">
             <FontSidebar
+              activeTab={sidebarTab}
+              onSelectTab={setSidebarTab}
+              rootName={rootName}
+              tree={tree}
+              selectedPath={selectedPath}
+              loadingPath={loadingPath}
+              scanProgress={scanProgress}
+              onSelectFontNode={(node) => {
+                void activateFontByPath(node.relativePath, node.fileRef);
+              }}
+              onCancelScan={handleCancelScan}
               doc={activeDoc}
               axisValues={activeAxes}
               enabledFeatures={activeFeatures}
@@ -499,34 +856,51 @@ export default function FontStudioPage() {
                 </div>
               </div>
 
-              {/* Active Stage View */}
-              {activeView === "tester" && (
-                <LiveTesterView
-                  doc={activeDoc}
-                  previewTheme={previewTheme}
-                  fontVariationSettings={fontVariationSettings}
-                  fontFeatureSettings={fontFeatureSettings}
-                />
-              )}
+              {/* Active Stage Content */}
+              {!activeDoc ? (
+                <div
+                  className="fs-stage-body fs-preview-theme"
+                  data-preview-theme={previewTheme}
+                >
+                  <div className="fs-notice-box">
+                    <p className="fs-notice-desc">
+                      {loadingPath
+                        ? t("loadingFontTitle")
+                        : t("selectFontFromTree")}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {activeView === "tester" && (
+                    <LiveTesterView
+                      doc={activeDoc}
+                      previewTheme={previewTheme}
+                      fontVariationSettings={fontVariationSettings}
+                      fontFeatureSettings={fontFeatureSettings}
+                    />
+                  )}
 
-              {activeView === "glyphs" && (
-                <GlyphMapView
-                  doc={activeDoc}
-                  previewTheme={previewTheme}
-                  selectedGlyphIndex={activeGlyphIndex}
-                  onSelectGlyph={handleSelectGlyph}
-                />
-              )}
+                  {activeView === "glyphs" && (
+                    <GlyphMapView
+                      doc={activeDoc}
+                      previewTheme={previewTheme}
+                      selectedGlyphIndex={activeGlyphIndex}
+                      onSelectGlyph={handleSelectGlyph}
+                    />
+                  )}
 
-              {activeView === "inspector" && (
-                <GlyphCanvas
-                  doc={activeDoc}
-                  glyph={activeGlyphModel}
-                  previewTheme={previewTheme}
-                />
-              )}
+                  {activeView === "inspector" && (
+                    <GlyphCanvas
+                      doc={activeDoc}
+                      glyph={activeGlyphModel}
+                      previewTheme={previewTheme}
+                    />
+                  )}
 
-              {activeView === "tables" && <TablesView doc={activeDoc} />}
+                  {activeView === "tables" && <TablesView doc={activeDoc} />}
+                </>
+              )}
             </section>
           </div>
         )}

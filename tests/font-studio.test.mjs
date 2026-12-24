@@ -16,10 +16,19 @@ import {
   glyphCommandsToSvgPath,
 } from "../src/utils/fontStudio/glyphSvgExporter.ts";
 import {
+  FontLruCache,
   detectFontFormat,
   formatFileSize,
   parseFontBufferToDocument,
 } from "../src/utils/fontStudio/fontParser.ts";
+import {
+  buildDirectoryMetadata,
+  buildFontTreeFromEntries,
+  filterFontTree,
+  flattenVisibleFontNodes,
+  parseFontDirectoryMetadata,
+  reconcileDirectoryChunked,
+} from "../src/utils/fontStudio/directoryScanner.ts";
 import { hydrateTypographyState } from "../src/utils/typography/designMdBridge.ts";
 
 test("glyphCommandsToSvgPath converts M/L/Q/C/Z commands and flips Y-axis accurately", () => {
@@ -248,4 +257,160 @@ test("Font Studio -> Typography pure in-memory handoff prepends local FontFace f
   assert.ok(
     hydratedMono.state.fonts.monoStack.startsWith('"font-studio-mono1", '),
   );
+});
+
+test("directoryScanner parses/builds font-studio.meta.json, prunes empty dirs, and filters tree", () => {
+  const rawMeta = JSON.stringify({
+    schemaVersion: 1,
+    rootName: "MyFonts",
+    generatedAt: "2026-12-24T00:00:00.000Z",
+    totalFonts: 2,
+    entries: [
+      {
+        relativePath: "Sans/Inter-Regular.ttf",
+        fileName: "Inter-Regular.ttf",
+        fileSize: 120000,
+        lastModified: 1700000000000,
+        format: "ttf",
+        familyName: "Inter",
+        isVariable: true,
+        axesTags: ["wght"],
+      },
+      {
+        relativePath: "Serif/SourceHan/NotoSerif-Regular.otf",
+        fileName: "NotoSerif-Regular.otf",
+        fileSize: 5400000,
+        lastModified: 1700000000500,
+        format: "otf",
+        familyName: "Noto Serif SC",
+      },
+    ],
+  });
+
+  const parsed = parseFontDirectoryMetadata(rawMeta);
+  assert.ok(parsed);
+  assert.equal(parsed.rootName, "MyFonts");
+  assert.equal(parsed.entries.length, 2);
+  assert.equal(parseFontDirectoryMetadata('{"schemaVersion":99}'), null);
+  assert.equal(parseFontDirectoryMetadata("not-json"), null);
+
+  const tree = buildFontTreeFromEntries(parsed.entries);
+  assert.equal(tree.length, 2);
+  assert.equal(tree[0].name, "Sans");
+  assert.equal(tree[0].fontCount, 1);
+  assert.equal(tree[1].name, "Serif");
+  assert.equal(tree[1].fontCount, 1);
+
+  // Filter by cached family name auto-expands matching branch
+  const { filtered, autoExpandIds } = filterFontTree(tree, "Noto Serif");
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].name, "Serif");
+  assert.ok(autoExpandIds.has("dir:Serif"));
+  assert.ok(autoExpandIds.has("dir:Serif/SourceHan"));
+
+  const visible = flattenVisibleFontNodes(filtered, autoExpandIds);
+  assert.equal(visible.length, 1);
+  assert.equal(visible[0].relativePath, "Serif/SourceHan/NotoSerif-Regular.otf");
+
+  // Exporting metadata automatically excludes missing entries
+  const statusMap = new Map([
+    ["Sans/Inter-Regular.ttf", "verified"],
+    ["Serif/SourceHan/NotoSerif-Regular.otf", "missing"],
+  ]);
+  const exported = buildDirectoryMetadata("MyFonts", parsed.entries, statusMap);
+  assert.equal(exported.totalFonts, 1);
+  assert.equal(exported.entries[0].relativePath, "Sans/Inter-Regular.ttf");
+});
+
+test("reconcileDirectoryChunked accurately detects verified, added, modified, and missing files", async () => {
+  const cachedMetadata = {
+    schemaVersion: 1,
+    rootName: "Library",
+    generatedAt: "2026-12-24T00:00:00.000Z",
+    totalFonts: 3,
+    entries: [
+      {
+        relativePath: "Sans/Same.ttf",
+        fileName: "Same.ttf",
+        fileSize: 100,
+        lastModified: 1000,
+        format: "ttf",
+        familyName: "SameFamily",
+      },
+      {
+        relativePath: "Sans/Changed.ttf",
+        fileName: "Changed.ttf",
+        fileSize: 200,
+        lastModified: 2000,
+        format: "ttf",
+        familyName: "OldFamilyName",
+      },
+      {
+        relativePath: "Old/Removed.otf",
+        fileName: "Removed.otf",
+        fileSize: 300,
+        lastModified: 3000,
+        format: "otf",
+        familyName: "RemovedFamily",
+      },
+    ],
+  };
+
+  const makeFakeFile = (name, size, lastModified) => ({
+    name,
+    size,
+    lastModified,
+  });
+
+  const progressEvents = [];
+  const result = await reconcileDirectoryChunked({
+    rootName: "Library",
+    cachedMetadata,
+    chunkSize: 1,
+    realFiles: [
+      { relativePath: "Sans/Same.ttf", file: makeFakeFile("Same.ttf", 100, 1000) },
+      { relativePath: "Sans/Changed.ttf", file: makeFakeFile("Changed.ttf", 250, 2500) },
+      { relativePath: "Mono/Added.woff2", file: makeFakeFile("Added.woff2", 400, 4000) },
+    ],
+    onProgress: (p) => progressEvents.push(p),
+  });
+
+  assert.equal(result.hasMetadataFile, true);
+  assert.equal(result.hasDiff, true);
+  assert.deepEqual(result.stats, {
+    total: 4,
+    verified: 1,
+    added: 1,
+    modified: 1,
+    missing: 1,
+  });
+  assert.equal(result.statusByPath.get("Sans/Same.ttf"), "verified");
+  assert.equal(result.entriesByPath.get("Sans/Same.ttf")?.familyName, "SameFamily");
+  assert.equal(result.statusByPath.get("Sans/Changed.ttf"), "modified");
+  // Modified file clears stale cached summary
+  assert.equal(result.entriesByPath.get("Sans/Changed.ttf")?.familyName, undefined);
+  assert.equal(result.statusByPath.get("Mono/Added.woff2"), "added");
+  assert.equal(result.statusByPath.get("Old/Removed.otf"), "missing");
+  assert.ok(progressEvents.some((p) => p.phase === "done"));
+});
+
+test("FontLruCache evicts least-recently-used entries while protecting pinned fonts", () => {
+  const cache = new FontLruCache(2);
+  const makeDoc = (id) => ({ id });
+
+  cache.set("a", makeDoc("a"));
+  cache.set("b", makeDoc("b"));
+  // Access 'a' so 'b' becomes LRU
+  assert.equal(cache.get("a")?.id, "a");
+  cache.set("c", makeDoc("c"));
+  assert.equal(cache.has("b"), false);
+  assert.equal(cache.has("a"), true);
+  assert.equal(cache.has("c"), true);
+
+  // Pin 'a' (e.g. handed off to Typography), then add 'd' -> 'c' should be evicted instead of 'a'
+  cache.pin("a");
+  cache.set("d", makeDoc("d"));
+  assert.equal(cache.has("a"), true);
+  assert.equal(cache.has("c"), false);
+  assert.equal(cache.has("d"), true);
 });
