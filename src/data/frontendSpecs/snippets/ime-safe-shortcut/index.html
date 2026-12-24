@@ -1,0 +1,18 @@
+<section class="ime-demo" aria-label="IME Safe Shortcut Demo">
+  <label class="ime-label" for="ime-input">
+    尝试用中文输入法拼写，按 Enter 确认选词（不会误触发提交）或按 Esc
+    取消候选词：
+  </label>
+  <input
+    id="ime-input"
+    type="text"
+    class="ime-input"
+    placeholder="输入内容后按 Enter 提交，按 Esc 清空…"
+    autocomplete="off"
+  />
+  <div class="ime-meta">
+    <span class="ime-badge" id="ime-state">isComposing: false</span>
+    <span class="ime-count" id="ime-count">已提交：0 次</span>
+  </div>
+  <ul class="ime-log" id="ime-log" aria-live="polite"></ul>
+</section>

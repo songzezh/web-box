@@ -20,6 +20,7 @@ declare module 'i18next' {
       colorPalette: typeof import('../features/color-palette/i18n').en
       apiClient: typeof import('../features/api-client/i18n').en
       jsonFormatter: typeof import('../features/json-formatter/i18n').en
+      frontendSpecs: typeof import('../features/frontend-specs/i18n').en
     }
     keySeparator: false
   }

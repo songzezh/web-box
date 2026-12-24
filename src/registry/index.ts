@@ -35,7 +35,8 @@ export type ToolIcon =
   | "palette"
   | "blend"
   | "file-code"
-  | "send";
+  | "send"
+  | "layers";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -433,6 +434,17 @@ export const tools: ToolDefinition[] = [
     tags: ["api", "rest", "http", "postman", "curl"],
   },
   {
+    id: "frontend-specs",
+    icon: "layers",
+    name: "Frontend Specs",
+    description:
+      "Living native HTML/CSS/JS interaction specs, UI components, and engineering mechanisms with isolated iframe theming and Design.md bridge.",
+    categoryId: "dev-test",
+    path: "/dev/frontend-specs",
+    status: "available",
+    tags: ["frontend", "specs", "components", "html", "css", "js", "a11y", "design-md"],
+  },
+  {
     id: "design-prompt-skill",
     icon: "image",
     name: "Prompt & Skill",
@@ -661,6 +673,7 @@ export function validateRegistry(
     "color-palette": "/design/color-palette",
     "gradient-studio": "/design/gradient-studio",
     "api-client": "/dev/api-client",
+    "frontend-specs": "/dev/frontend-specs",
   };
   for (const t of ts) {
     if (!cs.some((c) => c.id === t.categoryId))

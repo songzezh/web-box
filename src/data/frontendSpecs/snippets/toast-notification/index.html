@@ -1,0 +1,23 @@
+<section class="tn-demo" aria-label="Toast Notification Queue Demo">
+  <div class="tn-actions">
+    <button type="button" class="tn-btn tn-btn--primary" data-kind="info">
+      触发普通 Toast
+    </button>
+    <button type="button" class="tn-btn tn-btn--danger" data-kind="danger">
+      触发错误 Toast
+    </button>
+  </div>
+
+  <p class="tn-hint">
+    使用
+    <code>aria-live="polite"</code> 播报；鼠标悬停在通知卡片上会自动暂停倒计时。
+  </p>
+
+  <div
+    class="tn-stack"
+    id="tn-stack"
+    role="region"
+    aria-label="通知队列"
+    aria-live="polite"
+  ></div>
+</section>

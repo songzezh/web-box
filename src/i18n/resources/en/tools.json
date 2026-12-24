@@ -94,5 +94,7 @@
   "gradient-studio.name": "Gradient Studio",
   "gradient-studio.description": "Craft Basic, Mesh, native WebGL Aurora & Liquid shaders, and Gradient Text with 8 live scenes, Copy link, Copy for AI, CSS/Tailwind/React/GLSL/HTML export, 4K PNG, and native WebM video recording.",
   "api-client.name": "API Client",
-  "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export."
+  "api-client.description": "Lightweight in-memory RESTful API client with Postman collection/environment import & export and report export.",
+  "frontend-specs.name": "Frontend Specs",
+  "frontend-specs.description": "Living native HTML/CSS/JS interaction specs, UI components, and engineering mechanisms with isolated iframe theming and Design.md bridge."
 }

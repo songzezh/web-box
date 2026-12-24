@@ -1,0 +1,42 @@
+<section class="sc-demo" aria-label="Segmented Control Demo">
+  <div class="sc-group" role="radiogroup" aria-label="预览密度" id="sc-group">
+    <span class="sc-indicator" id="sc-indicator" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="sc-item"
+      role="radio"
+      aria-checked="true"
+      tabindex="0"
+      data-value="compact"
+      data-label="紧凑"
+    >
+      紧凑
+    </button>
+    <button
+      type="button"
+      class="sc-item"
+      role="radio"
+      aria-checked="false"
+      tabindex="-1"
+      data-value="default"
+      data-label="标准"
+    >
+      标准
+    </button>
+    <button
+      type="button"
+      class="sc-item"
+      role="radio"
+      aria-checked="false"
+      tabindex="-1"
+      data-value="comfortable"
+      data-label="舒展"
+    >
+      舒展
+    </button>
+  </div>
+
+  <p class="sc-status" id="sc-status" role="status">
+    当前选中：紧凑（聚焦后可按 ← / → / Home / End 方向键无缝切换）
+  </p>
+</section>

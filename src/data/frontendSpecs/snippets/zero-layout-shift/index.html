@@ -1,0 +1,34 @@
+<section class="zls-demo" aria-label="Zero Layout Shift Demo">
+  <div class="zls-toolbar">
+    <div class="zls-tabs" role="tablist" aria-label="内容长度切换">
+      <button
+        type="button"
+        class="zls-tab"
+        role="tab"
+        aria-selected="true"
+        data-mode="short"
+        data-label="短内容"
+      >
+        短内容
+      </button>
+      <button
+        type="button"
+        class="zls-tab"
+        role="tab"
+        aria-selected="false"
+        data-mode="long"
+        data-label="长内容（触发滚动）"
+      >
+        长内容（触发滚动）
+      </button>
+    </div>
+    <label class="zls-toggle">
+      <input type="checkbox" id="zls-gutter-toggle" checked />
+      <span>启用 scrollbar-gutter: stable</span>
+    </label>
+  </div>
+
+  <div class="zls-viewport is-stable" id="zls-viewport" tabindex="0">
+    <div class="zls-card" id="zls-content"></div>
+  </div>
+</section>

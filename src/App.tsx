@@ -54,6 +54,9 @@ const KeyboardShortcuts = lazy(
   () => import("./features/keyboard-shortcuts/KeyboardShortcuts"),
 );
 const ApiClientPage = lazy(() => import("./features/api-client/ApiClientPage"));
+const FrontendSpecsPage = lazy(
+  () => import("./features/frontend-specs/FrontendSpecsPage"),
+);
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
@@ -251,6 +254,7 @@ export default function App() {
               element={<PromptSkill domain="development" />}
             />
             <Route path="/dev/api-client" element={<ApiClientPage />} />
+            <Route path="/dev/frontend-specs" element={<FrontendSpecsPage />} />
             <Route
               path="/tools/prompt-skill"
               element={<Navigate to="/design/prompt-skill" replace />}

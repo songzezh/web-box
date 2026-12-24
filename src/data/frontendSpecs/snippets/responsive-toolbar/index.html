@@ -1,0 +1,41 @@
+<section class="rt-demo" aria-label="Responsive Toolbar with Overflow Menu">
+  <div class="rt-controls">
+    <label for="rt-width-slider"
+      >容器宽度：<output id="rt-width-output">100%</output></label
+    >
+    <input type="range" id="rt-width-slider" min="220" max="580" value="520" />
+  </div>
+
+  <div class="rt-shell" id="rt-shell">
+    <div
+      class="rt-toolbar"
+      id="rt-toolbar"
+      role="toolbar"
+      aria-label="文档操作栏"
+    >
+      <div class="rt-actions" id="rt-actions">
+        <button type="button" class="rt-btn rt-btn--primary" data-action="save">
+          保存
+        </button>
+        <button type="button" class="rt-btn" data-action="format">
+          格式化
+        </button>
+        <button type="button" class="rt-btn" data-action="validate">
+          校验
+        </button>
+        <button type="button" class="rt-btn" data-action="diff">对比</button>
+        <button type="button" class="rt-btn" data-action="export">导出</button>
+        <button type="button" class="rt-btn" data-action="share">分享</button>
+      </div>
+
+      <details class="rt-more" id="rt-more" hidden>
+        <summary class="rt-btn" aria-label="更多操作">更多 ▾</summary>
+        <div class="rt-menu" id="rt-menu" role="menu"></div>
+      </details>
+    </div>
+  </div>
+
+  <p class="rt-status" id="rt-status" role="status">
+    拖动滑块或切换窄屏模式，观察溢出按钮自动收纳进“更多”菜单。
+  </p>
+</section>

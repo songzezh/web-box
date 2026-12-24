@@ -5,7 +5,10 @@
  * Design.md 文档详情模态框：支持 Markdown 预览、源文切换、一键复制、下载与管理操作。
  */
 import { lazy, Suspense, useState } from "react";
-import { Copy, Download, ExternalLink, FileCode } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Copy, Download, ExternalLink, FileCode, Layers } from "lucide-react";
+import { parseDesignMdToSpec } from "../../../utils/designTokens";
+import type { FrontendSpecsRouteState } from "../../../types/designTokens";
 import { Modal } from "../../resource/components/Modal";
 import { download } from "../../resource/exporter";
 import { isValidSourceUrl } from "../../prompt-skill/utils/sourceUrl";
@@ -40,6 +43,7 @@ export default function DesignMdDetailModal({
   canManage: boolean;
 }) {
   const { zh, label, localized } = useDesignMdTranslation();
+  const navigate = useNavigate();
   const [raw, setRaw] = useState(false);
   const category = getDesignMdCategory(record.categoryId);
   const modeConfig = getDesignMdModeConfig(record.mode);
@@ -163,6 +167,27 @@ export default function DesignMdDetailModal({
               </button>
             </div>
             <div className="ip-document-tools">
+              <button
+                type="button"
+                onClick={() => {
+                  const sourceTitle = zh
+                    ? record.titleZh || record.title
+                    : record.title;
+                  const state: FrontendSpecsRouteState = {
+                    designSpec: parseDesignMdToSpec(
+                      record.content,
+                      sourceTitle,
+                    ),
+                    sourceTitle,
+                  };
+                  close();
+                  navigate("/dev/frontend-specs", { state });
+                }}
+                title={label("verifyInSpecs")}
+              >
+                <Layers size={15} aria-hidden="true" />
+                <span>{label("verifyInSpecs")}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => copy(record.content)}

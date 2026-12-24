@@ -7,6 +7,7 @@
 import { getToolById, tools } from "../../registry";
 import type { LocalizedToolGuide, ToolGuide } from "./types";
 import { apiClientGuide } from "./guides/apiClient";
+import { frontendSpecsGuide } from "./guides/frontendSpecs";
 import { colorPaletteGuide } from "./guides/colorPalette";
 import { commandCheatsheetGuide } from "./guides/commandCheatsheet";
 import { designMdGuide } from "./guides/designMd";
@@ -36,6 +37,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   commandCheatsheetGuide,
   developmentPromptSkillGuide,
   apiClientGuide,
+  frontendSpecsGuide,
   designPromptSkillGuide,
   designMdGuide,
   colorPaletteGuide,

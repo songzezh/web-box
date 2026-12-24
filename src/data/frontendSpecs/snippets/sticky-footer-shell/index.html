@@ -1,0 +1,41 @@
+<div class="shell-root">
+  <input type="checkbox" id="shell-overflow-toggle" class="shell-state" />
+
+  <header class="shell-header">
+    <strong>App Shell</strong>
+    <label for="shell-overflow-toggle" class="shell-switch">
+      切换长内容（纯 CSS 验证吸底与内部滚动）
+    </label>
+  </header>
+
+  <div class="shell-body">
+    <aside class="shell-sidebar" aria-label="侧边目录">
+      <div class="shell-nav-item is-active">Overview</div>
+      <div class="shell-nav-item">Tokens</div>
+      <div class="shell-nav-item">Components</div>
+      <div class="shell-nav-item">Accessibility</div>
+      <div class="shell-nav-item">Shortcuts</div>
+      <div class="shell-nav-item">Changelog</div>
+    </aside>
+
+    <main class="shell-main">
+      <p class="shell-lead">
+        外层采用 <code>min-height: 100%</code> Flex 列布局，内容不足时 Footer
+        自动吸底；主区开启
+        <code>min-height: 0; overflow-y: auto; scrollbar-gutter: stable</code>
+        实现双栏独立滚动。
+      </p>
+      <div class="shell-extra">
+        <div class="shell-block">主工作区内容块 01（独立滚动）</div>
+        <div class="shell-block">主工作区内容块 02（独立滚动）</div>
+        <div class="shell-block">主工作区内容块 03（独立滚动）</div>
+        <div class="shell-block">主工作区内容块 04（独立滚动）</div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="shell-footer">
+    <span>Global Sticky Footer</span>
+    <span>Pure CSS Flex · 0 JS</span>
+  </footer>
+</div>

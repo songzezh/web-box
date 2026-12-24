@@ -1,0 +1,80 @@
+<section class="nd-demo" aria-label="Native Dialog Modal Demo">
+  <button type="button" class="nd-btn nd-btn--primary" id="nd-open">
+    打开固定尺寸原生 Dialog
+  </button>
+  <p class="nd-hint" id="nd-status" role="status">
+    支持 Esc 关闭、点击遮罩关闭，以及关闭后自动恢复触发按钮焦点。
+  </p>
+
+  <dialog class="nd-dialog" id="nd-dialog" aria-labelledby="nd-title">
+    <header class="nd-header">
+      <h3 id="nd-title">固定外框原生模态框</h3>
+      <button
+        type="button"
+        class="nd-icon-btn"
+        id="nd-close-x"
+        aria-label="关闭弹窗"
+      >
+        ✕
+      </button>
+    </header>
+
+    <div class="nd-tabs" role="tablist" aria-label="视图切换">
+      <button
+        type="button"
+        class="nd-tab"
+        role="tab"
+        aria-selected="true"
+        data-panel="summary"
+      >
+        概览（短）
+      </button>
+      <button
+        type="button"
+        class="nd-tab"
+        role="tab"
+        aria-selected="false"
+        data-panel="details"
+      >
+        详细规范（长滚动）
+      </button>
+    </div>
+
+    <div class="nd-body" id="nd-body">
+      <div data-content="summary">
+        <p>
+          外框锁定为显式 <code>width</code> 与
+          <code>height</code>，切换标签页时弹窗外框 0px 跳动。
+        </p>
+      </div>
+      <div data-content="details" hidden>
+        <p>
+          段落 01：所有高度变化由内部 Flex 滚动区（<code
+            >flex: 1; min-height: 0; overflow-y: auto</code
+          >）吸收。
+        </p>
+        <p>
+          段落 02：滚动区声明
+          <code>scrollbar-gutter: stable</code>，避免出现滚动条时挤压内容。
+        </p>
+        <p>
+          段落 03：切换视图时将 <code>body.scrollTop = 0</code> 复位至顶部。
+        </p>
+        <p>
+          段落 04：原生 <code>showModal()</code> 自动提供 Top Layer 顶层渲染与
+          <code>::backdrop</code> 遮罩。
+        </p>
+        <p>
+          段落 05：按下 Escape 键自动触发 <code>cancel</code> 事件并关闭对话框。
+        </p>
+      </div>
+    </div>
+
+    <footer class="nd-footer">
+      <button type="button" class="nd-btn" id="nd-cancel">取消</button>
+      <button type="button" class="nd-btn nd-btn--primary" id="nd-confirm">
+        确认
+      </button>
+    </footer>
+  </dialog>
+</section>

@@ -1,0 +1,30 @@
+<section class="ft-demo" aria-label="Focus Trap and Roving TabIndex Demo">
+  <div class="ft-row">
+    <button type="button" class="ft-btn ft-btn--primary" id="ft-enter">
+      进入焦点锁定区
+    </button>
+    <span class="ft-status" id="ft-status" role="status">状态：未锁定</span>
+  </div>
+
+  <div
+    class="ft-box"
+    id="ft-box"
+    role="region"
+    aria-label="受控焦点容器"
+    hidden
+  >
+    <div class="ft-box-head">
+      <strong>焦点已锁定（按 Tab / Shift+Tab 循环，Esc 退出）</strong>
+    </div>
+    <div class="ft-fields">
+      <input type="text" class="ft-input" placeholder="字段 A（Tab 顺序 1）" />
+      <input type="text" class="ft-input" placeholder="字段 B（Tab 顺序 2）" />
+    </div>
+    <div class="ft-box-actions">
+      <button type="button" class="ft-btn" id="ft-secondary">次要操作</button>
+      <button type="button" class="ft-btn ft-btn--primary" id="ft-exit">
+        退出并恢复焦点
+      </button>
+    </div>
+  </div>
+</section>

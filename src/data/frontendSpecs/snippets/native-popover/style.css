@@ -1,0 +1,103 @@
+.np-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-size-base, 14px);
+  color: var(--color-text, #0f172a);
+}
+
+.np-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.np-trigger {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary, #2563eb);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-primary, #2563eb);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.np-trigger:hover {
+  background: var(--color-primary-hover, #1d4ed8);
+}
+
+.np-trigger--ghost {
+  background: var(--color-bg, #ffffff);
+  border-color: var(--color-border, #e2e8f0);
+  color: var(--color-text, #0f172a);
+}
+
+.np-trigger--ghost:hover {
+  background: var(--color-surface, #f8fafc);
+}
+
+.np-trigger:focus-visible,
+.np-close:focus-visible {
+  outline: 2px solid var(--color-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.np-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: var(--line-height-base, 1.6);
+  color: var(--color-text-muted, #64748b);
+}
+
+.np-note code,
+.np-card code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.np-card {
+  width: min(320px, 88vw);
+  margin: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-bg, #ffffff);
+  color: var(--color-text, #0f172a);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+.np-card::backdrop {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+.np-card--manual {
+  margin: 16px auto auto;
+}
+
+.np-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.np-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: var(--line-height-base, 1.6);
+  color: var(--color-text-muted, #64748b);
+}
+
+.np-close {
+  padding: 2px 8px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-surface, #f8fafc);
+  color: var(--color-text, #0f172a);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}

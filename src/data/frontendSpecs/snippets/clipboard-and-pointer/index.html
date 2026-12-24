@@ -1,0 +1,25 @@
+<section
+  class="cp-demo"
+  aria-label="Clipboard Fallback and Pointer Capture Demo"
+>
+  <div class="cp-copy-bar">
+    <code class="cp-token" id="cp-token">--color-primary: #2563eb;</code>
+    <button type="button" class="cp-btn" id="cp-copy-btn">安全复制</button>
+    <span class="cp-copy-status" id="cp-copy-status" role="status"></span>
+  </div>
+
+  <div class="cp-stage" id="cp-stage">
+    <div
+      class="cp-handle"
+      id="cp-handle"
+      role="slider"
+      tabindex="0"
+      aria-label="可拖拽滑块"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+    >
+      拖我 (PointerCapture)
+    </div>
+  </div>
+</section>

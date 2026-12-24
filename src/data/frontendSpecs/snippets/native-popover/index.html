@@ -1,0 +1,64 @@
+<section class="np-demo" aria-label="Native Popover API Demo">
+  <div class="np-row">
+    <button
+      type="button"
+      class="np-trigger"
+      popovertarget="np-info-popover"
+      popovertargetaction="toggle"
+    >
+      打开原生 Popover（零 JS）
+    </button>
+
+    <button
+      type="button"
+      class="np-trigger np-trigger--ghost"
+      popovertarget="np-manual-popover"
+      popovertargetaction="toggle"
+    >
+      打开 Manual 浮层
+    </button>
+  </div>
+
+  <p class="np-note">
+    <code>popover="auto"</code> 原生支持顶层渲染（Top
+    Layer）、点击外部自动关闭（Light Dismiss）与 Esc 关闭，无需任何 JavaScript。
+  </p>
+
+  <div id="np-info-popover" class="np-card" popover="auto">
+    <div class="np-card-head">
+      <strong>Popover API · Top Layer</strong>
+      <button
+        type="button"
+        class="np-close"
+        popovertarget="np-info-popover"
+        popovertargetaction="hide"
+        aria-label="关闭气泡"
+      >
+        ✕
+      </button>
+    </div>
+    <p>
+      不受祖先容器 <code>overflow: hidden</code> 或
+      <code>z-index</code> 层叠上下文裁切，点击任意空白处即可自动关闭。
+    </p>
+  </div>
+
+  <div id="np-manual-popover" class="np-card np-card--manual" popover="manual">
+    <div class="np-card-head">
+      <strong>Manual Popover</strong>
+      <button
+        type="button"
+        class="np-close"
+        popovertarget="np-manual-popover"
+        popovertargetaction="hide"
+        aria-label="关闭提示"
+      >
+        关闭
+      </button>
+    </div>
+    <p>
+      <code>popover="manual"</code>
+      不会因点击外部自动消失，适合常驻状态条或需显式确认的浮层。
+    </p>
+  </div>
+</section>

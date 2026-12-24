@@ -6,6 +6,9 @@
  * 基础模板填充与 Markdown 文件导入。
  */
 import { useId, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { parseDesignMdToSpec } from "../../../utils/designTokens";
+import type { FrontendSpecsRouteState } from "../../../types/designTokens";
 import { Modal } from "../../resource/components/Modal";
 import { importMarkdown } from "../../prompt-skill/markdownFile";
 import { isValidSourceUrl } from "../../prompt-skill/utils/sourceUrl";
@@ -31,6 +34,7 @@ export default function DesignMdForm({
   save: (record: DesignMdRecord) => boolean | void;
 }) {
   const { label, localized } = useDesignMdTranslation();
+  const navigate = useNavigate();
   const [draft, setDraft] = useState<DesignMdRecord>(record);
   const [error, setError] = useState("");
   const [sourceInvalid, setSourceInvalid] = useState(false);
@@ -189,6 +193,21 @@ export default function DesignMdForm({
             }}
           >
             {label("useTemplate")}
+          </button>
+          <button
+            type="button"
+            disabled={!draft.content.trim()}
+            onClick={() => {
+              const sourceTitle = draft.title.trim() || "Design.md";
+              const state: FrontendSpecsRouteState = {
+                designSpec: parseDesignMdToSpec(draft.content, sourceTitle),
+                sourceTitle,
+              };
+              close();
+              navigate("/dev/frontend-specs", { state });
+            }}
+          >
+            {label("verifyInSpecs")}
           </button>
         </div>
 
