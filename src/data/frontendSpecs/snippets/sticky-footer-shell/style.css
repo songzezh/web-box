@@ -1,7 +1,8 @@
 .shell-root {
   display: flex;
   flex-direction: column;
-  height: 256px;
+  height: calc(100vh - 32px);
+  min-height: 256px;
   border: 1px solid var(--color-border, #e2e8f0);
   border-radius: var(--radius-md, 8px);
   background: var(--color-bg, #ffffff);

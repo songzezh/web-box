@@ -65,6 +65,7 @@ export function buildSandboxSrcdoc(
     html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
       min-height: 100%;
       background: var(--color-bg, #ffffff);
       color: var(--color-text, #0f172a);

@@ -7,13 +7,14 @@
  * 前端规范与组件库工作台：纯内存零持久化；采用 iframe srcdoc 沙盒隔离渲染原生 HTML/CSS/JS 活体范例，
  * 支持通用 CSS 变量毫秒级换肤、与 Design.md Generator 双向联动及 Copy for AI。
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import {
-  ChevronDown,
-  ChevronUp,
+  Code2,
   Copy,
   FileCode2,
+  Maximize2,
+  Minimize2,
   Monitor,
   PanelLeftClose,
   PanelLeftOpen,
@@ -26,6 +27,7 @@ import {
 import { Toaster, toast } from "sonner";
 import { ToolPageLayout } from "../../components/Tools";
 import { ToolHelpButton } from "../../components/help";
+import { Modal } from "../resource/components/Modal";
 import {
   FRONTEND_SPECS,
   SPEC_CATEGORIES,
@@ -84,9 +86,17 @@ export default function FrontendSpecsPage() {
   const [codeTab, setCodeTab] = useState<CodeTab>("html");
   const [includeCssVars, setIncludeCssVars] = useState(true);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [inspectorCollapsed, setInspectorCollapsed] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const codeViewerRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !inspectorOpen) setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFullscreen, inspectorOpen]);
 
   const filteredItems = useMemo(
     () => filterFrontendSpecs(FRONTEND_SPECS, category, search),
@@ -104,14 +114,6 @@ export default function FrontendSpecsPage() {
   // If switching to a pure-CSS item while JS tab is open, switch back to HTML
   const effectiveCodeTab: CodeTab =
     codeTab === "js" && !activeItem.files.js ? "html" : codeTab;
-
-  // Reset code viewer scroll position on tab or item change (0px jitter guarantee)
-  useEffect(() => {
-    if (codeViewerRef.current) {
-      codeViewerRef.current.scrollTop = 0;
-      codeViewerRef.current.scrollLeft = 0;
-    }
-  }, [effectiveCodeTab, activeItem.id]);
 
   const activeTheme = useMemo(() => {
     if (selectedThemeId === CUSTOM_THEME_ID && customSpec) {
@@ -413,27 +415,42 @@ export default function FrontendSpecsPage() {
           </div>
         </aside>
 
-        {/* Right live workspace (Preview-First) */}
+        {/* Right live workspace (100% dedicated to live component rendering) */}
         <section
-          className={`fs-workspace${inspectorCollapsed ? " is-inspector-collapsed" : ""}`}
+          className={`fs-workspace${isFullscreen ? " is-fullscreen" : ""}`}
           aria-label={activeItem.term}
         >
-          {/* 1. Compact Stage Header */}
+          {/* 1. Ultra-slim 36px Stage Header */}
           <div className="fs-stage-header">
-            <div className="fs-stage-title-group">
-              <div className="fs-meta-heading">
-                <span className="fs-meta-term">{activeItem.term}</span>
-                <span className="fs-meta-title">{activeItem.title}</span>
-                {activeItem.browserSupport && (
-                  <span className="fs-badge">{activeItem.browserSupport}</span>
-                )}
-              </div>
-              <p className="fs-meta-summary">
-                {isZh ? activeItem.summary : activeItem.summaryEn}
-              </p>
+            <div
+              className="fs-stage-title-group"
+              title={isZh ? activeItem.summary : activeItem.summaryEn}
+            >
+              <span className="fs-meta-term">{activeItem.term}</span>
+              <span className="fs-meta-title">{activeItem.title}</span>
+              {activeItem.browserSupport && (
+                <span className="fs-badge">{activeItem.browserSupport}</span>
+              )}
             </div>
             <div className="fs-stage-actions">
               <span className="fs-theme-pill">{activeTheme.name}</span>
+              <button
+                type="button"
+                className="fs-btn"
+                aria-haspopup="dialog"
+                onClick={() => setInspectorOpen(true)}
+              >
+                <Code2 size={13} aria-hidden="true" />
+                {t("openInspector")}
+              </button>
+              <button
+                type="button"
+                className="fs-btn fs-btn--primary"
+                onClick={() => void handleCopyForAi()}
+              >
+                <Sparkles size={13} aria-hidden="true" />
+                {t("copyForAi")}
+              </button>
               <button
                 type="button"
                 className="fs-btn"
@@ -442,11 +459,28 @@ export default function FrontendSpecsPage() {
                 <RotateCcw size={13} aria-hidden="true" />
                 {t("resetDemo")}
               </button>
+              <button
+                type="button"
+                className="fs-btn"
+                onClick={() => setIsFullscreen((prev) => !prev)}
+                title={
+                  isFullscreen ? t("exitFullscreen") : t("enterFullscreen")
+                }
+              >
+                {isFullscreen ? (
+                  <Minimize2 size={13} aria-hidden="true" />
+                ) : (
+                  <Maximize2 size={13} aria-hidden="true" />
+                )}
+                {isFullscreen ? t("exitFullscreen") : t("enterFullscreen")}
+              </button>
             </div>
           </div>
 
-          {/* 2. Dominant Live Sandbox Stage */}
-          <div className="fs-sandbox-stage">
+          {/* 2. Edge-to-Edge Live Sandbox Stage */}
+          <div
+            className={`fs-sandbox-stage${viewport === "mobile" ? " is-mobile-stage" : ""}`}
+          >
             <iframe
               key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
               title={`${activeItem.term} Sandbox`}
@@ -455,9 +489,24 @@ export default function FrontendSpecsPage() {
               srcDoc={sandboxSrcdoc}
             />
           </div>
+        </section>
+      </div>
 
-          {/* 3. Secondary Collapsible Fixed-Height Code & Spec Inspector */}
-          <div className="fs-code-section">
+      {/* Fixed-dimension zero-layout-shift Code & Spec Modal */}
+      {inspectorOpen && (
+        <Modal
+          className="fs-inspector-modal"
+          size="wide"
+          fixedHeight
+          scrollResetKey={`${activeItem.id}:${effectiveCodeTab}`}
+          close={() => setInspectorOpen(false)}
+          title={
+            <span className="fs-modal-title">
+              <span>{activeItem.term}</span>
+              <span className="fs-modal-subtitle">{activeItem.title}</span>
+            </span>
+          }
+          subHeader={
             <div className="fs-code-bar">
               <div
                 className="fs-code-tabs"
@@ -468,13 +517,8 @@ export default function FrontendSpecsPage() {
                   type="button"
                   role="tab"
                   className="fs-code-tab"
-                  aria-selected={
-                    !inspectorCollapsed && effectiveCodeTab === "html"
-                  }
-                  onClick={() => {
-                    setCodeTab("html");
-                    setInspectorCollapsed(false);
-                  }}
+                  aria-selected={effectiveCodeTab === "html"}
+                  onClick={() => setCodeTab("html")}
                 >
                   {t("tabHtml")}
                 </button>
@@ -482,13 +526,8 @@ export default function FrontendSpecsPage() {
                   type="button"
                   role="tab"
                   className="fs-code-tab"
-                  aria-selected={
-                    !inspectorCollapsed && effectiveCodeTab === "css"
-                  }
-                  onClick={() => {
-                    setCodeTab("css");
-                    setInspectorCollapsed(false);
-                  }}
+                  aria-selected={effectiveCodeTab === "css"}
+                  onClick={() => setCodeTab("css")}
                 >
                   {t("tabCss")}
                 </button>
@@ -497,13 +536,8 @@ export default function FrontendSpecsPage() {
                     type="button"
                     role="tab"
                     className="fs-code-tab"
-                    aria-selected={
-                      !inspectorCollapsed && effectiveCodeTab === "js"
-                    }
-                    onClick={() => {
-                      setCodeTab("js");
-                      setInspectorCollapsed(false);
-                    }}
+                    aria-selected={effectiveCodeTab === "js"}
+                    onClick={() => setCodeTab("js")}
                   >
                     {t("tabJs")}
                   </button>
@@ -512,13 +546,8 @@ export default function FrontendSpecsPage() {
                   type="button"
                   role="tab"
                   className="fs-code-tab"
-                  aria-selected={
-                    !inspectorCollapsed && effectiveCodeTab === "vars"
-                  }
-                  onClick={() => {
-                    setCodeTab("vars");
-                    setInspectorCollapsed(false);
-                  }}
+                  aria-selected={effectiveCodeTab === "vars"}
+                  onClick={() => setCodeTab("vars")}
                 >
                   {t("tabVars")}
                 </button>
@@ -526,31 +555,25 @@ export default function FrontendSpecsPage() {
                   type="button"
                   role="tab"
                   className="fs-code-tab"
-                  aria-selected={
-                    !inspectorCollapsed && effectiveCodeTab === "spec"
-                  }
-                  onClick={() => {
-                    setCodeTab("spec");
-                    setInspectorCollapsed(false);
-                  }}
+                  aria-selected={effectiveCodeTab === "spec"}
+                  onClick={() => setCodeTab("spec")}
                 >
                   {t("tabSpec")}
                 </button>
               </div>
 
               <div className="fs-code-actions">
-                {!inspectorCollapsed &&
-                  (effectiveCodeTab === "html" ||
-                    effectiveCodeTab === "css") && (
-                    <label className="fs-check-inline">
-                      <input
-                        type="checkbox"
-                        checked={includeCssVars}
-                        onChange={(e) => setIncludeCssVars(e.target.checked)}
-                      />
-                      <span>{t("includeVars")}</span>
-                    </label>
-                  )}
+                {(effectiveCodeTab === "html" ||
+                  effectiveCodeTab === "css") && (
+                  <label className="fs-check-inline">
+                    <input
+                      type="checkbox"
+                      checked={includeCssVars}
+                      onChange={(e) => setIncludeCssVars(e.target.checked)}
+                    />
+                    <span>{t("includeVars")}</span>
+                  </label>
+                )}
                 <button
                   type="button"
                   className="fs-btn"
@@ -575,79 +598,51 @@ export default function FrontendSpecsPage() {
                   <Sparkles size={13} aria-hidden="true" />
                   {t("copyForAi")}
                 </button>
-                <button
-                  type="button"
-                  className="fs-btn fs-btn--icon"
-                  aria-expanded={!inspectorCollapsed}
-                  title={
-                    inspectorCollapsed
-                      ? t("expandInspector")
-                      : t("collapseInspector")
-                  }
-                  aria-label={
-                    inspectorCollapsed
-                      ? t("expandInspector")
-                      : t("collapseInspector")
-                  }
-                  onClick={() => setInspectorCollapsed((prev) => !prev)}
-                >
-                  {inspectorCollapsed ? (
-                    <ChevronUp size={14} aria-hidden="true" />
-                  ) : (
-                    <ChevronDown size={14} aria-hidden="true" />
-                  )}
-                </button>
               </div>
             </div>
-
-            {!inspectorCollapsed && (
-              <div
-                ref={codeViewerRef}
-                className="fs-inspector-body"
-                tabIndex={0}
-                aria-label={effectiveCodeTab.toUpperCase()}
-              >
-                {effectiveCodeTab === "spec" ? (
-                  <div className="fs-spec-grid">
-                    <div className="fs-spec-col">
-                      <h4>{t("specStates")}</h4>
-                      <ul>
-                        {(activeItem.specs.states ?? []).map((entry, idx) => (
-                          <li key={idx}>{entry}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="fs-spec-col">
-                      <h4>{t("specA11y")}</h4>
-                      <ul>
-                        {(activeItem.specs.accessibility ?? []).map(
-                          (entry, idx) => (
-                            <li key={idx}>{entry}</li>
-                          ),
-                        )}
-                      </ul>
-                    </div>
-                    <div className="fs-spec-col is-anti">
-                      <h4>{t("specAntiPatterns")}</h4>
-                      <ul>
-                        {(activeItem.specs.antiPatterns ?? []).map(
-                          (entry, idx) => (
-                            <li key={idx}>{entry}</li>
-                          ),
-                        )}
-                      </ul>
-                    </div>
-                  </div>
-                ) : (
-                  <pre className="fs-code-pre">
-                    <code>{activeCodeContent}</code>
-                  </pre>
-                )}
+          }
+        >
+          {effectiveCodeTab === "spec" ? (
+            <div className="fs-modal-spec">
+              <p className="fs-modal-summary">
+                {isZh ? activeItem.summary : activeItem.summaryEn}
+              </p>
+              <div className="fs-spec-grid">
+                <div className="fs-spec-col">
+                  <h4>{t("specStates")}</h4>
+                  <ul>
+                    {(activeItem.specs.states ?? []).map((entry, idx) => (
+                      <li key={idx}>{entry}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="fs-spec-col">
+                  <h4>{t("specA11y")}</h4>
+                  <ul>
+                    {(activeItem.specs.accessibility ?? []).map(
+                      (entry, idx) => (
+                        <li key={idx}>{entry}</li>
+                      ),
+                    )}
+                  </ul>
+                </div>
+                <div className="fs-spec-col is-anti">
+                  <h4>{t("specAntiPatterns")}</h4>
+                  <ul>
+                    {(activeItem.specs.antiPatterns ?? []).map((entry, idx) => (
+                      <li key={idx}>{entry}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            )}
-          </div>
-        </section>
-      </div>
+            </div>
+          ) : (
+            <pre className="fs-code-pre" tabIndex={0}>
+              <code>{activeCodeContent}</code>
+            </pre>
+          )}
+        </Modal>
+      )}
     </ToolPageLayout>
   );
 }

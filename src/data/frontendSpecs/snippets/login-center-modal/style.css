@@ -1,5 +1,5 @@
 .lcm-page {
-  min-height: 310px;
+  min-height: calc(100vh - 32px);
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: var(--font-size-base, 14px);
   color: var(--color-text, #0f172a);
