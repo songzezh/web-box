@@ -16,14 +16,17 @@ export {
   getColorRoleHex,
 } from "./tokens.ts";
 export {
+  serializeCopyForAi,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
 } from "./serializer.ts";
 export {
   isJapaneseMarkdown,
   legacyRecordToDesignSystemSpec,
+  parseDesignSpecJsonImport,
   parseMarkdownToDesignSpec,
   translateJapaneseDesignTermsToEnglish,
+  validateDesignSystemSpec,
 } from "./parser.ts";
 export {
   applyPaletteColorsToSpec,

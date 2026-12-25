@@ -38,6 +38,15 @@ export const designMdGuide: LocalizedToolGuide = {
     ],
     shortcuts: [
       {
+        keys: "Ctrl / Cmd + Z",
+        action:
+          "Undo the latest spec edit, color import, or JSON import (ignored inside text inputs)",
+      },
+      {
+        keys: "Ctrl / Cmd + Shift + Z",
+        action: "Redo an undone specification change",
+      },
+      {
         keys: "Tab / Shift + Tab",
         action:
           "Navigate compact toolbar controls, editor section tabs, and preview stage tabs via keyboard",
@@ -85,6 +94,14 @@ export const designMdGuide: LocalizedToolGuide = {
       },
     ],
     shortcuts: [
+      {
+        keys: "Ctrl / Cmd + Z",
+        action: "撤销最近一次规范编辑、色板导入或 JSON 导入（输入框聚焦时自动避让）",
+      },
+      {
+        keys: "Ctrl / Cmd + Shift + Z",
+        action: "重做已撤销的规范变更",
+      },
       {
         keys: "Tab / Shift + Tab",
         action: "通过键盘在顶部工具栏、左侧配置分组与右侧预览视图之间切换焦点",

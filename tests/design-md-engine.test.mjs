@@ -27,13 +27,16 @@ import {
   isJapaneseMarkdown,
   legacyRecordToDesignSystemSpec,
   mergeFrontendSpecIntoDesignSpec,
+  parseDesignSpecJsonImport,
   parseMarkdownToDesignSpec,
   resetDesignMdSessionStore,
   resolveOnColorInk,
+  serializeCopyForAi,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
   translateJapaneseDesignTermsToEnglish,
   updateDesignMdSession,
+  validateDesignSystemSpec,
 } from "../src/utils/designMd/index.ts";
 import { parseDesignMdToTypographySpec } from "../src/utils/typography/designMdBridge.ts";
 
@@ -338,4 +341,48 @@ test("mergeFrontendSpecIntoDesignSpec routes component rules and deduplicates an
   assert.equal(getDesignMdSessionSnapshot().customSpecs.length, 1);
   resetDesignMdSessionStore();
   assert.equal(getDesignMdSessionSnapshot().customSpecs.length, 0);
+});
+
+test("parseDesignSpecJsonImport handles single v2, batch bundle v2, and rejects malformed JSON safely", () => {
+  const preset = getDesignMdPresetById("wafuu-editorial-serif");
+  assert.ok(preset);
+
+  // Single v2 round-trip
+  const singleJson = serializeDesignSpecToJson(preset);
+  const importedSingle = parseDesignSpecJsonImport(singleJson);
+  assert.equal(importedSingle.length, 1);
+  assert.equal(importedSingle[0].name, "Wafuu Editorial Serif");
+  assert.equal(importedSingle[0].isPreset, false);
+
+  // Batch bundle v2 round-trip (matches handleExportLegacyBackup format)
+  const bundleJson = JSON.stringify({
+    schema: "web-box:design-spec-bundle:v2",
+    exportedAt: new Date().toISOString(),
+    specs: [preset, getDesignMdPresetById("dark-developer-terminal")],
+  });
+  const importedBundle = parseDesignSpecJsonImport(bundleJson);
+  assert.equal(importedBundle.length, 2);
+  assert.equal(importedBundle[1].colorMode, "dark");
+
+  // Partial v2 object safely fills missing nested fields without crashing
+  const partialValidated = validateDesignSystemSpec({
+    name: "Minimal Partial Spec",
+    colorMode: "dark",
+  });
+  assert.equal(partialValidated.name, "Minimal Partial Spec");
+  assert.ok(partialValidated.colors.length >= 8);
+  assert.ok(partialValidated.components.navigation.length > 0);
+
+  // Rejects invalid / nameless payloads
+  assert.throws(() => validateDesignSystemSpec({}));
+  assert.throws(() => parseDesignSpecJsonImport('{"schema":"unknown"}'));
+
+  // Copy for AI bundles CSS vars, WCAG contrast baseline, and DESIGN.md
+  const aiEn = serializeCopyForAi(preset, "en");
+  const aiZh = serializeCopyForAi(preset, "zh");
+  assert.match(aiEn, /# AI Design System Integration Spec:/);
+  assert.match(aiEn, /--color-primary:/);
+  assert.match(aiEn, /WCAG 2\.1 Contrast Baseline/);
+  assert.match(aiZh, /# AI 设计系统集成指令：/);
+  assert.match(aiZh, /WCAG 2\.1 对比度基线/);
 });

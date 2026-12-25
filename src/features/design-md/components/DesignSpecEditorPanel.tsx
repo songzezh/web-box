@@ -7,8 +7,9 @@
  * Design.md 生成工具左栏结构化编辑面板：涵盖基础定位、语义色板、CJK 排版（含一键跳转排版实验室）、
  * 布局圆角阴影与组件/红线规范；内置预设强制只读保护，一键 Fork 后即可自由编辑。
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CopyPlus, Lock, Palette, Plus, Trash2, Type } from "lucide-react";
+import { normalizeHex } from "../../color-palette/colorMath";
 import { useColorBridge } from "../../color-palette/colorBridge";
 import { useColorTray } from "../../color-palette/useColorTray";
 import type {
@@ -54,9 +55,17 @@ export default function DesignSpecEditorPanel({
 }: DesignSpecEditorPanelProps) {
   const { zh, label } = useDesignMdTranslation();
   const [section, setSection] = useState<EditorSection>("basics");
+  const scrollRef = useRef<HTMLDivElement>(null);
   const { recentPalette } = useColorBridge();
   const { colors: trayColors } = useColorTray();
   const readOnly = spec.isPreset;
+
+  const handleSelectSection = (next: EditorSection) => {
+    setSection(next);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  };
 
   const updateColor = (index: number, patch: Partial<DesignColorRole>) => {
     if (readOnly) return;
@@ -135,7 +144,7 @@ export default function DesignSpecEditorPanel({
               role="tab"
               className={`dm-section-tab${section === tab ? " is-active" : ""}`}
               aria-selected={section === tab}
-              onClick={() => setSection(tab)}
+              onClick={() => handleSelectSection(tab)}
             >
               {label(`section.${tab}`)}
             </button>
@@ -143,7 +152,7 @@ export default function DesignSpecEditorPanel({
         )}
       </div>
 
-      <div className="dm-editor-scroll">
+      <div ref={scrollRef} className="dm-editor-scroll">
         {section === "basics" && (
           <div className="dm-field-group">
             <label className="dm-field">
@@ -344,11 +353,20 @@ export default function DesignSpecEditorPanel({
                       type="text"
                       className="dm-mono dm-color-hex-input"
                       aria-label={`${color.role} hex`}
+                      aria-invalid={
+                        !readOnly && !normalizeHex(color.hex) ? true : undefined
+                      }
                       disabled={readOnly}
                       value={color.hex}
                       onChange={(e) =>
                         updateColor(idx, { hex: e.target.value })
                       }
+                      onBlur={(e) => {
+                        const normalized = normalizeHex(e.target.value);
+                        if (normalized && normalized !== color.hex) {
+                          updateColor(idx, { hex: normalized });
+                        }
+                      }}
                     />
                   </div>
                   {!readOnly && idx >= 8 && (
@@ -731,6 +749,25 @@ export default function DesignSpecEditorPanel({
                   onChange((prev) => ({
                     ...prev,
                     components: { ...prev.components, inputs: e.target.value },
+                    updatedAt: new Date().toISOString(),
+                  }))
+                }
+              />
+            </label>
+
+            <label className="dm-field">
+              <span>{label("field.navigationRule")}</span>
+              <textarea
+                rows={2}
+                disabled={readOnly}
+                value={spec.components.navigation}
+                onChange={(e) =>
+                  onChange((prev) => ({
+                    ...prev,
+                    components: {
+                      ...prev.components,
+                      navigation: e.target.value,
+                    },
                     updatedAt: new Date().toISOString(),
                   }))
                 }

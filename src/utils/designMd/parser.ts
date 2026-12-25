@@ -6,7 +6,9 @@
  * 翻译规范化为英文）及旧版 DesignMdRecord 无损适配器。
  */
 import { normalizeHex } from "../../features/color-palette/colorMath.ts";
+import { parseDesignMdLibrary } from "../../features/design-md/domain.ts";
 import type { DesignMdRecord } from "../../features/design-md/types.ts";
+import { DESIGN_MD_PRESETS } from "../../data/designMdPresets.ts";
 import type {
   DesignColorRole,
   DesignMdDensity,
@@ -591,4 +593,246 @@ export function legacyRecordToDesignSystemSpec(
     legacyRawContent: record.content,
     updatedAt: record.updatedAt || record.createdAt,
   };
+}
+
+const VALID_CATEGORIES = new Set<DesignMdStyleCategory>([
+  "editorial",
+  "saas",
+  "enterprise",
+  "academic",
+  "reading",
+  "developer",
+  "custom",
+]);
+
+const VALID_DENSITIES = new Set<DesignMdDensity>([
+  "compact",
+  "comfortable",
+  "spacious",
+]);
+
+/**
+ * Runtime validator & normalizer for untrusted/imported DesignSystemSpec JSON objects.
+ * Prevents malformed or partial JSON from crashing the workbench UI.
+ */
+export function validateDesignSystemSpec(raw: unknown): DesignSystemSpec {
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Invalid DesignSystemSpec object");
+  }
+  const obj = raw as Record<string, unknown>;
+  const name = typeof obj.name === "string" ? obj.name.trim() : "";
+  if (!name) {
+    throw new Error("DesignSystemSpec missing required name");
+  }
+
+  const fallback = DESIGN_MD_PRESETS[0];
+  const colorMode: "light" | "dark" =
+    obj.colorMode === "dark" ? "dark" : "light";
+  const category: DesignMdStyleCategory =
+    typeof obj.category === "string" &&
+    VALID_CATEGORIES.has(obj.category as DesignMdStyleCategory)
+      ? (obj.category as DesignMdStyleCategory)
+      : "custom";
+
+  const rawColors = Array.isArray(obj.colors) ? obj.colors : [];
+  const colors: DesignColorRole[] = rawColors
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+    .map((item, idx) => {
+      const hex = safeHex(
+        typeof item.hex === "string" ? item.hex : undefined,
+        fallback.colors[idx % fallback.colors.length].hex,
+      );
+      return {
+        role:
+          typeof item.role === "string" && item.role.trim()
+            ? item.role.trim()
+            : `color${idx + 1}`,
+        name:
+          typeof item.name === "string" && item.name.trim()
+            ? item.name.trim()
+            : `Color ${idx + 1}`,
+        nameZh: typeof item.nameZh === "string" ? item.nameZh : undefined,
+        hex,
+        usage:
+          typeof item.usage === "string" ? item.usage : "Semantic color role.",
+        usageZh: typeof item.usageZh === "string" ? item.usageZh : undefined,
+      };
+    });
+
+  const rawTypo =
+    obj.typography && typeof obj.typography === "object"
+      ? (obj.typography as Record<string, unknown>)
+      : {};
+  const typography = {
+    cjkCategory:
+      rawTypo.cjkCategory === "serif" ||
+      rawTypo.cjkCategory === "mono" ||
+      rawTypo.cjkCategory === "sans"
+        ? rawTypo.cjkCategory
+        : fallback.typography.cjkCategory,
+    headingFontStack:
+      typeof rawTypo.headingFontStack === "string" &&
+      rawTypo.headingFontStack.trim()
+        ? rawTypo.headingFontStack.trim()
+        : fallback.typography.headingFontStack,
+    bodyFontStack:
+      typeof rawTypo.bodyFontStack === "string" && rawTypo.bodyFontStack.trim()
+        ? rawTypo.bodyFontStack.trim()
+        : fallback.typography.bodyFontStack,
+    monoFontStack:
+      typeof rawTypo.monoFontStack === "string" && rawTypo.monoFontStack.trim()
+        ? rawTypo.monoFontStack.trim()
+        : fallback.typography.monoFontStack,
+    baseSizePx:
+      typeof rawTypo.baseSizePx === "number" &&
+      Number.isFinite(rawTypo.baseSizePx)
+        ? Math.max(12, Math.min(22, Math.round(rawTypo.baseSizePx)))
+        : fallback.typography.baseSizePx,
+    lineHeight:
+      typeof rawTypo.lineHeight === "number" &&
+      Number.isFinite(rawTypo.lineHeight)
+        ? Math.max(1.2, Math.min(2.2, rawTypo.lineHeight))
+        : fallback.typography.lineHeight,
+    letterSpacing:
+      typeof rawTypo.letterSpacing === "string"
+        ? rawTypo.letterSpacing
+        : fallback.typography.letterSpacing,
+    cjkRules: Array.isArray(rawTypo.cjkRules)
+      ? rawTypo.cjkRules.filter((r): r is string => typeof r === "string" && r.trim().length > 0)
+      : [...fallback.typography.cjkRules],
+  };
+
+  const rawLayout =
+    obj.layout && typeof obj.layout === "object"
+      ? (obj.layout as Record<string, unknown>)
+      : {};
+  const layout = {
+    spacingUnitPx:
+      typeof rawLayout.spacingUnitPx === "number" &&
+      Number.isFinite(rawLayout.spacingUnitPx)
+        ? Math.max(2, Math.min(16, Math.round(rawLayout.spacingUnitPx)))
+        : fallback.layout.spacingUnitPx,
+    maxWidthPx:
+      typeof rawLayout.maxWidthPx === "number" &&
+      Number.isFinite(rawLayout.maxWidthPx)
+        ? Math.max(640, Math.min(2000, Math.round(rawLayout.maxWidthPx)))
+        : fallback.layout.maxWidthPx,
+    density:
+      typeof rawLayout.density === "string" &&
+      VALID_DENSITIES.has(rawLayout.density as DesignMdDensity)
+        ? (rawLayout.density as DesignMdDensity)
+        : fallback.layout.density,
+    radiusSm:
+      typeof rawLayout.radiusSm === "string" && rawLayout.radiusSm.trim()
+        ? rawLayout.radiusSm.trim()
+        : fallback.layout.radiusSm,
+    radiusMd:
+      typeof rawLayout.radiusMd === "string" && rawLayout.radiusMd.trim()
+        ? rawLayout.radiusMd.trim()
+        : fallback.layout.radiusMd,
+    radiusLg:
+      typeof rawLayout.radiusLg === "string" && rawLayout.radiusLg.trim()
+        ? rawLayout.radiusLg.trim()
+        : fallback.layout.radiusLg,
+    shadowSm:
+      typeof rawLayout.shadowSm === "string"
+        ? rawLayout.shadowSm
+        : fallback.layout.shadowSm,
+    shadowMd:
+      typeof rawLayout.shadowMd === "string"
+        ? rawLayout.shadowMd
+        : fallback.layout.shadowMd,
+  };
+
+  const rawComp =
+    obj.components && typeof obj.components === "object"
+      ? (obj.components as Record<string, unknown>)
+      : {};
+  const components = {
+    buttons:
+      typeof rawComp.buttons === "string" && rawComp.buttons.trim()
+        ? rawComp.buttons.trim()
+        : fallback.components.buttons,
+    cards:
+      typeof rawComp.cards === "string" && rawComp.cards.trim()
+        ? rawComp.cards.trim()
+        : fallback.components.cards,
+    inputs:
+      typeof rawComp.inputs === "string" && rawComp.inputs.trim()
+        ? rawComp.inputs.trim()
+        : fallback.components.inputs,
+    navigation:
+      typeof rawComp.navigation === "string" && rawComp.navigation.trim()
+        ? rawComp.navigation.trim()
+        : fallback.components.navigation,
+  };
+
+  const nextId =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `imported-${Date.now()}`;
+
+  return {
+    id: nextId,
+    name,
+    nameZh: typeof obj.nameZh === "string" ? obj.nameZh : undefined,
+    positioning:
+      typeof obj.positioning === "string" && obj.positioning.trim()
+        ? obj.positioning.trim()
+        : `Imported design system specification for ${name}.`,
+    positioningZh:
+      typeof obj.positioningZh === "string" ? obj.positioningZh : undefined,
+    category,
+    colorMode,
+    isPreset: false,
+    sourceUrl: typeof obj.sourceUrl === "string" ? obj.sourceUrl : undefined,
+    tags: Array.isArray(obj.tags)
+      ? obj.tags.filter((t): t is string => typeof t === "string" && t.trim().length > 0)
+      : [colorMode, "imported"],
+    colors: colors.length > 0 ? colors : structuredClone(fallback.colors),
+    typography,
+    layout,
+    components,
+    dos: Array.isArray(obj.dos)
+      ? obj.dos.filter((d): d is string => typeof d === "string" && d.trim().length > 0)
+      : [...fallback.dos],
+    donts: Array.isArray(obj.donts)
+      ? obj.donts.filter((d): d is string => typeof d === "string" && d.trim().length > 0)
+      : [...fallback.donts],
+    legacyRawContent:
+      typeof obj.legacyRawContent === "string" ? obj.legacyRawContent : undefined,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Parse any supported Design.md JSON file:
+ * - Single v2 spec (`schema: "web-box:design-spec:v2"`)
+ * - Batch v2 backup bundle (`schema: "web-box:design-spec-bundle:v2"`)
+ * - Legacy v1 Design.md library or v2 Prompt & Skill backup
+ */
+export function parseDesignSpecJsonImport(rawText: string): DesignSystemSpec[] {
+  const parsed = JSON.parse(rawText) as unknown;
+  if (!parsed || typeof parsed !== "object") {
+    throw new Error("Invalid JSON payload");
+  }
+  const obj = parsed as Record<string, unknown>;
+
+  if (obj.schema === "web-box:design-spec:v2" && obj.spec) {
+    return [validateDesignSystemSpec(obj.spec)];
+  }
+
+  if (obj.schema === "web-box:design-spec-bundle:v2" && Array.isArray(obj.specs)) {
+    const validated = obj.specs.map((item) => validateDesignSystemSpec(item));
+    if (validated.length === 0) {
+      throw new Error("Empty spec bundle");
+    }
+    return validated;
+  }
+
+  const legacyLib = parseDesignMdLibrary(parsed);
+  if (legacyLib.records.length === 0) {
+    throw new Error("No design records found in backup");
+  }
+  return legacyLib.records.map((rec) => legacyRecordToDesignSystemSpec(rec));
 }

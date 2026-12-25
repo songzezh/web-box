@@ -10,7 +10,7 @@
  * 2. 设计令牌标本与 WCAG 2.1 对比度审计
  * 3. 固定高度零抖动生成源码区（支持中/英文 DESIGN.md、`:root` CSS Variables 与 JSON）
  */
-import { type CSSProperties, useMemo, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   Code2,
@@ -20,6 +20,7 @@ import {
   Palette,
   ShieldCheck,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 import type {
   DesignMdExportLocale,
@@ -30,13 +31,14 @@ import {
   designSystemSpecToScopedStyle,
   evaluateSpecContrast,
   resolveOnColorInk,
+  serializeCopyForAi,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
 } from "../../../utils/designMd";
 import { useDesignMdTranslation } from "../i18n";
 
 export type PreviewStageTab = "preview" | "tokens" | "code";
-type CodeFormat = "markdown" | "css" | "json";
+type CodeFormat = "markdown" | "css" | "json" | "original";
 
 export interface DesignSpecPreviewStageProps {
   spec: DesignSystemSpec;
@@ -60,6 +62,20 @@ export default function DesignSpecPreviewStage({
   const { zh, label } = useDesignMdTranslation();
   const [codeFormat, setCodeFormat] = useState<CodeFormat>("markdown");
   const [copiedCode, setCopiedCode] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const effectiveCodeFormat: CodeFormat =
+    codeFormat === "original" && !spec.legacyRawContent
+      ? "markdown"
+      : codeFormat;
 
   const scopedStyle = useMemo(
     () => designSystemSpecToScopedStyle(spec) as CSSProperties,
@@ -68,16 +84,18 @@ export default function DesignSpecPreviewStage({
   const contrastChecks = useMemo(() => evaluateSpecContrast(spec), [spec]);
 
   const generatedCode = useMemo(() => {
-    switch (codeFormat) {
+    switch (effectiveCodeFormat) {
       case "css":
         return designSystemSpecToCssVariables(spec);
       case "json":
         return serializeDesignSpecToJson(spec);
+      case "original":
+        return spec.legacyRawContent ?? "";
       case "markdown":
       default:
         return serializeDesignSpecToMarkdown(spec, exportLocale);
     }
-  }, [spec, codeFormat, exportLocale]);
+  }, [spec, effectiveCodeFormat, exportLocale]);
 
   const downloadMeta = useMemo(() => {
     const slug =
@@ -85,22 +103,38 @@ export default function DesignSpecPreviewStage({
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "") || "design-system";
-    if (codeFormat === "css") {
+    if (effectiveCodeFormat === "css") {
       return { fileName: `${slug}-tokens.css`, mime: "text/css;charset=utf-8" };
     }
-    if (codeFormat === "json") {
+    if (effectiveCodeFormat === "json") {
       return {
         fileName: `${slug}.design-spec.json`,
         mime: "application/json;charset=utf-8",
       };
     }
+    if (effectiveCodeFormat === "original") {
+      return {
+        fileName: `${slug}-original.md`,
+        mime: "text/markdown;charset=utf-8",
+      };
+    }
     return { fileName: "DESIGN.md", mime: "text/markdown;charset=utf-8" };
-  }, [spec.name, codeFormat]);
+  }, [spec.name, effectiveCodeFormat]);
 
   const handleCopyCode = () => {
     onCopyText(generatedCode);
     setCopiedCode(true);
-    window.setTimeout(() => setCopiedCode(false), 1600);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedCode(false);
+      copyTimerRef.current = null;
+    }, 1600);
+  };
+
+  const handleCopyForAi = () => {
+    onCopyText(serializeCopyForAi(spec, exportLocale));
   };
 
   const displayName = zh ? spec.nameZh || spec.name : spec.name;
@@ -436,17 +470,28 @@ export default function DesignSpecPreviewStage({
                   key={fmt}
                   type="button"
                   role="tab"
-                  className={`dm-seg-btn${codeFormat === fmt ? " is-active" : ""}`}
-                  aria-selected={codeFormat === fmt}
+                  className={`dm-seg-btn${effectiveCodeFormat === fmt ? " is-active" : ""}`}
+                  aria-selected={effectiveCodeFormat === fmt}
                   onClick={() => setCodeFormat(fmt)}
                 >
                   {label(`format.${fmt}`)}
                 </button>
               ))}
+              {spec.legacyRawContent && (
+                <button
+                  type="button"
+                  role="tab"
+                  className={`dm-seg-btn${effectiveCodeFormat === "original" ? " is-active" : ""}`}
+                  aria-selected={effectiveCodeFormat === "original"}
+                  onClick={() => setCodeFormat("original")}
+                >
+                  {label("format.original")}
+                </button>
+              )}
             </div>
 
             <div className="dm-code-actions">
-              {codeFormat === "markdown" && (
+              {effectiveCodeFormat === "markdown" && (
                 <div
                   className="dm-segmented"
                   role="group"
@@ -482,6 +527,15 @@ export default function DesignSpecPreviewStage({
                   <Copy size={13} aria-hidden="true" />
                 )}
                 {label(copiedCode ? "copied" : "copy")}
+              </button>
+
+              <button
+                type="button"
+                className="dm-btn dm-btn--accent dm-btn--sm"
+                onClick={handleCopyForAi}
+              >
+                <Sparkles size={13} aria-hidden="true" />
+                {label("copyForAi")}
               </button>
 
               <button

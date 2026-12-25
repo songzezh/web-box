@@ -113,9 +113,14 @@
   cursor: pointer;
 }
 
-.dm-icon-btn:hover {
+.dm-icon-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  color: var(--color-danger);
+  color: var(--color-text-primary);
+}
+
+.dm-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .dm-segmented {
@@ -401,6 +406,10 @@
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 12px;
+}
+
+.dm-color-hex-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
 }
 
 .dm-typo-callout {

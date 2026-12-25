@@ -10,7 +10,7 @@
  * 结构化表单与 Fork 保护、局部作用域隔离实时 UI 预览、WCAG 对比度审计、中英双语确定性导出、
  * 外部 .md（含日文自动英译）导入及旧版 localStorage 存量只读恢复导出。
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArchiveRestore,
@@ -18,8 +18,11 @@ import {
   CopyPlus,
   Download,
   Layers,
+  Redo2,
+  Sparkles,
   Trash2,
   Type,
+  Undo2,
   Upload,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -30,6 +33,7 @@ import {
   forkDesignSystemSpec,
 } from "../../data/designMdPresets";
 import { useTheme } from "../../hooks/useTheme";
+import { isEditableKeyboardTarget, useUndoRedo } from "../../hooks/useUndoRedo";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import type {
   DesignMdExportLocale,
@@ -47,7 +51,9 @@ import {
   getDesignMdSessionSnapshot,
   legacyRecordToDesignSystemSpec,
   mergeFrontendSpecIntoDesignSpec,
+  parseDesignSpecJsonImport,
   parseMarkdownToDesignSpec,
+  serializeCopyForAi,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
   updateDesignMdSession,
@@ -135,6 +141,7 @@ export default function DesignMdGenerator() {
   const [activeTab, setActiveTab] = useState<PreviewStageTab>("preview");
   const exportLocale: DesignMdExportLocale =
     exportLocaleOverride ?? (zh ? "zh" : "en");
+  const history = useUndoRedo<DesignSystemSpec[]>({ maxHistory: 30 });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const consumedLocationKey = useRef<string | null>(null);
@@ -344,6 +351,7 @@ export default function DesignMdGenerator() {
 
   const handleImportColors = (hexColors: readonly string[]) => {
     if (hexColors.length === 0) return;
+    history.pushSnapshot(structuredClone(customSpecs));
     if (activeSpec.isPreset) {
       const forked = forkDesignSystemSpec(activeSpec);
       const next = applyPaletteColorsToSpec(forked, hexColors);
@@ -369,10 +377,50 @@ export default function DesignMdGenerator() {
     updater: (prev: DesignSystemSpec) => DesignSystemSpec,
   ) => {
     if (activeSpec.isPreset) return;
+    history.pushSnapshot(structuredClone(customSpecs));
     setCustomSpecs((prev) =>
       prev.map((item) => (item.id === activeSpec.id ? updater(item) : item)),
     );
   };
+
+  const handleUndo = useCallback(() => {
+    const prevSpecs = history.undo(
+      structuredClone(getDesignMdSessionSnapshot().customSpecs),
+    );
+    if (!prevSpecs) return;
+    updateDesignMdSession((prev) => ({
+      ...prev,
+      customSpecs: prevSpecs,
+    }));
+  }, [history]);
+
+  const handleRedo = useCallback(() => {
+    const nextSpecs = history.redo(
+      structuredClone(getDesignMdSessionSnapshot().customSpecs),
+    );
+    if (!nextSpecs) return;
+    updateDesignMdSession((prev) => ({
+      ...prev,
+      customSpecs: nextSpecs,
+    }));
+  }, [history]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      if (isEditableKeyboardTarget(event.target)) return;
+      const key = event.key.toLowerCase();
+      if (key === "z" && !event.shiftKey) {
+        event.preventDefault();
+        handleUndo();
+      } else if (key === "y" || (key === "z" && event.shiftKey)) {
+        event.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleUndo, handleRedo]);
 
   const handleForkActiveSpec = () => {
     const forked = forkDesignSystemSpec(activeSpec);
@@ -403,6 +451,11 @@ export default function DesignMdGenerator() {
     void handleCopyText(md);
   };
 
+  const handleCopyForAi = () => {
+    const prompt = serializeCopyForAi(activeSpec, exportLocale);
+    void handleCopyText(prompt);
+  };
+
   const handleDownloadMarkdown = () => {
     const md = serializeDesignSpecToMarkdown(activeSpec, exportLocale);
     handleDownloadText(md, "DESIGN.md", "text/markdown;charset=utf-8");
@@ -431,35 +484,19 @@ export default function DesignMdGenerator() {
     try {
       const raw = await file.text();
       if (file.name.toLowerCase().endsWith(".json")) {
-        const parsedJson = JSON.parse(raw) as Record<string, unknown>;
-        if (
-          parsedJson.schema === "web-box:design-spec:v2" &&
-          parsedJson.spec &&
-          typeof parsedJson.spec === "object"
-        ) {
-          const importedSpec = {
-            ...(parsedJson.spec as DesignSystemSpec),
-            id: crypto.randomUUID(),
-            isPreset: false,
-          };
-          setCustomSpecs((prev) => [importedSpec, ...prev]);
-          setActiveSpecId(importedSpec.id);
-          toast.success(label("importedSpec", { title: importedSpec.name }));
-          return;
-        }
-        const legacyLib = parseDesignMdLibrary(parsedJson);
-        if (legacyLib.records.length > 0) {
-          const adapted = legacyLib.records.map((rec) =>
-            legacyRecordToDesignSystemSpec(rec),
-          );
-          setCustomSpecs((prev) => [...adapted, ...prev]);
-          setActiveSpecId(adapted[0].id);
+        const importedSpecs = parseDesignSpecJsonImport(raw);
+        history.pushSnapshot(structuredClone(customSpecs));
+        setCustomSpecs((prev) => [...importedSpecs, ...prev]);
+        setActiveSpecId(importedSpecs[0].id);
+        if (importedSpecs.length === 1) {
           toast.success(
-            label("importedLegacyCount", { count: adapted.length }),
+            label("importedSpec", { title: importedSpecs[0].name }),
           );
-          return;
+        } else {
+          toast.success(
+            label("importedLegacyCount", { count: importedSpecs.length }),
+          );
         }
-        toast.error(label("importInvalid"));
         return;
       }
 
@@ -587,6 +624,28 @@ export default function DesignMdGenerator() {
               {label("importFile")}
             </button>
 
+            <button
+              type="button"
+              className="dm-icon-btn"
+              disabled={!history.canUndo}
+              onClick={handleUndo}
+              title={label("undo")}
+              aria-label={label("undo")}
+            >
+              <Undo2 size={14} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="dm-icon-btn"
+              disabled={!history.canRedo}
+              onClick={handleRedo}
+              title={label("redo")}
+              aria-label={label("redo")}
+            >
+              <Redo2 size={14} aria-hidden="true" />
+            </button>
+
             <input
               ref={fileInputRef}
               hidden
@@ -622,6 +681,16 @@ export default function DesignMdGenerator() {
             >
               <Copy size={14} aria-hidden="true" />
               {label("copyContent")}
+            </button>
+
+            <button
+              type="button"
+              className="dm-btn"
+              onClick={handleCopyForAi}
+              title={label("copyForAi")}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              {label("copyForAi")}
             </button>
 
             <button
