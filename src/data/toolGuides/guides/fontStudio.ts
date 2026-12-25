@@ -18,7 +18,7 @@ export const fontStudioGuide: LocalizedToolGuide = {
       {
         title: "Folder & Single-File Dual Mode + LRU Lazy Loading",
         description:
-          "Supports showDirectoryPicker, webkitdirectory fallback, folder drag-and-drop (webkitGetAsEntry), and multi-file selection. Empty directories are pruned automatically. Clicking or navigating with ↑/↓ parses fonts lazily and caches up to 12 FontFace instances via an LRU cache that automatically releases unused memory from document.fonts.",
+          "Supports showDirectoryPicker, webkitdirectory fallback, folder drag-and-drop (webkitGetAsEntry), and multi-file selection. Empty directories are pruned automatically; tree nodes strictly display exact filenames in natural order (folders first) with minimal VF and sync dots. Clicking or navigating with ↑/↓ parses fonts lazily and caches up to 12 FontFace instances via an LRU cache that automatically releases unused memory from document.fonts.",
       },
       {
         title: "font-studio.meta.json Instant Indexing & Chunked Verification",
@@ -75,7 +75,7 @@ export const fontStudioGuide: LocalizedToolGuide = {
       {
         title: "文件夹/单文件双模式 + LRU 懒加载内存缓存",
         description:
-          "统一适配 showDirectoryPicker、webkitdirectory 回退、文件夹拖拽（webkitGetAsEntry）与多文件选择，自动修剪不含字体的空目录；点击或键盘切换时按需读取解析，LRU 缓存最多保留 12 个已解析实例，超限时自动从 document.fonts 释放最久未用字体。",
+          "统一适配 showDirectoryPicker、webkitdirectory 回退、文件夹拖拽（webkitGetAsEntry）与多文件选择，自动修剪不含字体的空目录；目录树节点严格以真实文件名（自然排序、文件夹优先）作为唯一主展示文本，右侧仅保留极简同步微点与可变字体 VF 小标；点击或键盘切换时按需读取解析，LRU 缓存最多保留 12 个已解析实例，超限时自动从 document.fonts 释放最久未用字体。",
       },
       {
         title: "font-studio.meta.json 秒开索引与后台分段校验",

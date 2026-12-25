@@ -242,10 +242,13 @@ export function buildFontTreeFromEntries(
     });
   }
 
+  const naturalCompare = (a: string, b: string) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+
   function finalize(dir: MutableDir): FontTreeNode[] {
     const dirNodes: FontTreeNode[] = [];
     const sortedDirs = Array.from(dir.dirs.values()).sort((a, b) =>
-      a.name.localeCompare(b.name),
+      naturalCompare(a.name, b.name),
     );
     for (const sub of sortedDirs) {
       const children = finalize(sub);
@@ -267,7 +270,7 @@ export function buildFontTreeFromEntries(
     }
 
     const sortedFonts = [...dir.fonts].sort((a, b) =>
-      a.name.localeCompare(b.name),
+      naturalCompare(a.name, b.name),
     );
     return [...dirNodes, ...sortedFonts];
   }

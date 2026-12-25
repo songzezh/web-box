@@ -451,8 +451,13 @@
 }
 
 @keyframes fs-indeterminate {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(300%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
 }
 
 .fs-tree-root-bar {
@@ -494,10 +499,11 @@
 
 .fs-tree-row {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
-  min-height: 30px;
+  gap: 6px;
+  min-height: 28px;
   padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -534,13 +540,6 @@
   color: var(--color-accent-foreground);
 }
 
-.fs-tree-font-meta {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .fs-tree-label {
   flex: 1 1 0;
   min-width: 0;
@@ -548,14 +547,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
-}
-
-.fs-tree-sub {
-  font-size: 10.5px;
-  color: var(--color-text-tertiary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .fs-tree-count {
@@ -569,35 +560,8 @@
 .fs-tree-badges {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
   flex-shrink: 0;
-}
-
-.fs-sync-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.fs-sync-pill--added {
-  background: var(--color-success);
-  color: #ffffff;
-}
-
-.fs-sync-pill--modified {
-  background: var(--color-warning);
-  color: #ffffff;
-}
-
-.fs-sync-pill--missing {
-  background: var(--color-danger);
-  color: #ffffff;
 }
 
 .fs-sync-dot {
@@ -606,6 +570,19 @@
   border-radius: 50%;
   background: var(--color-accent);
   display: inline-block;
+  flex-shrink: 0;
+}
+
+.fs-sync-dot--added {
+  background: var(--color-success);
+}
+
+.fs-sync-dot--modified {
+  background: var(--color-warning);
+}
+
+.fs-sync-dot--missing {
+  background: var(--color-danger);
 }
 
 .fs-sync-dot--loading {
@@ -613,8 +590,15 @@
 }
 
 @keyframes fs-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .fs-sync-badge {

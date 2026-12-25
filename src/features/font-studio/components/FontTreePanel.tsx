@@ -175,13 +175,6 @@ export default function FontTreePanel({
       const isSelected = selectedPath === node.relativePath;
       const isLoading = loadingPath === node.relativePath;
       const isMissing = node.syncStatus === "missing";
-      const formatLabel = (node.entry?.format ?? "unknown").toUpperCase();
-      const subtitle =
-        node.entry?.familyName &&
-        node.entry.familyName.toLowerCase() !==
-          node.name.replace(/\.(ttf|otf|woff2?)$/i, "").toLowerCase()
-          ? node.entry.familyName
-          : null;
 
       return (
         <button
@@ -199,39 +192,32 @@ export default function FontTreePanel({
           onClick={() => onSelectFontNode(node)}
         >
           <FileType size={13} className="fs-tree-icon" aria-hidden="true" />
-          <span className="fs-tree-font-meta">
-            <span className="fs-tree-label">{node.name}</span>
-            {subtitle && <span className="fs-tree-sub">{subtitle}</span>}
-          </span>
+          <span className="fs-tree-label">{node.name}</span>
           <span className="fs-tree-badges">
             {isLoading && <span className="fs-sync-dot fs-sync-dot--loading" />}
             {node.entry?.isVariable && (
               <span className="fs-format-badge fs-format-badge--vf">VF</span>
             )}
-            <span className="fs-format-badge">{formatLabel}</span>
             {node.syncStatus === "added" && (
               <span
-                className="fs-sync-pill fs-sync-pill--added"
+                className="fs-sync-dot fs-sync-dot--added"
                 title={t("statusAdded")}
-              >
-                +
-              </span>
+                aria-label={t("statusAdded")}
+              />
             )}
             {node.syncStatus === "modified" && (
               <span
-                className="fs-sync-pill fs-sync-pill--modified"
+                className="fs-sync-dot fs-sync-dot--modified"
                 title={t("statusModified")}
-              >
-                M
-              </span>
+                aria-label={t("statusModified")}
+              />
             )}
             {node.syncStatus === "missing" && (
               <span
-                className="fs-sync-pill fs-sync-pill--missing"
+                className="fs-sync-dot fs-sync-dot--missing"
                 title={t("statusMissing")}
-              >
-                !
-              </span>
+                aria-label={t("statusMissing")}
+              />
             )}
           </span>
         </button>

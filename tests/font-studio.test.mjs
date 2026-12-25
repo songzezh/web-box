@@ -301,6 +301,17 @@ test("directoryScanner parses/builds font-studio.meta.json, prunes empty dirs, a
   assert.equal(tree[1].name, "Serif");
   assert.equal(tree[1].fontCount, 1);
 
+  // Natural sorting: folders first, numeric filename order (Font-2 before Font-10)
+  const naturalTree = buildFontTreeFromEntries([
+    { relativePath: "Font-10.ttf", fileName: "Font-10.ttf", fileSize: 10, lastModified: 1, format: "ttf" },
+    { relativePath: "Font-2.ttf", fileName: "Font-2.ttf", fileSize: 10, lastModified: 1, format: "ttf" },
+    { relativePath: "Sub/A.otf", fileName: "A.otf", fileSize: 10, lastModified: 1, format: "otf" },
+  ]);
+  assert.deepEqual(
+    naturalTree.map((n) => n.name),
+    ["Sub", "Font-2.ttf", "Font-10.ttf"],
+  );
+
   // Filter by cached family name auto-expands matching branch
   const { filtered, autoExpandIds } = filterFontTree(tree, "Noto Serif");
   assert.equal(filtered.length, 1);
