@@ -1,0 +1,511 @@
+/**
+ * @file Right-column isolated preview & code generation stage for Design.md Generator.
+ * Provides 3 views with zero host-theme pollution:
+ * 1. Scoped Live UI Preview (inline `--dm-*` custom properties strictly scoped to the preview frame)
+ * 2. Design Token Specimen & WCAG 2.1 Contrast Audit
+ * 3. Fixed-height Generated Source Code (DESIGN.md EN/中文, `:root` CSS Variables, JSON)
+ *
+ * Design.md 生成工具右栏隔离预览与源码生成区：
+ * 1. 隔离式实时 UI 渲染（仅内联 `--dm-*` 局部作用域变量，绝不污染宿主明暗主题）
+ * 2. 设计令牌标本与 WCAG 2.1 对比度审计
+ * 3. 固定高度零抖动生成源码区（支持中/英文 DESIGN.md、`:root` CSS Variables 与 JSON）
+ */
+import { type CSSProperties, useMemo, useState } from "react";
+import {
+  Check,
+  Code2,
+  Copy,
+  Download,
+  Eye,
+  Palette,
+  ShieldCheck,
+  ShieldAlert,
+} from "lucide-react";
+import type {
+  DesignMdExportLocale,
+  DesignSystemSpec,
+} from "../../../types/designMd";
+import {
+  designSystemSpecToCssVariables,
+  designSystemSpecToScopedStyle,
+  evaluateSpecContrast,
+  resolveOnColorInk,
+  serializeDesignSpecToJson,
+  serializeDesignSpecToMarkdown,
+} from "../../../utils/designMd";
+import { useDesignMdTranslation } from "../i18n";
+
+export type PreviewStageTab = "preview" | "tokens" | "code";
+type CodeFormat = "markdown" | "css" | "json";
+
+export interface DesignSpecPreviewStageProps {
+  spec: DesignSystemSpec;
+  activeTab: PreviewStageTab;
+  exportLocale: DesignMdExportLocale;
+  onSelectTab: (tab: PreviewStageTab) => void;
+  onSelectExportLocale: (locale: DesignMdExportLocale) => void;
+  onCopyText: (text: string, labelKey?: string) => void;
+  onDownloadText: (text: string, fileName: string, mime: string) => void;
+}
+
+export default function DesignSpecPreviewStage({
+  spec,
+  activeTab,
+  exportLocale,
+  onSelectTab,
+  onSelectExportLocale,
+  onCopyText,
+  onDownloadText,
+}: DesignSpecPreviewStageProps) {
+  const { zh, label } = useDesignMdTranslation();
+  const [codeFormat, setCodeFormat] = useState<CodeFormat>("markdown");
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const scopedStyle = useMemo(
+    () => designSystemSpecToScopedStyle(spec) as CSSProperties,
+    [spec],
+  );
+  const contrastChecks = useMemo(() => evaluateSpecContrast(spec), [spec]);
+
+  const generatedCode = useMemo(() => {
+    switch (codeFormat) {
+      case "css":
+        return designSystemSpecToCssVariables(spec);
+      case "json":
+        return serializeDesignSpecToJson(spec);
+      case "markdown":
+      default:
+        return serializeDesignSpecToMarkdown(spec, exportLocale);
+    }
+  }, [spec, codeFormat, exportLocale]);
+
+  const downloadMeta = useMemo(() => {
+    const slug =
+      spec.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "design-system";
+    if (codeFormat === "css") {
+      return { fileName: `${slug}-tokens.css`, mime: "text/css;charset=utf-8" };
+    }
+    if (codeFormat === "json") {
+      return {
+        fileName: `${slug}.design-spec.json`,
+        mime: "application/json;charset=utf-8",
+      };
+    }
+    return { fileName: "DESIGN.md", mime: "text/markdown;charset=utf-8" };
+  }, [spec.name, codeFormat]);
+
+  const handleCopyCode = () => {
+    onCopyText(generatedCode);
+    setCopiedCode(true);
+    window.setTimeout(() => setCopiedCode(false), 1600);
+  };
+
+  const displayName = zh ? spec.nameZh || spec.name : spec.name;
+  const displayPositioning = zh
+    ? spec.positioningZh || spec.positioning
+    : spec.positioning;
+
+  return (
+    <section className="dm-stage-panel" aria-label={label("previewStageAria")}>
+      {/* Stage header */}
+      <div className="dm-stage-header">
+        <div
+          className="dm-segmented"
+          role="tablist"
+          aria-label={label("stageTabsAria")}
+        >
+          <button
+            type="button"
+            role="tab"
+            className={`dm-seg-btn${activeTab === "preview" ? " is-active" : ""}`}
+            aria-selected={activeTab === "preview"}
+            onClick={() => onSelectTab("preview")}
+          >
+            <Eye size={13} aria-hidden="true" />
+            {label("tab.preview")}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className={`dm-seg-btn${activeTab === "tokens" ? " is-active" : ""}`}
+            aria-selected={activeTab === "tokens"}
+            onClick={() => onSelectTab("tokens")}
+          >
+            <Palette size={13} aria-hidden="true" />
+            {label("tab.tokens")}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className={`dm-seg-btn${activeTab === "code" ? " is-active" : ""}`}
+            aria-selected={activeTab === "code"}
+            onClick={() => onSelectTab("code")}
+          >
+            <Code2 size={13} aria-hidden="true" />
+            {label("tab.code")}
+          </button>
+        </div>
+
+        <div className="dm-stage-meta">
+          <span className="dm-mode-pill">
+            {spec.colorMode === "dark"
+              ? label("mode.dark")
+              : label("mode.light")}
+          </span>
+          <span className="dm-mode-pill dm-mono">
+            {spec.typography.baseSizePx}px · {spec.layout.radiusMd}
+          </span>
+        </div>
+      </div>
+
+      {/* View 1: Scoped Live UI Preview */}
+      {activeTab === "preview" && (
+        <div className="dm-stage-scroll">
+          <div
+            className="dm-scoped-canvas"
+            style={scopedStyle}
+            data-spec-scheme={spec.colorMode}
+          >
+            {/* Simulated Navigation Bar */}
+            <header className="dm-live-nav">
+              <div className="dm-live-brand">
+                <span className="dm-live-logo-dot" aria-hidden="true" />
+                <strong>{displayName}</strong>
+              </div>
+              <nav
+                className="dm-live-nav-links"
+                aria-label="Sample preview navigation"
+              >
+                <span className="is-current">{label("live.navOverview")}</span>
+                <span>{label("live.navTokens")}</span>
+                <span>{label("live.navComponents")}</span>
+              </nav>
+              <button
+                type="button"
+                className="dm-live-btn dm-live-btn--primary"
+              >
+                {label("live.primaryCta")}
+              </button>
+            </header>
+
+            {/* CJK & Latin Editorial / Content Card */}
+            <article className="dm-live-card dm-live-hero-card">
+              <div className="dm-live-kicker">
+                <span>{label(`category.${spec.category}`)}</span>
+                <code className="dm-live-code-chip">
+                  --spacing-unit: {spec.layout.spacingUnitPx}px
+                </code>
+              </div>
+              <h2 className="dm-live-heading">
+                {zh
+                  ? `${displayName} · 设计系统实时渲染样板`
+                  : `${displayName} · Live Design System Specimen`}
+              </h2>
+              <p className="dm-live-body">{displayPositioning}</p>
+              <p className="dm-live-body dm-live-body--muted">
+                {zh
+                  ? "中英混排测试：Design Tokens 驱动所有色彩、字阶（14px–32px）、圆角与阴影，确保 WCAG AA 可读性与视觉层次稳定。"
+                  : "CJK & Latin Mix: 中日英混排与 2026-12-25 等宽数字对齐验证，确保所有组件严格遵循 Design.md 语义变量与可读对比度。"}
+              </p>
+            </article>
+
+            {/* Metric Cards Row */}
+            <div className="dm-live-metrics">
+              <div className="dm-live-card dm-live-metric-card">
+                <span className="dm-live-metric-label">
+                  {label("live.metricContrast")}
+                </span>
+                <strong className="dm-live-metric-val">
+                  {contrastChecks[0]?.ratio.toFixed(2)}:1
+                </strong>
+                <span className="dm-live-metric-sub">
+                  WCAG {contrastChecks[0]?.level ?? "AA"}
+                </span>
+              </div>
+              <div className="dm-live-card dm-live-metric-card">
+                <span className="dm-live-metric-label">
+                  {label("live.metricType")}
+                </span>
+                <strong className="dm-live-metric-val">
+                  {spec.typography.baseSizePx}px / {spec.typography.lineHeight}
+                </strong>
+                <span className="dm-live-metric-sub">
+                  {spec.typography.cjkCategory.toUpperCase()} ·{" "}
+                  {spec.typography.letterSpacing}
+                </span>
+              </div>
+              <div className="dm-live-card dm-live-metric-card">
+                <span className="dm-live-metric-label">
+                  {label("live.metricGrid")}
+                </span>
+                <strong className="dm-live-metric-val">
+                  {spec.layout.spacingUnitPx}px · {spec.layout.maxWidthPx}px
+                </strong>
+                <span className="dm-live-metric-sub">
+                  {label(`density.${spec.layout.density}`)}
+                </span>
+              </div>
+            </div>
+
+            {/* Interactive Controls & Form Card */}
+            <div className="dm-live-card dm-live-controls-card">
+              <div className="dm-live-form-row">
+                <label className="dm-live-field">
+                  <span>{label("live.inputLabel")}</span>
+                  <input
+                    type="text"
+                    readOnly
+                    value={
+                      zh
+                        ? "输入示例：Design.md 语义化表单控件"
+                        : "Sample input: tokenized form field"
+                    }
+                  />
+                </label>
+                <div className="dm-live-btn-group">
+                  <button
+                    type="button"
+                    className="dm-live-btn dm-live-btn--primary"
+                  >
+                    {label("live.btnPrimary")}
+                  </button>
+                  <button
+                    type="button"
+                    className="dm-live-btn dm-live-btn--secondary"
+                  >
+                    {label("live.btnSecondary")}
+                  </button>
+                  <button
+                    type="button"
+                    className="dm-live-btn dm-live-btn--danger"
+                  >
+                    {label("live.btnDanger")}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Guardrail Strip (Do's & Don'ts) */}
+            <div className="dm-live-guardrails">
+              <div className="dm-live-guardrail-box">
+                <strong>DO</strong>
+                <p>{spec.dos[0] ?? "Follow semantic design tokens."}</p>
+              </div>
+              <div className="dm-live-guardrail-box dm-live-guardrail-box--dont">
+                <strong>DON&apos;T</strong>
+                <p>{spec.donts[0] ?? "Avoid un-tokenized ad-hoc styles."}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* View 2: Design Token Specimen & WCAG Contrast Audit */}
+      {activeTab === "tokens" && (
+        <div className="dm-stage-scroll dm-specimen-stack">
+          <div className="dm-specimen-card">
+            <h3 className="dm-specimen-title">{label("specimen.palette")}</h3>
+            <div className="dm-swatch-grid">
+              {spec.colors.map((c, idx) => {
+                const ink = resolveOnColorInk(c.hex);
+                return (
+                  <div key={`${c.role}-${idx}`} className="dm-swatch-item">
+                    <div
+                      className="dm-swatch-chip"
+                      style={{ backgroundColor: c.hex, color: ink }}
+                    >
+                      <span className="dm-mono">{c.hex}</span>
+                    </div>
+                    <div className="dm-swatch-info">
+                      <strong>{zh ? c.nameZh || c.name : c.name}</strong>
+                      <code className="dm-mono">--color-{c.role}</code>
+                      <span>{zh ? c.usageZh || c.usage : c.usage}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="dm-specimen-card">
+            <h3 className="dm-specimen-title">{label("specimen.wcag")}</h3>
+            <div className="dm-wcag-list">
+              {contrastChecks.map((item) => {
+                const pass = item.level === "AAA" || item.level === "AA";
+                return (
+                  <div key={item.id} className="dm-wcag-row">
+                    <div className="dm-wcag-pair">
+                      <span
+                        className="dm-wcag-sample"
+                        style={{
+                          backgroundColor: item.backgroundHex,
+                          color: item.foregroundHex,
+                        }}
+                      >
+                        Aa
+                      </span>
+                      <div>
+                        <div className="dm-wcag-label">
+                          {zh ? item.labelZh : item.label}
+                        </div>
+                        <div className="dm-wcag-hex dm-mono">
+                          {item.foregroundHex} / {item.backgroundHex}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="dm-wcag-score">
+                      <span className="dm-mono">{item.ratio.toFixed(2)}:1</span>
+                      <span
+                        className={`dm-wcag-badge${pass ? " is-pass" : " is-warn"}`}
+                      >
+                        {pass ? (
+                          <ShieldCheck size={12} aria-hidden="true" />
+                        ) : (
+                          <ShieldAlert size={12} aria-hidden="true" />
+                        )}
+                        {item.level}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="dm-specimen-card">
+            <h3 className="dm-specimen-title">{label("specimen.shape")}</h3>
+            <div className="dm-shape-grid">
+              <div className="dm-shape-box">
+                <div
+                  className="dm-shape-demo"
+                  style={{ borderRadius: spec.layout.radiusSm }}
+                >
+                  sm
+                </div>
+                <code className="dm-mono">{spec.layout.radiusSm}</code>
+              </div>
+              <div className="dm-shape-box">
+                <div
+                  className="dm-shape-demo"
+                  style={{ borderRadius: spec.layout.radiusMd }}
+                >
+                  md
+                </div>
+                <code className="dm-mono">{spec.layout.radiusMd}</code>
+              </div>
+              <div className="dm-shape-box">
+                <div
+                  className="dm-shape-demo"
+                  style={{ borderRadius: spec.layout.radiusLg }}
+                >
+                  lg
+                </div>
+                <code className="dm-mono">{spec.layout.radiusLg}</code>
+              </div>
+              <div className="dm-shape-box">
+                <div
+                  className="dm-shape-demo"
+                  style={{
+                    borderRadius: spec.layout.radiusMd,
+                    boxShadow: spec.layout.shadowMd,
+                  }}
+                >
+                  elev
+                </div>
+                <code className="dm-mono">shadow-md</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* View 3: Fixed-Height Generated Code */}
+      {activeTab === "code" && (
+        <div className="dm-code-panel">
+          <div className="dm-code-bar">
+            <div
+              className="dm-segmented"
+              role="tablist"
+              aria-label={label("codeFormatAria")}
+            >
+              {(["markdown", "css", "json"] as const).map((fmt) => (
+                <button
+                  key={fmt}
+                  type="button"
+                  role="tab"
+                  className={`dm-seg-btn${codeFormat === fmt ? " is-active" : ""}`}
+                  aria-selected={codeFormat === fmt}
+                  onClick={() => setCodeFormat(fmt)}
+                >
+                  {label(`format.${fmt}`)}
+                </button>
+              ))}
+            </div>
+
+            <div className="dm-code-actions">
+              {codeFormat === "markdown" && (
+                <div
+                  className="dm-segmented"
+                  role="group"
+                  aria-label={label("exportLocaleAria")}
+                >
+                  <button
+                    type="button"
+                    className={`dm-seg-btn${exportLocale === "en" ? " is-active" : ""}`}
+                    aria-pressed={exportLocale === "en"}
+                    onClick={() => onSelectExportLocale("en")}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    className={`dm-seg-btn${exportLocale === "zh" ? " is-active" : ""}`}
+                    aria-pressed={exportLocale === "zh"}
+                    onClick={() => onSelectExportLocale("zh")}
+                  >
+                    中文
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="dm-btn dm-btn--sm"
+                onClick={handleCopyCode}
+              >
+                {copiedCode ? (
+                  <Check size={13} aria-hidden="true" />
+                ) : (
+                  <Copy size={13} aria-hidden="true" />
+                )}
+                {label(copiedCode ? "copied" : "copy")}
+              </button>
+
+              <button
+                type="button"
+                className="dm-btn dm-btn--sm"
+                onClick={() =>
+                  onDownloadText(
+                    generatedCode,
+                    downloadMeta.fileName,
+                    downloadMeta.mime,
+                  )
+                }
+              >
+                <Download size={13} aria-hidden="true" />
+                {label("download")}
+              </button>
+            </div>
+          </div>
+
+          <pre className="dm-code-box" tabIndex={0}>
+            <code>{generatedCode}</code>
+          </pre>
+        </div>
+      )}
+    </section>
+  );
+}

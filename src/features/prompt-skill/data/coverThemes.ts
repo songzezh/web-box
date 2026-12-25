@@ -1,6 +1,5 @@
 import {
   Crop,
-  FileCode,
   Layers,
   Scan,
   Shapes,
@@ -25,7 +24,6 @@ export const coverThemes = {
 } satisfies Record<PromptSkillTask, { scene: string; icon: typeof Shapes }>;
 
 export function getCoverTheme(task: string, categoryId: string) {
-  if (task === "design-md") return { scene: "design", icon: FileCode };
   const theme = Object.hasOwn(coverThemes, task)
     ? coverThemes[task as PromptSkillTask]
     : { scene: "abstract", icon: Shapes };

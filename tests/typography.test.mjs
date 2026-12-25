@@ -411,7 +411,8 @@ test("DesignMdGenerator consumes typography-writeback reliably under React.Stric
       deletedIds: [],
       migratedLegacyIds: [],
     };
-    storageStub.setItem(DESIGN_MD_STORAGE_KEY, JSON.stringify(initialLibrary));
+    const initialStorageRaw = JSON.stringify(initialLibrary);
+    storageStub.setItem(DESIGN_MD_STORAGE_KEY, initialStorageRaw);
 
     const tunedState = createStateFromPreset("editorial-serif");
     const writebackCustom = buildDesignMdRouteState(tunedState, false, {
@@ -424,7 +425,7 @@ test("DesignMdGenerator consumes typography-writeback reliably under React.Stric
     const container = dom.window.document.getElementById("root");
     const root = createRoot(container);
 
-    // 1. In-place partial writeback under StrictMode
+    // 1. In-place partial writeback under StrictMode (pure in-memory, zero localStorage writes)
     await act(async () => {
       root.render(
         createElement(
@@ -448,28 +449,33 @@ test("DesignMdGenerator consumes typography-writeback reliably under React.Stric
           ),
         ),
       );
-      await new Promise((r) => setTimeout(r, 20));
+      await new Promise((r) => setTimeout(r, 30));
     });
 
-    const savedAfterCustom = JSON.parse(
-      storageStub.getItem(DESIGN_MD_STORAGE_KEY),
+    // localStorage must remain completely untouched
+    assert.equal(storageStub.getItem(DESIGN_MD_STORAGE_KEY), initialStorageRaw);
+    const selectAfterCustom = container.querySelector(".dm-preset-select");
+    assert.ok(selectAfterCustom);
+    assert.equal(selectAfterCustom.value, "rec-custom-1");
+    // Color token (#FE551B) preserved while typography was patched in-place
+    const canvasCustom = container.querySelector(".dm-scoped-canvas");
+    assert.ok(canvasCustom);
+    assert.equal(
+      canvasCustom.style.getPropertyValue("--dm-color-primary").toUpperCase(),
+      "#FE551B",
     );
-    assert.equal(savedAfterCustom.records.length, 2);
-    const updatedCustom = savedAfterCustom.records.find(
-      (r) => r.id === "rec-custom-1",
+    assert.equal(
+      canvasCustom.style.getPropertyValue("--dm-font-size-base"),
+      `${tunedState.baseSizePx}px`,
     );
-    assert.ok(updatedCustom.content.includes("Editorial Serif Reading"));
-    assert.ok(updatedCustom.content.includes("Accent: #fe551b"));
-    assert.ok(updatedCustom.content.includes("Keep 0px radius."));
-    assert.ok(!updatedCustom.content.includes("Primary Font: Arial"));
 
     await act(async () => root.unmount());
 
-    // 2. Read-only preset writeback forks a copy without mutating original preset
+    // 2. Read-only preset writeback forks an in-memory copy without mutating built-in preset
     const writebackPreset = buildDesignMdRouteState(tunedState, false, {
       source: "design-md",
-      specId: "rec-preset-1",
-      specName: "IBM Carbon Preset",
+      specId: "ibm-carbon-industrial",
+      specName: "IBM Carbon Industrial",
       isPreset: true,
     });
 
@@ -497,26 +503,27 @@ test("DesignMdGenerator consumes typography-writeback reliably under React.Stric
           ),
         ),
       );
-      await new Promise((r) => setTimeout(r, 20));
+      await new Promise((r) => setTimeout(r, 30));
     });
 
-    const savedAfterPreset = JSON.parse(
-      storageStub.getItem(DESIGN_MD_STORAGE_KEY),
+    assert.equal(storageStub.getItem(DESIGN_MD_STORAGE_KEY), initialStorageRaw);
+    const selectAfterPreset = container.querySelector(".dm-preset-select");
+    assert.ok(selectAfterPreset);
+    assert.notEqual(selectAfterPreset.value, "ibm-carbon-industrial");
+    const selectedOption = selectAfterPreset.selectedOptions[0];
+    assert.ok(selectedOption);
+    assert.match(selectedOption.textContent, /IBM Carbon Industrial \(Copy\)/);
+    // Original IBM Blue 60 preserved while typography baseSize updated
+    const canvasPreset = container.querySelector(".dm-scoped-canvas");
+    assert.ok(canvasPreset);
+    assert.equal(
+      canvasPreset.style.getPropertyValue("--dm-color-primary").toUpperCase(),
+      "#0F62FE",
     );
-    assert.equal(savedAfterPreset.records.length, 3);
-    const untouchedPreset = savedAfterPreset.records.find(
-      (r) => r.id === "rec-preset-1",
+    assert.equal(
+      canvasPreset.style.getPropertyValue("--dm-font-size-base"),
+      `${tunedState.baseSizePx}px`,
     );
-    assert.ok(untouchedPreset.content.includes("Primary Font: IBM Plex Sans"));
-    assert.ok(!untouchedPreset.content.includes("Editorial Serif Reading"));
-
-    const forkedCopy = savedAfterPreset.records.find(
-      (r) => r.title === "IBM Carbon Preset (Copy)",
-    );
-    assert.ok(forkedCopy);
-    assert.ok(forkedCopy.content.includes("Editorial Serif Reading"));
-    assert.ok(forkedCopy.content.includes("Accent: #0f62fe"));
-    assert.ok(!forkedCopy.tags.includes("preset"));
 
     await act(async () => root2.unmount());
   } finally {

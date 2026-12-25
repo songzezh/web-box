@@ -1,0 +1,24 @@
+/**
+ * @file Barrel exports for Design.md Generator pure domain engine.
+ *
+ * Design.md 生成工具纯函数引擎统一导出入口。
+ */
+export { evaluateSpecContrast, resolveOnColorInk } from "./contrast.ts";
+export {
+  designSystemSpecToCssVariables,
+  designSystemSpecToDesignSpec,
+  designSystemSpecToPreviewColors,
+  designSystemSpecToScopedStyle,
+  designSystemSpecToUniversalTokens,
+  getColorRoleHex,
+} from "./tokens.ts";
+export {
+  serializeDesignSpecToJson,
+  serializeDesignSpecToMarkdown,
+} from "./serializer.ts";
+export {
+  isJapaneseMarkdown,
+  legacyRecordToDesignSystemSpec,
+  parseMarkdownToDesignSpec,
+  translateJapaneseDesignTermsToEnglish,
+} from "./parser.ts";

@@ -64,7 +64,7 @@ export function designSpecToCssVars(spec: DesignSpec): string {
   --color-danger: ${t.colorDanger};
 
   /* 排版系统 */
-  --font-sans: ${t.fontSans};
+  --font-sans: ${t.fontSans};${t.fontHeading ? `\n  --font-heading: ${t.fontHeading};` : ""}
   --font-mono: ${t.fontMono};
   --font-size-base: ${t.fontSizeBase};
   --line-height-base: ${t.lineHeightBase};
@@ -306,16 +306,22 @@ export function parseDesignMdToSpec(
     }
   }
 
-  // 3. Fallback Markdown prose extraction (e.g. "- Primary Font: ..." / "- Border radius: 8px")
+  // 3. Fallback Markdown prose extraction (e.g. "- Primary Font: ..." / "- Accent: #fe551b")
+  if (!tokens.colorPrimary) {
+    const primaryLine = content.match(
+      /(?:Primary Color|Primary|Accent|主色|强调色)\*?\*?\s*[:：]\s*`?(#[0-9a-fA-F]{3,6})`?/i,
+    );
+    if (primaryLine) tokens.colorPrimary = primaryLine[1];
+  }
   if (!tokens.fontSans) {
     const fontLine = content.match(
-      /(?:Primary Font|Sans Font|主字体)\s*[:：]\s*([^\r\n]+)/i,
+      /(?:Primary Font|Sans Font|主字体)\*?\*?\s*[:：]\s*`?([^`\r\n]+)`?/i,
     );
     if (fontLine) tokens.fontSans = sanitizeCssValue(fontLine[1]);
   }
   if (!tokens.fontMono) {
     const monoLine = content.match(
-      /(?:Monospace Font|Mono Font|等宽字体)\s*[:：]\s*([^\r\n]+)/i,
+      /(?:Monospace Font|Mono Font|等宽字体)\*?\*?\s*[:：]\s*`?([^`\r\n]+)`?/i,
     );
     if (monoLine) tokens.fontMono = sanitizeCssValue(monoLine[1]);
   }

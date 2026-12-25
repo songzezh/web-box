@@ -263,17 +263,15 @@ async function click(element) {
   await act(async () => new Promise((r) => setTimeout(r, 30)));
 }
 
-test("Design.md route migrates legacy data on mount and supports full CRUD, preview, copy and bilingual UI", async () => {
+test("Design.md route renders structured pure in-memory workbench, recovers legacy data read-only, and supports fork, live preview, tokens, code export and bilingual UI", async () => {
   localStorage.clear();
-  localStorage.setItem(
-    LEGACY_DEVELOPMENT_STORAGE_KEY,
-    JSON.stringify({
-      version: 2,
-      seedVersion: 1,
-      prompts: [legacyPromptEntry, legacyDesignEntry],
-      deletedIds: [],
-    }),
-  );
+  const rawLegacySnapshot = JSON.stringify({
+    version: 2,
+    seedVersion: 1,
+    prompts: [legacyPromptEntry, legacyDesignEntry],
+    deletedIds: [],
+  });
+  localStorage.setItem(LEGACY_DEVELOPMENT_STORAGE_KEY, rawLegacySnapshot);
   const { createRoot } = await import("react-dom/client");
   const host = document.createElement("div");
   document.body.append(host);
@@ -293,7 +291,7 @@ test("Design.md route migrates legacy data on mount and supports full CRUD, prev
         ),
       ),
     );
-    for (let i = 0; i < 100 && !host.querySelector(".dm-page"); i++)
+    for (let i = 0; i < 100 && !host.querySelector(".dm-workspace"); i++)
       await act(async () => new Promise((r) => setTimeout(r, 20)));
 
     assert.match(document.title, /Design\.md Generator/);
@@ -306,42 +304,46 @@ test("Design.md route migrates legacy data on mount and supports full CRUD, prev
       "Design",
     );
 
-    // Default foundational tab "Record Design.md" is active and shows migrated legacy record.
-    const tabs = [...host.querySelectorAll('[role="tab"]')];
-    assert.equal(tabs[0].textContent, "Record Design.md");
-    assert.equal(tabs[0].getAttribute("aria-selected"), "true");
-    assert.equal(host.querySelectorAll(".ip-card").length, 1);
-    assert.ok(host.querySelector(".ip-card").textContent.includes("Acme Design System"));
-
-    // Open detail modal, inspect preview and raw markdown, copy content.
-    await click(host.querySelector(".ip-card-main"));
-    for (let i = 0; i < 100 && !host.querySelector("dialog"); i++)
-      await act(async () => new Promise((r) => setTimeout(r, 20)));
-    const dialog = host.querySelector("dialog");
-    assert.ok(dialog);
-    await click(button("Raw Markdown", dialog));
-    assert.equal(dialog.querySelector(".ip-document-raw").textContent, legacyDesignEntry.content);
-    await click(button("Copy", dialog.querySelector(".ip-document-toolbar")));
-    assert.equal(copied.at(-1), legacyDesignEntry.content);
-    await click(dialog.querySelector(".modal-window-header button"));
-
-    // Create a new Design.md document under the foundational mode.
-    await click(host.querySelector(".ip-primary"));
-    for (let i = 0; i < 100 && !host.querySelector("dialog form"); i++)
-      await act(async () => new Promise((r) => setTimeout(r, 20)));
-    const form = host.querySelector("dialog form");
-    const inputs = form.querySelectorAll('input[type="text"]');
-    await change(inputs[0], "Mobile UI Guidelines");
-    await change(form.querySelector("textarea[required]"), "# Mobile DESIGN.md\n\nSpacing: 8px.\n");
-    await act(async () =>
-      form.dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true })),
+    // Pure in-memory: never writes DESIGN_MD_STORAGE_KEY or mutates legacy storage
+    assert.equal(localStorage.getItem(DESIGN_MD_STORAGE_KEY), null);
+    assert.equal(
+      localStorage.getItem(LEGACY_DEVELOPMENT_STORAGE_KEY),
+      rawLegacySnapshot,
     );
-    assert.equal(host.querySelectorAll(".ip-card").length, 2);
 
-    // Verify Chinese localization.
+    // Read-only legacy recovery banner appears and 6 built-in presets + 1 recovered spec are listed
+    assert.ok(host.querySelector(".dm-legacy-banner"));
+    const options = [...host.querySelectorAll(".dm-preset-select option")];
+    assert.equal(options.length, 7);
+
+    // Built-in preset is read-only; Scoped Live UI Preview renders with isolated CSS vars
+    assert.ok(host.querySelector(".dm-readonly-banner"));
+    const canvas = host.querySelector(".dm-scoped-canvas");
+    assert.ok(canvas);
+    assert.equal(canvas.getAttribute("data-spec-scheme"), "light");
+
+    // Fork preset to create an editable in-memory copy
+    await click(button("Fork to Edit", host));
+    assert.equal(host.querySelector(".dm-readonly-banner"), null);
+    assert.equal(host.querySelectorAll(".dm-preset-select option").length, 8);
+
+    // Switch to Tokens & WCAG tab
+    await click(button("Tokens & WCAG", host));
+    assert.ok(host.querySelector(".dm-swatch-grid"));
+    assert.ok(host.querySelectorAll(".dm-wcag-row").length >= 5);
+
+    // Switch to Generated Code tab and copy DESIGN.md
+    await click(button("Generated Code", host));
+    const codeBox = host.querySelector(".dm-code-box");
+    assert.ok(codeBox);
+    assert.match(codeBox.textContent, /## 1\. Visual Theme & Atmosphere/);
+    await click(button("Copy DESIGN.md", host));
+    assert.match(copied.at(-1), /## 2\. Color Palette & Roles/);
+
+    // Verify Chinese localization
     await act(async () => i18n.changeLanguage("zh-CN"));
     assert.match(document.title, /Design\.md 生成工具/);
-    assert.equal(host.querySelector('[role="tab"][aria-selected="true"]').textContent, "记录 Design.md");
+    assert.ok(button("实时 UI 预览", host));
     await act(async () => i18n.changeLanguage("en"));
   } finally {
     await act(async () => root.unmount());

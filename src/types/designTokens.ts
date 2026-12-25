@@ -20,6 +20,7 @@ export interface UniversalDesignTokens {
   colorBorder: string;
   colorDanger: string;
   fontSans: string;
+  fontHeading?: string;
   fontMono: string;
   fontSizeBase: string;
   lineHeightBase: string;
