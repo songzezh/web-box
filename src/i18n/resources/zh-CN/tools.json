@@ -11,6 +11,8 @@
   "world-clock.description": "全球主要城市实时看板、昼夜与工作时段标识、夏令时自动检测、24 小时时间轴拖拽换算、支持 DST 缺口/歧义处理的精确 IANA 时区转换及一键复制本地/ISO-8601/Unix 时间。",
   "unix-timestamp.name": "Unix 时间戳转换",
   "unix-timestamp.description": "在秒/毫秒 Unix 时间戳与 UTC/本地 ISO-8601 日期之间严格互转，支持本地夏令时缺口/歧义检测及与世界时钟双向联动。",
+  "cron-parser.name": "Cron 表达式解析",
+  "cron-parser.description": "纯本地解析 5 位标准与 6 位含秒 Cron 表达式及常用预设宏，提供逐字段拆解、中英双语自然语言说明、时区与夏令时感知的未来触发时间推演，并支持纯内存联动至时间戳与世界时钟。",
   "regex-tester.name": "正则表达式测试",
   "regex-tester.description": "探索表达式并测试文本匹配。",
   "color-converter.name": "颜色转换",

@@ -84,10 +84,11 @@ export default function WorldClockPage() {
     [],
   );
 
-  // One-time pure in-memory route state from T-05 Unix Timestamp Converter
+  // One-time pure in-memory route state from T-05 Unix Timestamp Converter or T-18 Cron Parser
   const initialIncomingLink =
     isValidTimeToolLinkState(location.state) &&
-    location.state.sourceTool === "unix-timestamp"
+    (location.state.sourceTool === "unix-timestamp" ||
+      location.state.sourceTool === "cron-parser")
       ? location.state
       : null;
 
@@ -111,8 +112,14 @@ export default function WorldClockPage() {
   const [baseCityId, setBaseCityId] = useState<string>("local");
   const [isScrubbing, setIsScrubbing] = useState<boolean>(false);
   const [openCopyCardId, setOpenCopyCardId] = useState<string | null>(null);
-  const [linkedFromTimestamp, setLinkedFromTimestamp] = useState<boolean>(() =>
-    Boolean(initialIncomingLink),
+  const [linkedSourceTool, setLinkedSourceTool] = useState<
+    "unix-timestamp" | "cron-parser" | null
+  >(() =>
+    initialIncomingLink &&
+    (initialIncomingLink.sourceTool === "unix-timestamp" ||
+      initialIncomingLink.sourceTool === "cron-parser")
+      ? initialIncomingLink.sourceTool
+      : null,
   );
 
   // Search combobox state
@@ -143,7 +150,8 @@ export default function WorldClockPage() {
   useEffect(() => {
     if (
       isValidTimeToolLinkState(location.state) &&
-      location.state.sourceTool === "unix-timestamp"
+      (location.state.sourceTool === "unix-timestamp" ||
+        location.state.sourceTool === "cron-parser")
     ) {
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -253,7 +261,7 @@ export default function WorldClockPage() {
     setLiveNowMs(now);
     setConvertInstantMs(now);
     setMode("live");
-    setLinkedFromTimestamp(false);
+    setLinkedSourceTool(null);
     setExactOpen(false);
     setExactOutcome(null);
     setSelectedCandidateInstant(null);
@@ -657,12 +665,14 @@ export default function WorldClockPage() {
                   · {baseSnapshot.formattedOffset}
                 </span>
 
-                {linkedFromTimestamp && (
+                {linkedSourceTool && (
                   <span
                     className="wc-link-source-pill"
                     data-testid="wc-linked-source"
                   >
-                    {label("fromTimestampTool")}
+                    {linkedSourceTool === "cron-parser"
+                      ? label("fromCronTool")
+                      : label("fromTimestampTool")}
                   </span>
                 )}
               </div>

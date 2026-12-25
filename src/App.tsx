@@ -72,6 +72,9 @@ const WorldClockPage = lazy(
 const UnixTimestampPage = lazy(
   () => import("./features/unix-timestamp/UnixTimestampPage"),
 );
+const CronParserPage = lazy(
+  () => import("./features/cron-parser/CronParserPage"),
+);
 const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 
 /**
@@ -98,6 +101,7 @@ function ToolPage() {
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
+  if (tool.id === "cron-parser") return <CronParserPage />;
   return (
     <ToolPageLayout
       title={copy.tool(tool.id, "name")}

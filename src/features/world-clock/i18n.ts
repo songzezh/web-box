@@ -72,6 +72,7 @@ const EN_MESSAGES = {
   timelineHintConvert: "Converted · Showing projected time across all cities",
   workingHoursLabel: "09:00–18:00",
   fromTimestampTool: "From Unix Timestamp",
+  fromCronTool: "From Cron Parser",
   openInTimestamp: "Open in Unix Timestamp",
 } as const;
 
@@ -143,6 +144,7 @@ const ZH_MESSAGES: Record<WorldClockMessageKey, string> = {
   timelineHintConvert: "换算态 · 所有城市已同步推演至目标时刻",
   workingHoursLabel: "09:00–18:00",
   fromTimestampTool: "来自时间戳工具",
+  fromCronTool: "来自 Cron 解析",
   openInTimestamp: "在时间戳工具打开",
 };
 

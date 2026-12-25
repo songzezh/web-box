@@ -58,14 +58,15 @@ export default function UnixTimestampPage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // One-time pure in-memory route state from T-46 World Clock (initialized synchronously on mount)
+  // One-time pure in-memory route state from T-46 World Clock or T-18 Cron Parser (initialized synchronously on mount)
   const initialIncomingLink =
     isValidTimeToolLinkState(location.state) &&
-    location.state.sourceTool === "world-clock"
+    (location.state.sourceTool === "world-clock" ||
+      location.state.sourceTool === "cron-parser")
       ? location.state
       : null;
 
-  // Left panel: Timestamp -> Date (empty on initial mount unless linked from World Clock)
+  // Left panel: Timestamp -> Date (empty on initial mount unless linked from another time tool)
   const [tsInput, setTsInput] = useState<string>(() =>
     initialIncomingLink
       ? String(Math.trunc(initialIncomingLink.instantMs))
@@ -75,9 +76,18 @@ export default function UnixTimestampPage() {
     initialIncomingLink ? "milliseconds" : "seconds",
   );
   const [tsZone, setTsZone] = useState<TimestampZone>("UTC");
-  const [linkedSourceLabel, setLinkedSourceLabel] = useState<string | null>(
-    () =>
-      initialIncomingLink ? (initialIncomingLink.sourceLabel ?? "") : null,
+  const [linkedSource, setLinkedSource] = useState<{
+    tool: "world-clock" | "cron-parser";
+    label: string;
+  } | null>(() =>
+    initialIncomingLink &&
+    (initialIncomingLink.sourceTool === "world-clock" ||
+      initialIncomingLink.sourceTool === "cron-parser")
+      ? {
+          tool: initialIncomingLink.sourceTool,
+          label: initialIncomingLink.sourceLabel ?? "",
+        }
+      : null,
   );
 
   // Right panel: Date -> Timestamp (empty on initial mount)
@@ -92,7 +102,8 @@ export default function UnixTimestampPage() {
   useEffect(() => {
     if (
       isValidTimeToolLinkState(location.state) &&
-      location.state.sourceTool === "world-clock"
+      (location.state.sourceTool === "world-clock" ||
+        location.state.sourceTool === "cron-parser")
     ) {
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -311,16 +322,22 @@ export default function UnixTimestampPage() {
             <div className="ut-panel-header">
               <div className="ut-panel-title-group">
                 <h2 className="ut-panel-title">{label("tsToDateTitle")}</h2>
-                {linkedSourceLabel !== null && (
+                {linkedSource !== null && (
                   <span
                     className="ut-source-pill"
                     data-testid="ut-source-badge"
                   >
-                    {linkedSourceLabel
-                      ? label("fromWorldClockWithLabel", {
-                          label: linkedSourceLabel,
-                        })
-                      : label("fromWorldClock")}
+                    {linkedSource.tool === "cron-parser"
+                      ? linkedSource.label
+                        ? label("fromCronParserWithLabel", {
+                            label: linkedSource.label,
+                          })
+                        : label("fromCronParser")
+                      : linkedSource.label
+                        ? label("fromWorldClockWithLabel", {
+                            label: linkedSource.label,
+                          })
+                        : label("fromWorldClock")}
                   </span>
                 )}
               </div>
@@ -330,7 +347,7 @@ export default function UnixTimestampPage() {
                   className="ut-btn"
                   onClick={() => {
                     const now = Date.now();
-                    setLinkedSourceLabel(null);
+                    setLinkedSource(null);
                     setTsInput(
                       tsUnit === "seconds"
                         ? String(Math.floor(now / 1000))
@@ -347,7 +364,7 @@ export default function UnixTimestampPage() {
                   disabled={tsInput === ""}
                   onClick={() => {
                     setTsInput("");
-                    setLinkedSourceLabel(null);
+                    setLinkedSource(null);
                   }}
                 >
                   <RotateCcw size={12} aria-hidden="true" />
@@ -429,7 +446,7 @@ export default function UnixTimestampPage() {
                 value={tsInput}
                 onChange={(e) => {
                   setTsInput(e.target.value);
-                  setLinkedSourceLabel(null);
+                  setLinkedSource(null);
                 }}
               />
             </div>
