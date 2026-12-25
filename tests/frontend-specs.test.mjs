@@ -5,15 +5,21 @@ import {
   BUILTIN_STYLE_PRESETS,
   designSpecToCssVars,
   parseDesignMdToSpec,
+  resolveUniversalTokens,
 } from "../src/utils/designTokens/index.ts";
 import { typographyStateToUniversalTokens } from "../src/utils/typography/designMdBridge.ts";
 import { TYPOGRAPHY_PRESETS } from "../src/data/typographyPresets.ts";
 import {
+  SANDBOX_TOKEN_MESSAGE_TYPE,
   buildSandboxSrcdoc,
   filterFrontendSpecs,
   formatCopyForAi,
   formatDesignMdSnippet,
 } from "../src/features/frontend-specs/sandbox.ts";
+import {
+  applyQuickTokenOverrides,
+  evaluateUniversalTokenContrast,
+} from "../src/features/frontend-specs/tokenAudit.ts";
 
 test("designSpecToCssVars emits all required universal CSS custom properties", () => {
   const css = designSpecToCssVars({
@@ -129,6 +135,8 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
   const cssVars = designSpecToCssVars(BUILTIN_STYLE_PRESETS[0].spec);
   const doc = buildSandboxSrcdoc(sampleItem, cssVars);
   assert.match(doc, /<!doctype html>/i);
+  assert.match(doc, /<style id="fs-tokens">/);
+  assert.match(doc, new RegExp(SANDBOX_TOKEN_MESSAGE_TYPE));
   assert.match(doc, /--color-primary:/);
   assert.match(doc, /<dialog id="d"><\/dialog>/);
   assert.match(doc, /console\.log\('ok'\)/);
@@ -174,10 +182,37 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
   );
 });
 
+test("evaluateUniversalTokenContrast and applyQuickTokenOverrides audit and tweak tokens purely", () => {
+  const baseSpec = BUILTIN_STYLE_PRESETS[0].spec;
+  const baseTokens = resolveUniversalTokens(baseSpec);
+  const audit = evaluateUniversalTokenContrast(baseTokens);
+  assert.equal(audit.rows.length, 4);
+  assert.equal(audit.passCount + audit.failCount, 4);
+  assert.equal(audit.allPassAA, true);
+
+  const tweaked = applyQuickTokenOverrides(baseSpec, {
+    colorPrimary: "#eab308",
+    radiusMdPx: 0,
+    fontSizeBasePx: 16,
+  });
+  assert.equal(tweaked.tokens.colorPrimary, "#eab308");
+  assert.equal(tweaked.tokens.radiusSm, "0px");
+  assert.equal(tweaked.tokens.radiusMd, "0px");
+  assert.equal(tweaked.tokens.radiusLg, "0px");
+  assert.equal(tweaked.tokens.fontSizeBase, "16px");
+  // Low-contrast yellow primary with white button ink should flag AA warning
+  const tweakedAudit = evaluateUniversalTokenContrast(
+    resolveUniversalTokens(tweaked),
+  );
+  assert.equal(tweakedAudit.allPassAA, false);
+  assert.ok(tweakedAudit.failCount >= 1);
+});
+
 test("Frontend Specs page and design token utils enforce zero persistence", () => {
   const files = [
     "src/features/frontend-specs/FrontendSpecsPage.tsx",
     "src/features/frontend-specs/sandbox.ts",
+    "src/features/frontend-specs/tokenAudit.ts",
     "src/utils/designTokens/index.ts",
   ];
   for (const file of files) {

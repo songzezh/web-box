@@ -55,6 +55,8 @@ function escapeInlineScript(js: string): string {
   return js.replace(/<\/script/gi, "<\\/script");
 }
 
+export const SANDBOX_TOKEN_MESSAGE_TYPE = "webbox:fs:update-tokens";
+
 export interface SandboxViewportOptions {
   isMobileFrame?: boolean;
   isMobileOnly?: boolean;
@@ -89,8 +91,10 @@ export function buildSandboxSrcdoc(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
+  <style id="fs-tokens">
     ${cssVars}
+  </style>
+  <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -112,6 +116,17 @@ export function buildSandboxSrcdoc(
 </head>
 <body>
   ${item.files.html}
+  <script>
+    (function () {
+      window.addEventListener("message", function (event) {
+        var data = event && event.data;
+        if (data && data.type === "${SANDBOX_TOKEN_MESSAGE_TYPE}" && typeof data.cssVars === "string") {
+          var el = document.getElementById("fs-tokens");
+          if (el) el.textContent = data.cssVars;
+        }
+      });
+    })();
+  </script>
   ${
     safeJs
       ? `<script>

@@ -22,6 +22,8 @@ import {
   PanelLeftOpen,
   RotateCcw,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Tablet,
@@ -51,14 +53,23 @@ import { copyTextToClipboard } from "../../utils/browser/clipboard";
 import {
   BUILTIN_STYLE_PRESETS,
   designSpecToCssVars,
+  resolveUniversalTokens,
 } from "../../utils/designTokens";
 import { useFrontendSpecsTranslation } from "./i18n";
 import {
+  SANDBOX_TOKEN_MESSAGE_TYPE,
   buildSandboxSrcdoc,
   filterFrontendSpecs,
   formatCopyForAi,
   formatDesignMdSnippet,
 } from "./sandbox";
+import {
+  applyQuickTokenOverrides,
+  evaluateUniversalTokenContrast,
+  hasQuickOverrides,
+  parsePxNumber,
+  type QuickTokenOverrides,
+} from "./tokenAudit";
 import "./frontend-specs.css";
 
 type CodeTab = "html" | "css" | "js" | "vars" | "spec";
@@ -87,8 +98,15 @@ export default function FrontendSpecsPage() {
       : customSpec
         ? CUSTOM_THEME_ID
         : BUILTIN_STYLE_PRESETS[0].id;
-  const setSelectedThemeId = (themeId: string) =>
+  const [tokenOverrides, setTokenOverrides] = useState<QuickTokenOverrides>({});
+  const [auditOpen, setAuditOpen] = useState(false);
+  const auditRef = useRef<HTMLDivElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  const setSelectedThemeId = (themeId: string) => {
     setThemeSelection({ locationKey: location.key, themeId });
+    setTokenOverrides({});
+  };
   const [category, setCategory] = useState<"all" | SpecCategory>("all");
   const [platform, setPlatform] = useState<"all" | SpecPlatform>("all");
   const [search, setSearch] = useState("");
@@ -162,6 +180,30 @@ export default function FrontendSpecsPage() {
     }
   }
 
+  useEffect(() => {
+    if (!auditOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        auditRef.current &&
+        !auditRef.current.contains(event.target as Node)
+      ) {
+        setAuditOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setAuditOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [auditOpen]);
+
   const filteredItems = useMemo(
     () => filterFrontendSpecs(FRONTEND_SPECS, category, search, platform),
     [category, search, platform],
@@ -179,7 +221,7 @@ export default function FrontendSpecsPage() {
   const effectiveCodeTab: CodeTab =
     codeTab === "js" && !activeItem.files.js ? "html" : codeTab;
 
-  const activeTheme = useMemo(() => {
+  const baseTheme = useMemo(() => {
     if (selectedThemeId === CUSTOM_THEME_ID && customSpec) {
       return {
         id: CUSTOM_THEME_ID,
@@ -197,6 +239,29 @@ export default function FrontendSpecsPage() {
     };
   }, [selectedThemeId, customSpec, customSourceTitle, isZh, t]);
 
+  const overridesActive = hasQuickOverrides(tokenOverrides);
+
+  const activeTheme = useMemo(
+    () => ({
+      id: baseTheme.id,
+      name: overridesActive
+        ? `${baseTheme.name} (${t("tweakModified")})`
+        : baseTheme.name,
+      spec: applyQuickTokenOverrides(baseTheme.spec, tokenOverrides),
+    }),
+    [baseTheme, overridesActive, t, tokenOverrides],
+  );
+
+  const resolvedTokens = useMemo(
+    () => resolveUniversalTokens(activeTheme.spec),
+    [activeTheme.spec],
+  );
+
+  const contrastSummary = useMemo(
+    () => evaluateUniversalTokenContrast(resolvedTokens),
+    [resolvedTokens],
+  );
+
   const activeCssVars = useMemo(
     () => designSpecToCssVars(activeTheme.spec),
     [activeTheme.spec],
@@ -213,21 +278,58 @@ export default function FrontendSpecsPage() {
     [],
   );
 
+  // Zero-flicker state-preserving hot theme swap:
+  // Snapshot initial CSS vars only when the iframe itself must mount/remount
+  // (item, viewport, or manual Reset Demo). Theme & tweak changes hot-inject via postMessage.
+  const iframeMountKey = `${activeItem.id}|${viewport}|${demoSeed}`;
+  const [srcdocSnapshot, setSrcdocSnapshot] = useState<{
+    mountKey: string;
+    cssVars: string;
+  }>(() => ({
+    mountKey: iframeMountKey,
+    cssVars: activeCssVars,
+  }));
+
+  if (srcdocSnapshot.mountKey !== iframeMountKey) {
+    setSrcdocSnapshot({
+      mountKey: iframeMountKey,
+      cssVars: activeCssVars,
+    });
+  }
+
   const sandboxSrcdoc = useMemo(
     () =>
-      buildSandboxSrcdoc(activeItem, activeCssVars, {
+      buildSandboxSrcdoc(activeItem, srcdocSnapshot.cssVars, {
         isMobileFrame: showPhoneMockup,
         isMobileOnly: isMobileOnlySpec,
         isFullPage: isScenarioSpec,
       }),
     [
       activeItem,
-      activeCssVars,
+      srcdocSnapshot.cssVars,
       showPhoneMockup,
       isMobileOnlySpec,
       isScenarioSpec,
     ],
   );
+
+  useEffect(() => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      { type: SANDBOX_TOKEN_MESSAGE_TYPE, cssVars: activeCssVars },
+      "*",
+    );
+  }, [activeCssVars]);
+
+  function handleIframeLoad() {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      { type: SANDBOX_TOKEN_MESSAGE_TYPE, cssVars: activeCssVars },
+      "*",
+    );
+  }
 
   const catalogTree = useMemo(() => {
     return SPEC_CATEGORIES.map((cat) => {
@@ -706,6 +808,172 @@ export default function FrontendSpecsPage() {
                 </optgroup>
               </select>
 
+              {/* Live WCAG 2.1 Contrast Pill & Quick Token Tweak Popover */}
+              <div className="fs-audit-wrap" ref={auditRef}>
+                <button
+                  type="button"
+                  className={`fs-audit-pill${contrastSummary.allPassAA ? " is-pass" : " is-warn"}${overridesActive ? " is-tweaked" : ""}`}
+                  aria-expanded={auditOpen}
+                  aria-haspopup="dialog"
+                  title={t("auditToggleLabel")}
+                  onClick={() => setAuditOpen((prev) => !prev)}
+                >
+                  {contrastSummary.allPassAA ? (
+                    <ShieldCheck size={13} aria-hidden="true" />
+                  ) : (
+                    <ShieldAlert size={13} aria-hidden="true" />
+                  )}
+                  <span>
+                    {contrastSummary.allPassAA
+                      ? t("auditPassAll")
+                      : t("auditWarnCount", {
+                          count: contrastSummary.failCount,
+                        })}
+                  </span>
+                  {overridesActive && (
+                    <span className="fs-tweak-dot" aria-hidden="true" />
+                  )}
+                </button>
+
+                {auditOpen && (
+                  <div
+                    className="fs-audit-popover"
+                    role="dialog"
+                    aria-label={t("auditToggleLabel")}
+                  >
+                    <div className="fs-audit-section-head">
+                      <span>{t("auditTitle")}</span>
+                      <span className="fs-audit-score">
+                        {contrastSummary.passCount}/{contrastSummary.rows.length} AA
+                      </span>
+                    </div>
+
+                    <div className="fs-audit-rows">
+                      {contrastSummary.rows.map((row) => (
+                        <div key={row.id} className="fs-audit-row">
+                          <span
+                            className="fs-audit-swatch"
+                            style={{
+                              background: row.bgHex,
+                              color: row.fgHex,
+                            }}
+                            aria-hidden="true"
+                          >
+                            Aa
+                          </span>
+                          <span className="fs-audit-label">
+                            {isZh ? row.labelZh : row.labelEn}
+                          </span>
+                          <span className="fs-audit-ratio">
+                            {row.ratio.toFixed(1)}:1
+                          </span>
+                          <span
+                            className={`fs-audit-badge${row.passAA ? " is-pass" : " is-fail"}`}
+                          >
+                            {row.level}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="fs-audit-divider" />
+
+                    <div className="fs-audit-section-head">
+                      <span>{t("tweakTitle")}</span>
+                      {overridesActive && (
+                        <button
+                          type="button"
+                          className="fs-audit-reset"
+                          onClick={() => setTokenOverrides({})}
+                        >
+                          {t("tweakReset")}
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="fs-tweak-grid">
+                      <label className="fs-tweak-row">
+                        <span className="fs-tweak-label">
+                          {t("tweakPrimary")}
+                        </span>
+                        <span className="fs-tweak-control">
+                          <input
+                            type="color"
+                            className="fs-tweak-color"
+                            value={resolvedTokens.colorPrimary}
+                            onChange={(e) =>
+                              setTokenOverrides((prev) => ({
+                                ...prev,
+                                colorPrimary: e.target.value,
+                              }))
+                            }
+                          />
+                          <span className="fs-tweak-val">
+                            {resolvedTokens.colorPrimary}
+                          </span>
+                        </span>
+                      </label>
+
+                      <label className="fs-tweak-row">
+                        <span className="fs-tweak-label">
+                          {t("tweakRadius")}
+                        </span>
+                        <span className="fs-tweak-control">
+                          <input
+                            type="range"
+                            min={0}
+                            max={16}
+                            step={1}
+                            className="fs-tweak-range"
+                            value={
+                              tokenOverrides.radiusMdPx ??
+                              parsePxNumber(resolvedTokens.radiusMd, 8)
+                            }
+                            onChange={(e) =>
+                              setTokenOverrides((prev) => ({
+                                ...prev,
+                                radiusMdPx: Number(e.target.value),
+                              }))
+                            }
+                          />
+                          <span className="fs-tweak-val">
+                            {resolvedTokens.radiusMd}
+                          </span>
+                        </span>
+                      </label>
+
+                      <label className="fs-tweak-row">
+                        <span className="fs-tweak-label">
+                          {t("tweakFontSize")}
+                        </span>
+                        <span className="fs-tweak-control">
+                          <input
+                            type="range"
+                            min={12}
+                            max={18}
+                            step={1}
+                            className="fs-tweak-range"
+                            value={
+                              tokenOverrides.fontSizeBasePx ??
+                              parsePxNumber(resolvedTokens.fontSizeBase, 14)
+                            }
+                            onChange={(e) =>
+                              setTokenOverrides((prev) => ({
+                                ...prev,
+                                fontSizeBasePx: Number(e.target.value),
+                              }))
+                            }
+                          />
+                          <span className="fs-tweak-val">
+                            {resolvedTokens.fontSizeBase}
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div
                 className="fs-segmented fs-segmented--stage"
                 role="group"
@@ -793,7 +1061,9 @@ export default function FrontendSpecsPage() {
                   <div className="fs-phone-btn fs-phone-btn4" aria-hidden="true" />
                   <div className="fs-phone-screen">
                     <iframe
-                      key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                      ref={iframeRef}
+                      key={iframeMountKey}
+                      onLoad={handleIframeLoad}
                       title={`${activeItem.term} Mobile Sandbox`}
                       className="fs-iframe fs-iframe--in-phone"
                       sandbox="allow-scripts"
@@ -815,7 +1085,9 @@ export default function FrontendSpecsPage() {
                   <span className="fs-viewport-width-badge">768px</span>
                 </div>
                 <iframe
-                  key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                  ref={iframeRef}
+                  key={iframeMountKey}
+                  onLoad={handleIframeLoad}
                   title={`${activeItem.term} Tablet Sandbox`}
                   className="fs-iframe fs-iframe--in-tablet"
                   sandbox="allow-scripts"
@@ -824,7 +1096,9 @@ export default function FrontendSpecsPage() {
               </div>
             ) : (
               <iframe
-                key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                ref={iframeRef}
+                key={iframeMountKey}
+                onLoad={handleIframeLoad}
                 title={`${activeItem.term} Sandbox`}
                 className="fs-iframe"
                 sandbox="allow-scripts"

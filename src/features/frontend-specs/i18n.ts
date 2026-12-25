@@ -56,6 +56,16 @@ export const en = {
   mobileMenu: "Specs",
   collapseSidebar: "Collapse sidebar",
   expandSidebar: "Expand sidebar",
+  auditToggleLabel: "WCAG contrast & quick token tweak",
+  auditPassAll: "AA",
+  auditWarnCount: "AA · {{count}}!",
+  auditTitle: "WCAG 2.1 Contrast Check",
+  tweakTitle: "Live Token Tweak (0ms)",
+  tweakPrimary: "Primary",
+  tweakRadius: "Radius",
+  tweakFontSize: "Font Size",
+  tweakReset: "Reset tweaks",
+  tweakModified: "Tweaked",
 };
 
 export const zh = {
@@ -108,6 +118,16 @@ export const zh = {
   mobileMenu: "目录",
   collapseSidebar: "收起侧边栏",
   expandSidebar: "展开侧边栏",
+  auditToggleLabel: "WCAG 对比度体检与实时微调",
+  auditPassAll: "AA",
+  auditWarnCount: "AA · {{count}}项告警",
+  auditTitle: "WCAG 2.1 实时对比度体检",
+  tweakTitle: "实时令牌微调（零闪烁热更新）",
+  tweakPrimary: "主强调色",
+  tweakRadius: "基础圆角",
+  tweakFontSize: "基准字号",
+  tweakReset: "重置微调",
+  tweakModified: "已微调",
 };
 
 i18n.addResourceBundle("en", "frontendSpecs", en);

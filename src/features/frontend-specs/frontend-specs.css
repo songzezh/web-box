@@ -511,6 +511,217 @@
   flex-shrink: 0;
 }
 
+/* Live WCAG Contrast Pill & Quick Token Tweak Popover */
+.fs-audit-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fs-audit-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.fs-audit-pill.is-pass {
+  color: var(--color-success);
+}
+
+.fs-audit-pill.is-warn {
+  color: var(--color-warning, #d97706);
+}
+
+.fs-audit-pill:hover {
+  background: var(--color-surface-hover);
+}
+
+.fs-tweak-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-foreground);
+  flex-shrink: 0;
+}
+
+.fs-audit-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 45;
+  width: 304px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fs-audit-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.fs-audit-score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.fs-audit-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fs-audit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.fs-audit-swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  font-size: 10.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fs-audit-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-audit-ratio {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.fs-audit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.fs-audit-badge.is-pass {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-success);
+}
+
+.fs-audit-badge.is-fail {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger);
+}
+
+.fs-audit-divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.fs-audit-reset {
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-accent-foreground);
+  cursor: pointer;
+}
+
+.fs-audit-reset:hover {
+  background: var(--color-surface-hover);
+}
+
+.fs-tweak-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fs-tweak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.fs-tweak-label {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.fs-tweak-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fs-tweak-color {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fs-tweak-range {
+  width: 96px;
+  accent-color: var(--color-accent-foreground);
+  cursor: pointer;
+}
+
+.fs-tweak-val {
+  min-width: 56px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
 .fs-theme-pill {
   display: inline-flex;
   align-items: center;
