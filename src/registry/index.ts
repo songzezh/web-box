@@ -394,6 +394,28 @@ export const tools: ToolDefinition[] = [
     tags: ["random"],
   },
   {
+    id: "world-clock",
+    icon: "time",
+    name: "World Clock & Timezone",
+    description:
+      "Live global city clock board, day/night & working hours badges, automatic DST detection, 24h timeline scrubber, exact IANA conversion with DST gap/overlap handling, and one-click local/ISO-8601/Unix copy.",
+    categoryId: "time-schedule",
+    path: "/time/world-clock",
+    status: "available",
+    tags: [
+      "time",
+      "world-clock",
+      "timezone",
+      "dst",
+      "utc",
+      "iso8601",
+      "unix",
+      "meeting-planner",
+      "世界时钟",
+      "时区转换",
+    ],
+  },
+  {
     id: "unix-timestamp",
     icon: "time",
     name: "Unix timestamp converter",
@@ -730,6 +752,7 @@ export function validateRegistry(
     "font-studio": "/design/font-studio",
     "api-client": "/dev/api-client",
     "frontend-specs": "/dev/frontend-specs",
+    "world-clock": "/time/world-clock",
   };
   for (const t of ts) {
     if (!cs.some((c) => c.id === t.categoryId))
@@ -769,7 +792,9 @@ export const getToolById = (id: string) =>
         ? "design-prompt-skill"
         : id === "color-converter"
           ? "color-palette"
-          : id),
+          : id === "timezone-converter"
+            ? "world-clock"
+            : id),
   );
 /**
  * Find an internal category; absent IDs yield undefined.

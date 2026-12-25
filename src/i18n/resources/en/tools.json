@@ -7,6 +7,8 @@
   "base64.description": "Convert text to and from Base64 encoding.",
   "password-generator.name": "Random password generator",
   "password-generator.description": "Generate random passwords in your browser.",
+  "world-clock.name": "World Clock & Timezone",
+  "world-clock.description": "Live global city clock board, day/night & working hours badges, automatic DST detection, 24h timeline scrubber, exact IANA conversion with DST gap/overlap handling, and one-click local/ISO-8601/Unix copy.",
   "unix-timestamp.name": "Unix timestamp converter",
   "unix-timestamp.description": "Convert between Unix timestamps and dates.",
   "regex-tester.name": "Regular expression tester",

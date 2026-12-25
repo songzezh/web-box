@@ -1,0 +1,264 @@
+/*
+ * Data-driven 3D Split-Flap / Flip Clock (FlipClock & FlipDigit)
+ * Visual aesthetic adapted from Uiverse.io by whoisyourdeadie:
+ * classic dark mechanical flaps (#181818 top / #2a2a2a bottom), 2px black center hinge,
+ * 5-layer elevation shadow, 5px radius, and 0.70 tall split-flap proportions.
+ * Powered by data-driven single-shot React transitions (no infinite CSS loop).
+ */
+
+.wc-flip-clock {
+  --wc-flip-w: 62px;
+  --wc-flip-h: 88px;
+  --wc-flip-font-size: 62px;
+  --wc-flip-radius: 6px;
+  --wc-flip-gap: 5px;
+  --wc-flip-group-gap: 10px;
+  --wc-flip-duration: 420ms;
+
+  /* Classic mechanical dark split-flap tokens (high-contrast on both light & dark surfaces) */
+  --wc-flip-bg-top: #181818;
+  --wc-flip-bg-top-inset: #111111;
+  --wc-flip-bg-bottom: #2a2a2a;
+  --wc-flip-bg-bottom-inset: #202020;
+  --wc-flip-bottom-rim: #444444;
+  --wc-flip-ink: #eeeeee;
+  --wc-flip-ink-shadow: 0 1px 2px #333333;
+  --wc-flip-seam: rgba(0, 0, 0, 0.36);
+  --wc-flip-border: rgba(0, 0, 0, 0.24);
+  --wc-flip-shadow:
+    0 1px 2px rgba(42, 42, 42, 0.2),
+    0 2px 4px rgba(42, 42, 42, 0.2),
+    0 4px 8px rgba(42, 42, 42, 0.18),
+    0 8px 16px rgba(42, 42, 42, 0.14),
+    0 12px 24px rgba(42, 42, 42, 0.1);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wc-flip-group-gap);
+  user-select: none;
+  min-width: 0;
+}
+
+.wc-flip-clock.is-lg {
+  --wc-flip-w: 72px;
+  --wc-flip-h: 102px;
+  --wc-flip-font-size: 72px;
+  --wc-flip-radius: 6px;
+  --wc-flip-gap: 6px;
+  --wc-flip-group-gap: 12px;
+}
+
+@media (max-width: 1279px) {
+  .wc-flip-clock {
+    --wc-flip-w: 48px;
+    --wc-flip-h: 68px;
+    --wc-flip-font-size: 48px;
+    --wc-flip-gap: 4px;
+    --wc-flip-group-gap: 7px;
+  }
+}
+
+@media (max-width: 899px) {
+  .wc-flip-clock {
+    --wc-flip-w: 54px;
+    --wc-flip-h: 78px;
+    --wc-flip-font-size: 54px;
+    --wc-flip-gap: 4px;
+    --wc-flip-group-gap: 8px;
+  }
+}
+
+@media (max-width: 559px) {
+  .wc-flip-clock {
+    --wc-flip-w: 38px;
+    --wc-flip-h: 54px;
+    --wc-flip-font-size: 38px;
+    --wc-flip-radius: 5px;
+    --wc-flip-gap: 3px;
+    --wc-flip-group-gap: 5px;
+  }
+}
+
+:root[data-theme="dark"] .wc-flip-clock {
+  --wc-flip-border: rgba(255, 255, 255, 0.09);
+  --wc-flip-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.32),
+    0 4px 8px rgba(0, 0, 0, 0.28),
+    0 8px 16px rgba(0, 0, 0, 0.24),
+    0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.wc-flip-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-flip-gap);
+}
+
+.wc-flip-colon {
+  font-family: var(--font-mono);
+  font-size: calc(var(--wc-flip-font-size) * 0.7);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cds-text-secondary);
+  opacity: 0.45;
+  padding-bottom: 3px;
+}
+
+/* Single 3D Split-Flap Digit */
+.wc-flip-digit {
+  position: relative;
+  width: var(--wc-flip-w);
+  height: var(--wc-flip-h);
+  perspective: 1000px;
+  border-radius: var(--wc-flip-radius);
+  box-shadow: var(--wc-flip-shadow);
+  border: 1px solid var(--wc-flip-border);
+  background: var(--wc-flip-bg-bottom);
+  flex-shrink: 0;
+}
+
+/* Subtle 1px center hinge / split hairline */
+.wc-flip-seam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--wc-flip-seam);
+  transform: translateY(-0.5px);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.wc-flip-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  display: block;
+}
+
+.wc-flip-half--top {
+  top: 0;
+  background: var(--wc-flip-bg-top);
+  border-radius: var(--wc-flip-radius) var(--wc-flip-radius) 0 0;
+  box-shadow: inset 0 10px 24px var(--wc-flip-bg-top-inset);
+}
+
+.wc-flip-half--bottom {
+  bottom: 0;
+  height: 50%;
+  background: var(--wc-flip-bg-bottom);
+  border-bottom: 1px solid var(--wc-flip-bottom-rim);
+  border-radius: 0 0 var(--wc-flip-radius) var(--wc-flip-radius);
+  box-shadow: inset 0 10px 24px var(--wc-flip-bg-bottom-inset);
+}
+
+.wc-flip-glyph {
+  display: block;
+  width: 100%;
+  height: var(--wc-flip-h);
+  line-height: var(--wc-flip-h);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--wc-flip-font-size);
+  font-weight: 600;
+  color: var(--wc-flip-ink);
+  text-shadow: var(--wc-flip-ink-shadow);
+  letter-spacing: 0;
+}
+
+.wc-flip-half--top .wc-flip-glyph {
+  transform: translateY(0);
+}
+
+.wc-flip-half--bottom .wc-flip-glyph {
+  transform: translateY(-50%);
+}
+
+/* 3D Animated Leaf (mounted only during a single-shot digit transition) */
+.wc-flip-leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  z-index: 4;
+  animation: wc-flip-down var(--wc-flip-duration) ease-in forwards;
+  will-change: transform;
+}
+
+.wc-flip-leaf-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.wc-flip-leaf-face--front {
+  background: var(--wc-flip-bg-top);
+  border-radius: var(--wc-flip-radius) var(--wc-flip-radius) 0 0;
+  box-shadow: inset 0 10px 24px var(--wc-flip-bg-top-inset);
+}
+
+.wc-flip-leaf-face--front .wc-flip-glyph {
+  transform: translateY(0);
+}
+
+.wc-flip-leaf-face--back {
+  background: var(--wc-flip-bg-bottom);
+  border-bottom: 1px solid var(--wc-flip-bottom-rim);
+  border-radius: 0 0 var(--wc-flip-radius) var(--wc-flip-radius);
+  box-shadow: inset 0 10px 24px var(--wc-flip-bg-bottom-inset);
+  transform: rotateX(180deg);
+}
+
+.wc-flip-leaf-face--back .wc-flip-glyph {
+  transform: translateY(-50%);
+}
+
+@keyframes wc-flip-down {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+/* Quiet micro-scale AM/PM tucked cleanly at bottom-right baseline in 12h mode */
+.wc-flip-side {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 24px;
+  padding-bottom: 6px;
+}
+
+.wc-flip-period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--cds-text-secondary);
+  opacity: 0.65;
+}
+
+/* Accessibility: disable 3D flip animation when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wc-flip-leaf {
+    animation: none;
+    display: none;
+  }
+}

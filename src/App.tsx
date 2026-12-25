@@ -66,6 +66,9 @@ const FrontendSpecsPage = lazy(
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
+const WorldClockPage = lazy(
+  () => import("./features/world-clock/WorldClockPage"),
+);
 const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 
 /**
@@ -263,6 +266,7 @@ export default function App() {
             />
             <Route path="/dev/api-client" element={<ApiClientPage />} />
             <Route path="/dev/frontend-specs" element={<FrontendSpecsPage />} />
+            <Route path="/time/world-clock" element={<WorldClockPage />} />
             <Route
               path="/tools/prompt-skill"
               element={<Navigate to="/design/prompt-skill" replace />}

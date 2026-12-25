@@ -7,6 +7,8 @@
   "base64.description": "在文本与 Base64 编码之间转换。",
   "password-generator.name": "随机密码生成器",
   "password-generator.description": "在浏览器中生成随机密码。",
+  "world-clock.name": "世界时钟与时区",
+  "world-clock.description": "全球主要城市实时看板、昼夜与工作时段标识、夏令时自动检测、24 小时时间轴拖拽换算、支持 DST 缺口/歧义处理的精确 IANA 时区转换及一键复制本地/ISO-8601/Unix 时间。",
   "unix-timestamp.name": "Unix 时间戳转换",
   "unix-timestamp.description": "在 Unix 时间戳与日期之间转换。",
   "regex-tester.name": "正则表达式测试",

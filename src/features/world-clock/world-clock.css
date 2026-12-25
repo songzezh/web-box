@@ -1,0 +1,686 @@
+/*
+ * World Clock & Timezone (T-46) — Minimalist Clock-First Hierarchy.
+ * 3D FlipClock dominates >=70% visual weight; metadata & chrome stay quiet;
+ * action buttons fade in on hover/focus; Convert bar expands on demand.
+ */
+
+.wc-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+  scrollbar-gutter: stable;
+}
+
+/* Ultra-quiet single-row compact toolbar (<= 44px) */
+.wc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  flex-wrap: wrap;
+}
+
+.wc-toolbar-left,
+.wc-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Low-weight segmented controls — fixed font-weight prevents micro-jitter */
+.wc-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  height: 30px;
+}
+
+.wc-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.wc-seg-btn:hover {
+  background: var(--cds-layer-hover);
+  color: var(--cds-text-primary);
+}
+
+.wc-seg-btn.is-active {
+  background: var(--cds-layer-01);
+  color: var(--cds-text-primary);
+  box-shadow: inset 0 -2px 0 var(--cds-text-primary);
+}
+
+.wc-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* City / Timezone search combobox */
+.wc-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 210px;
+  max-width: 100%;
+}
+
+.wc-search-icon {
+  position: absolute;
+  left: 8px;
+  color: var(--cds-text-secondary);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.wc-search-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 24px 0 26px;
+  background: transparent;
+  color: var(--cds-text-primary);
+  border: none;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.16px;
+  outline: none;
+}
+
+.wc-search-input:focus {
+  border-bottom-color: var(--cds-focus);
+  background: var(--cds-layer-01);
+}
+
+.wc-search-clear {
+  position: absolute;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  cursor: pointer;
+}
+
+.wc-search-clear:hover {
+  color: var(--cds-text-primary);
+}
+
+.wc-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 310px;
+  max-width: min(310px, 90vw);
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: var(--cds-background);
+  border: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  box-shadow: var(--shadow-floating);
+  z-index: 40;
+}
+
+.wc-search-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  background: transparent;
+  color: var(--cds-text-primary);
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.wc-search-option:last-child {
+  border-bottom: none;
+}
+
+.wc-search-option:hover {
+  background: var(--cds-layer-hover);
+}
+
+.wc-search-option-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wc-search-option-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wc-search-option-sub {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--cds-text-secondary);
+}
+
+.wc-search-option-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 24px;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-secondary);
+  flex-shrink: 0;
+}
+
+.wc-search-empty {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--cds-text-secondary);
+}
+
+/* On-demand Convert Panel (visible only in Convert mode) */
+.wc-scrubber-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+}
+
+.wc-scrubber-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wc-scrubber-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.wc-base-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+}
+
+.wc-base-label {
+  font-size: 12px;
+  color: var(--cds-text-secondary);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.wc-select {
+  height: 28px;
+  padding: 0 8px;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  border: none;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  font-size: 12.5px;
+  outline: none;
+  cursor: pointer;
+  max-width: 220px;
+}
+
+.wc-select:focus {
+  border-bottom-color: var(--cds-focus);
+}
+
+.wc-scrubber-time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cds-text-primary);
+}
+
+.wc-scrubber-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wc-action-btn:hover {
+  background: var(--cds-layer-hover);
+}
+
+.wc-action-btn.is-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.wc-action-btn.is-primary:hover {
+  filter: brightness(0.92);
+}
+
+.wc-action-btn.is-active {
+  border-color: var(--cds-text-primary);
+  background: var(--cds-text-primary);
+  color: var(--cds-background);
+}
+
+/* Range slider with working-hours band */
+.wc-slider-track-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wc-slider-rail {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.wc-slider-working-band {
+  position: absolute;
+  left: 37.5%;
+  width: 37.5%;
+  height: 5px;
+  background: color-mix(in srgb, var(--color-success) 26%, transparent);
+  pointer-events: none;
+}
+
+.wc-slider-input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.wc-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--cds-text-secondary);
+}
+
+/* Exact Time / DST Check Drawer (T-46 contract) */
+.wc-exact-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cds-border-subtle);
+}
+
+.wc-exact-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+}
+
+.wc-field-label {
+  font-size: 12px;
+  color: var(--cds-text-secondary);
+  letter-spacing: 0.32px;
+}
+
+.wc-text-input {
+  height: 32px;
+  padding: 0 10px;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  border: none;
+  border-bottom: 2px solid var(--cds-border-subtle);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+}
+
+.wc-text-input:focus {
+  border-bottom-color: var(--cds-focus);
+}
+
+.wc-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--cds-support-error);
+  background: color-mix(in srgb, var(--cds-support-error) 8%, var(--cds-background));
+  font-size: 13px;
+}
+
+.wc-alert.is-warning {
+  border-left-color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--cds-background));
+}
+
+.wc-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--cds-text-primary);
+}
+
+.wc-alert-desc {
+  color: var(--cds-text-secondary);
+  font-size: 12px;
+}
+
+.wc-dst-candidates {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.wc-dst-candidate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--cds-border-subtle);
+  border-radius: 0;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wc-dst-candidate-btn:hover {
+  background: var(--cds-layer-hover);
+}
+
+.wc-dst-candidate-btn.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+}
+
+.wc-pill-dst {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 24px;
+  font-size: 10.5px;
+  background: color-mix(in srgb, var(--color-warning) 16%, transparent);
+  color: var(--color-warning);
+}
+
+/* Global Clock Wall Grid: 2-col desktop so 6-digit HH:MM:SS FlipClock dominates the viewport */
+.wc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .wc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Minimalist Carbon Flat Layer 01 Clock Card (0px radius) */
+.wc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 13px;
+  background: var(--cds-layer-01);
+  border: 1px solid color-mix(in srgb, var(--cds-border-subtle) 70%, transparent);
+  border-radius: 0;
+  min-width: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.wc-card:hover {
+  background: var(--cds-layer-hover);
+}
+
+/* Subtle 2px bottom-edge working-hours hairline (invisible outside 09:00-18:00) */
+.wc-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.wc-card.is-working::after {
+  background: color-mix(in srgb, var(--color-success) 42%, transparent);
+}
+
+/* Band 1: Quiet single-line top row */
+.wc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  min-width: 0;
+}
+
+.wc-card-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wc-card-period-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cds-text-secondary);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.wc-card-zone {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cds-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wc-card-dst-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--color-warning);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.wc-card-base-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Hover / focus-only action buttons (completely hidden at rest) */
+.wc-card-actions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.wc-card:hover .wc-card-actions,
+.wc-card:focus-within .wc-card-actions,
+.wc-card.has-menu-open .wc-card-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  cursor: pointer;
+}
+
+.wc-icon-btn:hover {
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+}
+
+.wc-icon-btn.is-active {
+  color: var(--color-accent);
+}
+
+/* Compact copy popover anchored to top-right Copy icon */
+.wc-copy-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 118px;
+  background: var(--cds-background);
+  border: 1px solid var(--cds-border-subtle);
+  box-shadow: var(--shadow-floating);
+  z-index: 30;
+}
+
+.wc-copy-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--cds-text-primary);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wc-copy-menu-item:hover {
+  background: var(--cds-layer-hover);
+}
+
+/* Band 2: Oversized 6-digit 3D FlipClock center stage (~80% visual weight) */
+.wc-card-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 0 18px;
+  min-height: 128px;
+}
+
+/* Band 3: Quiet single-line bottom metadata */
+.wc-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  color: var(--cds-text-secondary);
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.16px;
+}
+
+.wc-card-footer-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
