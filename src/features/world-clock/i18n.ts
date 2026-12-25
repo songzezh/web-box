@@ -71,6 +71,8 @@ const EN_MESSAGES = {
   timelineHintLive: "Live · Drag slider to plan meetings across timezones",
   timelineHintConvert: "Converted · Showing projected time across all cities",
   workingHoursLabel: "09:00–18:00",
+  fromTimestampTool: "From Unix Timestamp",
+  openInTimestamp: "Open in Unix Timestamp",
 } as const;
 
 export type WorldClockMessageKey = keyof typeof EN_MESSAGES;
@@ -140,6 +142,8 @@ const ZH_MESSAGES: Record<WorldClockMessageKey, string> = {
   timelineHintLive: "实时走表 · 拖动时间轴可规划跨时区会议",
   timelineHintConvert: "换算态 · 所有城市已同步推演至目标时刻",
   workingHoursLabel: "09:00–18:00",
+  fromTimestampTool: "来自时间戳工具",
+  openInTimestamp: "在时间戳工具打开",
 };
 
 export function useWorldClockTranslation() {

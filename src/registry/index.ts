@@ -418,12 +418,23 @@ export const tools: ToolDefinition[] = [
   {
     id: "unix-timestamp",
     icon: "time",
-    name: "Unix timestamp converter",
-    description: "Convert between Unix timestamps and dates.",
+    name: "Unix Timestamp Converter",
+    description:
+      "Convert strictly between Unix timestamps (seconds/milliseconds) and UTC/local ISO-8601 dates with DST gap/overlap detection and World Clock bidirectional linking.",
     categoryId: "time-schedule",
     path: "/tools/unix-timestamp",
-    status: "coming-soon",
-    tags: ["time"],
+    status: "available",
+    tags: [
+      "time",
+      "unix",
+      "timestamp",
+      "epoch",
+      "iso8601",
+      "utc",
+      "dst",
+      "时间戳",
+      "日期转换",
+    ],
   },
   {
     id: "regex-tester",

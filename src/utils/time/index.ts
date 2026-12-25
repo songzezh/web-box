@@ -31,3 +31,32 @@ export {
   parseWallDateTime,
   resolveWallTime,
 } from "./engine.ts";
+
+export type {
+  TimeToolLinkState,
+  TimeToolSourceId,
+} from "./navigationState.ts";
+
+export {
+  MAX_SAFE_TIME_INSTANT_MS,
+  MIN_SAFE_TIME_INSTANT_MS,
+  createTimeToolLinkState,
+  isValidTimeToolLinkState,
+} from "./navigationState.ts";
+
+export type {
+  TimestampBreakdown,
+  TimestampConvertInput,
+  TimestampConvertResult,
+  TimestampDirection,
+  TimestampErrorReason,
+  TimestampUnit,
+  TimestampZone,
+} from "./timestampEngine.ts";
+
+export {
+  convertUnixTimestamp,
+  formatExactSecondsFromMs,
+  formatNowWallDateTime,
+  formatUtcIsoWithMs,
+} from "./timestampEngine.ts";

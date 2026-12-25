@@ -17,6 +17,7 @@ import { fontStudioGuide } from "./guides/fontStudio";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
+import { unixTimestampGuide } from "./guides/unixTimestamp";
 import {
   designPromptSkillGuide,
   developmentPromptSkillGuide,
@@ -37,6 +38,7 @@ export type {
 export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   jsonFormatterGuide,
   worldClockGuide,
+  unixTimestampGuide,
   keyboardShortcutsGuide,
   commandCheatsheetGuide,
   developmentPromptSkillGuide,

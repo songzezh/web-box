@@ -7,8 +7,10 @@
  * 世界时钟与时区（T-46）极简时钟主导工作台：3D 翻页时间为视觉绝对主体，纯本地 Intl 计算、纯内存零持久化。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
+  ArrowUpRight,
   CalendarClock,
   Clock,
   Copy,
@@ -37,10 +39,12 @@ import {
   type WorldClockRegion,
 } from "../../data/worldClock/cities";
 import {
+  createTimeToolLinkState,
   detectLocalTimeZone,
   getCityClockSnapshot,
   getTimeZoneLongName,
   getZonedParts,
+  isValidTimeToolLinkState,
   isValidTimeZone,
   resolveWallTime,
   type DayPeriod,
@@ -54,6 +58,7 @@ type ClockMode = "live" | "convert";
 type RegionFilter = "board" | "all" | WorldClockRegion;
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
+const UNIX_TIMESTAMP_PATH = "/tools/unix-timestamp";
 
 function formatWallInputDefault(instantMs: number, timeZone: string): string {
   const p = getZonedParts(instantMs, timeZone);
@@ -71,17 +76,30 @@ export default function WorldClockPage() {
   const { resolvedTheme } = useTheme();
   const copy = useCatalogTranslation();
   const { locale, label } = useWorldClockTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const localCity = useMemo(
     () => createLocalCityEntry(detectLocalTimeZone()),
     [],
   );
 
+  // One-time pure in-memory route state from T-05 Unix Timestamp Converter
+  const initialIncomingLink =
+    isValidTimeToolLinkState(location.state) &&
+    location.state.sourceTool === "unix-timestamp"
+      ? location.state
+      : null;
+
   // Pure in-memory state (zero localStorage / sessionStorage / IndexedDB)
-  const [mode, setMode] = useState<ClockMode>("live");
+  const [mode, setMode] = useState<ClockMode>(() =>
+    initialIncomingLink ? "convert" : "live",
+  );
   const [liveNowMs, setLiveNowMs] = useState<number>(() => Date.now());
   const [convertInstantMs, setConvertInstantMs] = useState<number>(() =>
-    Date.now(),
+    initialIncomingLink
+      ? Math.trunc(initialIncomingLink.instantMs)
+      : Date.now(),
   );
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("board");
   const [hour12, setHour12] = useState<boolean>(false);
@@ -93,6 +111,9 @@ export default function WorldClockPage() {
   const [baseCityId, setBaseCityId] = useState<string>("local");
   const [isScrubbing, setIsScrubbing] = useState<boolean>(false);
   const [openCopyCardId, setOpenCopyCardId] = useState<string | null>(null);
+  const [linkedFromTimestamp, setLinkedFromTimestamp] = useState<boolean>(() =>
+    Boolean(initialIncomingLink),
+  );
 
   // Search combobox state
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -105,13 +126,28 @@ export default function WorldClockPage() {
     () => localCity.timeZone,
   );
   const [exactInput, setExactInput] = useState<string>(() =>
-    formatWallInputDefault(Date.now(), localCity.timeZone),
+    formatWallInputDefault(
+      initialIncomingLink
+        ? Math.trunc(initialIncomingLink.instantMs)
+        : Date.now(),
+      localCity.timeZone,
+    ),
   );
   const [exactOutcome, setExactOutcome] =
     useState<ResolveWallTimeResult | null>(null);
   const [selectedCandidateInstant, setSelectedCandidateInstant] = useState<
     number | null
   >(null);
+
+  // Clear one-time route state after consumption so refreshing restores Live mode
+  useEffect(() => {
+    if (
+      isValidTimeToolLinkState(location.state) &&
+      location.state.sourceTool === "unix-timestamp"
+    ) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
 
   // 1-second live clock ticker (active only in Live mode)
   useEffect(() => {
@@ -217,10 +253,24 @@ export default function WorldClockPage() {
     setLiveNowMs(now);
     setConvertInstantMs(now);
     setMode("live");
+    setLinkedFromTimestamp(false);
     setExactOpen(false);
     setExactOutcome(null);
     setSelectedCandidateInstant(null);
   }, []);
+
+  const handleOpenInTimestamp = useCallback(
+    (sourceLabel?: string) => {
+      const targetInstantMs = mode === "live" ? Date.now() : convertInstantMs;
+      const state = createTimeToolLinkState(
+        targetInstantMs,
+        "world-clock",
+        sourceLabel,
+      );
+      navigate(UNIX_TIMESTAMP_PATH, { state });
+    },
+    [mode, convertInstantMs, navigate],
+  );
 
   const handleSwitchMode = useCallback(
     (nextMode: ClockMode) => {
@@ -606,9 +656,31 @@ export default function WorldClockPage() {
                     : ""}{" "}
                   · {baseSnapshot.formattedOffset}
                 </span>
+
+                {linkedFromTimestamp && (
+                  <span
+                    className="wc-link-source-pill"
+                    data-testid="wc-linked-source"
+                  >
+                    {label("fromTimestampTool")}
+                  </span>
+                )}
               </div>
 
               <div className="wc-scrubber-actions">
+                <button
+                  type="button"
+                  className="wc-action-btn"
+                  data-testid="wc-open-timestamp-bar"
+                  title={label("openInTimestamp")}
+                  onClick={() =>
+                    handleOpenInTimestamp(getZoneDisplayName(baseCity))
+                  }
+                >
+                  {label("openInTimestamp")}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </button>
+
                 <button
                   type="button"
                   className={`wc-action-btn${exactOpen ? " is-active" : ""}`}
@@ -895,6 +967,17 @@ export default function WorldClockPage() {
                       onClick={() => handleSetBaseCity(city)}
                     >
                       <Star size={13} aria-hidden="true" />
+                    </button>
+
+                    <button
+                      type="button"
+                      className="wc-icon-btn"
+                      data-testid={`wc-open-timestamp-${city.id}`}
+                      title={label("openInTimestamp")}
+                      aria-label={label("openInTimestamp")}
+                      onClick={() => handleOpenInTimestamp(zoneTitle)}
+                    >
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </button>
 
                     {!city.isLocal && (

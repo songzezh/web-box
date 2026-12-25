@@ -10,7 +10,7 @@ export const worldClockGuide: LocalizedToolGuide = {
     quickStart: [
       "Open the tool to view a clean 3D flip-clock wall of your detected local timezone and major global hubs in Live mode.",
       "Filter by region (Board, All, APAC, Europe, Americas, MEA) or search by timezone name, major city, IANA ID, or abbreviation (e.g., PST, JST, +05:30) to add timezones.",
-      "Hover or focus any clock card to reveal quick actions: copy time (Local / ISO-8601 / Unix s / Unix ms), set as base timezone, or remove from the board.",
+      "Hover or focus any clock card to reveal quick actions: copy time (Local / ISO-8601 / Unix s / Unix ms), set as base timezone, open in Unix Timestamp Converter ↗, or remove from the board.",
       "Switch to Convert mode in the top toolbar to reveal the 24h timeline scrubber (15-min steps) and Exact Time drawer (with DST Gap rejection and DST Overlap offset selection).",
       "Click Now or switch back to Live to return to real-time ticking.",
     ],
@@ -36,9 +36,9 @@ export const worldClockGuide: LocalizedToolGuide = {
           "Displays hours and minutes on tactile 3D split-flap cards with light/dark semantic surfaces and tabular-nums alignment. Flips smoothly only when a digit changes, automatically bypasses flip transitions during rapid timeline scrubbing to stay lag-free, and honors prefers-reduced-motion.",
       },
       {
-        title: "One-Click Multi-Format Copy",
+        title: "One-Click Multi-Format Copy & Unix Timestamp Bridge",
         description:
-          "Copy any city's projected or live timestamp as a readable local string, ISO-8601 (with explicit offset or Z), Unix seconds, or Unix milliseconds with instant feedback.",
+          "Copy any city's projected or live timestamp as local text, ISO-8601, Unix seconds, or Unix milliseconds, or click Open in Unix Timestamp ↗ (from any card hover bar or the Convert bar) for pure in-memory bidirectional inspection with T-05.",
       },
     ],
     tipsOrLimits: [
@@ -66,7 +66,7 @@ export const worldClockGuide: LocalizedToolGuide = {
     quickStart: [
       "打开工具即进入极简「实时看板」3D 翻页时钟墙，默认置顶当前设备本地时区与全球核心时区并每秒同步走表。",
       "通过顶部轻量工具栏按大区筛选（看板 / 全部 / 亚太 / 欧洲 / 美洲 / 中东与非洲），或在搜索框输入时区名称、主要城市、IANA 标识或缩写（如 PST、硅谷、+05:30）快速添加。",
-      "鼠标悬停或聚焦任意时钟卡片即可浮现操作按钮：一键复制（本地 / ISO-8601 / Unix 秒 / Unix 毫秒）、设为基准时区或移出看板。",
+      "鼠标悬停或聚焦任意时钟卡片即可浮现操作按钮：一键复制（本地 / ISO-8601 / Unix 秒 / Unix 毫秒）、设为基准时区、在时间戳工具打开 ↗ 或移出看板。",
       "切换顶部「时区换算」模式即可展开 24 小时时间轴滑块（15 分钟步进）与「精确时刻」抽屉（严格拦截 DST 跳变缺口并为回拨重复时刻提供双候选偏移）。",
       "点击「回到实时」或切回「实时看板」即可恢复纯净的实时走表视图。",
     ],
@@ -92,9 +92,9 @@ export const worldClockGuide: LocalizedToolGuide = {
           "采用上下对半切割的 3D 翻页时钟卡片展示时与分（适配亮/暗黑双主题与等宽 tabular-nums 防抖），仅在数字真实变化时触发单次平滑翻页；快速拖动时间轴时自动跳过过渡防卡顿，并在系统开启减弱动态效果（prefers-reduced-motion）时自动降级。",
       },
       {
-        title: "多格式一键复制",
+        title: "多格式一键复制与时间戳工具双向联动",
         description:
-          "支持一键复制任意城市的本地可读时间、带偏移或 Z 的 ISO-8601、Unix 秒及 Unix 毫秒时间戳，便于跨时区日程沟通与研发调试。",
+          "支持一键复制本地可读时间、ISO-8601、Unix 秒/毫秒；亦可在卡片悬停操作组或换算条点击「在时间戳工具打开 ↗」携带精确时刻跳入 T-05，或从 T-05 转换结果一键跳回本工具自动进入换算模式（纯内存路由态，刷新恢复实时）。",
       },
     ],
     tipsOrLimits: [
