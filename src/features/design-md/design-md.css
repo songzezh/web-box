@@ -405,6 +405,7 @@
 
 .dm-typo-callout {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -414,6 +415,13 @@
   background: var(--color-background-subtle);
   font-size: 12px;
   color: var(--color-text-secondary);
+}
+
+.dm-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 /* ── Right Preview & Code Stage ── */

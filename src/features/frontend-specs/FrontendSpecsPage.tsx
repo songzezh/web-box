@@ -8,8 +8,9 @@
  * 支持通用 CSS 变量毫秒级换肤、与 Design.md Generator 双向联动及 Copy for AI。
  */
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
+  ArrowUpRight,
   ChevronRight,
   Code2,
   Copy,
@@ -41,7 +42,10 @@ import {
 } from "../../data/frontendSpecs";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
-import type { FrontendSpecsRouteState } from "../../types/designTokens";
+import type {
+  DesignMdFrontendSpecSendState,
+  FrontendSpecsRouteState,
+} from "../../types/designTokens";
 import { copyTextToClipboard } from "../../utils/browser/clipboard";
 import {
   BUILTIN_STYLE_PRESETS,
@@ -65,6 +69,7 @@ export default function FrontendSpecsPage() {
   const { isZh, t } = useFrontendSpecsTranslation();
   const { resolvedTheme } = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
   const routeState = (location.state ?? null) as FrontendSpecsRouteState | null;
 
   // Strictly pure in-memory session state (zero localStorage / sessionStorage / IndexedDB)
@@ -267,6 +272,20 @@ export default function FrontendSpecsPage() {
     const ok = await copyTextToClipboard(prompt);
     if (ok) toast.success(t("copiedForAi"));
     else toast.error(t("copyFailed"));
+  }
+
+  function handleSendToDesignMd() {
+    const state: DesignMdFrontendSpecSendState = {
+      source: "frontend-specs-send",
+      specTerm: activeItem.term,
+      specTitle: activeItem.title,
+      category: activeItem.category,
+      summaryRule: isZh ? activeItem.summary : activeItem.summaryEn,
+      antiPatterns: activeItem.specs.antiPatterns ?? [],
+      snippetMarkdown: formatDesignMdSnippet(activeItem),
+    };
+    setInspectorOpen(false);
+    navigate("/design/design-md", { state });
   }
 
   const builtinPresets = BUILTIN_STYLE_PRESETS.filter(
@@ -800,6 +819,14 @@ export default function FrontendSpecsPage() {
                 >
                   <FileCode2 size={13} aria-hidden="true" />
                   {t("copyDesignMd")}
+                </button>
+                <button
+                  type="button"
+                  className="fs-btn"
+                  onClick={handleSendToDesignMd}
+                >
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                  {t("sendToDesignMd")}
                 </button>
                 <button
                   type="button"

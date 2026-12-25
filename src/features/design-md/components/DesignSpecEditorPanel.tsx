@@ -8,7 +8,9 @@
  * 布局圆角阴影与组件/红线规范；内置预设强制只读保护，一键 Fork 后即可自由编辑。
  */
 import { useState } from "react";
-import { CopyPlus, Lock, Plus, Trash2, Type } from "lucide-react";
+import { CopyPlus, Lock, Palette, Plus, Trash2, Type } from "lucide-react";
+import { useColorBridge } from "../../color-palette/colorBridge";
+import { useColorTray } from "../../color-palette/useColorTray";
 import type {
   DesignColorRole,
   DesignMdDensity,
@@ -40,6 +42,7 @@ export interface DesignSpecEditorPanelProps {
   onChange: (updater: (prev: DesignSystemSpec) => DesignSystemSpec) => void;
   onFork: () => void;
   onTuneInTypography: () => void;
+  onImportColors?: (hexColors: readonly string[]) => void;
 }
 
 export default function DesignSpecEditorPanel({
@@ -47,9 +50,12 @@ export default function DesignSpecEditorPanel({
   onChange,
   onFork,
   onTuneInTypography,
+  onImportColors,
 }: DesignSpecEditorPanelProps) {
   const { zh, label } = useDesignMdTranslation();
   const [section, setSection] = useState<EditorSection>("basics");
+  const { recentPalette } = useColorBridge();
+  const { colors: trayColors } = useColorTray();
   const readOnly = spec.isPreset;
 
   const updateColor = (index: number, patch: Partial<DesignColorRole>) => {
@@ -257,6 +263,43 @@ export default function DesignSpecEditorPanel({
 
         {section === "colors" && (
           <div className="dm-field-group">
+            {(recentPalette || trayColors.length > 0) && onImportColors && (
+              <div className="dm-typo-callout">
+                <span>
+                  <Palette
+                    size={13}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: "5px" }}
+                  />
+                  {label("colorBridgeHint")}
+                </span>
+                <div className="dm-inline-actions">
+                  {recentPalette && (
+                    <button
+                      type="button"
+                      className="dm-btn dm-btn--sm"
+                      onClick={() => onImportColors(recentPalette.colors)}
+                    >
+                      {label("importRecentPalette", {
+                        count: recentPalette.colors.length,
+                      })}
+                    </button>
+                  )}
+                  {trayColors.length > 0 && (
+                    <button
+                      type="button"
+                      className="dm-btn dm-btn--sm"
+                      onClick={() =>
+                        onImportColors(trayColors.map((c) => c.hex))
+                      }
+                    >
+                      {label("importColorTray", { count: trayColors.length })}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="dm-section-head">
               <span>{label("colorsHint")}</span>
               {!readOnly && (

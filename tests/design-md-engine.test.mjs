@@ -15,19 +15,25 @@ import {
   getDesignMdPresetById,
 } from "../src/data/designMdPresets.ts";
 import {
+  applyPaletteColorsToSpec,
+  deriveHoverColor,
   designSystemSpecToCssVariables,
   designSystemSpecToDesignSpec,
   designSystemSpecToPreviewColors,
   designSystemSpecToScopedStyle,
   designSystemSpecToUniversalTokens,
   evaluateSpecContrast,
+  getDesignMdSessionSnapshot,
   isJapaneseMarkdown,
   legacyRecordToDesignSystemSpec,
+  mergeFrontendSpecIntoDesignSpec,
   parseMarkdownToDesignSpec,
+  resetDesignMdSessionStore,
   resolveOnColorInk,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
   translateJapaneseDesignTermsToEnglish,
+  updateDesignMdSession,
 } from "../src/utils/designMd/index.ts";
 import { parseDesignMdToTypographySpec } from "../src/utils/typography/designMdBridge.ts";
 
@@ -251,4 +257,85 @@ test("legacyRecordToDesignSystemSpec losslessly adapts old DesignMdRecord while 
   );
   assert.equal(adapted.legacyRawContent, legacyRecord.content);
   assert.equal(adapted.sourceUrl, "https://example.com/acme");
+});
+
+test("applyPaletteColorsToSpec maps Color Palette swatches safely without breaking background/text contrast", () => {
+  const base = forkDesignSystemSpec(
+    getDesignMdPresetById("modern-compact-saas"),
+    { id: "color-import-1" },
+  );
+  const bgBefore = base.colors.find((c) => c.role === "background")?.hex;
+  const textBefore = base.colors.find((c) => c.role === "text")?.hex;
+
+  const updated = applyPaletteColorsToSpec(base, [
+    "#0ea5e9",
+    "#10b981",
+    "#f59e0b",
+    "#0EA5E9", // duplicate ignored
+  ]);
+
+  assert.equal(
+    updated.colors.find((c) => c.role === "primary")?.hex,
+    "#0EA5E9",
+  );
+  assert.equal(
+    updated.colors.find((c) => c.role === "primaryHover")?.hex,
+    deriveHoverColor("#0EA5E9", "light"),
+  );
+  assert.equal(
+    updated.colors.find((c) => c.role === "paletteAccent1")?.hex,
+    "#10B981",
+  );
+  assert.equal(
+    updated.colors.find((c) => c.role === "paletteAccent2")?.hex,
+    "#F59E0B",
+  );
+  assert.equal(
+    updated.colors.find((c) => c.role === "background")?.hex,
+    bgBefore,
+  );
+  assert.equal(
+    updated.colors.find((c) => c.role === "text")?.hex,
+    textBefore,
+  );
+});
+
+test("mergeFrontendSpecIntoDesignSpec routes component rules and deduplicates anti-patterns", () => {
+  const base = forkDesignSystemSpec(
+    getDesignMdPresetById("ibm-carbon-industrial"),
+    { id: "fs-merge-1" },
+  );
+  const merged = mergeFrontendSpecIntoDesignSpec(base, {
+    source: "frontend-specs-send",
+    specTerm: "Combobox",
+    specTitle: "可搜索下拉框",
+    category: "components",
+    summaryRule: "Support ArrowUp/ArrowDown and aria-activedescendant.",
+    antiPatterns: [
+      "Do not trap keyboard focus inside an open dropdown.",
+      base.donts[0], // duplicate should not be added twice
+    ],
+    snippetMarkdown: "### Combobox",
+  });
+
+  assert.match(merged.components.inputs, /\[Combobox\]/);
+  assert.ok(
+    merged.donts.includes("Do not trap keyboard focus inside an open dropdown."),
+  );
+  assert.equal(
+    merged.donts.filter((d) => d === base.donts[0]).length,
+    1,
+  );
+
+  // Pure in-memory session store round-trip & reset
+  resetDesignMdSessionStore();
+  updateDesignMdSession((prev) => ({
+    ...prev,
+    customSpecs: [merged],
+    activeSpecId: merged.id,
+  }));
+  assert.equal(getDesignMdSessionSnapshot().activeSpecId, "fs-merge-1");
+  assert.equal(getDesignMdSessionSnapshot().customSpecs.length, 1);
+  resetDesignMdSessionStore();
+  assert.equal(getDesignMdSessionSnapshot().customSpecs.length, 0);
 });

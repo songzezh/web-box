@@ -7,7 +7,15 @@
  * Design.md 生成工具结构化单一数据源模型（纯内存态、与 UI 完全解耦）：
  * 统一承载预设库、结构化编辑、隔离实时 UI 预览、中英双语确定性导出与跨工具双向桥接。
  */
-import type { DesignMdTypographySpec } from "./typography.ts";
+import type { DesignMdFrontendSpecSendState } from "./designTokens.ts";
+import type {
+  DesignMdRouteState,
+  DesignMdTypographySpec,
+} from "./typography.ts";
+
+export type DesignMdInboundRouteState =
+  | DesignMdRouteState
+  | DesignMdFrontendSpecSendState;
 
 export type DesignMdExportLocale = "en" | "zh";
 

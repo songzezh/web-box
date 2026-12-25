@@ -33,22 +33,25 @@ import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import type {
   DesignMdExportLocale,
+  DesignMdInboundRouteState,
   DesignSystemSpec,
 } from "../../types/designMd";
 import type { FrontendSpecsRouteState } from "../../types/designTokens";
-import type {
-  DesignMdRouteState,
-  TypographyRouteState,
-} from "../../types/typography";
+import type { TypographyRouteState } from "../../types/typography";
 import { copyTextToClipboard } from "../../utils/browser/clipboard";
 import { downloadBlob } from "../../utils/browser/fileExport";
 import {
+  applyPaletteColorsToSpec,
   designSystemSpecToDesignSpec,
   designSystemSpecToPreviewColors,
+  getDesignMdSessionSnapshot,
   legacyRecordToDesignSystemSpec,
+  mergeFrontendSpecIntoDesignSpec,
   parseMarkdownToDesignSpec,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
+  updateDesignMdSession,
+  useDesignMdSession,
 } from "../../utils/designMd";
 import {
   DESIGN_MD_STORAGE_KEY,
@@ -120,30 +123,42 @@ export default function DesignMdGenerator() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const initialLegacySpecs = useMemo(() => readLegacySpecsReadOnly(), []);
-  const [customSpecs, setCustomSpecs] = useState<DesignSystemSpec[]>(
-    () => initialLegacySpecs,
-  );
-  const [legacyCount] = useState<number>(() => initialLegacySpecs.length);
-  const [legacyBannerDismissed, setLegacyBannerDismissed] = useState(false);
-
-  const [activeSpecId, setActiveSpecId] = useState<string>(
-    () => DESIGN_MD_PRESETS[0].id,
-  );
+  // Strictly pure in-memory SPA session state (survives route jumps to Typography / Frontend Specs)
+  const session = useDesignMdSession();
+  const {
+    customSpecs,
+    activeSpecId,
+    exportLocaleOverride,
+    legacyCount,
+    legacyBannerDismissed,
+  } = session;
   const [activeTab, setActiveTab] = useState<PreviewStageTab>("preview");
-  const [exportLocaleOverride, setExportLocaleOverride] =
-    useState<DesignMdExportLocale | null>(null);
   const exportLocale: DesignMdExportLocale =
     exportLocaleOverride ?? (zh ? "zh" : "en");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const consumedLocationKey = useRef<string | null>(null);
-  const customSpecsRef = useRef(customSpecs);
   const labelRef = useRef(label);
   useEffect(() => {
-    customSpecsRef.current = customSpecs;
     labelRef.current = label;
   });
+
+  // One-time read-only legacy localStorage recovery into memory (zero localStorage writes)
+  useEffect(() => {
+    if (getDesignMdSessionSnapshot().legacyInitialized) return;
+    const recovered = readLegacySpecsReadOnly();
+    updateDesignMdSession((prev) => {
+      if (prev.legacyInitialized) return prev;
+      const existingIds = new Set(prev.customSpecs.map((s) => s.id));
+      const additions = recovered.filter((r) => !existingIds.has(r.id));
+      return {
+        ...prev,
+        legacyInitialized: true,
+        legacyCount: additions.length,
+        customSpecs: [...prev.customSpecs, ...additions],
+      };
+    });
+  }, []);
 
   const allSpecs = useMemo<readonly DesignSystemSpec[]>(
     () => [...DESIGN_MD_PRESETS, ...customSpecs],
@@ -156,13 +171,34 @@ export default function DesignMdGenerator() {
     );
   }, [allSpecs, activeSpecId]);
 
-  // Handle pure in-memory bidirectional writeback / send from Typography Lab
+  const setCustomSpecs = (
+    updater: (prev: DesignSystemSpec[]) => DesignSystemSpec[],
+  ) =>
+    updateDesignMdSession((prev) => ({
+      ...prev,
+      customSpecs: updater(prev.customSpecs),
+    }));
+
+  const setActiveSpecId = (id: string) =>
+    updateDesignMdSession((prev) => ({ ...prev, activeSpecId: id }));
+
+  const setExportLocaleOverride = (locale: DesignMdExportLocale | null) =>
+    updateDesignMdSession((prev) => ({ ...prev, exportLocaleOverride: locale }));
+
+  const setLegacyBannerDismissed = (dismissed: boolean) =>
+    updateDesignMdSession((prev) => ({
+      ...prev,
+      legacyBannerDismissed: dismissed,
+    }));
+
+  // Handle pure in-memory bidirectional writeback / send from Typography Lab & Frontend Specs
   useEffect(() => {
-    const routeState = (location.state ?? null) as DesignMdRouteState | null;
+    const routeState = (location.state ?? null) as DesignMdInboundRouteState | null;
     if (
       !routeState ||
       (routeState.source !== "typography-writeback" &&
-        routeState.source !== "typography-send") ||
+        routeState.source !== "typography-send" &&
+        routeState.source !== "frontend-specs-send") ||
       consumedLocationKey.current === location.key
     ) {
       return;
@@ -174,11 +210,65 @@ export default function DesignMdGenerator() {
       consumedLocationKey.current = location.key;
       const translate = labelRef.current;
 
-      if (routeState.source === "typography-writeback") {
+      // Ensure legacy records are loaded before matching targetSpecId
+      if (!getDesignMdSessionSnapshot().legacyInitialized) {
+        const recovered = readLegacySpecsReadOnly();
+        updateDesignMdSession((prev) => {
+          if (prev.legacyInitialized) return prev;
+          const existingIds = new Set(prev.customSpecs.map((s) => s.id));
+          const additions = recovered.filter((r) => !existingIds.has(r.id));
+          return {
+            ...prev,
+            legacyInitialized: true,
+            legacyCount: additions.length,
+            customSpecs: [...prev.customSpecs, ...additions],
+          };
+        });
+      }
+
+      const snap = getDesignMdSessionSnapshot();
+
+      if (routeState.source === "frontend-specs-send") {
+        const currentActive =
+          [...DESIGN_MD_PRESETS, ...snap.customSpecs].find(
+            (item) => item.id === snap.activeSpecId,
+          ) ?? DESIGN_MD_PRESETS[0];
+
+        if (currentActive.isPreset) {
+          const forked = forkDesignSystemSpec(currentActive);
+          const merged = mergeFrontendSpecIntoDesignSpec(forked, routeState);
+          updateDesignMdSession((prev) => ({
+            ...prev,
+            customSpecs: [merged, ...prev.customSpecs],
+            activeSpecId: merged.id,
+          }));
+          toast.success(
+            translate("frontendSpecPresetForked", { term: routeState.specTerm }),
+          );
+        } else {
+          const merged = mergeFrontendSpecIntoDesignSpec(
+            currentActive,
+            routeState,
+          );
+          updateDesignMdSession((prev) => ({
+            ...prev,
+            customSpecs: prev.customSpecs.map((item) =>
+              item.id === merged.id ? merged : item,
+            ),
+            activeSpecId: merged.id,
+          }));
+          toast.success(
+            translate("frontendSpecMerged", {
+              term: routeState.specTerm,
+              title: merged.name,
+            }),
+          );
+        }
+      } else if (routeState.source === "typography-writeback") {
         const presetTarget = DESIGN_MD_PRESETS.find(
           (p) => p.id === routeState.targetSpecId,
         );
-        const customTarget = customSpecsRef.current.find(
+        const customTarget = snap.customSpecs.find(
           (s) => s.id === routeState.targetSpecId,
         );
 
@@ -190,8 +280,11 @@ export default function DesignMdGenerator() {
             typography: { ...routeState.typographyPatch },
             updatedAt: new Date().toISOString(),
           };
-          setCustomSpecs((prev) => [nextSpec, ...prev]);
-          setActiveSpecId(nextSpec.id);
+          updateDesignMdSession((prev) => ({
+            ...prev,
+            customSpecs: [nextSpec, ...prev.customSpecs],
+            activeSpecId: nextSpec.id,
+          }));
           toast.success(translate("writebackPresetForked"));
         } else if (customTarget) {
           const updated: DesignSystemSpec = {
@@ -199,10 +292,13 @@ export default function DesignMdGenerator() {
             typography: { ...routeState.typographyPatch },
             updatedAt: new Date().toISOString(),
           };
-          setCustomSpecs((prev) =>
-            prev.map((item) => (item.id === updated.id ? updated : item)),
-          );
-          setActiveSpecId(updated.id);
+          updateDesignMdSession((prev) => ({
+            ...prev,
+            customSpecs: prev.customSpecs.map((item) =>
+              item.id === updated.id ? updated : item,
+            ),
+            activeSpecId: updated.id,
+          }));
           toast.success(
             translate("writebackApplied", { title: updated.name }),
           );
@@ -214,8 +310,11 @@ export default function DesignMdGenerator() {
             nameZh: undefined,
             typography: { ...routeState.typographyPatch },
           };
-          setCustomSpecs((prev) => [created, ...prev]);
-          setActiveSpecId(created.id);
+          updateDesignMdSession((prev) => ({
+            ...prev,
+            customSpecs: [created, ...prev.customSpecs],
+            activeSpecId: created.id,
+          }));
           toast.success(translate("importedFromTypography"));
         }
       } else {
@@ -226,8 +325,11 @@ export default function DesignMdGenerator() {
           nameZh: undefined,
           typography: { ...routeState.typographyPatch },
         };
-        setCustomSpecs((prev) => [created, ...prev]);
-        setActiveSpecId(created.id);
+        updateDesignMdSession((prev) => ({
+          ...prev,
+          customSpecs: [created, ...prev.customSpecs],
+          activeSpecId: created.id,
+        }));
         toast.success(translate("importedFromTypography"));
       }
 
@@ -239,6 +341,29 @@ export default function DesignMdGenerator() {
       cancelled = true;
     };
   }, [location.key, location.pathname, location.state, navigate]);
+
+  const handleImportColors = (hexColors: readonly string[]) => {
+    if (hexColors.length === 0) return;
+    if (activeSpec.isPreset) {
+      const forked = forkDesignSystemSpec(activeSpec);
+      const next = applyPaletteColorsToSpec(forked, hexColors);
+      updateDesignMdSession((prev) => ({
+        ...prev,
+        customSpecs: [next, ...prev.customSpecs],
+        activeSpecId: next.id,
+      }));
+      toast.success(label("importedColorsForked", { count: hexColors.length }));
+    } else {
+      const next = applyPaletteColorsToSpec(activeSpec, hexColors);
+      updateDesignMdSession((prev) => ({
+        ...prev,
+        customSpecs: prev.customSpecs.map((item) =>
+          item.id === next.id ? next : item,
+        ),
+      }));
+      toast.success(label("importedColorsApplied", { count: hexColors.length }));
+    }
+  };
 
   const handleUpdateActiveSpec = (
     updater: (prev: DesignSystemSpec) => DesignSystemSpec,
@@ -556,6 +681,7 @@ export default function DesignMdGenerator() {
             onChange={handleUpdateActiveSpec}
             onFork={handleForkActiveSpec}
             onTuneInTypography={handleTuneInTypography}
+            onImportColors={handleImportColors}
           />
 
           <DesignSpecPreviewStage

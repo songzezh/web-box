@@ -3,7 +3,10 @@
  *
  * Design.md 生成工具纯函数引擎统一导出入口。
  */
-export { evaluateSpecContrast, resolveOnColorInk } from "./contrast.ts";
+export {
+  evaluateSpecContrast,
+  resolveOnColorInk,
+} from "./contrast.ts";
 export {
   designSystemSpecToCssVariables,
   designSystemSpecToDesignSpec,
@@ -22,3 +25,15 @@ export {
   parseMarkdownToDesignSpec,
   translateJapaneseDesignTermsToEnglish,
 } from "./parser.ts";
+export {
+  applyPaletteColorsToSpec,
+  deriveHoverColor,
+  mergeFrontendSpecIntoDesignSpec,
+} from "./colorImport.ts";
+export {
+  getDesignMdSessionSnapshot,
+  resetDesignMdSessionStore,
+  updateDesignMdSession,
+  useDesignMdSession,
+  type DesignMdSessionState,
+} from "./sessionStore.ts";

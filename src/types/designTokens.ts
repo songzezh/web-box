@@ -65,3 +65,17 @@ export interface FrontendSpecsRouteState {
   designSpec?: DesignSpec;
   sourceTitle?: string;
 }
+
+/**
+ * Route state payload passed from /dev/frontend-specs back to /design/design-md
+ * via React Router location.state (strictly in-memory, zero persistence).
+ */
+export interface DesignMdFrontendSpecSendState {
+  source: "frontend-specs-send";
+  specTerm: string;
+  specTitle: string;
+  category: string;
+  summaryRule: string;
+  antiPatterns: string[];
+  snippetMarkdown: string;
+}
