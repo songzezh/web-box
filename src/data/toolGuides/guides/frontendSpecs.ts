@@ -33,7 +33,7 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
       {
         title: "Bidirectional Design.md & AI Delivery",
         description:
-          "Receive live design tokens via 'Verify in Frontend Specs' from Design.md Generator; copy standardized DESIGN.md spec fragments or structured Copy for AI prompts bundling tokens, code, and A11y rules.",
+          "Receive live design tokens via 'Verify in Frontend Specs' from Design.md Generator; send component rules & anti-patterns back via 'Send to Design.md ↗', or copy standardized DESIGN.md fragments and Copy for AI prompts.",
       },
     ],
     shortcuts: [
@@ -96,7 +96,7 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
       {
         title: "与 Design.md 双向联动及 Copy for AI",
         description:
-          "支持在 Design.md Generator 点击「在组件库中验证」实时带入当前规范令牌；支持一键复制 DESIGN.md 规范片段与 Copy for AI（自动打包当前 CSS 变量、原生源码与无障碍约束）。",
+          "支持在 Design.md Generator 点击「在组件库中验证」实时带入当前规范令牌；在代码与规范弹窗点击「发送到 Design.md ↗」可将组件规则与防坑项直接合并回规范，亦支持一键复制 DESIGN.md 规范片段与 Copy for AI。",
       },
     ],
     shortcuts: [

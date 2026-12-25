@@ -6,49 +6,47 @@ export const designMdGuide: LocalizedToolGuide = {
     module: "design",
     name: "Design.md Generator",
     summary:
-      "Record, organize, preview, and back up standardized DESIGN.md design system specifications locally in your browser.",
+      "Structured DESIGN.md workbench with 6 zero-CDN CJK presets, scoped live UI preview, WCAG 2.1 contrast auditing, deterministic EN/ZH export, and bidirectional bridges with Typography Lab, Frontend Specs, and Color Palette.",
     quickStart: [
-      "Click + Add in the top toolbar to create a new Design.md specification record.",
-      "Use the left sidebar to filter records by category or tag, and use the search box or sort menu (Updated, A–Z, Created) to locate specifications quickly.",
-      "Click any card to open the detail modal for full Markdown preview, one-click copy, Verify in Frontend Specs, Tune in Typography ↗ (with one-click writeback to your spec), Edit, Duplicate, or Delete.",
-      "Open the ··· menu in the toolbar to export your entire Design.md library as design-md-v1.json or merge-import an existing backup.",
+      "Choose one of the 6 built-in read-only presets (Wafuu Editorial Serif, Modern Compact SaaS, IBM Carbon Industrial, Academic & Institutional, Soft Editorial Reading, Dark Developer Terminal) from the top selector.",
+      "Click Fork Copy (or Fork to Edit) to create a mutable in-memory copy, then customize Basics, Colors, Typography, Layout, and Rules in the left structured editor.",
+      "Switch the right stage between Live UI Preview (strictly scoped CSS variables), Tokens & WCAG (color swatches + 5 contrast checks + radius/shadow specimens), and Generated Code (EN/ZH DESIGN.md, :root CSS, JSON).",
+      "Click Import to load an external .md file (Japanese awesome-design-md-jp templates are automatically detected and normalized into English) or JSON backup.",
+      "Use Tune in Typography ↗, Verify in Frontend Specs, or Color Palette Bridge in the Colors tab to collaborate across design tools without losing your active in-memory draft.",
     ],
     features: [
       {
-        title: "Structured Design.md Record Management",
+        title: "Structured DesignSystemSpec & 6 Curated CJK Presets",
         description:
-          "Create, edit, duplicate, and remove Design.md specifications with bilingual titles, categories, tags, and Markdown body content.",
+          "Single source of truth covering positioning, color mode, semantic color roles, zero-CDN CJK font stacks, spacing/radius/shadow/density, component rules, and Do's/Don'ts. Built-in presets stay read-only until forked.",
       },
       {
-        title: "Category, Tag, Mode & Keyword Filtering",
+        title: "Isolated Scoped Live UI Preview & WCAG 2.1 Audit",
         description:
-          "Filter by mode tabs, sidebar categories, tags, and real-time search queries, with sorting by Recently Updated, A–Z, or Recently Created.",
+          "Renders a live UI specimen (navigation, CJK/Latin content card, tabular-nums metrics, form controls, and Do/Don't guardrails) using strictly scoped --dm-* inline variables with zero host theme pollution, paired with live WCAG 2.1 contrast checks.",
       },
       {
-        title: "Detail Modal & One-Click Copy",
+        title: "Deterministic Bilingual Export & Japanese Template Import",
         description:
-          "Inspect rendered Design.md specifications in a modal dialog and copy raw Markdown directly to the clipboard for use in repositories or AI prompts.",
+          "Generate standardized DESIGN.md in English or Simplified Chinese, export universal :root CSS Variables or versioned JSON snapshots, and import external Markdown files with automatic Japanese-to-English structural normalization.",
       },
       {
-        title: "Bidirectional Typography Lab & Frontend Specs Bridge",
+        title: "Full Design-Suite Bidirectional Bridge",
         description:
-          "Click Tune in Typography ↗ from any record detail or editor to refine font stacks, type scale, and CJK rules with live preview colors, then write back only the Typography section (read-only presets automatically fork a safe copy); or click Verify in Frontend Specs to test tokens in the live iframe sandbox.",
-      },
-      {
-        title: "JSON Backup Export & Merge Import",
-        description:
-          "Export all records to design-md-v1.json and merge-import backups without losing existing entries.",
+          "Jump to Typography Lab with live preview colors and write back only the typography section (auto-forking presets); verify tokens in Frontend Specs' isolated iframe sandbox or send component rules & anti-patterns back; import swatches from Color Palette's recent board or Single Color Tray.",
       },
     ],
     shortcuts: [
       {
-        keys: "ArrowLeft / ArrowRight / Home / End",
-        action: "Switch between mode tabs when focused on the tab bar",
+        keys: "Tab / Shift + Tab",
+        action:
+          "Navigate compact toolbar controls, editor section tabs, and preview stage tabs via keyboard",
       },
     ],
     tipsOrLimits: [
-      "Records are persisted locally in browser localStorage (with cross-tab synchronization) and are never uploaded to a remote server.",
-      "Clearing browser site data will remove local records; export a JSON backup periodically for important specifications.",
+      "Strictly pure in-memory execution: never writes to localStorage, sessionStorage, or IndexedDB. Export DESIGN.md or JSON files to save important specifications.",
+      "In-memory session drafts survive SPA navigation to Typography Lab and Frontend Specs, but refreshing or closing the browser tab resets the workspace.",
+      "If legacy localStorage records from earlier versions are detected on load, they are recovered read-only into memory with a one-click JSON backup banner.",
     ],
   },
   "zh-CN": {
@@ -56,49 +54,46 @@ export const designMdGuide: LocalizedToolGuide = {
     module: "design",
     name: "Design.md 生成工具",
     summary:
-      "在浏览器本地记录、管理、预览与备份标准化的 Design.md 设计系统规范文档。",
+      "结构化 DesignSpec 驱动的 DESIGN.md 工作台：内置 6 套零外链 CJK 只读预设、隔离式实时 UI 预览、WCAG 2.1 对比度审计、中英文确定性导出，并与字体排版实验室、前端规范与组件库及配色工具深度联动。",
     quickStart: [
-      "点击顶部工具栏的「+ 新增」按钮，创建一条新的 Design.md 设计规范记录。",
-      "通过左侧边栏按分类或标签筛选，结合顶部搜索框与排序菜单（最近更新 / A–Z / 最近创建）快速定位文档。",
-      "点击任意卡片打开详情弹窗，查看完整 Markdown 渲染效果，或执行一键复制、在组件库中验证、在排版实验室精调 ↗（支持局部回写与预设自动 Fork 副本）、编辑、创建副本与删除。",
-      "通过工具栏「···」菜单将记录库导出为 design-md-v1.json 备份，或导入已有 JSON 进行合并恢复。",
+      "在顶部单行工具栏下拉框中选择 6 套内置只读预设（和风明朝编辑风、紧凑现代 SaaS、IBM Carbon 工业直角、学术与机构规范、柔和纸感长文阅读、深色开发者终端）即时预览。",
+      "点击「Fork 副本 / Fork 后编辑」创建可编辑内存副本，在左栏按「基础 / 色彩 / 排版 / 布局 / 规范」5 个分组调整设计系统参数。",
+      "在右栏切换「实时 UI 预览」（严格局部作用域隔离）、「令牌与对比度」（色板、5 组 WCAG 2.1 审计与圆角阴影标本）和「生成源码」（中/英文 DESIGN.md、:root CSS 与 JSON）。",
+      "点击「导入」可载入外部 .md 规范（自动检测日文模板并转译为英文结构化规范）或 JSON 备份。",
+      "通过「在排版实验室精调 ↗」、「在组件库中验证」及色彩面板中的「配色工具联动导入」，在纯内存会话内无缝跨工具协同。",
     ],
     features: [
       {
-        title: "结构化 Design.md 记录管理",
+        title: "结构化 DesignSystemSpec 与 6 套 CJK 只读预设",
         description:
-          "支持新建、编辑、复制副本与删除 Design.md 规范条目，维护中英文标题、分类、标签及完整 Markdown 正文。",
+          "以结构化模型作为单一数据源，统一管理定位、明暗模式、语义色板、零外链 CJK 字体栈、网格/圆角/阴影/密度、组件规范与 Do's/Don'ts；内置预设强制只读，Fork 后自由修改。",
       },
       {
-        title: "多维度筛选与实时检索",
+        title: "隔离式实时 UI 渲染与 WCAG 2.1 对比度审计",
         description:
-          "支持按模式页签、左侧分类目录、标签及关键词实时过滤，并可按最近更新、字母顺序或创建时间排序。",
+          "预览画布仅通过内联 --dm-* 局部变量驱动导航栏、CJK 混排内容卡、等宽数字指标卡、表单按钮组与规范红线条，绝不污染宿主页面亮/暗主题，并复用配色工具引擎实时审计对比度。",
       },
       {
-        title: "详情预览与一键复制",
+        title: "中英文确定性导出与日文模板自动英译导入",
         description:
-          "在详情弹窗中查看格式化预览，一键复制原始 Markdown 内容用于项目仓库或 AI 协作上下文。",
+          "支持按中文或英文模板确定性生成标准 DESIGN.md，一键复制或下载 .md、:root CSS Variables 与 JSON 快照；导入日文 DESIGN.md 模板时自动识别并转译规范化为英文结构。",
       },
       {
-        title: "字体排版实验室双向回写与组件库联动",
+        title: "三工具纯内存双向闭环",
         description:
-          "在详情页或编辑表单点击「在排版实验室精调 ↗」，携带当前规范与色彩上下文进入排版实验室；精调后一键「回写至当前规范」仅局部更新排版章节，完整保留原色彩、圆角与 Do's/Don'ts（只读预设自动 Fork 副本后写入）；也可一键跳转「前端规范与组件库」实时验证。",
-      },
-      {
-        title: "JSON 备份导出与合并导入",
-        description:
-          "支持一键导出 design-md-v1.json 备份文件，导入时按记录 ID 自动合并更新，避免覆盖丢失已有条目。",
+          "跳转「字体排版实验室」携带配色上下文并在返回时仅局部回写排版配置（预设自动 Fork）；跳转「前端规范与组件库」在 iframe 沙盒验证，并支持从组件库「发送到 Design.md ↗」合并组件规则与防坑项；在色彩区支持一键导入配色工具当前画板或单色暂存条。",
       },
     ],
     shortcuts: [
       {
-        keys: "ArrowLeft / ArrowRight / Home / End",
-        action: "聚焦模式页签栏时通过键盘切换页签",
+        keys: "Tab / Shift + Tab",
+        action: "通过键盘在顶部工具栏、左侧配置分组与右侧预览视图之间切换焦点",
       },
     ],
     tipsOrLimits: [
-      "数据保存在浏览器本地 localStorage 中（支持同源多标签页自动同步），不上传至任何远程服务器。",
-      "清理浏览器站点存储会导致本地记录丢失，重要规范建议定期通过「导出」保存 JSON 备份。",
+      "严格纯内存零持久化运行：不向 localStorage、sessionStorage 或 IndexedDB 写入任何数据；重要规范请及时点击导出 .md 或 JSON 文件保存。",
+      "当前 SPA 会话内跳转至排版实验室或组件库并返回时自动保留内存草稿，但刷新或关闭浏览器标签页后会重置。",
+      "若检测到早期版本的本地存储存量记录，系统会以只读方式一次性载入内存并提供「导出备份 JSON」提示条，不覆盖原存储。",
     ],
   },
 };
