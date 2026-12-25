@@ -450,11 +450,20 @@
   background: var(--color-surface);
 }
 
-.fs-workspace.is-fullscreen {
+.fs-workspace.is-fullscreen,
+.fs-workspace:fullscreen {
   position: fixed;
   inset: 0;
   z-index: 60;
+  width: 100vw;
+  height: 100dvh;
   border-radius: 0;
+  background: var(--color-surface);
+}
+
+.fs-scenario-select {
+  font-weight: 600;
+  max-width: 240px;
 }
 
 /* 1. Ultra-slim 36px stage header */
@@ -531,24 +540,82 @@
 /* 2. Edge-to-edge live sandbox stage (simulates a real full page) */
 .fs-sandbox-stage {
   flex: 1 1 auto;
-  min-height: 440px;
+  min-height: 520px;
   display: flex;
   justify-content: center;
   align-items: stretch;
   padding: 0;
   background: var(--color-background-subtle);
+  overflow: auto;
 }
 
 .fs-sandbox-stage.is-mobile-stage {
   align-items: center;
-  padding: 18px 16px;
+  padding: 14px 16px;
+}
+
+.fs-sandbox-stage.is-tablet-stage {
+  align-items: stretch;
+  padding: 14px 16px;
+}
+
+.fs-viewport-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.fs-viewport-width-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.fs-tablet-frame {
+  width: min(768px, 100%);
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.fs-tablet-bar {
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.fs-iframe--in-tablet {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .fs-iframe {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 440px;
+  min-height: 520px;
   border: 0;
   border-radius: 0;
   background: #ffffff;
@@ -557,9 +624,9 @@
 /* Realistic Phone Hardware Frame (Adapted from Uiverse.io by Rodrypaladin) */
 .fs-phone-frame {
   position: relative;
-  width: min(344px, 100%);
-  height: min(656px, 100%);
-  min-height: 520px;
+  width: min(391px, 100%);
+  height: min(680px, calc(100% - 28px));
+  min-height: 500px;
   background: #000000;
   border-radius: 42px;
   border: 2px solid rgb(40, 40, 40);

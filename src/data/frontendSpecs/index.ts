@@ -112,7 +112,23 @@ import mobileNavFloatingGlassHtml from "./snippets/mobile-nav-floating-glass/ind
 import mobileNavFloatingGlassCss from "./snippets/mobile-nav-floating-glass/style.css?raw";
 import mobileNavFloatingGlassJs from "./snippets/mobile-nav-floating-glass/script.js?raw";
 
-export type SpecCategory = "layout" | "component" | "mechanism";
+import scenarioSaasDashboardHtml from "./snippets/scenario-saas-dashboard/index.html?raw";
+import scenarioSaasDashboardCss from "./snippets/scenario-saas-dashboard/style.css?raw";
+import scenarioSaasDashboardJs from "./snippets/scenario-saas-dashboard/script.js?raw";
+
+import scenarioDocsEditorialHtml from "./snippets/scenario-docs-editorial/index.html?raw";
+import scenarioDocsEditorialCss from "./snippets/scenario-docs-editorial/style.css?raw";
+import scenarioDocsEditorialJs from "./snippets/scenario-docs-editorial/script.js?raw";
+
+import scenarioSettingsWorkbenchHtml from "./snippets/scenario-settings-workbench/index.html?raw";
+import scenarioSettingsWorkbenchCss from "./snippets/scenario-settings-workbench/style.css?raw";
+import scenarioSettingsWorkbenchJs from "./snippets/scenario-settings-workbench/script.js?raw";
+
+import scenarioAiWorkspaceHtml from "./snippets/scenario-ai-workspace/index.html?raw";
+import scenarioAiWorkspaceCss from "./snippets/scenario-ai-workspace/style.css?raw";
+import scenarioAiWorkspaceJs from "./snippets/scenario-ai-workspace/script.js?raw";
+
+export type SpecCategory = "layout" | "component" | "mechanism" | "scenario";
 
 export type SpecSubgroup =
   | "page-shell"
@@ -122,7 +138,8 @@ export type SpecSubgroup =
   | "overlay-layers"
   | "mobile-bottom-nav"
   | "focus-input"
-  | "browser-interaction";
+  | "browser-interaction"
+  | "system-scenarios";
 
 export type SpecPlatform = "web" | "desktop" | "mobile";
 
@@ -164,6 +181,7 @@ export const SPEC_SUBGROUPS: readonly {
   { id: "mobile-bottom-nav", category: "component", labelZh: "移动端底部导航", labelEn: "Mobile Bottom Nav" },
   { id: "focus-input", category: "mechanism", labelZh: "焦点与输入保护", labelEn: "Focus & Input Guards" },
   { id: "browser-interaction", category: "mechanism", labelZh: "剪贴板与指针", labelEn: "Clipboard & Pointer" },
+  { id: "system-scenarios", category: "scenario", labelZh: "整页业务场景", labelEn: "Full-Page Scenarios" },
 ];
 
 export const SPEC_PLATFORMS: readonly {
@@ -186,6 +204,7 @@ export const SPEC_CATEGORIES: readonly {
   { id: "layout", labelZh: "布局骨架", labelEn: "Layout" },
   { id: "component", labelZh: "UI 组件", labelEn: "UI Components" },
   { id: "mechanism", labelZh: "工程机制", labelEn: "Mechanisms" },
+  { id: "scenario", labelZh: "真实场景", labelEn: "Scenarios" },
 ];
 
 export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
@@ -1104,6 +1123,143 @@ export const FRONTEND_SPECS: readonly FrontendSpecItem[] = [
       html: clipboardPointerHtml,
       css: clipboardPointerCss,
       js: clipboardPointerJs,
+    },
+  },
+  {
+    id: "scenario-saas-dashboard",
+    term: "SaaS Admin Dashboard",
+    title: "SaaS 数据控制台",
+    aliases: ["Dashboard", "控制台", "后台管理", "数据看板", "KPI", "表格"],
+    category: "scenario",
+    subgroup: "system-scenarios",
+    platforms: ["web", "desktop", "mobile"],
+    tags: ["真实场景", "原生 Dialog", "Tabular Nums"],
+    summary:
+      "完整后台控制台整页场景：含可折叠侧边栏/移动端抽屉、搜索顶栏、4 张 tabular-nums KPI 指标卡、可筛选横向滚动表格及原生 <dialog> 新建弹窗与 Toast。",
+    summaryEn:
+      "Full-page SaaS admin dashboard with collapsible sidebar/mobile drawer, search topbar, 4 tabular-nums KPI cards, filterable table, native <dialog> modal, and live toast.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Responsive Drawer：桌面端左侧固定导航，768px/375px 自动折叠为抽屉菜单，表格容器启用横向平滑滚动避免撑破视口。",
+        "Tabular KPIs：所有指标数值与表格数字启用 font-variant-numeric: tabular-nums，确保纵向对齐零跳动。",
+        "Create Modal & Toast：点击新建记录弹出原生 <dialog>，提交后即时插入表格并触发 aria-live Toast 反馈。",
+      ],
+      accessibility: [
+        "侧边栏导航声明 aria-label，筛选按钮使用 aria-pressed，弹窗通过 showModal() 管理顶层焦点与 Esc 关闭。",
+        "Toast 通知容器声明 aria-live='polite'，不打断键盘操作。",
+      ],
+      antiPatterns: [
+        "禁止在小屏下强行压缩宽表格列宽导致文字竖排重叠，应使用独立横向滚动容器包裹表格。",
+        "禁止 KPI 卡片背景与页面底色使用同一颜色层级导致视觉边界模糊（需区分 --color-bg 与 --color-surface）。",
+      ],
+    },
+    files: {
+      html: scenarioSaasDashboardHtml,
+      css: scenarioSaasDashboardCss,
+      js: scenarioSaasDashboardJs,
+    },
+  },
+  {
+    id: "scenario-docs-editorial",
+    term: "Docs & Editorial Reader",
+    title: "技术文档与编辑阅读站",
+    aliases: ["Docs", "文档站", "排版", "Typography", "阅读", "Editorial"],
+    category: "scenario",
+    subgroup: "system-scenarios",
+    platforms: ["web", "desktop", "mobile"],
+    tags: ["真实场景", "字阶验证", "CJK 混排"],
+    summary:
+      "完整文档阅读站整页场景：粘性顶栏 + 左侧文档目录树 + var(--measure-body, 68ch) 居中正文（H1~H3、引用、Callout、可复制代码块）+ 右侧页内大纲平滑定位。",
+    summaryEn:
+      "Full-page technical documentation reader with sticky header, left nav tree, var(--measure-body) centered prose (H1-H3, callout, copyable code), and right TOC smooth scroll.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Fluid Measure & Type Scale：正文消费 --measure-body、--text-h1~--text-caption 与 --font-heading，直接检验 Typography 与 Design.md 令牌效果。",
+        "Interactive TOC & Code Copy：点击右侧大纲平滑滚动至对应章节；代码块支持一键复制并即时反馈状态。",
+      ],
+      accessibility: [
+        "使用语义化 <header>、<nav>、<article>、<aside> 地标区域，标题层级严格遵循 H1 → H2 → H3 不跳级。",
+        "代码块按钮具备明确文本反馈，长代码容器支持独立横向滚动。",
+      ],
+      antiPatterns: [
+        "禁止正文无最大行宽限制在超宽屏下拉成 120+ 字符长行，严重破坏阅读扫视节奏。",
+        "禁止中英文混排使用过紧行高（< 1.4），应由 --line-height-base 保持舒适垂直呼吸感。",
+      ],
+    },
+    files: {
+      html: scenarioDocsEditorialHtml,
+      css: scenarioDocsEditorialCss,
+      js: scenarioDocsEditorialJs,
+    },
+  },
+  {
+    id: "scenario-settings-workbench",
+    term: "Settings & Form Workbench",
+    title: "系统设置与表单工作台",
+    aliases: ["Settings", "设置页", "表单", "Danger Zone", "Switch"],
+    category: "scenario",
+    subgroup: "system-scenarios",
+    platforms: ["web", "desktop", "mobile"],
+    tags: ["真实场景", "表单控件", "危险确认"],
+    summary:
+      "完整系统设置整页场景：左侧分组导航 + Text/Select/Checkbox/Switch/Segmented Control 表单区 + 底部 --color-danger 危险操作区与原生 <dialog> 二次确认弹窗。",
+    summaryEn:
+      "Full-page settings workbench with grouped navigation, text/select/checkbox/switch/segmented controls, save toast, and --color-danger zone with native <dialog> confirmation.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Live Dirty State & Toast：表单输入、Switch 开关与 Segmented Control 切换均即时更新状态并支持保存/还原 Toast。",
+        "Destructive Confirmation：删除工作区需在原生 <dialog> 中输入 DELETE 后方解锁确认按钮，防止误触。",
+      ],
+      accessibility: [
+        "Switch 使用 role='switch' 与 aria-checked；Segmented Control 使用 role='radiogroup' 并支持左右方向键切换。",
+        "所有表单控件均保留清晰 :focus-visible 焦点环，禁用字段保持足够文本对比度。",
+      ],
+      antiPatterns: [
+        "禁止对不可逆删除操作仅点击一次就直接执行，必须提供清晰的危险语义色与二次确认阻断。",
+        "禁止用 div 伪造表单开关而缺失 aria-checked 或键盘焦点支持。",
+      ],
+    },
+    files: {
+      html: scenarioSettingsWorkbenchHtml,
+      css: scenarioSettingsWorkbenchCss,
+      js: scenarioSettingsWorkbenchJs,
+    },
+  },
+  {
+    id: "scenario-ai-workspace",
+    term: "AI Collaboration Workspace",
+    title: "轻量 AI 协作工作台",
+    aliases: ["AI Chat", "对话工作台", "Chat", "IME", "流式回复"],
+    category: "scenario",
+    subgroup: "system-scenarios",
+    platforms: ["web", "desktop", "mobile"],
+    tags: ["真实场景", "IME 保护", "独立滚动"],
+    summary:
+      "完整 AI 对话工作台整页场景：左侧会话切换与新建 + 中间 scrollbar-gutter: stable 独立滚动消息流（含可复制代码卡片）+ 底部 IME 安全输入区与模拟流式回复。",
+    summaryEn:
+      "Full-page AI chat workspace with switchable/new threads, independently scrolling message stream (scrollbar-gutter: stable), copyable code cards, and IME-safe composer with simulated streaming.",
+    browserSupport: "Baseline 2022+",
+    specs: {
+      states: [
+        "Independent Scroll Stream：消息流独立滚动并开启 scrollbar-gutter: stable，流式输出自动跟随滚动到底部零抖动。",
+        "IME-Safe Composer：中文输入法拼写期间拦截 Enter，确认上屏后 Enter 发送、Shift+Enter 换行。",
+      ],
+      accessibility: [
+        "消息流声明 aria-live='polite'，会话列表采用 role='listbox' / role='option'，窄屏自动折叠为侧滑抽屉。",
+        "新建会话后自动将焦点移至输入框，减少冗余键盘跳转。",
+      ],
+      antiPatterns: [
+        "禁止在对话输入框中未做 e.isComposing / keyCode === 229 检查就直接绑定 Enter 发送。",
+        "禁止让整页随消息增长无限撑高导致输入框被顶出视口，应锁定外框高度并仅让消息流内部滚动。",
+      ],
+    },
+    files: {
+      html: scenarioAiWorkspaceHtml,
+      css: scenarioAiWorkspaceCss,
+      js: scenarioAiWorkspaceJs,
     },
   },
 ];

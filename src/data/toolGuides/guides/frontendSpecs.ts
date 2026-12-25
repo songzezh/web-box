@@ -8,32 +8,32 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
     summary:
       "Living native HTML/CSS/JS interaction specifications, standard UI components, and frontend engineering mechanisms with isolated iframe theming and Design.md bridge.",
     quickStart: [
-      "Filter entries in the top compact toolbar by category (All / Layout / UI Components / Mechanisms) or search by English term, Chinese title, alias, or tag.",
-      "Select any entry from the left directory to inspect its live interactive demo inside an isolated iframe srcdoc sandbox.",
-      "Switch themes in the top-right Theme selector (Built-in Presets, Design.md Presets, or live tokens passed from Design.md Generator) and toggle Desktop / 375px narrow viewport to test responsiveness.",
-      "Review the Interaction States, ARIA & Keyboard, and Anti-Patterns checklist directly beneath the sandbox.",
-      "Inspect standalone HTML / CSS / JS / CSS Vars in the fixed-height code panel, and use Copy Code, Copy DESIGN.md, or Copy for AI to deliver ready-to-use snippets.",
+      "Filter entries in the top compact toolbar by category (All / Layout / UI Components / Mechanisms / Scenarios) or search by English term, Chinese title, alias, or tag.",
+      "Select any entry from the left two-level collapsible directory tree to inspect its live interactive demo inside an isolated iframe srcdoc sandbox.",
+      "Switch themes in the stage header (Built-in Presets, Design.md Presets, or live tokens passed from Design.md Generator / Typography Lab) and toggle Desktop (100%) / Tablet (768px) / Mobile (375px) viewports to test responsiveness.",
+      "Click Fullscreen Preview for an immersive full-page view where you can switch themes, viewports, and real-world scenarios live without exiting fullscreen (press Esc to exit).",
+      "Open Code & Spec to inspect standalone HTML / CSS / JS / CSS Vars and the Interaction, ARIA & Anti-Patterns checklist, then use Copy Code, Copy DESIGN.md, Send to Design.md ↗, or Copy for AI.",
     ],
     features: [
       {
-        title: "Three Core Spec Categories (27 Native Examples)",
+        title: "Four Core Categories (31 Native Examples + 4 Full-Page Scenarios)",
         description:
-          "Covers Layout Skeletons (Zero Layout Shift, Sticky Footer Shell, Responsive Overflow Toolbar), UI Components (Native Dialog, Native Popover API, Segmented Control, Toast Queue, 5 Login Patterns, 6 Overlay Layers, and 6 Mobile Bottom Navigation Bars: Pill Slider, Sliding Dot, Outline-to-Solid, Jumping Icon, Expandable Label, Floating Glass), and Engineering Mechanisms (Focus Trap, IME isComposing Guard, Safe Clipboard & Pointer Capture).",
+          "Covers Layout Skeletons (Zero Layout Shift, Sticky Footer Shell, Responsive Overflow Toolbar), UI Components (Native Dialog, Native Popover API, Segmented Control, Toast Queue, 5 Login Patterns, 6 Overlay Layers, and 6 Mobile Bottom Navigation Bars), Engineering Mechanisms (Focus Trap, IME isComposing Guard, Safe Clipboard & Pointer Capture), and 4 Full-Page System Scenarios (SaaS Admin Dashboard, Docs & Editorial Reader, Settings & Form Workbench, AI Collaboration Workspace).",
       },
       {
         title: "Zero-Framework File-Based Native Source",
         description:
-          "Every example is authored in standalone HTML, CSS, and JS files consuming universal semantic CSS variables (--color-*, --font-*, --radius-*, --shadow-*) with built-in safe fallbacks.",
+          "Every example is authored in standalone HTML, CSS, and JS files consuming universal semantic CSS variables (--color-*, --font-*, --text-h1..--text-caption, --measure-body, --radius-*, --shadow-*) with built-in safe fallbacks.",
       },
       {
-        title: "Isolated iframe srcdoc Sandbox Theming",
+        title: "3-Viewport Stage & Immersive Fullscreen Live Theming",
         description:
-          "Injects the active :root CSS variables directly into an isolated iframe (sandbox='allow-scripts'), enabling instant theme switching with zero global style leakage.",
+          "Switch seamlessly across Desktop (100%), Tablet (768px), and Mobile (375px) with zero layout shift. Native Fullscreen API (with fixed-viewport fallback) exposes a compact top bar for live theme, viewport, and scenario switching.",
       },
       {
-        title: "Bidirectional Design.md & AI Delivery",
+        title: "Bidirectional Design.md, Typography & AI Delivery",
         description:
-          "Receive live design tokens via 'Verify in Frontend Specs' from Design.md Generator; send component rules & anti-patterns back via 'Send to Design.md ↗', or copy standardized DESIGN.md fragments and Copy for AI prompts.",
+          "Receive live color, radius, shadow, and typography scale tokens via 'Verify in Frontend Specs' from Design.md Generator or Typography Lab; send rules back via 'Send to Design.md ↗', or copy standardized DESIGN.md fragments and Copy for AI starter prompts.",
       },
     ],
     shortcuts: [
@@ -71,32 +71,32 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
     summary:
       "面向前端开发的原生 HTML/CSS/JS 活体交互规范、标准 UI 组件与工程机制代码片段库，支持通用 CSS 变量隔离换肤及与 Design.md 双向联动。",
     quickStart: [
-      "在顶部单行工具栏按三大分类（全部 / 布局骨架 / UI 组件 / 工程机制）筛选，或输入英文术语、中文名、别名与标签实时检索。",
-      "在左侧目录选择任意条目，于右侧独立 iframe srcdoc 沙盒中直接操作体验真实原生交互。",
-      "在右上角切换内置样式预设、Design.md 精选预设（或来自 Design.md Generator 的实时令牌），并切换「桌面 / 窄屏 375px」验证响应式表现。",
-      "查看沙盒下方的「状态规范 / ARIA 与键盘导航 / 防坑指南（Don'ts）」三栏交互清单。",
-      "在底部固定高度代码区切换 HTML / CSS / JS / CSS 变量，支持勾选「附带当前 CSS 变量」一键复制代码、复制为 DESIGN.md 规范片段或使用 Copy for AI。",
+      "在顶部单行工具栏按四大分类（全部 / 布局骨架 / UI 组件 / 工程机制 / 真实场景）筛选，或输入英文术语、中文名、别名与标签实时检索。",
+      "在左侧可折叠两级分类树中选择任意条目，于右侧独立 iframe srcdoc 沙盒中直接操作体验真实原生交互。",
+      "在舞台顶栏切换内置样式预设、Design.md 精选预设（或来自 Design.md Generator / Typography 排版实验室的实时令牌），并切换「桌面 (100%) / 平板 (768px) / 移动端 (375px)」三视口验证响应式表现。",
+      "点击「全屏模拟页面」进入沉浸式整页预览，可在不退出全屏的前提下实时切换样式主题、三视口宽度与 4 套真实系统场景（按 Esc 退出）。",
+      "点击「代码与规范」在固定高度模态框中查看 HTML / CSS / JS / CSS 变量与交互规范清单，支持附带当前 CSS 变量复制源码、发送到 Design.md ↗、复制 DESIGN.md 片段或使用 Copy for AI。",
     ],
     features: [
       {
-        title: "三大分类 27 套原生范例",
+        title: "四大分类 31 套原生范例（含 4 套整页真实系统场景）",
         description:
-          "覆盖布局骨架（零抖动滚动容器、Sticky Footer 双栏骨架、ResizeObserver 溢出收纳工具栏）、UI 组件（原生 <dialog>、Popover API、分段控制器、Toast 队列、5 种登录界面、6 种遮罩层与 6 种移动底栏：胶囊滑块、指示点滑动、描边变实心、图标上跳、选中项展开文字、悬浮玻璃栏）与工程机制（Focus Trap、IME 输入法防误触、剪贴板降级与 PointerCapture 拖拽）。",
+          "覆盖布局骨架（零抖动滚动容器、Sticky Footer 双栏骨架、ResizeObserver 溢出收纳工具栏）、UI 组件（原生 <dialog>、Popover API、分段控制器、Toast 队列、5 种登录界面、6 种遮罩层与 6 种移动底栏）、工程机制（Focus Trap、IME 输入法防误触、剪贴板降级与 PointerCapture 拖拽）以及 4 套完整页面级真实场景（SaaS 数据控制台、技术文档与编辑阅读站、系统设置与表单工作台、轻量 AI 协作工作台）。",
       },
       {
         title: "零框架独立源码文件与安全回退",
         description:
-          "所有范例均采用原生 HTML / CSS / JS 独立文件维护，通过通用语义 CSS 变量（--color-* / --font-* / --radius-* / --shadow-*）解耦样式层并自带回退值，跨框架开箱即用。",
+          "所有范例均采用原生 HTML / CSS / JS 独立文件维护，通过通用语义 CSS 变量（--color-* / --font-* / --text-h1～--text-caption / --measure-body / --radius-* / --shadow-*）解耦样式层并自带回退值，跨框架开箱即用。",
       },
       {
-        title: "iframe srcdoc 沙盒隔离换肤",
+        title: "三视口舞台与全屏沉浸式实时换肤",
         description:
-          "将选中的样式令牌以 :root { ... } 注入 sandbox='allow-scripts' 沙盒，实现毫秒级实时换肤与零全局样式污染。",
+          "支持桌面 (100%) / 平板 (768px) / 移动端 (375px) 零抖动切换，全屏模式优先调用原生 Fullscreen API（自动降级为全视口覆盖层），顶栏集成主题、视口、场景快速切换与重置 Demo，零全局样式污染。",
       },
       {
-        title: "与 Design.md 双向联动及 Copy for AI",
+        title: "与 Design.md / Typography 联动及 Copy for AI",
         description:
-          "支持在 Design.md Generator 点击「在组件库中验证」实时带入当前规范令牌；在代码与规范弹窗点击「发送到 Design.md ↗」可将组件规则与防坑项直接合并回规范，亦支持一键复制 DESIGN.md 规范片段与 Copy for AI。",
+          "支持从 Design.md Generator 与 Typography 排版实验室点击「在组件库中验证」实时带入色彩、圆角、阴影与字阶令牌；在代码与规范弹窗点击「发送到 Design.md ↗」回写规则，亦支持一键复制完整场景骨架的 Copy for AI 提示词。",
       },
     ],
     shortcuts: [

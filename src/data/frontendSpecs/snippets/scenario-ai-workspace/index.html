@@ -1,0 +1,61 @@
+<div class="ai-shell" id="aiShell">
+  <div class="ai-drawer-backdrop" id="aiBackdrop" hidden></div>
+
+  <aside class="ai-sidebar" id="aiSidebar" aria-label="会话列表">
+    <div class="ai-sidebar-head">
+      <span class="ai-brand">AI Workspace</span>
+      <button type="button" class="ai-new-btn" id="newChatBtn">+ 新对话</button>
+    </div>
+    <div
+      class="ai-thread-list"
+      id="threadList"
+      role="listbox"
+      aria-label="历史会话"
+    ></div>
+  </aside>
+
+  <section class="ai-main">
+    <header class="ai-topbar">
+      <div class="ai-topbar-left">
+        <button
+          type="button"
+          class="ai-menu-btn"
+          id="aiMenuBtn"
+          aria-label="展开会话列表"
+        >
+          ☰
+        </button>
+        <div class="ai-thread-title" id="activeThreadTitle">设计令牌评审</div>
+      </div>
+      <span class="ai-model-pill">Native Spec · IME Guard</span>
+    </header>
+
+    <div class="ai-messages" id="messageStream" aria-live="polite"></div>
+
+    <div class="ai-composer-wrap">
+      <div class="ai-composer">
+        <textarea
+          id="composerInput"
+          class="ai-textarea"
+          rows="2"
+          placeholder="输入问题… Enter 发送，Shift + Enter 换行（支持中文输入法组合态保护）"
+          aria-label="输入消息"
+        ></textarea>
+        <div class="ai-composer-foot">
+          <span class="ai-ime-hint" id="imeHint"
+            >Enter 发送 · Shift+Enter 换行</span
+          >
+          <button type="button" class="ai-send-btn" id="sendBtn">发送</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="ai-toast"
+    id="aiToast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>

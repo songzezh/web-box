@@ -1,0 +1,334 @@
+<div class="set-shell" id="setShell">
+  <header class="set-mobile-bar">
+    <span class="set-mobile-title">工作台设置</span>
+    <span class="set-status-pill" id="mobileSaveBadge">已同步</span>
+  </header>
+
+  <div class="set-layout">
+    <aside class="set-nav" aria-label="设置分组导航">
+      <div class="set-nav-head">
+        <div class="set-workspace-badge">W</div>
+        <div>
+          <div class="set-workspace-name">Workspace</div>
+          <div class="set-workspace-sub">系统设置工作台</div>
+        </div>
+      </div>
+
+      <nav class="set-nav-list" role="tablist" aria-label="设置分组">
+        <button
+          type="button"
+          class="set-nav-item is-active"
+          role="tab"
+          aria-selected="true"
+          data-section="profile"
+        >
+          基本资料
+        </button>
+        <button
+          type="button"
+          class="set-nav-item"
+          role="tab"
+          aria-selected="false"
+          data-section="appearance"
+        >
+          外观与偏好
+        </button>
+        <button
+          type="button"
+          class="set-nav-item"
+          role="tab"
+          aria-selected="false"
+          data-section="security"
+        >
+          安全与危险区
+        </button>
+      </nav>
+    </aside>
+
+    <main class="set-main" id="setMain">
+      <form class="set-form" id="settingsForm" novalidate>
+        <!-- Section 1: 基本资料 -->
+        <section class="set-section" id="sec-profile" data-panel="profile">
+          <div class="set-section-head">
+            <h1 class="set-h1">基本资料</h1>
+            <p class="set-desc">
+              管理团队展示名称、默认语言与联系邮箱。更改即时校验并支持一键保存。
+            </p>
+          </div>
+
+          <div class="set-card">
+            <div class="set-field-grid">
+              <div class="set-field">
+                <label class="set-label" for="displayName">显示名称</label>
+                <input
+                  id="displayName"
+                  name="displayName"
+                  class="set-input"
+                  type="text"
+                  value="林屿 (Lin Yu)"
+                  required
+                />
+              </div>
+
+              <div class="set-field">
+                <label class="set-label" for="workEmail">工作邮箱</label>
+                <input
+                  id="workEmail"
+                  name="workEmail"
+                  class="set-input"
+                  type="email"
+                  value="lin.yu@acme.design"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="set-field-grid">
+              <div class="set-field">
+                <label class="set-label" for="roleSelect">团队角色</label>
+                <select id="roleSelect" name="role" class="set-select">
+                  <option value="owner" selected>设计系统负责人</option>
+                  <option value="frontend">前端架构师</option>
+                  <option value="pm">产品经理</option>
+                </select>
+              </div>
+
+              <div class="set-field">
+                <label class="set-label" for="workspaceId"
+                  >工作区 ID（只读）</label
+                >
+                <input
+                  id="workspaceId"
+                  class="set-input"
+                  type="text"
+                  value="ws_2026_design_core"
+                  disabled
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: 外观与偏好 -->
+        <section
+          class="set-section"
+          id="sec-appearance"
+          data-panel="appearance"
+        >
+          <div class="set-section-head">
+            <h2 class="set-h2">外观与偏好</h2>
+            <p class="set-desc">
+              配置界面密度、交互动效与通知偏好，验证表单控件在焦点环与选中态下的可读性。
+            </p>
+          </div>
+
+          <div class="set-card set-stack">
+            <div class="set-row">
+              <div class="set-row-copy">
+                <div class="set-row-title">界面密度</div>
+                <div class="set-row-desc">
+                  控制列表、表格与工具栏的垂直留白。
+                </div>
+              </div>
+              <div
+                class="set-seg"
+                role="radiogroup"
+                aria-label="界面密度"
+                id="densityGroup"
+              >
+                <button
+                  type="button"
+                  class="set-seg-btn"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="compact"
+                >
+                  紧凑
+                </button>
+                <button
+                  type="button"
+                  class="set-seg-btn is-active"
+                  role="radio"
+                  aria-checked="true"
+                  data-value="default"
+                >
+                  标准
+                </button>
+                <button
+                  type="button"
+                  class="set-seg-btn"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="comfortable"
+                >
+                  宽松
+                </button>
+              </div>
+            </div>
+
+            <div class="set-divider"></div>
+
+            <div class="set-row">
+              <div class="set-row-copy">
+                <div class="set-row-title" id="lblMotion">减少动态效果</div>
+                <div class="set-row-desc">
+                  关闭非必要过渡动画，遵循 prefers-reduced-motion。
+                </div>
+              </div>
+              <button
+                type="button"
+                class="set-switch"
+                role="switch"
+                aria-checked="false"
+                aria-labelledby="lblMotion"
+                id="swMotion"
+              >
+                <span class="set-switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="set-row">
+              <div class="set-row-copy">
+                <div class="set-row-title" id="lblAutoSave">
+                  自动同步令牌草稿
+                </div>
+                <div class="set-row-desc">
+                  编辑变量后实时刷新沙盒预览，无需手动刷新。
+                </div>
+              </div>
+              <button
+                type="button"
+                class="set-switch is-on"
+                role="switch"
+                aria-checked="true"
+                aria-labelledby="lblAutoSave"
+                id="swAutoSave"
+              >
+                <span class="set-switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="set-divider"></div>
+
+            <fieldset class="set-fieldset">
+              <legend class="set-row-title">消息通知渠道</legend>
+              <label class="set-check">
+                <input type="checkbox" checked />
+                <span>规范版本发布与破坏性变更提醒</span>
+              </label>
+              <label class="set-check">
+                <input type="checkbox" checked />
+                <span>组件无障碍（A11y）检查报告摘要</span>
+              </label>
+              <label class="set-check">
+                <input type="checkbox" />
+                <span>每周设计系统使用率周报</span>
+              </label>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- Action Bar -->
+        <div class="set-actions">
+          <span class="set-dirty-hint" id="dirtyHint"
+            >所有更改均在当前会话生效</span
+          >
+          <div class="set-actions-btns">
+            <button type="reset" class="set-btn set-btn-ghost">还原</button>
+            <button type="submit" class="set-btn set-btn-primary">
+              保存更改
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 3: 安全与危险区 -->
+        <section class="set-section" id="sec-security" data-panel="security">
+          <div class="set-section-head">
+            <h2 class="set-h2">安全与危险区</h2>
+            <p class="set-desc">
+              不可逆操作将使用危险语义色（--color-danger）强调，并强制二次确认。
+            </p>
+          </div>
+
+          <div class="set-danger-card">
+            <div class="set-row">
+              <div class="set-row-copy">
+                <div class="set-row-title set-danger-title">删除当前工作区</div>
+                <div class="set-row-desc">
+                  永久移除工作区配置、自定义预设与成员关联，此操作无法撤销。
+                </div>
+              </div>
+              <button
+                type="button"
+                class="set-btn set-btn-danger"
+                id="openDeleteBtn"
+              >
+                删除工作区
+              </button>
+            </div>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- Native Dialog Confirmation -->
+  <dialog class="set-dialog" id="deleteDialog" aria-labelledby="delDialogTitle">
+    <form method="dialog" class="set-dialog-box" id="deleteConfirmForm">
+      <div class="set-dialog-head">
+        <h3 id="delDialogTitle">确认删除工作区？</h3>
+        <button
+          type="button"
+          class="set-close-btn"
+          id="closeDeleteBtn"
+          aria-label="关闭弹窗"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="set-dialog-body">
+        <p>
+          您正在尝试删除工作区
+          <strong>ws_2026_design_core</strong
+          >。此操作将清空所有已配置令牌且无法恢复。
+        </p>
+        <div class="set-field">
+          <label class="set-label" for="confirmPhrase"
+            >请输入 <code>DELETE</code> 以确认操作</label
+          >
+          <input
+            id="confirmPhrase"
+            class="set-input"
+            type="text"
+            placeholder="DELETE"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <div class="set-dialog-foot">
+        <button
+          type="button"
+          class="set-btn set-btn-ghost"
+          id="cancelDeleteBtn"
+        >
+          取消
+        </button>
+        <button
+          type="submit"
+          class="set-btn set-btn-danger"
+          id="confirmDeleteBtn"
+          disabled
+        >
+          永久删除
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div
+    class="set-toast-region"
+    id="setToastRegion"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+</div>

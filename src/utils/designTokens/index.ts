@@ -67,7 +67,7 @@ export function designSpecToCssVars(spec: DesignSpec): string {
   --font-sans: ${t.fontSans};${t.fontHeading ? `\n  --font-heading: ${t.fontHeading};` : ""}
   --font-mono: ${t.fontMono};
   --font-size-base: ${t.fontSizeBase};
-  --line-height-base: ${t.lineHeightBase};
+  --line-height-base: ${t.lineHeightBase};${t.textH1 ? `\n  --text-h1: ${t.textH1};` : ""}${t.textH2 ? `\n  --text-h2: ${t.textH2};` : ""}${t.textH3 ? `\n  --text-h3: ${t.textH3};` : ""}${t.textBody ? `\n  --text-body: ${t.textBody};` : ""}${t.textCaption ? `\n  --text-caption: ${t.textCaption};` : ""}${t.measureBody ? `\n  --measure-body: ${t.measureBody};` : ""}
 
   /* 形状、阴影与间距 */
   --radius-sm: ${t.radiusSm};
@@ -205,6 +205,13 @@ export function parseDesignMdToSpec(
   const cssFontMono = pickCssVar("font-mono");
   const cssFontSize = pickCssVar("font-size-base");
   const cssLineHeight = pickCssVar("line-height-base");
+  const cssFontHeading = pickCssVar("font-heading");
+  const cssTextH1 = pickCssVar("text-h1");
+  const cssTextH2 = pickCssVar("text-h2");
+  const cssTextH3 = pickCssVar("text-h3");
+  const cssTextBody = pickCssVar("text-body");
+  const cssTextCaption = pickCssVar("text-caption");
+  const cssMeasureBody = pickCssVar("measure-body");
   const cssRadiusSm = pickCssVar("radius-sm");
   const cssRadiusMd = pickCssVar("radius-md", "radius-control");
   const cssRadiusLg = pickCssVar("radius-lg", "radius-card");
@@ -224,6 +231,13 @@ export function parseDesignMdToSpec(
   if (cssFontMono) tokens.fontMono = cssFontMono;
   if (cssFontSize) tokens.fontSizeBase = cssFontSize;
   if (cssLineHeight) tokens.lineHeightBase = cssLineHeight;
+  if (cssFontHeading) tokens.fontHeading = cssFontHeading;
+  if (cssTextH1) tokens.textH1 = cssTextH1;
+  if (cssTextH2) tokens.textH2 = cssTextH2;
+  if (cssTextH3) tokens.textH3 = cssTextH3;
+  if (cssTextBody) tokens.textBody = cssTextBody;
+  if (cssTextCaption) tokens.textCaption = cssTextCaption;
+  if (cssMeasureBody) tokens.measureBody = cssMeasureBody;
   if (cssRadiusSm) tokens.radiusSm = cssRadiusSm;
   if (cssRadiusMd) tokens.radiusMd = cssRadiusMd;
   if (cssRadiusLg) tokens.radiusLg = cssRadiusLg;

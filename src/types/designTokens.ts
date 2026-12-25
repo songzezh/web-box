@@ -24,6 +24,12 @@ export interface UniversalDesignTokens {
   fontMono: string;
   fontSizeBase: string;
   lineHeightBase: string;
+  textH1?: string;
+  textH2?: string;
+  textH3?: string;
+  textBody?: string;
+  textCaption?: string;
+  measureBody?: string;
   radiusSm: string;
   radiusMd: string;
   radiusLg: string;

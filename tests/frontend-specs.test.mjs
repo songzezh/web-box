@@ -6,6 +6,8 @@ import {
   designSpecToCssVars,
   parseDesignMdToSpec,
 } from "../src/utils/designTokens/index.ts";
+import { typographyStateToUniversalTokens } from "../src/utils/typography/designMdBridge.ts";
+import { TYPOGRAPHY_PRESETS } from "../src/data/typographyPresets.ts";
 import {
   buildSandboxSrcdoc,
   filterFrontendSpecs,
@@ -28,6 +30,36 @@ test("designSpecToCssVars emits all required universal CSS custom properties", (
   assert.match(css, /--font-sans:/);
   assert.match(css, /--shadow-md:/);
   assert.match(css, /--spacing-unit:/);
+
+  const cssWithTypo = designSpecToCssVars({
+    name: "Editorial Typo",
+    colorScheme: "light",
+    tokens: {
+      fontHeading: 'Georgia, serif',
+      textH1: "2.5rem",
+      textH2: "1.875rem",
+      textH3: "1.375rem",
+      textBody: "1rem",
+      textCaption: "0.75rem",
+      measureBody: "68ch",
+    },
+  });
+  assert.match(cssWithTypo, /--font-heading:\s*Georgia, serif;/);
+  assert.match(cssWithTypo, /--text-h1:\s*2\.5rem;/);
+  assert.match(cssWithTypo, /--text-caption:\s*0\.75rem;/);
+  assert.match(cssWithTypo, /--measure-body:\s*68ch;/);
+});
+
+test("typographyStateToUniversalTokens forwards full type scale and measure variables", () => {
+  const tokens = typographyStateToUniversalTokens(TYPOGRAPHY_PRESETS[0].state);
+  assert.ok(tokens.fontSans);
+  assert.ok(tokens.fontHeading);
+  assert.ok(tokens.textH1);
+  assert.ok(tokens.textH2);
+  assert.ok(tokens.textH3);
+  assert.ok(tokens.textBody);
+  assert.ok(tokens.textCaption);
+  assert.match(tokens.measureBody ?? "", /^\d+ch$/);
 });
 
 test("parseDesignMdToSpec extracts tokens from :root CSS blocks and YAML frontmatter", () => {
@@ -108,6 +140,20 @@ test("sandbox builders generate isolated srcdoc, DESIGN.md snippet, and AI promp
   const ai = formatCopyForAi(sampleItem, cssVars, "Default Light");
   assert.match(ai, /## 1\. Active Design Tokens/);
   assert.match(ai, /## 5\. Native JavaScript Reference/);
+
+  const scenarioItem = {
+    ...sampleItem,
+    id: "scenario-saas-dashboard",
+    category: "scenario",
+    subgroup: "system-scenarios",
+  };
+  const scenarioDoc = buildSandboxSrcdoc(scenarioItem, cssVars, {
+    isFullPage: true,
+    isMobileFrame: false,
+  });
+  assert.match(scenarioDoc, /padding:\s*0;/);
+  const scenarioAi = formatCopyForAi(scenarioItem, cssVars, "Default Light");
+  assert.match(scenarioAi, /full-page system scenario starter template/i);
 
   const mobileOnly = {
     ...sampleItem,

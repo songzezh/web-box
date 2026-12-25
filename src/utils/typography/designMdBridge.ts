@@ -22,7 +22,7 @@ import {
 } from "../../data/typographyPresets.ts";
 import { parseDesignMdToSpec } from "../designTokens/index.ts";
 import { exportDesignMdSection } from "./codeExporter.ts";
-import { clampNumber } from "./scaleCalculator.ts";
+import { clampNumber, computeTypeScale } from "./scaleCalculator.ts";
 import {
   designSpecTypographyToState,
   extractPreviewColorsFromDesignMd,
@@ -40,11 +40,20 @@ export function typographyStateToUniversalTokens(
 ): Partial<UniversalDesignTokens> {
   const isDark = state.previewTheme === "dark";
   const linked = linkContext?.previewColors;
+  const levels = computeTypeScale(state);
+  const byId = (id: string) => levels.find((l) => l.id === id)?.cssValue;
   return {
     fontSans: state.fonts.bodyStack,
+    fontHeading: state.fonts.headingStack,
     fontMono: state.fonts.monoStack,
     fontSizeBase: `${state.baseSizePx}px`,
     lineHeightBase: String(state.body.lineHeight),
+    textH1: byId("h1"),
+    textH2: byId("h2"),
+    textH3: byId("h3"),
+    textBody: byId("body"),
+    textCaption: byId("caption"),
+    measureBody: `${Math.round(state.body.measureCh)}ch`,
     ...(isDark
       ? {
           colorBg: linked?.background ?? "#0f172a",

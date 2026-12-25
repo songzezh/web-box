@@ -58,6 +58,7 @@ function escapeInlineScript(js: string): string {
 export interface SandboxViewportOptions {
   isMobileFrame?: boolean;
   isMobileOnly?: boolean;
+  isFullPage?: boolean;
 }
 
 /**
@@ -73,11 +74,15 @@ export function buildSandboxSrcdoc(
     typeof options === "boolean"
       ? { isMobileFrame: options, isMobileOnly: options }
       : options;
-  const bodyPadding = opts.isMobileFrame
-    ? opts.isMobileOnly
-      ? "0"
-      : "32px 12px 16px"
-    : "20px 24px";
+  const bodyPadding = opts.isFullPage
+    ? opts.isMobileFrame
+      ? "20px 0 0"
+      : "0"
+    : opts.isMobileFrame
+      ? opts.isMobileOnly
+        ? "0"
+        : "32px 12px 16px"
+      : "20px 24px";
   const safeJs = item.files.js ? escapeInlineScript(item.files.js) : "";
   return `<!doctype html>
 <html lang="zh-CN">
@@ -178,11 +183,12 @@ export function formatCopyForAi(
   cssVars: string,
   themeName: string,
 ): string {
+  const isScenario = item.category === "scenario";
   const sections: string[] = [
     `# Implement "${item.term}" (${item.title})`,
     "",
-    `> Reference specification exported from Web Box · Frontend Specs (Active Theme: ${themeName}).`,
-    `> Please preserve all semantic CSS variables, keyboard/ARIA accessibility rules, and anti-pattern constraints below. Adapt to the target framework (React / Vue / Vanilla) without breaking behavior.`,
+    `> Reference ${isScenario ? "full-page system scenario starter template" : "specification"} exported from Web Box · Frontend Specs (Active Theme: ${themeName}).`,
+    `> Please preserve all semantic CSS variables, responsive breakpoints (Desktop / 768px Tablet / 375px Mobile), keyboard/ARIA accessibility rules, and anti-pattern constraints below. Adapt to the target framework (React / Vue / Vanilla) without breaking behavior.`,
     "",
     "## 1. Active Design Tokens (CSS Variables)",
     "```css",

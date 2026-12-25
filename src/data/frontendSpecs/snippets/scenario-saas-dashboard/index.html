@@ -1,0 +1,164 @@
+<div class="sd-shell" id="sd-shell">
+  <aside class="sd-sidebar" id="sd-sidebar" aria-label="主导航">
+    <div class="sd-brand">
+      <span class="sd-logo">▲</span>
+      <span class="sd-brand-text">NovaOps</span>
+      <button
+        type="button"
+        class="sd-icon-btn sd-collapse-btn"
+        id="sd-toggle-nav"
+        aria-label="折叠或展开导航"
+      >
+        ☰
+      </button>
+    </div>
+    <nav class="sd-nav">
+      <button
+        type="button"
+        class="sd-nav-item is-active"
+        data-section="overview"
+      >
+        概览看板
+      </button>
+      <button type="button" class="sd-nav-item" data-section="deployments">
+        发布流水线
+      </button>
+      <button type="button" class="sd-nav-item" data-section="billing">
+        用量与账单
+      </button>
+      <button type="button" class="sd-nav-item" data-section="audit">
+        审计日志
+      </button>
+    </nav>
+    <div class="sd-side-foot">
+      <span class="sd-plan">Pro Plan · 99.98% SLA</span>
+    </div>
+  </aside>
+
+  <div class="sd-main">
+    <header class="sd-topbar">
+      <button
+        type="button"
+        class="sd-icon-btn sd-mobile-menu"
+        id="sd-mobile-menu"
+        aria-label="打开导航菜单"
+      >
+        ☰
+      </button>
+      <input
+        type="search"
+        class="sd-search"
+        id="sd-search"
+        placeholder="搜索项目、区域或负责人…"
+        aria-label="搜索记录"
+      />
+      <div class="sd-top-right">
+        <button type="button" class="sd-btn sd-btn--primary" id="sd-open-modal">
+          + 新建部署
+        </button>
+        <div class="sd-avatar" title="Alex Chen · Admin">AC</div>
+      </div>
+    </header>
+
+    <main class="sd-content">
+      <section class="sd-kpis" aria-label="核心指标">
+        <article class="sd-kpi">
+          <span class="sd-kpi-label">月活请求 / Requests</span>
+          <strong class="sd-kpi-val">2,486,910</strong>
+          <span class="sd-kpi-delta is-up">+14.2% 较上周</span>
+        </article>
+        <article class="sd-kpi">
+          <span class="sd-kpi-label">P95 延迟 / Latency</span>
+          <strong class="sd-kpi-val">42.8 ms</strong>
+          <span class="sd-kpi-delta is-up">-6.1 ms 优化</span>
+        </article>
+        <article class="sd-kpi">
+          <span class="sd-kpi-label">可用率 / Uptime</span>
+          <strong class="sd-kpi-val">99.98%</strong>
+          <span class="sd-kpi-delta">近 30 天</span>
+        </article>
+        <article class="sd-kpi">
+          <span class="sd-kpi-label">告警数 / Alerts</span>
+          <strong class="sd-kpi-val">3</strong>
+          <span class="sd-kpi-delta is-warn">1 项待处理</span>
+        </article>
+      </section>
+
+      <section class="sd-panel" aria-label="最近部署记录">
+        <div class="sd-panel-head">
+          <h2>最近部署流水线</h2>
+          <div class="sd-filters" role="group" aria-label="状态筛选">
+            <button type="button" class="sd-filter is-active" data-status="all">
+              全部
+            </button>
+            <button type="button" class="sd-filter" data-status="running">
+              运行中
+            </button>
+            <button type="button" class="sd-filter" data-status="warning">
+              告警
+            </button>
+          </div>
+        </div>
+        <div class="sd-table-wrap">
+          <table class="sd-table">
+            <thead>
+              <tr>
+                <th>服务名称</th>
+                <th>区域</th>
+                <th>状态</th>
+                <th class="is-num">耗时</th>
+                <th class="is-num">错误率</th>
+              </tr>
+            </thead>
+            <tbody id="sd-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sd-dialog" id="sd-dialog" aria-labelledby="sd-dlg-title">
+    <form id="sd-form" class="sd-form">
+      <header class="sd-dlg-head">
+        <h3 id="sd-dlg-title">新建服务部署</h3>
+        <button
+          type="button"
+          class="sd-icon-btn"
+          id="sd-close-modal"
+          aria-label="关闭弹窗"
+        >
+          ✕
+        </button>
+      </header>
+      <label class="sd-field">
+        <span>服务名称</span>
+        <input
+          type="text"
+          id="sd-input-name"
+          required
+          placeholder="例如：edge-gateway-v3"
+        />
+      </label>
+      <label class="sd-field">
+        <span>部署区域</span>
+        <select id="sd-input-region">
+          <option value="ap-east-1">ap-east-1 (香港)</option>
+          <option value="us-west-2">us-west-2 (美西)</option>
+          <option value="eu-central-1">eu-central-1 (法兰克福)</option>
+        </select>
+      </label>
+      <footer class="sd-dlg-foot">
+        <button type="button" class="sd-btn" id="sd-cancel-modal">取消</button>
+        <button type="submit" class="sd-btn sd-btn--primary">立即发布</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div
+    class="sd-toast"
+    id="sd-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>

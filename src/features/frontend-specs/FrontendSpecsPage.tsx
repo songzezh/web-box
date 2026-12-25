@@ -7,7 +7,7 @@
  * 前端规范与组件库工作台：纯内存零持久化；采用 iframe srcdoc 沙盒隔离渲染原生 HTML/CSS/JS 活体范例，
  * 支持通用 CSS 变量毫秒级换肤、与 Design.md Generator 双向联动及 Copy for AI。
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -24,6 +24,7 @@ import {
   Search,
   Smartphone,
   Sparkles,
+  Tablet,
   X,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -98,22 +99,68 @@ export default function FrontendSpecsPage() {
   const [openSubgroupId, setOpenSubgroupId] = useState<SpecSubgroup | null>(
     FRONTEND_SPECS[0].subgroup,
   );
-  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  const [viewport, setViewport] = useState<"desktop" | "tablet" | "mobile">(
+    "desktop",
+  );
   const [demoSeed, setDemoSeed] = useState(0);
   const [codeTab, setCodeTab] = useState<CodeTab>("html");
   const [includeCssVars, setIncludeCssVars] = useState(true);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const workspaceRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const nativeActive =
+        document.fullscreenElement !== null &&
+        document.fullscreenElement === workspaceRef.current;
+      if (!nativeActive) {
+        setIsFullscreen((prev) => (prev ? false : prev));
+      }
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () =>
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
 
   useEffect(() => {
     if (!isFullscreen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !inspectorOpen) setIsFullscreen(false);
+      if (event.key === "Escape" && !inspectorOpen) {
+        if (document.fullscreenElement) {
+          void document.exitFullscreen().catch(() => {});
+        }
+        setIsFullscreen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isFullscreen, inspectorOpen]);
+
+  async function toggleFullscreen() {
+    if (isFullscreen) {
+      if (document.fullscreenElement) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          // Graceful fallback to CSS fullscreen exit
+        }
+      }
+      setIsFullscreen(false);
+      return;
+    }
+
+    setIsFullscreen(true);
+    const el = workspaceRef.current;
+    if (el && typeof el.requestFullscreen === "function") {
+      try {
+        await el.requestFullscreen();
+      } catch {
+        // Fallback: CSS .is-fullscreen overlay remains active
+      }
+    }
+  }
 
   const filteredItems = useMemo(
     () => filterFrontendSpecs(FRONTEND_SPECS, category, search, platform),
@@ -157,15 +204,29 @@ export default function FrontendSpecsPage() {
 
   const isMobileOnlySpec =
     activeItem.platforms.length === 1 && activeItem.platforms[0] === "mobile";
+  const isScenarioSpec = activeItem.category === "scenario";
   const showPhoneMockup = viewport === "mobile";
+  const showTabletFrame = viewport === "tablet";
+
+  const scenarioItems = useMemo(
+    () => FRONTEND_SPECS.filter((item) => item.category === "scenario"),
+    [],
+  );
 
   const sandboxSrcdoc = useMemo(
     () =>
       buildSandboxSrcdoc(activeItem, activeCssVars, {
         isMobileFrame: showPhoneMockup,
         isMobileOnly: isMobileOnlySpec,
+        isFullPage: isScenarioSpec,
       }),
-    [activeItem, activeCssVars, showPhoneMockup, isMobileOnlySpec],
+    [
+      activeItem,
+      activeCssVars,
+      showPhoneMockup,
+      isMobileOnlySpec,
+      isScenarioSpec,
+    ],
   );
 
   const catalogTree = useMemo(() => {
@@ -578,18 +639,41 @@ export default function FrontendSpecsPage() {
 
         {/* Right live workspace (100% dedicated to live component rendering) */}
         <section
+          ref={workspaceRef}
           className={`fs-workspace${isFullscreen ? " is-fullscreen" : ""}`}
           aria-label={activeItem.term}
         >
-          {/* 1. Ultra-slim 36px Stage Header */}
+          {/* 1. Ultra-slim 36px-40px Stage Header (also serves as Fullscreen Floating Control Bar) */}
           <div className="fs-stage-header">
             <div
               className="fs-stage-title-group"
               title={isZh ? activeItem.summary : activeItem.summaryEn}
             >
-              <span className="fs-meta-term">{activeItem.term}</span>
-              <span className="fs-meta-title">{activeItem.title}</span>
-              {activeItem.browserSupport && (
+              {isFullscreen && isScenarioSpec ? (
+                <select
+                  className="fs-theme-select fs-theme-select--stage fs-scenario-select"
+                  aria-label={t("scenarioSwitcherAria")}
+                  value={activeItem.id}
+                  onChange={(e) => {
+                    const nextId = e.target.value;
+                    setActiveId(nextId);
+                    setOpenCategoryId("scenario");
+                    setOpenSubgroupId("system-scenarios");
+                  }}
+                >
+                  {scenarioItems.map((sc) => (
+                    <option key={sc.id} value={sc.id}>
+                      {isZh ? sc.title : sc.term}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <>
+                  <span className="fs-meta-term">{activeItem.term}</span>
+                  <span className="fs-meta-title">{activeItem.title}</span>
+                </>
+              )}
+              {activeItem.browserSupport && !isFullscreen && (
                 <span className="fs-badge">{activeItem.browserSupport}</span>
               )}
             </div>
@@ -639,6 +723,15 @@ export default function FrontendSpecsPage() {
                 <button
                   type="button"
                   className="fs-seg-btn"
+                  aria-pressed={viewport === "tablet"}
+                  onClick={() => setViewport("tablet")}
+                >
+                  <Tablet size={13} aria-hidden="true" />
+                  &nbsp;{t("viewportTablet")}
+                </button>
+                <button
+                  type="button"
+                  className="fs-seg-btn"
                   aria-pressed={viewport === "mobile"}
                   onClick={() => setViewport("mobile")}
                 >
@@ -647,15 +740,17 @@ export default function FrontendSpecsPage() {
                 </button>
               </div>
 
-              <button
-                type="button"
-                className="fs-btn"
-                aria-haspopup="dialog"
-                onClick={() => setInspectorOpen(true)}
-              >
-                <Code2 size={13} aria-hidden="true" />
-                {t("openInspector")}
-              </button>
+              {!isFullscreen && (
+                <button
+                  type="button"
+                  className="fs-btn"
+                  aria-haspopup="dialog"
+                  onClick={() => setInspectorOpen(true)}
+                >
+                  <Code2 size={13} aria-hidden="true" />
+                  {t("openInspector")}
+                </button>
+              )}
               <button
                 type="button"
                 className="fs-btn"
@@ -667,7 +762,9 @@ export default function FrontendSpecsPage() {
               <button
                 type="button"
                 className="fs-btn"
-                onClick={() => setIsFullscreen((prev) => !prev)}
+                onClick={() => {
+                  void toggleFullscreen();
+                }}
                 title={
                   isFullscreen ? t("exitFullscreen") : t("enterFullscreen")
                 }
@@ -682,32 +779,48 @@ export default function FrontendSpecsPage() {
             </div>
           </div>
 
-          {/* 2. Edge-to-Edge Live Sandbox Stage (or realistic Phone Frame for mobile components) */}
+          {/* 2. Edge-to-Edge Live Sandbox Stage (Desktop 100% / Tablet 768px / Mobile 375px Phone Frame) */}
           <div
-            className={`fs-sandbox-stage${showPhoneMockup ? " is-mobile-stage" : ""}`}
+            className={`fs-sandbox-stage${showPhoneMockup ? " is-mobile-stage" : ""}${showTabletFrame ? " is-tablet-stage" : ""}`}
           >
             {showPhoneMockup ? (
               /* Adapted from Uiverse.io by Rodrypaladin */
-              <div className="fs-phone-frame">
-                <div className="fs-phone-btn fs-phone-btn1" aria-hidden="true" />
-                <div className="fs-phone-btn fs-phone-btn2" aria-hidden="true" />
-                <div className="fs-phone-btn fs-phone-btn3" aria-hidden="true" />
-                <div className="fs-phone-btn fs-phone-btn4" aria-hidden="true" />
-                <div className="fs-phone-screen">
-                  <iframe
-                    key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
-                    title={`${activeItem.term} Mobile Sandbox`}
-                    className="fs-iframe fs-iframe--in-phone"
-                    sandbox="allow-scripts"
-                    srcDoc={sandboxSrcdoc}
-                  />
-                </div>
-                <div className="fs-phone-top" aria-hidden="true">
-                  <div className="fs-phone-camera">
-                    <div className="fs-phone-cam-int" />
+              <div className="fs-viewport-stage-col">
+                <div className="fs-phone-frame">
+                  <div className="fs-phone-btn fs-phone-btn1" aria-hidden="true" />
+                  <div className="fs-phone-btn fs-phone-btn2" aria-hidden="true" />
+                  <div className="fs-phone-btn fs-phone-btn3" aria-hidden="true" />
+                  <div className="fs-phone-btn fs-phone-btn4" aria-hidden="true" />
+                  <div className="fs-phone-screen">
+                    <iframe
+                      key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                      title={`${activeItem.term} Mobile Sandbox`}
+                      className="fs-iframe fs-iframe--in-phone"
+                      sandbox="allow-scripts"
+                      srcDoc={sandboxSrcdoc}
+                    />
                   </div>
-                  <div className="fs-phone-speaker" />
+                  <div className="fs-phone-top" aria-hidden="true">
+                    <div className="fs-phone-camera">
+                      <div className="fs-phone-cam-int" />
+                    </div>
+                    <div className="fs-phone-speaker" />
+                  </div>
                 </div>
+                <span className="fs-viewport-width-badge">375px</span>
+              </div>
+            ) : showTabletFrame ? (
+              <div className="fs-tablet-frame">
+                <div className="fs-tablet-bar">
+                  <span className="fs-viewport-width-badge">768px</span>
+                </div>
+                <iframe
+                  key={`${activeItem.id}-${selectedThemeId}-${demoSeed}`}
+                  title={`${activeItem.term} Tablet Sandbox`}
+                  className="fs-iframe fs-iframe--in-tablet"
+                  sandbox="allow-scripts"
+                  srcDoc={sandboxSrcdoc}
+                />
               </div>
             ) : (
               <iframe

@@ -1,0 +1,81 @@
+<div class="de-shell">
+  <header class="de-topbar">
+    <strong>Design Engineering Docs</strong>
+    <span class="de-version">v2.4 · CJK &amp; Latin</span>
+  </header>
+
+  <div class="de-layout">
+    <aside class="de-left" aria-label="文档目录">
+      <div class="de-tree-title">指南</div>
+      <a href="#sec-intro" class="de-nav-link is-active">设计令牌协议</a>
+      <a href="#sec-type" class="de-nav-link">字阶与行宽节奏</a>
+      <a href="#sec-code" class="de-nav-link">CSS 变量接入</a>
+    </aside>
+
+    <main class="de-main" id="de-main">
+      <article class="de-article">
+        <p class="de-kicker">ARCHITECTURE · TYPOGRAPHY</p>
+        <h1 id="sec-intro">语义化 CSS 变量与中西文排版规范</h1>
+        <p class="de-meta">
+          更新于 2026-12-25 · 预计阅读 4 分钟 · 适用 Web / Desktop
+        </p>
+
+        <p>
+          优秀的文档界面让信息层级自然浮现。当汉字方块字形与拉丁字母（Latin
+          glyphs）在同一段落并置时，<strong>基准字号</strong>、<strong>行高（line-height）</strong>与<strong>最佳行宽（measure）</strong>共同决定了长文阅读的舒适度。
+        </p>
+
+        <div class="de-callout" role="note">
+          <strong>排版提示：</strong>本正文容器宽度由
+          <code>var(--measure-body, 68ch)</code> 驱动，标题层级消费
+          <code>--text-h1</code>～<code>--text-h3</code>，切换主题或从
+          Typography Lab 带入配置可即时观察效果。
+        </div>
+
+        <h2 id="sec-type">字阶比例与视觉呼吸感</h2>
+        <p>
+          通过模块化字阶比例（Modular Type
+          Scale）约束标题与正文的大小关系，避免在各个页面中随意手写零散字号。在暗黑模式下保持柔和灰阶对比，减少长时阅读眩光。
+        </p>
+
+        <blockquote>
+          “Typography exists to honor content. Good CJK &amp; Latin pairing
+          balances optical density, vertical rhythm, and crisp contrast.”
+        </blockquote>
+
+        <h3 id="sec-code">标准 `:root` 变量接入示例</h3>
+        <div class="de-code-card">
+          <div class="de-code-head">
+            <span>tokens.css</span>
+            <button type="button" class="de-copy-btn" id="de-copy-btn">
+              复制代码
+            </button>
+          </div>
+          <pre><code id="de-code-block">:root {
+  --font-sans: system-ui, "PingFang SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure-body: 68ch;
+  --line-height-base: 1.7;
+}</code></pre>
+        </div>
+      </article>
+    </main>
+
+    <aside class="de-toc" aria-label="页内大纲">
+      <div class="de-tree-title">本页目录</div>
+      <button
+        type="button"
+        class="de-toc-link is-active"
+        data-target="sec-intro"
+      >
+        语义化变量与排版
+      </button>
+      <button type="button" class="de-toc-link" data-target="sec-type">
+        字阶比例与呼吸感
+      </button>
+      <button type="button" class="de-toc-link" data-target="sec-code">
+        标准变量接入示例
+      </button>
+    </aside>
+  </div>
+</div>
