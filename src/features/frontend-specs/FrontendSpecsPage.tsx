@@ -10,9 +10,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
+  ArrowLeftRight,
   ArrowUpRight,
   ChevronRight,
   Code2,
+  Columns2,
   Copy,
   FileCode2,
   Maximize2,
@@ -100,8 +102,13 @@ export default function FrontendSpecsPage() {
         : BUILTIN_STYLE_PRESETS[0].id;
   const [tokenOverrides, setTokenOverrides] = useState<QuickTokenOverrides>({});
   const [auditOpen, setAuditOpen] = useState(false);
+  const [compareMode, setCompareMode] = useState(false);
+  const [compareThemeId, setCompareThemeId] = useState<string>(
+    BUILTIN_STYLE_PRESETS[1]?.id ?? BUILTIN_STYLE_PRESETS[0].id,
+  );
   const auditRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const compareIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const setSelectedThemeId = (themeId: string) => {
     setThemeSelection({ locationKey: location.key, themeId });
@@ -267,6 +274,36 @@ export default function FrontendSpecsPage() {
     [activeTheme.spec],
   );
 
+  const compareTheme = useMemo(() => {
+    if (compareThemeId === CUSTOM_THEME_ID && customSpec) {
+      return {
+        id: CUSTOM_THEME_ID,
+        name: `${t("themeCustomPrefix")}: ${customSourceTitle || customSpec.name}`,
+        spec: customSpec,
+      };
+    }
+    const preset =
+      BUILTIN_STYLE_PRESETS.find((item) => item.id === compareThemeId) ??
+      BUILTIN_STYLE_PRESETS[1] ??
+      BUILTIN_STYLE_PRESETS[0];
+    return {
+      id: preset.id,
+      name: isZh ? preset.nameZh : preset.name,
+      spec: preset.spec,
+    };
+  }, [compareThemeId, customSpec, customSourceTitle, isZh, t]);
+
+  const compareContrastSummary = useMemo(
+    () =>
+      evaluateUniversalTokenContrast(resolveUniversalTokens(compareTheme.spec)),
+    [compareTheme.spec],
+  );
+
+  const compareCssVars = useMemo(
+    () => designSpecToCssVars(compareTheme.spec),
+    [compareTheme.spec],
+  );
+
   const isMobileOnlySpec =
     activeItem.platforms.length === 1 && activeItem.platforms[0] === "mobile";
   const isScenarioSpec = activeItem.category === "scenario";
@@ -280,34 +317,53 @@ export default function FrontendSpecsPage() {
 
   // Zero-flicker state-preserving hot theme swap:
   // Snapshot initial CSS vars only when the iframe itself must mount/remount
-  // (item, viewport, or manual Reset Demo). Theme & tweak changes hot-inject via postMessage.
-  const iframeMountKey = `${activeItem.id}|${viewport}|${demoSeed}`;
+  // (item, viewport, compareMode, or manual Reset Demo). Theme & tweak changes hot-inject via postMessage.
+  const iframeMountKey = `${activeItem.id}|${viewport}|${compareMode ? "ab" : "1"}|${demoSeed}`;
   const [srcdocSnapshot, setSrcdocSnapshot] = useState<{
     mountKey: string;
     cssVars: string;
+    compareCssVars: string;
   }>(() => ({
     mountKey: iframeMountKey,
     cssVars: activeCssVars,
+    compareCssVars,
   }));
 
   if (srcdocSnapshot.mountKey !== iframeMountKey) {
     setSrcdocSnapshot({
       mountKey: iframeMountKey,
       cssVars: activeCssVars,
+      compareCssVars,
     });
   }
 
   const sandboxSrcdoc = useMemo(
     () =>
       buildSandboxSrcdoc(activeItem, srcdocSnapshot.cssVars, {
-        isMobileFrame: showPhoneMockup,
+        isMobileFrame: !compareMode && showPhoneMockup,
         isMobileOnly: isMobileOnlySpec,
         isFullPage: isScenarioSpec,
       }),
     [
       activeItem,
       srcdocSnapshot.cssVars,
+      compareMode,
       showPhoneMockup,
+      isMobileOnlySpec,
+      isScenarioSpec,
+    ],
+  );
+
+  const compareSandboxSrcdoc = useMemo(
+    () =>
+      buildSandboxSrcdoc(activeItem, srcdocSnapshot.compareCssVars, {
+        isMobileFrame: false,
+        isMobileOnly: isMobileOnlySpec,
+        isFullPage: isScenarioSpec,
+      }),
+    [
+      activeItem,
+      srcdocSnapshot.compareCssVars,
       isMobileOnlySpec,
       isScenarioSpec,
     ],
@@ -322,6 +378,16 @@ export default function FrontendSpecsPage() {
     );
   }, [activeCssVars]);
 
+  useEffect(() => {
+    if (!compareMode) return;
+    const win = compareIframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      { type: SANDBOX_TOKEN_MESSAGE_TYPE, cssVars: compareCssVars },
+      "*",
+    );
+  }, [compareMode, compareCssVars]);
+
   function handleIframeLoad() {
     const win = iframeRef.current?.contentWindow;
     if (!win) return;
@@ -329,6 +395,37 @@ export default function FrontendSpecsPage() {
       { type: SANDBOX_TOKEN_MESSAGE_TYPE, cssVars: activeCssVars },
       "*",
     );
+  }
+
+  function handleCompareIframeLoad() {
+    const win = compareIframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      { type: SANDBOX_TOKEN_MESSAGE_TYPE, cssVars: compareCssVars },
+      "*",
+    );
+  }
+
+  function handleToggleCompare() {
+    setCompareMode((prev) => {
+      const next = !prev;
+      if (next && compareThemeId === selectedThemeId) {
+        const isDarkA = activeTheme.spec.colorScheme === "dark";
+        const fallbackB =
+          BUILTIN_STYLE_PRESETS.find((p) =>
+            isDarkA ? p.colorScheme === "light" : p.colorScheme === "dark",
+          )?.id ?? BUILTIN_STYLE_PRESETS[0].id;
+        setCompareThemeId(fallbackB);
+      }
+      return next;
+    });
+  }
+
+  function handleSwapCompareThemes() {
+    const prevA = selectedThemeId;
+    const prevB = compareThemeId;
+    setSelectedThemeId(prevB);
+    setCompareThemeId(prevA);
   }
 
   const catalogTree = useMemo(() => {
@@ -1008,6 +1105,17 @@ export default function FrontendSpecsPage() {
                 </button>
               </div>
 
+              <button
+                type="button"
+                className={`fs-btn${compareMode ? " is-active" : ""}`}
+                aria-pressed={compareMode}
+                title={t("compareToggleTitle")}
+                onClick={handleToggleCompare}
+              >
+                <Columns2 size={13} aria-hidden="true" />
+                {t("compareToggle")}
+              </button>
+
               {!isFullscreen && (
                 <button
                   type="button"
@@ -1047,11 +1155,108 @@ export default function FrontendSpecsPage() {
             </div>
           </div>
 
-          {/* 2. Edge-to-Edge Live Sandbox Stage (Desktop 100% / Tablet 768px / Mobile 375px Phone Frame) */}
+          {/* 2. Edge-to-Edge Live Sandbox Stage (Single or A/B Side-by-Side Compare) */}
           <div
-            className={`fs-sandbox-stage${showPhoneMockup ? " is-mobile-stage" : ""}${showTabletFrame ? " is-tablet-stage" : ""}`}
+            className={`fs-sandbox-stage${compareMode ? " is-compare-stage" : showPhoneMockup ? " is-mobile-stage" : showTabletFrame ? " is-tablet-stage" : ""}`}
           >
-            {showPhoneMockup ? (
+            {compareMode ? (
+              <div className="fs-compare-grid">
+                {/* Pane A */}
+                <div className="fs-compare-pane">
+                  <div className="fs-compare-bar">
+                    <span className="fs-compare-tag">A</span>
+                    <span className="fs-compare-name">{activeTheme.name}</span>
+                    <span
+                      className={`fs-audit-badge${contrastSummary.allPassAA ? " is-pass" : " is-fail"}`}
+                    >
+                      {contrastSummary.allPassAA
+                        ? t("auditPassAll")
+                        : t("auditWarnCount", {
+                            count: contrastSummary.failCount,
+                          })}
+                    </span>
+                  </div>
+                  <div
+                    className={`fs-compare-body${showPhoneMockup ? " is-narrow-compare" : ""}`}
+                  >
+                    <iframe
+                      ref={iframeRef}
+                      key={`${iframeMountKey}:A`}
+                      onLoad={handleIframeLoad}
+                      title={`${activeItem.term} Theme A Sandbox`}
+                      className={`fs-iframe fs-iframe--compare${showPhoneMockup ? " is-narrow-375" : ""}`}
+                      sandbox="allow-scripts"
+                      srcDoc={sandboxSrcdoc}
+                    />
+                  </div>
+                </div>
+
+                {/* Pane B */}
+                <div className="fs-compare-pane">
+                  <div className="fs-compare-bar">
+                    <span className="fs-compare-tag is-b">B</span>
+                    <select
+                      className="fs-theme-select fs-theme-select--compare"
+                      aria-label={t("compareThemeBLabel")}
+                      value={compareThemeId}
+                      onChange={(e) => setCompareThemeId(e.target.value)}
+                    >
+                      {customSpec && (
+                        <option value={CUSTOM_THEME_ID}>
+                          ★ {t("themeCustomPrefix")}:{" "}
+                          {customSourceTitle || customSpec.name}
+                        </option>
+                      )}
+                      <optgroup label={t("themeBuiltinGroup")}>
+                        {builtinPresets.map((preset) => (
+                          <option key={preset.id} value={preset.id}>
+                            {isZh ? preset.nameZh : preset.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label={t("themeDesignMdGroup")}>
+                        {designMdPresets.map((preset) => (
+                          <option key={preset.id} value={preset.id}>
+                            {isZh ? preset.nameZh : preset.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
+                    <span
+                      className={`fs-audit-badge${compareContrastSummary.allPassAA ? " is-pass" : " is-fail"}`}
+                    >
+                      {compareContrastSummary.allPassAA
+                        ? t("auditPassAll")
+                        : t("auditWarnCount", {
+                            count: compareContrastSummary.failCount,
+                          })}
+                    </span>
+                    <button
+                      type="button"
+                      className="fs-compare-swap"
+                      title={t("compareSwap")}
+                      aria-label={t("compareSwap")}
+                      onClick={handleSwapCompareThemes}
+                    >
+                      <ArrowLeftRight size={13} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div
+                    className={`fs-compare-body${showPhoneMockup ? " is-narrow-compare" : ""}`}
+                  >
+                    <iframe
+                      ref={compareIframeRef}
+                      key={`${iframeMountKey}:B`}
+                      onLoad={handleCompareIframeLoad}
+                      title={`${activeItem.term} Theme B Sandbox`}
+                      className={`fs-iframe fs-iframe--compare${showPhoneMockup ? " is-narrow-375" : ""}`}
+                      sandbox="allow-scripts"
+                      srcDoc={compareSandboxSrcdoc}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : showPhoneMockup ? (
               /* Adapted from Uiverse.io by Rodrypaladin */
               <div className="fs-viewport-stage-col">
                 <div className="fs-phone-frame">

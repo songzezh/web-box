@@ -66,6 +66,10 @@ export const en = {
   tweakFontSize: "Font Size",
   tweakReset: "Reset tweaks",
   tweakModified: "Tweaked",
+  compareToggle: "A/B",
+  compareToggleTitle: "Side-by-side A/B theme comparison",
+  compareThemeBLabel: "Compare Theme B",
+  compareSwap: "Swap A & B themes",
 };
 
 export const zh = {
@@ -128,6 +132,10 @@ export const zh = {
   tweakFontSize: "基准字号",
   tweakReset: "重置微调",
   tweakModified: "已微调",
+  compareToggle: "A/B 对比",
+  compareToggleTitle: "开启 / 关闭双主题并排对比",
+  compareThemeBLabel: "选择对比主题 B",
+  compareSwap: "互换 A / B 主题",
 };
 
 i18n.addResourceBundle("en", "frontendSpecs", en);

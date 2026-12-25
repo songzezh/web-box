@@ -26,9 +26,9 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
           "Every example is authored in standalone HTML, CSS, and JS files consuming universal semantic CSS variables (--color-*, --font-*, --text-h1..--text-caption, --measure-body, --radius-*, --shadow-*) with built-in safe fallbacks.",
       },
       {
-        title: "0ms Hot-Swap Theming, WCAG Audit & Fullscreen Stage",
+        title: "0ms Hot-Swap Theming, A/B Split Compare & WCAG Audit",
         description:
-          "Theme switches and live quick-tweaks (primary color, radius, base font size) hot-inject into the iframe via postMessage with zero flicker and full interactive state preservation. A live WCAG 2.1 contrast pill audits Text/Canvas, Text/Surface, Muted/Canvas, and White/Primary in real time across Desktop (100%), Tablet (768px), Mobile (375px), and native Fullscreen mode.",
+          "Theme switches and live quick-tweaks hot-inject into the iframe via postMessage with zero flicker and full state preservation. Toggle A/B Compare to inspect any two themes side-by-side (including Light vs Dark or custom Design.md) with independent live WCAG 2.1 contrast badges across normal and fullscreen modes.",
       },
       {
         title: "Bidirectional Design.md, Typography & AI Delivery",
@@ -89,9 +89,9 @@ export const frontendSpecsGuide: LocalizedToolGuide = {
           "所有范例均采用原生 HTML / CSS / JS 独立文件维护，通过通用语义 CSS 变量（--color-* / --font-* / --text-h1～--text-caption / --measure-body / --radius-* / --shadow-*）解耦样式层并自带回退值，跨框架开箱即用。",
       },
       {
-        title: "零闪烁热换肤、WCAG 对比度体检与全屏三视口舞台",
+        title: "零闪烁热换肤、A/B 双主题对比与 WCAG 体检",
         description:
-          "切换主题或使用实时微调面板调整主色、圆角与基准字号时，通过 postMessage 热更新沙盒 :root 样式块，0ms 无白屏且完整保留已打开的弹窗、表单与滚动现场；舞台顶栏常驻 WCAG 2.1 实时对比度体检胶囊，并支持桌面 / 平板(768px) / 移动端(375px) 三视口与原生 Fullscreen API 沉浸预览。",
+          "切换主题或微调主色、圆角与基准字号时通过 postMessage 热更新沙盒 :root 样式块，0ms 无白屏且保留弹窗、表单与滚动现场；支持开启「A/B 对比」在普通或全屏模式下左右并排对比任意两套主题（如浅色 vs 深色、默认 vs 自定义 Design.md）并独立展示 WCAG 2.1 实时对比度状态。",
       },
       {
         title: "与 Design.md / Typography 联动及 Copy for AI",
