@@ -530,6 +530,60 @@
   cursor: not-allowed;
 }
 
+.fs-tree-row--font.is-error {
+  color: var(--color-danger);
+}
+
+.fs-tree-row--font.is-error.is-active {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.fs-tree-warn-icon {
+  flex-shrink: 0;
+  color: var(--color-danger);
+}
+
+.fs-error-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+}
+
+.fs-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-danger);
+}
+
+.fs-error-filename {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--fs-canvas-muted);
+  word-break: break-all;
+}
+
+.fs-error-reason {
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-danger);
+  word-break: break-word;
+}
+
 .fs-tree-chevron,
 .fs-tree-icon {
   flex-shrink: 0;

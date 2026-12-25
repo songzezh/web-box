@@ -26,7 +26,8 @@ export const fontStudioGuide: LocalizedToolGuide = {
           "Detects root font-studio.meta.json to render the directory tree instantly, then reconciles real files in non-blocking chunks by relativePath, fileSize, and lastModified (flagging added, modified, and missing entries). Browsing fonts enriches cached summaries in memory for one-click Export Metadata.",
       },
       {
-        title: "Variable Font Axes, OpenType Features & Paginated CJK Glyph Map",
+        title:
+          "Variable Font Axes, OpenType Features & Paginated CJK Glyph Map",
         description:
           "Auto-detects fvar axes (wght, wdth, slnt, opsz) and GSUB/GPOS features (liga, kern, tnum, smcp, zero) for live text testing and 12–48px waterfalls. Paginates lightweight glyph headers so 20,000+ glyph CJK fonts stay smooth.",
       },
@@ -45,7 +46,8 @@ export const fontStudioGuide: LocalizedToolGuide = {
     tipsOrLimits: [
       "Strictly pure in-memory execution: fonts and metadata indexes are never uploaded to any server and never written to localStorage, sessionStorage, or IndexedDB.",
       "Default file size safety limit is 50 MB per font file; LRU cache retains up to 12 parsed FontFace instances in document.fonts.",
-      "WOFF2 files use Brotli compression: browser-native FontFace live testing and Try in Typography work normally, while binary table inspection and vector outlines require .ttf, .otf, or .woff.",
+      "WOFF2 files use Brotli compression: browser-native FontFace live testing and Try in Typography work normally (not treated as a load error), while binary table inspection and vector outlines require .ttf, .otf, or .woff.",
+      "Corrupted, oversized (>50 MB), or spoofed-extension font files are flagged with a warning icon directly on the corresponding Files tree node (hover to see the exact reason), clear previous font data immediately, and offer a Retry Load button without affecting other fonts.",
     ],
     faq: [
       {
@@ -102,7 +104,8 @@ export const fontStudioGuide: LocalizedToolGuide = {
     tipsOrLimits: [
       "严格纯内存零持久化：字体与元数据索引仅在浏览器内存中处理，严禁上传服务器，不向 localStorage、sessionStorage 或 IndexedDB 写入任何数据。",
       "单字体文件默认安全阈值 50 MB；LRU 缓存上限 12 个已解析 FontFace 实例（跳转 Typography 试用中的字体受保护不被自动淘汰）。",
-      "WOFF2 采用 Brotli 压缩，未内置解压器时仍可通过原生 FontFace 正常使用「实时测试」与「在 Typography 中试用」，检视二进制表与单字矢量轮廓请使用 .ttf / .otf / .woff。",
+      "WOFF2 采用 Brotli 压缩，未内置解压器时仍可通过原生 FontFace 正常使用「实时测试」与「在 Typography 中试用」（属于正常降级，不标为加载异常），检视二进制表与单字矢量轮廓请使用 .ttf / .otf / .woff。",
+      "若遇到损坏、伪造后缀或超过 50 MB 上限的异常字体，左侧文件树对应节点将直接显示警告图标（悬停可查看具体原因），选中时立即清空旧数据、禁用「在 Typography 中试用」并提供「重试加载」按钮，绝不影响其他正常字体。",
     ],
     faq: [
       {

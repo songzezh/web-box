@@ -18,7 +18,9 @@ import {
 import {
   FontLruCache,
   detectFontFormat,
+  detectFontMagicFormat,
   formatFileSize,
+  loadFontFile,
   parseFontBufferToDocument,
 } from "../src/utils/fontStudio/fontParser.ts";
 import {
@@ -303,9 +305,27 @@ test("directoryScanner parses/builds font-studio.meta.json, prunes empty dirs, a
 
   // Natural sorting: folders first, numeric filename order (Font-2 before Font-10)
   const naturalTree = buildFontTreeFromEntries([
-    { relativePath: "Font-10.ttf", fileName: "Font-10.ttf", fileSize: 10, lastModified: 1, format: "ttf" },
-    { relativePath: "Font-2.ttf", fileName: "Font-2.ttf", fileSize: 10, lastModified: 1, format: "ttf" },
-    { relativePath: "Sub/A.otf", fileName: "A.otf", fileSize: 10, lastModified: 1, format: "otf" },
+    {
+      relativePath: "Font-10.ttf",
+      fileName: "Font-10.ttf",
+      fileSize: 10,
+      lastModified: 1,
+      format: "ttf",
+    },
+    {
+      relativePath: "Font-2.ttf",
+      fileName: "Font-2.ttf",
+      fileSize: 10,
+      lastModified: 1,
+      format: "ttf",
+    },
+    {
+      relativePath: "Sub/A.otf",
+      fileName: "A.otf",
+      fileSize: 10,
+      lastModified: 1,
+      format: "otf",
+    },
   ]);
   assert.deepEqual(
     naturalTree.map((n) => n.name),
@@ -321,7 +341,10 @@ test("directoryScanner parses/builds font-studio.meta.json, prunes empty dirs, a
 
   const visible = flattenVisibleFontNodes(filtered, autoExpandIds);
   assert.equal(visible.length, 1);
-  assert.equal(visible[0].relativePath, "Serif/SourceHan/NotoSerif-Regular.otf");
+  assert.equal(
+    visible[0].relativePath,
+    "Serif/SourceHan/NotoSerif-Regular.otf",
+  );
 
   // Exporting metadata automatically excludes missing entries
   const statusMap = new Map([
@@ -379,9 +402,18 @@ test("reconcileDirectoryChunked accurately detects verified, added, modified, an
     cachedMetadata,
     chunkSize: 1,
     realFiles: [
-      { relativePath: "Sans/Same.ttf", file: makeFakeFile("Same.ttf", 100, 1000) },
-      { relativePath: "Sans/Changed.ttf", file: makeFakeFile("Changed.ttf", 250, 2500) },
-      { relativePath: "Mono/Added.woff2", file: makeFakeFile("Added.woff2", 400, 4000) },
+      {
+        relativePath: "Sans/Same.ttf",
+        file: makeFakeFile("Same.ttf", 100, 1000),
+      },
+      {
+        relativePath: "Sans/Changed.ttf",
+        file: makeFakeFile("Changed.ttf", 250, 2500),
+      },
+      {
+        relativePath: "Mono/Added.woff2",
+        file: makeFakeFile("Added.woff2", 400, 4000),
+      },
     ],
     onProgress: (p) => progressEvents.push(p),
   });
@@ -396,10 +428,16 @@ test("reconcileDirectoryChunked accurately detects verified, added, modified, an
     missing: 1,
   });
   assert.equal(result.statusByPath.get("Sans/Same.ttf"), "verified");
-  assert.equal(result.entriesByPath.get("Sans/Same.ttf")?.familyName, "SameFamily");
+  assert.equal(
+    result.entriesByPath.get("Sans/Same.ttf")?.familyName,
+    "SameFamily",
+  );
   assert.equal(result.statusByPath.get("Sans/Changed.ttf"), "modified");
   // Modified file clears stale cached summary
-  assert.equal(result.entriesByPath.get("Sans/Changed.ttf")?.familyName, undefined);
+  assert.equal(
+    result.entriesByPath.get("Sans/Changed.ttf")?.familyName,
+    undefined,
+  );
   assert.equal(result.statusByPath.get("Mono/Added.woff2"), "added");
   assert.equal(result.statusByPath.get("Old/Removed.otf"), "missing");
   assert.ok(progressEvents.some((p) => p.phase === "done"));
@@ -424,4 +462,51 @@ test("FontLruCache evicts least-recently-used entries while protecting pinned fo
   assert.equal(cache.has("a"), true);
   assert.equal(cache.has("c"), false);
   assert.equal(cache.has("d"), true);
+});
+
+test("loadFontFile rejects corrupted/spoofed fonts and empty files cleanly while allowing WOFF2 fallback", async () => {
+  const plainTextBytes = new TextEncoder().encode("Hello, this is not a font!");
+  assert.equal(detectFontMagicFormat(plainTextBytes.buffer), "unknown");
+
+  const brokenFile = {
+    name: "broken.ttf",
+    size: plainTextBytes.byteLength,
+    arrayBuffer: async () => plainTextBytes.buffer,
+  };
+  await assert.rejects(
+    () => loadFontFile(brokenFile),
+    /Corrupted or invalid font file "broken\.ttf"/,
+  );
+
+  const emptyFile = {
+    name: "empty.otf",
+    size: 0,
+    arrayBuffer: async () => new ArrayBuffer(0),
+  };
+  await assert.rejects(() => loadFontFile(emptyFile), /empty \(0 bytes\)/);
+
+  // Truncated/corrupted TTF header passes magic check but fails opentype.parse -> must throw
+  const badTtfBytes = new Uint8Array([0x00, 0x01, 0x00, 0x00, 0xff, 0xff]);
+  const badTtfFile = {
+    name: "corrupt-header.ttf",
+    size: badTtfBytes.byteLength,
+    arrayBuffer: async () => badTtfBytes.buffer,
+  };
+  await assert.rejects(
+    () => loadFontFile(badTtfFile),
+    /Failed to parse font binary "corrupt-header\.ttf"/,
+  );
+
+  // Valid WOFF2 magic bytes still degrade gracefully without throwing
+  const woff2Bytes = new Uint8Array([
+    0x77, 0x4f, 0x46, 0x32, 0x00, 0x01, 0x00, 0x00,
+  ]);
+  const woff2File = {
+    name: "valid.woff2",
+    size: woff2Bytes.byteLength,
+    arrayBuffer: async () => woff2Bytes.buffer,
+  };
+  const woff2Doc = await loadFontFile(woff2File);
+  assert.equal(woff2Doc.format, "woff2");
+  assert.equal(woff2Doc.vectorSupported, false);
 });

@@ -10,6 +10,7 @@ import { ChevronDown, ChevronRight, RotateCcw } from "lucide-react";
 import type {
   DirectoryScanProgress,
   FontDocument,
+  FontNodeLoadError,
   FontTreeNode,
 } from "../../../types/fontStudio";
 import { formatFileSize } from "../../../utils/fontStudio/fontParser";
@@ -29,6 +30,8 @@ interface FontSidebarProps {
   tree: FontTreeNode[];
   selectedPath: string | null;
   loadingPath: string | null;
+  loadErrorsByPath: Record<string, FontNodeLoadError>;
+  activeLoadError: FontNodeLoadError | null;
   scanProgress: DirectoryScanProgress | null;
   onSelectFontNode: (node: FontTreeNode) => void;
   onCancelScan?: () => void;
@@ -47,6 +50,8 @@ export default function FontSidebar({
   tree,
   selectedPath,
   loadingPath,
+  loadErrorsByPath,
+  activeLoadError,
   scanProgress,
   onSelectFontNode,
   onCancelScan,
@@ -62,11 +67,11 @@ export default function FontSidebar({
 
   const hasExtraMeta = Boolean(
     doc &&
-      (doc.metadata.designer ||
-        doc.metadata.manufacturer ||
-        doc.metadata.copyright ||
-        doc.metadata.license ||
-        doc.metadata.licenseUrl),
+    (doc.metadata.designer ||
+      doc.metadata.manufacturer ||
+      doc.metadata.copyright ||
+      doc.metadata.license ||
+      doc.metadata.licenseUrl),
   );
 
   const metricRows: Array<{ label: string; value: string }> = doc
@@ -81,7 +86,12 @@ export default function FontSidebar({
         { label: t("descender"), value: String(doc.metrics.descender) },
         { label: t("lineGap"), value: String(doc.metrics.lineGap) },
         ...(doc.metrics.weightClass !== undefined
-          ? [{ label: t("weightClass"), value: String(doc.metrics.weightClass) }]
+          ? [
+              {
+                label: t("weightClass"),
+                value: String(doc.metrics.weightClass),
+              },
+            ]
           : []),
       ]
     : [];
@@ -89,7 +99,11 @@ export default function FontSidebar({
   return (
     <aside className="fs-sidebar" aria-label={t("sidebarAria")}>
       {/* Fixed-height dual-tab header (constant font weight for zero jitter) */}
-      <div className="fs-sidebar-tabs" role="tablist" aria-label={t("sidebarAria")}>
+      <div
+        className="fs-sidebar-tabs"
+        role="tablist"
+        aria-label={t("sidebarAria")}
+      >
         <button
           type="button"
           role="tab"
@@ -116,19 +130,24 @@ export default function FontSidebar({
           tree={tree}
           selectedPath={selectedPath}
           loadingPath={loadingPath}
+          loadErrorsByPath={loadErrorsByPath}
           scanProgress={scanProgress}
           onSelectFontNode={onSelectFontNode}
           onCancelScan={onCancelScan}
         />
       ) : !doc ? (
-        <div className="fs-sidebar-empty">{t("selectFontFromTree")}</div>
+        <div className="fs-sidebar-empty">
+          {activeLoadError ? t("errorInspectorHint") : t("selectFontFromTree")}
+        </div>
       ) : (
         <div className="fs-sidebar-scroll">
           {/* 1. Basic Metadata Summary */}
           <section className="fs-card">
             <div className="fs-card-head">
               <span className="fs-card-title">{t("sectionMetadata")}</span>
-              <span className="fs-format-badge">{doc.format.toUpperCase()}</span>
+              <span className="fs-format-badge">
+                {doc.format.toUpperCase()}
+              </span>
             </div>
 
             <div className="fs-kv-grid">
@@ -146,7 +165,10 @@ export default function FontSidebar({
               </div>
               <div className="fs-kv-item">
                 <span className="fs-kv-label">{t("version")}</span>
-                <span className="fs-kv-val fs-mono" title={doc.metadata.version}>
+                <span
+                  className="fs-kv-val fs-mono"
+                  title={doc.metadata.version}
+                >
                   {doc.metadata.version}
                 </span>
               </div>
@@ -200,7 +222,8 @@ export default function FontSidebar({
                     )}
                     {doc.metadata.designer && (
                       <div>
-                        <strong>{t("designer")}:</strong> {doc.metadata.designer}
+                        <strong>{t("designer")}:</strong>{" "}
+                        {doc.metadata.designer}
                       </div>
                     )}
                     {doc.metadata.manufacturer && (

@@ -15,10 +15,12 @@ import {
   FileType,
   Folder,
   FolderOpen,
+  TriangleAlert,
   X,
 } from "lucide-react";
 import type {
   DirectoryScanProgress,
+  FontNodeLoadError,
   FontTreeNode,
 } from "../../../types/fontStudio";
 import {
@@ -33,6 +35,7 @@ interface FontTreePanelProps {
   tree: FontTreeNode[];
   selectedPath: string | null;
   loadingPath: string | null;
+  loadErrorsByPath: Record<string, FontNodeLoadError>;
   scanProgress: DirectoryScanProgress | null;
   onSelectFontNode: (node: FontTreeNode) => void;
   onCancelScan?: () => void;
@@ -43,6 +46,7 @@ export default function FontTreePanel({
   tree,
   selectedPath,
   loadingPath,
+  loadErrorsByPath,
   scanProgress,
   onSelectFontNode,
   onCancelScan,
@@ -175,19 +179,25 @@ export default function FontTreePanel({
       const isSelected = selectedPath === node.relativePath;
       const isLoading = loadingPath === node.relativePath;
       const isMissing = node.syncStatus === "missing";
+      const loadError = loadErrorsByPath[node.relativePath];
+      const errorTooltip = loadError
+        ? t("nodeErrorTooltip", { reason: loadError.reason })
+        : undefined;
 
       return (
         <button
           key={node.id}
           type="button"
-          className={`fs-tree-row fs-tree-row--font${isSelected ? " is-active" : ""}${isMissing ? " is-missing" : ""}`}
+          className={`fs-tree-row fs-tree-row--font${isSelected ? " is-active" : ""}${isMissing ? " is-missing" : ""}${loadError ? " is-error" : ""}`}
           style={{ paddingLeft: `${22 + depth * 14}px` }}
           disabled={isMissing}
           aria-current={isSelected ? "true" : undefined}
           title={
             isMissing
               ? t("statusMissingHint", { path: node.relativePath })
-              : node.relativePath
+              : errorTooltip
+                ? `${node.relativePath}\n${errorTooltip}`
+                : node.relativePath
           }
           onClick={() => onSelectFontNode(node)}
         >
@@ -195,6 +205,15 @@ export default function FontTreePanel({
           <span className="fs-tree-label">{node.name}</span>
           <span className="fs-tree-badges">
             {isLoading && <span className="fs-sync-dot fs-sync-dot--loading" />}
+            {loadError && (
+              <span
+                className="fs-tree-warn-icon"
+                title={errorTooltip}
+                aria-label={errorTooltip}
+              >
+                <TriangleAlert size={13} aria-hidden="true" />
+              </span>
+            )}
             {node.entry?.isVariable && (
               <span className="fs-format-badge fs-format-badge--vf">VF</span>
             )}

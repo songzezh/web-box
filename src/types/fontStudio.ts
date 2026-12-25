@@ -163,6 +163,11 @@ export type FontSyncStatus =
   | "modified"
   | "missing";
 
+export interface FontNodeLoadError {
+  status: "error";
+  reason: string;
+}
+
 export interface FontMetaEntry {
   /** Normalized '/' separated relative path, e.g. "Sans/Inter-Regular.ttf" */
   relativePath: string;
@@ -226,4 +231,3 @@ export interface DirectorySyncResult {
     missing: number;
   };
 }
-

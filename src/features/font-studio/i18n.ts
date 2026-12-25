@@ -42,6 +42,11 @@ export const en = {
   statusMissing: "Missing from directory",
   statusMissingHint: "{{path}} no longer exists in this folder",
   loadingFontTitle: "Parsing font file…",
+  errorPanelTitle: "Unable to load or parse font",
+  errorInspectorHint:
+    "Font failed to load — see details on the right or retry.",
+  retryLoad: "Retry Load",
+  nodeErrorTooltip: "Load failed: {{reason}}",
 
   // Dropzone / empty state
   dropTitle: "Drop a font folder or local font files here",
@@ -63,8 +68,7 @@ export const en = {
     "Indexed {{count}} fonts. Export font-studio.meta.json for instant loading next time.",
   folderNoFonts:
     "No supported font files (.ttf/.otf/.woff/.woff2) found in this folder.",
-  exportedMetadataToast:
-    "Downloaded font-studio.meta.json ({{count}} fonts)",
+  exportedMetadataToast: "Downloaded font-studio.meta.json ({{count}} fonts)",
   loadedPartialError: "Failed to load {{name}}: {{reason}}",
   removedFont: "Removed {{name}} from memory",
   copiedSvgPath: "Copied SVG path d attribute",
@@ -217,6 +221,10 @@ export const zh = {
   statusMissing: "文件已不存在",
   statusMissingHint: "{{path}} 在真实目录中已不存在",
   loadingFontTitle: "正在按需解析字体文件…",
+  errorPanelTitle: "无法加载或解析该字体文件",
+  errorInspectorHint: "当前字体加载失败，请查看右侧原因或点击重试。",
+  retryLoad: "重试加载",
+  nodeErrorTooltip: "无法解析：{{reason}}",
 
   // Dropzone / empty state
   dropTitle: "拖拽字体文件夹或本地字体文件到此处",
@@ -238,8 +246,7 @@ export const zh = {
     "已扫描索引 {{count}} 款字体，可导出 font-studio.meta.json 放回根目录供下次秒开",
   folderNoFonts:
     "该目录中未找到支持的字体文件（.ttf / .otf / .woff / .woff2）。",
-  exportedMetadataToast:
-    "已下载 font-studio.meta.json（共 {{count}} 款字体）",
+  exportedMetadataToast: "已下载 font-studio.meta.json（共 {{count}} 款字体）",
   loadedPartialError: "加载 {{name}} 失败：{{reason}}",
   removedFont: "已从内存释放 {{name}}",
   copiedSvgPath: "已复制单字 SVG Path d 属性",

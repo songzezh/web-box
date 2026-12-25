@@ -23,7 +23,9 @@ import {
   FilePlus2,
   FolderOpen,
   Moon,
+  RotateCcw,
   Sun,
+  TriangleAlert,
   Upload,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
@@ -36,6 +38,7 @@ import {
   type DirectoryScanProgress,
   type FontDocument,
   type FontMetaEntry,
+  type FontNodeLoadError,
   type FontStudioToTypographyState,
   type FontStudioViewTab,
   type FontSyncStatus,
@@ -79,7 +82,9 @@ function pickDefaultGlyphIndex(doc: FontDocument): number | null {
   return doc.metrics.glyphCount > 1 ? 1 : 0;
 }
 
-function findFirstSelectableFont(nodes: readonly FontTreeNode[]): FontTreeNode | null {
+function findFirstSelectableFont(
+  nodes: readonly FontTreeNode[],
+): FontTreeNode | null {
   for (const node of nodes) {
     if (node.type === "font" && node.syncStatus !== "missing") return node;
     if (node.type === "directory" && node.children) {
@@ -114,6 +119,9 @@ export default function FontStudioPage() {
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const [loadingPath, setLoadingPath] = useState<string | null>(null);
   const [activeDoc, setActiveDoc] = useState<FontDocument | null>(null);
+  const [loadErrorsByPath, setLoadErrorsByPath] = useState<
+    Record<string, FontNodeLoadError>
+  >({});
 
   const [sidebarTab, setSidebarTab] = useState<FontSidebarTab>("files");
   const [activeView, setActiveView] = useState<FontStudioViewTab>("tester");
@@ -122,9 +130,8 @@ export default function FontStudioPage() {
   );
   const [isDragging, setIsDragging] = useState(false);
 
-  const [scanProgress, setScanProgress] = useState<DirectoryScanProgress | null>(
-    null,
-  );
+  const [scanProgress, setScanProgress] =
+    useState<DirectoryScanProgress | null>(null);
   const [hasMetadataDiff, setHasMetadataDiff] = useState(false);
   const [syncStats, setSyncStats] = useState<{
     total: number;
@@ -159,17 +166,26 @@ export default function FontStudioPage() {
    * Backfills parsed summary into entriesByPath so exported font-studio.meta.json stays rich.
    */
   const activateFontByPath = useCallback(
-    async (relPath: string, explicitFile?: File) => {
+    async (
+      relPath: string,
+      explicitFile?: File,
+      options?: { forceReload?: boolean },
+    ) => {
       const status = statusByPathRef.current.get(relPath);
       if (status === "missing") return;
 
       setSelectedPath(relPath);
-      const cachedDoc = fontDocumentLruCache.get(relPath);
-      if (cachedDoc) {
-        setActiveDoc(cachedDoc);
-        setLoadingPath(null);
-        return;
+      if (!options?.forceReload) {
+        const cachedDoc = fontDocumentLruCache.get(relPath);
+        if (cachedDoc) {
+          setActiveDoc(cachedDoc);
+          setLoadingPath(null);
+          return;
+        }
       }
+
+      // Immediately clear previous valid font so stale data never lingers during load or error
+      setActiveDoc(null);
 
       const file = explicitFile ?? filesByPathRef.current.get(relPath);
       if (!file) {
@@ -191,6 +207,13 @@ export default function FontStudioPage() {
         fontDocumentLruCache.set(relPath, doc);
         setActiveDoc(doc);
         setLoadingPath(null);
+        // Clear any previous error state for this node upon successful load/retry
+        setLoadErrorsByPath((prev) => {
+          if (!prev[relPath]) return prev;
+          const next = { ...prev };
+          delete next[relPath];
+          return next;
+        });
 
         // Initialize per-font axes/features/glyph selection if first time
         setAxisValuesByPath((prev) => {
@@ -220,10 +243,15 @@ export default function FontStudioPage() {
           rebuildTreeFromRefs();
         }
       } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        setLoadErrorsByPath((prev) => ({
+          ...prev,
+          [relPath]: { status: "error", reason },
+        }));
         if (activeLoadTokenRef.current === token) {
+          setActiveDoc(null);
           setLoadingPath(null);
         }
-        const reason = err instanceof Error ? err.message : String(err);
         toast.error(t("loadedPartialError", { name: file.name, reason }));
       }
     },
@@ -251,6 +279,7 @@ export default function FontStudioPage() {
       setIsFolderMode(true);
       setActiveDoc(null);
       setSelectedPath(null);
+      setLoadErrorsByPath({});
       setSidebarTab("files");
       setHasMetadataDiff(false);
       setSyncStats(null);
@@ -595,8 +624,7 @@ export default function FontStudioPage() {
   const isScanning =
     scanProgress &&
     (scanProgress.phase === "collecting" || scanProgress.phase === "verifying");
-  const canExportMetadata =
-    isFolderMode && tree.length > 0 && !isScanning;
+  const canExportMetadata = isFolderMode && tree.length > 0 && !isScanning;
 
   const syncBadgeLabel = useMemo(() => {
     if (!isFolderMode) return null;
@@ -788,6 +816,10 @@ export default function FontStudioPage() {
               tree={tree}
               selectedPath={selectedPath}
               loadingPath={loadingPath}
+              loadErrorsByPath={loadErrorsByPath}
+              activeLoadError={
+                selectedPath ? (loadErrorsByPath[selectedPath] ?? null) : null
+              }
               scanProgress={scanProgress}
               onSelectFontNode={(node) => {
                 void activateFontByPath(node.relativePath, node.fileRef);
@@ -862,13 +894,40 @@ export default function FontStudioPage() {
                   className="fs-stage-body fs-preview-theme"
                   data-preview-theme={previewTheme}
                 >
-                  <div className="fs-notice-box">
-                    <p className="fs-notice-desc">
-                      {loadingPath
-                        ? t("loadingFontTitle")
-                        : t("selectFontFromTree")}
-                    </p>
-                  </div>
+                  {selectedPath && loadErrorsByPath[selectedPath] ? (
+                    <div className="fs-error-panel" role="alert">
+                      <div className="fs-error-icon" aria-hidden="true">
+                        <TriangleAlert size={22} />
+                      </div>
+                      <div className="fs-notice-title">
+                        {t("errorPanelTitle")}
+                      </div>
+                      <div className="fs-error-filename">{selectedPath}</div>
+                      <p className="fs-error-reason">
+                        {loadErrorsByPath[selectedPath].reason}
+                      </p>
+                      <button
+                        type="button"
+                        className="fs-btn"
+                        onClick={() => {
+                          void activateFontByPath(selectedPath, undefined, {
+                            forceReload: true,
+                          });
+                        }}
+                      >
+                        <RotateCcw size={14} aria-hidden="true" />
+                        {t("retryLoad")}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="fs-notice-box">
+                      <p className="fs-notice-desc">
+                        {loadingPath
+                          ? t("loadingFontTitle")
+                          : t("selectFontFromTree")}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <>

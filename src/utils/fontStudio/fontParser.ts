@@ -42,28 +42,37 @@ function createShortId(): string {
 }
 
 /**
+ * Detect font container format strictly from binary magic bytes.
+ * Returns "unknown" if the file header does not match TTF, OTF, WOFF, or WOFF2.
+ */
+export function detectFontMagicFormat(buffer: ArrayBuffer): FontFileFormat {
+  if (buffer.byteLength < 4) return "unknown";
+  const view = new Uint8Array(buffer, 0, 4);
+  const sig = String.fromCharCode(view[0], view[1], view[2], view[3]);
+  if (sig === "wOF2") return "woff2";
+  if (sig === "wOFF") return "woff";
+  if (sig === "OTTO") return "otf";
+  if (
+    (view[0] === 0x00 &&
+      view[1] === 0x01 &&
+      view[2] === 0x00 &&
+      view[3] === 0x00) ||
+    sig === "true"
+  ) {
+    return "ttf";
+  }
+  return "unknown";
+}
+
+/**
  * Detect font container format from magic bytes with filename extension fallback.
  */
 export function detectFontFormat(
   buffer: ArrayBuffer,
   fileName: string,
 ): FontFileFormat {
-  if (buffer.byteLength >= 4) {
-    const view = new Uint8Array(buffer, 0, 4);
-    const sig = String.fromCharCode(view[0], view[1], view[2], view[3]);
-    if (sig === "wOF2") return "woff2";
-    if (sig === "wOFF") return "woff";
-    if (sig === "OTTO") return "otf";
-    if (
-      (view[0] === 0x00 &&
-        view[1] === 0x01 &&
-        view[2] === 0x00 &&
-        view[3] === 0x00) ||
-      sig === "true"
-    ) {
-      return "ttf";
-    }
-  }
+  const fromMagic = detectFontMagicFormat(buffer);
+  if (fromMagic !== "unknown") return fromMagic;
   const ext = fileName.split(".").pop()?.toLowerCase() ?? "";
   if (ACCEPTED_EXTENSIONS.has(ext)) {
     return ext as FontFileFormat;
@@ -415,14 +424,8 @@ export function parseFontBufferToDocument(params: {
     font = opentype.parse(buffer) as unknown as RawOpenTypeFont;
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
-    return buildDegradedFontDocument({
-      id,
-      fileName,
-      fileSize,
-      format,
-      runtimeFamilyName,
-      familyName: baseName,
-      parseNotice: `Binary outline parsing unavailable (${reason}). Native browser FontFace text preview remains active.`,
+    throw new Error(`Failed to parse font binary "${fileName}": ${reason}`, {
+      cause: err,
     });
   }
 
@@ -718,17 +721,29 @@ function buildDegradedFontDocument(params: {
  * Throws a descriptive Error if the file exceeds size limits or fails to load.
  */
 export async function loadFontFile(file: File): Promise<FontDocument> {
+  if (file.size === 0) {
+    throw new Error(`File "${file.name}" is empty (0 bytes).`);
+  }
   if (file.size > MAX_FONT_FILE_SIZE_BYTES) {
     throw new Error(
       `File "${file.name}" exceeds the ${Math.round(MAX_FONT_FILE_SIZE_BYTES / (1024 * 1024))}MB safety limit.`,
     );
   }
 
-  const buffer = await file.arrayBuffer();
-  const format = detectFontFormat(buffer, file.name);
-  if (format === "unknown") {
+  let buffer: ArrayBuffer;
+  try {
+    buffer = await file.arrayBuffer();
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    throw new Error(`Unable to read file "${file.name}": ${reason}`, {
+      cause: err,
+    });
+  }
+
+  const magicFormat = detectFontMagicFormat(buffer);
+  if (magicFormat === "unknown") {
     throw new Error(
-      `Unsupported font file "${file.name}". Please use .ttf, .otf, .woff, or .woff2.`,
+      `Corrupted or invalid font file "${file.name}" (unrecognized font header).`,
     );
   }
 
@@ -758,13 +773,19 @@ export async function loadFontFile(file: File): Promise<FontDocument> {
     }
   }
 
-  return parseFontBufferToDocument({
-    id,
-    fileName: file.name,
-    fileSize: file.size,
-    buffer,
-    runtimeFamilyName,
-  });
+  try {
+    return parseFontBufferToDocument({
+      id,
+      fileName: file.name,
+      fileSize: file.size,
+      buffer,
+      runtimeFamilyName,
+    });
+  } catch (err) {
+    // Clean up FontFace if binary table parsing failed for TTF/OTF/WOFF
+    unregisterFontDocument({ id });
+    throw err;
+  }
 }
 
 /**
@@ -868,4 +889,3 @@ export class FontLruCache {
 }
 
 export const fontDocumentLruCache = new FontLruCache(12);
-
