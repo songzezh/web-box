@@ -310,3 +310,107 @@ ${contrastLines}
 ${md}
 `;
 }
+
+function toTokenSlug(raw: string): string {
+  return raw
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Export Tailwind CSS v4 `@theme` configuration block aligned with DesignSystemSpec tokens.
+ */
+export function serializeDesignSpecToTailwindV4(
+  spec: DesignSystemSpec,
+): string {
+  const tokens = designSystemSpecToUniversalTokens(spec);
+  const colorLines = spec.colors
+    .map((c) => `  --color-${toTokenSlug(c.role)}: ${c.hex};`)
+    .join("\n");
+
+  return `/* Tailwind CSS v4 @theme — ${spec.name} */
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Colors */
+${colorLines}
+
+  /* Typography */
+  --font-sans: ${tokens.fontSans};
+  --font-heading: ${tokens.fontHeading ?? tokens.fontSans};
+  --font-mono: ${tokens.fontMono};
+  --text-base: ${tokens.fontSizeBase};
+  --leading-base: ${tokens.lineHeightBase};
+  --tracking-base: ${spec.typography.letterSpacing || "0em"};
+
+  /* Shape, Spacing & Elevation */
+  --spacing-unit: ${tokens.spacingUnit};
+  --container-content: ${spec.layout.maxWidthPx}px;
+  --radius-sm: ${tokens.radiusSm};
+  --radius-md: ${tokens.radiusMd};
+  --radius-lg: ${tokens.radiusLg};
+  --shadow-sm: ${tokens.shadowSm};
+  --shadow-md: ${tokens.shadowMd};
+}
+`;
+}
+
+/**
+ * Export W3C Design Tokens Community Group (DTCG) `.tokens.json` format.
+ */
+export function serializeDesignSpecToDtcgJson(spec: DesignSystemSpec): string {
+  const tokens = designSystemSpecToUniversalTokens(spec);
+  const colorGroup: Record<string, { $value: string; $type: "color"; $description: string }> = {};
+  for (const c of spec.colors) {
+    colorGroup[toTokenSlug(c.role)] = {
+      $value: c.hex,
+      $type: "color",
+      $description: c.usage,
+    };
+  }
+
+  const dtcg = {
+    $schema: "https://tr.designtokens.org/format/",
+    $description: `${spec.name} — ${spec.positioning}`,
+    color: colorGroup,
+    fontFamily: {
+      heading: {
+        $value: tokens.fontHeading ?? tokens.fontSans,
+        $type: "fontFamily",
+      },
+      sans: {
+        $value: tokens.fontSans,
+        $type: "fontFamily",
+      },
+      mono: {
+        $value: tokens.fontMono,
+        $type: "fontFamily",
+      },
+    },
+    dimension: {
+      fontSizeBase: { $value: tokens.fontSizeBase, $type: "dimension" },
+      spacingUnit: { $value: tokens.spacingUnit, $type: "dimension" },
+      containerMaxWidth: {
+        $value: `${spec.layout.maxWidthPx}px`,
+        $type: "dimension",
+      },
+      radiusSm: { $value: tokens.radiusSm, $type: "dimension" },
+      radiusMd: { $value: tokens.radiusMd, $type: "dimension" },
+      radiusLg: { $value: tokens.radiusLg, $type: "dimension" },
+    },
+    number: {
+      lineHeightBase: {
+        $value: spec.typography.lineHeight,
+        $type: "number",
+      },
+    },
+    shadow: {
+      sm: { $value: tokens.shadowSm, $type: "shadow" },
+      md: { $value: tokens.shadowMd, $type: "shadow" },
+    },
+  };
+
+  return JSON.stringify(dtcg, null, 2);
+}

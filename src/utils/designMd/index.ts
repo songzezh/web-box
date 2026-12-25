@@ -17,9 +17,17 @@ export {
 } from "./tokens.ts";
 export {
   serializeCopyForAi,
+  serializeDesignSpecToDtcgJson,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
+  serializeDesignSpecToTailwindV4,
 } from "./serializer.ts";
+export {
+  DESIGN_SPEC_URL_PARAM,
+  buildDesignSpecShareUrl,
+  decodeDesignSpecFromUrlParam,
+  encodeDesignSpecToUrlParam,
+} from "./urlState.ts";
 export {
   isJapaneseMarkdown,
   legacyRecordToDesignSystemSpec,

@@ -26,9 +26,9 @@ export const designMdGuide: LocalizedToolGuide = {
           "Renders a live UI specimen (navigation, CJK/Latin content card, tabular-nums metrics, form controls, and Do/Don't guardrails) using strictly scoped --dm-* inline variables with zero host theme pollution, paired with live WCAG 2.1 contrast checks.",
       },
       {
-        title: "Deterministic Bilingual Export & Japanese Template Import",
+        title: "Deterministic Bilingual Export, Modern Token Formats & URL Sharing",
         description:
-          "Generate standardized DESIGN.md in English or Simplified Chinese, export universal :root CSS Variables or versioned JSON snapshots, and import external Markdown files with automatic Japanese-to-English structural normalization.",
+          "Generate standardized DESIGN.md in English or Simplified Chinese, Copy for AI prompts, universal :root CSS Variables, Tailwind v4 @theme, W3C DTCG (.tokens.json), and shareable Base64URL preview links (?spec=...); import external Markdown files with automatic Japanese-to-English normalization.",
       },
       {
         title: "Full Design-Suite Bidirectional Bridge",
@@ -83,9 +83,9 @@ export const designMdGuide: LocalizedToolGuide = {
           "预览画布仅通过内联 --dm-* 局部变量驱动导航栏、CJK 混排内容卡、等宽数字指标卡、表单按钮组与规范红线条，绝不污染宿主页面亮/暗主题，并复用配色工具引擎实时审计对比度。",
       },
       {
-        title: "中英文确定性导出与日文模板自动英译导入",
+        title: "中英文确定性导出、现代令牌格式与 URL 分享",
         description:
-          "支持按中文或英文模板确定性生成标准 DESIGN.md，一键复制或下载 .md、:root CSS Variables 与 JSON 快照；导入日文 DESIGN.md 模板时自动识别并转译规范化为英文结构。",
+          "支持按中/英文模板确定性生成标准 DESIGN.md、Copy for AI 提示词、:root CSS Variables、Tailwind v4 @theme、W3C DTCG（.tokens.json）与纯内存 Base64URL 分享链接（?spec=...）；导入日文 DESIGN.md 模板时自动识别并转译规范化为英文结构。",
       },
       {
         title: "三工具纯内存双向闭环",

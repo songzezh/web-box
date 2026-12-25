@@ -17,9 +17,11 @@ import {
   Copy,
   Download,
   Eye,
+  Monitor,
   Palette,
   ShieldCheck,
   ShieldAlert,
+  Smartphone,
   Sparkles,
 } from "lucide-react";
 import type {
@@ -32,13 +34,21 @@ import {
   evaluateSpecContrast,
   resolveOnColorInk,
   serializeCopyForAi,
+  serializeDesignSpecToDtcgJson,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
+  serializeDesignSpecToTailwindV4,
 } from "../../../utils/designMd";
 import { useDesignMdTranslation } from "../i18n";
 
 export type PreviewStageTab = "preview" | "tokens" | "code";
-type CodeFormat = "markdown" | "css" | "json" | "original";
+type CodeFormat =
+  | "markdown"
+  | "css"
+  | "tailwind"
+  | "dtcg"
+  | "json"
+  | "original";
 
 export interface DesignSpecPreviewStageProps {
   spec: DesignSystemSpec;
@@ -61,6 +71,7 @@ export default function DesignSpecPreviewStage({
 }: DesignSpecPreviewStageProps) {
   const { zh, label } = useDesignMdTranslation();
   const [codeFormat, setCodeFormat] = useState<CodeFormat>("markdown");
+  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [copiedCode, setCopiedCode] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -87,6 +98,10 @@ export default function DesignSpecPreviewStage({
     switch (effectiveCodeFormat) {
       case "css":
         return designSystemSpecToCssVariables(spec);
+      case "tailwind":
+        return serializeDesignSpecToTailwindV4(spec);
+      case "dtcg":
+        return serializeDesignSpecToDtcgJson(spec);
       case "json":
         return serializeDesignSpecToJson(spec);
       case "original":
@@ -105,6 +120,18 @@ export default function DesignSpecPreviewStage({
         .replace(/^-|-$/g, "") || "design-system";
     if (effectiveCodeFormat === "css") {
       return { fileName: `${slug}-tokens.css`, mime: "text/css;charset=utf-8" };
+    }
+    if (effectiveCodeFormat === "tailwind") {
+      return {
+        fileName: `${slug}-theme.css`,
+        mime: "text/css;charset=utf-8",
+      };
+    }
+    if (effectiveCodeFormat === "dtcg") {
+      return {
+        fileName: `${slug}.tokens.json`,
+        mime: "application/json;charset=utf-8",
+      };
     }
     if (effectiveCodeFormat === "json") {
       return {
@@ -184,6 +211,34 @@ export default function DesignSpecPreviewStage({
         </div>
 
         <div className="dm-stage-meta">
+          {activeTab === "preview" && (
+            <div
+              className="dm-segmented"
+              role="group"
+              aria-label={label("viewportAria")}
+            >
+              <button
+                type="button"
+                className={`dm-seg-btn${viewport === "desktop" ? " is-active" : ""}`}
+                aria-pressed={viewport === "desktop"}
+                onClick={() => setViewport("desktop")}
+                title={label("viewportDesktop")}
+              >
+                <Monitor size={12} aria-hidden="true" />
+                {label("viewportDesktop")}
+              </button>
+              <button
+                type="button"
+                className={`dm-seg-btn${viewport === "mobile" ? " is-active" : ""}`}
+                aria-pressed={viewport === "mobile"}
+                onClick={() => setViewport("mobile")}
+                title={label("viewportMobile")}
+              >
+                <Smartphone size={12} aria-hidden="true" />
+                375px
+              </button>
+            </div>
+          )}
           <span className="dm-mode-pill">
             {spec.colorMode === "dark"
               ? label("mode.dark")
@@ -199,7 +254,7 @@ export default function DesignSpecPreviewStage({
       {activeTab === "preview" && (
         <div className="dm-stage-scroll">
           <div
-            className="dm-scoped-canvas"
+            className={`dm-scoped-canvas${viewport === "mobile" ? " is-mobile-viewport" : ""}`}
             style={scopedStyle}
             data-spec-scheme={spec.colorMode}
           >
@@ -465,18 +520,20 @@ export default function DesignSpecPreviewStage({
               role="tablist"
               aria-label={label("codeFormatAria")}
             >
-              {(["markdown", "css", "json"] as const).map((fmt) => (
-                <button
-                  key={fmt}
-                  type="button"
-                  role="tab"
-                  className={`dm-seg-btn${effectiveCodeFormat === fmt ? " is-active" : ""}`}
-                  aria-selected={effectiveCodeFormat === fmt}
-                  onClick={() => setCodeFormat(fmt)}
-                >
-                  {label(`format.${fmt}`)}
-                </button>
-              ))}
+              {(["markdown", "css", "tailwind", "dtcg", "json"] as const).map(
+                (fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    role="tab"
+                    className={`dm-seg-btn${effectiveCodeFormat === fmt ? " is-active" : ""}`}
+                    aria-selected={effectiveCodeFormat === fmt}
+                    onClick={() => setCodeFormat(fmt)}
+                  >
+                    {label(`format.${fmt}`)}
+                  </button>
+                ),
+              )}
               {spec.legacyRawContent && (
                 <button
                   type="button"

@@ -497,6 +497,17 @@
   border-radius: var(--dm-radius-lg);
   box-shadow: var(--dm-shadow-sm);
   min-width: 0;
+  transition: max-width 0.18s ease;
+}
+
+.dm-scoped-canvas.is-mobile-viewport {
+  max-width: 375px;
+  margin-inline: auto;
+}
+
+.dm-scoped-canvas.is-mobile-viewport .dm-live-metrics,
+.dm-scoped-canvas.is-mobile-viewport .dm-live-guardrails {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .dm-live-nav {

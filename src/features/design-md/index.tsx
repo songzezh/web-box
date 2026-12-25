@@ -18,6 +18,7 @@ import {
   CopyPlus,
   Download,
   Layers,
+  Link2,
   Redo2,
   Sparkles,
   Trash2,
@@ -45,7 +46,10 @@ import type { TypographyRouteState } from "../../types/typography";
 import { copyTextToClipboard } from "../../utils/browser/clipboard";
 import { downloadBlob } from "../../utils/browser/fileExport";
 import {
+  DESIGN_SPEC_URL_PARAM,
   applyPaletteColorsToSpec,
+  buildDesignSpecShareUrl,
+  decodeDesignSpecFromUrlParam,
   designSystemSpecToDesignSpec,
   designSystemSpecToPreviewColors,
   getDesignMdSessionSnapshot,
@@ -145,10 +149,30 @@ export default function DesignMdGenerator() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const consumedLocationKey = useRef<string | null>(null);
+  const consumedSearchRef = useRef<string | null>(null);
   const labelRef = useRef(label);
   useEffect(() => {
     labelRef.current = label;
   });
+
+  // Hydrate `?spec=<base64url>` share links strictly in memory and clean query param
+  useEffect(() => {
+    if (!location.search || consumedSearchRef.current === location.search) return;
+    const params = new URLSearchParams(location.search);
+    const encoded = params.get(DESIGN_SPEC_URL_PARAM);
+    if (!encoded) return;
+    consumedSearchRef.current = location.search;
+    const decoded = decodeDesignSpecFromUrlParam(encoded);
+    if (decoded) {
+      updateDesignMdSession((prev) => ({
+        ...prev,
+        customSpecs: [decoded, ...prev.customSpecs],
+        activeSpecId: decoded.id,
+      }));
+      toast.success(labelRef.current("importedFromUrl", { title: decoded.name }));
+    }
+    navigate(location.pathname, { replace: true });
+  }, [location.search, location.pathname, navigate]);
 
   // One-time read-only legacy localStorage recovery into memory (zero localStorage writes)
   useEffect(() => {
@@ -456,6 +480,13 @@ export default function DesignMdGenerator() {
     void handleCopyText(prompt);
   };
 
+  const handleCopyShareLink = async () => {
+    const url = buildDesignSpecShareUrl(activeSpec);
+    const ok = await copyTextToClipboard(url);
+    if (ok) toast.success(label("shareLinkCopied"));
+    else toast.error(label("copyFailed"));
+  };
+
   const handleDownloadMarkdown = () => {
     const md = serializeDesignSpecToMarkdown(activeSpec, exportLocale);
     handleDownloadText(md, "DESIGN.md", "text/markdown;charset=utf-8");
@@ -710,6 +741,16 @@ export default function DesignMdGenerator() {
               title={label("downloadJson")}
             >
               JSON
+            </button>
+
+            <button
+              type="button"
+              className="dm-icon-btn"
+              onClick={() => void handleCopyShareLink()}
+              title={label("shareLink")}
+              aria-label={label("shareLink")}
+            >
+              <Link2 size={14} aria-hidden="true" />
             </button>
 
             <ToolHelpButton toolId="design-md" />

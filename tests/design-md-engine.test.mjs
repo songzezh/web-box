@@ -16,12 +16,15 @@ import {
 } from "../src/data/designMdPresets.ts";
 import {
   applyPaletteColorsToSpec,
+  buildDesignSpecShareUrl,
+  decodeDesignSpecFromUrlParam,
   deriveHoverColor,
   designSystemSpecToCssVariables,
   designSystemSpecToDesignSpec,
   designSystemSpecToPreviewColors,
   designSystemSpecToScopedStyle,
   designSystemSpecToUniversalTokens,
+  encodeDesignSpecToUrlParam,
   evaluateSpecContrast,
   getDesignMdSessionSnapshot,
   isJapaneseMarkdown,
@@ -32,8 +35,10 @@ import {
   resetDesignMdSessionStore,
   resolveOnColorInk,
   serializeCopyForAi,
+  serializeDesignSpecToDtcgJson,
   serializeDesignSpecToJson,
   serializeDesignSpecToMarkdown,
+  serializeDesignSpecToTailwindV4,
   translateJapaneseDesignTermsToEnglish,
   updateDesignMdSession,
   validateDesignSystemSpec,
@@ -385,4 +390,47 @@ test("parseDesignSpecJsonImport handles single v2, batch bundle v2, and rejects 
   assert.match(aiEn, /WCAG 2\.1 Contrast Baseline/);
   assert.match(aiZh, /# AI 设计系统集成指令：/);
   assert.match(aiZh, /WCAG 2\.1 对比度基线/);
+});
+
+test("Tailwind v4 @theme, W3C DTCG JSON, and Base64URL share links round-trip cleanly", () => {
+  const saas = getDesignMdPresetById("modern-compact-saas");
+  assert.ok(saas);
+
+  const tw = serializeDesignSpecToTailwindV4(saas);
+  assert.match(tw, /@import "tailwindcss";/);
+  assert.match(tw, /@theme \{/);
+  assert.match(tw, /--color-primary:\s*#4F46E5;/);
+  assert.match(tw, /--font-heading:/);
+
+  const dtcg = JSON.parse(serializeDesignSpecToDtcgJson(saas));
+  assert.equal(dtcg.$schema, "https://tr.designtokens.org/format/");
+  assert.equal(dtcg.color.primary.$value, "#4F46E5");
+  assert.equal(dtcg.color.primary.$type, "color");
+  assert.equal(dtcg.dimension.radiusMd.$value, "6px");
+
+  // UTF-8 Base64URL round-trip preserves Chinese name & tokens
+  const encoded = encodeDesignSpecToUrlParam(saas);
+  assert.ok(!/[+/=]/.test(encoded));
+  const decoded = decodeDesignSpecFromUrlParam(encoded);
+  assert.ok(decoded);
+  assert.equal(decoded.name, saas.name);
+  assert.equal(decoded.nameZh, saas.nameZh);
+  assert.equal(decoded.isPreset, false);
+  assert.equal(
+    decoded.colors.find((c) => c.role === "primary")?.hex,
+    "#4F46E5",
+  );
+
+  // Tampered/invalid URL tokens safely return null
+  assert.equal(decodeDesignSpecFromUrlParam("!!!invalid!!!"), null);
+  assert.equal(decodeDesignSpecFromUrlParam(""), null);
+
+  const shareUrl = buildDesignSpecShareUrl(
+    saas,
+    "https://example.com/web-box/#/design/design-md",
+  );
+  assert.match(
+    shareUrl,
+    /^https:\/\/example\.com\/web-box\/#\/design\/design-md\?spec=[A-Za-z0-9_-]+$/,
+  );
 });
