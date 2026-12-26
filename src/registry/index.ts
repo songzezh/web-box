@@ -38,7 +38,8 @@ export type ToolIcon =
   | "send"
   | "layers"
   | "type"
-  | "pen-tool";
+  | "pen-tool"
+  | "link";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -390,6 +391,26 @@ export const tools: ToolDefinition[] = [
       "utf8",
       "data-uri",
       "file",
+    ],
+  },
+  {
+    id: "url-codec",
+    icon: "link",
+    name: "URL encode / decode",
+    description:
+      "Encode and decode URLs strictly in browser memory (Component, Full URI, Form +, Strict RFC 3986) and inspect URL components & Query parameters.",
+    categoryId: "encode-convert",
+    path: "/tools/url-codec",
+    status: "available",
+    tags: [
+      "encoding",
+      "url",
+      "uri",
+      "percent-encoding",
+      "rfc3986",
+      "query",
+      "urlencoded",
+      "utf8",
     ],
   },
   {

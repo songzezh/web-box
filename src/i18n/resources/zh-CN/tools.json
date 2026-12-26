@@ -5,6 +5,8 @@
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
   "base64.name": "Base64 编码 / 解码",
   "base64.description": "纯浏览器本地内存执行 RFC 4648 UTF-8 文本编解码、Standard/Base64URL 变体切换与本地文件/Data URI 双向转换。",
+  "url-codec.name": "URL 编解码",
+  "url-codec.description": "纯浏览器本地内存执行 URL 编解码（组件 / 完整 URI / 表单 + 模式、严格 RFC 3986）与 URL 结构/Query 参数解析。",
   "password-generator.name": "随机密码生成器",
   "password-generator.description": "在浏览器中生成随机密码。",
   "world-clock.name": "世界时钟与时区",

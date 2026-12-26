@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 16);
+  assert.equal(statistics.available, 17);
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),
@@ -64,6 +64,9 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("base64")?.path, "/tools/base64");
   assert.equal(getToolById("base64")?.categoryId, "encode-convert");
   assert.equal(getToolById("base64")?.status, "available");
+  assert.equal(getToolById("url-codec")?.path, "/tools/url-codec");
+  assert.equal(getToolById("url-codec")?.categoryId, "encode-convert");
+  assert.equal(getToolById("url-codec")?.status, "available");
   assert.equal(getToolById("world-clock")?.path, "/time/world-clock");
   assert.equal(getToolById("world-clock")?.categoryId, "time-schedule");
   assert.equal(getToolById("world-clock")?.status, "available");

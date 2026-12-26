@@ -16,6 +16,7 @@ import { typographyGuide } from "./guides/typography";
 import { fontStudioGuide } from "./guides/fontStudio";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { base64Guide } from "./guides/base64";
+import { urlCodecGuide } from "./guides/urlCodec";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -40,6 +41,7 @@ export type {
 export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   jsonFormatterGuide,
   base64Guide,
+  urlCodecGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,

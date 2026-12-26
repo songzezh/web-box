@@ -21,6 +21,7 @@ import {
   Layers,
   Type,
   PenTool,
+  Link2,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -42,6 +43,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   layers: Layers,
   type: Type,
   "pen-tool": PenTool,
+  link: Link2,
 };
 
 /**

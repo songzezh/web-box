@@ -67,6 +67,7 @@ const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
+const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -102,6 +103,7 @@ function ToolPage() {
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "base64") return <Base64Page />;
+  if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   return (
@@ -150,7 +152,9 @@ function RouteEffects() {
         ? getToolById(location.pathname.split("/")[2])
         : undefined);
   const helpMatch = location.pathname.match(/^\/help(?:\/([^/]+))?\/?$/);
-  const helpTool = helpMatch?.[1] ? getToolById(decodeURIComponent(helpMatch[1])) : undefined;
+  const helpTool = helpMatch?.[1]
+    ? getToolById(decodeURIComponent(helpMatch[1]))
+    : undefined;
   const title = resourceCategory
     ? copy.resourceCategory(resourceCategory.id)
     : helpMatch
