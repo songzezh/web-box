@@ -532,9 +532,9 @@ export const tools: ToolDefinition[] = [
   {
     id: "url-codec",
     icon: "link",
-    name: "URL encode / decode",
+    name: "URL Encode / Decode & Parser",
     description:
-      "Encode and decode URLs strictly in browser memory (Component, Full URI, Form +, Strict RFC 3986) and inspect URL components & Query parameters.",
+      "Encode and decode URLs strictly in browser memory (Component, Full URI, Form +, Strict RFC 3986), plus full URL/relative-path/Query/Hash parameter parsing, visual editing, lossless rebuilding, and JSON export.",
     categoryId: "encode-convert",
     path: "/tools/url-codec",
     status: "available",
@@ -545,8 +545,12 @@ export const tools: ToolDefinition[] = [
       "percent-encoding",
       "rfc3986",
       "query",
+      "query-parser",
+      "url-parser",
       "urlencoded",
       "utf8",
+      "URL编解码",
+      "URL参数解析",
     ],
   },
   {

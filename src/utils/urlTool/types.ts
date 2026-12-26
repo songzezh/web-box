@@ -9,6 +9,12 @@ export type UrlCodecDirection = "encode" | "decode";
 
 export type UrlHexCase = "upper" | "lower";
 
+export type UrlInputKind = "full-url" | "relative-url" | "query-string";
+
+export type UrlParamScope = "query" | "hash";
+
+export type UrlParamPart = "key" | "value";
+
 export type UrlToolErrorCode =
   | "CAPABILITY_UNAVAILABLE"
   | "INVALID_OPTIONS"
@@ -45,12 +51,29 @@ export interface UrlCodecOptions {
 
 export interface UrlParseOptions {
   maxBytes?: number;
+  /** Treat '+' as space when decoding Query parameters (Form rule). Default: true. */
+  plusAsSpace?: boolean;
+}
+
+export interface UrlBuildOptions {
+  /** Encode spaces as '+' (Form rule) instead of '%20' (RFC 3986). Default: true. */
+  plusAsSpace?: boolean;
+  /** Additionally escape ! ' ( ) * when encoding parameter keys/values. Default: false. */
+  strictRfc3986?: boolean;
+  /** Optional edited hash query parameters to rebuild hash fragment alongside search params. */
+  hashQueryParams?: readonly UrlQueryParamEntry[];
 }
 
 export interface UrlToolError {
   code: UrlToolErrorCode;
   /** 1-based UTF-16 code-unit index when safely locatable (never embeds user input). */
   position?: number;
+  /** 1-based parameter index when a Query/Hash parameter fails strict decoding. */
+  paramIndex?: number;
+  /** Which part of the parameter failed strict decoding. */
+  paramPart?: UrlParamPart;
+  /** Whether the failing parameter belonged to main Query or Hash Query. */
+  paramScope?: UrlParamScope;
   /** Safe numeric byte limit for INPUT_TOO_LARGE. */
   maxBytes?: number;
   /** Safe detected byte count for INPUT_TOO_LARGE. */
@@ -71,32 +94,52 @@ export interface UrlCodecSuccess {
 }
 
 export interface UrlQueryParamEntry {
+  id: string;
   index: number;
+  enabled: boolean;
   rawKey: string;
   decodedKey: string;
   rawValue: string;
   decodedValue: string;
   hasEquals: boolean;
-  keyDecodeError?: UrlToolErrorCode;
-  valueDecodeError?: UrlToolErrorCode;
 }
 
 export interface UrlParseSuccess {
   ok: true;
+  inputKind: UrlInputKind;
+  plusAsSpace: boolean;
+  /** Base prefix before '?' and '#' used for lossless reconstruction. */
+  baseUrl: string;
+  /** Preserves whether a pure query-string input started with '?'. */
+  hasLeadingQuestionMark: boolean;
   protocol: string;
+  origin: string;
   host: string;
   hostname: string;
   port: string;
+  username: string;
+  decodedUsername: string;
+  password: string;
+  decodedPassword: string;
   pathname: string;
   decodedPathname: string;
-  pathnameDecodeError?: UrlToolErrorCode;
+  pathSegments: string[];
   search: string;
   hash: string;
   decodedHash: string;
-  hashDecodeError?: UrlToolErrorCode;
-  origin: string;
+  /** Hash portion before any '?' (e.g. '#/users' or '#section'). */
+  hashBase: string;
+  /** Raw query string inside Hash starting with '?' (e.g. '?id=10&sort=asc'), or ''. */
+  hashSearch: string;
   queryParams: UrlQueryParamEntry[];
+  hashQueryParams: UrlQueryParamEntry[];
   inputBytes: number;
+}
+
+export interface UrlBuildSuccess {
+  ok: true;
+  url: string;
+  queryString: string;
 }
 
 export interface UrlToolFailure {
@@ -106,3 +149,4 @@ export interface UrlToolFailure {
 
 export type UrlCodecOutcome = UrlCodecSuccess | UrlToolFailure;
 export type UrlParseOutcome = UrlParseSuccess | UrlToolFailure;
+export type UrlBuildOutcome = UrlBuildSuccess | UrlToolFailure;
