@@ -89,6 +89,9 @@ const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
 const BaseConverterPage = lazy(
   () => import("./features/base-converter/BaseConverterPage"),
 );
+const UnicodeEscapePage = lazy(
+  () => import("./features/unicode-escape/UnicodeEscapePage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -132,6 +135,7 @@ function ToolPage() {
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "base-converter") return <BaseConverterPage />;
+  if (tool.id === "unicode-escape") return <UnicodeEscapePage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   return (

@@ -28,6 +28,7 @@ import {
   Replace,
   FileCheck2,
   Hash,
+  Languages,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -56,6 +57,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   "find-replace": Replace,
   "file-check": FileCheck2,
   radix: Hash,
+  unicode: Languages,
 };
 
 /**

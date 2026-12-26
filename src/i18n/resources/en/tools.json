@@ -19,6 +19,8 @@
   "url-codec.description": "Encode and decode URLs strictly in browser memory (Component, Full URI, Form +, Strict RFC 3986) and inspect URL components & Query parameters.",
   "base-converter.name": "Base / Radix Converter",
   "base-converter.description": "Lossless arbitrary-precision BigInt conversion across Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom radix (2–36) purely in browser memory.",
+  "unicode-escape.name": "Unicode Escape / Unescape",
+  "unicode-escape.description": "Escape and unescape Unicode text purely in browser memory across \\uXXXX (UTF-16 surrogate pairs), \\u{X…}, \\UXXXXXXXX, and U+XXXX formats with strict validation.",
   "password-generator.name": "Random password generator",
   "password-generator.description": "Generate random passwords in your browser.",
   "world-clock.name": "World Clock & Timezone",

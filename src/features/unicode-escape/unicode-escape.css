@@ -1,0 +1,461 @@
+/*
+ * Scoped stylesheet for T-34 Unicode Escape / Unescape (FEAT-T-34).
+ * Follows Web Box DESIGN.md semantic tokens, Content-First density
+ * (no visible hero title, single-row compact toolbar), fixed font-weight
+ * anti-jitter controls, scrollbar-gutter: stable, and full light/dark theme support.
+ */
+
+:root {
+  --ue-success-bg: #eef8f2;
+  --ue-success-border: #a7d9ba;
+  --ue-error-bg: #fef2f2;
+  --ue-error-border: #f3b5b9;
+  --ue-warn-bg: #fef8e7;
+  --ue-warn-border: #edd080;
+  --ue-info-bg: #eff6ff;
+  --ue-info-border: #b6d0f4;
+}
+
+:root[data-theme="dark"] {
+  --ue-success-bg: rgba(37, 115, 71, 0.16);
+  --ue-success-border: rgba(134, 201, 156, 0.4);
+  --ue-error-bg: rgba(180, 35, 45, 0.18);
+  --ue-error-border: rgba(255, 148, 155, 0.42);
+  --ue-warn-bg: rgba(134, 88, 0, 0.22);
+  --ue-warn-border: rgba(228, 188, 112, 0.42);
+  --ue-info-bg: rgba(52, 94, 145, 0.2);
+  --ue-info-border: rgba(156, 190, 231, 0.4);
+}
+
+.ue-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.ue-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ue-shell button,
+.ue-shell select {
+  border-radius: var(--radius-control);
+}
+
+/* Single-row compact toolbar */
+.ue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+}
+
+.ue-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.ue-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+/* Fixed font-weight 500 across states to prevent width jitter */
+.ue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.ue-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.ue-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ue-btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ue-btn--primary:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.ue-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.ue-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.ue-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.ue-btn--toggle.is-active {
+  background: var(--color-surface-active);
+  border-color: var(--color-accent-foreground);
+  color: var(--color-accent-foreground);
+}
+
+/* Compact inline select */
+.ue-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ue-select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ue-select--mono {
+  font-family: var(--font-mono);
+}
+
+.ue-select:hover {
+  border-color: var(--color-border-strong);
+}
+
+.ue-select:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+/* Segmented switch with fixed font-weight 500 */
+.ue-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.ue-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ue-segmented-btn:hover:not(:disabled) {
+  color: var(--color-text-primary);
+}
+
+.ue-segmented-btn.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+}
+
+/* Feedback / diagnostics bar (zero height when idle) */
+.ue-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.ue-feedback-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ue-feedback-aside {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.ue-feedback-icon {
+  flex-shrink: 0;
+}
+
+.ue-feedback-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ue-feedback-message {
+  min-width: 0;
+  color: inherit;
+}
+
+.ue-feedback-bar--success {
+  background: var(--ue-success-bg);
+  border-color: var(--ue-success-border);
+  color: var(--color-success);
+}
+
+.ue-feedback-bar--success .ue-feedback-title {
+  color: var(--color-success);
+}
+
+.ue-feedback-bar--error {
+  background: var(--ue-error-bg);
+  border-color: var(--ue-error-border);
+  color: var(--color-danger);
+}
+
+.ue-feedback-bar--error .ue-feedback-title {
+  color: var(--color-danger);
+}
+
+.ue-feedback-bar--info {
+  background: var(--ue-info-bg);
+  border-color: var(--ue-info-border);
+  color: var(--color-info);
+}
+
+.ue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ue-info-border);
+  background: var(--ue-info-bg);
+  color: var(--color-info);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ue-badge--pos {
+  border-color: currentColor;
+  background: var(--color-surface);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ue-badge--warn {
+  border-color: var(--ue-warn-border);
+  background: var(--ue-warn-bg);
+  color: var(--color-warning);
+}
+
+/* Dual-pane workspace */
+.ue-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: clamp(380px, calc(100dvh - var(--app-header-height) - 220px), 660px);
+}
+
+.ue-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 360px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.ue-pane:focus-within {
+  border-color: var(--color-focus-ring);
+}
+
+.ue-pane.is-dragging {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.ue-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 98, 254, 0.1);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ue-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+}
+
+.ue-pane-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ue-pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ue-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ue-editor {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 280px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.ue-editor:focus {
+  outline: none;
+}
+
+.ue-editor--readonly {
+  background: var(--color-background-subtle);
+}
+
+.ue-editor--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ue-pane-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ue-hidden-input {
+  display: none;
+}
+
+/* Responsive collapse */
+@media (max-width: 960px) {
+  .ue-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .ue-pane {
+    min-height: 260px;
+  }
+
+  .ue-editor {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 671px) {
+  .ue-toolbar {
+    padding: 8px 10px;
+  }
+
+  .ue-toolbar-divider {
+    display: none;
+  }
+}

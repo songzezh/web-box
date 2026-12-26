@@ -45,7 +45,8 @@ export type ToolIcon =
   | "naming"
   | "find-replace"
   | "file-check"
-  | "radix";
+  | "radix"
+  | "unicode";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -571,6 +572,28 @@ export const tools: ToolDefinition[] = [
       "进制转换",
       "二进制",
       "十六进制",
+    ],
+  },
+  {
+    id: "unicode-escape",
+    icon: "unicode",
+    name: "Unicode Escape / Unescape",
+    description:
+      "Escape and unescape Unicode text purely in browser memory across \\uXXXX (UTF-16 surrogate pairs), \\u{X…}, \\UXXXXXXXX, and U+XXXX formats with strict validation.",
+    categoryId: "encode-convert",
+    path: "/tools/unicode-escape",
+    status: "available",
+    tags: [
+      "encoding",
+      "unicode",
+      "escape",
+      "unescape",
+      "utf16",
+      "surrogate",
+      "codepoint",
+      "emoji",
+      "Unicode转义",
+      "反转义",
     ],
   },
   {
