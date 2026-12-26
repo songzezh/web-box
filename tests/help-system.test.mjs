@@ -153,7 +153,7 @@ test("HelpCenterPage tree supports independent collapse, expand/collapse all, se
       Array.from(container.querySelectorAll(".hc-sidebar .hc-tree-group-btn"));
 
     const initialGroups = getGroupButtons();
-    assert.equal(initialGroups.length, 7);
+    assert.equal(initialGroups.length, 8);
     assert.ok(
       initialGroups.every((btn) => btn.getAttribute("aria-expanded") === "true"),
     );
@@ -207,7 +207,7 @@ test("HelpCenterPage tree supports independent collapse, expand/collapse all, se
     await act(async () => clearBtn.click());
 
     const restoredGroups = getGroupButtons();
-    assert.equal(restoredGroups.length, 7);
+    assert.equal(restoredGroups.length, 8);
     assert.equal(restoredGroups[0].getAttribute("aria-expanded"), "true");
     assert.equal(restoredGroups[1].getAttribute("aria-expanded"), "false");
     assert.equal(restoredGroups[2].getAttribute("aria-expanded"), "false");
@@ -215,11 +215,12 @@ test("HelpCenterPage tree supports independent collapse, expand/collapse all, se
     assert.equal(restoredGroups[4].getAttribute("aria-expanded"), "false");
     assert.equal(restoredGroups[5].getAttribute("aria-expanded"), "false");
     assert.equal(restoredGroups[6].getAttribute("aria-expanded"), "false");
+    assert.equal(restoredGroups[7].getAttribute("aria-expanded"), "false");
 
     // 5. Navigating via route to a tool in a collapsed module (color-palette in Design) auto-expands that module
     await act(async () => navigateTo("/help/color-palette"));
     const afterRouteGroups = getGroupButtons();
-    assert.equal(afterRouteGroups[5].getAttribute("aria-expanded"), "true");
+    assert.equal(afterRouteGroups[6].getAttribute("aria-expanded"), "true");
     assert.equal(
       container.querySelector('.hc-sidebar .hc-nav-item[aria-current="page"]')
         ?.textContent,

@@ -21,6 +21,8 @@
   "base-converter.description": "纯浏览器本地内存基于原生 BigInt 执行高精度大整数多进制实时互转，原生支持 2/8/10/16 进制同步对照与 2–36 任意自定义进制。",
   "unicode-escape.name": "Unicode 转义/反转义",
   "unicode-escape.description": "纯浏览器本地内存执行 Unicode 字符转义与反转义，支持 \\uXXXX（UTF-16 代理对）、\\u{X…}、\\UXXXXXXXX 与 U+XXXX 四种格式互转及严格非法序列校验。",
+  "hash-calculator.name": "哈希计算（本地）",
+  "hash-calculator.description": "纯浏览器本地内存执行多算法文本哈希、本地文件分片校验和（Web Worker）、HMAC 签名计算与恒定时间哈希值安全比对。",
   "password-generator.name": "随机密码生成器",
   "password-generator.description": "在浏览器中生成随机密码。",
   "world-clock.name": "世界时钟与时区",

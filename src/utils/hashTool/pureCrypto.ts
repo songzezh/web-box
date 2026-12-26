@@ -1,0 +1,728 @@
+/**
+ * @file Zero-dependency, pure TypeScript streaming implementations of
+ * CRC32 (IEEE 802.3), MD5 (RFC 1321), SHA-1 (FIPS 180-4), SHA-256 (FIPS 180-4),
+ * SHA-384 / SHA-512 (FIPS 180-4), and RFC 2104 HMAC.
+ *
+ * Used for:
+ * - Algorithms unsupported by Web Crypto (MD5, CRC32, HMAC-MD5)
+ * - Seamless fallback when Web Crypto (`crypto.subtle`) is unavailable (e.g. non-HTTPS)
+ * - Streaming chunked file hashing with O(1) memory overhead
+ */
+
+import type { HashAlgorithmId } from "./types.ts";
+
+export interface StreamingHasher {
+  readonly blockSize: number;
+  update(chunk: Uint8Array): void;
+  digest(): Uint8Array;
+}
+
+// ============================================================================
+// CRC32 (IEEE 802.3, polynomial 0xEDB88320)
+// ============================================================================
+
+const CRC32_TABLE = new Uint32Array(256);
+for (let i = 0; i < 256; i += 1) {
+  let c = i;
+  for (let k = 0; k < 8; k += 1) {
+    c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  }
+  CRC32_TABLE[i] = c >>> 0;
+}
+
+export class Crc32Hasher implements StreamingHasher {
+  readonly blockSize = 4;
+  private crc = 0xffffffff;
+
+  update(chunk: Uint8Array): void {
+    let c = this.crc;
+    for (let i = 0; i < chunk.length; i += 1) {
+      c = CRC32_TABLE[(c ^ chunk[i]) & 0xff] ^ (c >>> 8);
+    }
+    this.crc = c >>> 0;
+  }
+
+  digest(): Uint8Array {
+    const finalVal = (this.crc ^ 0xffffffff) >>> 0;
+    const out = new Uint8Array(4);
+    out[0] = (finalVal >>> 24) & 0xff;
+    out[1] = (finalVal >>> 16) & 0xff;
+    out[2] = (finalVal >>> 8) & 0xff;
+    out[3] = finalVal & 0xff;
+    return out;
+  }
+}
+
+// ============================================================================
+// MD5 (RFC 1321)
+// ============================================================================
+
+const MD5_S = new Uint8Array([
+  7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5,
+  9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11,
+  16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15,
+  21,
+]);
+
+const MD5_K = new Uint32Array([
+  0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a,
+  0xa8304613, 0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be,
+  0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340,
+  0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
+  0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8,
+  0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c,
+  0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+  0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
+  0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92,
+  0xffeff47d, 0x85845dd1, 0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1,
+  0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+]);
+
+function rotl32(x: number, n: number): number {
+  return ((x << n) | (x >>> (32 - n))) >>> 0;
+}
+
+export class Md5Hasher implements StreamingHasher {
+  readonly blockSize = 64;
+  private a = 0x67452301;
+  private b = 0xefcdab89;
+  private c = 0x98badcfe;
+  private d = 0x10325476;
+  private readonly buffer = new Uint8Array(64);
+  private bufferLen = 0;
+  private totalBytes = 0;
+  private readonly m = new Uint32Array(16);
+
+  private compress(block: Uint8Array, offset: number): void {
+    const m = this.m;
+    for (let i = 0; i < 16; i += 1) {
+      const j = offset + i * 4;
+      m[i] =
+        (block[j] |
+          (block[j + 1] << 8) |
+          (block[j + 2] << 16) |
+          (block[j + 3] << 24)) >>>
+        0;
+    }
+
+    let A = this.a;
+    let B = this.b;
+    let C = this.c;
+    let D = this.d;
+
+    for (let i = 0; i < 64; i += 1) {
+      let F: number;
+      let g: number;
+      if (i < 16) {
+        F = (B & C) | (~B & D);
+        g = i;
+      } else if (i < 32) {
+        F = (D & B) | (~D & C);
+        g = (5 * i + 1) & 15;
+      } else if (i < 48) {
+        F = B ^ C ^ D;
+        g = (3 * i + 5) & 15;
+      } else {
+        F = C ^ (B | ~D);
+        g = (7 * i) & 15;
+      }
+      const sum = (A + F + MD5_K[i] + m[g]) >>> 0;
+      A = D;
+      D = C;
+      C = B;
+      B = (B + rotl32(sum, MD5_S[i])) >>> 0;
+    }
+
+    this.a = (this.a + A) >>> 0;
+    this.b = (this.b + B) >>> 0;
+    this.c = (this.c + C) >>> 0;
+    this.d = (this.d + D) >>> 0;
+  }
+
+  update(chunk: Uint8Array): void {
+    this.totalBytes += chunk.length;
+    let offset = 0;
+    if (this.bufferLen > 0) {
+      const take = Math.min(64 - this.bufferLen, chunk.length);
+      this.buffer.set(chunk.subarray(0, take), this.bufferLen);
+      this.bufferLen += take;
+      offset += take;
+      if (this.bufferLen === 64) {
+        this.compress(this.buffer, 0);
+        this.bufferLen = 0;
+      }
+    }
+    while (offset + 64 <= chunk.length) {
+      this.compress(chunk, offset);
+      offset += 64;
+    }
+    if (offset < chunk.length) {
+      this.buffer.set(chunk.subarray(offset), 0);
+      this.bufferLen = chunk.length - offset;
+    }
+  }
+
+  digest(): Uint8Array {
+    const bitLenLow = (this.totalBytes * 8) >>> 0;
+    const bitLenHigh = Math.floor((this.totalBytes * 8) / 0x100000000) >>> 0;
+
+    this.buffer[this.bufferLen] = 0x80;
+    this.bufferLen += 1;
+
+    if (this.bufferLen > 56) {
+      this.buffer.fill(0, this.bufferLen, 64);
+      this.compress(this.buffer, 0);
+      this.bufferLen = 0;
+    }
+    this.buffer.fill(0, this.bufferLen, 56);
+
+    const view = new DataView(this.buffer.buffer, this.buffer.byteOffset, 64);
+    view.setUint32(56, bitLenLow, true);
+    view.setUint32(60, bitLenHigh, true);
+    this.compress(this.buffer, 0);
+
+    const out = new Uint8Array(16);
+    const outView = new DataView(out.buffer);
+    outView.setUint32(0, this.a, true);
+    outView.setUint32(4, this.b, true);
+    outView.setUint32(8, this.c, true);
+    outView.setUint32(12, this.d, true);
+    return out;
+  }
+}
+
+// ============================================================================
+// SHA-1 (FIPS 180-4)
+// ============================================================================
+
+export class Sha1Hasher implements StreamingHasher {
+  readonly blockSize = 64;
+  private h0 = 0x67452301;
+  private h1 = 0xefcdab89;
+  private h2 = 0x98badcfe;
+  private h3 = 0x10325476;
+  private h4 = 0xc3d2e1f0;
+  private readonly buffer = new Uint8Array(64);
+  private bufferLen = 0;
+  private totalBytes = 0;
+  private readonly w = new Uint32Array(80);
+
+  private compress(block: Uint8Array, offset: number): void {
+    const w = this.w;
+    for (let i = 0; i < 16; i += 1) {
+      const j = offset + i * 4;
+      w[i] =
+        ((block[j] << 24) |
+          (block[j + 1] << 16) |
+          (block[j + 2] << 8) |
+          block[j + 3]) >>>
+        0;
+    }
+    for (let i = 16; i < 80; i += 1) {
+      w[i] = rotl32(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    }
+
+    let a = this.h0;
+    let b = this.h1;
+    let c = this.h2;
+    let d = this.h3;
+    let e = this.h4;
+
+    for (let i = 0; i < 80; i += 1) {
+      let f: number;
+      let k: number;
+      if (i < 20) {
+        f = (b & c) | (~b & d);
+        k = 0x5a827999;
+      } else if (i < 40) {
+        f = b ^ c ^ d;
+        k = 0x6ed9eba1;
+      } else if (i < 60) {
+        f = (b & c) | (b & d) | (c & d);
+        k = 0x8f1bbcdc;
+      } else {
+        f = b ^ c ^ d;
+        k = 0xca62c1d6;
+      }
+      const temp = (rotl32(a, 5) + f + e + k + w[i]) >>> 0;
+      e = d;
+      d = c;
+      c = rotl32(b, 30);
+      b = a;
+      a = temp;
+    }
+
+    this.h0 = (this.h0 + a) >>> 0;
+    this.h1 = (this.h1 + b) >>> 0;
+    this.h2 = (this.h2 + c) >>> 0;
+    this.h3 = (this.h3 + d) >>> 0;
+    this.h4 = (this.h4 + e) >>> 0;
+  }
+
+  update(chunk: Uint8Array): void {
+    this.totalBytes += chunk.length;
+    let offset = 0;
+    if (this.bufferLen > 0) {
+      const take = Math.min(64 - this.bufferLen, chunk.length);
+      this.buffer.set(chunk.subarray(0, take), this.bufferLen);
+      this.bufferLen += take;
+      offset += take;
+      if (this.bufferLen === 64) {
+        this.compress(this.buffer, 0);
+        this.bufferLen = 0;
+      }
+    }
+    while (offset + 64 <= chunk.length) {
+      this.compress(chunk, offset);
+      offset += 64;
+    }
+    if (offset < chunk.length) {
+      this.buffer.set(chunk.subarray(offset), 0);
+      this.bufferLen = chunk.length - offset;
+    }
+  }
+
+  digest(): Uint8Array {
+    const bitLenLow = (this.totalBytes * 8) >>> 0;
+    const bitLenHigh = Math.floor((this.totalBytes * 8) / 0x100000000) >>> 0;
+
+    this.buffer[this.bufferLen] = 0x80;
+    this.bufferLen += 1;
+
+    if (this.bufferLen > 56) {
+      this.buffer.fill(0, this.bufferLen, 64);
+      this.compress(this.buffer, 0);
+      this.bufferLen = 0;
+    }
+    this.buffer.fill(0, this.bufferLen, 56);
+
+    const view = new DataView(this.buffer.buffer, this.buffer.byteOffset, 64);
+    view.setUint32(56, bitLenHigh, false);
+    view.setUint32(60, bitLenLow, false);
+    this.compress(this.buffer, 0);
+
+    const out = new Uint8Array(20);
+    const outView = new DataView(out.buffer);
+    outView.setUint32(0, this.h0, false);
+    outView.setUint32(4, this.h1, false);
+    outView.setUint32(8, this.h2, false);
+    outView.setUint32(12, this.h3, false);
+    outView.setUint32(16, this.h4, false);
+    return out;
+  }
+}
+
+// ============================================================================
+// SHA-256 (FIPS 180-4)
+// ============================================================================
+
+const SHA256_K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+  0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+  0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+  0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+  0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+  0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+  0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+  0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+  0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+
+function rotr32(x: number, n: number): number {
+  return ((x >>> n) | (x << (32 - n))) >>> 0;
+}
+
+export class Sha256Hasher implements StreamingHasher {
+  readonly blockSize = 64;
+  private h0 = 0x6a09e667;
+  private h1 = 0xbb67ae85;
+  private h2 = 0x3c6ef372;
+  private h3 = 0xa54ff53a;
+  private h4 = 0x510e527f;
+  private h5 = 0x9b05688c;
+  private h6 = 0x1f83d9ab;
+  private h7 = 0x5be0cd19;
+  private readonly buffer = new Uint8Array(64);
+  private bufferLen = 0;
+  private totalBytes = 0;
+  private readonly w = new Uint32Array(64);
+
+  private compress(block: Uint8Array, offset: number): void {
+    const w = this.w;
+    for (let i = 0; i < 16; i += 1) {
+      const j = offset + i * 4;
+      w[i] =
+        ((block[j] << 24) |
+          (block[j + 1] << 16) |
+          (block[j + 2] << 8) |
+          block[j + 3]) >>>
+        0;
+    }
+    for (let i = 16; i < 64; i += 1) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const s0 = rotr32(w15, 7) ^ rotr32(w15, 18) ^ (w15 >>> 3);
+      const s1 = rotr32(w2, 17) ^ rotr32(w2, 19) ^ (w2 >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+
+    let a = this.h0;
+    let b = this.h1;
+    let c = this.h2;
+    let d = this.h3;
+    let e = this.h4;
+    let f = this.h5;
+    let g = this.h6;
+    let h = this.h7;
+
+    for (let i = 0; i < 64; i += 1) {
+      const S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+      const S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+
+    this.h0 = (this.h0 + a) >>> 0;
+    this.h1 = (this.h1 + b) >>> 0;
+    this.h2 = (this.h2 + c) >>> 0;
+    this.h3 = (this.h3 + d) >>> 0;
+    this.h4 = (this.h4 + e) >>> 0;
+    this.h5 = (this.h5 + f) >>> 0;
+    this.h6 = (this.h6 + g) >>> 0;
+    this.h7 = (this.h7 + h) >>> 0;
+  }
+
+  update(chunk: Uint8Array): void {
+    this.totalBytes += chunk.length;
+    let offset = 0;
+    if (this.bufferLen > 0) {
+      const take = Math.min(64 - this.bufferLen, chunk.length);
+      this.buffer.set(chunk.subarray(0, take), this.bufferLen);
+      this.bufferLen += take;
+      offset += take;
+      if (this.bufferLen === 64) {
+        this.compress(this.buffer, 0);
+        this.bufferLen = 0;
+      }
+    }
+    while (offset + 64 <= chunk.length) {
+      this.compress(chunk, offset);
+      offset += 64;
+    }
+    if (offset < chunk.length) {
+      this.buffer.set(chunk.subarray(offset), 0);
+      this.bufferLen = chunk.length - offset;
+    }
+  }
+
+  digest(): Uint8Array {
+    const bitLenLow = (this.totalBytes * 8) >>> 0;
+    const bitLenHigh = Math.floor((this.totalBytes * 8) / 0x100000000) >>> 0;
+
+    this.buffer[this.bufferLen] = 0x80;
+    this.bufferLen += 1;
+
+    if (this.bufferLen > 56) {
+      this.buffer.fill(0, this.bufferLen, 64);
+      this.compress(this.buffer, 0);
+      this.bufferLen = 0;
+    }
+    this.buffer.fill(0, this.bufferLen, 56);
+
+    const view = new DataView(this.buffer.buffer, this.buffer.byteOffset, 64);
+    view.setUint32(56, bitLenHigh, false);
+    view.setUint32(60, bitLenLow, false);
+    this.compress(this.buffer, 0);
+
+    const out = new Uint8Array(32);
+    const outView = new DataView(out.buffer);
+    outView.setUint32(0, this.h0, false);
+    outView.setUint32(4, this.h1, false);
+    outView.setUint32(8, this.h2, false);
+    outView.setUint32(12, this.h3, false);
+    outView.setUint32(16, this.h4, false);
+    outView.setUint32(20, this.h5, false);
+    outView.setUint32(24, this.h6, false);
+    outView.setUint32(28, this.h7, false);
+    return out;
+  }
+}
+
+// ============================================================================
+// SHA-512 & SHA-384 (FIPS 180-4, 64-bit BigInt)
+// ============================================================================
+
+const MASK_64 = 0xffffffffffffffffn;
+
+const SHA512_K: readonly bigint[] = [
+  0x428a2f98d728ae22n, 0x7137449123ef65cdn, 0xb5c0fbcfec4d3b2fn,
+  0xe9b5dba58189dbbcn, 0x3956c25bf348b538n, 0x59f111f1b605d019n,
+  0x923f82a4af194f9bn, 0xab1c5ed5da6d8118n, 0xd807aa98a3030242n,
+  0x12835b0145706fben, 0x243185be4ee4b28cn, 0x550c7dc3d5ffb4e2n,
+  0x72be5d74f27b896fn, 0x80deb1fe3b1696b1n, 0x9bdc06a725c71235n,
+  0xc19bf174cf692694n, 0xe49b69c19ef14ad2n, 0xefbe4786384f25e3n,
+  0x0fc19dc68b8cd5b5n, 0x240ca1cc77ac9c65n, 0x2de92c6f592b0275n,
+  0x4a7484aa6ea6e483n, 0x5cb0a9dcbd41fbd4n, 0x76f988da831153b5n,
+  0x983e5152ee66dfabn, 0xa831c66d2db43210n, 0xb00327c898fb213fn,
+  0xbf597fc7beef0ee4n, 0xc6e00bf33da88fc2n, 0xd5a79147930aa725n,
+  0x06ca6351e003826fn, 0x142929670a0e6e70n, 0x27b70a8546d22ffcn,
+  0x2e1b21385c26c926n, 0x4d2c6dfc5ac42aedn, 0x53380d139d95b3dfn,
+  0x650a73548baf63den, 0x766a0abb3c77b2a8n, 0x81c2c92e47edaee6n,
+  0x92722c851482353bn, 0xa2bfe8a14cf10364n, 0xa81a664bbc423001n,
+  0xc24b8b70d0f89791n, 0xc76c51a30654be30n, 0xd192e819d6ef5218n,
+  0xd69906245565a910n, 0xf40e35855771202an, 0x106aa07032bbd1b8n,
+  0x19a4c116b8d2d0c8n, 0x1e376c085141ab53n, 0x2748774cdf8eeb99n,
+  0x34b0bcb5e19b48a8n, 0x391c0cb3c5c95a63n, 0x4ed8aa4ae3418acbn,
+  0x5b9cca4f7763e373n, 0x682e6ff3d6b2b8a3n, 0x748f82ee5defb2fcn,
+  0x78a5636f43172f60n, 0x84c87814a1f0ab72n, 0x8cc702081a6439ecn,
+  0x90befffa23631e28n, 0xa4506cebde82bde9n, 0xbef9a3f7b2c67915n,
+  0xc67178f2e372532bn, 0xca273eceea26619cn, 0xd186b8c721c0c207n,
+  0xeada7dd6cde0eb1en, 0xf57d4f7fee6ed178n, 0x06f067aa72176fban,
+  0x0a637dc5a2c898a6n, 0x113f9804bef90daen, 0x1b710b35131c471bn,
+  0x28db77f523047d84n, 0x32caab7b40c72493n, 0x3c9ebe0a15c9bebcn,
+  0x431d67c49c100d4cn, 0x4cc5d4becb3e42b6n, 0x597f299cfc657e2an,
+  0x5fcb6fab3ad6faecn, 0x6c44198c4a475817n,
+];
+
+const SHA512_IV: readonly bigint[] = [
+  0x6a09e667f3bcc908n,
+  0xbb67ae8584caa73bn,
+  0x3c6ef372fe94f82bn,
+  0xa54ff53a5f1d36f1n,
+  0x510e527fade682d1n,
+  0x9b05688c2b3e6c1fn,
+  0x1f83d9abfb41bd6bn,
+  0x5be0cd19137e2179n,
+];
+
+const SHA384_IV: readonly bigint[] = [
+  0xcbbb9d5dc1059ed8n,
+  0x629a292a367cd507n,
+  0x9159015a3070dd17n,
+  0x152fecd8f70e5939n,
+  0x67332667ffc00b31n,
+  0x8eb44a8768581511n,
+  0xdb0c2e0d64f98fa7n,
+  0x47b5481dbefa4fa4n,
+];
+
+function rotr64(x: bigint, n: bigint): bigint {
+  return ((x >> n) | (x << (64n - n))) & MASK_64;
+}
+
+class Sha512BaseHasher implements StreamingHasher {
+  readonly blockSize = 128;
+  private readonly h: bigint[];
+  private readonly outWords: number;
+  private readonly buffer = new Uint8Array(128);
+  private bufferLen = 0;
+  private totalBytes = 0n;
+  private readonly w = new Array<bigint>(80).fill(0n);
+
+  constructor(iv: readonly bigint[], outWords: number) {
+    this.h = [...iv];
+    this.outWords = outWords;
+  }
+
+  private compress(block: Uint8Array, offset: number): void {
+    const view = new DataView(block.buffer, block.byteOffset + offset, 128);
+    const w = this.w;
+    for (let i = 0; i < 16; i += 1) {
+      w[i] = view.getBigUint64(i * 8, false);
+    }
+    for (let i = 16; i < 80; i += 1) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const s0 = rotr64(w15, 1n) ^ rotr64(w15, 8n) ^ (w15 >> 7n);
+      const s1 = rotr64(w2, 19n) ^ rotr64(w2, 61n) ^ (w2 >> 6n);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) & MASK_64;
+    }
+
+    let a = this.h[0];
+    let b = this.h[1];
+    let c = this.h[2];
+    let d = this.h[3];
+    let e = this.h[4];
+    let f = this.h[5];
+    let g = this.h[6];
+    let h = this.h[7];
+
+    for (let i = 0; i < 80; i += 1) {
+      const S1 = rotr64(e, 14n) ^ rotr64(e, 18n) ^ rotr64(e, 41n);
+      const ch = (e & f) ^ ((~e & MASK_64) & g);
+      const temp1 = (h + S1 + ch + SHA512_K[i] + w[i]) & MASK_64;
+      const S0 = rotr64(a, 28n) ^ rotr64(a, 34n) ^ rotr64(a, 39n);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) & MASK_64;
+
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) & MASK_64;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) & MASK_64;
+    }
+
+    this.h[0] = (this.h[0] + a) & MASK_64;
+    this.h[1] = (this.h[1] + b) & MASK_64;
+    this.h[2] = (this.h[2] + c) & MASK_64;
+    this.h[3] = (this.h[3] + d) & MASK_64;
+    this.h[4] = (this.h[4] + e) & MASK_64;
+    this.h[5] = (this.h[5] + f) & MASK_64;
+    this.h[6] = (this.h[6] + g) & MASK_64;
+    this.h[7] = (this.h[7] + h) & MASK_64;
+  }
+
+  update(chunk: Uint8Array): void {
+    this.totalBytes += BigInt(chunk.length);
+    let offset = 0;
+    if (this.bufferLen > 0) {
+      const take = Math.min(128 - this.bufferLen, chunk.length);
+      this.buffer.set(chunk.subarray(0, take), this.bufferLen);
+      this.bufferLen += take;
+      offset += take;
+      if (this.bufferLen === 128) {
+        this.compress(this.buffer, 0);
+        this.bufferLen = 0;
+      }
+    }
+    while (offset + 128 <= chunk.length) {
+      this.compress(chunk, offset);
+      offset += 128;
+    }
+    if (offset < chunk.length) {
+      this.buffer.set(chunk.subarray(offset), 0);
+      this.bufferLen = chunk.length - offset;
+    }
+  }
+
+  digest(): Uint8Array {
+    const bitLen = this.totalBytes * 8n;
+    const bitLenHigh = (bitLen >> 64n) & MASK_64;
+    const bitLenLow = bitLen & MASK_64;
+
+    this.buffer[this.bufferLen] = 0x80;
+    this.bufferLen += 1;
+
+    if (this.bufferLen > 112) {
+      this.buffer.fill(0, this.bufferLen, 128);
+      this.compress(this.buffer, 0);
+      this.bufferLen = 0;
+    }
+    this.buffer.fill(0, this.bufferLen, 112);
+
+    const view = new DataView(this.buffer.buffer, this.buffer.byteOffset, 128);
+    view.setBigUint64(112, bitLenHigh, false);
+    view.setBigUint64(120, bitLenLow, false);
+    this.compress(this.buffer, 0);
+
+    const out = new Uint8Array(this.outWords * 8);
+    const outView = new DataView(out.buffer);
+    for (let i = 0; i < this.outWords; i += 1) {
+      outView.setBigUint64(i * 8, this.h[i], false);
+    }
+    return out;
+  }
+}
+
+export class Sha512Hasher extends Sha512BaseHasher {
+  constructor() {
+    super(SHA512_IV, 8);
+  }
+}
+
+export class Sha384Hasher extends Sha512BaseHasher {
+  constructor() {
+    super(SHA384_IV, 6);
+  }
+}
+
+// ============================================================================
+// Factory & Pure-TS RFC 2104 HMAC
+// ============================================================================
+
+export function createPureHasher(algorithm: HashAlgorithmId): StreamingHasher {
+  switch (algorithm) {
+    case "SHA-256":
+      return new Sha256Hasher();
+    case "SHA-384":
+      return new Sha384Hasher();
+    case "SHA-512":
+      return new Sha512Hasher();
+    case "SHA-1":
+      return new Sha1Hasher();
+    case "MD5":
+      return new Md5Hasher();
+    case "CRC32":
+      return new Crc32Hasher();
+  }
+}
+
+export function computePureHash(
+  algorithm: HashAlgorithmId,
+  data: Uint8Array,
+): Uint8Array {
+  const hasher = createPureHasher(algorithm);
+  hasher.update(data);
+  return hasher.digest();
+}
+
+/**
+ * Compute RFC 2104 HMAC purely in TypeScript and zero out temporary key buffers in finally.
+ */
+export function computePureHmac(
+  baseHash: Exclude<HashAlgorithmId, "CRC32">,
+  key: Uint8Array,
+  message: Uint8Array,
+): Uint8Array {
+  const probe = createPureHasher(baseHash);
+  const blockSize = probe.blockSize;
+  const keyBlock = new Uint8Array(blockSize);
+  const ipad = new Uint8Array(blockSize);
+  const opad = new Uint8Array(blockSize);
+
+  try {
+    if (key.length > blockSize) {
+      const hashedKey = computePureHash(baseHash, key);
+      keyBlock.set(hashedKey);
+      hashedKey.fill(0);
+    } else {
+      keyBlock.set(key);
+    }
+
+    for (let i = 0; i < blockSize; i += 1) {
+      ipad[i] = keyBlock[i] ^ 0x36;
+      opad[i] = keyBlock[i] ^ 0x5c;
+    }
+
+    const inner = createPureHasher(baseHash);
+    inner.update(ipad);
+    inner.update(message);
+    const innerDigest = inner.digest();
+
+    const outer = createPureHasher(baseHash);
+    outer.update(opad);
+    outer.update(innerDigest);
+    innerDigest.fill(0);
+    return outer.digest();
+  } finally {
+    keyBlock.fill(0);
+    ipad.fill(0);
+    opad.fill(0);
+  }
+}
