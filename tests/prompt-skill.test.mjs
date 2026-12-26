@@ -335,3 +335,78 @@ test("development validates domain/type combinations and rejects migrated Design
   await assert.rejects(importMarkdown({ name: "large.md", size: 3000000, text: async () => content }));
   await assert.rejects(importMarkdown({ name: "empty.md", size: 0, text: async () => "" }));
 });
+
+test("development built-in frontend visual and motion skills are valid, unique, bilingual and searchable", () => {
+  const devSkillsDir = new URL(
+    "../src/features/prompt-skill/data/development/skills/",
+    import.meta.url,
+  );
+  const devSkills = readdirSync(devSkillsDir).flatMap((file) =>
+    JSON.parse(readFileSync(new URL(file, devSkillsDir), "utf8")),
+  );
+  const expectedIds = [
+    "unslop",
+    "dimensional-drawing",
+    "shadcn-ui",
+    "canvas-ui",
+    "liquid-glass",
+    "looseleaf",
+    "gsap",
+    "tegaki",
+    "hairline",
+    "ascii-rest",
+    "css-doodle",
+    "spectral-js",
+    "glsl-studies",
+    "map-to-poster",
+    "three-js",
+    "pixelcore",
+    "anatomy",
+    "cloud-lab",
+  ];
+  assert.equal(devSkills.length, 18);
+  assert.deepEqual(
+    devSkills.map((item) => item.id),
+    expectedIds,
+  );
+  assert.equal(new Set(devSkills.map((item) => item.id)).size, devSkills.length);
+  const designIds = new Set([...seeds, skill].map((item) => item.id));
+  for (const item of devSkills) {
+    assert.equal(designIds.has(item.id), false);
+    assert.deepEqual(validateResource(item, "development"), item);
+    assert.equal(item.domain, "development");
+    assert.equal(item.type, "skill");
+    assert.equal(item.categoryId, "development/frontend-development");
+    assert.ok(item.title && item.titleZh);
+    assert.ok(item.description && item.descriptionZh);
+    assert.ok(item.tags.length >= 2);
+    assert.ok(item.content.startsWith(`---\nname: ${item.skillName}\n`));
+  }
+  assert.equal(
+    filterResources(devSkills, { ...emptyQuery(), search: "液态" }).map(
+      (item) => item.id,
+    )[0],
+    "liquid-glass",
+  );
+  assert.equal(
+    filterResources(devSkills, { ...emptyQuery(), search: "Raymarching" }).map(
+      (item) => item.id,
+    )[0],
+    "cloud-lab",
+  );
+  assert.equal(
+    filterResources(devSkills, { ...emptyQuery(), tags: "着色器" }).map(
+      (item) => item.id,
+    )[0],
+    "glsl-studies",
+  );
+  assert.equal(
+    filterResources(devSkills, {
+      ...emptyQuery(),
+      resourceType: "skill",
+      task: "preparation",
+      categoryId: "development/frontend-development",
+    }).length,
+    18,
+  );
+});

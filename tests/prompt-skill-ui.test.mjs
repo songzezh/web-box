@@ -966,7 +966,7 @@ test("development route creates and reloads Skill while isolating image data and
           ),
         ),
       );
-      for (let i = 0; i < 100 && !host.querySelector(".ip-primary"); i++)
+      for (let i = 0; i < 100 && !host.querySelector(".ip-card"); i++)
         await act(async () => new Promise((r) => setTimeout(r, 10)));
     };
     await act(async () => i18n.changeLanguage("en"));
@@ -976,7 +976,30 @@ test("development route creates and reloads Skill while isolating image data and
       /Development.*Prompt & Skill/,
     );
     assert.equal(button("Design", host), undefined);
-    assert.equal(host.querySelectorAll(".ip-card").length, 0);
+    assert.equal(host.querySelectorAll(".ip-card").length, 18);
+    assert.equal(host.querySelectorAll(".ip-card-cover").length, 0);
+    assert.equal(host.querySelectorAll(".ip-card-typographic").length, 18);
+    assert.equal(host.querySelector(".ip-card-title").textContent, "Unslop");
+    assert.equal(host.querySelector(".ip-card-subtitle").textContent, "unslop");
+    assert.equal(
+      host.querySelector(".ip-card-cta").textContent.trim(),
+      "Copy Skill",
+    );
+    await act(async () => i18n.changeLanguage("zh-CN"));
+    assert.equal(host.querySelector(".ip-card-title").textContent, "Unslop");
+    assert.equal(
+      host.querySelector(".ip-card-subtitle").textContent,
+      "清理 AI 网页粗糙感",
+    );
+    assert.equal(
+      host.querySelector(".ip-card-cta").textContent.trim(),
+      "复制技能",
+    );
+    await act(async () => i18n.changeLanguage("en"));
+    await change(host.querySelector('input[type="search"]'), "立体云层");
+    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    await change(host.querySelector('input[type="search"]'), "");
+    assert.equal(host.querySelectorAll(".ip-card").length, 18);
     await click(host.querySelector(".ip-primary"));
     const form = host.querySelector("form");
     await change(form.querySelector("select"), "skill");
@@ -991,7 +1014,7 @@ test("development route creates and reloads Skill while isolating image data and
         new dom.window.Event("submit", { bubbles: true, cancelable: true }),
       ),
     );
-    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    assert.equal(host.querySelectorAll(".ip-card").length, 19);
     const stored = JSON.parse(
       localStorage.getItem("web-box:prompt-skill:development:v2"),
     );
@@ -999,13 +1022,13 @@ test("development route creates and reloads Skill while isolating image data and
     assert.equal(stored.prompts[0].content, content);
     assert.equal(localStorage.getItem("web-box:image-prompts:v2"), imageBefore);
     await render("reload");
-    for (let i = 0; i < 100 && !host.querySelector(".ip-card"); i++)
+    for (let i = 0; i < 100 && host.querySelectorAll(".ip-card").length < 19; i++)
       await act(async () => new Promise((r) => setTimeout(r, 10)));
-    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    assert.equal(host.querySelectorAll(".ip-card").length, 19);
     await click(button("Prompt", host) ?? button("Prompts", host));
     assert.equal(host.querySelectorAll(".ip-card").length, 0);
     await click(button("Skill", host));
-    assert.equal(host.querySelectorAll(".ip-card").length, 1);
+    assert.equal(host.querySelectorAll(".ip-card").length, 19);
   } finally {
     await act(async () => routeRoot.unmount());
     host.remove();
@@ -1105,21 +1128,37 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
   const pageRoot = createRoot(host);
   try {
     await act(async () => pageRoot.render(createElement(Page, { domain: "development" })));
+    for (let i = 0; i < 100 && host.querySelectorAll(".ip-card").length < 20; i++)
+      await act(async () => new Promise((r) => setTimeout(r, 10)));
     const tab = (text) => [...host.querySelectorAll('[role="tab"]')].find((node) => node.textContent === text);
     assert.deepEqual([...host.querySelectorAll('[role="tab"]')].map((node) => node.textContent), ["All", "Prompt", "Skill"]);
     await change(host.querySelector('input[type="search"]'), "dashboard");
     await click(tab("Prompt"));
     await click(button("Code Generation", host));
     await click(host.querySelector(".ip-sidebar .rl-tags-trigger"));
-    await click(host.querySelector(".rl-tag-option input"));
+    await click(
+      [...host.querySelectorAll(".rl-tag-option")].find(
+        (node) => node.textContent.trim() === "React",
+      ).querySelector("input"),
+    );
     await click(tab("Skill"));
     assert.equal(button("Code Generation", host).getAttribute("aria-current"), "true");
-    assert.equal(host.querySelector(".rl-tag-option input").checked, true);
+    assert.equal(
+      [...host.querySelectorAll(".rl-tag-option")].find(
+        (node) => node.textContent.trim() === "React",
+      ).querySelector("input").checked,
+      true,
+    );
     assert.equal(host.querySelectorAll(".ip-card").length, 1);
     await click(host.querySelector(".sidebar-home-action"));
     assert.equal(tab("Skill").getAttribute("aria-selected"), "true");
     assert.equal(host.querySelector('input[type="search"]').value, "dashboard");
-    assert.equal(host.querySelector(".rl-tag-option input").checked, true);
+    assert.equal(
+      [...host.querySelectorAll(".rl-tag-option")].find(
+        (node) => node.textContent.trim() === "React",
+      ).querySelector("input").checked,
+      true,
+    );
     assert.equal(host.querySelector('.sidebar-navigation-item[aria-current="true"]'), null);
     assert.equal(host.querySelector(".ip-sidebar").textContent.includes("All Categories"), false);
     await act(async () => tab("Skill").dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
@@ -1137,7 +1176,7 @@ test("type tabs reconcile categories and tags, keyboard navigation and mobile na
     assert.ok(host.querySelector(".ip-empty"));
     await click(button("Reset filters", host));
     assert.equal(tab("All").getAttribute("aria-selected"), "true");
-    assert.equal(host.querySelectorAll(".ip-card").length, 2);
+    assert.equal(host.querySelectorAll(".ip-card").length, 20);
   } finally {
     await act(async () => pageRoot.unmount());
     host.remove();

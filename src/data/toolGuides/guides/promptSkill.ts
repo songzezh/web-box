@@ -99,18 +99,18 @@ export const developmentPromptSkillGuide: LocalizedToolGuide = {
     module: "dev-test",
     name: "Prompt & Skill",
     summary:
-      "Manage a clean, local-first library of reusable AI Prompts and Skills tailored for software engineering workflows.",
+      "Browse 18 built-in frontend visual, motion, and UI craft Skills, and manage your own local-first library of reusable AI Prompts and Skills for software engineering workflows.",
     quickStart: [
-      "Click + Add in the top toolbar to record a new engineering Prompt or Skill.",
+      "Browse the 18 built-in Frontend Development Skills (UI polish, motion, Canvas/WebGL shaders, SVG/CSS art) or click + Add in the top toolbar to record a new engineering Prompt or Skill.",
       "Organize entries by engineering categories and tags in the left sidebar, and filter with the search box or All / Prompt / Skill tabs.",
       "Click Copy on any card to copy its prompt/skill content immediately, or open the detail modal to preview Markdown, Edit, Duplicate, or Delete.",
       "Use the ··· menu to export your library to prompt-skill-v2.json or merge-import an existing backup.",
     ],
     features: [
       {
-        title: "Dedicated Software Engineering Workspace",
+        title: "Curated Engineering Skills + Local Overlay",
         description:
-          "Isolated from the Design prompt catalog so your coding prompts, review checklists, and agent skills stay focused and uncluttered.",
+          "Ships with 18 ready-to-copy frontend visual, motion, and design Skills (under Frontend Development) isolated from the Design image catalog, merged cleanly with your personal edits and additions.",
       },
       {
         title: "Category, Tag, Type & Sort Controls",
@@ -135,7 +135,7 @@ export const developmentPromptSkillGuide: LocalizedToolGuide = {
       },
     ],
     tipsOrLimits: [
-      "Starts as a clean personal workspace (does not pre-load design image seeds); all entries are stored strictly in browser localStorage under an isolated development key.",
+      "Includes 18 built-in frontend visual, motion, and design engineering Skills bundled locally (isolated from Design image seeds); personal additions, edits, and deletions are stored strictly in browser localStorage under an isolated development key.",
       "Never store production secrets, API keys, or sensitive credentials inside saved prompts; export JSON backups before clearing browser storage.",
     ],
   },
@@ -144,18 +144,18 @@ export const developmentPromptSkillGuide: LocalizedToolGuide = {
     module: "dev-test",
     name: "Prompt & Skill（开发）",
     summary:
-      "面向软件工程场景的本地 AI 提示词（Prompt）与技能（Skill）管理库，支持分类检索、Markdown 预览与 JSON 备份。",
+      "面向软件工程场景的本地 AI 提示词（Prompt）与技能（Skill）管理库，内置 18 个前端视觉、动效与设计类 Skill 预设，支持分类标签检索、Markdown 预览与 JSON 备份。",
     quickStart: [
-      "点击顶部工具栏的「+ 新增」，创建软件工程相关的 AI 提示词或 Skill 规范。",
+      "直接浏览内置的 18 个前端视觉、动效与设计工程 Skill（归属 Frontend Development），或点击顶部工具栏「+ 新增」创建自定义 Prompt 与 Skill。",
       "通过左侧边栏按研发分类与标签筛选，结合顶部搜索框与「全部 / Prompt / Skill」页签快速查找。",
       "点击卡片「复制」按钮一键复制到剪贴板，或打开详情弹窗查看完整 Markdown 渲染、编辑、创建副本与删除。",
       "通过「···」菜单导出 prompt-skill-v2.json 备份或跨设备合并导入。",
     ],
     features: [
       {
-        title: "独立的软件工程域工作区",
+        title: "内置前端工程 Skill 预设 + 本地增量覆盖",
         description:
-          "与设计域 Prompt & Skill 数据隔离，专注沉淀代码审查、重构、排障、架构设计与 Agent 技能文档。",
+          "与设计域图像种子完全隔离，内置 18 个开箱即用的前端视觉、动效与设计类 Skill，并与个人新增、修改和删除记录分层合并存储。",
       },
       {
         title: "多维筛选、排序与实时搜索",
@@ -180,7 +180,7 @@ export const developmentPromptSkillGuide: LocalizedToolGuide = {
       },
     ],
     tipsOrLimits: [
-      "默认以干净的个人工作区启动（不混入设计类图像种子），数据仅保存在浏览器本地 localStorage 的独立开发域键中，无服务器上传。",
+      "内置 18 个前端视觉、动效与设计工程类 Skill 随站点本地打包（不混入设计域图像种子）；个人新增、编辑与删除记录仅保存在浏览器本地 localStorage 的独立开发域键中，无服务器上传。",
       "请勿在提示词中保存生产密钥、令牌或敏感凭据；清理浏览器数据前请先导出 JSON 备份。",
     ],
   },

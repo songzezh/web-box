@@ -268,6 +268,35 @@ dialog.ip-document-modal[open] {
   margin-block: .3em;
 }
 
+.ip-document .ip-markdown ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ip-document .ip-markdown li.task-list-item {
+  position: relative;
+  list-style: none;
+  padding-left: 24px;
+}
+
+.ip-document .ip-markdown li.task-list-item>p {
+  margin: 0;
+}
+
+.ip-document .ip-markdown li.task-list-item input[type=checkbox] {
+  position: absolute;
+  left: 0;
+  top: .34em;
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--color-primary);
+  pointer-events: none;
+}
+
 .ip-document .ip-markdown blockquote {
   color: var(--modal-muted-foreground);
   border-left-width: 2px;

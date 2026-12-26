@@ -12,7 +12,7 @@
 .ip-editor input,
 .ip-editor textarea,
 .ip-editor select,
-.ip-detail input,
+.ip-detail input:not([type=checkbox]),
 .ip-detail button,
 .ip-editor button {
     font: inherit;

@@ -83,7 +83,7 @@ function PromptSkillPage({ domain }: { domain: PromptSkillDomain }) {
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
   useEffect(() => {
     let active = true;
-    void (domain === "design" ? loadResources() : Promise.resolve([]))
+    void loadResources(domain)
       .then((data) => {
         if (active) setSeeds(data);
       })
