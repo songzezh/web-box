@@ -55,6 +55,25 @@ export interface CommandExample {
   description: LocalizedText;
 }
 /**
+ * Optional functional subcategory grouping within a top-level command category.
+ *
+ * 顶层命令分类内部的可选功能子分类。
+ */
+export interface CommandSubcategory {
+  /**
+   * Stable subcategory ID referenced by CommandEntry.subcategory.
+   *
+   * 稳定的子分类 ID，由 CommandEntry.subcategory 引用。
+   */
+  id: string;
+  /**
+   * Bilingual subcategory label.
+   *
+   * 子分类双语名称。
+   */
+  name: LocalizedText;
+}
+/**
  * Display/search contract; category links to the category catalog by ID.
  *
  * 单条命令的展示与搜索契约；category 通过 ID 关联分类目录。
@@ -72,6 +91,12 @@ export interface CommandEntry {
    * 所属 commandCategories 的分类 ID。
    */
   category: string;
+  /**
+   * Optional functional subcategory ID within the category.
+   *
+   * 分类内可选的功能子分类 ID。
+   */
+  subcategory?: string;
   /**
    * Bilingual command title.
    *

@@ -10,7 +10,11 @@ import { Info, Star, X } from "lucide-react";
 import { ToolPageLayout } from "../../components/Tools";
 import { ToolHelpButton } from "../../components/help";
 import { useToolActivity } from "../../hooks/useToolActivity";
-import { commandCategories, commands } from "./data";
+import {
+  commandCategories,
+  commandSubcategoriesByCategory,
+  commands,
+} from "./data";
 import { filterCommands, shouldFocusSearch } from "./filter";
 import type { CommandEntry } from "./types";
 import { CommandCode } from "../../components/ui/CommandCode";
@@ -57,7 +61,11 @@ function CommandRow({
           code={entry.command}
           size="md"
           highlight
-          language={entry.id === "system-stop-win" ? "powershell" : "bash"}
+          language={
+            entry.category === "powershell" || entry.id === "system-stop-win"
+              ? "powershell"
+              : "bash"
+          }
         />
         {entry.description[language] && (
           <p className="command-description">{entry.description[language]}</p>
@@ -81,6 +89,11 @@ export default function CommandCheatSheet() {
   const language = i18n.resolvedLanguage === "zh-CN" ? "zh" : "en";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>(commandCategories[0].id);
+  const [subcategory, setSubcategory] = useState<string>("all");
+  const selectCategory = (nextCategory: string) => {
+    setCategory(nextCategory);
+    setSubcategory("all");
+  };
   /*
    * Retain entry and actual trigger; clearing selection unmounts the dialog and runs
    * cleanup/focus restoration.
@@ -115,7 +128,12 @@ export default function CommandCheatSheet() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [selection]);
-  const results = filterCommands(commands, query, category);
+  const activeSubcategories = commandSubcategoriesByCategory[category] ?? [];
+  const categoryResults = filterCommands(commands, query, category);
+  const results =
+    subcategory === "all" || !activeSubcategories.length
+      ? categoryResults
+      : categoryResults.filter((entry) => entry.subcategory === subcategory);
   const categoryOptions = commandCategories.map((item) => ({
     id: item.id,
     name: item.name[language],
@@ -193,7 +211,7 @@ export default function CommandCheatSheet() {
               <select
                 id="command-category-select"
                 value={category}
-                onChange={(event) => setCategory(event.target.value)}
+                onChange={(event) => selectCategory(event.target.value)}
               >
                 {categoryOptions.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -207,6 +225,40 @@ export default function CommandCheatSheet() {
                 {t("resources:lib.operationFailed")} {activity.error}
               </p>
             )}
+            {activeSubcategories.length > 0 && (
+              <div
+                className="command-subcategory-bar"
+                role="group"
+                aria-label={t("cheatsheet.subcategories")}
+              >
+                <button
+                  type="button"
+                  className="command-subcategory-chip"
+                  aria-pressed={subcategory === "all"}
+                  onClick={() => setSubcategory("all")}
+                >
+                  <span>{t("cheatsheet.all")}</span>
+                  <span>{categoryResults.length}</span>
+                </button>
+                {activeSubcategories.map((sub) => {
+                  const subCount = categoryResults.filter(
+                    (entry) => entry.subcategory === sub.id,
+                  ).length;
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      className="command-subcategory-chip"
+                      aria-pressed={subcategory === sub.id}
+                      onClick={() => setSubcategory(sub.id)}
+                    >
+                      <span>{sub.name[language]}</span>
+                      <span>{subCount}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {/* The empty state reflects both category selection and query filtering.
                 空状态同时反映分类选择及查询筛选。 */}
             {!results.length && (
@@ -217,34 +269,63 @@ export default function CommandCheatSheet() {
                 </div>
               </div>
             )}
-            {commandCategories.map((item) => {
-              const entries = results.filter(
-                (entry) => entry.category === item.id,
-              );
-              return entries.length ? (
-                <section
-                  className="command-group"
-                  key={item.id}
-                  aria-labelledby={`commands-${item.id}`}
-                >
-                  <div className="sr-only">
-                    <h2 id={`commands-${item.id}`}>{item.name[language]}</h2>
-                    <span>
-                      {t("cheatsheet.count", { count: entries.length })}
-                    </span>
-                  </div>
-                  {entries.map((entry) => (
-                    <CommandRow
-                      key={entry.id}
-                      entry={entry}
-                      onDetails={(entry, trigger) =>
-                        setSelection({ entry, trigger })
-                      }
-                    />
-                  ))}
-                </section>
-              ) : null;
-            })}
+            {activeSubcategories.length > 0
+              ? activeSubcategories.map((sub) => {
+                  const entries = results.filter(
+                    (entry) => entry.subcategory === sub.id,
+                  );
+                  return entries.length ? (
+                    <section
+                      className="command-group command-group--subtitled"
+                      key={sub.id}
+                      aria-labelledby={`commands-${sub.id}`}
+                    >
+                      <div className="command-group-heading">
+                        <h2 id={`commands-${sub.id}`}>{sub.name[language]}</h2>
+                        <span>
+                          {t("cheatsheet.count", { count: entries.length })}
+                        </span>
+                      </div>
+                      {entries.map((entry) => (
+                        <CommandRow
+                          key={entry.id}
+                          entry={entry}
+                          onDetails={(entry, trigger) =>
+                            setSelection({ entry, trigger })
+                          }
+                        />
+                      ))}
+                    </section>
+                  ) : null;
+                })
+              : commandCategories.map((item) => {
+                  const entries = results.filter(
+                    (entry) => entry.category === item.id,
+                  );
+                  return entries.length ? (
+                    <section
+                      className="command-group"
+                      key={item.id}
+                      aria-labelledby={`commands-${item.id}`}
+                    >
+                      <div className="sr-only">
+                        <h2 id={`commands-${item.id}`}>{item.name[language]}</h2>
+                        <span>
+                          {t("cheatsheet.count", { count: entries.length })}
+                        </span>
+                      </div>
+                      {entries.map((entry) => (
+                        <CommandRow
+                          key={entry.id}
+                          entry={entry}
+                          onDetails={(entry, trigger) =>
+                            setSelection({ entry, trigger })
+                          }
+                        />
+                      ))}
+                    </section>
+                  ) : null;
+                })}
           </div>
           <aside
             className="command-sidebar"
@@ -260,7 +341,7 @@ export default function CommandCheatSheet() {
                   key={item.id}
                   type="button"
                   aria-pressed={category === item.id}
-                  onClick={() => setCategory(item.id)}
+                  onClick={() => selectCategory(item.id)}
                 >
                   <span>{item.name}</span>
                   <span>{item.count}</span>

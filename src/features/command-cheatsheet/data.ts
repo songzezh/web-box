@@ -3,8 +3,12 @@
  *
  * 命令速查静态目录：提供分类与 CommandEntry 数据，仅供浏览、搜索与复制。
  */
-import type { CommandEntry } from "./types";
+import type { CommandEntry, CommandSubcategory } from "./types";
 import { certificateCommands } from "./certificate-commands.ts";
+import {
+  powershellCommands,
+  powershellSubcategories,
+} from "./powershell-commands.ts";
 
 /**
  * Category order controls result grouping/sidebar order; names use bilingual text from
@@ -71,16 +75,29 @@ export const commandCategories = [
   },
   { id: "openssl", name: { en: "OpenSSL", zh: "OpenSSL 证书运维" } },
   { id: "keytool", name: { en: "Java Keytool", zh: "Java Keytool 证书库" } },
+  { id: "powershell", name: { en: "PowerShell", zh: "PowerShell" } },
 ] as const;
 
 /**
- * Built-in entries link categories by ID; certificate entries share the
+ * Optional functional subcategories keyed by top-level category ID.
+ *
+ * 按顶层分类 ID 索引的可选功能子分类表。
+ */
+export const commandSubcategoriesByCategory: Readonly<
+  Record<string, readonly CommandSubcategory[]>
+> = {
+  powershell: powershellSubcategories,
+};
+
+/**
+ * Built-in entries link categories by ID; certificate and PowerShell entries share the
  * rendering/filtering pipeline.
  *
- * 内置命令目录；category 关联分类 ID，附加证书命令共用同一展示与筛选链路。
+ * 内置命令目录；category 关联分类 ID，证书与 PowerShell 命令共用同一展示与筛选链路。
  */
 export const commands: CommandEntry[] = [
   ...certificateCommands,
+  ...powershellCommands,
   {
     id: "git-init",
     category: "git",

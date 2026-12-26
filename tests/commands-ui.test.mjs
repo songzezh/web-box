@@ -301,7 +301,7 @@ test("persistent categories filter without a drawer or background scroll lock", 
     sidebar.parentElement,
   );
   const buttons = sidebar.querySelectorAll("button");
-  assert.equal(buttons.length, 10);
+  assert.equal(buttons.length, 11);
   assert.equal(document.querySelector('option[value="all"]'), null);
   assert.doesNotMatch(sidebar.textContent, /All commands/);
   assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
@@ -329,6 +329,50 @@ test("persistent categories filter without a drawer or background scroll lock", 
   await chooseCategory(0);
   await search("");
   document.body.style.overflow = "";
+});
+
+test("PowerShell group renders 8 functional subcategories, filters chips, hides empty groups on search, and copies exact commands", async () => {
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  await search("");
+  await chooseCategory(10);
+  const subChips = document.querySelectorAll(".command-subcategory-chip");
+  assert.equal(subChips.length, 9);
+  assert.equal(
+    document.querySelectorAll(".command-group--subtitled").length,
+    8,
+  );
+  assert.equal(rows().length, 61);
+  // Click the 7th functional category (Archive & Checksum: index 7 after "All")
+  await click(subChips[7]);
+  assert.equal(
+    document.querySelectorAll(".command-group--subtitled").length,
+    1,
+  );
+  assert.equal(rows().length, 3);
+  // Reset back to All and search by Chinese keyword
+  await click(subChips[0]);
+  await search("执行策略");
+  assert.equal(
+    document.querySelectorAll(".command-group--subtitled").length,
+    1,
+  );
+  assert.equal(rows().length, 3);
+  // Verify exact copy of first matching PowerShell command
+  let copied;
+  Object.defineProperty(navigator, "clipboard", {
+    value: {
+      writeText: async (value) => {
+        copied = value;
+      },
+    },
+    configurable: true,
+  });
+  await click(document.querySelector(".command-code .command-copy"));
+  assert.equal(copied, "Get-ExecutionPolicy -List");
+  // Reset back to default state for subsequent tests
+  await search("");
+  await chooseCategory(0);
+  await act(async () => i18n.changeLanguage("en"));
 });
 
 test("mobile selection shares category state, search and translated names with the sidebar", async () => {

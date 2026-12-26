@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import {
   commands,
   commandCategories,
+  commandSubcategoriesByCategory,
 } from "../src/features/command-cheatsheet/data.ts";
 import {
   filterCommands,
@@ -120,4 +121,51 @@ test("slash shortcut avoids editable controls, modifiers and IME composition", (
   assert.equal(shouldFocusSearch(event, { closest: () => ({}) }), false);
   for (const flag of ["ctrlKey", "metaKey", "altKey", "isComposing"])
     assert.equal(shouldFocusSearch({ ...event, [flag]: true }, null), false);
+});
+test("PowerShell dataset covers 8 functional subcategories and supports Cmdlet, alias, and Chinese keyword search", () => {
+  const psSubcategories = commandSubcategoriesByCategory.powershell;
+  assert.equal(psSubcategories.length, 8);
+  const psEntries = commands.filter((entry) => entry.category === "powershell");
+  assert.equal(psEntries.length, 61);
+  for (const sub of psSubcategories) {
+    assert.ok(
+      psEntries.filter((entry) => entry.subcategory === sub.id).length >= 3,
+      `subcategory ${sub.id} should be populated`,
+    );
+  }
+  assert.ok(
+    filterCommands(commands, "Get-NetTCPConnection", "powershell").some(
+      (entry) => entry.id === "ps-get-nettcpconnection-port",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "irm", "powershell").some(
+      (entry) => entry.id === "ps-invoke-restmethod",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "tail", "powershell").some(
+      (entry) => entry.id === "ps-tail-log",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "grep", "powershell").some(
+      (entry) => entry.id === "ps-select-string-grep",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "端口", "powershell").some(
+      (entry) => entry.id === "ps-get-nettcpconnection-port",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "解压", "powershell").some(
+      (entry) => entry.id === "ps-expand-archive",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "执行策略", "powershell").some(
+      (entry) => entry.id === "ps-set-execution-policy",
+    ),
+  );
 });

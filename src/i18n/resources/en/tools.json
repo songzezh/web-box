@@ -39,6 +39,7 @@
   "cheatsheet.recent": "Recently used",
   "cheatsheet.count": "{{count}} commands",
   "cheatsheet.categories": "Categories",
+  "cheatsheet.subcategories": "Functional groups",
   "cheatsheet.allCommands": "All commands",
   "cheatsheet.close": "Close",
   "keyboard-shortcuts.name": "Keyboard Shortcuts",

@@ -17,7 +17,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
       {
         title: "Local Real-Time Search & Category Browsing",
         description:
-          "Instantly filters built-in Git, Docker, Shell, System, and Certificate commands locally without network calls.",
+          "Instantly filters built-in Git, Docker, Linux/Shell, npm, pnpm, Node.js, Networking, System, OpenSSL/Keytool, and PowerShell (8 functional subcategories with Windows PowerShell 5.1 & PowerShell 7+ coverage, plus Cmdlet/alias/bilingual keyword matching) locally without network calls.",
       },
       {
         title: "Syntax-Highlighted Command Blocks & One-Click Copy",
@@ -45,7 +45,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
     tipsOrLimits: [
       "100% static built-in reference with local search; commands are displayed as text only and are never executed by the browser.",
       "Always replace <placeholder> segments and verify target paths/services before running Caution or Danger commands in your terminal.",
-      "Running copied commands requires the corresponding CLI tool (e.g., git, docker, openssl) to be installed on your system.",
+      "Running copied commands requires the corresponding CLI tool (e.g., git, docker, openssl, pwsh/powershell) to be installed on your system.",
     ],
   },
   "zh-CN": {
@@ -64,7 +64,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
       {
         title: "本地实时检索与分类浏览",
         description:
-          "内置 Git、Docker、Shell、系统与证书等常用开发命令，所有筛选与匹配均在浏览器本地即时完成。",
+          "内置 Git、Docker、Linux/Shell、npm、pnpm、Node.js、网络诊断、系统进程、OpenSSL/Keytool 证书及 PowerShell（兼容 Windows PowerShell 5.1 与 PowerShell 7+，涵盖 8 大功能类别并支持标准 Cmdlet、常见别名与中文关键词检索）等常用命令，所有筛选与匹配均在浏览器本地即时完成。",
       },
       {
         title: "命令语法高亮与一键复制",
@@ -90,7 +90,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
     tipsOrLimits: [
       "纯静态内置参考与本地检索；本工具仅展示命令文本，绝不会在浏览器中执行任何命令。",
       "使用前请务必替换命令中的 <占位符>，执行标注「注意」或「危险」的命令前请先核对目标并保存工作。",
-      "实际运行命令需本机已安装对应的命令行工具（如 git、docker、openssl 等）。",
+      "实际运行命令需本机已安装对应的命令行工具（如 git、docker、openssl、PowerShell 等）。",
     ],
   },
 };

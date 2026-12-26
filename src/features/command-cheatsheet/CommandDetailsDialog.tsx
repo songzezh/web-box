@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { ModalWindowControls } from "../../components/ui/ModalWindowControls";
 import { CommandCode } from "../../components/ui/CommandCode";
-import { commandCategories } from "./data";
+import { commandCategories, commandSubcategoriesByCategory } from "./data";
 import type { CommandEntry } from "./types";
 
 /**
@@ -79,7 +79,15 @@ export default function CommandDetailsDialog({
     };
   }, [trigger]);
   const category = commandCategories.find((item) => item.id === entry.category);
-  const codeLanguage = entry.id === "system-stop-win" ? "powershell" : "bash";
+  const subcategory = entry.subcategory
+    ? commandSubcategoriesByCategory[entry.category]?.find(
+        (item) => item.id === entry.subcategory,
+      )
+    : undefined;
+  const codeLanguage =
+    entry.category === "powershell" || entry.id === "system-stop-win"
+      ? "powershell"
+      : "bash";
   return (
     <dialog
       ref={dialog}
@@ -130,6 +138,7 @@ export default function CommandDetailsDialog({
       <div className="command-dialog-body modal-window-body">
         <p className="eyebrow">
           {category?.name[language]}
+          {subcategory && ` · ${subcategory.name[language]}`}
           {category && " · "}
           {entry.platforms
             .map(

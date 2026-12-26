@@ -39,6 +39,7 @@
   "cheatsheet.recent": "最近使用",
   "cheatsheet.count": "{{count}} 条命令",
   "cheatsheet.categories": "分类",
+  "cheatsheet.subcategories": "功能分类",
   "cheatsheet.allCommands": "全部命令",
   "cheatsheet.close": "关闭",
   "keyboard-shortcuts.name": "键盘快捷键",
