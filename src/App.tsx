@@ -66,6 +66,7 @@ const FrontendSpecsPage = lazy(
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
+const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -100,6 +101,7 @@ function ToolPage() {
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
+  if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   return (

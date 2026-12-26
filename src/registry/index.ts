@@ -377,11 +377,20 @@ export const tools: ToolDefinition[] = [
     id: "base64",
     icon: "convert",
     name: "Base64 encode / decode",
-    description: "Convert text to and from Base64 encoding.",
+    description:
+      "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
     categoryId: "encode-convert",
     path: "/tools/base64",
-    status: "coming-soon",
-    tags: ["encoding"],
+    status: "available",
+    tags: [
+      "encoding",
+      "base64",
+      "base64url",
+      "rfc4648",
+      "utf8",
+      "data-uri",
+      "file",
+    ],
   },
   {
     id: "password-generator",
