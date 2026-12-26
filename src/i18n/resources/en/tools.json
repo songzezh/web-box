@@ -1,6 +1,6 @@
 {
-  "text-statistics.name": "Text statistics",
-  "text-statistics.description": "Count characters and words in a piece of text.",
+  "text-statistics.name": "Text statistics & case",
+  "text-statistics.description": "Count Unicode characters, UTF-8 bytes, CJK/English words, lines, and paragraphs locally, and convert between standard cases and developer naming styles purely in browser memory.",
   "json-formatter.name": "JSON formatter",
   "json-formatter.description": "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
   "base64.name": "Base64 encode / decode",

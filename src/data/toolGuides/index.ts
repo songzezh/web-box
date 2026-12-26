@@ -14,6 +14,7 @@ import { designMdGuide } from "./guides/designMd";
 import { gradientStudioGuide } from "./guides/gradientStudio";
 import { typographyGuide } from "./guides/typography";
 import { fontStudioGuide } from "./guides/fontStudio";
+import { textStatisticsGuide } from "./guides/textStatistics";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
@@ -39,6 +40,7 @@ export type {
  * Ordered list of all bilingual tool guides covering every implemented ("available") tool.
  */
 export const toolGuideEntries: readonly LocalizedToolGuide[] = [
+  textStatisticsGuide,
   jsonFormatterGuide,
   base64Guide,
   urlCodecGuide,

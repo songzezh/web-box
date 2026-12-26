@@ -1,0 +1,463 @@
+/*
+ * Scoped stylesheet for T-01 Text Statistics & Case Converter (FEAT-T-01).
+ * Follows Web Box DESIGN.md semantic tokens, Content-First density
+ * (no visible hero title, single-row compact toolbar <= 44px), fixed font-weight
+ * anti-jitter controls, tabular-nums stats bar, scrollbar-gutter: stable,
+ * and full light/dark theme support.
+ */
+
+:root {
+  --ts-success-bg: #eef8f2;
+  --ts-success-border: #a7d9ba;
+  --ts-error-bg: #fef2f2;
+  --ts-error-border: #f3b5b9;
+  --ts-info-bg: #eff6ff;
+  --ts-info-border: #b6d0f4;
+}
+
+:root[data-theme="dark"] {
+  --ts-success-bg: rgba(37, 115, 71, 0.16);
+  --ts-success-border: rgba(134, 201, 156, 0.4);
+  --ts-error-bg: rgba(180, 35, 45, 0.18);
+  --ts-error-border: rgba(255, 148, 155, 0.42);
+  --ts-info-bg: rgba(52, 94, 145, 0.2);
+  --ts-info-border: rgba(156, 190, 231, 0.4);
+}
+
+.ts-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.ts-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ts-shell button,
+.ts-shell select {
+  border-radius: var(--radius-control);
+}
+
+/* Single-row compact toolbar (<= 44px on desktop) */
+.ts-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+}
+
+.ts-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ts-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+.ts-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-select-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.ts-select {
+  height: 32px;
+  min-width: 220px;
+  max-width: 280px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.ts-select:hover {
+  border-color: var(--color-border-strong);
+}
+
+.ts-select:focus {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+/* Fixed font-weight 500 across states to prevent horizontal width jitter */
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.ts-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.ts-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ts-btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ts-btn--primary:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.ts-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.ts-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.ts-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.ts-btn--toggle.is-active {
+  background: var(--color-surface-active);
+  border-color: var(--color-accent-foreground);
+  color: var(--color-accent-foreground);
+}
+
+/* Compact real-time statistics strip (tabular-nums, zero jitter) */
+.ts-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ts-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  min-width: 0;
+}
+
+.ts-stat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ts-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-stat-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-stat-sub {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Feedback / error banner (zero height when idle) */
+.ts-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.ts-feedback-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ts-feedback-aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.ts-feedback-icon {
+  flex-shrink: 0;
+}
+
+.ts-feedback-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ts-feedback-message {
+  min-width: 0;
+  color: inherit;
+}
+
+.ts-feedback-bar--success {
+  background: var(--ts-success-bg);
+  border-color: var(--ts-success-border);
+  color: var(--color-success);
+}
+
+.ts-feedback-bar--success .ts-feedback-title {
+  color: var(--color-success);
+}
+
+.ts-feedback-bar--error {
+  background: var(--ts-error-bg);
+  border-color: var(--ts-error-border);
+  color: var(--color-danger);
+}
+
+.ts-feedback-bar--error .ts-feedback-title {
+  color: var(--color-danger);
+}
+
+.ts-feedback-bar--info {
+  background: var(--ts-info-bg);
+  border-color: var(--ts-info-border);
+  color: var(--color-info);
+}
+
+.ts-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  background: var(--color-surface);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Dual-pane workspace */
+.ts-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: clamp(360px, calc(100dvh - var(--app-header-height) - 290px), 620px);
+}
+
+.ts-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 340px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.ts-pane:focus-within {
+  border-color: var(--color-focus-ring);
+}
+
+.ts-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+}
+
+.ts-pane-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ts-pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.ts-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ts-editor {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 260px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.ts-editor:focus {
+  outline: none;
+}
+
+.ts-editor--readonly {
+  background: var(--color-background-subtle);
+}
+
+.ts-editor--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ts-pane-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1056px) {
+  .ts-stats-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ts-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .ts-pane {
+    min-height: 250px;
+  }
+
+  .ts-editor {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 671px) {
+  .ts-toolbar {
+    padding: 8px 10px;
+  }
+
+  .ts-toolbar-divider {
+    display: none;
+  }
+
+  .ts-select {
+    min-width: 180px;
+    max-width: 100%;
+  }
+
+  .ts-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

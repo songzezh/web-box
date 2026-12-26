@@ -1,6 +1,6 @@
 {
-  "text-statistics.name": "文本统计",
-  "text-statistics.description": "统计文本中的字符和单词数量。",
+  "text-statistics.name": "文本统计与大小写转换",
+  "text-statistics.description": "纯浏览器本地内存执行多维度 Unicode 文本统计（字符、UTF-8 字节、中英文词数、行数与段落）及基础大小写与开发者命名风格转换。",
   "json-formatter.name": "JSON 格式化/校验/压缩",
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
   "base64.name": "Base64 编码 / 解码",

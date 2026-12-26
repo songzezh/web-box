@@ -63,6 +63,9 @@ const ApiClientPage = lazy(() => import("./features/api-client/ApiClientPage"));
 const FrontendSpecsPage = lazy(
   () => import("./features/frontend-specs/FrontendSpecsPage"),
 );
+const TextStatisticsPage = lazy(
+  () => import("./features/text-statistics/TextStatisticsPage"),
+);
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
@@ -101,6 +104,7 @@ function ToolPage() {
     return <Navigate to={tool.path} replace />;
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
+  if (tool.id === "text-statistics") return <TextStatisticsPage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
