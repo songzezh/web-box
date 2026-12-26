@@ -22,6 +22,7 @@ import {
   Type,
   PenTool,
   Link2,
+  FileDiff,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -44,6 +45,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   type: Type,
   "pen-tool": PenTool,
   link: Link2,
+  diff: FileDiff,
 };
 
 /**

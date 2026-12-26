@@ -39,7 +39,8 @@ export type ToolIcon =
   | "layers"
   | "type"
   | "pen-tool"
-  | "link";
+  | "link"
+  | "diff";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -375,6 +376,27 @@ export const tools: ToolDefinition[] = [
       "kebab-case",
       "文本统计",
       "大小写转换",
+    ],
+  },
+  {
+    id: "text-diff",
+    icon: "diff",
+    name: "Text Diff Compare",
+    description:
+      "Compare two texts locally with line-level Myers diff, Unicode-safe inline highlights, Split & Unified views, hunk navigation, ignore options, and standard Unified Diff (.patch) export.",
+    categoryId: "text-content",
+    path: "/tools/text-diff",
+    status: "available",
+    tags: [
+      "text",
+      "diff",
+      "compare",
+      "patch",
+      "unified-diff",
+      "split-view",
+      "inline-diff",
+      "文本对比",
+      "差异比较",
     ],
   },
   {

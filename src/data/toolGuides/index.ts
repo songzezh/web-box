@@ -15,6 +15,7 @@ import { gradientStudioGuide } from "./guides/gradientStudio";
 import { typographyGuide } from "./guides/typography";
 import { fontStudioGuide } from "./guides/fontStudio";
 import { textStatisticsGuide } from "./guides/textStatistics";
+import { textDiffGuide } from "./guides/textDiff";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
@@ -41,6 +42,7 @@ export type {
  */
 export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   textStatisticsGuide,
+  textDiffGuide,
   jsonFormatterGuide,
   base64Guide,
   urlCodecGuide,
@@ -77,7 +79,9 @@ export function validateToolGuides(): void {
     const enId = entry.en.toolId;
     const zhId = entry["zh-CN"].toolId;
     if (enId !== zhId) {
-      throw new Error(`Mismatched guide toolId between locales: ${enId} vs ${zhId}`);
+      throw new Error(
+        `Mismatched guide toolId between locales: ${enId} vs ${zhId}`,
+      );
     }
     if (seen.has(enId)) {
       throw new Error(`Duplicate tool guide ID: ${enId}`);
@@ -95,14 +99,19 @@ export function validateToolGuides(): void {
     if (!registered) {
       throw new Error(`Tool guide references unknown tool ID: ${enId}`);
     }
-    if (entry.en.module !== registered.categoryId || entry["zh-CN"].module !== registered.categoryId) {
+    if (
+      entry.en.module !== registered.categoryId ||
+      entry["zh-CN"].module !== registered.categoryId
+    ) {
       throw new Error(`Tool guide module mismatch for ${enId}`);
     }
   }
 
   for (const tool of tools) {
     if (tool.status === "available" && !guideEntryById.has(tool.id)) {
-      throw new Error(`Missing required tool guide for available tool: ${tool.id}`);
+      throw new Error(
+        `Missing required tool guide for available tool: ${tool.id}`,
+      );
     }
   }
 }

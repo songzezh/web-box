@@ -66,6 +66,9 @@ const FrontendSpecsPage = lazy(
 const TextStatisticsPage = lazy(
   () => import("./features/text-statistics/TextStatisticsPage"),
 );
+const TextDiffPage = lazy(
+  () => import("./features/text-diff/TextDiffPage"),
+);
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
@@ -105,6 +108,7 @@ function ToolPage() {
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   if (tool.id === "text-statistics") return <TextStatisticsPage />;
+  if (tool.id === "text-diff") return <TextDiffPage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;

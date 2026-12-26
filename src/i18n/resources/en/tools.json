@@ -1,6 +1,8 @@
 {
   "text-statistics.name": "Text statistics & case",
   "text-statistics.description": "Count Unicode characters, UTF-8 bytes, CJK/English words, lines, and paragraphs locally, and convert between standard cases and developer naming styles purely in browser memory.",
+  "text-diff.name": "Text Diff Compare",
+  "text-diff.description": "Compare two texts locally with line-level Myers diff, Unicode-safe inline highlights, Split & Unified views, hunk navigation, ignore options, and standard Unified Diff (.patch) export.",
   "json-formatter.name": "JSON formatter",
   "json-formatter.description": "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
   "base64.name": "Base64 encode / decode",

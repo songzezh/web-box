@@ -1,6 +1,8 @@
 {
   "text-statistics.name": "文本统计与大小写转换",
   "text-statistics.description": "纯浏览器本地内存执行多维度 Unicode 文本统计（字符、UTF-8 字节、中英文词数、行数与段落）及基础大小写与开发者命名风格转换。",
+  "text-diff.name": "文本 Diff 比较",
+  "text-diff.description": "纯浏览器本地内存执行双文本行级与行内精细差异对比，支持并排/统一双视图切换、忽略空白/大小写/空行、变更块跳转及标准 Unified Diff（.patch）导出。",
   "json-formatter.name": "JSON 格式化/校验/压缩",
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
   "base64.name": "Base64 编码 / 解码",
