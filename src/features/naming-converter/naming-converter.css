@@ -1,0 +1,500 @@
+/*
+ * Scoped stylesheet for T-23 Naming Format Converter (FEAT-T-23).
+ * Follows Web Box DESIGN.md semantic tokens, Content-First density
+ * (no visible hero title, single-row compact toolbar <= 44px), fixed font-weight
+ * anti-jitter controls, scrollbar-gutter: stable, and full light/dark theme support.
+ */
+
+:root {
+  --nc-error-bg: #fef2f2;
+  --nc-error-border: #f3b5b9;
+  --nc-token-bg: #edf5ff;
+  --nc-token-border: #b6d0f4;
+}
+
+:root[data-theme="dark"] {
+  --nc-error-bg: rgba(180, 35, 45, 0.18);
+  --nc-error-border: rgba(255, 148, 155, 0.42);
+  --nc-token-bg: rgba(15, 98, 254, 0.18);
+  --nc-token-border: rgba(120, 169, 255, 0.36);
+}
+
+.nc-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.nc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.nc-shell button,
+.nc-shell select {
+  border-radius: var(--radius-control);
+}
+
+/* Single-row compact toolbar (<= 44px on desktop) */
+.nc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+}
+
+.nc-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nc-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+/* Segmented view-mode switch (fixed font-weight 500 to prevent jitter) */
+.nc-segmented {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.nc-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.nc-segmented-btn+.nc-segmented-btn {
+  border-left: 1px solid var(--color-border);
+}
+
+.nc-segmented-btn:hover:not(.is-active) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.nc-segmented-btn.is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.nc-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nc-select-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.nc-select {
+  height: 32px;
+  min-width: 196px;
+  max-width: 240px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.nc-select:hover {
+  border-color: var(--color-border-strong);
+}
+
+.nc-select:focus {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+/* Fixed font-weight 500 across states to prevent horizontal width jitter */
+.nc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nc-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.nc-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.nc-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.nc-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.nc-btn--sm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.nc-btn--xs {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.nc-btn--toggle.is-active {
+  background: var(--color-surface-active);
+  border-color: var(--color-accent-foreground);
+  color: var(--color-accent-foreground);
+}
+
+/* Error banner (zero height when idle) */
+.nc-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--nc-error-border);
+  border-radius: var(--radius-card);
+  background: var(--nc-error-bg);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-danger);
+}
+
+.nc-feedback-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nc-feedback-title {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nc-badge--error {
+  border-color: currentColor;
+  color: var(--color-danger);
+}
+
+/* Dual-pane workspace */
+.nc-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.35fr);
+  gap: 12px;
+  min-height: clamp(420px, calc(100dvh - var(--app-header-height) - 210px), 680px);
+}
+
+.nc-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 380px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.nc-pane:focus-within {
+  border-color: var(--color-focus-ring);
+}
+
+.nc-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.nc-pane-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nc-pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.nc-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nc-editor {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 280px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.nc-editor:focus {
+  outline: none;
+}
+
+.nc-editor--readonly {
+  background: var(--color-background-subtle);
+}
+
+.nc-editor--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.nc-pane-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nc-tokens-preview {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* All Formats Card Grid */
+.nc-cards-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  background: var(--color-surface);
+}
+
+.nc-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.nc-format-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  transition: border-color 0.12s ease;
+}
+
+.nc-format-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.nc-format-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nc-format-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nc-format-value {
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 116px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  word-break: normal;
+}
+
+.nc-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 240px;
+  padding: 24px 16px;
+  color: var(--color-text-secondary);
+}
+
+.nc-empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.nc-empty-desc {
+  margin: 0;
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 960px) {
+  .nc-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .nc-pane {
+    min-height: 260px;
+  }
+
+  .nc-editor {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 671px) {
+  .nc-toolbar {
+    padding: 8px 10px;
+  }
+
+  .nc-toolbar-divider {
+    display: none;
+  }
+
+  .nc-select {
+    min-width: 168px;
+    max-width: 100%;
+  }
+
+  .nc-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

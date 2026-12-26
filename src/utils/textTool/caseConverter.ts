@@ -23,6 +23,10 @@ import type {
   TextToolOptions,
 } from "./types.ts";
 import {
+  capitalizeToken,
+  tokenizeIdentifier,
+} from "../namingConverter/index.ts";
+import {
   checkTextToolCapabilities,
   countCodePoints,
   isValidTextCaseMode,
@@ -32,25 +36,9 @@ import {
 
 const WORD_FOR_TITLE_RE = /\p{L}+(?:['’]\p{L}+)*/gu;
 const SENTENCE_TERMINATOR_RE = /[.!?。！？…]/u;
-const CJK_SCRIPT_RE =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
 function isCasedChar(ch: string): boolean {
   return ch.toUpperCase() !== ch.toLowerCase();
-}
-
-function capitalizeToken(token: string): string {
-  let result = "";
-  let capitalized = false;
-  for (const ch of token) {
-    if (!capitalized && isCasedChar(ch)) {
-      result += ch.toUpperCase();
-      capitalized = true;
-    } else {
-      result += ch.toLowerCase();
-    }
-  }
-  return result;
 }
 
 function toTitleCase(text: string): string {
@@ -105,48 +93,10 @@ function toToggleCase(text: string): string {
 
 /**
  * Split a single line (without line-break characters) into semantic identifier tokens.
- * Handles:
- * - Delimiters: whitespace, _, -, ., /
- * - CamelCase boundaries: userID -> ["user", "ID"], v2Api -> ["v2", "Api"]
- * - Consecutive acronym boundaries: XMLHttpRequest -> ["XML", "Http", "Request"]
- * - CJK <-> Latin/digit boundaries while keeping CJK characters intact.
+ * Reuses the shared T-23 smart tokenizer (`src/utils/namingConverter/tokenizer.ts`).
  */
 export function tokenizeIdentifierLine(line: string): string[] {
-  const rawChunks = line.split(/[\s_.\-/]+/u).filter((part) => part.length > 0);
-  const tokens: string[] = [];
-
-  for (const chunk of rawChunks) {
-    // 1. Insert boundary between CJK scripts and non-CJK alphanumeric runs
-    const scriptSeparated = chunk
-      .replace(
-        /([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])([^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])/gu,
-        "$1\0$2",
-      )
-      .replace(
-        /([^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])/gu,
-        "$1\0$2",
-      );
-
-    for (const part of scriptSeparated.split("\0")) {
-      if (!part) continue;
-      if (CJK_SCRIPT_RE.test(part)) {
-        tokens.push(part);
-        continue;
-      }
-      // 2. Split Latin camelCase and acronym boundaries (e.g. XMLHttpRequest -> XML, Http, Request)
-      const splitCamel = part
-        .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1\0$2")
-        .replace(/([\p{Ll}\p{Nd}])(\p{Lu})/gu, "$1\0$2");
-
-      for (const sub of splitCamel.split("\0")) {
-        if (sub.length > 0) {
-          tokens.push(sub);
-        }
-      }
-    }
-  }
-
-  return tokens;
+  return tokenizeIdentifier(line, { splitDigits: false });
 }
 
 function formatNamingLine(line: string, mode: NamingCaseMode): string {

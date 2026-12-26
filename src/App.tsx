@@ -72,6 +72,9 @@ const TextDiffPage = lazy(
 const LineDedupeSortPage = lazy(
   () => import("./features/line-dedupe-sort/LineDedupeSortPage"),
 );
+const NamingConverterPage = lazy(
+  () => import("./features/naming-converter/NamingConverterPage"),
+);
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
@@ -113,6 +116,7 @@ function ToolPage() {
   if (tool.id === "text-statistics") return <TextStatisticsPage />;
   if (tool.id === "text-diff") return <TextDiffPage />;
   if (tool.id === "line-dedupe-sort") return <LineDedupeSortPage />;
+  if (tool.id === "naming-converter") return <NamingConverterPage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;

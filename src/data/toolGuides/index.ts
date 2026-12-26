@@ -17,6 +17,7 @@ import { fontStudioGuide } from "./guides/fontStudio";
 import { textStatisticsGuide } from "./guides/textStatistics";
 import { textDiffGuide } from "./guides/textDiff";
 import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
+import { namingConverterGuide } from "./guides/namingConverter";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
@@ -45,6 +46,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   textStatisticsGuide,
   textDiffGuide,
   lineDedupeSortGuide,
+  namingConverterGuide,
   jsonFormatterGuide,
   base64Guide,
   urlCodecGuide,

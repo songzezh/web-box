@@ -22,6 +22,7 @@ declare module 'i18next' {
       jsonFormatter: typeof import('../features/json-formatter/i18n').en
       textStatisticsTool: typeof import('../features/text-statistics/i18n').en
       lineDedupeSortTool: typeof import('../features/line-dedupe-sort/i18n').en
+      namingConverterTool: typeof import('../features/naming-converter/i18n').en
       base64Tool: typeof import('../features/base64/i18n').en
       urlCodecTool: typeof import('../features/url-codec/i18n').en
       frontendSpecs: typeof import('../features/frontend-specs/i18n').en

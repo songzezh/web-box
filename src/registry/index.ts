@@ -41,7 +41,8 @@ export type ToolIcon =
   | "pen-tool"
   | "link"
   | "diff"
-  | "list-filter";
+  | "list-filter"
+  | "naming";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -421,6 +422,33 @@ export const tools: ToolDefinition[] = [
       "去重",
       "排序",
       "文本行",
+    ],
+  },
+  {
+    id: "naming-converter",
+    icon: "naming",
+    name: "Naming Format Converter",
+    description:
+      "Smartly tokenize identifiers (acronyms, mixed delimiters, configurable digit boundaries, multi-line & CJK) and convert across 13 programming naming conventions locally in browser memory.",
+    categoryId: "text-content",
+    path: "/tools/naming-converter",
+    status: "available",
+    tags: [
+      "text",
+      "naming",
+      "case",
+      "camelCase",
+      "PascalCase",
+      "snake_case",
+      "SCREAMING_SNAKE_CASE",
+      "kebab-case",
+      "COBOL-CASE",
+      "Train-Case",
+      "dot.case",
+      "path/case",
+      "flatcase",
+      "命名格式",
+      "命名转换",
     ],
   },
   {
