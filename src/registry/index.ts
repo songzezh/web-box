@@ -40,7 +40,8 @@ export type ToolIcon =
   | "type"
   | "pen-tool"
   | "link"
-  | "diff";
+  | "diff"
+  | "list-filter";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -397,6 +398,29 @@ export const tools: ToolDefinition[] = [
       "inline-diff",
       "文本对比",
       "差异比较",
+    ],
+  },
+  {
+    id: "line-dedupe-sort",
+    icon: "list-filter",
+    name: "Text Line Deduplicate & Sort",
+    description:
+      "Deduplicate and sort multi-line text locally in browser memory with 5 dedupe modes, 10 sort modes (lexical, natural, length, numeric, reverse), BOM/CRLF/LF/CR handling, and local .txt import/export.",
+    categoryId: "text-content",
+    path: "/tools/line-dedupe-sort",
+    status: "available",
+    tags: [
+      "text",
+      "lines",
+      "dedupe",
+      "deduplicate",
+      "sort",
+      "unique",
+      "natural-sort",
+      "numeric-sort",
+      "去重",
+      "排序",
+      "文本行",
     ],
   },
   {
