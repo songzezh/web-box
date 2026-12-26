@@ -17,6 +17,8 @@
   "base64.description": "纯浏览器本地内存执行 RFC 4648 UTF-8 文本编解码、Standard/Base64URL 变体切换与本地文件/Data URI 双向转换。",
   "url-codec.name": "URL 编解码",
   "url-codec.description": "纯浏览器本地内存执行 URL 编解码（组件 / 完整 URI / 表单 + 模式、严格 RFC 3986）与 URL 结构/Query 参数解析。",
+  "base-converter.name": "进制转换",
+  "base-converter.description": "纯浏览器本地内存基于原生 BigInt 执行高精度大整数多进制实时互转，原生支持 2/8/10/16 进制同步对照与 2–36 任意自定义进制。",
   "password-generator.name": "随机密码生成器",
   "password-generator.description": "在浏览器中生成随机密码。",
   "world-clock.name": "世界时钟与时区",

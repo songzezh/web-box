@@ -23,6 +23,7 @@ import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
+import { baseConverterGuide } from "./guides/baseConverter";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -54,6 +55,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   jsonSchemaValidatorGuide,
   base64Guide,
   urlCodecGuide,
+  baseConverterGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,

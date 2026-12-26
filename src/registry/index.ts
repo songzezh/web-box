@@ -44,7 +44,8 @@ export type ToolIcon =
   | "list-filter"
   | "naming"
   | "find-replace"
-  | "file-check";
+  | "file-check"
+  | "radix";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -545,6 +546,31 @@ export const tools: ToolDefinition[] = [
       "query",
       "urlencoded",
       "utf8",
+    ],
+  },
+  {
+    id: "base-converter",
+    icon: "radix",
+    name: "Base / Radix Converter",
+    description:
+      "Lossless arbitrary-precision BigInt conversion across Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom radix (2–36) purely in browser memory.",
+    categoryId: "encode-convert",
+    path: "/tools/base-converter",
+    status: "available",
+    tags: [
+      "encoding",
+      "base",
+      "radix",
+      "binary",
+      "octal",
+      "decimal",
+      "hex",
+      "hexadecimal",
+      "bigint",
+      "base36",
+      "进制转换",
+      "二进制",
+      "十六进制",
     ],
   },
   {

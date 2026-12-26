@@ -27,6 +27,7 @@ declare module 'i18next' {
       findReplaceTool: typeof import('../features/find-replace/i18n').en
       base64Tool: typeof import('../features/base64/i18n').en
       urlCodecTool: typeof import('../features/url-codec/i18n').en
+      baseConverter: typeof import('../features/base-converter/i18n').en
       frontendSpecs: typeof import('../features/frontend-specs/i18n').en
       typography: typeof import('../features/typography/i18n').en
       fontStudio: typeof import('../features/font-studio/i18n').en

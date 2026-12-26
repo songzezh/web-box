@@ -86,6 +86,9 @@ const JsonSchemaValidatorPage = lazy(
 );
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
+const BaseConverterPage = lazy(
+  () => import("./features/base-converter/BaseConverterPage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -128,6 +131,7 @@ function ToolPage() {
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
+  if (tool.id === "base-converter") return <BaseConverterPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   return (

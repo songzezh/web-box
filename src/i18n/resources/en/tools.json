@@ -17,6 +17,8 @@
   "base64.description": "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
   "url-codec.name": "URL encode / decode",
   "url-codec.description": "Encode and decode URLs strictly in browser memory (Component, Full URI, Form +, Strict RFC 3986) and inspect URL components & Query parameters.",
+  "base-converter.name": "Base / Radix Converter",
+  "base-converter.description": "Lossless arbitrary-precision BigInt conversion across Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom radix (2–36) purely in browser memory.",
   "password-generator.name": "Random password generator",
   "password-generator.description": "Generate random passwords in your browser.",
   "world-clock.name": "World Clock & Timezone",
