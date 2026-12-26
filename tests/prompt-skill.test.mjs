@@ -380,6 +380,7 @@ test("development built-in frontend visual and motion skills are valid, unique, 
     assert.ok(item.title && item.titleZh);
     assert.ok(item.description && item.descriptionZh);
     assert.ok(item.tags.length >= 2);
+    assert.match(item.sourceUrl, /^https:\/\/github\.com\/[^/]+\/[^/]+$/);
     assert.ok(item.content.startsWith(`---\nname: ${item.skillName}\n`));
   }
   assert.equal(
