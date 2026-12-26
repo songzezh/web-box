@@ -20,6 +20,7 @@ import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
 import { namingConverterGuide } from "./guides/namingConverter";
 import { findReplaceGuide } from "./guides/findReplace";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
+import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
@@ -50,6 +51,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   namingConverterGuide,
   findReplaceGuide,
   jsonFormatterGuide,
+  jsonSchemaValidatorGuide,
   base64Guide,
   urlCodecGuide,
   worldClockGuide,

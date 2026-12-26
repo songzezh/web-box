@@ -11,6 +11,8 @@
   "find-replace.description": "Find and replace text locally in browser memory with plain text or ECMAScript regex, capture groups ($1, $<name>), escape sequences, highlight preview, chained back-fill, and local .txt import/export.",
   "json-formatter.name": "JSON formatter",
   "json-formatter.description": "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
+  "json-schema-validator.name": "JSON Schema Validator",
+  "json-schema-validator.description": "Validate JSON Schema definitions (Draft 2020-12 / 2019-09 / Draft-07) and JSON instances purely in browser memory with remote $ref blocking, format checks, and clickable line/column error navigation.",
   "base64.name": "Base64 encode / decode",
   "base64.description": "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
   "url-codec.name": "URL encode / decode",

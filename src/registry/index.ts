@@ -43,7 +43,8 @@ export type ToolIcon =
   | "diff"
   | "list-filter"
   | "naming"
-  | "find-replace";
+  | "find-replace"
+  | "file-check";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -484,6 +485,28 @@ export const tools: ToolDefinition[] = [
     path: "/tools/json-formatter",
     status: "available",
     tags: ["json", "format", "validate", "minify", "rfc8259"],
+  },
+  {
+    id: "json-schema-validator",
+    icon: "file-check",
+    name: "JSON Schema Validator",
+    description:
+      "Validate JSON Schema definitions (Draft 2020-12 / 2019-09 / Draft-07) and JSON instances purely in browser memory with remote $ref blocking, format checks, and clickable line/column error navigation.",
+    categoryId: "data-format",
+    path: "/tools/json-schema-validator",
+    status: "available",
+    tags: [
+      "json",
+      "json-schema",
+      "schema",
+      "validate",
+      "draft-2020-12",
+      "draft-2019-09",
+      "draft-07",
+      "format",
+      "json-pointer",
+      "Schema校验",
+    ],
   },
   {
     id: "base64",

@@ -81,6 +81,9 @@ const FindReplacePage = lazy(
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
+const JsonSchemaValidatorPage = lazy(
+  () => import("./features/json-schema-validator/JsonSchemaValidatorPage"),
+);
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
 const WorldClockPage = lazy(
@@ -122,6 +125,7 @@ function ToolPage() {
   if (tool.id === "naming-converter") return <NamingConverterPage />;
   if (tool.id === "find-replace") return <FindReplacePage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
+  if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;

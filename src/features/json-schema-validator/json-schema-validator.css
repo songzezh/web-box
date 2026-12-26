@@ -1,0 +1,678 @@
+/*
+ * Scoped stylesheet for T-28 JSON Schema Validator.
+ * Follows Web Box DESIGN.md semantic tokens, Content-First density
+ * (no visible hero heading, compact single-row toolbar <= 44px),
+ * scrollbar-gutter: stable anti-jitter, light/dark themes, and responsive dual-pane layout.
+ */
+
+:root {
+  --jsv-success-bg: #eef8f2;
+  --jsv-success-border: #a7d9ba;
+  --jsv-error-bg: #fef2f2;
+  --jsv-error-border: #f3b5b9;
+  --jsv-warn-bg: #fef8e7;
+  --jsv-warn-border: #edd080;
+  --jsv-info-bg: #eff6ff;
+  --jsv-info-border: #b6d0f4;
+}
+
+:root[data-theme="dark"] {
+  --jsv-success-bg: rgba(37, 115, 71, 0.16);
+  --jsv-success-border: rgba(134, 201, 156, 0.4);
+  --jsv-error-bg: rgba(180, 35, 45, 0.18);
+  --jsv-error-border: rgba(255, 148, 155, 0.42);
+  --jsv-warn-bg: rgba(134, 88, 0, 0.22);
+  --jsv-warn-border: rgba(228, 188, 112, 0.42);
+  --jsv-info-bg: rgba(52, 94, 145, 0.2);
+  --jsv-info-border: rgba(156, 190, 231, 0.4);
+}
+
+.jsv-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.jsv-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jsv-shell button {
+  border-radius: var(--radius-control);
+}
+
+/* Single-row compact toolbar (<= 44px height on desktop) */
+.jsv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 42px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+}
+
+.jsv-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.jsv-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  flex-shrink: 0;
+}
+
+.jsv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.jsv-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.jsv-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.jsv-btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.jsv-btn--primary:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.jsv-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.jsv-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.jsv-btn--xs {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+.jsv-btn--toggle.is-active {
+  background: var(--color-surface-active);
+  border-color: var(--color-accent-foreground);
+  color: var(--color-accent-foreground);
+}
+
+/* Draft select & format switch */
+.jsv-control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jsv-control-label {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.jsv-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jsv-select:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.jsv-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.jsv-switch-label input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Sample dropdown */
+.jsv-dropdown {
+  position: relative;
+}
+
+.jsv-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  min-width: 240px;
+  padding: 4px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jsv-shell .jsv-dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jsv-shell .jsv-dropdown-item:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Compact top feedback bar (zero height when idle) */
+.jsv-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.jsv-feedback-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.jsv-feedback-icon {
+  flex-shrink: 0;
+}
+
+.jsv-feedback-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.jsv-feedback-message {
+  color: inherit;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.jsv-feedback-aside {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.jsv-feedback-bar--success {
+  background: var(--jsv-success-bg);
+  border-color: var(--jsv-success-border);
+  color: var(--color-success);
+}
+
+.jsv-feedback-bar--success .jsv-feedback-title {
+  color: var(--color-success);
+}
+
+.jsv-feedback-bar--error {
+  background: var(--jsv-error-bg);
+  border-color: var(--jsv-error-border);
+  color: var(--color-danger);
+}
+
+.jsv-feedback-bar--error .jsv-feedback-title {
+  color: var(--color-danger);
+}
+
+.jsv-feedback-bar--security {
+  background: var(--jsv-warn-bg);
+  border-color: var(--jsv-warn-border);
+  color: var(--color-warning);
+}
+
+.jsv-feedback-bar--security .jsv-feedback-title {
+  color: var(--color-warning);
+}
+
+.jsv-bom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--jsv-info-border);
+  background: var(--jsv-info-bg);
+  color: var(--color-info);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jsv-shell .jsv-pos-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-surface);
+  color: var(--color-danger);
+  border: 1px solid var(--jsv-error-border);
+  cursor: pointer;
+  line-height: 1.45;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.jsv-shell .jsv-pos-btn:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .jsv-shell .jsv-pos-btn:hover {
+  color: var(--palette-canvas);
+}
+
+/* Dual-pane equal-width workspace */
+.jsv-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: clamp(360px, calc(100dvh - var(--app-header-height) - 240px), 620px);
+}
+
+.jsv-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 340px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.jsv-pane:focus-within {
+  border-color: var(--color-focus-ring);
+}
+
+.jsv-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background-subtle);
+}
+
+.jsv-pane-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jsv-pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.jsv-pane-cursor {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-chip);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jsv-pane-meta {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jsv-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.jsv-editor {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 290px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.jsv-editor:focus {
+  outline: none;
+}
+
+.jsv-editor--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Collapsible structured diagnostics panel */
+.jsv-errors-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jsv-error-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.jsv-shell .jsv-errors-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--jsv-error-bg);
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jsv-errors-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jsv-errors-toggle-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.jsv-errors-truncated-pill {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--jsv-error-border);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.jsv-errors-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--jsv-error-border);
+}
+
+.jsv-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jsv-filter-input {
+  flex: 1 1 200px;
+  min-width: 160px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+}
+
+.jsv-filter-input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.jsv-filter-count {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jsv-errors-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.jsv-error-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background-subtle);
+  font-size: 12.5px;
+}
+
+.jsv-error-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.jsv-error-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jsv-error-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.jsv-path-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  word-break: break-all;
+}
+
+.jsv-keyword-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--jsv-error-bg);
+  border: 1px solid var(--jsv-error-border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.jsv-error-msg {
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+.jsv-error-schema-path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  word-break: break-all;
+}
+
+.jsv-errors-empty {
+  padding: 12px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+}
+
+.jsv-file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive collapse */
+@media (max-width: 960px) {
+  .jsv-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .jsv-pane {
+    min-height: 260px;
+  }
+
+  .jsv-editor {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 671px) {
+  .jsv-toolbar {
+    padding: 6px 8px;
+  }
+
+  .jsv-toolbar-divider {
+    display: none;
+  }
+}

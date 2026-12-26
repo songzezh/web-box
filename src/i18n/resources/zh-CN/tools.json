@@ -11,6 +11,8 @@
   "find-replace.description": "纯浏览器本地内存执行普通文本与正则表达式查找替换，支持捕获组（$1、$<name>）、转义符解析、高亮预览、回填链式替换及本地 .txt 导入导出。",
   "json-formatter.name": "JSON 格式化/校验/压缩",
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
+  "json-schema-validator.name": "JSON Schema 校验",
+  "json-schema-validator.description": "纯浏览器本地内存执行 JSON Schema（Draft 2020-12 / 2019-09 / Draft-07）合法性检查与 JSON 实例校验，硬拦截远程 $ref、支持 format 白名单及点击错误精准行列跳转。",
   "base64.name": "Base64 编码 / 解码",
   "base64.description": "纯浏览器本地内存执行 RFC 4648 UTF-8 文本编解码、Standard/Base64URL 变体切换与本地文件/Data URI 双向转换。",
   "url-codec.name": "URL 编解码",
