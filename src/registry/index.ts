@@ -42,7 +42,8 @@ export type ToolIcon =
   | "link"
   | "diff"
   | "list-filter"
-  | "naming";
+  | "naming"
+  | "find-replace";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -449,6 +450,28 @@ export const tools: ToolDefinition[] = [
       "flatcase",
       "命名格式",
       "命名转换",
+    ],
+  },
+  {
+    id: "find-replace",
+    icon: "find-replace",
+    name: "Text Find & Replace",
+    description:
+      "Find and replace text locally in browser memory with plain text or ECMAScript regex, capture groups ($1, $<name>), escape sequences, highlight preview, chained back-fill, and local .txt import/export.",
+    categoryId: "text-content",
+    path: "/tools/find-replace",
+    status: "available",
+    tags: [
+      "text",
+      "find",
+      "replace",
+      "search",
+      "regex",
+      "capture-group",
+      "highlight",
+      "lookup",
+      "查找替换",
+      "正则替换",
     ],
   },
   {

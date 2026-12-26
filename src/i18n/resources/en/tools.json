@@ -7,6 +7,8 @@
   "line-dedupe-sort.description": "Deduplicate and sort multi-line text locally in browser memory with 5 dedupe modes, 10 sort modes (lexical, natural, length, numeric, reverse), BOM/CRLF/LF/CR handling, and local .txt import/export.",
   "naming-converter.name": "Naming Format Converter",
   "naming-converter.description": "Smartly tokenize identifiers (acronyms, mixed delimiters, configurable digit boundaries, multi-line & CJK) and convert across 13 programming naming conventions locally in browser memory.",
+  "find-replace.name": "Text Find & Replace",
+  "find-replace.description": "Find and replace text locally in browser memory with plain text or ECMAScript regex, capture groups ($1, $<name>), escape sequences, highlight preview, chained back-fill, and local .txt import/export.",
   "json-formatter.name": "JSON formatter",
   "json-formatter.description": "Validate, format, and minify RFC 8259 JSON locally with precise line/column diagnostics and lossless literal preservation.",
   "base64.name": "Base64 encode / decode",

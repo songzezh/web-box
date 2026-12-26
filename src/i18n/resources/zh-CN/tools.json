@@ -7,6 +7,8 @@
   "line-dedupe-sort.description": "纯浏览器本地内存执行多行文本去重与排序，支持 5 种去重模式、10 种排序算法（字典序/自然排序/行长/数值/倒序）、BOM 与混合换行兼容及本地 .txt 导入导出。",
   "naming-converter.name": "命名格式转换",
   "naming-converter.description": "纯浏览器本地内存执行编程命名智能分词（连续缩写、混合分隔符、可配数字边界、多行与中文保留），支持 13 种命名风格全格式实时对照与批量转换。",
+  "find-replace.name": "文本查找替换",
+  "find-replace.description": "纯浏览器本地内存执行普通文本与正则表达式查找替换，支持捕获组（$1、$<name>）、转义符解析、高亮预览、回填链式替换及本地 .txt 导入导出。",
   "json-formatter.name": "JSON 格式化/校验/压缩",
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
   "base64.name": "Base64 编码 / 解码",

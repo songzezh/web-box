@@ -25,6 +25,7 @@ import {
   FileDiff,
   ArrowUpDown,
   Code2,
+  Replace,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -50,6 +51,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   diff: FileDiff,
   "list-filter": ArrowUpDown,
   naming: Code2,
+  "find-replace": Replace,
 };
 
 /**
