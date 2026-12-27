@@ -66,6 +66,9 @@ const FrontendSpecsPage = lazy(
 const TextStatisticsPage = lazy(
   () => import("./features/text-statistics/TextStatisticsPage"),
 );
+const MarkdownPreviewPage = lazy(
+  () => import("./features/markdown-preview/MarkdownPreviewPage"),
+);
 const TextDiffPage = lazy(
   () => import("./features/text-diff/TextDiffPage"),
 );
@@ -138,6 +141,7 @@ function ToolPage() {
   if (tool.id === "command-cheatsheet") return <CommandCheatSheet />;
   if (tool.id === "keyboard-shortcuts") return <KeyboardShortcuts />;
   if (tool.id === "text-statistics") return <TextStatisticsPage />;
+  if (tool.id === "markdown-preview") return <MarkdownPreviewPage />;
   if (tool.id === "text-diff") return <TextDiffPage />;
   if (tool.id === "line-dedupe-sort") return <LineDedupeSortPage />;
   if (tool.id === "whitespace-cleaner") return <WhitespaceCleanerPage />;

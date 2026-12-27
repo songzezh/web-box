@@ -16,6 +16,7 @@ import { typographyGuide } from "./guides/typography";
 import { fontStudioGuide } from "./guides/fontStudio";
 import { qrCodeGuide } from "./guides/qrCode";
 import { textStatisticsGuide } from "./guides/textStatistics";
+import { markdownPreviewGuide } from "./guides/markdownPreview";
 import { textDiffGuide } from "./guides/textDiff";
 import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
 import { whitespaceCleanerGuide } from "./guides/whitespaceCleaner";
@@ -52,6 +53,7 @@ export type {
  */
 export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   textStatisticsGuide,
+  markdownPreviewGuide,
   textDiffGuide,
   lineDedupeSortGuide,
   whitespaceCleanerGuide,

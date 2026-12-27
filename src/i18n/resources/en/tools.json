@@ -1,6 +1,8 @@
 {
   "text-statistics.name": "Text statistics & case",
   "text-statistics.description": "Count Unicode characters, UTF-8 bytes, CJK/English words, lines, and paragraphs locally, and convert between standard cases and developer naming styles purely in browser memory.",
+  "markdown-preview.name": "Markdown Preview",
+  "markdown-preview.description": "Edit and preview CommonMark & GFM Markdown purely in browser memory with strict XSS sanitization, zero external image requests, TOC navigation, proportional sync scroll, local .md drag-and-drop, and standalone HTML export.",
   "text-diff.name": "Text Diff Compare",
   "text-diff.description": "Compare two texts locally with line-level Myers diff, Unicode-safe inline highlights, Split & Unified views, hunk navigation, ignore options, and standard Unified Diff (.patch) export.",
   "line-dedupe-sort.name": "Text Line Deduplicate & Sort",

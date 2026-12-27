@@ -1,6 +1,8 @@
 {
   "text-statistics.name": "文本统计与大小写转换",
   "text-statistics.description": "纯浏览器本地内存执行多维度 Unicode 文本统计（字符、UTF-8 字节、中英文词数、行数与段落）及基础大小写与开发者命名风格转换。",
+  "markdown-preview.name": "Markdown 预览",
+  "markdown-preview.description": "纯浏览器本地内存执行 CommonMark / GFM 实时编辑与安全预览，内置严格 XSS 净化、外链图片零自动请求隔离、目录大纲跳转、双向比例同步滚动、本地 .md 拖放导入及独立离线 HTML 导出。",
   "text-diff.name": "文本 Diff 比较",
   "text-diff.description": "纯浏览器本地内存执行双文本行级与行内精细差异对比，支持并排/统一双视图切换、忽略空白/大小写/空行、变更块跳转及标准 Unified Diff（.patch）导出。",
   "line-dedupe-sort.name": "文本行去重/排序",

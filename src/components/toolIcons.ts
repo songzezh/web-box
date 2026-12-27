@@ -30,6 +30,7 @@ import {
   Fingerprint,
   QrCode,
   RemoveFormatting,
+  FileText,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -62,4 +63,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   fingerprint: Fingerprint,
   "qr-code": QrCode,
   whitespace: RemoveFormatting,
+  markdown: FileText,
 };

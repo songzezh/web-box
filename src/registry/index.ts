@@ -49,7 +49,8 @@ export type ToolIcon =
   | "unicode"
   | "fingerprint"
   | "qr-code"
-  | "whitespace";
+  | "whitespace"
+  | "markdown";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -385,6 +386,30 @@ export const tools: ToolDefinition[] = [
       "kebab-case",
       "文本统计",
       "大小写转换",
+    ],
+  },
+  {
+    id: "markdown-preview",
+    icon: "markdown",
+    name: "Markdown Preview",
+    description:
+      "Edit and preview CommonMark & GFM Markdown purely in browser memory with strict XSS sanitization, zero external image requests, TOC navigation, proportional sync scroll, local .md drag-and-drop, and standalone HTML export.",
+    categoryId: "text-content",
+    path: "/tools/markdown-preview",
+    status: "available",
+    tags: [
+      "text",
+      "markdown",
+      "gfm",
+      "commonmark",
+      "preview",
+      "editor",
+      "toc",
+      "html",
+      "table",
+      "task-list",
+      "Markdown预览",
+      "实时预览",
     ],
   },
   {
