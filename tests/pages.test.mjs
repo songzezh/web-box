@@ -176,7 +176,7 @@ test("router history supports category entry, back and forward navigation", asyn
   }
 });
 
-test("global navigation has the requested order and shares category-card destinations", async () => {
+test("global navigation has the requested order with direct single-page links and expandable module triggers", async () => {
   const GlobalNavigation = (
     await server.ssrLoadModule("/src/components/GlobalNavigation.tsx")
   ).default;
@@ -185,11 +185,13 @@ test("global navigation has the requested order and shares category-card destina
     "/",
     "*",
   );
-  const links = [
-    ...html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g),
+  const items = [
+    ...html.matchAll(
+      /<(?:a|button)\b[^>]*class="[^"]*\bnav-item\b[^"]*"[^>]*>(?:<span>)?([^<]+)(?:<\/span>)?/g,
+    ),
   ];
   assert.deepEqual(
-    links.map((link) => link[2]),
+    items.map((entry) => entry[1]),
     [
       "Home",
       "Text",
@@ -202,16 +204,16 @@ test("global navigation has the requested order and shares category-card destina
       "Resources",
     ],
   );
-  assert.deepEqual(
-    links.map((link) => link[1]),
-    [
-      "/",
-      ...registry.categories.map((category) =>
-        registry.getCategoryPath(category.id),
+  assert.match(html, /<a\b[^>]*href="\/"[^>]*>Home<\/a>/);
+  assert.match(html, /<a\b[^>]*href="\/resources"[^>]*>Resources<\/a>/);
+  for (const category of registry.categories) {
+    assert.match(
+      html,
+      new RegExp(
+        `<button\\b[^>]*aria-expanded="false"[^>]*aria-haspopup="menu"[^>]*aria-controls="nav-menu-${category.id}"[^>]*><span>${category.shortName}</span>`,
       ),
-      "/resources",
-    ],
-  );
+    );
+  }
 });
 test("active navigation follows category routes, tool metadata, auxiliary pages and fresh loads", async () => {
   const GlobalNavigation = (
@@ -227,7 +229,7 @@ test("active navigation follows category routes, tool metadata, auxiliary pages 
     assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
     assert.match(
       html,
-      new RegExp(`aria-current="page"[^>]*>${category.shortName}</a>`),
+      new RegExp(`aria-current="page"[^>]*><span>${category.shortName}</span>`),
     );
     assert.equal(getActiveNavigationPath(path + "/"), path);
     assert.equal(getActiveNavigationPath("/category/" + category.id), path);
@@ -238,7 +240,9 @@ test("active navigation follows category routes, tool metadata, auxiliary pages 
     assert.equal((html.match(/aria-current="location"/g) ?? []).length, 1);
     assert.match(
       html,
-      new RegExp(`aria-current="location"[^>]*>${category.shortName}</a>`),
+      new RegExp(
+        `aria-current="location"[^>]*><span>${category.shortName}</span>`,
+      ),
     );
   }
   for (const path of [
@@ -277,11 +281,11 @@ test("navigation active state follows forward and back route transitions", async
     renderToStaticMarkup(createElement(RouterProvider, { router }));
   try {
     await router.navigate("/tools/json-formatter");
-    assert.match(html(), /aria-current="location"[^>]*>Data<\/a>/);
+    assert.match(html(), /aria-current="location"[^>]*><span>Data<\/span>/);
     await router.navigate("/resources");
     assert.match(html(), /aria-current="page"[^>]*>Resources<\/a>/);
     await router.navigate(-1);
-    assert.match(html(), /aria-current="location"[^>]*>Data<\/a>/);
+    assert.match(html(), /aria-current="location"[^>]*><span>Data<\/span>/);
     await router.navigate(1);
     assert.match(html(), /aria-current="page"[^>]*>Resources<\/a>/);
   } finally {

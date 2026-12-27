@@ -1,0 +1,63 @@
+/**
+ * @file Shared Lucide icon mapping for registry ToolIcon keys.
+ *
+ * 工具图标键到 lucide-react 图标组件的共享映射，供工具卡片与导航菜单共同消费。
+ */
+import {
+  Keyboard,
+  Terminal,
+  CaseSensitive,
+  Braces,
+  Binary,
+  ShieldCheck,
+  Clock,
+  Regex,
+  Palette,
+  Blend,
+  FileCode,
+  Send,
+  Layers,
+  Type,
+  PenTool,
+  Link2,
+  FileDiff,
+  ArrowUpDown,
+  Code2,
+  Replace,
+  FileCheck2,
+  Hash,
+  Languages,
+  Fingerprint,
+  QrCode,
+  type LucideIcon,
+} from "lucide-react";
+import type { ToolIcon } from "../registry";
+
+export const toolIcons: Record<ToolIcon, LucideIcon> = {
+  keyboard: Keyboard,
+  terminal: Terminal,
+  text: CaseSensitive,
+  data: Braces,
+  convert: Binary,
+  security: ShieldCheck,
+  time: Clock,
+  regex: Regex,
+  image: Palette,
+  palette: Palette,
+  blend: Blend,
+  "file-code": FileCode,
+  send: Send,
+  layers: Layers,
+  type: Type,
+  "pen-tool": PenTool,
+  link: Link2,
+  diff: FileDiff,
+  "list-filter": ArrowUpDown,
+  naming: Code2,
+  "find-replace": Replace,
+  "file-check": FileCheck2,
+  radix: Hash,
+  unicode: Languages,
+  fingerprint: Fingerprint,
+  "qr-code": QrCode,
+};

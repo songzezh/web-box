@@ -64,12 +64,14 @@ export default function Header() {
    */
   useEffect(() => {
     if (!open) return;
-    const firstLink =
-      header.current?.querySelector<HTMLAnchorElement>(
-        "#mobile-navigation a[aria-current]",
+    const firstFocusable =
+      header.current?.querySelector<HTMLElement>(
+        "#mobile-navigation [aria-current]",
       ) ??
-      header.current?.querySelector<HTMLAnchorElement>("#mobile-navigation a");
-    firstLink?.focus();
+      header.current?.querySelector<HTMLElement>(
+        "#mobile-navigation a, #mobile-navigation button",
+      );
+    firstFocusable?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -84,11 +86,11 @@ export default function Header() {
           ?.contains(document.activeElement);
         setOpen(false);
         if (focusInMenu || document.activeElement === toggle.current) {
-          const desktopLink =
-            header.current?.querySelector<HTMLAnchorElement>(
-              ".desktop-nav a[aria-current]",
+          const desktopTarget =
+            header.current?.querySelector<HTMLElement>(
+              ".desktop-nav [aria-current]",
             ) ?? header.current?.querySelector<HTMLAnchorElement>(".brand");
-          desktopLink?.focus();
+          desktopTarget?.focus();
         }
       }
     };
@@ -125,7 +127,7 @@ export default function Header() {
             Web <strong>Box</strong>
           </span>
         </Link>
-        <GlobalNavigation className="desktop-nav" />
+        <GlobalNavigation className="desktop-nav" variant="desktop" />
         <LanguageSwitcher />
         <button
           type="button"
@@ -163,6 +165,7 @@ export default function Header() {
         <GlobalNavigation
           id="mobile-navigation"
           className="mobile-nav"
+          variant="mobile"
           onNavigate={closeMenu}
           onBlur={(event) => {
             if (

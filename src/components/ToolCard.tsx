@@ -5,64 +5,9 @@
  * 基于保留署名的设计适配工具入口展示组件；翻译文案由调用方提供。
  */
 import { Link } from "react-router-dom";
-import {
-  Keyboard,
-  Terminal,
-  CaseSensitive,
-  Braces,
-  Binary,
-  ShieldCheck,
-  Clock,
-  Regex,
-  Palette,
-  Blend,
-  FileCode,
-  Send,
-  Layers,
-  Type,
-  PenTool,
-  Link2,
-  FileDiff,
-  ArrowUpDown,
-  Code2,
-  Replace,
-  FileCheck2,
-  Hash,
-  Languages,
-  Fingerprint,
-  QrCode,
-} from "lucide-react";
 import type { ToolIcon } from "../registry";
+import { toolIcons } from "./toolIcons";
 import "./ToolCard.css";
-
-const icons: Record<ToolIcon, typeof Palette> = {
-  keyboard: Keyboard,
-  terminal: Terminal,
-  text: CaseSensitive,
-  data: Braces,
-  convert: Binary,
-  security: ShieldCheck,
-  time: Clock,
-  regex: Regex,
-  image: Palette,
-  palette: Palette,
-  blend: Blend,
-  "file-code": FileCode,
-  send: Send,
-  layers: Layers,
-  type: Type,
-  "pen-tool": PenTool,
-  link: Link2,
-  diff: FileDiff,
-  "list-filter": ArrowUpDown,
-  naming: Code2,
-  "find-replace": Replace,
-  "file-check": FileCheck2,
-  radix: Hash,
-  unicode: Languages,
-  fingerprint: Fingerprint,
-  "qr-code": QrCode,
-};
 
 /**
  * Translated display contract for a router-linked tool card; no favorite or activity
@@ -105,7 +50,7 @@ export interface ToolCardProps {
  * 无内部 State 的工具入口视图；通过 path 执行 Router 导航，文案由上层翻译后传入。
  */
 export function ToolCard({ name, description, icon, path }: ToolCardProps) {
-  const Icon = icons[icon];
+  const Icon = toolIcons[icon];
   return (
     <Link className="wb-tool-card" to={path} aria-label={name}>
       <span className="wb-tool-card__expansion-circle" aria-hidden="true" />

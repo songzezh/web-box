@@ -130,7 +130,7 @@ test("registered route renders all commands, category navigation, metadata and l
   assert.deepEqual(JSON.parse(localStorage.getItem("web-box:recent-tools")), [
     "command-cheatsheet",
   ]);
-  assert.ok(document.querySelector('.desktop-nav a[aria-current="location"]'));
+  assert.ok(document.querySelector('.desktop-nav [aria-current="location"]'));
 });
 test("live filtering, clear, empty state and shortcut work together", async () => {
   await chooseCategory(0);
