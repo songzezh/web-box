@@ -182,7 +182,7 @@
   color: var(--color-text);
   background: var(--color-surface-muted);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-xs);
 }
 
 .tg-tips-list {

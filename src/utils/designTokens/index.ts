@@ -25,8 +25,8 @@ export const DEFAULT_UNIVERSAL_TOKENS: Readonly<UniversalDesignTokens> = {
   fontSizeBase: "14px",
   lineHeightBase: "1.6",
   radiusSm: "4px",
-  radiusMd: "8px",
-  radiusLg: "12px",
+  radiusMd: "6px",
+  radiusLg: "8px",
   shadowSm: "0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)",
   shadowMd: "0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05)",
   shadowFloating:

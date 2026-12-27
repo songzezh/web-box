@@ -427,7 +427,7 @@
   min-height: 290px;
   padding: 10px 12px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-family: var(--font-mono);

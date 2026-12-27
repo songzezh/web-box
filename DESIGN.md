@@ -2,7 +2,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-- **视觉基调**：融合传统铸造工艺的清廉与金属锐利感。采用 **纯白 `#ffffff`** 背景与 **纯黑 `#000000`** 文字的高对比基调，辅以 **能作金 `#b48c0f`** 作为唯一品牌强调色。全站推行 **去框线（Borderless）** 与 `0px` 直角几何，原则上不使用常规边框与分割线，改为通过 **背景色块阶梯（Tonal Surface）**、**留白间隔（Spacing / Gap）** 与 **按需克制阴影阶梯（Elevation Tokens）** 建立清晰的空间层次。
+- **视觉基调**：融合传统铸造工艺的清廉与金属锐利感。采用 **纯白 `#ffffff`** 背景与 **纯黑 `#000000`** 文字的高对比基调，辅以 **能作金 `#b48c0f`** 作为唯一品牌强调色。全站推行 **去框线（Borderless）** 与 **克制的小圆角阶梯（`2px` / `4px` / `6px` / `8px`）**，原则上不使用常规边框与分割线，改为通过 **背景色块阶梯（Tonal Surface）**、**留白间隔（Spacing / Gap）** 与 **按需克制阴影阶梯（Elevation Tokens）** 建立清晰的空间层次；全宽结构骨架（Header、Footer、贴边侧边栏外缘、通栏区块）保持 `0px` 直角以维持建筑感。
 - **双字体秩序（Noto 字族统一）**：全站统一使用 **Noto 字族**（西文 Noto 前置 + CJK Noto 承接），标题与装饰性文字采用 **Noto 衬线（`Noto Serif` + `Noto Serif SC`）**，正文与工具 UI 控件采用 **Noto 无衬线（`Noto Sans` + `Noto Sans SC`）**，代码与指标采用 **`Noto Sans Mono`**。
 - **中英文混排字距收敛**：超宽字距（`0.2em–0.35em`）**仅限纯中文/日文展示性大标题**按需使用；常规标题、品牌词（如 `Web Box`）、英文工具名、顶部导航、按钮、徽章及正文统一收敛至 `normal`～`0.08em`，杜绝英文字母被“拆散”。
 - **密度与节奏（场景分级）**：
@@ -97,22 +97,22 @@
 
 ## 4. Component Stylings
 
-### 4.1 Buttons（直角 `0px` + 金/黑高对比）
+### 4.1 Buttons（微圆角 `4px` + 金/黑高对比）
 
-所有常规按钮统一 **`border-radius: 0px`**（全站仅特定导航 Pill 按钮允许 `border-radius: 30px`）：
+所有常规按钮统一 **`border-radius: var(--radius-sm)`（`4px`）**（Nav Pill 保留 `var(--radius-pill: 30px)`，圆形图标按钮可用 `var(--radius-full)`）：
 
 * **Primary CTA（Nousaku Gold）**：
-* Background: `#b48c0f` | Text: `#ffffff` | Border: `none` | Radius: `0px` | Weight: `200`
+* Background: `#b48c0f` | Text: `#ffffff` | Border: `none` | Radius: `4px` | Weight: `200`
 * Hover: `#9a760b`（微暗金属质感）
 
 
 * **Dark CTA（Pure Black）**：
-* Background: `#000000` | Text: `#ffffff` | Border: `none` | Radius: `0px` | Weight: `200`
+* Background: `#000000` | Text: `#ffffff` | Border: `none` | Radius: `4px` | Weight: `200`
 * Hover: `#262626`
 
 
 * **Secondary / Ghost（轻量操作与工具栏按钮 — 去框线）**：
-* Background: `#f0f0f0`（Ghost 态 `transparent`）| Text: `#000000` | Border: `none` | Radius: `0px` | Weight: `200`
+* Background: `#f0f0f0`（Ghost 态 `transparent`）| Text: `#000000` | Border: `none` | Radius: `4px` | Weight: `200`
 * Hover: `#e6e6e6` 或文字切换为 `#b48c0f`
 
 
@@ -122,19 +122,19 @@
 
 * **尺寸分层**：桌面端工具栏紧凑按钮高度 `28px–32px`（内边距 `4px 12px`）；移动端触摸按钮与独立展示型 CTA 保持 `≥ 44px` 可点击高度。
 
-### 4.2 Inputs & Textareas（去框线纯色块填充）
+### 4.2 Inputs & Textareas（去框线纯色块填充 + `4px` 圆角）
 
 * Font: `var(--font-sans)`（代码/数据输入框使用 `var(--font-mono)`）| Size: `13.3px–14px` | Weight: `400`
-* Background: 白底画布内使用 `--color-surface`（`#f0f0f0` / 暗色 `#171717`），灰底面板内使用 `--color-bg`（`#ffffff` / 暗色 `#0d0d0d`）或 `--color-surface-muted` 形成嵌套反差 | Text: `--color-text` | Border: **`none`** | Border Radius: **`0px`**
+* Background: 白底画布内使用 `--color-surface`（`#f0f0f0` / 暗色 `#171717`），灰底面板内使用 `--color-bg`（`#ffffff` / 暗色 `#0d0d0d`）或 `--color-surface-muted` 形成嵌套反差 | Text: `--color-text` | Border: **`none`** | Border Radius: **`var(--radius-sm)`（`4px`）**
 * Focus: 使用 `box-shadow: inset 0 -1px 0 0 var(--color-primary)` 呈现底部 `1px` 金色指示线（不占盒模型尺寸、零抖动，无外发光）
 
-### 4.3 Cards, Badges, Tabs & Panels（去框线色块 + 按需阴影）
+### 4.3 Cards, Badges, Tabs & Panels（去框线色块 + 小圆角阶梯 + 按需阴影）
 
-* **Static Panels & Sidebars**：去除外框线（`border: 0`），采用 `--color-surface` 色块底 + `--shadow-none`，相邻区域以 `gap`（`8px` / `12px` / `16px` / `24px`）与 `padding` 分隔。
-* **Interactive Cards（工具卡、资源卡等）**：去除 `border`，采用 `--color-surface` 色块底；悬停时按需切换底色并叠加 `--shadow-sm` / `--shadow-md`（`transition: box-shadow 150ms ease, background-color 150ms ease`），**严禁**悬停时临时增减边框。
-* **Tabs & Segmented Controls**：去除外框线，采用 `--color-surface` 底色容器 + 激活项反差色块（`--color-bg` 配 `--shadow-sm` 或反色），保持固定字重与 **0px 布局抖动**。
-* **Badges & Tags**：`font-size: 11px`、`font-weight: 400`、`padding: 4px 10px`、`border-radius: 0px`，无边框。支持黑底白字（`#000000`）、灰底白字（`#888888`）与青灰底黑字（`#c2d5db`）。
-* **纯色预览圆点（例外）**：仅配色工具中的纯色选择圆点（Color Swatch Dots）允许使用 `border-radius: 50%`。
+* **Static Panels & Cards**：去除外框线（`border: 0`），采用 `--color-surface` 色块底 + `var(--radius-md)`（`6px`），相邻区域以 `gap`（`8px` / `12px` / `16px` / `24px`）与 `padding` 分隔；全宽背景区与贴边侧边栏外缘保持 `var(--radius-none)`（`0px`）。
+* **Interactive Cards（工具卡、资源卡、色卡等）**：去除 `border`，采用 `--color-surface` 色块底 + `var(--radius-md)`（`6px`，配合 `overflow: hidden`）；悬停时按需切换底色并叠加 `--shadow-sm` / `--shadow-md`（`transition: box-shadow 150ms ease, background-color 150ms ease`），**严禁**悬停时临时增减边框。
+* **Tabs & Segmented Controls（外大内小嵌套）**：去除外框线，外层 `--color-surface` 容器使用 `var(--radius-md)`（`6px`），内部激活项反差色块（`--color-bg` 配 `--shadow-sm` 或反色）使用 `var(--radius-sm)`（`4px`），保持固定字重与 **0px 布局抖动**。
+* **Badges & Tags**：`font-size: 11px`、`font-weight: 400`、`padding: 4px 10px`、`border-radius: var(--radius-sm)`（`4px`）或极小标签 `var(--radius-xs)`（`2px`），无边框。支持黑底白字（`#000000`）、灰底白字（`#888888`）与青灰底黑字（`#c2d5db`）。
+* **纯色预览圆点与圆形图标按钮**：使用 `var(--radius-full)`（`9999px` / `50%`）。
 
 ---
 
@@ -150,6 +150,20 @@
 | 2 | `--color-surface-muted`（`#e6e6e6` / `#222222`）或 `--color-bg` | `--shadow-md` | 可点击卡片悬停增强、置顶操作条、嵌套子卡 |
 | 2.5 | `--color-bg`（暗色自带 `1px` 极微弱内嵌高光防融边） | `--shadow-floating` | 无遮罩悬浮层（头部下拉菜单、Popover、Tooltip、Toast） |
 | 3 | `--color-bg` + `rgba(0, 0, 0, 0.45)` overlay | `--shadow-modal` | 模态框（Modal / Dialog）与移动端滑出抽屉 |
+
+### 小圆角阶梯规范（Small Radius Scale — 内小外大、通栏保直角）
+
+| Token | Value | 适用元素 |
+| --- | --- | --- |
+| `--radius-none` | `0px` | 全宽结构骨架：顶部全局 Header、底部 Sticky Footer、贴边侧边栏外缘、全宽通栏区块、移动端全屏抽屉 |
+| `--radius-xs` | `2px` | 极小元素：行内按键/代码标签、迷你状态徽章、紧凑计数与进度条 |
+| `--radius-sm` | `4px` | 高频交互控件（`--radius-control`）：Button、Input、Textarea、Select、Tab/Segmented 内部选项、常规 Badge |
+| `--radius-md` | `6px` | 容器与无遮罩浮层（`--radius-card`）：Card、参数面板、代码块、Tab/Segmented 外容器、头部下拉菜单、Popover、Tooltip、Toast |
+| `--radius-lg` | `8px` | 顶层弹窗（`--radius-modal`）：Modal / Dialog 外框（配合 `overflow: hidden`） |
+| `--radius-pill` | `30px` | 特殊胶囊：Nav Pill |
+| `--radius-full` | `9999px` | 纯色预览圆点（Color Swatch Dots）与圆形图标按钮 |
+
+> **沙盒保护**：`Design.md Generator`、`Typography` 与 `Frontend Specs` 内部预览沙盒中由用户规范控制的圆角受局部令牌隔离保护，不受主站圆角令牌污染。
 
 ### 允许保留极简线条的严格例外（仅限 3 类）
 
@@ -178,7 +192,7 @@
 
 ### 6.3 多 Tab / 复杂模态框尺寸恒定规范
 
-* **固定外框尺寸**：桌面端锁定固定宽高（如 `w-[90vw] max-w-3xl h-[80vh] max-h-[720px]`），移动端 `w-[95vw] h-[88dvh]`，外框 `border-radius: 0px`，禁止因切换 Tab 或内容长短导致弹窗忽大忽小。
+* **固定外框尺寸**：桌面端锁定固定宽高（如 `w-[90vw] max-w-3xl h-[80vh] max-h-[720px]`），移动端 `w-[95vw] h-[88dvh]`，外框 `border-radius: var(--radius-lg)`（`8px`）+ `overflow: hidden`，禁止因切换 Tab 或内容长短导致弹窗忽大忽小。
 * **标准 Flex 内部滚动骨架**：外框 `flex flex-col overflow-hidden` → 头部与底部操作栏 `shrink-0` → 中间内容区 `flex-1 min-h-0 overflow-y-auto`（配 `scrollbar-gutter: stable`）。切换 Tab 时重置内容区 `scrollTop = 0`，严禁出现双滚动条。
 * **交互标准**：支持点击遮罩关闭、按 `Esc` 键关闭，打开时锁定页面背景滚动。
 
@@ -232,10 +246,19 @@
   --letter-spacing-cjk-display: 0.25em;
   --letter-spacing-body: normal;
 
-  /* Shape & Elevation (Borderless + On-Demand Elevation) */
-  --radius-control: 0px;
-  --radius-card: 0px;
+  /* Border Radius Scale - Small & Restrained */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-pill: 30px;
+  --radius-full: 9999px;
+
+  /* Component Radius Aliases & Elevation (Borderless + On-Demand Elevation) */
+  --radius-control: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --radius-modal: var(--radius-lg);
   --shadow-none: none;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -299,8 +322,9 @@
 
 * 亮色背景统一使用 **纯白 `#ffffff`**，主文字使用 **纯黑 `#000000`**，辅以 `#f0f0f0` / `#e6e6e6` 灰阶分层
 * 标题与装饰文本使用 **Noto 衬线体 + `weight 200`**（常规标题 `0.08em`，品牌/卡片 `normal`～`0.04em`，仅纯 CJK 展示大标题按需 `0.2em–0.35em`）；正文与 UI 使用 **Noto 无衬线体 + `weight 200` + `letter-spacing: normal`**
-* 主 CTA 与链接使用 **Nousaku Gold `#b48c0f`** + **`border-radius: 0px`** 直角；深色 CTA 使用 `#000000`
+* 主 CTA 与链接使用 **Nousaku Gold `#b48c0f`** + **`var(--radius-sm)`（`4px`）** 微圆角；深色 CTA 使用 `#000000`；全宽骨架（Header / Footer / 贴边侧边栏外缘）保持 `0px` 直角
 * 坚持 **去框线（Borderless）**，优先以背景色块阶梯（`--color-bg` / `--color-surface` / `--color-surface-muted`）与留白间隔建立空间层次，并按需叠加语义阴影阶梯（`--shadow-sm` / `--shadow-md` / `--shadow-floating` / `--shadow-modal`）
+* 嵌套组件严格遵循 **外大内小** 微圆角比例（Modal `8px` > Card/Panel/Dropdown `6px` > Button/Input/Tab 选项 `4px` > 迷你标签 `2px`）
 * 工具页严格执行 **禁用大号标题、单行紧凑工具栏、`scrollbar-gutter: stable` 零抖动、固定尺寸模态框、Sticky Footer 与纯内存零持久化**
 
 ### Don't（禁止）
@@ -308,7 +332,7 @@
 * **禁止**对包含英文单词的 UI 元素（品牌词、英文工具名、导航、按钮、徽章、Caption）或全局 `h1`/`h2`/`h3` 施加 `≥ 0.15em` 的宽字距，**禁止**给无衬线正文施加宽字距
 * **禁止**在常规正文与 UI 中滥用粗体（`weight 300+` 仅限特定标题、输入框、徽章与 Nav Pill）
 * **禁止**启用 `font-feature-settings: "palt"`
-* **禁止**在卡片、布局分栏、工具栏、侧边栏、模态框与分组容器上堆砌常规边框或 `<hr>` 分割线（仅保留焦点 `outline`、输入框聚焦底部 1px 提示线与纯色块防融底描边 3 类例外）；**禁止**在业务页面硬编码杂乱 `box-shadow` 值；**禁止**给 CTA/卡片/输入框/徽章添加圆角（仅 Nav Pill `30px` 与纯色预览圆点 `50%` 例外）
+* **禁止**在卡片、布局分栏、工具栏、侧边栏、模态框与分组容器上堆砌常规边框或 `<hr>` 分割线（仅保留焦点 `outline`、输入框聚焦底部 1px 提示线与纯色块防融底描边 3 类例外）；**禁止**在业务页面硬编码杂乱 `box-shadow` 值或随意使用 `rounded-xl` / `rounded-2xl`（`≥ 12px`）等过大圆角
 * **禁止**将 `#b48c0f` 作为大面积背景色，**禁止**在亮色模式下使用暖米白/暖灰底色破坏纯白锐利感
 * **禁止**在工具页顶部放置大号工具标题或大段说明文字，**禁止**切换 Tab/模式或悬停卡片时通过增减边框引发任何布局抖动
 
@@ -327,7 +351,8 @@ Fonts (Noto Family, Latin first + CJK fallback):
   - Body/UI: "Noto Sans", "Noto Sans SC", "Noto Sans JP", sans-serif (ls normal; English/UI never >= 0.15em)
   - Code/Data: "Noto Sans Mono", monospace + tabular-nums
 Typography: Global weight 200 (400 only for badges/inputs/nav pill) | Body 14px / lh 2.0 (1.6 in dense toolbars) | NO palt
-Shape & Depth: Borderless by default (Tonal Surface + Spacing/Gap); border-radius: 0px (except Nav Pill 30px & color swatch dots 50%)
+Shape & Depth: Borderless by default (Tonal Surface + Spacing/Gap) + Small Radius Scale (outer > inner; full-bleed shells stay 0px)
+  - Radius Tokens: --radius-none 0px (header/footer/edge sidebar) | --radius-xs 2px (mini tag/kbd) | --radius-sm 4px (button/input/tab item) | --radius-md 6px (card/panel/dropdown/popover/toast/tab wrapper) | --radius-lg 8px (modal) | --radius-pill 30px | --radius-full 9999px
   - Elevation Tokens: --shadow-none | --shadow-sm (header/active tab) | --shadow-md (card hover) | --shadow-floating (dropdown/popover/toast) | --shadow-modal (dialog/drawer)
   - Strict Line Exceptions (3 only): focus-visible outline | input focus inset 1px bottom line | pure white/black color swatch anti-blend inner stroke
 Engineering Rules:

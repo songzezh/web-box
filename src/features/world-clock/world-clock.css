@@ -40,7 +40,7 @@
   align-items: center;
   background: transparent;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   height: 30px;
 }
 
@@ -52,7 +52,7 @@
   height: 28px;
   padding: 0 9px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--cds-text-secondary);
   font-size: 12.5px;
@@ -109,7 +109,7 @@
   color: var(--cds-text-primary);
   border: none;
   border-bottom: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-size: 12.5px;
   letter-spacing: 0.16px;
   outline: none;
@@ -149,7 +149,7 @@
   scrollbar-gutter: stable;
   background: var(--cds-background);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-floating);
   z-index: 40;
 }
@@ -220,7 +220,7 @@
   padding: 10px 14px;
   background: var(--cds-layer-01);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .wc-scrubber-top {
@@ -260,7 +260,7 @@
   color: var(--cds-text-primary);
   border: none;
   border-bottom: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-size: 12.5px;
   outline: none;
   cursor: pointer;
@@ -308,7 +308,7 @@
   height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--cds-text-primary);
   font-size: 12px;
@@ -416,7 +416,7 @@
   color: var(--cds-text-primary);
   border: none;
   border-bottom: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 13px;
   outline: none;
@@ -467,7 +467,7 @@
   gap: 8px;
   padding: 6px 12px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--cds-text-primary);
   font-family: var(--font-mono);
@@ -518,7 +518,7 @@
   padding: 14px 16px 13px;
   background: var(--cds-layer-01);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   min-width: 0;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -623,7 +623,7 @@
   width: 24px;
   height: 24px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--cds-text-secondary);
   cursor: pointer;

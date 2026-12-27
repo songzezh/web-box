@@ -1158,7 +1158,7 @@
   height: 100%;
   padding: 8px 4px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1236,7 +1236,7 @@
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: inherit;
   display: flex;
@@ -1504,7 +1504,7 @@ dialog.modal-window.cp-detail-dialog {
   height: 100%;
   padding: 6px 2px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1781,7 +1781,7 @@ dialog.modal-window.cp-detail-dialog {
   height: 100%;
   padding: 10px 6px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -5797,7 +5797,7 @@ dialog.cp-hm-dialog {
   overflow: auto;
   scrollbar-gutter: stable;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   font-size: 12px;
   line-height: 1.5;
