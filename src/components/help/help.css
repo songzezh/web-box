@@ -12,7 +12,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
 }
 
 .tool-help-center-link {
@@ -35,9 +35,9 @@
   justify-content: center;
   height: 32px;
   padding: 0 14px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--color-bg);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: 13.5px;
   font-weight: 400;
@@ -45,7 +45,7 @@
 }
 
 .tool-help-close-btn:hover {
-  background: var(--color-surface-hover);
+  background: var(--color-surface-muted);
 }
 
 /* Structured ToolGuideContent */
@@ -115,7 +115,7 @@
 .tg-feature-card {
   padding: 12px 14px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   min-width: 0;
 }
@@ -137,7 +137,8 @@
 .tg-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--color-border);
+  border: 0;
+  background: var(--color-surface);
   border-radius: var(--radius-card);
 }
 
@@ -151,16 +152,16 @@
 .tg-shortcuts-table th,
 .tg-shortcuts-table td {
   padding: 8px 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   vertical-align: middle;
 }
 
-.tg-shortcuts-table tr:last-child td {
-  border-bottom: 0;
+.tg-shortcuts-table tbody tr:nth-child(even) {
+  background: var(--color-bg);
 }
 
 .tg-shortcuts-table th {
-  background: var(--color-surface);
+  background: var(--color-surface-muted);
   color: var(--color-text-heading);
   font-weight: 400;
   font-size: 12px;
@@ -179,8 +180,8 @@
   font-weight: 400;
   line-height: 1.4;
   color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-muted);
+  border: 0;
   border-radius: 0;
 }
 
@@ -188,7 +189,7 @@
   margin: 0;
   padding: 12px 14px 12px 30px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
@@ -208,7 +209,7 @@
 .tg-faq-item {
   padding: 12px 14px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
 }
 

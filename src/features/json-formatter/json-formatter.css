@@ -50,7 +50,7 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 8px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
 }
@@ -76,7 +76,7 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -88,8 +88,7 @@
 
 .jf-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .jf-btn:disabled {
   opacity: 0.48;
@@ -104,7 +103,6 @@
 
 .jf-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-on-cta);
 }
 
@@ -127,14 +125,13 @@
 
 .jf-btn--toggle.is-active {
   background: var(--color-surface-active);
-  border-color: var(--color-accent-foreground);
   color: var(--color-accent-foreground);
 }
 
 .jf-help-shortcuts {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -168,7 +165,7 @@
 .jf-segmented {
   display: inline-flex;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
@@ -208,7 +205,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 360px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -221,7 +218,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 6px 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -309,7 +306,7 @@
 }
 
 .jf-pane:focus-within {
-  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .jf-editor--readonly {
@@ -331,7 +328,7 @@
   gap: 6px 10px;
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
   font-size: 13px;
@@ -398,7 +395,7 @@
   gap: 5px;
   padding: 2px 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--jf-info-border);
+  border: 0;
   background: var(--jf-info-bg);
   color: var(--color-info);
   font-size: 12px;
@@ -413,7 +410,7 @@
   height: 26px;
   padding: 0 10px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--jf-warn-border);
+  border: 0;
   background: var(--jf-warn-bg);
   color: var(--color-warning);
   font-size: 12px;
@@ -426,7 +423,6 @@
 
 .jf-warning-jump-badge:hover {
   background: var(--color-warning);
-  border-color: var(--color-warning);
   color: var(--color-on-cta);
 }
 
@@ -446,7 +442,7 @@
   font-variant-numeric: tabular-nums;
   background: var(--color-surface);
   color: inherit;
-  border: 1px solid currentColor;
+  border: 0;
   cursor: pointer;
   line-height: 1.45;
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
@@ -454,7 +450,6 @@
 
 .jf-pos-btn--error:hover {
   background: var(--color-danger);
-  border-color: var(--color-danger);
   color: var(--color-on-cta);
 }
 
@@ -466,7 +461,6 @@
 
 .jf-pos-btn--warn:hover {
   background: var(--color-warning);
-  border-color: var(--color-warning);
   color: var(--color-on-cta);
 }
 
@@ -479,7 +473,7 @@
 .jf-warnings-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--jf-warn-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--jf-warn-bg);
   overflow: hidden;
@@ -518,7 +512,7 @@
 .jf-warnings-truncated-pill {
   padding: 1px 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--jf-warn-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-warning);
   font-size: 11.5px;
@@ -538,7 +532,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 0 14px 12px;
-  border-top: 1px solid var(--jf-warn-border);
+  border-top: 0;
   padding-top: 10px;
 }
 
@@ -579,7 +573,7 @@
   padding: 6px 10px;
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   font-size: 12.5px;
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;

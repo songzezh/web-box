@@ -30,7 +30,7 @@
   min-height: 44px;
   padding: 6px 12px;
   background: var(--color-background-subtle);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
 }
 
@@ -47,7 +47,7 @@
   height: 32px;
   max-width: 240px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -78,7 +78,7 @@
   gap: 5px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -96,8 +96,7 @@
 .tp-seg-btn.is-active {
   background: var(--color-surface);
   color: var(--color-text-primary);
-  border-color: var(--color-border);
-}
+  }
 
 .tp-btn {
   display: inline-flex;
@@ -105,7 +104,7 @@
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -145,7 +144,7 @@
   max-width: 240px;
   padding: 0 6px 0 10px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--palette-accent-line);
+  border: 0;
   background: var(--color-accent-subtle);
   color: var(--color-accent-foreground);
   font-size: 12px;
@@ -194,7 +193,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--color-background-subtle);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
 }
 
@@ -217,7 +216,7 @@
   gap: 10px;
   padding: 10px 12px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
 }
 
@@ -269,9 +268,9 @@
   width: 64px;
   height: 28px;
   padding: 0 6px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 6px;
-  background: var(--color-background);
+  background: var(--color-surface);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -284,9 +283,9 @@
   width: 100%;
   height: 30px;
   padding: 0 8px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 6px;
-  background: var(--color-background);
+  background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 12.5px;
   min-width: 0;
@@ -308,7 +307,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 10px;
-  border: 1px dashed var(--color-border-strong);
+  border: 0;
   border-radius: 6px;
   background: var(--color-background-subtle);
 }
@@ -350,7 +349,7 @@
   flex-direction: column;
   height: 460px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   min-width: 0;
@@ -365,7 +364,7 @@
   min-height: 40px;
   padding: 5px 10px;
   background: var(--color-background-subtle);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   flex-shrink: 0;
 }
 
@@ -383,7 +382,7 @@
   height: 24px;
   padding: 0 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
   background: var(--color-surface);
   font-size: 11.5px;
   font-weight: 500;
@@ -460,7 +459,7 @@
   align-items: baseline;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--tp-border);
+  border-bottom: 0;
 }
 
 .tp-scale-row:last-child {
@@ -535,7 +534,7 @@
   gap: 8px;
   padding-bottom: 8px;
   margin-bottom: 14px;
-  border-bottom: 1px dashed var(--tp-border);
+  border-bottom: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--tp-muted);
@@ -577,7 +576,7 @@
 .tp-editorial-quote {
   margin: 1em 0 var(--typo-paragraph-gap, 1.1em);
   padding: 10px 14px;
-  border-left: 3px solid var(--tp-accent);
+  border-left: 0;
   background: var(--tp-surface);
   color: var(--tp-muted);
 }
@@ -595,7 +594,7 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-surface);
   font-family: var(--typo-font-mono);
   font-size: var(--typo-size-small);
@@ -623,7 +622,7 @@
   gap: 12px;
   padding: 10px 14px;
   border-radius: 8px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-accent-soft);
   font-size: var(--typo-size-small);
   line-height: var(--typo-lh-small);
@@ -638,7 +637,7 @@
 .tp-ui-kpi-card {
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-surface);
   display: flex;
   flex-direction: column;
@@ -668,7 +667,7 @@
 .tp-ui-form-card {
   padding: 14px;
   border-radius: 8px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-surface);
   display: flex;
   flex-direction: column;
@@ -725,7 +724,7 @@
   height: 34px;
   padding: 0 10px;
   border-radius: 6px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-bg);
   color: var(--tp-text);
   font-family: var(--typo-font-body);
@@ -753,7 +752,7 @@
 .tp-ui-btn-secondary {
   padding: 6px 14px;
   border-radius: 6px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-bg);
   color: var(--tp-text);
   font-family: var(--typo-font-body);
@@ -771,7 +770,7 @@
 .tp-specimen-section {
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-surface);
   display: flex;
   flex-direction: column;
@@ -814,7 +813,7 @@
 .tp-num-box {
   padding: 10px 12px;
   border-radius: 6px;
-  border: 1px solid var(--tp-border);
+  border: 0;
   background: var(--tp-bg);
   font-family: var(--typo-font-body);
   font-size: var(--typo-size-body);
@@ -845,7 +844,7 @@
 .tp-export-shell {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -862,7 +861,7 @@
   flex-shrink: 0;
   padding: 0 10px;
   background: var(--color-background-subtle);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -881,7 +880,7 @@
 .tp-export-tab {
   height: 26px;
   padding: 0 9px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 5px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -898,8 +897,7 @@
 .tp-export-tab.is-active {
   background: var(--color-surface);
   color: var(--color-text-primary);
-  border-color: var(--color-border);
-}
+  }
 
 .tp-export-actions {
   display: inline-flex;

@@ -27,8 +27,12 @@ export const DEFAULT_UNIVERSAL_TOKENS: Readonly<UniversalDesignTokens> = {
   radiusSm: "4px",
   radiusMd: "8px",
   radiusLg: "12px",
-  shadowSm: "0 1px 2px rgba(0, 0, 0, 0.05)",
-  shadowMd: "0 4px 12px rgba(0, 0, 0, 0.08)",
+  shadowSm: "0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)",
+  shadowMd: "0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05)",
+  shadowFloating:
+    "0 8px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05)",
+  shadowModal:
+    "0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08)",
   spacingUnit: "4px",
 };
 
@@ -74,7 +78,7 @@ export function designSpecToCssVars(spec: DesignSpec): string {
   --radius-md: ${t.radiusMd};
   --radius-lg: ${t.radiusLg};
   --shadow-sm: ${t.shadowSm};
-  --shadow-md: ${t.shadowMd};
+  --shadow-md: ${t.shadowMd};${t.shadowFloating ? `\n  --shadow-floating: ${t.shadowFloating};` : ""}${t.shadowModal ? `\n  --shadow-modal: ${t.shadowModal};` : ""}
   --spacing-unit: ${t.spacingUnit};
 }`;
 }
@@ -217,6 +221,8 @@ export function parseDesignMdToSpec(
   const cssRadiusLg = pickCssVar("radius-lg", "radius-card");
   const cssShadowSm = pickCssVar("shadow-sm");
   const cssShadowMd = pickCssVar("shadow-md", "shadow-floating");
+  const cssShadowFloating = pickCssVar("shadow-floating");
+  const cssShadowModal = pickCssVar("shadow-modal");
   const cssSpacingUnit = pickCssVar("spacing-unit", "space-xxs");
 
   if (cssPrimary) tokens.colorPrimary = cssPrimary;
@@ -243,6 +249,8 @@ export function parseDesignMdToSpec(
   if (cssRadiusLg) tokens.radiusLg = cssRadiusLg;
   if (cssShadowSm) tokens.shadowSm = cssShadowSm;
   if (cssShadowMd) tokens.shadowMd = cssShadowMd;
+  if (cssShadowFloating) tokens.shadowFloating = cssShadowFloating;
+  if (cssShadowModal) tokens.shadowModal = cssShadowModal;
   if (cssSpacingUnit) tokens.spacingUnit = cssSpacingUnit;
 
   // 2. Extract YAML frontmatter key/value tokens (compatible with awesome-design-md / DESIGN.md)

@@ -310,7 +310,7 @@ dialog.ip-document-modal[open] {
 
 .ip-document .ip-markdown :is(th, td) {
   border: 0;
-  border-bottom: 1px solid var(--cds-border-subtle);
+  border-bottom: 0;
   padding: 8px 12px;
 }
 

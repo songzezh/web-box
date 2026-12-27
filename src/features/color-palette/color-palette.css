@@ -41,7 +41,7 @@
   align-items: end;
   padding: 12px 16px;
   background: var(--color-background-subtle);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
 }
 
@@ -69,7 +69,7 @@
   width: 40px;
   height: 40px;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   cursor: pointer;
@@ -90,9 +90,9 @@
   min-width: 0;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--color-bg);
+  background: var(--color-surface);
   color: var(--color-text-strong);
   font-size: 14px;
 }
@@ -117,7 +117,7 @@
 .cp-pill-btn {
   height: 36px;
   padding: 0 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -146,7 +146,7 @@
   height: 40px;
   padding: 0 4px;
   background: var(--color-surface);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
 }
 
@@ -186,7 +186,7 @@
   gap: 6px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   font-size: 14px;
   font-weight: 500;
@@ -226,7 +226,7 @@
 .cp-kbd {
   display: inline-block;
   padding: 1px 6px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: 5px;
   background: var(--color-surface);
   font-family: var(--font-mono);
@@ -541,7 +541,7 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -570,7 +570,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
 }
 
@@ -579,7 +579,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 20px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-card);
 }
 
@@ -600,7 +600,7 @@
 
 .cp-ui-pill-outline {
   background: transparent;
-  border: 1px solid currentColor;
+  border: 0;
 }
 
 .cp-ui-title {
@@ -624,7 +624,7 @@
 .cp-ui-demo-btn {
   height: 36px;
   padding: 0 16px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   font-size: 13px;
   font-weight: 500;
@@ -640,7 +640,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 12px 16px;
-  border-left: 3px solid transparent;
+  border-left: 0;
   border-radius: var(--radius-control);
   font-size: 13px;
 }
@@ -744,7 +744,7 @@
   gap: 10px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
 }
 
 .cp-wcag-custom-head {
@@ -774,7 +774,7 @@
 .cp-select-field select {
   height: 36px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -788,7 +788,7 @@
   font-size: 14px;
   font-weight: 600;
   text-align: center;
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 /* Export panel */
@@ -807,7 +807,7 @@
 .cp-tab {
   height: 34px;
   padding: 0 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -833,7 +833,7 @@
   padding: 16px;
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -931,7 +931,7 @@
   gap: 8px;
   height: 38px;
   padding: 0 16px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text-secondary);
@@ -1009,7 +1009,7 @@
   width: 100%;
   height: 40px;
   padding: 0 36px 0 38px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -1131,7 +1131,7 @@
   border-radius: var(--radius-control);
   overflow: hidden;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   box-shadow: 0 8px 20px rgb(28 25 23 / 0.08);
   transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
@@ -1142,7 +1142,7 @@
 }
 
 .cp-classic-card:hover {
-  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .cp-classic-strip {
@@ -1313,7 +1313,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 12px;
   flex-shrink: 0;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
 }
 
 .cp-detail-nav-row {
@@ -1407,7 +1407,7 @@ dialog.modal-window.cp-detail-dialog {
   width: 100%;
   height: 152px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-grad-controls {
@@ -1486,7 +1486,7 @@ dialog.modal-window.cp-detail-dialog {
   width: 100%;
   height: 36px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-trans-steps-strip {
@@ -1495,7 +1495,7 @@ dialog.modal-window.cp-detail-dialog {
   width: 100%;
   border-radius: var(--radius-control);
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-trans-step-btn {
@@ -1580,7 +1580,7 @@ dialog.modal-window.cp-detail-dialog {
 
 .cp-mini-btn-ghost {
   background: transparent;
-  border: 1px solid currentColor;
+  border: 0;
 }
 
 .cp-mini-metrics-card {
@@ -1590,7 +1590,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 14px;
   padding: 16px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-mini-progress-block,
@@ -1691,7 +1691,7 @@ dialog.modal-window.cp-detail-dialog {
   display: flex;
   flex-direction: column;
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   overflow: hidden;
@@ -1701,7 +1701,7 @@ dialog.modal-window.cp-detail-dialog {
 }
 
 .cp-pairing-card:hover {
-  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .cp-pairing-sample {
@@ -1731,7 +1731,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 6px;
   padding: 7px 10px;
   background: var(--color-background-subtle);
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
 }
 
 .cp-pairing-codes {
@@ -1772,7 +1772,7 @@ dialog.modal-window.cp-detail-dialog {
   height: 132px;
   border-radius: var(--radius-control);
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-detail-hero-swatch {
@@ -1909,7 +1909,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 5px;
   height: 28px;
   padding: 0 8px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -2015,7 +2015,7 @@ dialog.modal-window.cp-detail-dialog {
   z-index: 15;
   width: min(320px, calc(100vw - 48px));
   padding: 10px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -2089,7 +2089,7 @@ dialog.modal-window.cp-detail-dialog {
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -2115,7 +2115,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 6px;
   min-height: 40px;
   padding: 5px 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
@@ -2262,7 +2262,7 @@ dialog.modal-window.cp-detail-dialog {
   display: inline-flex;
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .cp-builder-staged-dots span {
@@ -2353,7 +2353,7 @@ dialog.modal-window.cp-detail-dialog {
   height: 290px;
   padding: 12px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
   background: var(--color-background-subtle);
   overflow: hidden;
 }
@@ -2474,7 +2474,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 10px 14px;
   padding: 10px 14px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
+  border: 0;
   background: var(--color-background-subtle);
 }
 
@@ -2516,7 +2516,7 @@ dialog.modal-window.cp-detail-dialog {
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 0;
   font-size: 12px;
   color: var(--color-text-primary);
 }
@@ -2549,7 +2549,7 @@ dialog.modal-window.cp-detail-dialog {
   min-width: 0;
   max-width: 100%;
   border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
+  border: 0;
   background: var(--color-surface);
 }
 
@@ -2633,7 +2633,7 @@ dialog.modal-window.cp-detail-dialog {
   gap: 5px;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-md);
@@ -3144,7 +3144,7 @@ dialog.cp-pantone-dialog::backdrop {
   gap: 6px;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -3207,7 +3207,7 @@ dialog.cp-pantone-dialog::backdrop {
 
 .cp-conv-reset-alpha {
   padding: 2px 8px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -3226,7 +3226,7 @@ dialog.cp-pantone-dialog::backdrop {
   width: 100%;
   height: 10px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   cursor: pointer;
 }
 
@@ -3282,7 +3282,7 @@ dialog.cp-pantone-dialog::backdrop {
   gap: 10px;
   padding: 8px 10px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border: 0;
   border-radius: var(--radius-control);
   min-width: 0;
 }
@@ -3430,7 +3430,7 @@ dialog.cp-pantone-dialog::backdrop {
   height: 40px;
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -3452,7 +3452,7 @@ dialog.cp-pantone-dialog::backdrop {
   height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -3525,7 +3525,7 @@ dialog.cp-pantone-dialog::backdrop {
   width: 100%;
   min-width: 0;
   background: var(--color-background-subtle);
-  border: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border: 0;
   border-radius: var(--radius-card);
   box-sizing: border-box;
 }
@@ -3574,7 +3574,7 @@ dialog.cp-pantone-dialog::backdrop {
   height: 26px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -3673,7 +3673,7 @@ dialog.cp-pantone-dialog::backdrop {
   gap: 5px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -3725,7 +3725,7 @@ dialog.cp-pantone-dialog::backdrop {
   flex-direction: column;
   gap: 2px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border-strong, var(--color-input-border));
+  border: 0;
   border-radius: var(--radius-card);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
@@ -3736,7 +3736,8 @@ dialog.cp-pantone-dialog::backdrop {
   gap: 8px;
   padding: 6px 8px 8px;
   margin-bottom: 2px;
-  border-bottom: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border-bottom: 0;
+  box-shadow: var(--shadow-floating);
 }
 
 .cp-tray-popover-dot {
@@ -3798,9 +3799,10 @@ dialog.cp-pantone-dialog::backdrop {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   padding: 4px 2px;
-  border-top: 1px solid var(--color-border-subtle, var(--color-input-border));
-  border-bottom: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border-top: 0;
+  border-bottom: 0;
   margin: 2px 0;
+  box-shadow: var(--shadow-floating);
 }
 
 .cp-tray-popover-mini {
@@ -3847,7 +3849,7 @@ dialog.cp-pantone-dialog::backdrop {
   width: 34px;
   height: 34px;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   cursor: pointer;
@@ -4587,7 +4589,7 @@ dialog.cp-hm-dialog {
 
 .cp-hm-header {
   padding: 14px 20px;
-  border-bottom: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border-bottom: 0;
 }
 
 .cp-hm-body {
@@ -4623,7 +4625,7 @@ dialog.cp-hm-dialog {
   padding: 12px;
   text-align: left;
   background: var(--color-background-subtle);
-  border: 1.5px solid var(--color-border-subtle, var(--color-input-border));
+  border: 0;
   border-radius: var(--radius-card);
   cursor: pointer;
   min-width: 0;
@@ -4632,6 +4634,7 @@ dialog.cp-hm-dialog {
 
 .cp-hm-card:hover {
   background: var(--color-surface-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .cp-hm-card.is-selected {
@@ -4672,7 +4675,7 @@ dialog.cp-hm-dialog {
   height: 22px;
   border-radius: 5px;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border: 0;
 }
 
 .cp-hm-card-swatch {
@@ -4726,7 +4729,7 @@ dialog.cp-hm-dialog {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border-top: 0;
   background: var(--color-surface);
 }
 
@@ -4831,7 +4834,7 @@ dialog.cp-hm-dialog {
   gap: 4px;
   padding: 3px;
   background: var(--color-background-subtle);
-  border: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border: 0;
   border-radius: var(--radius-control);
   flex-shrink: 0;
 }
@@ -4843,7 +4846,7 @@ dialog.cp-hm-dialog {
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -4924,7 +4927,7 @@ dialog.cp-hm-dialog {
   gap: 2px;
   padding: 2px;
   background: var(--color-surface);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
 }
 
@@ -4932,7 +4935,7 @@ dialog.cp-hm-dialog {
   height: 26px;
   min-width: 42px;
   padding: 0 8px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 5px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -4959,7 +4962,7 @@ dialog.cp-hm-dialog {
   gap: 4px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -5160,7 +5163,7 @@ dialog.cp-hm-dialog {
   gap: 6px;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -5285,7 +5288,7 @@ dialog.cp-hm-dialog {
   width: 32px;
   height: 32px;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   cursor: pointer;
@@ -5296,7 +5299,7 @@ dialog.cp-hm-dialog {
   height: 32px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -5312,8 +5315,7 @@ dialog.cp-hm-dialog {
 .cp-param-icon-btn.is-active {
   background: var(--color-surface-active);
   color: var(--color-accent-foreground);
-  border-color: var(--color-accent-foreground);
-}
+  }
 
 .cp-param-inputs {
   display: flex;
@@ -5348,7 +5350,7 @@ dialog.cp-hm-dialog {
   height: 36px;
   padding: 0 8px;
   background: var(--color-surface);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   min-width: 0;
 }
@@ -5398,7 +5400,7 @@ dialog.cp-hm-dialog {
   gap: 2px;
   padding: 2px 6px;
   background: var(--color-surface);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 5px;
 }
 
@@ -5423,7 +5425,7 @@ dialog.cp-hm-dialog {
   width: 100%;
   height: 12px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-input-border);
+  border: 0;
   cursor: pointer;
 }
 
@@ -5451,7 +5453,7 @@ dialog.cp-hm-dialog {
 
 .cp-param-footer {
   padding-top: 4px;
-  border-top: 1px solid var(--color-border-subtle, var(--color-input-border));
+  border-top: 0;
 }
 
 .cp-param-promote-btn {
@@ -5462,7 +5464,7 @@ dialog.cp-hm-dialog {
   width: 100%;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -5474,8 +5476,7 @@ dialog.cp-hm-dialog {
 
 .cp-param-promote-btn:hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-primary);
-}
+  }
 
 @media (max-width: 900px) {
   .cp-gen-split {
@@ -5499,7 +5500,7 @@ dialog.cp-hm-dialog {
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   width: 100%;
@@ -5529,7 +5530,7 @@ dialog.cp-hm-dialog {
   gap: 5px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -5684,7 +5685,7 @@ dialog.cp-hm-dialog {
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1.5px dashed var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-background-subtle);
   color: var(--color-text-secondary);
@@ -5694,7 +5695,6 @@ dialog.cp-hm-dialog {
 
 .cp-rail-add-slot:hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-primary);
   color: var(--color-text-primary);
 }
 
@@ -5704,7 +5704,7 @@ dialog.cp-hm-dialog {
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -5718,7 +5718,7 @@ dialog.cp-hm-dialog {
   height: 36px;
   flex-shrink: 0;
   padding: 0 10px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
   min-width: 0;
 }
@@ -5739,7 +5739,7 @@ dialog.cp-hm-dialog {
 .cp-qe-tab {
   height: 26px;
   padding: 0 8px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 5px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -5758,8 +5758,7 @@ dialog.cp-hm-dialog {
 .cp-qe-tab.is-active {
   background: var(--color-surface);
   color: var(--color-text-primary);
-  border-color: var(--color-border);
-}
+  }
 
 .cp-qe-actions {
   display: inline-flex;
@@ -5774,7 +5773,7 @@ dialog.cp-hm-dialog {
   gap: 4px;
   height: 26px;
   padding: 0 8px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 5px;
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -5787,8 +5786,7 @@ dialog.cp-hm-dialog {
 
 .cp-qe-btn:hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .cp-qe-code {
   margin: 0;

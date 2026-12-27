@@ -7,7 +7,7 @@
   --modal-foreground: var(--color-text-heading);
   --modal-muted-foreground: var(--color-text);
   --modal-border: var(--color-border-floating);
-  --modal-shadow: none;
+  --modal-shadow: var(--shadow-modal);
   --modal-overlay: var(--overlay-dark);
   --modal-dot-red: var(--color-error);
   --modal-dot-yellow: var(--color-warning);
@@ -30,7 +30,7 @@ dialog.modal-window {
   max-width: calc(100vw - 48px);
   max-height: calc(100dvh - 48px);
   padding: var(--modal-padding);
-  border: 1px solid var(--modal-border);
+  border: 0;
   border-radius: var(--modal-radius);
   background: var(--modal-background);
   color: var(--modal-foreground);

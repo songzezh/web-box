@@ -22,7 +22,7 @@
   gap: 10px;
   min-height: 38px;
   padding: 2px 0 8px;
-  border-bottom: 1px solid var(--cds-border-subtle);
+  border-bottom: 0;
   flex-wrap: wrap;
 }
 
@@ -39,8 +39,8 @@
 .cp-segmented {
   display: inline-flex;
   align-items: center;
-  background: var(--cds-background);
-  border: 1px solid var(--cds-border-subtle);
+  background: var(--color-surface);
+  border: 0;
   border-radius: 0;
   height: 30px;
 }
@@ -88,9 +88,9 @@
 .cp-select {
   height: 30px;
   padding: 0 8px;
-  background: var(--cds-background);
+  background: var(--color-surface);
   color: var(--cds-text-primary);
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   border-radius: 0;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -100,7 +100,7 @@
 }
 
 .cp-select:focus {
-  border-color: var(--cds-focus);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 /* Lightweight buttons */
@@ -111,9 +111,9 @@
   gap: 5px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   border-radius: 0;
-  background: var(--cds-background);
+  background: var(--color-surface);
   color: var(--cds-text-primary);
   font-size: 12px;
   font-weight: 500;
@@ -149,7 +149,7 @@
   z-index: 40;
   min-width: 260px;
   background: var(--color-bg);
-  border: 1px solid var(--color-border-floating);
+  border: 0;
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-floating);
   display: flex;
@@ -164,12 +164,13 @@
   width: 100%;
   padding: 8px 12px;
   border: none;
-  border-bottom: 1px solid var(--cds-border-subtle);
+  border-bottom: 0;
   background: transparent;
   color: var(--cds-text-primary);
   font-size: 12px;
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--shadow-floating);
 }
 
 .cp-dropdown-item:last-child {
@@ -195,7 +196,7 @@
   gap: 12px;
   padding: 16px;
   background: var(--cds-layer-01);
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   border-radius: 0;
   min-width: 0;
 }
@@ -210,10 +211,10 @@
   width: 100%;
   height: 48px;
   padding: 0 14px;
-  background: var(--cds-background);
+  background: var(--color-surface);
   color: var(--cds-text-primary);
-  border: 1px solid var(--cds-border-subtle);
-  border-bottom: 2px solid var(--cds-border-subtle);
+  border: 0;
+  border-bottom: 0;
   border-radius: 0;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -223,7 +224,7 @@
 }
 
 .cp-expr-input:focus {
-  border-bottom-color: var(--cds-focus);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .cp-expr-input.has-error {
@@ -259,14 +260,13 @@
   gap: 2px;
   padding: 6px 8px;
   background: var(--cds-background);
-  border: 1px solid var(--cds-border-subtle);
-  border-top: 2px solid transparent;
+  border: 0;
+  border-top: 0;
   min-width: 0;
   transition: border-color 120ms ease, background-color 120ms ease;
 }
 
 .cp-ruler-cell.is-active {
-  border-top-color: var(--color-accent);
   background: var(--color-accent-subtle);
 }
 
@@ -302,8 +302,8 @@
   gap: 12px;
   padding: 12px 14px;
   background: var(--cds-background);
-  border: 1px solid var(--cds-border-subtle);
-  border-left: 3px solid var(--color-accent);
+  border: 0;
+  border-left: 0;
   flex-wrap: wrap;
 }
 
@@ -335,7 +335,7 @@
   align-items: center;
   padding: 1px 6px;
   background: var(--cds-layer-01);
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11.5px;
@@ -352,7 +352,7 @@
 .cp-empty-hint {
   padding: 12px 14px;
   background: var(--cds-background);
-  border: 1px dashed var(--cds-border-subtle);
+  border: 0;
   font-size: 12.5px;
   color: var(--cds-text-secondary);
 }
@@ -362,7 +362,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 10px 12px;
-  border-left: 3px solid var(--cds-support-error);
+  border-left: 0;
   background: color-mix(in srgb, var(--cds-support-error) 8%, var(--cds-background));
   font-size: 12.5px;
   color: var(--cds-text-primary);
@@ -399,7 +399,7 @@
   gap: 12px;
   padding: 16px;
   background: var(--cds-layer-01);
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   border-radius: 0;
   min-width: 0;
 }
@@ -441,13 +441,13 @@
   font-size: 11.5px;
   font-weight: 400;
   color: var(--cds-text-secondary);
-  background: var(--cds-background);
-  border-bottom: 1px solid var(--cds-border-subtle);
+  background: var(--color-surface);
+  border-bottom: 0;
 }
 
 .cp-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid var(--cds-border-subtle);
+  border-bottom: 0;
   color: var(--cds-text-primary);
   vertical-align: middle;
 }
@@ -465,8 +465,8 @@
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   padding: 1px 6px;
-  background: var(--cds-background);
-  border: 1px solid var(--cds-border-subtle);
+  background: var(--color-surface);
+  border: 0;
   color: var(--color-accent);
   white-space: nowrap;
 }
@@ -477,8 +477,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  background: var(--cds-background);
-  border: 1px solid var(--cds-border-subtle);
+  background: var(--color-surface);
+  border: 0;
 }
 
 .cp-syntax-title {
@@ -511,7 +511,7 @@
   text-align: center;
   padding: 1px 4px;
   background: var(--cds-layer-01);
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
 }
 
 .cp-syntax-note {
@@ -537,7 +537,7 @@
 .cp-runs-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--cds-border-subtle);
+  border: 0;
   background: var(--cds-background);
 }
 
@@ -547,7 +547,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--cds-border-subtle);
+  border-bottom: 0;
   transition: background-color 100ms ease;
 }
 
@@ -614,7 +614,7 @@
   letter-spacing: 0.3px;
   color: var(--color-accent);
   background: var(--color-accent-subtle);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border: 0;
   white-space: nowrap;
 }
 
@@ -652,7 +652,7 @@
   gap: 3px;
   height: 24px;
   padding: 0 6px;
-  border: 1px solid transparent;
+  border: 0;
   background: transparent;
   color: var(--cds-text-secondary);
   font-size: 11px;
@@ -662,11 +662,9 @@
 
 .cp-icon-btn:hover {
   background: var(--cds-layer-01);
-  border-color: var(--cds-border-subtle);
   color: var(--cds-text-primary);
 }
 
 .cp-icon-btn.is-link:hover {
   color: var(--color-accent);
-  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--cds-border-subtle));
-}
+  }

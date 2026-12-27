@@ -2,7 +2,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-- **视觉基调**：融合传统铸造工艺的清廉与金属锐利感。采用 **纯白 `#ffffff`** 背景与 **纯黑 `#000000`** 文字的高对比基调，辅以 **能作金 `#b48c0f`** 作为唯一品牌强调色。全站完全扁平（无阴影、`0px` 直角为主），通过背景灰阶切换建立空间层次。
+- **视觉基调**：融合传统铸造工艺的清廉与金属锐利感。采用 **纯白 `#ffffff`** 背景与 **纯黑 `#000000`** 文字的高对比基调，辅以 **能作金 `#b48c0f`** 作为唯一品牌强调色。全站推行 **去框线（Borderless）** 与 `0px` 直角几何，原则上不使用常规边框与分割线，改为通过 **背景色块阶梯（Tonal Surface）**、**留白间隔（Spacing / Gap）** 与 **按需克制阴影阶梯（Elevation Tokens）** 建立清晰的空间层次。
 - **双字体秩序（Noto 字族统一）**：全站统一使用 **Noto 字族**（西文 Noto 前置 + CJK Noto 承接），标题与装饰性文字采用 **Noto 衬线（`Noto Serif` + `Noto Serif SC`）**，正文与工具 UI 控件采用 **Noto 无衬线（`Noto Sans` + `Noto Sans SC`）**，代码与指标采用 **`Noto Sans Mono`**。
 - **中英文混排字距收敛**：超宽字距（`0.2em–0.35em`）**仅限纯中文/日文展示性大标题**按需使用；常规标题、品牌词（如 `Web Box`）、英文工具名、顶部导航、按钮、徽章及正文统一收敛至 `normal`～`0.08em`，杜绝英文字母被“拆散”。
 - **密度与节奏（场景分级）**：
@@ -24,9 +24,9 @@
 
 #### Neutral（中性色与表面层级）
 
-- **Background** (`#ffffff`)：主页面与工作区纯白背景。
-- **Section Gray** (`#f0f0f0`)：次级区块、侧边栏、浅灰分组背景。
-- **Light Gray** (`#e6e6e6`)：横幅卡片背景、1px 结构分割线与次级边框。
+- **Background** (`#ffffff`)：Level 0 主页面与工作区纯白背景。
+- **Section Gray** (`#f0f0f0`)：Level 1 次级区块、侧边栏、工具栏、静态卡片与输入框填充底色。
+- **Light Gray** (`#e6e6e6`)：Level 2 嵌套子卡、悬停态与次级强调底色（`--color-border` 仅作为兼容变量与极少数例外保留）。
 - **Badge Gray** (`#888888`)：常规徽章背景与弱化辅助文字。
 - **NS Blue Gray** (`#c2d5db`)：淡青灰标签/特殊徽章底色（配 `#000000` 文字）。
 
@@ -41,9 +41,9 @@
 
 `web-toolbox` 支持全局亮/暗黑模式切换。暗黑模式延续高对比漆黑与提亮金属金：
 
-- **Dark Canvas** (`#0d0d0d`)：暗色主背景（漆黑铸铁感）
-- **Dark Surface** (`#171717` / `#222222`)：侧边栏、卡片、工具栏分层底色
-- **Dark Border** (`#2e2e2e`)：1px 细腻分割线；悬浮层边框 `#4a4a4a`
+- **Dark Canvas** (`#0d0d0d`)：Level 0 暗色主背景（漆黑铸铁感）
+- **Dark Surface** (`#171717` / `#222222`)：Level 1 / Level 2 侧边栏、卡片、输入框与悬浮分层底色
+- **Dark Subtle Edge** (`rgba(255, 255, 255, 0.06–0.08)`)：仅内嵌于暗黑模式 `--shadow-floating` / `--shadow-modal` 阴影中，防止浮层与暗底融边
 - **Dark Text Primary** (`#f5f5f5`)：高对比主文字
 - **Dark Text Muted** (`#999999`)：辅助说明与次级标签
 - **Dark Accent Gold** (`#d4a820`)：提亮后的 Nousaku Gold，确保暗底 WCAG 对比度达标
@@ -111,9 +111,9 @@
 * Hover: `#262626`
 
 
-* **Outline / Ghost（轻量操作与工具栏按钮）**：
-* Background: `transparent` | Text: `#000000` | Border: `1px solid #e6e6e6` | Radius: `0px` | Weight: `200`
-* Hover: `border-color: #000000` 或文字切换为 `#b48c0f`
+* **Secondary / Ghost（轻量操作与工具栏按钮 — 去框线）**：
+* Background: `#f0f0f0`（Ghost 态 `transparent`）| Text: `#000000` | Border: `none` | Radius: `0px` | Weight: `200`
+* Hover: `#e6e6e6` 或文字切换为 `#b48c0f`
 
 
 * **Nav Pill（唯一圆角例外）**：
@@ -122,31 +122,40 @@
 
 * **尺寸分层**：桌面端工具栏紧凑按钮高度 `28px–32px`（内边距 `4px 12px`）；移动端触摸按钮与独立展示型 CTA 保持 `≥ 44px` 可点击高度。
 
-### 4.2 Inputs & Textareas
+### 4.2 Inputs & Textareas（去框线纯色块填充）
 
 * Font: `var(--font-sans)`（代码/数据输入框使用 `var(--font-mono)`）| Size: `13.3px–14px` | Weight: `400`
-* Background: `#ffffff` | Text: `#000000` | Border: `1px solid #000000`（次级搜索框可用 `1px solid #e6e6e6`）| Border Radius: **`0px`**
-* Focus: `border-color: #b48c0f`（克制金色焦点边框，无外发光）
+* Background: 白底画布内使用 `--color-surface`（`#f0f0f0` / 暗色 `#171717`），灰底面板内使用 `--color-bg`（`#ffffff` / 暗色 `#0d0d0d`）或 `--color-surface-muted` 形成嵌套反差 | Text: `--color-text` | Border: **`none`** | Border Radius: **`0px`**
+* Focus: 使用 `box-shadow: inset 0 -1px 0 0 var(--color-primary)` 呈现底部 `1px` 金色指示线（不占盒模型尺寸、零抖动，无外发光）
 
-### 4.3 Cards, Badges & Panels
+### 4.3 Cards, Badges, Tabs & Panels（去框线色块 + 按需阴影）
 
-* **Cards & Workspace Panels**：完全扁平（`box-shadow: none`），`border-radius: 0px`。通过底色阶梯（`#ffffff` / `#f0f0f0` / `#e6e6e6`）与 `1px solid #e6e6e6` 细线建立边界。
-* **Badges & Tags**：`font-size: 11px`、`font-weight: 400`、`padding: 4px 10px`、`border-radius: 0px`。支持黑底白字（`#000000`）、灰底白字（`#888888`）与青灰底黑字（`#c2d5db`）。
+* **Static Panels & Sidebars**：去除外框线（`border: 0`），采用 `--color-surface` 色块底 + `--shadow-none`，相邻区域以 `gap`（`8px` / `12px` / `16px` / `24px`）与 `padding` 分隔。
+* **Interactive Cards（工具卡、资源卡等）**：去除 `border`，采用 `--color-surface` 色块底；悬停时按需切换底色并叠加 `--shadow-sm` / `--shadow-md`（`transition: box-shadow 150ms ease, background-color 150ms ease`），**严禁**悬停时临时增减边框。
+* **Tabs & Segmented Controls**：去除外框线，采用 `--color-surface` 底色容器 + 激活项反差色块（`--color-bg` 配 `--shadow-sm` 或反色），保持固定字重与 **0px 布局抖动**。
+* **Badges & Tags**：`font-size: 11px`、`font-weight: 400`、`padding: 4px 10px`、`border-radius: 0px`，无边框。支持黑底白字（`#000000`）、灰底白字（`#888888`）与青灰底黑字（`#c2d5db`）。
 * **纯色预览圆点（例外）**：仅配色工具中的纯色选择圆点（Color Swatch Dots）允许使用 `border-radius: 50%`。
 
 ---
 
-## 5. Depth & Elevation
+## 5. Depth & Elevation（色块阶梯 + 留白间隔 + 按需阴影）
 
-全站坚持 **绝对扁平（Zero Box-Shadow）**，以背景色阶梯与锐利 1px 边框表达层级：
+全站确立 **「原则上不使用框线，以背景色块阶梯 + 留白间隔为主，按元素层级按需叠加克制阴影」** 的层次体系：
 
-| Level | Expression | 用途 |
-| --- | --- | --- |
-| 0 | `#ffffff`（暗色 `#0d0d0d`） | 主页面与常规内容背景 |
-| 1 | `#f0f0f0`（暗色 `#171717`）+ `1px solid #e6e6e6` | 侧边栏、次级分区、工具栏边界 |
-| 1.5 | `#ffffff` + **`1px solid #000000`**（暗色 `#4a4a4a`） | 头部下拉导航菜单、Popover、Tooltip 等无遮罩悬浮层（直角 `0px`，无阴影，靠高对比黑边与底层分离） |
-| 2 | `#e6e6e6`（暗色 `#222222`） | 横幅卡片、强调底板 |
-| 3 | `#000000` / `rgba(0, 0, 0, 0.45)` overlay | Footer、深色 CTA、模态框暗色遮罩（模态框外框 `0px` 直角） |
+| Level | Surface & Elevation | 阴影令牌 | 用途 |
+| --- | --- | --- | --- |
+| 0 | `--color-bg`（`#ffffff` / 暗色 `#0d0d0d`） | `--shadow-none` | 主画布与常规阅读背景 |
+| 1 | `--color-surface`（`#f0f0f0` / 暗色 `#171717`） | `--shadow-none` | 侧边栏、工具栏、静态卡片与常规分组容器 |
+| 1.5 | `--color-bg` / `--color-surface` | `--shadow-sm` | 全局置顶 Header、激活态 Tab/分段项、轻量浮起条 |
+| 2 | `--color-surface-muted`（`#e6e6e6` / `#222222`）或 `--color-bg` | `--shadow-md` | 可点击卡片悬停增强、置顶操作条、嵌套子卡 |
+| 2.5 | `--color-bg`（暗色自带 `1px` 极微弱内嵌高光防融边） | `--shadow-floating` | 无遮罩悬浮层（头部下拉菜单、Popover、Tooltip、Toast） |
+| 3 | `--color-bg` + `rgba(0, 0, 0, 0.45)` overlay | `--shadow-modal` | 模态框（Modal / Dialog）与移动端滑出抽屉 |
+
+### 允许保留极简线条的严格例外（仅限 3 类）
+
+1. **无障碍焦点态（Focus）**：键盘聚焦时使用 `focus-visible` 的 `1px` 主色 `outline`（`--color-primary`），不占盒模型尺寸、零抖动。
+2. **输入控件聚焦提示**：`input` / `textarea` / `select` 默认无边框纯色块填充，聚焦时允许通过底部 `1px` 金色指示线（`inset 0 -1px 0 0 var(--color-primary)`）或底色微调提示。
+3. **色彩/渐变类工具的纯色块防融底**：配色工具、渐变实验室中的纯白/纯黑预览色块及色轮控制点允许保留极淡内描边，防止纯白色块在纯白背景上消失。
 
 ---
 
@@ -223,12 +232,15 @@
   --letter-spacing-cjk-display: 0.25em;
   --letter-spacing-body: normal;
 
-  /* Shape & Elevation (Flat) */
+  /* Shape & Elevation (Borderless + On-Demand Elevation) */
   --radius-control: 0px;
   --radius-card: 0px;
   --radius-pill: 30px;
   --shadow-none: none;
-  --shadow-floating: none;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
   --overlay-dark: rgba(0, 0, 0, 0.45);
 }
 
@@ -256,6 +268,13 @@
   --color-error-bg: rgba(217, 107, 100, 0.14);
   --color-warning: #d4a820;
   --color-warning-bg: rgba(212, 168, 32, 0.14);
+
+  /* Elevation & Shadows - Dark */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 ```
@@ -281,7 +300,7 @@
 * 亮色背景统一使用 **纯白 `#ffffff`**，主文字使用 **纯黑 `#000000`**，辅以 `#f0f0f0` / `#e6e6e6` 灰阶分层
 * 标题与装饰文本使用 **Noto 衬线体 + `weight 200`**（常规标题 `0.08em`，品牌/卡片 `normal`～`0.04em`，仅纯 CJK 展示大标题按需 `0.2em–0.35em`）；正文与 UI 使用 **Noto 无衬线体 + `weight 200` + `letter-spacing: normal`**
 * 主 CTA 与链接使用 **Nousaku Gold `#b48c0f`** + **`border-radius: 0px`** 直角；深色 CTA 使用 `#000000`
-* 坚持 **绝对扁平（`box-shadow: none`）**，靠背景色阶与 1px 边框建立层次
+* 坚持 **去框线（Borderless）**，优先以背景色块阶梯（`--color-bg` / `--color-surface` / `--color-surface-muted`）与留白间隔建立空间层次，并按需叠加语义阴影阶梯（`--shadow-sm` / `--shadow-md` / `--shadow-floating` / `--shadow-modal`）
 * 工具页严格执行 **禁用大号标题、单行紧凑工具栏、`scrollbar-gutter: stable` 零抖动、固定尺寸模态框、Sticky Footer 与纯内存零持久化**
 
 ### Don't（禁止）
@@ -289,29 +308,31 @@
 * **禁止**对包含英文单词的 UI 元素（品牌词、英文工具名、导航、按钮、徽章、Caption）或全局 `h1`/`h2`/`h3` 施加 `≥ 0.15em` 的宽字距，**禁止**给无衬线正文施加宽字距
 * **禁止**在常规正文与 UI 中滥用粗体（`weight 300+` 仅限特定标题、输入框、徽章与 Nav Pill）
 * **禁止**启用 `font-feature-settings: "palt"`
-* **禁止**使用 `box-shadow` 投影，**禁止**给 CTA/卡片/输入框/徽章添加圆角（仅 Nav Pill `30px` 与纯色预览圆点 `50%` 例外）
+* **禁止**在卡片、布局分栏、工具栏、侧边栏、模态框与分组容器上堆砌常规边框或 `<hr>` 分割线（仅保留焦点 `outline`、输入框聚焦底部 1px 提示线与纯色块防融底描边 3 类例外）；**禁止**在业务页面硬编码杂乱 `box-shadow` 值；**禁止**给 CTA/卡片/输入框/徽章添加圆角（仅 Nav Pill `30px` 与纯色预览圆点 `50%` 例外）
 * **禁止**将 `#b48c0f` 作为大面积背景色，**禁止**在亮色模式下使用暖米白/暖灰底色破坏纯白锐利感
-* **禁止**在工具页顶部放置大号工具标题或大段说明文字，**禁止**切换 Tab/模式时出现任何布局抖动
+* **禁止**在工具页顶部放置大号工具标题或大段说明文字，**禁止**切换 Tab/模式或悬停卡片时通过增减边框引发任何布局抖动
 
 ---
 
 ## 10. Agent Prompt Guide（AI 协作速查）
 
 ```text
-System: web-toolbox (NOUSAKU Visual System Edition)
-Light Palette: #ffffff Canvas | #000000 Text/Dark CTA | #b48c0f Nousaku Gold (CTA & Links only)
-Light Neutrals: #f0f0f0 Section | #e6e6e6 Banner/Border | #888888 Badge Gray | #c2d5db NS Blue Gray
+System: web-toolbox (NOUSAKU Borderless Tonal Edition)
+Light Palette: #ffffff Canvas (L0) | #f0f0f0 Surface (L1) | #e6e6e6 Muted (L2) | #000000 Text/Dark CTA | #b48c0f Nousaku Gold (CTA & Links only)
+Light Neutrals: #888888 Badge Gray | #c2d5db NS Blue Gray
 Muted Semantic (Tools): Success #2e6b4e/#eef5f1 | Error #a63a33/#faf0ef | Warning #8f650b/#f9f5e8
-Dark Mode: #0d0d0d Canvas | #171717 Surface | #f5f5f5 Text | #d4a820 Gold | #2e2e2e Border
+Dark Mode: #0d0d0d Canvas (L0) | #171717 Surface (L1) | #222222 Muted (L2) | #f5f5f5 Text | #d4a820 Gold
 Fonts (Noto Family, Latin first + CJK fallback):
   - Headings/Decorative: "Noto Serif", "Noto Serif SC", "Noto Serif JP", serif (ls 0.08em; 0.05em mobile; 0.2em-0.35em pure CJK display only)
   - Body/UI: "Noto Sans", "Noto Sans SC", "Noto Sans JP", sans-serif (ls normal; English/UI never >= 0.15em)
   - Code/Data: "Noto Sans Mono", monospace + tabular-nums
 Typography: Global weight 200 (400 only for badges/inputs/nav pill) | Body 14px / lh 2.0 (1.6 in dense toolbars) | NO palt
-Shape & Depth: Completely flat (box-shadow: none) | border-radius: 0px everywhere (except Nav Pill 30px & color swatch dots 50%) | Floating menus: 1px solid #000000
+Shape & Depth: Borderless by default (Tonal Surface + Spacing/Gap); border-radius: 0px (except Nav Pill 30px & color swatch dots 50%)
+  - Elevation Tokens: --shadow-none | --shadow-sm (header/active tab) | --shadow-md (card hover) | --shadow-floating (dropdown/popover/toast) | --shadow-modal (dialog/drawer)
+  - Strict Line Exceptions (3 only): focus-visible outline | input focus inset 1px bottom line | pure white/black color swatch anti-blend inner stroke
 Engineering Rules:
   - Viewport-First: NO large tool/module page titles; single-line compact toolbar (<=44px, buttons 28-32px desktop, >=44px mobile); ? ToolHelpButton
-  - Zero Layout Shift: scrollbar-gutter: stable, w-full min-w-0, fixed weight/border on tabs
+  - Zero Layout Shift: scrollbar-gutter: stable, w-full min-w-0, fixed weight on tabs, never toggle borders on hover
   - Fixed-Size Modal: flex-col overflow-hidden + shrink-0 header/footer + flex-1 min-h-0 overflow-y-auto
   - Architecture: Global Sticky Footer, Dark Mode support, Pure-memory zero persistence, sync toolGuides & docs
 ```

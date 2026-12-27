@@ -51,7 +51,7 @@
   gap: 6px 10px;
   min-height: 42px;
   padding: 5px 10px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
 }
@@ -77,7 +77,7 @@
   gap: 5px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -89,8 +89,7 @@
 
 .jsv-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .jsv-btn:disabled {
   opacity: 0.48;
@@ -105,7 +104,6 @@
 
 .jsv-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-on-cta);
 }
 
@@ -128,7 +126,6 @@
 
 .jsv-btn--toggle.is-active {
   background: var(--color-surface-active);
-  border-color: var(--color-accent-foreground);
   color: var(--color-accent-foreground);
 }
 
@@ -148,7 +145,7 @@
 .jsv-select {
   height: 30px;
   padding: 0 8px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -168,7 +165,7 @@
   gap: 6px;
   height: 30px;
   padding: 0 8px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -199,7 +196,7 @@
   z-index: 40;
   min-width: 240px;
   padding: 4px;
-  border: 1px solid var(--color-border-floating);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-bg);
   box-shadow: var(--shadow-floating);
@@ -234,7 +231,7 @@
   gap: 6px 10px;
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
   font-size: 13px;
@@ -312,7 +309,7 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--jsv-info-border);
+  border: 0;
   background: var(--jsv-info-bg);
   color: var(--color-info);
   font-size: 12px;
@@ -332,7 +329,7 @@
   font-variant-numeric: tabular-nums;
   background: var(--color-surface);
   color: var(--color-danger);
-  border: 1px solid var(--jsv-error-border);
+  border: 0;
   cursor: pointer;
   line-height: 1.45;
   white-space: nowrap;
@@ -341,7 +338,6 @@
 
 .jsv-shell .jsv-pos-btn:hover {
   background: var(--color-danger);
-  border-color: var(--color-danger);
   color: var(--color-on-cta);
 }
 
@@ -362,14 +358,14 @@
   flex-direction: column;
   min-width: 0;
   min-height: 340px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
 }
 
 .jsv-pane:focus-within {
-  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .jsv-pane-header {
@@ -380,7 +376,7 @@
   gap: 6px 8px;
   min-height: 38px;
   padding: 5px 10px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -458,7 +454,7 @@
 .jsv-errors-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--jsv-error-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -500,7 +496,7 @@
 .jsv-errors-truncated-pill {
   padding: 1px 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--jsv-error-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-danger);
   font-size: 11.5px;
@@ -512,7 +508,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  border-top: 1px solid var(--jsv-error-border);
+  border-top: 0;
 }
 
 .jsv-filter-bar {
@@ -527,7 +523,7 @@
   min-width: 160px;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -563,7 +559,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-background-subtle);
   font-size: 12.5px;
@@ -599,7 +595,7 @@
   padding: 1px 7px;
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 400;
@@ -613,7 +609,7 @@
   padding: 1px 7px;
   border-radius: var(--radius-control);
   background: var(--jsv-error-bg);
-  border: 1px solid var(--jsv-error-border);
+  border: 0;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 400;

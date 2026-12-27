@@ -14,22 +14,20 @@
   min-width: 0;
   padding: 12px 14px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   color: var(--color-text-heading);
   cursor: pointer;
-  /* The reveal is clipped to the flat card surface. */
-  box-shadow: none;
-  transition: border-color 200ms ease, background-color 200ms ease;
+  box-shadow: var(--shadow-none);
+  transition: box-shadow 150ms ease, background-color 150ms ease;
 }
 
 
 @media (hover: hover) and (pointer: fine) {
   .wb-tool-card:hover {
-    border-color: var(--color-border-strong);
     background: var(--color-bg);
-    box-shadow: none;
+    box-shadow: var(--shadow-md);
   }
 }
 

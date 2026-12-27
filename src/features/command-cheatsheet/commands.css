@@ -75,7 +75,7 @@
     flex: 1;
     height: 40px;
 
-    border: 1px solid var(--color-input-border);
+    border: 0;
 
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
@@ -129,7 +129,7 @@
 .command-sheet .command-subcategory-chip {
     min-height: 32px;
     padding: 4px 10px;
-    border: 1px solid var(--cds-border-subtle);
+    border: 0;
     border-radius: var(--radius-control);
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
@@ -145,7 +145,6 @@
 }
 
 .command-sheet .command-subcategory-chip[aria-pressed="true"] {
-    border-color: var(--cds-link-primary);
     background: var(--cds-selected);
     color: var(--cds-link-primary);
 }
@@ -179,7 +178,7 @@
     gap: 16px;
     padding: 4px 0 6px;
     margin-bottom: 4px;
-    border-bottom: 1px solid var(--cds-border-subtle);
+    border-bottom: 0;
 }
 
 .command-group-heading h2 {
@@ -234,7 +233,7 @@
 .command-sheet .command-warning {
     margin-top: 8px;
     padding: 8px 12px;
-    border-left: 3px solid var(--cds-text-primary);
+    border-left: 0;
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
 }
@@ -333,13 +332,12 @@
     width: 100%;
     justify-content: space-between;
     text-align: left;
-    border-left: 3px solid transparent;
+    border-left: 0;
     background: transparent;
     color: var(--cds-text-primary);
 }
 
 .command-category-list button[aria-pressed=true] {
-    border-left-color: var(--cds-link-primary);
     background: var(--cds-selected);
 }
 
@@ -392,7 +390,7 @@
         max-width: 320px;
         min-height: 48px;
 
-        border: 1px solid var(--color-input-border);
+        border: 0;
         padding: 8px 12px;
         background: var(--cds-layer-01);
         color: var(--cds-text-primary);

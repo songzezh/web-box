@@ -78,7 +78,7 @@
   gap: 6px 10px;
   min-height: 44px;
   padding: 5px 10px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
 }
@@ -103,7 +103,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
@@ -115,7 +115,7 @@
   gap: 5px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid transparent;
+  border: 0;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 12.5px;
@@ -133,8 +133,7 @@
 .td-seg-btn.is-active {
   background: var(--color-primary);
   color: var(--color-on-primary);
-  border-color: var(--color-primary);
-}
+  }
 
 /* Compact buttons with fixed font-weight 500 */
 .td-btn {
@@ -144,7 +143,7 @@
   gap: 5px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 12.5px;
@@ -156,8 +155,7 @@
 
 .td-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .td-btn:disabled {
   opacity: 0.45;
@@ -192,7 +190,6 @@
 
 .td-btn--toggle.is-active {
   background: var(--color-surface-active);
-  border-color: var(--color-accent-foreground);
   color: var(--color-accent-foreground);
 }
 
@@ -209,14 +206,14 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
 }
 
 .td-input-pane:focus-within {
-  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .td-pane-header {
@@ -226,7 +223,7 @@
   gap: 8px;
   min-height: 34px;
   padding: 4px 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -274,7 +271,7 @@
   gap: 8px;
   min-height: 38px;
   padding: 8px 12px;
-  border: 1px solid var(--td-error-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--td-error-bg);
   color: var(--color-danger);
@@ -293,7 +290,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -307,7 +304,7 @@
   gap: 8px 12px;
   min-height: 40px;
   padding: 6px 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -426,7 +423,7 @@
 }
 
 .td-split-row {
-  border-bottom: 1px solid transparent;
+  border-bottom: 0;
 }
 
 .td-split-row.is-active-hunk>td {
@@ -441,12 +438,12 @@
   user-select: none;
   color: var(--color-text-tertiary);
   background: var(--color-background-subtle);
-  border-right: 1px solid var(--color-border);
+  border-right: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .td-gutter--right-split {
-  border-left: 1px solid var(--color-border-strong);
+  border-left: 0;
 }
 
 .td-code-cell {
@@ -532,8 +529,8 @@
   text-align: center;
   background: var(--color-background-subtle);
   color: var(--color-text-tertiary);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  border-top: 0;
+  border-bottom: 0;
   font-family: inherit;
   font-size: 12px;
   user-select: none;

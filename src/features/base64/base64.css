@@ -53,7 +53,7 @@
   gap: 8px 12px;
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
 }
@@ -81,7 +81,7 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   background: var(--color-surface);
   color: var(--color-text-primary);
   font-size: 13px;
@@ -93,8 +93,7 @@
 
 .b64-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .b64-btn:disabled {
   opacity: 0.48;
@@ -109,7 +108,6 @@
 
 .b64-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-on-cta);
 }
 
@@ -132,7 +130,6 @@
 
 .b64-btn--toggle.is-active {
   background: var(--color-surface-active);
-  border-color: var(--color-accent-foreground);
   color: var(--color-accent-foreground);
 }
 
@@ -140,7 +137,7 @@
 .b64-segmented {
   display: inline-flex;
   padding: 2px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
@@ -151,7 +148,7 @@
   gap: 5px;
   height: 26px;
   padding: 0 10px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--color-text-secondary);
@@ -183,7 +180,7 @@
   gap: 6px;
   height: 30px;
   padding: 0 8px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   color: var(--color-text-secondary);
   font-size: 12.5px;
@@ -219,7 +216,7 @@
   gap: 6px 10px;
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
   font-size: 13px;
@@ -296,7 +293,7 @@
   gap: 5px;
   padding: 2px 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--b64-info-border);
+  border: 0;
   background: var(--b64-info-bg);
   color: var(--color-info);
   font-size: 12px;
@@ -325,14 +322,14 @@
   flex-direction: column;
   min-width: 0;
   min-height: 360px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
 }
 
 .b64-pane:focus-within {
-  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .b64-pane-header {
@@ -342,7 +339,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 6px 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -406,7 +403,7 @@
   gap: 8px;
   min-height: 30px;
   padding: 4px 12px;
-  border-top: 1px solid var(--color-border);
+  border-top: 0;
   background: var(--color-background-subtle);
   font-size: 12px;
   color: var(--color-text-tertiary);
@@ -433,7 +430,7 @@
   gap: 8px;
   min-height: 180px;
   padding: 20px 16px;
-  border: 1px dashed var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
   color: var(--color-text-secondary);
@@ -444,7 +441,6 @@
 
 .b64-dropzone:hover,
 .b64-dropzone.is-dragging {
-  border-color: var(--color-primary);
   background: var(--b64-info-bg);
   color: var(--color-text-primary);
 }
@@ -475,7 +471,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 8px 10px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-background-subtle);
   min-width: 0;
@@ -506,7 +502,7 @@
   flex: 1 1 auto;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -517,7 +513,7 @@
 
 .b64-download-name-input:focus {
   outline: none;
-  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
 }
 
 .b64-binary-empty {

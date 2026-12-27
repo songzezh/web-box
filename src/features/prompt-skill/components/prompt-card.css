@@ -13,7 +13,7 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--prompt-card-radius);
   color: var(--prompt-card-text);
   background: var(--prompt-card-surface);
@@ -36,6 +36,7 @@
   border: 0;
   border-radius: inherit;
   background: transparent;
+  box-shadow: var(--shadow-md);
 }
 
 .ip-card-main:focus-visible {
@@ -110,6 +111,7 @@
 .ip-page .ip-card-copy:hover {
   color: var(--cds-link-primary);
   background: var(--cds-layer-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .ip-page .ip-card-copy[data-copied=true] {
@@ -126,7 +128,7 @@
  * 开发域纯排版卡片：参考 Uiverse.io 极简排版与反色按钮结构，严格遵循系统圆角与主题变量。 */
 .ip-card-typographic {
   --prompt-card-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
@@ -211,7 +213,7 @@
   height: 40px;
   min-height: 40px;
   padding: 0 16px;
-  border: 1.5px solid var(--color-primary);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -224,7 +226,7 @@
 .ip-page .ip-card-typographic .ip-card-cta:hover {
   background: transparent;
   color: var(--color-primary);
-  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
 }
 
 .ip-page .ip-card-typographic .ip-card-cta[data-copied=true] {
@@ -240,8 +242,8 @@
 
 @media (hover:hover) {
   .ip-card-typographic:hover {
-    border-color: var(--color-border-strong);
-  }
+  box-shadow: var(--shadow-md);
+}
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -575,5 +577,6 @@
 
   .ip-card:hover {
     transform: none;
-  }
+  box-shadow: var(--shadow-md);
+}
 }

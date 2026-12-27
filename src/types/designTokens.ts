@@ -35,6 +35,8 @@ export interface UniversalDesignTokens {
   radiusLg: string;
   shadowSm: string;
   shadowMd: string;
+  shadowFloating?: string;
+  shadowModal?: string;
   spacingUnit: string;
 }
 

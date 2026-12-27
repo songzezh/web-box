@@ -56,7 +56,7 @@
   gap: 6px 10px;
   min-height: 42px;
   padding: 5px 10px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-background-subtle);
 }
@@ -81,7 +81,7 @@
 .mdp-segmented {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   overflow: hidden;
@@ -95,7 +95,7 @@
   height: 30px;
   padding: 0 10px;
   border: 0;
-  border-right: 1px solid var(--color-border);
+  border-right: 0;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 12.5px;
@@ -133,7 +133,7 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text-secondary);
@@ -143,7 +143,6 @@
 
 .mdp-icon-btn:hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
   color: var(--color-text-primary);
 }
 
@@ -155,7 +154,7 @@
   gap: 5px;
   height: 30px;
   padding: 0 9px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -168,12 +167,10 @@
 
 .mdp-btn:hover:not(:disabled) {
   background: var(--color-surface-hover);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .mdp-btn.is-active {
   background: var(--color-surface-active);
-  border-color: var(--color-accent-foreground);
   color: var(--color-accent-foreground);
 }
 
@@ -209,7 +206,7 @@
   z-index: 30;
   min-width: 210px;
   padding: 4px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: var(--shadow-floating);
@@ -250,7 +247,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid var(--mdp-error-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--mdp-error-bg);
   color: var(--color-danger);
@@ -277,7 +274,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   overflow: hidden;
@@ -291,7 +288,7 @@
   flex-shrink: 0;
   height: 34px;
   padding: 0 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
 }
 
@@ -316,7 +313,7 @@
   gap: 5px;
   max-width: 75%;
   padding: 2px 8px;
-  border: 1px solid var(--mdp-shield-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--mdp-shield-bg);
   color: var(--mdp-shield-text);
@@ -423,7 +420,7 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: var(--shadow-floating);
@@ -436,7 +433,7 @@
   justify-content: space-between;
   flex-shrink: 0;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--color-background-subtle);
   font-size: 12px;
   font-weight: 400;
@@ -539,13 +536,13 @@
 .mdp-prose h1 {
   font-size: 1.75em;
   padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--color-border-strong);
+  border-bottom: 0;
 }
 
 .mdp-prose h2 {
   font-size: 1.38em;
   padding-bottom: 0.22em;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
 }
 
 .mdp-prose h3 { font-size: 1.16em; }
@@ -617,7 +614,7 @@
 
 .mdp-prose hr {
   border: 0;
-  border-top: 1px solid var(--color-border-strong);
+  border-top: 0;
   margin: 1.4em 0;
 }
 
@@ -627,13 +624,13 @@
   padding: 0.14em 0.36em;
   border-radius: 4px;
   background: var(--mdp-code-bg);
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 /* Fenced code blocks with language badge & one-click copy */
 .mdp-code-block {
   margin: 0.9em 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--mdp-code-bg);
   overflow: hidden;
@@ -644,7 +641,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 5px 10px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 0;
   background: var(--mdp-code-header-bg);
 }
 
@@ -661,7 +658,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 7px;
-  border: 1px solid var(--color-input-border);
+  border: 0;
   border-radius: 5px;
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -672,8 +669,7 @@
 
 .mdp-code-copy-btn:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-border-strong);
-}
+  }
 
 .mdp-code-pre {
   margin: 0;
@@ -695,7 +691,7 @@
   max-width: 100%;
   overflow-x: auto;
   margin: 0.9em 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: var(--radius-control);
 }
 
@@ -709,8 +705,8 @@
 .mdp-table-wrap th,
 .mdp-table-wrap td {
   padding: 7px 11px;
-  border-bottom: 1px solid var(--color-border);
-  border-right: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-right: 0;
   text-align: left;
   vertical-align: top;
 }
@@ -743,7 +739,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 7px;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: 5px;
   background: var(--color-background-subtle);
   color: var(--color-text-secondary);
@@ -760,7 +756,7 @@
   gap: 10px;
   min-height: 30px;
   padding: 4px 12px;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-background-subtle);
   color: var(--color-text-secondary);
