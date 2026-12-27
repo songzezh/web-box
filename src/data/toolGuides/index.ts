@@ -14,6 +14,7 @@ import { designMdGuide } from "./guides/designMd";
 import { gradientStudioGuide } from "./guides/gradientStudio";
 import { typographyGuide } from "./guides/typography";
 import { fontStudioGuide } from "./guides/fontStudio";
+import { qrCodeGuide } from "./guides/qrCode";
 import { textStatisticsGuide } from "./guides/textStatistics";
 import { textDiffGuide } from "./guides/textDiff";
 import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
@@ -76,6 +77,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   gradientStudioGuide,
   typographyGuide,
   fontStudioGuide,
+  qrCodeGuide,
   resourcesGuide,
 ];
 

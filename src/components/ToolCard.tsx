@@ -30,6 +30,7 @@ import {
   Hash,
   Languages,
   Fingerprint,
+  QrCode,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
 import "./ToolCard.css";
@@ -60,6 +61,7 @@ const icons: Record<ToolIcon, typeof Palette> = {
   radix: Hash,
   unicode: Languages,
   fingerprint: Fingerprint,
+  "qr-code": QrCode,
 };
 
 /**

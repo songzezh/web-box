@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 27);
+  assert.equal(statistics.available, 28);
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),
@@ -119,6 +119,9 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("cron-parser")?.path, "/tools/cron-parser");
   assert.equal(getToolById("cron-parser")?.categoryId, "time-schedule");
   assert.equal(getToolById("cron-parser")?.status, "available");
+  assert.equal(getToolById("qr-code")?.path, "/tools/qr-code");
+  assert.equal(getToolById("qr-code")?.categoryId, "design");
+  assert.equal(getToolById("qr-code")?.status, "available");
   assert.equal(getToolById("missing"), undefined);
 });
 test("rejects duplicate IDs and paths", () => {

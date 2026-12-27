@@ -47,7 +47,8 @@ export type ToolIcon =
   | "file-check"
   | "radix"
   | "unicode"
-  | "fingerprint";
+  | "fingerprint"
+  | "qr-code";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -910,6 +911,29 @@ export const tools: ToolDefinition[] = [
       "字体工坊",
       "字形",
       "矢量轮廓",
+    ],
+  },
+  {
+    id: "qr-code",
+    icon: "qr-code",
+    name: "QR Code Generator (Local)",
+    description:
+      "Generate ISO/IEC 18004 QR codes for text, URLs, and Wi-Fi networks purely in browser memory with L/M/Q/H error correction, scanability contrast & quiet-zone checks, and local PNG/SVG export.",
+    categoryId: "design",
+    path: "/tools/qr-code",
+    status: "available",
+    tags: [
+      "qr",
+      "qrcode",
+      "qr-code",
+      "wifi",
+      "svg",
+      "png",
+      "utf8",
+      "eci",
+      "design",
+      "二维码",
+      "二维码生成",
     ],
   },
 ];

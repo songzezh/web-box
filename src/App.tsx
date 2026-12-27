@@ -107,6 +107,9 @@ const UnixTimestampPage = lazy(
 const CronParserPage = lazy(
   () => import("./features/cron-parser/CronParserPage"),
 );
+const QrCodeGeneratorPage = lazy(
+  () => import("./features/qr-code/QrCodeGeneratorPage"),
+);
 const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 
 /**
@@ -146,6 +149,7 @@ function ToolPage() {
   if (tool.id === "uuid-generator") return <IdGeneratorPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
+  if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
   return (
     <ToolPageLayout
       title={copy.tool(tool.id, "name")}

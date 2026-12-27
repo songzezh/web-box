@@ -34,6 +34,7 @@ declare module "i18next" {
       frontendSpecs: typeof import("../features/frontend-specs/i18n").en;
       typography: typeof import("../features/typography/i18n").en;
       fontStudio: typeof import("../features/font-studio/i18n").en;
+      qrCode: typeof import("../features/qr-code/i18n").en;
     };
     keySeparator: false;
   }

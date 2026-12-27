@@ -125,5 +125,7 @@
   "api-client.name": "RESTful API 调试工具",
   "api-client.description": "轻量级纯内存 RESTful API 调试工具，支持 Postman 集合与环境导入导出及结果导出。",
   "frontend-specs.name": "前端规范与组件库",
-  "frontend-specs.description": "原生 HTML/CSS/JS 活体交互规范、标准 UI 组件与工程机制代码片段库，支持通用 CSS 变量隔离换肤及与 Design.md 双向联动。"
+  "frontend-specs.description": "原生 HTML/CSS/JS 活体交互规范、标准 UI 组件与工程机制代码片段库，支持通用 CSS 变量隔离换肤及与 Design.md 双向联动。",
+  "qr-code.name": "二维码生成（本地）",
+  "qr-code.description": "纯浏览器本地内存生成 ISO/IEC 18004 文本、URL 与 Wi-Fi 二维码，支持 L/M/Q/H 容错等级、静区与对比度可扫性检测，以及本地 PNG / SVG 高清导出。"
 }
