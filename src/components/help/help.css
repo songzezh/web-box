@@ -20,8 +20,8 @@
   align-items: center;
   gap: 6px;
   font-size: 13.5px;
-  font-weight: 500;
-  color: var(--color-accent-foreground);
+  font-weight: 400;
+  color: var(--color-primary);
   min-height: 36px;
 }
 
@@ -33,14 +33,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid var(--color-border-strong);
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text-primary);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
 }
 
@@ -78,9 +78,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  color: var(--color-text-heading);
   margin: 0;
 }
 
@@ -101,7 +103,7 @@
 
 .tg-steps li::marker {
   color: var(--color-text-secondary);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .tg-feature-grid {
@@ -112,16 +114,16 @@
 
 .tg-feature-card {
   padding: 12px 14px;
-  background: var(--color-background-subtle);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   min-width: 0;
 }
 
 .tg-feature-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-heading);
   margin: 0 0 4px;
 }
 
@@ -136,7 +138,7 @@
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
 }
 
 .tg-shortcuts-table {
@@ -158,9 +160,9 @@
 }
 
 .tg-shortcuts-table th {
-  background: var(--color-background-subtle);
-  color: var(--color-text-secondary);
-  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--color-text-heading);
+  font-weight: 400;
   font-size: 12px;
 }
 
@@ -173,20 +175,21 @@
   display: inline-block;
   padding: 2px 7px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 400;
   line-height: 1.4;
-  color: var(--color-text-primary);
-  background: var(--color-surface-chip);
+  color: var(--color-text);
+  background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .tg-tips-list {
   margin: 0;
   padding: 12px 14px 12px 30px;
-  background: var(--color-background-subtle);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -204,15 +207,15 @@
 
 .tg-faq-item {
   padding: 12px 14px;
-  background: var(--color-background-subtle);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
 }
 
 .tg-faq-q {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-heading);
   margin-bottom: 4px;
 }
 

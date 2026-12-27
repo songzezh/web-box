@@ -22,10 +22,12 @@
 
 .cp-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cp-mono-sub {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
@@ -39,6 +41,7 @@
   align-items: end;
   padding: 12px 16px;
   background: var(--color-background-subtle);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
@@ -89,8 +92,8 @@
   padding: 0 12px;
   border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text-primary);
+  background: var(--color-bg);
+  color: var(--color-text-strong);
   font-size: 14px;
 }
 
@@ -184,7 +187,7 @@
   height: 40px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -323,7 +326,7 @@
 .cp-swatch-contrast-pill {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: rgb(128 128 128 / 0.2);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -441,7 +444,7 @@
   appearance: none;
   width: 100%;
   height: 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   outline: none;
   cursor: pointer;
 }
@@ -590,7 +593,7 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 12px;
   font-weight: 500;
 }
@@ -622,7 +625,7 @@
   height: 36px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 13px;
   font-weight: 500;
   cursor: default;
@@ -714,7 +717,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -963,7 +966,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   padding: 2px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-active);
   color: var(--color-accent-foreground);
   font-size: 12px;
@@ -1056,7 +1059,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
 }
@@ -1286,7 +1289,7 @@
 .cp-classic-category-tag {
   flex-shrink: 0;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
   font-size: 11px;
@@ -1540,7 +1543,7 @@ dialog.modal-window.cp-detail-dialog {
 .cp-mini-badge {
   align-self: flex-start;
   padding: 2px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 11px;
   font-weight: 600;
 }
@@ -1570,7 +1573,7 @@ dialog.modal-window.cp-detail-dialog {
   align-items: center;
   height: 30px;
   padding: 0 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1608,18 +1611,18 @@ dialog.modal-window.cp-detail-dialog {
 .cp-mini-progress-track {
   height: 8px;
   width: 100%;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   overflow: hidden;
 }
 
 .cp-mini-progress-fill {
   height: 100%;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 .cp-mini-pill-tag {
   padding: 1px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
@@ -1840,7 +1843,7 @@ dialog.modal-window.cp-detail-dialog {
 
 .cp-detail-tag {
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-chip);
   color: var(--color-text-secondary);
   font-size: 12px;
@@ -2126,7 +2129,7 @@ dialog.modal-window.cp-detail-dialog {
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-chip);
   color: var(--color-text-primary);
   font-size: 12px;
@@ -2877,7 +2880,7 @@ dialog.cp-pantone-dialog::backdrop {
   display: inline-flex;
   align-items: center;
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: #f2f1ef;
   color: #57534d;
   font-size: 11px;
@@ -2979,7 +2982,7 @@ dialog.cp-pantone-dialog::backdrop {
   height: 36px;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
@@ -3119,7 +3122,7 @@ dialog.cp-pantone-dialog::backdrop {
 
 .cp-conv-chip {
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: rgb(128 128 128 / 0.24);
   font-size: 11px;
   font-weight: 500;
@@ -3205,7 +3208,7 @@ dialog.cp-pantone-dialog::backdrop {
 .cp-conv-reset-alpha {
   padding: 2px 8px;
   border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
   font-size: 11px;
@@ -3222,7 +3225,7 @@ dialog.cp-pantone-dialog::backdrop {
   appearance: none;
   width: 100%;
   height: 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-input-border);
   cursor: pointer;
 }
@@ -3400,7 +3403,7 @@ dialog.cp-pantone-dialog::backdrop {
 
 .cp-conv-detected-pill {
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-active);
   color: var(--color-accent-foreground);
   font-size: 11px;
@@ -4080,7 +4083,7 @@ dialog.cp-pantone-dialog::backdrop {
   appearance: none;
   width: 100%;
   height: 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-input-border);
   cursor: pointer;
 }
@@ -4561,7 +4564,7 @@ dialog.cp-pantone-dialog::backdrop {
   height: 26px;
   padding: 0 9px;
   border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text-secondary);
   font-size: 11.5px;
@@ -5076,7 +5079,7 @@ dialog.cp-hm-dialog {
   align-items: center;
   gap: 3px;
   padding: 2px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: rgb(128 128 128 / 0.22);
   font-size: 10.5px;
   font-weight: 500;
@@ -5419,7 +5422,7 @@ dialog.cp-hm-dialog {
   appearance: none;
   width: 100%;
   height: 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-input-border);
   cursor: pointer;
 }

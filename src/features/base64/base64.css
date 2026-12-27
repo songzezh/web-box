@@ -110,7 +110,7 @@
 .b64-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .b64-btn--ghost {
@@ -250,7 +250,7 @@
 }
 
 .b64-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -295,7 +295,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--b64-info-border);
   background: var(--b64-info-bg);
   color: var(--color-info);
@@ -355,7 +355,7 @@
 
 .b64-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }

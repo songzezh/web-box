@@ -3,7 +3,7 @@
   --prompt-card-surface: var(--color-background-subtle);
   --prompt-card-text: var(--cds-text-primary);
   --prompt-card-muted: var(--cds-text-secondary);
-  --prompt-card-radius: 10px;
+  --prompt-card-radius: var(--radius-card);
   --prompt-card-shadow: none;
   --prompt-card-hover-shadow: none;
   position: relative;
@@ -13,7 +13,7 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--color-border);
   border-radius: var(--prompt-card-radius);
   color: var(--prompt-card-text);
   background: var(--prompt-card-surface);

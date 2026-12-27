@@ -185,7 +185,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--wc-popover-shadow);
+  box-shadow: none; border-color: var(--color-border-floating);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -193,7 +193,7 @@
 
 .wc-popover-title {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   padding-bottom: 6px;
   border-bottom: 1px solid var(--color-border);
@@ -249,7 +249,7 @@
 }
 
 .wc-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -273,7 +273,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -330,7 +330,7 @@
   border: 2px dashed var(--color-primary);
   color: var(--color-primary);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   pointer-events: none;
 }
 
@@ -356,7 +356,7 @@
 
 .wc-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }

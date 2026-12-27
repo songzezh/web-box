@@ -229,7 +229,7 @@
 }
 
 .nc-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -237,7 +237,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -297,7 +297,7 @@
 
 .nc-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -413,7 +413,7 @@
 .nc-format-name {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -452,7 +452,7 @@
 .nc-empty-title {
   margin: 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 

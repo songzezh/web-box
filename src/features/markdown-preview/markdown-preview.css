@@ -189,7 +189,7 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
@@ -297,7 +297,7 @@
 
 .mdp-pane-title {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-secondary);
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -317,7 +317,7 @@
   max-width: 75%;
   padding: 2px 8px;
   border: 1px solid var(--mdp-shield-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--mdp-shield-bg);
   color: var(--mdp-shield-text);
   font-size: 11px;
@@ -439,7 +439,7 @@
   border-bottom: 1px solid var(--color-border);
   background: var(--color-background-subtle);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-secondary);
 }
 

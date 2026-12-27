@@ -3,19 +3,19 @@
  * Light mode design reference: From Uiverse.io by ozgeozkaraa01
  * Dark mode design reference: From Uiverse.io by Manish-Tamang */
 :root {
-  --modal-background: var(--color-surface);
-  --modal-foreground: var(--cds-text-primary);
-  --modal-muted-foreground: var(--color-text-secondary);
-  --modal-border: transparent;
-  --modal-shadow: var(--shadow-floating);
-  --modal-overlay: var(--color-overlay);
-  --modal-dot-red: #ef4444;
-  --modal-dot-yellow: #facc15;
-  --modal-dot-green: #22c55e;
+  --modal-background: var(--color-bg);
+  --modal-foreground: var(--color-text-heading);
+  --modal-muted-foreground: var(--color-text);
+  --modal-border: var(--color-border-floating);
+  --modal-shadow: none;
+  --modal-overlay: var(--overlay-dark);
+  --modal-dot-red: var(--color-error);
+  --modal-dot-yellow: var(--color-warning);
+  --modal-dot-green: var(--color-success);
   --modal-radius: var(--radius-modal);
   --modal-padding: 24px;
   --modal-section-gap: 16px;
-  --modal-dot-size: 12px;
+  --modal-dot-size: 10px;
   --modal-dot-gap: 8px;
 }
 
@@ -87,10 +87,13 @@ dialog.modal-window::backdrop {
 
 .modal-window-header>h2 {
   min-width: 0;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
   text-align: center;
+  color: var(--color-text-heading);
   overflow-wrap: anywhere;
 }
 

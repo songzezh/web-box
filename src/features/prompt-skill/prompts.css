@@ -77,9 +77,10 @@
     right: 0;
     top: 100%;
     padding: 16px;
-    background: var(--cds-background);
-    border: 1px solid var(--cds-border-subtle);
-    box-shadow: 0 2px 6px #0003;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-floating);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-floating);
     min-width: 200px
 }
 
@@ -460,7 +461,7 @@
 }
 
 .ip-menu button[aria-pressed=true] {
-    font-weight: 600;
+    font-weight: 400;
     box-shadow: inset 2px 0 var(--cds-link-primary);
 }
 .ip-page :is(input:not([type=checkbox]),select),.ip-editor :is(input:not([type=checkbox]),textarea,select) { border:1px solid var(--color-input-border); border-radius:var(--radius-control); }

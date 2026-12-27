@@ -110,7 +110,7 @@
 .uc-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .uc-btn--ghost {
@@ -263,7 +263,7 @@
 }
 
 .uc-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -308,7 +308,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--uc-info-border);
   background: var(--uc-info-bg);
   color: var(--color-info);
@@ -378,7 +378,7 @@
 
 .uc-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -624,7 +624,7 @@
 .uc-query-table th {
   background: var(--color-background-subtle);
   color: var(--color-text-secondary);
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 

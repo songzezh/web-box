@@ -111,7 +111,7 @@
 .ht-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .ht-btn--danger {
@@ -209,7 +209,7 @@
 }
 
 .ht-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -275,7 +275,7 @@
 
 .ht-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -342,7 +342,7 @@
 
 .ht-key-label {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-secondary);
 }
 
@@ -478,7 +478,7 @@
 .ht-progress-track {
   width: 100%;
   height: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   overflow: hidden;
 }
@@ -520,9 +520,9 @@
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -601,7 +601,7 @@
 
 .ht-alg-name {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 
@@ -617,7 +617,7 @@
   align-items: center;
   gap: 4px;
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
@@ -651,7 +651,7 @@
   background: var(--ht-success-bg);
   border: 1px solid var(--ht-success-border);
   color: var(--color-success);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ht-digest-value {

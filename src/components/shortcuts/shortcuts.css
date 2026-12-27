@@ -26,13 +26,13 @@
 .shortcut-expansion-clip { min-height: 0; overflow: hidden; }
 .shortcut-expanded-content { padding: 16px;  background: var(--cds-background); color: var(--cds-text-primary); overflow-wrap: anywhere; }
 .shortcut-expanded-content section + section { margin-top: 24px; }
-.shortcut-expanded-content h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.shortcut-expanded-content h3 { font-size: 14px; font-weight: 400; margin: 0 0 8px; }
 .shortcut-expanded-content p { margin-block: 4px; font-size: 14px; }
 .shortcut-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; list-style: none; padding: 8px 0; margin: 0; }
 .shortcut-sequence li { display: flex; align-items: center; gap: 16px; min-width: 0; max-width: 100%; }
 .shortcut-sequence-step { display: grid; gap: 12px; min-width: 0; font-size: 12px; }
 .shortcut-sequence-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-.shortcut-sequence-keys { --keyboard-key-height: 40px; font-family: "IBM Plex Mono", monospace; }
+.shortcut-sequence-keys { --keyboard-key-height: 40px; font-family: var(--font-mono); }
 .shortcut-sequence-step small { color: var(--cds-text-secondary); }
 .shortcut-sequence-arrow { color: var(--cds-text-secondary); }
 @media (prefers-reduced-motion: reduce) { .shortcut-expansion, .shortcut-expand svg { transition: none; } }

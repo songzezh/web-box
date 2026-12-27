@@ -144,7 +144,7 @@
 .ts-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .ts-btn--ghost {
@@ -211,7 +211,7 @@
 .ts-stat-value {
   font-family: var(--font-mono);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
@@ -268,7 +268,7 @@
 }
 
 .ts-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -308,7 +308,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid currentColor;
   background: var(--color-surface);
   color: inherit;
@@ -362,7 +362,7 @@
 
 .ts-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }

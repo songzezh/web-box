@@ -21,15 +21,15 @@
 @media (max-width: 672px) { .shortcuts-filters label { width: 100%; } .shortcuts-filters select, .shortcuts-filters input[type="search"] { width: 100%; } }
 .shortcuts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
 .shortcuts-content { min-width: 0; }
-.shortcuts-toolbar > h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.shortcuts-toolbar > h2 { margin: 0; font-size: 15px; font-weight: 400; }
 .application-sidebar {  position: sticky; top: calc(var(--app-header-height) + 24px); max-height: calc(100dvh - var(--app-header-height) - 48px); display: flex; flex-direction: column; min-height: 0;  padding-right: 16px;  }
-.application-sidebar h2, .application-drawer h2 { margin: 0; padding: 12px; font-size: 14px; font-weight: 600; }
+.application-sidebar h2, .application-drawer h2 { margin: 0; padding: 12px; font-size: 14px; font-weight: 400; }
 .application-list { overflow-y: auto; min-height: 0; }
 .application-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px; border: 0; border-left: 2px solid transparent; background: transparent; color: var(--cds-text-primary); text-align: left; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
 .application-list svg { flex-shrink: 0; color: var(--cds-text-secondary); }
 .application-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .application-list button:hover { background: var(--cds-layer-hover); }
-.application-list button[aria-current="true"] { background: var(--cds-selected); color: var(--cds-link-primary); border-left-color: var(--cds-link-primary); font-weight: 600; }
+.application-list button[aria-current="true"] { background: var(--cds-selected); color: var(--cds-link-primary); border-left-color: var(--cds-link-primary); font-weight: 400; }
 .application-list button[aria-current="true"] svg { color: inherit; }
 .application-trigger { display: none; }
 .application-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0; width: min(300px, 85vw); max-width: none; height: 100dvh; max-height: none; border: 0; color: var(--cds-text-primary); background: var(--cds-background); }

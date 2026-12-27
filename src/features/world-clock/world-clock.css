@@ -185,7 +185,7 @@
 }
 
 .wc-search-option-name {
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -200,7 +200,7 @@
 .wc-search-option-tag {
   font-size: 11px;
   padding: 2px 6px;
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   background: var(--cds-layer-01);
   color: var(--cds-text-secondary);
   flex-shrink: 0;
@@ -275,7 +275,7 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--cds-text-primary);
 }
 
@@ -325,7 +325,7 @@
 .wc-action-btn.is-primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .wc-action-btn.is-primary:hover {
@@ -445,7 +445,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--cds-text-primary);
 }
 
@@ -488,7 +488,7 @@
   display: inline-flex;
   align-items: center;
   padding: 1px 6px;
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   font-size: 10.5px;
   background: color-mix(in srgb, var(--color-warning) 16%, transparent);
   color: var(--color-warning);

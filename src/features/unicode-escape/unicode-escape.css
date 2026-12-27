@@ -111,7 +111,7 @@
 .ue-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .ue-btn--ghost {
@@ -244,7 +244,7 @@
 }
 
 .ue-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }
@@ -285,7 +285,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   border: 1px solid var(--ue-info-border);
   background: var(--ue-info-bg);
   color: var(--color-info);
@@ -347,7 +347,7 @@
   background: rgba(15, 98, 254, 0.1);
   color: var(--color-primary);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   pointer-events: none;
 }
 
@@ -371,7 +371,7 @@
 
 .ue-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   white-space: nowrap;
 }

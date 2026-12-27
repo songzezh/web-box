@@ -184,7 +184,7 @@
 
 .command-group-heading h2 {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.4;
     margin: 0;
     color: var(--cds-text-primary);
@@ -212,7 +212,7 @@
     min-width: 0;
     margin: 0;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.35;
     overflow-wrap: anywhere;
 }
@@ -258,7 +258,7 @@
     margin: 16px 0 4px;
     font-size: 16px;
     line-height: 1.35;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .command-parameters>div {
@@ -315,7 +315,7 @@
     margin: 0;
     padding: 0 16px 12px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .command-mobile-categories {

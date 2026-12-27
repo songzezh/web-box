@@ -137,7 +137,7 @@
 
 .ac-btn--danger {
   background: var(--color-danger);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .ac-btn--danger:hover:not(:disabled) {
@@ -366,7 +366,7 @@
 
 .ac-sidebar-empty-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 
@@ -415,7 +415,7 @@
 }
 
 .ac-collection-title {
-  font-weight: 600;
+  font-weight: 400;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -454,7 +454,7 @@
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
   text-align: center;
   flex-shrink: 0;
 }
@@ -617,7 +617,7 @@
 .ac-resizer-grip {
   width: 36px;
   height: 3px;
-  border-radius: 99px;
+  border-radius: var(--radius-control);
   background: var(--color-border-strong);
 }
 
@@ -649,7 +649,7 @@
   background: transparent;
   color: var(--color-text-primary);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-request-name-input:hover,
@@ -696,7 +696,7 @@
   border: 1px solid var(--color-input-border);
   font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 400;
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -857,7 +857,7 @@
   min-width: 18px;
   height: 16px;
   padding: 0 5px;
-  border-radius: 99px;
+  border-radius: var(--radius-control);
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
   font-size: 11px;
@@ -919,7 +919,7 @@
   padding: 4px 6px;
   text-align: left;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-tertiary);
   border-bottom: 1px solid var(--color-border);
 }
@@ -982,7 +982,7 @@
   color: var(--ac-info-fg);
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
   flex-shrink: 0;
   cursor: help;
 }
@@ -1075,9 +1075,10 @@
 }
 
 .ac-seg-btn.is-active {
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  background: var(--color-bg);
+  color: var(--color-text-heading);
+  border-color: var(--color-border-floating);
+  box-shadow: none;
 }
 
 .ac-body-mode-actions {
@@ -1169,7 +1170,7 @@
 .ac-json-gutter-line.is-error {
   background: var(--ac-delete-bg);
   color: var(--ac-delete);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-json-stage {
@@ -1349,7 +1350,7 @@
   color: var(--ac-info-fg);
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-json-metrics {
@@ -1487,10 +1488,11 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--radius-control);
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1772,7 +1774,7 @@
 
 .ac-response-error-head h3 {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-response-error-desc {
@@ -1867,7 +1869,7 @@
 
 .ac-dropzone-title {
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 
@@ -1896,7 +1898,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--radius-control);
   background: var(--color-surface-muted);
   color: var(--color-text-secondary);
   font-size: 11.5px;
@@ -1963,7 +1965,7 @@
 .ac-env-list-item.is-selected {
   background: var(--color-surface-active);
   color: var(--color-accent-foreground);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-env-item-name {
@@ -1989,7 +1991,7 @@
 .ac-env-name-input {
   flex: 1;
   min-width: 140px;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .ac-col-vars-panel {
@@ -2000,7 +2002,7 @@
 
 .ac-col-vars-title {
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 

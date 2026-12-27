@@ -115,7 +115,7 @@
 .ug-btn--primary:hover:not(:disabled) {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-cta);
 }
 
 .ug-btn--ghost {
@@ -259,7 +259,7 @@
 }
 
 .ug-feedback-title {
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -314,7 +314,7 @@
 
 .ug-pane-title {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
   margin: 0;
 }
@@ -325,7 +325,7 @@
   gap: 4px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text-secondary);
@@ -509,7 +509,7 @@
 .ug-empty-title {
   margin: 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 
