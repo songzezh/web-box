@@ -114,10 +114,45 @@ export default function ResourceWorkbench({
   const [toastMessage, setToastMessage] = useState<string>("");
 
   const toastTimerRef = useRef<number | undefined>(undefined);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const treeScrollRef = useRef<HTMLElement>(null);
   const preSearchExpandedRef = useRef<{
     cats: Set<string>;
     subs: Set<string>;
   } | null>(null);
+
+  const resetViewportScroll = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
+  // Ensure initial entry (including lazy route mount) starts cleanly at the top
+  useEffect(() => {
+    resetViewportScroll();
+  }, [legacyCategory, resetViewportScroll]);
+
+  // Keep sticky sidebar & anchor offsets synced with actual toolbar height (handles wrapping)
+  useEffect(() => {
+    const shell = shellRef.current;
+    const toolbar = toolbarRef.current;
+    if (!shell || !toolbar) return;
+
+    const syncHeight = () => {
+      const height = toolbar.offsetHeight;
+      if (height > 0) {
+        shell.style.setProperty("--rw-toolbar-height", `${height}px`);
+      }
+    };
+
+    syncHeight();
+    if (typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -236,6 +271,10 @@ export default function ResourceWorkbench({
       setExpandedCatIds(new Set([nextScope.categories[0].id]));
     }
     setExpandedSubIds(new Set());
+    if (treeScrollRef.current) {
+      treeScrollRef.current.scrollTop = 0;
+    }
+    resetViewportScroll();
   };
 
   const toggleCategoryExpand = (catId: string) => {
@@ -325,9 +364,7 @@ export default function ResourceWorkbench({
       .slice(0, 2);
     const previewTags =
       !link.toolType && stacks.length === 0
-        ? (link.tags ?? [])
-            .filter((tag) => !tag.startsWith("@"))
-            .slice(0, 2)
+        ? (link.tags ?? []).filter((tag) => !tag.startsWith("@")).slice(0, 2)
         : [];
     const hasMicroTags =
       !pathBadges &&
@@ -387,7 +424,9 @@ export default function ResourceWorkbench({
 
         {/* Middle: concise 2-line description + compact monospace domain */}
         <div className="rw-card-body">
-          {link.description && <p className="rw-card-desc">{link.description}</p>}
+          {link.description && (
+            <p className="rw-card-desc">{link.description}</p>
+          )}
           <span className="rw-card-domain" title={link.url}>
             {badge.domain}
           </span>
@@ -437,12 +476,17 @@ export default function ResourceWorkbench({
   };
 
   return (
-    <div className="rw-shell">
+    <div className="rw-shell" ref={shellRef}>
       {/* Accessible sr-only h1 per DESIGN.md Content-First rule */}
       <h1 className="sr-only">{t("lib.title")}</h1>
 
       {/* Compact single-row top toolbar */}
-      <div className="rw-toolbar" role="toolbar" aria-label={t("lib.toolbar")}>
+      <div
+        className="rw-toolbar"
+        ref={toolbarRef}
+        role="toolbar"
+        aria-label={t("lib.toolbar")}
+      >
         <button
           type="button"
           className="rw-mobile-nav-btn"
@@ -580,11 +624,16 @@ export default function ResourceWorkbench({
             </div>
           </div>
 
-          <nav className="rw-tree-scroll" aria-label={t("wb.categoryTree")}>
+          <nav
+            className="rw-tree-scroll"
+            ref={treeScrollRef}
+            aria-label={t("wb.categoryTree")}
+          >
             {sidebarCategories.map((cat) => {
               const catLinkCount = countCategoryLinks(cat);
               const expanded =
-                (!crossScopeSearch && isSearching) || expandedCatIds.has(cat.id);
+                (!crossScopeSearch && isSearching) ||
+                expandedCatIds.has(cat.id);
               const isCatSelected =
                 selectedCategoryId === cat.id &&
                 !selectedSubCategoryId &&
@@ -620,9 +669,12 @@ export default function ResourceWorkbench({
                           setSelectedCategoryId(cat.id);
                           setSelectedSubCategoryId(null);
                           setSelectedTertiaryCategoryId(null);
-                          setExpandedCatIds((prev) => new Set(prev).add(cat.id));
+                          setExpandedCatIds((prev) =>
+                            new Set(prev).add(cat.id),
+                          );
                         }
                         setMobileNavOpen(false);
+                        resetViewportScroll();
                       }}
                     >
                       <span className="rw-tree-label">{cat.name}</span>
@@ -666,7 +718,9 @@ export default function ResourceWorkbench({
                               <button
                                 type="button"
                                 className="rw-tree-sub-btn"
-                                aria-current={isSubSelected ? "true" : undefined}
+                                aria-current={
+                                  isSubSelected ? "true" : undefined
+                                }
                                 title={sub.name}
                                 onClick={() => {
                                   if (isSubSelected) {
@@ -683,9 +737,12 @@ export default function ResourceWorkbench({
                                     }
                                   }
                                   setMobileNavOpen(false);
+                                  resetViewportScroll();
                                 }}
                               >
-                                <span className="rw-tree-label">{sub.name}</span>
+                                <span className="rw-tree-label">
+                                  {sub.name}
+                                </span>
                                 <span className="rw-tree-count">
                                   {subLinkCount}
                                 </span>
@@ -712,17 +769,12 @@ export default function ResourceWorkbench({
                                         } else {
                                           setSelectedCategoryId(cat.id);
                                           setSelectedSubCategoryId(sub.id);
-                                          setSelectedTertiaryCategoryId(tert.id);
-                                          window.requestAnimationFrame(() => {
-                                            document
-                                              .getElementById(`rw-tert-${tert.id}`)
-                                              ?.scrollIntoView({
-                                                behavior: "smooth",
-                                                block: "start",
-                                              });
-                                          });
+                                          setSelectedTertiaryCategoryId(
+                                            tert.id,
+                                          );
                                         }
                                         setMobileNavOpen(false);
+                                        resetViewportScroll();
                                       }}
                                     >
                                       <span className="rw-tree-label">
@@ -908,7 +960,9 @@ export default function ResourceWorkbench({
                             </span>
                           </h4>
                           <div className="rw-card-grid">
-                            {tert.links.map((link) => renderCard(link, tert.id))}
+                            {tert.links.map((link) =>
+                              renderCard(link, tert.id),
+                            )}
                           </div>
                         </div>
                       ))}

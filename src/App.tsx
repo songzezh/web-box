@@ -247,7 +247,7 @@ function RouteEffects() {
    */
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.getElementById("main-content")?.focus();
+    document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [location]);
   return null;
 }
@@ -273,7 +273,8 @@ export default function App() {
         href="#main-content"
         onClick={(e) => {
           e.preventDefault();
-          document.getElementById("main-content")?.focus();
+          window.scrollTo(0, 0);
+          document.getElementById("main-content")?.focus({ preventScroll: true });
         }}
       >
         {t("common:skipContent")}

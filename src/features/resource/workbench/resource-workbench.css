@@ -9,7 +9,7 @@
   max-width: 1584px;
   width: 100%;
   margin: 0 auto;
-  padding: 8px 16px 24px;
+  padding: 0 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -20,11 +20,17 @@
 
 /* ── Compact Single-Row Top Toolbar ─────────────────────────────────────────── */
 .rw-toolbar {
+  position: sticky;
+  top: var(--app-header-height, 48px);
+  z-index: 15;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 40px;
+  padding-top: 8px;
   padding-bottom: 8px;
+  background: var(--color-bg, #ffffff);
   border-bottom: 1px solid var(--cds-border-subtle, #e0e0e0);
   flex-wrap: wrap;
 }
@@ -246,8 +252,8 @@
   width: 268px;
   flex-shrink: 0;
   position: sticky;
-  top: 56px;
-  max-height: calc(100dvh - 80px);
+  top: calc(var(--app-header-height, 48px) + var(--rw-toolbar-height, 51px) + 12px);
+  max-height: calc(100dvh - var(--app-header-height, 48px) - var(--rw-toolbar-height, 51px) - 24px);
   display: flex;
   flex-direction: column;
   background: var(--cds-layer-01, #f4f4f4);
@@ -522,7 +528,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  scroll-margin-top: 64px;
+  scroll-margin-top: calc(var(--app-header-height, 48px) + var(--rw-toolbar-height, 51px) + 12px);
 }
 
 .rw-category-heading {
@@ -539,7 +545,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  scroll-margin-top: 64px;
+  scroll-margin-top: calc(var(--app-header-height, 48px) + var(--rw-toolbar-height, 51px) + 12px);
 }
 
 .rw-sub-heading {
@@ -557,7 +563,7 @@
   flex-direction: column;
   gap: 6px;
   margin-top: 2px;
-  scroll-margin-top: 64px;
+  scroll-margin-top: calc(var(--app-header-height, 48px) + var(--rw-toolbar-height, 51px) + 12px);
 }
 
 .rw-tert-heading {
@@ -627,37 +633,29 @@
 }
 
 .rw-card-glow-diag {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-accent, #b48c0f) 6%, transparent) 0%,
-    color-mix(in srgb, var(--cds-link-primary, #b8380b) 3%, transparent) 48%,
-    transparent 100%
-  );
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--color-accent, #b48c0f) 6%, transparent) 0%,
+      color-mix(in srgb, var(--cds-link-primary, #b8380b) 3%, transparent) 48%,
+      transparent 100%);
 }
 
 .rw-card-glow-radial {
-  background: radial-gradient(
-    circle at 8% 96%,
-    color-mix(in srgb, var(--color-accent, #b48c0f) 7%, transparent) 0%,
-    transparent 58%
-  );
+  background: radial-gradient(circle at 8% 96%,
+      color-mix(in srgb, var(--color-accent, #b48c0f) 7%, transparent) 0%,
+      transparent 58%);
 }
 
 [data-theme="dark"] .rw-card-glow-diag {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-accent, #b48c0f) 13%, transparent) 0%,
-    color-mix(in srgb, var(--cds-link-primary, #ff986f) 7%, transparent) 48%,
-    transparent 100%
-  );
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--color-accent, #b48c0f) 13%, transparent) 0%,
+      color-mix(in srgb, var(--cds-link-primary, #ff986f) 7%, transparent) 48%,
+      transparent 100%);
 }
 
 [data-theme="dark"] .rw-card-glow-radial {
-  background: radial-gradient(
-    circle at 8% 96%,
-    color-mix(in srgb, var(--color-accent, #b48c0f) 14%, transparent) 0%,
-    transparent 60%
-  );
+  background: radial-gradient(circle at 8% 96%,
+      color-mix(in srgb, var(--color-accent, #b48c0f) 14%, transparent) 0%,
+      transparent 60%);
 }
 
 .rw-card:hover .rw-card-glow-diag,
@@ -952,24 +950,20 @@
 .rw-visit-sheen {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--color-accent, #b48c0f) 24%, transparent) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-accent, #b48c0f) 24%, transparent) 50%,
+      transparent 100%);
   transform: translateX(-115%) skewX(-18deg);
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 [data-theme="dark"] .rw-visit-sheen {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--cds-link-primary, #ff986f) 30%, transparent) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--cds-link-primary, #ff986f) 30%, transparent) 50%,
+      transparent 100%);
 }
 
 .rw-card:hover .rw-visit-sheen,
@@ -989,6 +983,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .rw-card,
   .rw-card-glow-diag,
   .rw-card-glow-radial,
@@ -1323,6 +1318,10 @@
 
 /* ── Responsive Rules ──────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
+  .rw-toolbar {
+    position: static;
+  }
+
   .rw-mobile-nav-btn {
     display: inline-flex;
   }
@@ -1340,7 +1339,8 @@
     width: min(300px, 85vw);
     max-height: none;
     z-index: 55;
-    box-shadow: none; border-right: 1px solid var(--color-border-floating);
+    box-shadow: none;
+    border-right: 1px solid var(--color-border-floating);
   }
 
   .rw-card-icon-btn {
@@ -1350,7 +1350,20 @@
 
 @media (max-width: 640px) {
   .rw-shell {
-    padding: 8px 12px 20px;
+    padding: 0 12px 20px;
+  }
+
+  .rw-search-group {
+    min-width: 0;
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .rw-toolbar-actions {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    max-width: 100%;
   }
 
   .rw-card-grid {
