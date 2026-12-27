@@ -46,7 +46,8 @@ export type ToolIcon =
   | "find-replace"
   | "file-check"
   | "radix"
-  | "unicode";
+  | "unicode"
+  | "fingerprint";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -625,6 +626,30 @@ export const tools: ToolDefinition[] = [
       "哈希计算",
       "校验和",
       "HMAC签名",
+    ],
+  },
+  {
+    id: "uuid-generator",
+    icon: "fingerprint",
+    name: "UUID / Random ID Generator",
+    description:
+      "Generate cryptographically secure UUID v4, time-ordered UUID v7, ULID, NanoID, and custom random IDs in batch purely in browser memory, with multi-format export and UUID/ULID inspection.",
+    categoryId: "security-random",
+    path: "/tools/uuid-generator",
+    status: "available",
+    tags: [
+      "security",
+      "random",
+      "uuid",
+      "uuidv4",
+      "uuidv7",
+      "ulid",
+      "nanoid",
+      "id",
+      "csprng",
+      "rfc9562",
+      "随机ID",
+      "唯一标识",
     ],
   },
   {

@@ -26,6 +26,7 @@ import { urlCodecGuide } from "./guides/urlCodec";
 import { baseConverterGuide } from "./guides/baseConverter";
 import { unicodeEscapeGuide } from "./guides/unicodeEscape";
 import { hashCalculatorGuide } from "./guides/hashCalculator";
+import { uuidGeneratorGuide } from "./guides/uuidGenerator";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -60,6 +61,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   baseConverterGuide,
   unicodeEscapeGuide,
   hashCalculatorGuide,
+  uuidGeneratorGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,

@@ -23,6 +23,8 @@
   "unicode-escape.description": "Escape and unescape Unicode text purely in browser memory across \\uXXXX (UTF-16 surrogate pairs), \\u{X…}, \\UXXXXXXXX, and U+XXXX formats with strict validation.",
   "hash-calculator.name": "Hash Calculator (Local)",
   "hash-calculator.description": "Compute multi-algorithm text hashes, local file checksums (Web Worker), HMAC signatures, and constant-time hash verification purely in browser memory.",
+  "uuid-generator.name": "UUID / Random ID Generator",
+  "uuid-generator.description": "Generate cryptographically secure UUID v4, time-ordered UUID v7, ULID, NanoID, and custom random IDs in batch purely in browser memory, with multi-format export and UUID/ULID inspection.",
   "password-generator.name": "Random password generator",
   "password-generator.description": "Generate random passwords in your browser.",
   "world-clock.name": "World Clock & Timezone",

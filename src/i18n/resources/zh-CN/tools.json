@@ -23,6 +23,8 @@
   "unicode-escape.description": "纯浏览器本地内存执行 Unicode 字符转义与反转义，支持 \\uXXXX（UTF-16 代理对）、\\u{X…}、\\UXXXXXXXX 与 U+XXXX 四种格式互转及严格非法序列校验。",
   "hash-calculator.name": "哈希计算（本地）",
   "hash-calculator.description": "纯浏览器本地内存执行多算法文本哈希、本地文件分片校验和（Web Worker）、HMAC 签名计算与恒定时间哈希值安全比对。",
+  "uuid-generator.name": "UUID / 随机 ID 生成",
+  "uuid-generator.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 批量生成 UUID v4、时间有序 UUID v7、ULID、NanoID 与自定义随机 ID，支持多格式导出与 UUID/ULID 校验解析。",
   "password-generator.name": "随机密码生成器",
   "password-generator.description": "在浏览器中生成随机密码。",
   "world-clock.name": "世界时钟与时区",
