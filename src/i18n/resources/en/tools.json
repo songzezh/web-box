@@ -5,6 +5,8 @@
   "text-diff.description": "Compare two texts locally with line-level Myers diff, Unicode-safe inline highlights, Split & Unified views, hunk navigation, ignore options, and standard Unified Diff (.patch) export.",
   "line-dedupe-sort.name": "Text Line Deduplicate & Sort",
   "line-dedupe-sort.description": "Deduplicate and sort multi-line text locally in browser memory with 5 dedupe modes, 10 sort modes (lexical, natural, length, numeric, reverse), BOM/CRLF/LF/CR handling, and local .txt import/export.",
+  "whitespace-cleaner.name": "Whitespace & Empty Line Cleaner",
+  "whitespace-cleaner.description": "Remove or collapse empty lines, trim leading/trailing spaces, collapse inline whitespace, normalize full-width/NBSP spaces, convert tabs/spaces, and unify LF/CRLF line endings purely in browser memory.",
   "naming-converter.name": "Naming Format Converter",
   "naming-converter.description": "Smartly tokenize identifiers (acronyms, mixed delimiters, configurable digit boundaries, multi-line & CJK) and convert across 13 programming naming conventions locally in browser memory.",
   "find-replace.name": "Text Find & Replace",

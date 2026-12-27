@@ -48,7 +48,8 @@ export type ToolIcon =
   | "radix"
   | "unicode"
   | "fingerprint"
-  | "qr-code";
+  | "qr-code"
+  | "whitespace";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -428,6 +429,29 @@ export const tools: ToolDefinition[] = [
       "去重",
       "排序",
       "文本行",
+    ],
+  },
+  {
+    id: "whitespace-cleaner",
+    icon: "whitespace",
+    name: "Whitespace & Empty Line Cleaner",
+    description:
+      "Remove or collapse empty lines, trim leading/trailing spaces, collapse inline whitespace, normalize full-width/NBSP spaces, convert tabs/spaces, and unify LF/CRLF line endings purely in browser memory.",
+    categoryId: "text-content",
+    path: "/tools/whitespace-cleaner",
+    status: "available",
+    tags: [
+      "text",
+      "whitespace",
+      "empty-lines",
+      "trim",
+      "collapse",
+      "tabs",
+      "crlf",
+      "lf",
+      "unicode-space",
+      "去除空行",
+      "空白整理",
     ],
   },
   {

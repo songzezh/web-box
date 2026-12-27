@@ -23,6 +23,7 @@ declare module "i18next" {
       jsonSchemaValidator: typeof import("../features/json-schema-validator/i18n").en;
       textStatisticsTool: typeof import("../features/text-statistics/i18n").en;
       lineDedupeSortTool: typeof import("../features/line-dedupe-sort/i18n").en;
+      whitespaceCleaner: typeof import("../features/whitespace-cleaner/i18n").en;
       namingConverterTool: typeof import("../features/naming-converter/i18n").en;
       findReplaceTool: typeof import("../features/find-replace/i18n").en;
       base64Tool: typeof import("../features/base64/i18n").en;

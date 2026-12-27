@@ -72,6 +72,9 @@ const TextDiffPage = lazy(
 const LineDedupeSortPage = lazy(
   () => import("./features/line-dedupe-sort/LineDedupeSortPage"),
 );
+const WhitespaceCleanerPage = lazy(
+  () => import("./features/whitespace-cleaner/WhitespaceCleanerPage"),
+);
 const NamingConverterPage = lazy(
   () => import("./features/naming-converter/NamingConverterPage"),
 );
@@ -137,6 +140,7 @@ function ToolPage() {
   if (tool.id === "text-statistics") return <TextStatisticsPage />;
   if (tool.id === "text-diff") return <TextDiffPage />;
   if (tool.id === "line-dedupe-sort") return <LineDedupeSortPage />;
+  if (tool.id === "whitespace-cleaner") return <WhitespaceCleanerPage />;
   if (tool.id === "naming-converter") return <NamingConverterPage />;
   if (tool.id === "find-replace") return <FindReplacePage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;

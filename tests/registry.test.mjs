@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 28);
+  assert.equal(statistics.available, 29);
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),
@@ -70,6 +70,12 @@ test("catalog counts reflect actual metadata and availability", () => {
   );
   assert.equal(getToolById("line-dedupe-sort")?.categoryId, "text-content");
   assert.equal(getToolById("line-dedupe-sort")?.status, "available");
+  assert.equal(
+    getToolById("whitespace-cleaner")?.path,
+    "/tools/whitespace-cleaner",
+  );
+  assert.equal(getToolById("whitespace-cleaner")?.categoryId, "text-content");
+  assert.equal(getToolById("whitespace-cleaner")?.status, "available");
   assert.equal(
     getToolById("naming-converter")?.path,
     "/tools/naming-converter",

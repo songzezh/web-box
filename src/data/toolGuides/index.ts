@@ -18,6 +18,7 @@ import { qrCodeGuide } from "./guides/qrCode";
 import { textStatisticsGuide } from "./guides/textStatistics";
 import { textDiffGuide } from "./guides/textDiff";
 import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
+import { whitespaceCleanerGuide } from "./guides/whitespaceCleaner";
 import { namingConverterGuide } from "./guides/namingConverter";
 import { findReplaceGuide } from "./guides/findReplace";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
@@ -53,6 +54,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   textStatisticsGuide,
   textDiffGuide,
   lineDedupeSortGuide,
+  whitespaceCleanerGuide,
   namingConverterGuide,
   findReplaceGuide,
   jsonFormatterGuide,
