@@ -1,5 +1,6 @@
 {
   "home": "Home",
+  "brandHome": "Web Box Home",
   "resources": "Resources",
   "about": "About",
   "privacy": "Privacy",
@@ -8,7 +9,6 @@
   "main": "Main navigation",
   "footer": "Footer navigation",
   "breadcrumb": "Breadcrumb",
-  "viewModuleOverview": "View all {{name}}",
   "toolsCount_one": "{{count}} tool",
   "toolsCount_other": "{{count}} tools",
   "moduleMenuLabel": "{{name}} tools menu"

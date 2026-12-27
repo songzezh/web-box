@@ -85,7 +85,7 @@ async function mountHeader(initialPath = "/") {
   });
 }
 
-test("desktop module dropdowns are SSOT-driven, mutually exclusive, navigate directly and auto-close", async () => {
+test("desktop header removes Home nav item, uses brand link to go home, has no chevron arrows, and supports two-step click module navigation", async () => {
   const storageWrites = [];
   const origSetItem = Object.getPrototypeOf(localStorage).setItem;
   Object.getPrototypeOf(localStorage).setItem = function (...args) {
@@ -95,6 +95,13 @@ test("desktop module dropdowns are SSOT-driven, mutually exclusive, navigate dir
 
   try {
     await mountHeader("/");
+    // No standalone Home entry in desktop nav
+    assert.equal(document.querySelector('.desktop-nav a[href="/"]'), null);
+    const brandLink = document.querySelector(".brand");
+    assert.ok(brandLink);
+    assert.equal(brandLink.getAttribute("href"), "/");
+    assert.ok(brandLink.getAttribute("aria-label"));
+
     const dataTrigger = document.querySelector(
       '.desktop-nav button[aria-controls="nav-menu-data-format"]',
     );
@@ -103,21 +110,39 @@ test("desktop module dropdowns are SSOT-driven, mutually exclusive, navigate dir
     );
     assert.ok(dataTrigger);
     assert.ok(designTrigger);
+    // No chevron/arrow icons inside module triggers
+    for (const trigger of document.querySelectorAll(".desktop-nav .nav-trigger")) {
+      assert.equal(trigger.querySelector("svg"), null);
+    }
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
     assert.equal(document.getElementById("nav-menu-data-format"), null);
 
-    // Click Data -> opens Data dropdown with all registered Data tools
+    // 1st click on Data -> opens Data dropdown with ONLY registered Data tools (no overview link)
     await act(async () => dataTrigger.click());
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "true");
+    assert.equal(document.getElementById("location-probe").textContent, "/");
     const dataMenu = document.getElementById("nav-menu-data-format");
     assert.ok(dataMenu);
     const dataTools = registry.getToolsByCategory("data-format");
+    assert.equal(dataMenu.querySelectorAll("a").length, dataTools.length);
     for (const tool of dataTools) {
       assert.ok(dataMenu.querySelector(`a[href="${tool.path}"]`));
     }
-    assert.ok(dataMenu.querySelector('a[href="/data-format"]'));
+    assert.equal(dataMenu.querySelector('a[href="/data-format"]'), null);
 
-    // Click Design -> mutually exclusive switch; uses 2-column & right-aligned panel
+    // 2nd click on already-expanded Data trigger -> navigates directly to /data-format and closes dropdown
+    await act(async () => dataTrigger.click());
+    assert.equal(
+      document.getElementById("location-probe").textContent,
+      "/data-format",
+    );
+    assert.equal(document.getElementById("nav-menu-data-format"), null);
+    assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
+    assert.equal(dataTrigger.getAttribute("aria-current"), "page");
+
+    // Click Data then Design -> mutually exclusive switch; uses 2-column & right-aligned panel with ONLY tools
+    await act(async () => dataTrigger.click());
+    assert.ok(document.getElementById("nav-menu-data-format"));
     await act(async () => designTrigger.click());
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
     assert.equal(document.getElementById("nav-menu-data-format"), null);
@@ -127,9 +152,12 @@ test("desktop module dropdowns are SSOT-driven, mutually exclusive, navigate dir
     assert.ok(designMenu.classList.contains("nav-dropdown-panel--end"));
     assert.ok(designMenu.classList.contains("nav-dropdown-panel--wide"));
     assert.ok(designMenu.querySelector(".nav-dropdown-list--two-col"));
-    for (const tool of registry.getToolsByCategory("design")) {
+    const designTools = registry.getToolsByCategory("design");
+    assert.equal(designMenu.querySelectorAll("a").length, designTools.length);
+    for (const tool of designTools) {
       assert.ok(designMenu.querySelector(`a[href="${tool.path}"]`));
     }
+    assert.equal(designMenu.querySelector('a[href="/design"]'), null);
 
     // Click a specific tool -> navigates directly and auto-closes menu
     const paletteLink = designMenu.querySelector(
@@ -173,13 +201,28 @@ test("desktop module dropdowns are SSOT-driven, mutually exclusive, navigate dir
       );
     });
     assert.equal(document.getElementById("nav-menu-data-format"), null);
+
+    // Clicking brand link returns to "/" and closes any open dropdown (even when already on "/")
+    await act(async () => dataTrigger.click());
+    assert.ok(document.getElementById("nav-menu-data-format"));
+    await act(async () => brandLink.click());
+    assert.equal(document.getElementById("location-probe").textContent, "/");
+    assert.equal(document.getElementById("nav-menu-data-format"), null);
+
+    // Even while already on "/", clicking brand dismisses an open dropdown
+    await act(async () => dataTrigger.click());
+    assert.ok(document.getElementById("nav-menu-data-format"));
+    await act(async () => brandLink.click());
+    assert.equal(document.getElementById("location-probe").textContent, "/");
+    assert.equal(document.getElementById("nav-menu-data-format"), null);
+
     assert.equal(storageWrites.length, 0);
   } finally {
     Object.getPrototypeOf(localStorage).setItem = origSetItem;
   }
 });
 
-test("mobile drawer auto-expands active module accordion and closes after selecting a tool", async () => {
+test("mobile drawer removes Home, shows pure tool lists without arrows, and supports two-step click to module page", async () => {
   window.innerWidth = 390;
   await mountHeader("/tools/json-formatter");
   const menuToggle = document.querySelector(".menu-toggle");
@@ -187,6 +230,10 @@ test("mobile drawer auto-expands active module accordion and closes after select
 
   const mobileNav = document.getElementById("mobile-navigation");
   assert.ok(mobileNav);
+  assert.equal(mobileNav.querySelector('a[href="/"]'), null);
+  for (const trigger of mobileNav.querySelectorAll(".mobile-nav-group-trigger")) {
+    assert.equal(trigger.querySelector("svg"), null);
+  }
 
   // Data module is auto-expanded because current route is /tools/json-formatter
   const dataGroupBtn = mobileNav.querySelector(
@@ -194,20 +241,27 @@ test("mobile drawer auto-expands active module accordion and closes after select
   );
   assert.equal(dataGroupBtn.getAttribute("aria-expanded"), "true");
   assert.equal(dataGroupBtn.getAttribute("aria-current"), "location");
-  const activeTool = mobileNav.querySelector(
-    '#mobile-nav-group-data-format a[href="/tools/json-formatter"]',
+  const dataPanel = mobileNav.querySelector("#mobile-nav-group-data-format");
+  assert.equal(
+    dataPanel.querySelectorAll("a").length,
+    registry.getToolsByCategory("data-format").length,
   );
+  assert.equal(dataPanel.querySelector('a[href="/data-format"]'), null);
+  const activeTool = dataPanel.querySelector('a[href="/tools/json-formatter"]');
   assert.equal(activeTool.getAttribute("aria-current"), "page");
 
-  // Toggle Time module accordion and click Unix Timestamp -> navigates & closes drawer
+  // 1st click on Time -> expands Time tool list (only tools, no overview link)
   const timeGroupBtn = mobileNav.querySelector(
     'button[aria-controls="mobile-nav-group-time-schedule"]',
   );
   await act(async () => timeGroupBtn.click());
   assert.equal(timeGroupBtn.getAttribute("aria-expanded"), "true");
-  const timestampLink = mobileNav.querySelector(
-    '#mobile-nav-group-time-schedule a[href="/tools/unix-timestamp"]',
+  const timePanel = mobileNav.querySelector("#mobile-nav-group-time-schedule");
+  assert.equal(
+    timePanel.querySelectorAll("a").length,
+    registry.getToolsByCategory("time-schedule").length,
   );
+  const timestampLink = timePanel.querySelector('a[href="/tools/unix-timestamp"]');
   assert.ok(timestampLink);
   await act(async () => timestampLink.click());
 
@@ -216,5 +270,19 @@ test("mobile drawer auto-expands active module accordion and closes after select
     "/tools/unix-timestamp",
   );
   assert.equal(document.getElementById("mobile-navigation"), null);
+
+  // Re-open drawer: Time is expanded -> clicking Time header again navigates to /time-schedule and closes drawer
+  await act(async () => menuToggle.click());
+  const reopenedTimeBtn = document.querySelector(
+    '#mobile-navigation button[aria-controls="mobile-nav-group-time-schedule"]',
+  );
+  assert.equal(reopenedTimeBtn.getAttribute("aria-expanded"), "true");
+  await act(async () => reopenedTimeBtn.click());
+  assert.equal(
+    document.getElementById("location-probe").textContent,
+    "/time-schedule",
+  );
+  assert.equal(document.getElementById("mobile-navigation"), null);
+
   window.innerWidth = 1280;
 });

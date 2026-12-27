@@ -1,5 +1,6 @@
 {
   "home": "首页",
+  "brandHome": "web box 首页",
   "resources": "外部资源",
   "about": "关于",
   "privacy": "隐私",
@@ -8,7 +9,6 @@
   "main": "主导航",
   "footer": "页脚导航",
   "breadcrumb": "面包屑导航",
-  "viewModuleOverview": "查看全部{{name}}",
   "toolsCount": "{{count}} 个工具",
   "moduleMenuLabel": "{{name}}工具菜单"
 }

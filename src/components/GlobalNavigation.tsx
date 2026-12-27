@@ -6,9 +6,8 @@
  * 桌面端点击模块展开悬浮工具菜单，移动端渲染为手风琴分组。
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, matchPath, useLocation } from "react-router-dom";
+import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
 import "../i18n/index";
 import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
 import {
@@ -32,24 +31,26 @@ const VIEWPORT_EDGE_MARGIN = 16;
 interface DesktopMenuState {
   categoryId: string;
   pathname: string;
+  closeNonce: number;
   alignEnd: boolean;
 }
 
 /**
  * Path- and registry-driven navigation:
- * - Expandable categories (with registered tools) open a floating tool dropdown on
- *   desktop or an accordion group on mobile, with a lightweight link to the module
- *   overview page.
- * - Single-page entries (Home, Resources, or categories without tools) navigate directly.
+ * - Expandable categories (with registered tools) use a two-step click flow: first click
+ *   opens a pure tool dropdown (desktop) or accordion group (mobile); second click on the
+ *   already-expanded module trigger navigates directly to that module page and closes it.
+ * - Single-page entries (Resources, or categories without tools) navigate directly.
  *
  * 受路径与注册表驱动的共享导航：
- * 包含子工具的模块在桌面端点击展开悬浮工具面板、在移动端展开手风琴分组，并保留模块总览入口；
- * 独立单页入口或暂无子工具的模块保持直接跳转。
+ * 包含子工具的模块采用两段式点击交互：首次点击展开纯工具菜单（桌面端悬浮下拉 / 移动端手风琴），
+ * 展开状态下再次点击同一模块标题则直达该模块主页并自动收起；独立单页入口或暂无子工具的模块保持单次直达。
  */
 export default function GlobalNavigation({
   className,
   id,
   variant,
+  closeNonce = 0,
   onNavigate,
   onBlur,
   items,
@@ -60,6 +61,7 @@ export default function GlobalNavigation({
   className: string;
   id?: string;
   variant?: "desktop" | "mobile";
+  closeNonce?: number;
   onNavigate?: () => void;
   onBlur?: React.FocusEventHandler<HTMLElement>;
 }) {
@@ -72,6 +74,7 @@ export default function GlobalNavigation({
   ]);
   const copy = useCatalogTranslation();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const resolvedVariant =
     variant ?? (className.includes("mobile-nav") ? "mobile" : "desktop");
   const activePath = getActiveNavigationPath(pathname);
@@ -94,7 +97,9 @@ export default function GlobalNavigation({
    */
   const [desktopMenu, setDesktopMenu] = useState<DesktopMenuState | null>(null);
   const openDesktopCategoryId =
-    desktopMenu && desktopMenu.pathname === pathname
+    desktopMenu &&
+    desktopMenu.pathname === pathname &&
+    desktopMenu.closeNonce === closeNonce
       ? desktopMenu.categoryId
       : null;
 
@@ -147,8 +152,9 @@ export default function GlobalNavigation({
     };
   }, [resolvedVariant, openDesktopCategoryId]);
 
-  function toggleDesktopCategory(
+  function handleDesktopCategoryClick(
     categoryId: string,
+    categoryPath: string,
     toolCount: number,
     index: number,
     total: number,
@@ -156,6 +162,7 @@ export default function GlobalNavigation({
   ) {
     if (openDesktopCategoryId === categoryId) {
       setDesktopMenu(null);
+      navigate(categoryPath);
       return;
     }
 
@@ -180,12 +187,13 @@ export default function GlobalNavigation({
       }
     }
 
-    setDesktopMenu({ categoryId, pathname, alignEnd });
+    setDesktopMenu({ categoryId, pathname, closeNonce, alignEnd });
   }
 
   function handleDesktopTriggerKeyDown(
     event: React.KeyboardEvent<HTMLButtonElement>,
     categoryId: string,
+    categoryPath: string,
     toolCount: number,
     index: number,
     total: number,
@@ -193,8 +201,9 @@ export default function GlobalNavigation({
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (openDesktopCategoryId !== categoryId) {
-        toggleDesktopCategory(
+        handleDesktopCategoryClick(
           categoryId,
+          categoryPath,
           toolCount,
           index,
           total,
@@ -253,19 +262,16 @@ export default function GlobalNavigation({
     >
       {entries.map((item, index) => {
         const active = item.path === activePath;
-        const isSpecialSinglePage =
-          item.path === "/" || item.path === "/resources";
+        const isSpecialSinglePage = item.path === "/resources";
         const category = isSpecialSinglePage
           ? undefined
           : getCategoryById(item.path.slice(1));
         const categoryTools = category ? getToolsByCategory(category.id) : [];
         const hasDropdown = Boolean(category && categoryTools.length > 0);
         const itemLabel =
-          item.path === "/"
-            ? t("navigation:home")
-            : item.path === "/resources"
-              ? t("navigation:resources")
-              : copy.category(item.path.slice(1), "shortName");
+          item.path === "/resources"
+            ? t("navigation:resources")
+            : copy.category(item.path.slice(1), "shortName");
 
         if (!hasDropdown || !category) {
           return (
@@ -288,7 +294,6 @@ export default function GlobalNavigation({
         }
 
         const categoryFullName = copy.category(category.id, "name");
-        const isCategoryOverview = active && !isToolRoute;
 
         if (resolvedVariant === "mobile") {
           const isExpanded = openMobileCategoryId === category.id;
@@ -307,12 +312,18 @@ export default function GlobalNavigation({
                 aria-current={
                   active ? (isToolRoute ? "location" : "page") : undefined
                 }
-                onClick={() =>
+                onClick={() => {
+                  if (isExpanded) {
+                    setMobileAccordion({ categoryId: null, pathname });
+                    navigate(item.path);
+                    onNavigate?.();
+                    return;
+                  }
                   setMobileAccordion({
-                    categoryId: isExpanded ? null : category.id,
+                    categoryId: category.id,
                     pathname,
-                  })
-                }
+                  });
+                }}
               >
                 <span className="mobile-nav-group-title">{itemLabel}</span>
                 <span className="mobile-nav-group-meta">
@@ -321,16 +332,6 @@ export default function GlobalNavigation({
                       count: categoryTools.length,
                     })}
                   </span>
-                  <ChevronDown
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className={
-                      isExpanded
-                        ? "nav-chevron nav-chevron--open"
-                        : "nav-chevron"
-                    }
-                  />
                 </span>
               </button>
               {isExpanded && (
@@ -374,23 +375,6 @@ export default function GlobalNavigation({
                       </Link>
                     );
                   })}
-                  <Link
-                    to={item.path}
-                    onClick={handleToolSelect}
-                    className={
-                      isCategoryOverview
-                        ? "mobile-nav-overview-link active"
-                        : "mobile-nav-overview-link"
-                    }
-                    aria-current={isCategoryOverview ? "page" : undefined}
-                  >
-                    <span>
-                      {t("navigation:viewModuleOverview", {
-                        name: categoryFullName,
-                      })}
-                    </span>
-                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
                 </div>
               )}
             </div>
@@ -425,8 +409,9 @@ export default function GlobalNavigation({
                 active ? (isToolRoute ? "location" : "page") : undefined
               }
               onClick={(event) =>
-                toggleDesktopCategory(
+                handleDesktopCategoryClick(
                   category.id,
+                  item.path,
                   categoryTools.length,
                   index,
                   entries.length,
@@ -437,6 +422,7 @@ export default function GlobalNavigation({
                 handleDesktopTriggerKeyDown(
                   event,
                   category.id,
+                  item.path,
                   categoryTools.length,
                   index,
                   entries.length,
@@ -444,14 +430,6 @@ export default function GlobalNavigation({
               }
             >
               <span>{itemLabel}</span>
-              <ChevronDown
-                size={14}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className={
-                  isOpen ? "nav-chevron nav-chevron--open" : "nav-chevron"
-                }
-              />
             </button>
             {isOpen && (
               <div
@@ -516,26 +494,6 @@ export default function GlobalNavigation({
                       </Link>
                     );
                   })}
-                </div>
-                <div className="nav-dropdown-footer">
-                  <Link
-                    to={item.path}
-                    role="menuitem"
-                    onClick={handleToolSelect}
-                    className={
-                      isCategoryOverview
-                        ? "nav-dropdown-overview active"
-                        : "nav-dropdown-overview"
-                    }
-                    aria-current={isCategoryOverview ? "page" : undefined}
-                  >
-                    <span>
-                      {t("navigation:viewModuleOverview", {
-                        name: categoryFullName,
-                      })}
-                    </span>
-                    <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
             )}

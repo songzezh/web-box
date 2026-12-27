@@ -193,7 +193,6 @@ test("global navigation has the requested order with direct single-page links an
   assert.deepEqual(
     items.map((entry) => entry[1]),
     [
-      "Home",
       "Text",
       "Data",
       "Encode",
@@ -204,13 +203,13 @@ test("global navigation has the requested order with direct single-page links an
       "Resources",
     ],
   );
-  assert.match(html, /<a\b[^>]*href="\/"[^>]*>Home<\/a>/);
+  assert.doesNotMatch(html, /<a\b[^>]*href="\/"[^>]*>/);
   assert.match(html, /<a\b[^>]*href="\/resources"[^>]*>Resources<\/a>/);
   for (const category of registry.categories) {
     assert.match(
       html,
       new RegExp(
-        `<button\\b[^>]*aria-expanded="false"[^>]*aria-haspopup="menu"[^>]*aria-controls="nav-menu-${category.id}"[^>]*><span>${category.shortName}</span>`,
+        `<button\\b[^>]*aria-expanded="false"[^>]*aria-haspopup="menu"[^>]*aria-controls="nav-menu-${category.id}"[^>]*><span>${category.shortName}</span></button>`,
       ),
     );
   }
@@ -246,6 +245,7 @@ test("active navigation follows category routes, tool metadata, auxiliary pages 
     );
   }
   for (const path of [
+    "/",
     "/about",
     "/privacy",
     "/missing",
@@ -258,10 +258,6 @@ test("active navigation follows category routes, tool metadata, auxiliary pages 
   assert.match(
     renderPage(navigation, "/resources", "*"),
     /aria-current="page"[^>]*>Resources<\/a>/,
-  );
-  assert.match(
-    renderPage(navigation, "/", "*"),
-    /aria-current="page"[^>]*>Home<\/a>/,
   );
 });
 test("navigation active state follows forward and back route transitions", async () => {

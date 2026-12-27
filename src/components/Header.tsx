@@ -44,6 +44,7 @@ export default function Header() {
   });
   const ThemeIcon = { light: Sun, dark: Moon, system: Monitor }[preference];
   const [open, setOpen] = useState(false);
+  const [closeNonce, setCloseNonce] = useState(0);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -54,6 +55,15 @@ export default function Header() {
   function closeMenu() {
     setOpen(false);
     toggle.current?.focus();
+  }
+
+  /*
+   * Dismiss any open desktop dropdown or mobile drawer when navigating via brand/utility links.
+   * 通过品牌区或工具入口跳转时，统一收起已展开的桌面端下拉菜单或移动端抽屉。
+   */
+  function dismissAllMenus() {
+    setOpen(false);
+    setCloseNonce((n) => n + 1);
   }
 
   /*
@@ -121,13 +131,22 @@ export default function Header() {
   return (
     <header className="header" ref={header}>
       <div className="header-inner">
-        <Link className="brand" to="/" onClick={() => setOpen(false)}>
+        <Link
+          className="brand"
+          to="/"
+          aria-label={t("navigation:brandHome")}
+          onClick={dismissAllMenus}
+        >
           <Box size={24} strokeWidth={1.5} aria-hidden="true" />
           <span>
             Web <strong>Box</strong>
           </span>
         </Link>
-        <GlobalNavigation className="desktop-nav" variant="desktop" />
+        <GlobalNavigation
+          className="desktop-nav"
+          variant="desktop"
+          closeNonce={closeNonce}
+        />
         <LanguageSwitcher />
         <button
           type="button"
@@ -143,7 +162,7 @@ export default function Header() {
           className="header-help-link"
           aria-label={t("navigation:help")}
           title={t("navigation:help")}
-          onClick={() => setOpen(false)}
+          onClick={dismissAllMenus}
         >
           <HelpCircle size={20} strokeWidth={1.5} aria-hidden="true" />
         </Link>

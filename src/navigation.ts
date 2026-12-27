@@ -18,7 +18,6 @@ import {
  * 按 registry 的分类顺序生成全站主导航；label 是元数据，实际显示文案由组件翻译。
  */
 export const navigationItems = [
-  { label: "Home", path: "/" },
   ...categories.map((category) => ({
     label: category.shortName,
     path: getCategoryPath(category.id),
@@ -76,7 +75,6 @@ export function getRouteCategory(pathname: string) {
 export function getActiveNavigationPath(pathname: string) {
   const category = getRouteCategory(pathname);
   if (category) return getCategoryPath(category.id);
-  if (matchPath("/", pathname)) return "/";
   if (
     getRouteResourceCategory(pathname) ||
     matchPath("/resources", pathname) ||

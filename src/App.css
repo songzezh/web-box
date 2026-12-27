@@ -64,7 +64,8 @@
   font-family:var(--font-serif);
   letter-spacing:0.04em;
   font-size:18px;
-  font-weight:200
+  font-weight:200;
+  cursor:pointer
 }
 .brand:hover{
   color:var(--cds-header-text);
@@ -801,12 +802,6 @@ footer{
   background:var(--color-surface);
   border-bottom-color:var(--color-primary);
 }
-.nav-chevron {
-  transition:transform 160ms ease;
-}
-.nav-chevron--open {
-  transform:rotate(180deg);
-}
 .nav-dropdown {
   position:relative;
   display:flex;
@@ -826,8 +821,8 @@ footer{
   background:var(--color-bg);
   color:var(--color-text);
   border:1px solid var(--color-border-floating);
-  border-radius:0;
-  box-shadow:none;
+  border-radius:var(--radius-control);
+  box-shadow:var(--shadow-floating);
 }
 .nav-dropdown-panel--wide {
   width:min(560px, calc(100vw - 32px));
@@ -917,34 +912,6 @@ footer{
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
-}
-.nav-dropdown-footer {
-  flex-shrink:0;
-  border-top:1px solid var(--color-border);
-  background:var(--color-background-subtle);
-  padding:6px;
-}
-.desktop-nav .nav-dropdown-overview {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  height:auto;
-  min-height:0;
-  padding:8px 10px;
-  border-radius:var(--radius-control);
-  font-size:13px;
-  font-weight:400;
-  color:var(--color-text-secondary);
-  white-space:normal;
-}
-.desktop-nav .nav-dropdown-overview:hover {
-  background:var(--color-surface-hover);
-  color:var(--color-text-primary);
-}
-.desktop-nav .nav-dropdown-overview.active {
-  background:var(--color-surface-active);
-  color:var(--color-accent-foreground);
 }
 .nav-tool-badge {
   flex-shrink:0;
@@ -1039,27 +1006,6 @@ footer{
   color:var(--color-text-secondary);
 }
 .mobile-nav-tool-link.active .nav-tool-icon {
-  color:var(--color-accent-foreground);
-}
-.mobile-nav .mobile-nav-overview-link {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  min-height:38px;
-  margin-top:2px;
-  padding:6px 12px;
-  border-radius:var(--radius-control);
-  font-size:12.5px;
-  font-weight:400;
-  color:var(--color-text-secondary);
-}
-.mobile-nav .mobile-nav-overview-link:hover {
-  background:var(--cds-header-hover);
-  color:var(--color-text-primary);
-}
-.mobile-nav .mobile-nav-overview-link.active {
-  background:var(--color-surface-active);
   color:var(--color-accent-foreground);
 }
 .resource-nav { gap:8px; background:transparent; }
