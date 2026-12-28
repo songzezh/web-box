@@ -53,7 +53,8 @@ export type ToolIcon =
   | "markdown"
   | "table"
   | "csv-json"
-  | "yaml-json";
+  | "yaml-json"
+  | "xml";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -609,6 +610,29 @@ export const tools: ToolDefinition[] = [
       "config",
       "YAML转换",
       "JSON转换",
+    ],
+  },
+  {
+    id: "xml-formatter",
+    icon: "xml",
+    name: "XML Formatter & Minifier",
+    description:
+      "Format, minify, and validate XML 1.0 purely in browser memory with hard XXE/external-entity blocking, mixed-content whitespace preservation, and clickable line/column error navigation.",
+    categoryId: "data-format",
+    path: "/tools/xml-formatter",
+    status: "available",
+    tags: [
+      "xml",
+      "format",
+      "minify",
+      "validate",
+      "xml-1.0",
+      "xxe-safe",
+      "cdata",
+      "mixed-content",
+      "XML格式化",
+      "XML压缩",
+      "XML校验",
     ],
   },
   {

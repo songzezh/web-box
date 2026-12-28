@@ -26,6 +26,7 @@ import { findReplaceGuide } from "./guides/findReplace";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { csvJsonGuide } from "./guides/csvJson";
 import { yamlJsonGuide } from "./guides/yamlJson";
+import { xmlFormatterGuide } from "./guides/xmlFormatter";
 import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
@@ -66,6 +67,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   jsonFormatterGuide,
   csvJsonGuide,
   yamlJsonGuide,
+  xmlFormatterGuide,
   jsonSchemaValidatorGuide,
   base64Guide,
   urlCodecGuide,

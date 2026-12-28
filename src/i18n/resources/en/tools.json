@@ -21,6 +21,8 @@
   "csv-json.description": "Convert bidirectionally between RFC 4180 CSV/TSV and JSON purely in browser memory with delimiter auto-detection, type inference control, nested object flattening, Excel UTF-8 BOM export, and table preview.",
   "yaml-json.name": "YAML / JSON Converter",
   "yaml-json.description": "Convert bidirectionally between YAML 1.2 Core Schema and strict RFC 8259 JSON purely in browser memory with dangerous-tag blocking, alias-bomb protection, lossless large integers, and clickable line/column diagnostics.",
+  "xml-formatter.name": "XML Formatter & Minifier",
+  "xml-formatter.description": "Format, minify, and validate XML 1.0 purely in browser memory with hard XXE/external-entity blocking, mixed-content whitespace preservation, and clickable line/column error navigation.",
   "json-schema-validator.name": "JSON Schema Validator",
   "json-schema-validator.description": "Validate JSON Schema definitions (Draft 2020-12 / 2019-09 / Draft-07) and JSON instances purely in browser memory with remote $ref blocking, format checks, and clickable line/column error navigation.",
   "base64.name": "Base64 encode / decode",

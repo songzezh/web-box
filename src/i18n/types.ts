@@ -22,6 +22,7 @@ declare module "i18next" {
       jsonFormatter: typeof import("../features/json-formatter/i18n").en;
       csvJsonTool: typeof import("../features/csv-json/i18n").en;
       yamlJson: typeof import("../features/yaml-json/i18n").en;
+      xmlFormatter: typeof import("../features/xml-formatter/i18n").en;
       jsonSchemaValidator: typeof import("../features/json-schema-validator/i18n").en;
       textStatisticsTool: typeof import("../features/text-statistics/i18n").en;
       markdownPreview: typeof import("../features/markdown-preview/i18n").en;
