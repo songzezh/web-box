@@ -41,6 +41,8 @@
   "base-converter.description": "Lossless arbitrary-precision BigInt conversion across Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom radix (2–36) purely in browser memory.",
   "unicode-escape.name": "Unicode Escape / Unescape",
   "unicode-escape.description": "Escape and unescape Unicode text purely in browser memory across \\uXXXX (UTF-16 surrogate pairs), \\u{X…}, \\UXXXXXXXX, and U+XXXX formats with strict validation.",
+  "html-entity.name": "HTML Entity Encode / Decode",
+  "html-entity.description": "Encode and decode HTML character entities purely in browser memory with a zero-DOM single-pass scanner, 2,125 WHATWG HTML5 named entities, decimal/hex numeric references, full non-BMP code points, and exact 1-based line/column diagnostics.",
   "hash-calculator.name": "Hash Calculator (Local)",
   "hash-calculator.description": "Compute multi-algorithm text hashes, local file checksums (Web Worker), HMAC signatures, and constant-time hash verification purely in browser memory.",
   "uuid-generator.name": "UUID / Random ID Generator",

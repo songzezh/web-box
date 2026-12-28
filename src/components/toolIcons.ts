@@ -38,6 +38,7 @@ import {
   FileSearch,
   Database,
   Code,
+  Ampersand,
   Rows3,
   type LucideIcon,
 } from "lucide-react";
@@ -79,5 +80,6 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   jsonpath: FileSearch,
   sql: Database,
   html: Code,
+  "html-entity": Ampersand,
   ndjson: Rows3,
 };

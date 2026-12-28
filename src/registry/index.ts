@@ -58,6 +58,7 @@ export type ToolIcon =
   | "jsonpath"
   | "sql"
   | "html"
+  | "html-entity"
   | "ndjson";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
@@ -839,6 +840,29 @@ export const tools: ToolDefinition[] = [
       "emoji",
       "Unicode转义",
       "反转义",
+    ],
+  },
+  {
+    id: "html-entity",
+    icon: "html-entity",
+    name: "HTML Entity Encode / Decode",
+    description:
+      "Encode and decode HTML character entities purely in browser memory using a zero-DOM single-pass scanner covering 2,125 WHATWG HTML5 named entities, decimal/hex numeric references, full non-BMP code points, and exact 1-based line/column diagnostics.",
+    categoryId: "encode-convert",
+    path: "/tools/html-entity",
+    status: "available",
+    tags: [
+      "encoding",
+      "html",
+      "entity",
+      "entities",
+      "escape",
+      "unescape",
+      "xss",
+      "whatwg",
+      "unicode",
+      "HTML实体",
+      "实体编解码",
     ],
   },
   {

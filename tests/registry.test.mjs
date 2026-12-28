@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 38);
+  assert.equal(statistics.available, 39);
   assert.equal(getToolById("html-formatter")?.path, "/tools/html-formatter");
   assert.equal(getToolById("html-formatter")?.categoryId, "data-format");
   assert.equal(getToolById("html-formatter")?.status, "available");
@@ -145,6 +145,9 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("unicode-escape")?.path, "/tools/unicode-escape");
   assert.equal(getToolById("unicode-escape")?.categoryId, "encode-convert");
   assert.equal(getToolById("unicode-escape")?.status, "available");
+  assert.equal(getToolById("html-entity")?.path, "/tools/html-entity");
+  assert.equal(getToolById("html-entity")?.categoryId, "encode-convert");
+  assert.equal(getToolById("html-entity")?.status, "available");
   assert.equal(getToolById("hash-calculator")?.path, "/tools/hash-calculator");
   assert.equal(getToolById("hash-calculator")?.categoryId, "security-random");
   assert.equal(getToolById("hash-calculator")?.status, "available");

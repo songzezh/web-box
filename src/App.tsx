@@ -120,6 +120,9 @@ const BaseConverterPage = lazy(
 const UnicodeEscapePage = lazy(
   () => import("./features/unicode-escape/UnicodeEscapePage"),
 );
+const HtmlEntityPage = lazy(
+  () => import("./features/html-entity/HtmlEntityPage"),
+);
 const HashCalculatorPage = lazy(
   () => import("./features/hash-calculator/HashCalculatorPage"),
 );
@@ -183,6 +186,7 @@ function ToolPage() {
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "base-converter") return <BaseConverterPage />;
   if (tool.id === "unicode-escape") return <UnicodeEscapePage />;
+  if (tool.id === "html-entity") return <HtmlEntityPage />;
   if (tool.id === "hash-calculator") return <HashCalculatorPage />;
   if (tool.id === "uuid-generator") return <IdGeneratorPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
