@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 40);
+  assert.equal(statistics.available, 41);
   assert.equal(getToolById("base32-base58")?.path, "/tools/base32-base58");
   assert.equal(getToolById("base32-base58")?.categoryId, "encode-convert");
   assert.equal(getToolById("base32-base58")?.status, "available");
@@ -157,6 +157,15 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("uuid-generator")?.path, "/tools/uuid-generator");
   assert.equal(getToolById("uuid-generator")?.categoryId, "security-random");
   assert.equal(getToolById("uuid-generator")?.status, "available");
+  assert.equal(
+    getToolById("password-generator")?.path,
+    "/tools/password-generator",
+  );
+  assert.equal(
+    getToolById("password-generator")?.categoryId,
+    "security-random",
+  );
+  assert.equal(getToolById("password-generator")?.status, "available");
   assert.equal(getToolById("world-clock")?.path, "/time/world-clock");
   assert.equal(getToolById("world-clock")?.categoryId, "time-schedule");
   assert.equal(getToolById("world-clock")?.status, "available");

@@ -40,6 +40,7 @@ import { htmlEntityGuide } from "./guides/htmlEntity";
 import { base32Base58Guide } from "./guides/base32Base58";
 import { hashCalculatorGuide } from "./guides/hashCalculator";
 import { uuidGeneratorGuide } from "./guides/uuidGenerator";
+import { passwordGeneratorGuide } from "./guides/passwordGenerator";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -87,6 +88,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   base32Base58Guide,
   hashCalculatorGuide,
   uuidGeneratorGuide,
+  passwordGeneratorGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,
