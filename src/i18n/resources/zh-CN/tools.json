@@ -19,6 +19,8 @@
   "json-formatter.description": "严格遵循 RFC 8259，纯本地校验、格式化与压缩 JSON，精准定位行列并完整保留大数、原始转义与重复键。",
   "csv-json.name": "CSV/JSON 转换",
   "csv-json.description": "纯浏览器本地内存执行 RFC 4180 CSV/TSV 与 JSON 双向转换，支持多分隔符自动识别、表头与类型推断控制、嵌套对象展平、Excel UTF-8 BOM 导出及表格预览。",
+  "yaml-json.name": "YAML/JSON 互转",
+  "yaml-json.description": "纯浏览器本地内存执行 YAML 1.2 Core Schema 与严格 RFC 8259 JSON 双向转换，内置危险标签拦截、锚点别名炸弹防护、超大整数无损保真及可点击行列诊断定位。",
   "json-schema-validator.name": "JSON Schema 校验",
   "json-schema-validator.description": "纯浏览器本地内存执行 JSON Schema（Draft 2020-12 / 2019-09 / Draft-07）合法性检查与 JSON 实例校验，硬拦截远程 $ref、支持 format 白名单及点击错误精准行列跳转。",
   "base64.name": "Base64 编码 / 解码",

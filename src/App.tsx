@@ -93,6 +93,9 @@ const JsonFormatterPage = lazy(
 const CsvJsonConverterPage = lazy(
   () => import("./features/csv-json/CsvJsonConverterPage"),
 );
+const YamlJsonConverterPage = lazy(
+  () => import("./features/yaml-json/YamlJsonConverterPage"),
+);
 const JsonSchemaValidatorPage = lazy(
   () => import("./features/json-schema-validator/JsonSchemaValidatorPage"),
 );
@@ -156,6 +159,7 @@ function ToolPage() {
   if (tool.id === "find-replace") return <FindReplacePage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "csv-json") return <CsvJsonConverterPage />;
+  if (tool.id === "yaml-json") return <YamlJsonConverterPage />;
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;

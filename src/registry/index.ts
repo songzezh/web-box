@@ -52,7 +52,8 @@ export type ToolIcon =
   | "whitespace"
   | "markdown"
   | "table"
-  | "csv-json";
+  | "csv-json"
+  | "yaml-json";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -585,6 +586,28 @@ export const tools: ToolDefinition[] = [
       "excel",
       "bom",
       "CSV转换",
+      "JSON转换",
+    ],
+  },
+  {
+    id: "yaml-json",
+    icon: "yaml-json",
+    name: "YAML / JSON Converter",
+    description:
+      "Convert bidirectionally between YAML 1.2 Core Schema and strict RFC 8259 JSON purely in browser memory with dangerous-tag blocking, alias-bomb protection, lossless large integers, and clickable line/column diagnostics.",
+    categoryId: "data-format",
+    path: "/tools/yaml-json",
+    status: "available",
+    tags: [
+      "yaml",
+      "yml",
+      "json",
+      "convert",
+      "yaml-1.2",
+      "core-schema",
+      "rfc8259",
+      "config",
+      "YAML转换",
       "JSON转换",
     ],
   },

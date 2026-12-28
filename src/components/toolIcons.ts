@@ -33,6 +33,7 @@ import {
   FileText,
   Table2,
   FileSpreadsheet,
+  FileCode2,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -68,4 +69,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   markdown: FileText,
   table: Table2,
   "csv-json": FileSpreadsheet,
+  "yaml-json": FileCode2,
 };

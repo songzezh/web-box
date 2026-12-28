@@ -25,6 +25,7 @@ import { markdownTableTocGuide } from "./guides/markdownTableToc";
 import { findReplaceGuide } from "./guides/findReplace";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { csvJsonGuide } from "./guides/csvJson";
+import { yamlJsonGuide } from "./guides/yamlJson";
 import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
@@ -64,6 +65,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   findReplaceGuide,
   jsonFormatterGuide,
   csvJsonGuide,
+  yamlJsonGuide,
   jsonSchemaValidatorGuide,
   base64Guide,
   urlCodecGuide,
