@@ -21,6 +21,7 @@ import { textDiffGuide } from "./guides/textDiff";
 import { lineDedupeSortGuide } from "./guides/lineDedupeSort";
 import { whitespaceCleanerGuide } from "./guides/whitespaceCleaner";
 import { namingConverterGuide } from "./guides/namingConverter";
+import { markdownTableTocGuide } from "./guides/markdownTableToc";
 import { findReplaceGuide } from "./guides/findReplace";
 import { jsonFormatterGuide } from "./guides/jsonFormatter";
 import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
@@ -58,6 +59,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   lineDedupeSortGuide,
   whitespaceCleanerGuide,
   namingConverterGuide,
+  markdownTableTocGuide,
   findReplaceGuide,
   jsonFormatterGuide,
   jsonSchemaValidatorGuide,

@@ -11,6 +11,8 @@
   "whitespace-cleaner.description": "纯浏览器本地内存执行空行清理与合并、行首行尾空白修剪、行内多余空白折叠、全角/特殊空格转半角、Tab 与空格互转及 LF/CRLF 换行符统一。",
   "naming-converter.name": "命名格式转换",
   "naming-converter.description": "纯浏览器本地内存执行编程命名智能分词（连续缩写、混合分隔符、可配数字边界、多行与中文保留），支持 13 种命名风格全格式实时对照与批量转换。",
+  "markdown-table-toc.name": "Markdown 表格/目录生成",
+  "markdown-table-toc.description": "纯浏览器本地内存提供可视化 Markdown 表格编辑（CJK 等宽对齐美化/紧凑模式、CSV/TSV/MD 双向解析）与 Markdown 目录（TOC）自动提取（跳过代码块注释、层级过滤与 GitHub 锚点去重）。",
   "find-replace.name": "文本查找替换",
   "find-replace.description": "纯浏览器本地内存执行普通文本与正则表达式查找替换，支持捕获组（$1、$<name>）、转义符解析、高亮预览、回填链式替换及本地 .txt 导入导出。",
   "json-formatter.name": "JSON 格式化/校验/压缩",

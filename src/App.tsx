@@ -81,6 +81,9 @@ const WhitespaceCleanerPage = lazy(
 const NamingConverterPage = lazy(
   () => import("./features/naming-converter/NamingConverterPage"),
 );
+const MarkdownTableTocPage = lazy(
+  () => import("./features/markdown-table-toc/MarkdownTableTocPage"),
+);
 const FindReplacePage = lazy(
   () => import("./features/find-replace/FindReplacePage"),
 );
@@ -146,6 +149,7 @@ function ToolPage() {
   if (tool.id === "line-dedupe-sort") return <LineDedupeSortPage />;
   if (tool.id === "whitespace-cleaner") return <WhitespaceCleanerPage />;
   if (tool.id === "naming-converter") return <NamingConverterPage />;
+  if (tool.id === "markdown-table-toc") return <MarkdownTableTocPage />;
   if (tool.id === "find-replace") return <FindReplacePage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;

@@ -50,7 +50,8 @@ export type ToolIcon =
   | "fingerprint"
   | "qr-code"
   | "whitespace"
-  | "markdown";
+  | "markdown"
+  | "table";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -504,6 +505,30 @@ export const tools: ToolDefinition[] = [
       "flatcase",
       "命名格式",
       "命名转换",
+    ],
+  },
+  {
+    id: "markdown-table-toc",
+    icon: "table",
+    name: "Markdown Table & TOC Generator",
+    description:
+      "Visually build and format aligned/compact GFM Markdown tables (with CJK width alignment, CSV/TSV/Markdown import) and extract nested Markdown Table of Contents with GitHub slugs purely in browser memory.",
+    categoryId: "text-content",
+    path: "/tools/markdown-table-toc",
+    status: "available",
+    tags: [
+      "text",
+      "markdown",
+      "table",
+      "toc",
+      "gfm",
+      "csv",
+      "tsv",
+      "excel",
+      "anchor",
+      "slug",
+      "Markdown表格",
+      "目录生成",
     ],
   },
   {

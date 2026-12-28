@@ -31,6 +31,7 @@ import {
   QrCode,
   RemoveFormatting,
   FileText,
+  Table2,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -64,4 +65,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "qr-code": QrCode,
   whitespace: RemoveFormatting,
   markdown: FileText,
+  table: Table2,
 };

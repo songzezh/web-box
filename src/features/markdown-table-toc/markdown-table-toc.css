@@ -1,0 +1,615 @@
+/*
+ * Scoped stylesheet for T-24 Markdown Table / TOC Generator (FEAT-T-24).
+ * Adheres strictly to DESIGN.md:
+ * - Borderless tonal surfaces + restrained small radius scale
+ * - Viewport-First single-row compact toolbar (consistent height across modes)
+ * - Fixed font-weight segmented controls (0px layout shift)
+ * - scrollbar-gutter: stable & min-w-0 on all independent scroll containers
+ * - Fixed-size modal (DESIGN.md 6.3)
+ * - Light & dark mode adaptation + Sticky Footer preservation
+ */
+
+.mtt-page {
+  padding-top: 8px;
+  padding-bottom: 20px;
+}
+
+.mtt-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Single-row compact toolbar (fixed min-height prevents vertical jitter on mode switch) */
+.mtt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 6px 10px;
+  min-height: 42px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.mtt-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mtt-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-surface-muted);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+/* Segmented controls (outer 6px, inner 4px, fixed weight 400 -> 0px jitter) */
+.mtt-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  flex-shrink: 0;
+}
+
+.mtt-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mtt-seg-btn:hover:not(.is-active) {
+  color: var(--color-text);
+}
+
+.mtt-seg-btn.is-active {
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Compact toolbar buttons & selects */
+.mtt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.mtt-btn:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.mtt-btn.is-primary {
+  background: var(--color-primary);
+  color: var(--color-on-cta);
+}
+
+.mtt-btn.is-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.mtt-btn.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-primary);
+}
+
+.mtt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mtt-control-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.mtt-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.mtt-select:focus {
+  outline: none;
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.mtt-range-sep {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* Error banner */
+.mtt-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Dual-pane workspace */
+.mtt-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  height: clamp(460px, calc(100vh - 230px), 780px);
+}
+
+.mtt-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.mtt-pane.is-dragging {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -4px;
+}
+
+.mtt-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  background: var(--color-surface);
+}
+
+.mtt-pane-header-left,
+.mtt-pane-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.mtt-pane-title {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.mtt-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mtt-pane-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  background: var(--color-bg);
+  margin: 0 6px 6px;
+  width: calc(100% - 12px);
+  border-radius: var(--radius-sm);
+}
+
+.mtt-pane-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 5px 10px 7px;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+.mtt-stat-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visual Table Grid Editor */
+.mtt-grid-wrap {
+  padding: 8px;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.mtt-grid-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+.mtt-grid-corner {
+  width: 32px;
+  min-width: 32px;
+}
+
+.mtt-grid-th {
+  min-width: 132px;
+  vertical-align: top;
+  padding: 0;
+}
+
+.mtt-col-header-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.mtt-col-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.mtt-col-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mtt-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.mtt-mini-btn:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.mtt-mini-btn.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-primary);
+}
+
+.mtt-mini-btn.is-danger:hover:not(:disabled) {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.mtt-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mtt-cell-input {
+  width: 100%;
+  min-width: 116px;
+  height: 30px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.mtt-col-header-box .mtt-cell-input {
+  background: var(--color-bg);
+}
+
+.mtt-cell-input:focus {
+  outline: none;
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.mtt-row-index-cell {
+  width: 32px;
+  min-width: 32px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mtt-row-actions-cell {
+  width: 56px;
+  min-width: 56px;
+  white-space: nowrap;
+}
+
+.mtt-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Code / Markdown output & textarea */
+.mtt-code-area {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+  resize: none;
+  box-sizing: border-box;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.mtt-code-area.is-wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mtt-code-area:focus {
+  outline: none;
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+/* Safe Rendered Table Preview */
+.mtt-preview-wrap {
+  padding: 14px;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.mtt-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.mtt-preview-table th,
+.mtt-preview-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+}
+
+.mtt-preview-table thead th {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.mtt-preview-table tbody tr:nth-child(even) td {
+  background: var(--color-surface);
+}
+
+.mtt-preview-table tbody tr:nth-child(odd) td {
+  background: var(--color-bg);
+}
+
+/* Empty state */
+.mtt-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Fixed-size Import Modal (DESIGN.md 6.3) */
+.mtt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-dark);
+  padding: 16px;
+}
+
+.mtt-modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(90vw, 680px);
+  height: min(76vh, 540px);
+  border: 0;
+  border-radius: var(--radius-modal);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-modal);
+}
+
+.mtt-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  background: var(--color-surface);
+}
+
+.mtt-modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.mtt-modal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.mtt-modal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mtt-modal-textarea {
+  flex: 1;
+  min-height: 180px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  resize: none;
+  box-sizing: border-box;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.mtt-modal-textarea:focus {
+  outline: none;
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.mtt-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: var(--color-surface);
+}
+
+/* Responsive (Mobile <= 768px) */
+@media (max-width: 900px) {
+  .mtt-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .mtt-pane {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mtt-modal {
+    width: 95vw;
+    height: 84dvh;
+  }
+
+  .mtt-btn,
+  .mtt-seg-btn,
+  .mtt-select {
+    min-height: 36px;
+  }
+}
