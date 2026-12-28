@@ -31,6 +31,8 @@
   "sql-formatter.description": "纯浏览器本地内存执行多方言（ANSI/MySQL/PostgreSQL/SQLite/SQL Server/Oracle）SQL 格式化、安全压缩与词法/结构校验，绝不执行 SQL，完整保护字面量与注释并支持行列跳转定位。",
   "html-formatter.name": "HTML 格式化/压缩",
   "html-formatter.description": "纯浏览器本地内存执行 HTML5 文档与片段格式化、安全压缩与结构校验，绝不使用 DOMParser/innerHTML、绝不执行脚本或外发请求，完整保护空白敏感标签与行内间距。",
+  "ndjson-converter.name": "NDJSON 转换",
+  "ndjson-converter.description": "纯浏览器本地内存执行 NDJSON（.ndjson / .jsonl）与 JSON 数组双向保真互转、逐行 RFC 8259 校验与规范化压缩，无损保留大整数与键顺序并支持全局行列跳转。",
   "base64.name": "Base64 编码 / 解码",
   "base64.description": "纯浏览器本地内存执行 RFC 4648 UTF-8 文本编解码、Standard/Base64URL 变体切换与本地文件/Data URI 双向转换。",
   "url-codec.name": "URL 编解码与参数解析",

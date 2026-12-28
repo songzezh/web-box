@@ -109,6 +109,9 @@ const SqlFormatterPage = lazy(
 const HtmlFormatterPage = lazy(
   () => import("./features/html-formatter/HtmlFormatterPage"),
 );
+const NdjsonConverterPage = lazy(
+  () => import("./features/ndjson-converter/NdjsonConverterPage"),
+);
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
 const BaseConverterPage = lazy(
@@ -175,6 +178,7 @@ function ToolPage() {
   if (tool.id === "jsonpath-query") return <JsonPathQueryPage />;
   if (tool.id === "sql-formatter") return <SqlFormatterPage />;
   if (tool.id === "html-formatter") return <HtmlFormatterPage />;
+  if (tool.id === "ndjson-converter") return <NdjsonConverterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "base-converter") return <BaseConverterPage />;

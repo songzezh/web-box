@@ -57,7 +57,8 @@ export type ToolIcon =
   | "xml"
   | "jsonpath"
   | "sql"
-  | "html";
+  | "html"
+  | "ndjson";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -726,6 +727,28 @@ export const tools: ToolDefinition[] = [
       "HTML格式化",
       "HTML压缩",
       "HTML校验",
+    ],
+  },
+  {
+    id: "ndjson-converter",
+    icon: "ndjson",
+    name: "NDJSON Converter",
+    description:
+      "Convert bidirectionally between NDJSON (.ndjson / .jsonl) and JSON arrays, validate every line strictly against RFC 8259, and normalize NDJSON purely in browser memory with lossless literal preservation and clickable line/column jump.",
+    categoryId: "data-format",
+    path: "/tools/ndjson-converter",
+    status: "available",
+    tags: [
+      "ndjson",
+      "jsonl",
+      "json",
+      "json-lines",
+      "convert",
+      "validate",
+      "normalize",
+      "rfc8259",
+      "NDJSON转换",
+      "JSONL转换",
     ],
   },
   {

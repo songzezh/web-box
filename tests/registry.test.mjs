@@ -20,10 +20,16 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 37);
+  assert.equal(statistics.available, 38);
   assert.equal(getToolById("html-formatter")?.path, "/tools/html-formatter");
   assert.equal(getToolById("html-formatter")?.categoryId, "data-format");
   assert.equal(getToolById("html-formatter")?.status, "available");
+  assert.equal(
+    getToolById("ndjson-converter")?.path,
+    "/tools/ndjson-converter",
+  );
+  assert.equal(getToolById("ndjson-converter")?.categoryId, "data-format");
+  assert.equal(getToolById("ndjson-converter")?.status, "available");
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),

@@ -38,6 +38,7 @@ import {
   FileSearch,
   Database,
   Code,
+  Rows3,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -78,4 +79,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   jsonpath: FileSearch,
   sql: Database,
   html: Code,
+  ndjson: Rows3,
 };

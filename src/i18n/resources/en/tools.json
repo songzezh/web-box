@@ -31,6 +31,8 @@
   "sql-formatter.description": "Format, safely minify, and lexically validate SQL across 6 dialects purely in browser memory without executing SQL, with literal/comment protection and clickable line/column error navigation.",
   "html-formatter.name": "HTML Formatter & Minifier",
   "html-formatter.description": "Format, safely minify, and structurally validate HTML5 documents or fragments purely in browser memory without DOMParser, innerHTML, script execution, or external requests.",
+  "ndjson-converter.name": "NDJSON Converter",
+  "ndjson-converter.description": "Convert bidirectionally between NDJSON (.ndjson / .jsonl) and JSON arrays, validate every line strictly against RFC 8259, and normalize NDJSON purely in browser memory with lossless literal preservation.",
   "base64.name": "Base64 encode / decode",
   "base64.description": "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
   "url-codec.name": "URL Encode / Decode & Parser",
