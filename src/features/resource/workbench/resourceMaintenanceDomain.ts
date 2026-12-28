@@ -10,6 +10,12 @@ import type {
   ResourceSubCategory,
   ResourceTertiaryCategory,
 } from "../../../types/resource.ts";
+import {
+  extractDomain,
+  normalizeBookmarkUrl,
+  sanitizeHttpUrl,
+  toKebabId,
+} from "../../../utils/resourceBookmarkImporter.ts";
 
 export interface LinkDeleteTarget {
   scopeId: string;
@@ -19,6 +25,29 @@ export interface LinkDeleteTarget {
   linkId: string;
 }
 
+export interface AddResourceTarget {
+  scopeId: string;
+  categoryId: string;
+  subCategoryId: string;
+  tertiaryCategoryId?: string;
+}
+
+export interface AddResourceInput {
+  title: string;
+  url: string;
+  description?: string;
+  tags?: string[];
+  techStack?: string[];
+  toolType?: string;
+}
+
+export type AddLinkErrorCode =
+  | "empty-title"
+  | "invalid-url"
+  | "target-not-found"
+  | "tertiary-required"
+  | "duplicate-in-category";
+
 export interface EmptyCategoryTarget {
   scopeId: string;
   categoryId: string;
@@ -27,6 +56,7 @@ export interface EmptyCategoryTarget {
 }
 
 export type MaintenanceActionKind =
+  | "add-link"
   | "delete-link"
   | "remove-empty-category"
   | "prune-empty-categories";
@@ -35,6 +65,7 @@ export interface MaintenanceUndoEntry {
   kind: MaintenanceActionKind;
   scopeIds: string[];
   label: string;
+  addedLinksCount: number;
   removedLinksCount: number;
   previousScopes: ResourceScope[];
 }
@@ -405,4 +436,215 @@ export function isEditableKeyboardTarget(target: EventTarget | null): boolean {
   if (el.isContentEditable) return true;
   const tag = el.tagName?.toUpperCase();
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+}
+
+/** Parse a comma-separated string (EN/ZH commas) into a deduplicated, trimmed array. */
+export function parseCommaSeparatedList(raw: string): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const part of raw.split(/[,，]/)) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(trimmed);
+  }
+  return result;
+}
+
+/** Collect all existing link IDs inside a scope. */
+export function collectScopeLinkIds(scope: ResourceScope): Set<string> {
+  const ids = new Set<string>();
+  for (const cat of scope.categories) {
+    for (const sub of cat.subCategories) {
+      for (const link of sub.links ?? []) ids.add(link.id);
+      for (const tert of sub.subCategories ?? []) {
+        for (const link of tert.links) ids.add(link.id);
+      }
+    }
+  }
+  return ids;
+}
+
+/** Generate a unique kebab-case link ID matching the scope's existing naming convention. */
+export function generateUniqueLinkId(
+  scope: ResourceScope,
+  title: string,
+  url: string,
+): string {
+  const existingIds = collectScopeLinkIds(scope);
+  let prefix = `${scope.id}-link`;
+  const firstId = existingIds.values().next().value as string | undefined;
+  if (firstId) {
+    const match = firstId.match(/^([a-z0-9-]+-link)-/i);
+    if (match) {
+      prefix = match[1];
+    }
+  }
+
+  const domainSlug = toKebabId(extractDomain(url), "site");
+  const slug = toKebabId(title, domainSlug);
+  const base = `${prefix}-${slug}`;
+  if (!existingIds.has(base)) return base;
+
+  let suffix = 2;
+  while (existingIds.has(`${base}-${suffix}`)) {
+    suffix += 1;
+  }
+  return `${base}-${suffix}`;
+}
+
+/** Inspect whether a normalized URL already exists in the target category or elsewhere in the scope. */
+export function findDuplicateUrlMatches(
+  scope: ResourceScope,
+  rawUrl: string,
+  target?: {
+    categoryId?: string;
+    subCategoryId?: string;
+    tertiaryCategoryId?: string;
+  },
+): {
+  validUrl: string | null;
+  inTargetCategory: boolean;
+  sameScopePaths: string[];
+} {
+  const validUrl = sanitizeHttpUrl(rawUrl);
+  if (!validUrl) {
+    return { validUrl: null, inTargetCategory: false, sameScopePaths: [] };
+  }
+  const targetNorm = normalizeBookmarkUrl(validUrl);
+  let inTargetCategory = false;
+  const sameScopePaths: string[] = [];
+
+  for (const cat of scope.categories) {
+    for (const sub of cat.subCategories) {
+      for (const link of sub.links ?? []) {
+        if (normalizeBookmarkUrl(link.url) === targetNorm) {
+          const isTarget =
+            target?.categoryId === cat.id &&
+            target?.subCategoryId === sub.id &&
+            !target?.tertiaryCategoryId;
+          if (isTarget) {
+            inTargetCategory = true;
+          } else {
+            sameScopePaths.push(`${cat.name} / ${sub.name}`);
+          }
+        }
+      }
+      for (const tert of sub.subCategories ?? []) {
+        for (const link of tert.links) {
+          if (normalizeBookmarkUrl(link.url) === targetNorm) {
+            const isTarget =
+              target?.categoryId === cat.id &&
+              target?.subCategoryId === sub.id &&
+              target?.tertiaryCategoryId === tert.id;
+            if (isTarget) {
+              inTargetCategory = true;
+            } else {
+              sameScopePaths.push(`${cat.name} / ${sub.name} / ${tert.name}`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return { validUrl, inTargetCategory, sameScopePaths };
+}
+
+/** Add a validated, deduplicated ResourceLink immutably into the target category/subcategory/tertiary. */
+export function addLinkToScopes(
+  scopes: readonly ResourceScope[],
+  target: AddResourceTarget,
+  input: AddResourceInput,
+):
+  | { ok: true; nextScopes: ResourceScope[]; addedLink: ResourceLink }
+  | { ok: false; errorCode: AddLinkErrorCode } {
+  const title = input.title.trim();
+  if (!title) {
+    return { ok: false, errorCode: "empty-title" };
+  }
+
+  const safeUrl = sanitizeHttpUrl(input.url);
+  if (!safeUrl) {
+    return { ok: false, errorCode: "invalid-url" };
+  }
+
+  const scope = scopes.find((s) => s.id === target.scopeId);
+  if (!scope) return { ok: false, errorCode: "target-not-found" };
+
+  const cat = scope.categories.find((c) => c.id === target.categoryId);
+  if (!cat) return { ok: false, errorCode: "target-not-found" };
+
+  const sub = cat.subCategories.find((s) => s.id === target.subCategoryId);
+  if (!sub) return { ok: false, errorCode: "target-not-found" };
+
+  const hasTertiaries = Boolean(sub.subCategories && sub.subCategories.length > 0);
+  if (hasTertiaries) {
+    if (!target.tertiaryCategoryId) {
+      return { ok: false, errorCode: "tertiary-required" };
+    }
+    const tert = sub.subCategories!.find((t) => t.id === target.tertiaryCategoryId);
+    if (!tert) {
+      return { ok: false, errorCode: "target-not-found" };
+    }
+  }
+
+  const dupCheck = findDuplicateUrlMatches(scope, safeUrl, {
+    categoryId: target.categoryId,
+    subCategoryId: target.subCategoryId,
+    tertiaryCategoryId: hasTertiaries ? target.tertiaryCategoryId : undefined,
+  });
+  if (dupCheck.inTargetCategory) {
+    return { ok: false, errorCode: "duplicate-in-category" };
+  }
+
+  const description = input.description?.trim();
+  const tags = (input.tags ?? []).map((t) => t.trim()).filter(Boolean);
+  const techStack = (input.techStack ?? []).map((t) => t.trim()).filter(Boolean);
+  const toolType = input.toolType?.trim();
+
+  // Build link in canonical key order, omitting empty optional fields
+  const addedLink: ResourceLink = {
+    id: generateUniqueLinkId(scope, title, safeUrl),
+    title,
+    url: safeUrl,
+    ...(description ? { description } : {}),
+    ...(tags.length > 0 ? { tags } : {}),
+    ...(techStack.length > 0 ? { techStack } : {}),
+    ...(toolType ? { toolType } : {}),
+  };
+
+  const nextScopes = scopes.map((s) => {
+    if (s.id !== target.scopeId) return s;
+    return {
+      ...s,
+      categories: s.categories.map((c) => {
+        if (c.id !== target.categoryId) return c;
+        return {
+          ...c,
+          subCategories: c.subCategories.map((sc) => {
+            if (sc.id !== target.subCategoryId) return sc;
+            if (hasTertiaries && sc.subCategories) {
+              return {
+                ...sc,
+                subCategories: sc.subCategories.map((t) =>
+                  t.id === target.tertiaryCategoryId
+                    ? { ...t, links: [...t.links, addedLink] }
+                    : t,
+                ),
+              };
+            }
+            return {
+              ...sc,
+              links: [...(sc.links ?? []), addedLink],
+            };
+          }),
+        };
+      }),
+    };
+  });
+
+  return { ok: true, nextScopes, addedLink };
 }

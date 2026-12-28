@@ -23,6 +23,7 @@ import {
   Loader2,
   LogOut,
   Menu,
+  Plus,
   RotateCcw,
   Save,
   Search,
@@ -51,11 +52,13 @@ import {
   getSiteBadge,
   searchDeduplicatedScopes,
 } from "./workbenchDomain.ts";
+import { AddResourceModal } from "./AddResourceModal.tsx";
 import { BookmarkImportModal } from "./BookmarkImportModal.tsx";
 import {
   countEmptyCategoriesInScope,
   isCategoryEmpty,
   isSubCategoryEmpty,
+  type AddResourceTarget,
   type LinkDeleteTarget,
 } from "./resourceMaintenanceDomain.ts";
 import { useResourceMaintenance } from "./useResourceMaintenance.ts";
@@ -148,6 +151,9 @@ export default function ResourceWorkbench({
   );
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
+  const [addModalTarget, setAddModalTarget] = useState<
+    (Partial<AddResourceTarget> & { scopeId: string }) | null
+  >(null);
   const [toastState, setToastState] = useState<{
     message: string;
     actionLabel?: string;
@@ -445,6 +451,21 @@ export default function ResourceWorkbench({
     maintenance.revertAll();
     showToast(t("wb.maintainRevertedAll"));
   }, [maintenance, showToast, t]);
+
+  const handleAddedSuccess = useCallback(
+    (addedLink: ResourceLink) => {
+      showToast(t("wb.maintainAddedItem", { title: addedLink.title }), {
+        actionLabel: t("wb.maintainUndo"),
+        onAction: () => {
+          const undone = maintenance.undo();
+          if (undone) {
+            showToast(t("wb.maintainUndone"));
+          }
+        },
+      });
+    },
+    [maintenance, showToast, t],
+  );
 
   const handleDeleteLink = useCallback(
     (target: LinkDeleteTarget, title: string) => {
@@ -821,8 +842,9 @@ export default function ResourceWorkbench({
             <div className="rw-maintain-bar-left">
               <span className="rw-maintain-badge">{t("wb.maintainBadge")}</span>
               <span className="rw-maintain-stat">
-                {t("wb.maintainDeletedCount", {
-                  count: maintenance.deletedCount,
+                {t("wb.maintainStatsSummary", {
+                  added: maintenance.addedCount,
+                  deleted: maintenance.deletedCount,
                 })}
               </span>
               {maintenance.dirtyScopeIds.length > 0 && (
@@ -848,6 +870,27 @@ export default function ResourceWorkbench({
             </div>
 
             <div className="rw-maintain-bar-right">
+              <button
+                type="button"
+                className="rw-btn rw-maintain-action-btn rw-maintain-add-btn"
+                disabled={maintenance.isSaving}
+                onClick={() =>
+                  setAddModalTarget({
+                    scopeId: activeScope.id,
+                    ...(selectedCategoryId ? { categoryId: selectedCategoryId } : {}),
+                    ...(selectedSubCategoryId
+                      ? { subCategoryId: selectedSubCategoryId }
+                      : {}),
+                    ...(selectedTertiaryCategoryId
+                      ? { tertiaryCategoryId: selectedTertiaryCategoryId }
+                      : {}),
+                  })
+                }
+              >
+                <Plus size={13} aria-hidden="true" />
+                <span>{t("wb.maintainAddResource")}</span>
+              </button>
+
               <button
                 type="button"
                 className="rw-btn rw-maintain-action-btn"
@@ -1279,6 +1322,25 @@ export default function ResourceWorkbench({
                       <span className="rw-tree-count">
                         ({countSubCategoryLinks(sub)})
                       </span>
+                      {import.meta.env.DEV &&
+                        maintenance.isMaintenanceMode &&
+                        !(sub.subCategories && sub.subCategories.length > 0) && (
+                          <button
+                            type="button"
+                            className="rw-cat-quick-add-btn"
+                            aria-label={`${t("wb.maintainAddInCategory")}: ${sub.name}`}
+                            title={t("wb.maintainAddInCategory")}
+                            onClick={() =>
+                              setAddModalTarget({
+                                scopeId: activeScope.id,
+                                categoryId: cat.id,
+                                subCategoryId: sub.id,
+                              })
+                            }
+                          >
+                            <Plus size={12} aria-hidden="true" />
+                          </button>
+                        )}
                       {import.meta.env.DEV && maintenance.isMaintenanceMode && isSubCategoryEmpty(sub) && (
                         <button
                           type="button"
@@ -1323,6 +1385,24 @@ export default function ResourceWorkbench({
                             <span className="rw-tree-count">
                               ({tert.links.length})
                             </span>
+                            {import.meta.env.DEV && maintenance.isMaintenanceMode && (
+                              <button
+                                type="button"
+                                className="rw-cat-quick-add-btn"
+                                aria-label={`${t("wb.maintainAddInCategory")}: ${tert.name}`}
+                                title={t("wb.maintainAddInCategory")}
+                                onClick={() =>
+                                  setAddModalTarget({
+                                    scopeId: activeScope.id,
+                                    categoryId: cat.id,
+                                    subCategoryId: sub.id,
+                                    tertiaryCategoryId: tert.id,
+                                  })
+                                }
+                              >
+                                <Plus size={12} aria-hidden="true" />
+                              </button>
+                            )}
                             {import.meta.env.DEV &&
                               maintenance.isMaintenanceMode &&
                               tert.links.length === 0 && (
@@ -1376,6 +1456,17 @@ export default function ResourceWorkbench({
         />
       )}
 
+      {/* DEV-Only Add Resource Fixed-Dimension Modal */}
+      {import.meta.env.DEV && maintenance.isMaintenanceMode && addModalTarget && (
+        <AddResourceModal
+          scopes={activeScopes}
+          initialTarget={addModalTarget}
+          onAdd={maintenance.addLink}
+          onAddedSuccess={handleAddedSuccess}
+          onClose={() => setAddModalTarget(null)}
+        />
+      )}
+
       {/* DEV-Only Unsaved Maintenance Exit Confirmation Dialog */}
       {import.meta.env.DEV && maintenance.exitConfirmOpen && (
         <div
@@ -1395,6 +1486,7 @@ export default function ResourceWorkbench({
             </h2>
             <p className="rw-confirm-desc">
               {t("wb.maintainExitDesc", {
+                added: maintenance.addedCount,
                 deleted: maintenance.deletedCount,
                 files: maintenance.dirtyScopeIds.length,
               })}

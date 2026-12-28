@@ -23,11 +23,15 @@ import {
   validateResourceScopeData,
 } from "../scripts/viteResourceDevWriter.ts";
 import {
+  addLinkToScopes,
   cloneScopes,
   countEmptyCategoriesInScope,
   deleteLinksFromScopes,
+  findDuplicateUrlMatches,
+  generateUniqueLinkId,
   getDirtyScopeIds,
   isEditableKeyboardTarget,
+  parseCommaSeparatedList,
   pruneEmptyCategoriesInScope,
   removeEmptyCategoryNode,
   shouldEnableMaintainFromUrl,
@@ -248,6 +252,124 @@ test("resourceMaintenanceDomain handles immutable deletion, empty category pruni
   assert.equal(isEditableKeyboardTarget({ tagName: "BUTTON" }), false);
 });
 
+test("addLinkToScopes validates URLs, prevents normalized duplicates, omits empty optional fields, and supports level-2 & level-3 targets", () => {
+  const baseline = [makeSampleScope("sample-scope")];
+
+  // Reject invalid protocols & empty title
+  const badProto = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-1" },
+    { title: "Bad", url: "javascript:alert(1)" },
+  );
+  assert.equal(badProto.ok, false);
+  if (!badProto.ok) assert.equal(badProto.errorCode, "invalid-url");
+
+  const emptyUrl = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-1" },
+    { title: "No URL", url: "   " },
+  );
+  assert.equal(emptyUrl.ok, false);
+  if (!emptyUrl.ok) assert.equal(emptyUrl.errorCode, "invalid-url");
+
+  const emptyTitle = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-1" },
+    { title: "   ", url: "https://new.example.com/" },
+  );
+  assert.equal(emptyTitle.ok, false);
+  if (!emptyTitle.ok) assert.equal(emptyTitle.errorCode, "empty-title");
+
+  // Normalized URL duplicate check (www.a.example.com without trailing slash matches https://a.example.com/)
+  const dup = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-1" },
+    { title: "Dup Site A", url: "HTTPS://WWW.A.EXAMPLE.COM" },
+  );
+  assert.equal(dup.ok, false);
+  if (!dup.ok) assert.equal(dup.errorCode, "duplicate-in-category");
+
+  // Level-3 required when subcategory has subCategories
+  const missingTert = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-2" },
+    { title: "Site D", url: "https://d.example.com/" },
+  );
+  assert.equal(missingTert.ok, false);
+  if (!missingTert.ok) assert.equal(missingTert.errorCode, "tertiary-required");
+
+  // Level-2 add: empty optional fields must be omitted completely
+  const addL2 = addLinkToScopes(
+    baseline,
+    { scopeId: "sample-scope", categoryId: "cat-1", subCategoryId: "sub-1" },
+    {
+      title: "  Vite Docs  ",
+      url: "  https://vite.dev/  ",
+      description: "   ",
+      tags: [],
+      techStack: [],
+      toolType: "",
+    },
+  );
+  assert.equal(addL2.ok, true);
+  if (addL2.ok) {
+    assert.equal(addL2.addedLink.title, "Vite Docs");
+    assert.equal(addL2.addedLink.url, "https://vite.dev/");
+    assert.deepEqual(Object.keys(addL2.addedLink), ["id", "title", "url"]);
+    assert.equal("description" in addL2.addedLink, false);
+    assert.equal("tags" in addL2.addedLink, false);
+    assert.equal("techStack" in addL2.addedLink, false);
+    assert.equal("toolType" in addL2.addedLink, false);
+    // Baseline unchanged
+    assert.equal(baseline[0].categories[0].subCategories[0].links.length, 2);
+    assert.equal(addL2.nextScopes[0].categories[0].subCategories[0].links.length, 3);
+  }
+
+  // Level-3 add with optional metadata + unique ID collision handling
+  const addL3 = addLinkToScopes(
+    addL2.ok ? addL2.nextScopes : baseline,
+    {
+      scopeId: "sample-scope",
+      categoryId: "cat-1",
+      subCategoryId: "sub-2",
+      tertiaryCategoryId: "tert-1",
+    },
+    {
+      title: "Vite Docs",
+      url: "https://cn.vite.dev/",
+      description: "Next-gen frontend build tool.",
+      techStack: parseCommaSeparatedList("Vite, TypeScript，vite"),
+      toolType: "构建工具",
+      tags: parseCommaSeparatedList("bundler, 构建"),
+    },
+  );
+  assert.equal(addL3.ok, true);
+  if (addL3.ok && addL2.ok) {
+    assert.notEqual(addL3.addedLink.id, addL2.addedLink.id);
+    assert.ok(addL3.addedLink.id.endsWith("-2"));
+    assert.deepEqual(addL3.addedLink.techStack, ["Vite", "TypeScript"]);
+    assert.equal(addL3.addedLink.toolType, "构建工具");
+    assert.deepEqual(addL3.addedLink.tags, ["bundler", "构建"]);
+    assert.equal(
+      addL3.nextScopes[0].categories[0].subCategories[1].subCategories[0].links.length,
+      2,
+    );
+
+    // Same-scope cross-category duplicate hint
+    const crossHint = findDuplicateUrlMatches(addL3.nextScopes[0], "https://vite.dev/", {
+      categoryId: "cat-1",
+      subCategoryId: "sub-2",
+      tertiaryCategoryId: "tert-1",
+    });
+    assert.equal(crossHint.inTargetCategory, false);
+    assert.equal(crossHint.sameScopePaths.length, 1);
+
+    // Unique ID generator never collides
+    const thirdId = generateUniqueLinkId(addL3.nextScopes[0], "Vite Docs", "https://vite3.dev/");
+    assert.ok(thirdId.endsWith("-3"));
+  }
+});
+
 test("static compliance: zero browser storage & strict DEV isolation", () => {
   const hookSrc = fs.readFileSync(
     path.resolve("src/features/resource/workbench/useResourceMaintenance.ts"),
@@ -257,12 +379,16 @@ test("static compliance: zero browser storage & strict DEV isolation", () => {
     path.resolve("src/features/resource/workbench/resourceMaintenanceDomain.ts"),
     "utf8",
   );
+  const modalSrc = fs.readFileSync(
+    path.resolve("src/features/resource/workbench/AddResourceModal.tsx"),
+    "utf8",
+  );
   const pluginSrc = fs.readFileSync(
     path.resolve("scripts/viteResourceDevWriter.ts"),
     "utf8",
   );
 
-  for (const src of [hookSrc, domainSrc]) {
+  for (const src of [hookSrc, domainSrc, modalSrc]) {
     const codeOnly = src
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/\/\/.*$/gm, "");
@@ -329,8 +455,9 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       );
     });
 
-    // Default state: zero delete buttons, zero maintenance bar
+    // Default state: zero delete buttons, zero maintenance bar, zero add buttons
     assert.equal(container.querySelectorAll(".rw-card-delete-btn").length, 0);
+    assert.equal(container.querySelectorAll(".rw-cat-quick-add-btn").length, 0);
     assert.equal(container.querySelector(".rw-maintain-bar"), null);
 
     const initialCardCount = container.querySelectorAll("article.rw-card").length;
@@ -347,9 +474,49 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
     const deleteBtns = container.querySelectorAll(".rw-card-delete-btn");
     assert.equal(deleteBtns.length, initialCardCount);
 
+    // Add a resource via the "+ 添加资源" modal -> verify live render + Undo + Revert All
+    const addBtn = container.querySelector("button.rw-maintain-add-btn");
+    assert.ok(addBtn, "Add Resource button should appear in maintenance bar");
+    await act(async () => {
+      addBtn.click();
+    });
+    assert.ok(container.querySelector('[role="dialog"].rw-add-modal'));
+
+    const setInputValue = (el, val) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        dom.window.HTMLInputElement.prototype,
+        "value",
+      ).set;
+      setter.call(el, val);
+      el.dispatchEvent(new dom.window.InputEvent("input", { bubbles: true, data: val }));
+      el.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    };
+
+    const titleInput = container.querySelector("#rw-add-title");
+    const urlInput = container.querySelector("#rw-add-url");
+    await act(async () => {
+      setInputValue(titleInput, "Dev Test Resource");
+      setInputValue(urlInput, "https://dev-test.example.com/");
+    });
+    const submitBtn = container.querySelector('.rw-add-modal button[type="submit"]');
+    await act(async () => {
+      submitBtn.click();
+    });
+    assert.equal(container.querySelector('[role="dialog"].rw-add-modal'), null);
+    assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount + 1);
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 1 项 · 已删除 0 项"));
+
+    // Undo the added item via Toast action -> back to initial count
+    const addUndoBtn = container.querySelector("button.rw-toast-action");
+    assert.ok(addUndoBtn);
+    await act(async () => {
+      addUndoBtn.click();
+    });
+    assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount);
+
     // Delete 2 items in memory
     await act(async () => {
-      deleteBtns[0].click();
+      container.querySelectorAll(".rw-card-delete-btn")[0].click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount - 1);
     assert.ok(container.querySelector(".rw-toast-action"), "Toast should show Undo button");
@@ -358,7 +525,7 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       container.querySelectorAll(".rw-card-delete-btn")[0].click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount - 2);
-    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已删除 2 项"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已删除 2 项"));
 
     // Undo via Toast action button -> restores 1 item
     const toastUndoBtn = container.querySelector("button.rw-toast-action");
@@ -367,7 +534,7 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       toastUndoBtn.click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount - 1);
-    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已删除 1 项"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已删除 1 项"));
 
     // Click Revert All -> restores back to initial count
     const revertBtn = [...container.querySelectorAll(".rw-maintain-bar button")].find((b) =>

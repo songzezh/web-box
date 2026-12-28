@@ -43,7 +43,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "Dev-Only Maintenance Mode (Local Development Only)",
         description:
-          "When running locally via Vite dev (`import.meta.env.DEV`), maintainers can toggle Maintenance Mode via the toolbar button, `Ctrl/Cmd + Shift + E`, or `?maintain=1` to delete obsolete links or empty categories in memory with single-step Undo / Revert All, then overwrite local `src/data/resources/*.json` files via the dev-only `/__dev/resource-save` middleware. Production builds strip all maintenance UI and endpoints, remaining strictly read-only.",
+          "When running locally via Vite dev (`import.meta.env.DEV`), maintainers can toggle Maintenance Mode via the toolbar button, `Ctrl/Cmd + Shift + E`, or `?maintain=1` to add new resources (with cascading Scope → Category → Subcategory → optional Level-3 picker, http/https & normalized URL duplicate checks, optional techStack/toolType/tags metadata, and Add & Continue batch entry) or delete obsolete links/empty categories in memory with unified single-step Undo / Revert All, then overwrite local `src/data/resources/*.json` files via the dev-only `/__dev/resource-save` middleware for clean `git diff` / `git commit`. Production builds strip all maintenance UI and endpoints, remaining strictly read-only.",
       },
     ],
     tipsOrLimits: [
@@ -100,7 +100,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "仅限本地开发环境的受限维护模式（Dev-Only）",
         description:
-          "本地 `npm run dev` 下默认保持只读浏览态；可通过工具栏「维护」按钮、快捷键 `Ctrl/Cmd + Shift + E` 或 URL 参数 `?maintain=1` 进入维护模式，在内存中批量移除失效资源或空分类（支持单步撤销与全部还原），确认后点击「保存并覆盖文件」经由仅限 Vite 开发态的 `/__dev/resource-save` 中间件直接覆写对应 `src/data/resources/*.json` 源文件以便 `git diff` / `git commit`。生产构建自动剔除所有维护入口与接口，线上绝对只读。",
+          "本地 `npm run dev` 下默认保持只读浏览态；可通过工具栏「维护」按钮、快捷键 `Ctrl/Cmd + Shift + E` 或 URL 参数 `?maintain=1` 进入维护模式，通过顶部「+ 添加资源」或分类标题旁快捷 `+` 按钮新增资源（支持 Scope → 一级 → 二级 → 可选三级级联归属、`http/https` 校验、规范化 URL 去重检测、可选 `techStack`/`toolType`/`tags` 元数据及「添加并继续」连续录入），或批量移除失效资源与空分类；所有新增与删除共用纯内存 Undo 栈（支持单步撤销与全部还原），确认后点击「保存并覆盖文件」经由仅限 Vite 开发态的 `/__dev/resource-save` 中间件直接覆写对应 `src/data/resources/*.json` 源文件以便手动执行 `git diff` / `git commit`。生产构建自动剔除所有维护入口与接口，线上绝对只读。",
       },
     ],
     tipsOrLimits: [

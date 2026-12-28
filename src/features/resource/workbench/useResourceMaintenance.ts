@@ -5,8 +5,9 @@
  * are completely disabled and tree-shaken. Zero localStorage / sessionStorage / IndexedDB.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ResourceScope } from "../../../types/resource.ts";
+import type { ResourceLink, ResourceScope } from "../../../types/resource.ts";
 import {
+  addLinkToScopes,
   cloneScopes,
   deleteLinksFromScopes,
   getDirtyScopeIds,
@@ -14,6 +15,9 @@ import {
   pruneEmptyCategoriesInScope,
   removeEmptyCategoryNode,
   shouldEnableMaintainFromUrl,
+  type AddLinkErrorCode,
+  type AddResourceInput,
+  type AddResourceTarget,
   type EmptyCategoryTarget,
   type LinkDeleteTarget,
   type MaintenanceUndoEntry,
@@ -36,9 +40,13 @@ export interface UseResourceMaintenanceResult {
   scopes: readonly ResourceScope[];
   /** List of scope IDs with unsaved in-memory changes. */
   dirtyScopeIds: string[];
+  /** Total added links across pending undo stack. */
+  addedCount: number;
   /** Total deleted links across pending undo stack. */
   deletedCount: number;
-  /** Whether there are any unsaved changes (links or empty category removals). */
+  /** Total pending link changes (added + deleted). */
+  pendingCount: number;
+  /** Whether there are any unsaved changes (adds, deletes, or empty category removals). */
   hasUnsavedChanges: boolean;
   /** Whether undo stack has at least one entry. */
   canUndo: boolean;
@@ -56,6 +64,13 @@ export interface UseResourceMaintenanceResult {
   cancelExitConfirm: () => void;
   /** Discard unsaved changes and exit maintenance mode. */
   discardAndExit: () => void;
+  /** Add a new resource link in memory and push to undo stack. */
+  addLink: (
+    target: AddResourceTarget,
+    input: AddResourceInput,
+  ) =>
+    | { ok: true; addedLink: ResourceLink }
+    | { ok: false; errorCode: AddLinkErrorCode };
   /** Delete one or more link targets in memory and push to undo stack. */
   deleteLinks: (
     targets: readonly LinkDeleteTarget[],
@@ -123,11 +138,17 @@ export function useResourceMaintenance(
     return getDirtyScopeIds(workingScopes, baselineScopes);
   }, [workingScopes, baselineScopes]);
 
+  const addedCount = useMemo(() => {
+    if (!import.meta.env.DEV) return 0;
+    return undoStack.reduce((sum, entry) => sum + entry.addedLinksCount, 0);
+  }, [undoStack]);
+
   const deletedCount = useMemo(() => {
     if (!import.meta.env.DEV) return 0;
     return undoStack.reduce((sum, entry) => sum + entry.removedLinksCount, 0);
   }, [undoStack]);
 
+  const pendingCount = addedCount + deletedCount;
   const hasUnsavedChanges = isDevAvailable && dirtyScopeIds.length > 0;
   const canUndo = isDevAvailable && undoStack.length > 0;
 
@@ -175,6 +196,38 @@ export function useResourceMaintenance(
     setIsMaintenanceMode(false);
   }, [baselineScopes]);
 
+  const addLink = useCallback(
+    (
+      target: AddResourceTarget,
+      input: AddResourceInput,
+    ):
+      | { ok: true; addedLink: ResourceLink }
+      | { ok: false; errorCode: AddLinkErrorCode } => {
+      if (!import.meta.env.DEV || !isMaintenanceMode) {
+        return { ok: false, errorCode: "target-not-found" };
+      }
+      const snapshot = cloneScopes(workingScopes);
+      const result = addLinkToScopes(workingScopes, target, input);
+      if (!result.ok) {
+        return result;
+      }
+      const nextEntry: MaintenanceUndoEntry = {
+        kind: "add-link",
+        scopeIds: [target.scopeId],
+        label: result.addedLink.title,
+        addedLinksCount: 1,
+        removedLinksCount: 0,
+        previousScopes: snapshot,
+      };
+      const nextStack = [...undoStackRef.current, nextEntry];
+      undoStackRef.current = nextStack;
+      setWorkingScopes(result.nextScopes);
+      setUndoStack(nextStack);
+      return { ok: true, addedLink: result.addedLink };
+    },
+    [isMaintenanceMode, workingScopes],
+  );
+
   const deleteLinks = useCallback(
     (targets: readonly LinkDeleteTarget[], label: string) => {
       if (!import.meta.env.DEV || !isMaintenanceMode) {
@@ -186,17 +239,18 @@ export function useResourceMaintenance(
       if (!changed || removedLinks.length === 0) {
         return { removedCount: 0 };
       }
+      const nextEntry: MaintenanceUndoEntry = {
+        kind: "delete-link",
+        scopeIds: affectedScopeIds,
+        label,
+        addedLinksCount: 0,
+        removedLinksCount: removedLinks.length,
+        previousScopes: snapshot,
+      };
+      const nextStack = [...undoStackRef.current, nextEntry];
+      undoStackRef.current = nextStack;
       setWorkingScopes(nextScopes);
-      setUndoStack((prev) => [
-        ...prev,
-        {
-          kind: "delete-link",
-          scopeIds: affectedScopeIds,
-          label,
-          removedLinksCount: removedLinks.length,
-          previousScopes: snapshot,
-        },
-      ]);
+      setUndoStack(nextStack);
       return { removedCount: removedLinks.length };
     },
     [isMaintenanceMode, workingScopes],
@@ -215,17 +269,18 @@ export function useResourceMaintenance(
       if (!changed) {
         return { removedName: "", changed: false };
       }
+      const nextEntry: MaintenanceUndoEntry = {
+        kind: "remove-empty-category",
+        scopeIds: [target.scopeId],
+        label: removedName,
+        addedLinksCount: 0,
+        removedLinksCount: 0,
+        previousScopes: snapshot,
+      };
+      const nextStack = [...undoStackRef.current, nextEntry];
+      undoStackRef.current = nextStack;
       setWorkingScopes(nextScopes);
-      setUndoStack((prev) => [
-        ...prev,
-        {
-          kind: "remove-empty-category",
-          scopeIds: [target.scopeId],
-          label: removedName,
-          removedLinksCount: 0,
-          previousScopes: snapshot,
-        },
-      ]);
+      setUndoStack(nextStack);
       return { removedName, changed: true };
     },
     [isMaintenanceMode, workingScopes],
@@ -244,17 +299,18 @@ export function useResourceMaintenance(
       if (!changed || removedCount === 0) {
         return { removedCount: 0 };
       }
+      const nextEntry: MaintenanceUndoEntry = {
+        kind: "prune-empty-categories",
+        scopeIds: [scopeId],
+        label: scopeLabel,
+        addedLinksCount: 0,
+        removedLinksCount: 0,
+        previousScopes: snapshot,
+      };
+      const nextStack = [...undoStackRef.current, nextEntry];
+      undoStackRef.current = nextStack;
       setWorkingScopes(nextScopes);
-      setUndoStack((prev) => [
-        ...prev,
-        {
-          kind: "prune-empty-categories",
-          scopeIds: [scopeId],
-          label: scopeLabel,
-          removedLinksCount: 0,
-          previousScopes: snapshot,
-        },
-      ]);
+      setUndoStack(nextStack);
       return { removedCount };
     },
     [isMaintenanceMode, workingScopes],
@@ -376,7 +432,9 @@ export function useResourceMaintenance(
     isMaintenanceMode: isDevAvailable && isMaintenanceMode,
     scopes: isDevAvailable ? workingScopes : sourceScopes,
     dirtyScopeIds,
+    addedCount,
     deletedCount,
+    pendingCount,
     hasUnsavedChanges,
     canUndo,
     isSaving,
@@ -386,6 +444,7 @@ export function useResourceMaintenance(
     requestExitMaintenance,
     cancelExitConfirm,
     discardAndExit,
+    addLink,
     deleteLinks,
     removeEmptyCategory,
     pruneEmptyCategories,
