@@ -204,7 +204,10 @@ test("global navigation has the requested order with direct single-page links an
     ],
   );
   assert.doesNotMatch(html, /<a\b[^>]*href="\/"[^>]*>/);
-  assert.match(html, /<a\b[^>]*href="\/resources"[^>]*>Resources<\/a>/);
+  assert.match(
+    html,
+    /<button\b[^>]*aria-expanded="false"[^>]*aria-haspopup="menu"[^>]*aria-controls="nav-menu-resources"[^>]*><span>Resources<\/span><\/button>/,
+  );
   for (const category of registry.categories) {
     assert.match(
       html,
@@ -257,7 +260,7 @@ test("active navigation follows category routes, tool metadata, auxiliary pages 
   }
   assert.match(
     renderPage(navigation, "/resources", "*"),
-    /aria-current="page"[^>]*>Resources<\/a>/,
+    /aria-current="page"[^>]*><span>Resources<\/span><\/button>/,
   );
 });
 test("navigation active state follows forward and back route transitions", async () => {
@@ -279,11 +282,17 @@ test("navigation active state follows forward and back route transitions", async
     await router.navigate("/tools/json-formatter");
     assert.match(html(), /aria-current="location"[^>]*><span>Data<\/span>/);
     await router.navigate("/resources");
-    assert.match(html(), /aria-current="page"[^>]*>Resources<\/a>/);
+    assert.match(
+      html(),
+      /aria-current="page"[^>]*><span>Resources<\/span><\/button>/,
+    );
     await router.navigate(-1);
     assert.match(html(), /aria-current="location"[^>]*><span>Data<\/span>/);
     await router.navigate(1);
-    assert.match(html(), /aria-current="page"[^>]*>Resources<\/a>/);
+    assert.match(
+      html(),
+      /aria-current="page"[^>]*><span>Resources<\/span><\/button>/,
+    );
   } finally {
     router.dispose();
   }
@@ -329,7 +338,7 @@ test("legacy resource category routes preserve navigation and render workbench c
         path,
         "*",
       ),
-      /aria-current="location"[^>]*>Resources<\/a>/,
+      /aria-current="location"[^>]*><span>Resources<\/span><\/button>/,
     );
     assert.ok(
       renderPage(Breadcrumbs, path, "*").includes(

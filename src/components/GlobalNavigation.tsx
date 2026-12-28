@@ -6,10 +6,21 @@
  * 桌面端悬停模块弹出纯工具下拉菜单、单击直达模块页；移动端保持点击展开手风琴分组。
  */
 import { useEffect, useRef, useState } from "react";
+import {
+  Camera,
+  Code2,
+  Compass,
+  Film,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
 import "../i18n/index";
 import { useCatalogTranslation } from "../i18n/useCatalogTranslation";
+import {
+  RESOURCE_SCOPE_NAV_ITEMS,
+  type ResourceScopeId,
+} from "../data/resources/scopesMeta";
 import {
   getActiveNavigationPath,
   getRouteCategory,
@@ -23,6 +34,23 @@ import {
 } from "../registry";
 import { toolIcons } from "./toolIcons";
 
+const resourceScopeIcons: Record<ResourceScopeId, LucideIcon> = {
+  "daily-life": Compass,
+  "software-engineer": Code2,
+  photographer: Camera,
+  "video-editing": Film,
+};
+
+interface DropdownEntry {
+  id: string;
+  path: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  isCurrent: boolean;
+  comingSoon?: boolean;
+}
+
 const TWO_COLUMN_THRESHOLD = 5;
 const SINGLE_COL_PANEL_WIDTH = 320;
 const TWO_COL_PANEL_WIDTH = 560;
@@ -31,7 +59,7 @@ const HOVER_CLOSE_DELAY_MS = 140;
 
 interface DesktopMenuState {
   categoryId: string;
-  pathname: string;
+  routeKey: string;
   closeNonce: number;
   alignEnd: boolean;
 }
@@ -76,12 +104,26 @@ export default function GlobalNavigation({
     "tools",
   ]);
   const copy = useCatalogTranslation();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const routeKey = `${pathname}${search}`;
   const navigate = useNavigate();
   const resolvedVariant =
     variant ?? (className.includes("mobile-nav") ? "mobile" : "desktop");
   const activePath = getActiveNavigationPath(pathname);
   const activeCategory = getRouteCategory(pathname);
+  const activeResourceScopeId =
+    activePath === "/resources"
+      ? (() => {
+          const param = new URLSearchParams(search).get("scope");
+          if (
+            param &&
+            RESOURCE_SCOPE_NAV_ITEMS.some((scope) => scope.id === param)
+          ) {
+            return param;
+          }
+          return pathname === "/resources" ? "daily-life" : null;
+        })()
+      : null;
   const activeTool =
     getRouteTool(pathname) ??
     (pathname.startsWith("/tools/")
@@ -116,7 +158,7 @@ export default function GlobalNavigation({
   const [desktopMenu, setDesktopMenu] = useState<DesktopMenuState | null>(null);
   const openDesktopCategoryId =
     desktopMenu &&
-    desktopMenu.pathname === pathname &&
+    desktopMenu.routeKey === routeKey &&
     desktopMenu.closeNonce === closeNonce
       ? desktopMenu.categoryId
       : null;
@@ -125,17 +167,19 @@ export default function GlobalNavigation({
    * Default mobile accordion to the active route's module while allowing manual toggles.
    * 移动端手风琴默认展开当前路由所属模块，并支持用户手动展开/收起。
    */
+  const defaultMobileGroupId =
+    activeCategory?.id ?? (activePath === "/resources" ? "resources" : null);
   const [mobileAccordion, setMobileAccordion] = useState<{
     categoryId: string | null;
-    pathname: string;
+    routeKey: string;
   }>(() => ({
-    categoryId: activeCategory?.id ?? null,
-    pathname,
+    categoryId: defaultMobileGroupId,
+    routeKey,
   }));
   const openMobileCategoryId =
-    mobileAccordion.pathname === pathname
+    mobileAccordion.routeKey === routeKey
       ? mobileAccordion.categoryId
-      : (activeCategory?.id ?? null);
+      : defaultMobileGroupId;
 
   /*
    * Listen for Escape and outside clicks only while a desktop dropdown panel is open.
@@ -219,7 +263,7 @@ export default function GlobalNavigation({
       }
     }
 
-    setDesktopMenu({ categoryId, pathname, closeNonce, alignEnd });
+    setDesktopMenu({ categoryId, routeKey, closeNonce, alignEnd });
   }
 
   function handleDesktopCategoryClick(categoryPath: string) {
@@ -295,18 +339,38 @@ export default function GlobalNavigation({
     >
       {entries.map((item, index) => {
         const active = item.path === activePath;
-        const isSpecialSinglePage = item.path === "/resources";
-        const category = isSpecialSinglePage
+        const isResourcesEntry = item.path === "/resources";
+        const category = isResourcesEntry
           ? undefined
           : getCategoryById(item.path.slice(1));
         const categoryTools = category ? getToolsByCategory(category.id) : [];
-        const hasDropdown = Boolean(category && categoryTools.length > 0);
-        const itemLabel =
-          item.path === "/resources"
-            ? t("navigation:resources")
-            : copy.category(item.path.slice(1), "shortName");
+        const itemLabel = isResourcesEntry
+          ? t("navigation:resources")
+          : copy.category(item.path.slice(1), "shortName");
 
-        if (!hasDropdown || !category) {
+        const dropdownEntries: DropdownEntry[] = isResourcesEntry
+          ? RESOURCE_SCOPE_NAV_ITEMS.map((scope) => ({
+              id: scope.id,
+              path: scope.path,
+              title: t(`resources:scope.${scope.id}.name`),
+              description: t(`resources:scope.${scope.id}.description`),
+              icon: resourceScopeIcons[scope.id],
+              isCurrent: activeResourceScopeId === scope.id,
+            }))
+          : categoryTools.map((tool) => ({
+              id: tool.id,
+              path: tool.path,
+              title: copy.tool(tool.id, "name"),
+              description: copy.tool(tool.id, "description"),
+              icon: toolIcons[tool.icon],
+              isCurrent: activeTool?.id === tool.id,
+              comingSoon: tool.status === "coming-soon",
+            }));
+
+        const groupId = isResourcesEntry ? "resources" : category?.id;
+        const hasDropdown = Boolean(groupId && dropdownEntries.length > 0);
+
+        if (!hasDropdown || !groupId) {
           return (
             <Link
               key={item.path}
@@ -316,24 +380,26 @@ export default function GlobalNavigation({
                 resolvedVariant === "desktop" ? closeDesktopMenu : undefined
               }
               className={active ? "nav-item active" : "nav-item"}
-              aria-current={
-                active
-                  ? pathname.startsWith("/resources/")
-                    ? "location"
-                    : "page"
-                  : undefined
-              }
+              aria-current={active ? "page" : undefined}
             >
               {itemLabel}
             </Link>
           );
         }
 
-        const categoryFullName = copy.category(category.id, "name");
+        const groupFullName = isResourcesEntry
+          ? t("navigation:resources")
+          : copy.category(groupId, "name");
+        const isSubRoute = isResourcesEntry
+          ? pathname.startsWith("/resources/")
+          : isToolRoute;
+        const groupCountLabel = isResourcesEntry
+          ? t("navigation:categoriesCount", { count: dropdownEntries.length })
+          : t("navigation:toolsCount", { count: dropdownEntries.length });
 
         if (resolvedVariant === "mobile") {
-          const isExpanded = openMobileCategoryId === category.id;
-          const panelId = `mobile-nav-group-${category.id}`;
+          const isExpanded = openMobileCategoryId === groupId;
+          const panelId = `mobile-nav-group-${groupId}`;
           return (
             <div key={item.path} className="mobile-nav-group">
               <button
@@ -346,27 +412,25 @@ export default function GlobalNavigation({
                 aria-expanded={isExpanded}
                 aria-controls={panelId}
                 aria-current={
-                  active ? (isToolRoute ? "location" : "page") : undefined
+                  active ? (isSubRoute ? "location" : "page") : undefined
                 }
                 onClick={() => {
                   if (isExpanded) {
-                    setMobileAccordion({ categoryId: null, pathname });
+                    setMobileAccordion({ categoryId: null, routeKey });
                     navigate(item.path);
                     onNavigate?.();
                     return;
                   }
                   setMobileAccordion({
-                    categoryId: category.id,
-                    pathname,
+                    categoryId: groupId,
+                    routeKey,
                   });
                 }}
               >
                 <span className="mobile-nav-group-title">{itemLabel}</span>
                 <span className="mobile-nav-group-meta">
                   <span className="mobile-nav-group-count">
-                    {t("navigation:toolsCount", {
-                      count: categoryTools.length,
-                    })}
+                    {groupCountLabel}
                   </span>
                 </span>
               </button>
@@ -376,34 +440,33 @@ export default function GlobalNavigation({
                   className="mobile-nav-group-panel"
                   role="region"
                   aria-label={t("navigation:moduleMenuLabel", {
-                    name: categoryFullName,
+                    name: groupFullName,
                   })}
                 >
-                  {categoryTools.map((tool) => {
-                    const ToolIconComponent = toolIcons[tool.icon];
-                    const isCurrentTool = activeTool?.id === tool.id;
+                  {dropdownEntries.map((entry) => {
+                    const EntryIcon = entry.icon;
                     return (
                       <Link
-                        key={tool.id}
-                        to={tool.path}
+                        key={entry.id}
+                        to={entry.path}
                         onClick={handleToolSelect}
                         className={
-                          isCurrentTool
+                          entry.isCurrent
                             ? "mobile-nav-tool-link active"
                             : "mobile-nav-tool-link"
                         }
-                        aria-current={isCurrentTool ? "page" : undefined}
+                        aria-current={entry.isCurrent ? "page" : undefined}
                       >
-                        <ToolIconComponent
+                        <EntryIcon
                           size={16}
                           strokeWidth={1.75}
                           aria-hidden="true"
                           className="nav-tool-icon"
                         />
                         <span className="mobile-nav-tool-name">
-                          {copy.tool(tool.id, "name")}
+                          {entry.title}
                         </span>
-                        {tool.status === "coming-soon" && (
+                        {entry.comingSoon && (
                           <span className="nav-tool-badge">
                             {t("common:comingSoon")}
                           </span>
@@ -417,11 +480,13 @@ export default function GlobalNavigation({
           );
         }
 
-        const isOpen = openDesktopCategoryId === category.id;
-        const panelId = `nav-menu-${category.id}`;
-        const useTwoColumns = categoryTools.length >= TWO_COLUMN_THRESHOLD;
+        const isOpen = openDesktopCategoryId === groupId;
+        const panelId = `nav-menu-${groupId}`;
+        const useTwoColumns = dropdownEntries.length >= TWO_COLUMN_THRESHOLD;
         const alignEnd =
-          isOpen && desktopMenu ? desktopMenu.alignEnd : index >= Math.floor(entries.length / 2);
+          isOpen && desktopMenu
+            ? desktopMenu.alignEnd
+            : index >= Math.floor(entries.length / 2);
 
         return (
           <div
@@ -429,11 +494,11 @@ export default function GlobalNavigation({
             className="nav-dropdown"
             onMouseEnter={() =>
               openDesktopCategory(
-                category.id,
-                categoryTools.length,
+                groupId,
+                dropdownEntries.length,
                 index,
                 entries.length,
-                triggerRefs.current[category.id],
+                triggerRefs.current[groupId],
               )
             }
             onMouseLeave={scheduleDesktopClose}
@@ -443,11 +508,11 @@ export default function GlobalNavigation({
                 return;
               }
               openDesktopCategory(
-                category.id,
-                categoryTools.length,
+                groupId,
+                dropdownEntries.length,
                 index,
                 entries.length,
-                triggerRefs.current[category.id],
+                triggerRefs.current[groupId],
               );
             }}
             onBlur={(event) => {
@@ -462,7 +527,7 @@ export default function GlobalNavigation({
           >
             <button
               ref={(el) => {
-                triggerRefs.current[category.id] = el;
+                triggerRefs.current[groupId] = el;
               }}
               type="button"
               className={[
@@ -477,14 +542,14 @@ export default function GlobalNavigation({
               aria-haspopup="menu"
               aria-controls={panelId}
               aria-current={
-                active ? (isToolRoute ? "location" : "page") : undefined
+                active ? (isSubRoute ? "location" : "page") : undefined
               }
               onClick={() => handleDesktopCategoryClick(item.path)}
               onKeyDown={(event) =>
                 handleDesktopTriggerKeyDown(
                   event,
-                  category.id,
-                  categoryTools.length,
+                  groupId,
+                  dropdownEntries.length,
                   index,
                   entries.length,
                 )
@@ -505,7 +570,7 @@ export default function GlobalNavigation({
                   id={panelId}
                   role="menu"
                   aria-label={t("navigation:moduleMenuLabel", {
-                    name: categoryFullName,
+                    name: groupFullName,
                   })}
                   className={[
                     "nav-dropdown-panel",
@@ -522,24 +587,23 @@ export default function GlobalNavigation({
                         : "nav-dropdown-list"
                     }
                   >
-                    {categoryTools.map((tool) => {
-                      const ToolIconComponent = toolIcons[tool.icon];
-                      const isCurrentTool = activeTool?.id === tool.id;
+                    {dropdownEntries.map((entry) => {
+                      const EntryIcon = entry.icon;
                       return (
                         <Link
-                          key={tool.id}
-                          to={tool.path}
+                          key={entry.id}
+                          to={entry.path}
                           role="menuitem"
                           onClick={handleToolSelect}
                           className={
-                            isCurrentTool
+                            entry.isCurrent
                               ? "nav-dropdown-item active"
                               : "nav-dropdown-item"
                           }
-                          aria-current={isCurrentTool ? "page" : undefined}
+                          aria-current={entry.isCurrent ? "page" : undefined}
                         >
                           <span className="nav-dropdown-item-icon">
-                            <ToolIconComponent
+                            <EntryIcon
                               size={16}
                               strokeWidth={1.75}
                               aria-hidden="true"
@@ -548,16 +612,16 @@ export default function GlobalNavigation({
                           <span className="nav-dropdown-item-body">
                             <span className="nav-dropdown-item-title-row">
                               <span className="nav-dropdown-item-title">
-                                {copy.tool(tool.id, "name")}
+                                {entry.title}
                               </span>
-                              {tool.status === "coming-soon" && (
+                              {entry.comingSoon && (
                                 <span className="nav-tool-badge">
                                   {t("common:comingSoon")}
                                 </span>
                               )}
                             </span>
                             <span className="nav-dropdown-item-desc">
-                              {copy.tool(tool.id, "description")}
+                              {entry.description}
                             </span>
                           </span>
                         </Link>

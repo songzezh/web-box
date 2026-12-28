@@ -10,5 +10,6 @@
   "footer": "页脚导航",
   "breadcrumb": "面包屑导航",
   "toolsCount": "{{count}} 个工具",
+  "categoriesCount": "{{count}} 个分类",
   "moduleMenuLabel": "{{name}}工具菜单"
 }

@@ -24,7 +24,11 @@ let root;
 
 function LocationProbe() {
   const location = useLocation();
-  return createElement("div", { id: "location-probe" }, location.pathname);
+  return createElement(
+    "div",
+    { id: "location-probe" },
+    `${location.pathname}${location.search}`,
+  );
 }
 
 before(async () => {
@@ -329,5 +333,86 @@ test("mobile drawer removes Home, shows pure tool lists without arrows, and supp
   );
   assert.equal(document.getElementById("mobile-navigation"), null);
 
+  window.innerWidth = 1280;
+});
+
+test("resources navigation shows usage-scope dropdown on desktop hover and click-accordion on mobile", async () => {
+  window.innerWidth = 1280;
+  await mountHeader("/");
+  const resourcesTrigger = document.querySelector(
+    '.desktop-nav button[aria-controls="nav-menu-resources"]',
+  );
+  assert.ok(resourcesTrigger);
+  assert.equal(resourcesTrigger.querySelector("svg"), null);
+  const resourcesWrapper = resourcesTrigger.closest(".nav-dropdown");
+  assert.ok(resourcesWrapper);
+
+  // Hover Resources -> opens right-aligned dropdown listing all 4 resource categories
+  await act(async () => hoverEnter(resourcesWrapper));
+  const resourcesMenu = document.getElementById("nav-menu-resources");
+  assert.ok(resourcesMenu);
+  assert.ok(
+    resourcesMenu
+      .closest(".nav-dropdown-popover")
+      .classList.contains("nav-dropdown-popover--end"),
+  );
+  const scopeLinks = [...resourcesMenu.querySelectorAll("a")];
+  assert.deepEqual(
+    scopeLinks.map((a) => a.getAttribute("href")),
+    [
+      "/resources?scope=daily-life",
+      "/resources?scope=software-engineer",
+      "/resources?scope=photographer",
+      "/resources?scope=video-editing",
+    ],
+  );
+
+  // Click Video Editing category -> navigates to /resources?scope=video-editing and closes menu
+  await act(async () => scopeLinks[3].click());
+  assert.equal(
+    document.getElementById("location-probe").textContent,
+    "/resources?scope=video-editing",
+  );
+  assert.equal(document.getElementById("nav-menu-resources"), null);
+  assert.equal(resourcesTrigger.getAttribute("aria-current"), "page");
+
+  // Re-hover Resources -> Video Editing item is marked aria-current="page"
+  await act(async () => hoverEnter(resourcesWrapper));
+  const activeScopeLink = document.querySelector(
+    '#nav-menu-resources a[href="/resources?scope=video-editing"]',
+  );
+  assert.equal(activeScopeLink.getAttribute("aria-current"), "page");
+
+  // Single click on Resources trigger -> navigates to /resources and closes menu
+  await act(async () => resourcesTrigger.click());
+  assert.equal(
+    document.getElementById("location-probe").textContent,
+    "/resources",
+  );
+  assert.equal(document.getElementById("nav-menu-resources"), null);
+
+  // Mobile drawer expands Resources group and navigates to selected scope
+  window.innerWidth = 390;
+  await mountHeader("/resources?scope=photographer");
+  const menuToggle = document.querySelector(".menu-toggle");
+  await act(async () => menuToggle.click());
+  const mobileResBtn = document.querySelector(
+    '#mobile-navigation button[aria-controls="mobile-nav-group-resources"]',
+  );
+  assert.ok(mobileResBtn);
+  assert.equal(mobileResBtn.getAttribute("aria-expanded"), "true");
+  const photoLink = document.querySelector(
+    '#mobile-nav-group-resources a[href="/resources?scope=photographer"]',
+  );
+  assert.equal(photoLink.getAttribute("aria-current"), "page");
+  const sweLink = document.querySelector(
+    '#mobile-nav-group-resources a[href="/resources?scope=software-engineer"]',
+  );
+  await act(async () => sweLink.click());
+  assert.equal(
+    document.getElementById("location-probe").textContent,
+    "/resources?scope=software-engineer",
+  );
+  assert.equal(document.getElementById("mobile-navigation"), null);
   window.innerWidth = 1280;
 });

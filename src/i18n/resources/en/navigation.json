@@ -11,5 +11,7 @@
   "breadcrumb": "Breadcrumb",
   "toolsCount_one": "{{count}} tool",
   "toolsCount_other": "{{count}} tools",
+  "categoriesCount_one": "{{count}} category",
+  "categoriesCount_other": "{{count}} categories",
   "moduleMenuLabel": "{{name}} tools menu"
 }

@@ -33,6 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 import { RESOURCE_SCOPES } from "../../../data/resources/index.ts";
 import type { ResourceLink } from "../../../types/resource.ts";
 import {
@@ -93,14 +94,34 @@ export default function ResourceWorkbench({
 }) {
   const { t, i18n } = useTranslation("resources");
   const isZh = i18n.resolvedLanguage === "zh-CN";
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const initial = useMemo(
     () => initialFromLegacyCategory(legacyCategory),
     [legacyCategory],
   );
 
+  const maintenance = useResourceMaintenance(RESOURCE_SCOPES);
+  const activeScopes = maintenance.scopes;
+
+  const urlScopeParam = searchParams.get("scope");
+  const validUrlScopeId =
+    urlScopeParam && activeScopes.some((s) => s.id === urlScopeParam)
+      ? urlScopeParam
+      : null;
+
   // Strictly pure in-memory UI state — zero localStorage / sessionStorage / IndexedDB
-  const [activeScopeId, setActiveScopeId] = useState<string>(initial.scopeId);
+  const [scopeSelection, setScopeSelection] = useState<{
+    scopeId: string;
+    urlScope: string | null;
+  }>(() => ({
+    scopeId: validUrlScopeId ?? initial.scopeId,
+    urlScope: validUrlScopeId,
+  }));
+  const activeScopeId =
+    scopeSelection.urlScope === validUrlScopeId
+      ? scopeSelection.scopeId
+      : (validUrlScopeId ?? initial.scopeId);
   const [query, setQuery] = useState<string>(initial.query);
   const [crossScopeSearch, setCrossScopeSearch] = useState<boolean>(
     initial.crossScope,
@@ -117,8 +138,9 @@ export default function ResourceWorkbench({
   const [selectedTechStack, setSelectedTechStack] = useState<string>("");
   const [selectedToolType, setSelectedToolType] = useState<string>("");
   const [expandedCatIds, setExpandedCatIds] = useState<Set<string>>(() => {
-    const first = RESOURCE_SCOPES.find((s) => s.id === initial.scopeId)
-      ?.categories[0];
+    const first = RESOURCE_SCOPES.find(
+      (s) => s.id === (validUrlScopeId ?? initial.scopeId),
+    )?.categories[0];
     return first ? new Set([first.id]) : new Set();
   });
   const [expandedSubIds, setExpandedSubIds] = useState<Set<string>>(
@@ -131,9 +153,6 @@ export default function ResourceWorkbench({
     actionLabel?: string;
     onAction?: () => void;
   } | null>(null);
-
-  const maintenance = useResourceMaintenance(RESOURCE_SCOPES);
-  const activeScopes = maintenance.scopes;
 
   const toastTimerRef = useRef<number | undefined>(undefined);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -150,10 +169,10 @@ export default function ResourceWorkbench({
     }
   }, []);
 
-  // Ensure initial entry (including lazy route mount) starts cleanly at the top
+  // Ensure initial entry and header-nav scope switches start cleanly at the top
   useEffect(() => {
     resetViewportScroll();
-  }, [legacyCategory, resetViewportScroll]);
+  }, [legacyCategory, validUrlScopeId, resetViewportScroll]);
 
   // Keep sticky sidebar & anchor offsets synced with actual toolbar height (handles wrapping)
   useEffect(() => {
@@ -236,19 +255,31 @@ export default function ResourceWorkbench({
   );
 
   // Scope-level facet options (only shown when current scope/category carries techStack/toolType metadata)
+  const effectiveSelectedCategoryId =
+    selectedCategoryId &&
+    activeScope.categories.some((c) => c.id === selectedCategoryId)
+      ? selectedCategoryId
+      : null;
+  const effectiveSelectedSubCategoryId = effectiveSelectedCategoryId
+    ? selectedSubCategoryId
+    : null;
+  const effectiveSelectedTertiaryCategoryId = effectiveSelectedCategoryId
+    ? selectedTertiaryCategoryId
+    : null;
+
   const facetSourceCategories = useMemo(
     () =>
       filterScopeCategories(activeScope, {
         query: "",
-        selectedCategoryId,
-        selectedSubCategoryId,
-        selectedTertiaryCategoryId,
+        selectedCategoryId: effectiveSelectedCategoryId,
+        selectedSubCategoryId: effectiveSelectedSubCategoryId,
+        selectedTertiaryCategoryId: effectiveSelectedTertiaryCategoryId,
       }),
     [
       activeScope,
-      selectedCategoryId,
-      selectedSubCategoryId,
-      selectedTertiaryCategoryId,
+      effectiveSelectedCategoryId,
+      effectiveSelectedSubCategoryId,
+      effectiveSelectedTertiaryCategoryId,
     ],
   );
 
@@ -262,9 +293,9 @@ export default function ResourceWorkbench({
     if (showCrossScopeGrid) return [];
     return filterScopeCategories(activeScope, {
       query,
-      selectedCategoryId,
-      selectedSubCategoryId,
-      selectedTertiaryCategoryId,
+      selectedCategoryId: effectiveSelectedCategoryId,
+      selectedSubCategoryId: effectiveSelectedSubCategoryId,
+      selectedTertiaryCategoryId: effectiveSelectedTertiaryCategoryId,
       selectedTechStack,
       selectedToolType,
     });
@@ -272,9 +303,9 @@ export default function ResourceWorkbench({
     showCrossScopeGrid,
     activeScope,
     query,
-    selectedCategoryId,
-    selectedSubCategoryId,
-    selectedTertiaryCategoryId,
+    effectiveSelectedCategoryId,
+    effectiveSelectedSubCategoryId,
+    effectiveSelectedTertiaryCategoryId,
     selectedTechStack,
     selectedToolType,
   ]);
@@ -304,7 +335,13 @@ export default function ResourceWorkbench({
   };
 
   const handleSwitchScope = (scopeId: string) => {
-    setActiveScopeId(scopeId);
+    setScopeSelection({
+      scopeId,
+      urlScope: legacyCategory ? validUrlScopeId : scopeId,
+    });
+    if (!legacyCategory) {
+      setSearchParams({ scope: scopeId }, { replace: true });
+    }
     setSelectedCategoryId(null);
     setSelectedSubCategoryId(null);
     setSelectedTertiaryCategoryId(null);
