@@ -37,6 +37,7 @@ import {
   CodeXml,
   FileSearch,
   Database,
+  Code,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -76,4 +77,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   xml: CodeXml,
   jsonpath: FileSearch,
   sql: Database,
+  html: Code,
 };

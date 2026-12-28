@@ -29,6 +29,8 @@
   "jsonpath-query.description": "Query JSON documents with RFC 9535 JSONPath expressions purely in browser memory using a zero-eval AST evaluator, normalized path extraction, and clickable source line/column jump.",
   "sql-formatter.name": "SQL Formatter & Minifier",
   "sql-formatter.description": "Format, safely minify, and lexically validate SQL across 6 dialects purely in browser memory without executing SQL, with literal/comment protection and clickable line/column error navigation.",
+  "html-formatter.name": "HTML Formatter & Minifier",
+  "html-formatter.description": "Format, safely minify, and structurally validate HTML5 documents or fragments purely in browser memory without DOMParser, innerHTML, script execution, or external requests.",
   "base64.name": "Base64 encode / decode",
   "base64.description": "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
   "url-codec.name": "URL Encode / Decode & Parser",

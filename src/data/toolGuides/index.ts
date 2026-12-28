@@ -30,6 +30,7 @@ import { xmlFormatterGuide } from "./guides/xmlFormatter";
 import { jsonSchemaValidatorGuide } from "./guides/jsonSchemaValidator";
 import { jsonPathQueryGuide } from "./guides/jsonPathQuery";
 import { sqlFormatterGuide } from "./guides/sqlFormatter";
+import { htmlFormatterGuide } from "./guides/htmlFormatter";
 import { base64Guide } from "./guides/base64";
 import { urlCodecGuide } from "./guides/urlCodec";
 import { baseConverterGuide } from "./guides/baseConverter";
@@ -73,6 +74,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   jsonSchemaValidatorGuide,
   jsonPathQueryGuide,
   sqlFormatterGuide,
+  htmlFormatterGuide,
   base64Guide,
   urlCodecGuide,
   baseConverterGuide,

@@ -56,7 +56,8 @@ export type ToolIcon =
   | "yaml-json"
   | "xml"
   | "jsonpath"
-  | "sql";
+  | "sql"
+  | "html";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -702,6 +703,29 @@ export const tools: ToolDefinition[] = [
       "SQL格式化",
       "SQL压缩",
       "SQL校验",
+    ],
+  },
+  {
+    id: "html-formatter",
+    icon: "html",
+    name: "HTML Formatter & Minifier",
+    description:
+      "Format, safely minify, and structurally validate HTML5 documents or fragments purely in browser memory without DOMParser, innerHTML, script execution, or external requests.",
+    categoryId: "data-format",
+    path: "/tools/html-formatter",
+    status: "available",
+    tags: [
+      "html",
+      "html5",
+      "format",
+      "minify",
+      "validate",
+      "svg",
+      "fragment",
+      "doctype",
+      "HTML格式化",
+      "HTML压缩",
+      "HTML校验",
     ],
   },
   {

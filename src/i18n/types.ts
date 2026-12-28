@@ -26,6 +26,7 @@ declare module "i18next" {
       jsonSchemaValidator: typeof import("../features/json-schema-validator/i18n").en;
       jsonPathQuery: typeof import("../features/jsonpath-query/i18n").en;
       sqlFormatter: typeof import("../features/sql-formatter/i18n").en;
+      htmlFormatter: typeof import("../features/html-formatter/i18n").en;
       textStatisticsTool: typeof import("../features/text-statistics/i18n").en;
       markdownPreview: typeof import("../features/markdown-preview/i18n").en;
       markdownTableToc: typeof import("../features/markdown-table-toc/i18n").en;
