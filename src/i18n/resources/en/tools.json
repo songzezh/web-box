@@ -43,6 +43,8 @@
   "unicode-escape.description": "Escape and unescape Unicode text purely in browser memory across \\uXXXX (UTF-16 surrogate pairs), \\u{X…}, \\UXXXXXXXX, and U+XXXX formats with strict validation.",
   "html-entity.name": "HTML Entity Encode / Decode",
   "html-entity.description": "Encode and decode HTML character entities purely in browser memory with a zero-DOM single-pass scanner, 2,125 WHATWG HTML5 named entities, decimal/hex numeric references, full non-BMP code points, and exact 1-based line/column diagnostics.",
+  "base32-base58.name": "Base32 / Base58 Encode / Decode",
+  "base32-base58.description": "Encode and decode Base32 (RFC 4648, Base32hex, Crockford) and Base58 (Bitcoin, Base58Check, Ripple, Flickr) purely in browser memory with UTF-8 text and raw Hex byte modes, leading-zero preservation, and double SHA-256 verification.",
   "hash-calculator.name": "Hash Calculator (Local)",
   "hash-calculator.description": "Compute multi-algorithm text hashes, local file checksums (Web Worker), HMAC signatures, and constant-time hash verification purely in browser memory.",
   "uuid-generator.name": "UUID / Random ID Generator",

@@ -43,6 +43,8 @@
   "unicode-escape.description": "纯浏览器本地内存执行 Unicode 字符转义与反转义，支持 \\uXXXX（UTF-16 代理对）、\\u{X…}、\\UXXXXXXXX 与 U+XXXX 四种格式互转及严格非法序列校验。",
   "html-entity.name": "HTML 实体编解码",
   "html-entity.description": "纯浏览器本地内存执行零 DOM HTML 字符实体编码与单遍解码，内置 2,125 项 WHATWG HTML5 命名实体表、十进制/十六进制数字实体、非 BMP 完整码点输出与精确 1-based 行列报错定位。",
+  "base32-base58.name": "Base32 / Base58 编解码",
+  "base32-base58.description": "纯浏览器本地内存执行 Base32（RFC 4648 / Base32hex / Crockford）与 Base58（Bitcoin / Base58Check / Ripple / Flickr）双向编解码，支持 UTF-8 与 Hex 双形态、前导零保真与双 SHA-256 校验和验证。",
   "hash-calculator.name": "哈希计算（本地）",
   "hash-calculator.description": "纯浏览器本地内存执行多算法文本哈希、本地文件分片校验和（Web Worker）、HMAC 签名计算与恒定时间哈希值安全比对。",
   "uuid-generator.name": "UUID / 随机 ID 生成",

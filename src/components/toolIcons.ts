@@ -39,6 +39,7 @@ import {
   Database,
   Code,
   Ampersand,
+  KeyRound,
   Rows3,
   type LucideIcon,
 } from "lucide-react";
@@ -81,5 +82,6 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   sql: Database,
   html: Code,
   "html-entity": Ampersand,
+  "base32-base58": KeyRound,
   ndjson: Rows3,
 };

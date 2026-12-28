@@ -59,6 +59,7 @@ export type ToolIcon =
   | "sql"
   | "html"
   | "html-entity"
+  | "base32-base58"
   | "ndjson";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
@@ -863,6 +864,33 @@ export const tools: ToolDefinition[] = [
       "unicode",
       "HTML实体",
       "实体编解码",
+    ],
+  },
+  {
+    id: "base32-base58",
+    icon: "base32-base58",
+    name: "Base32 / Base58 Encode / Decode",
+    description:
+      "Encode and decode Base32 (RFC 4648 Standard, Base32hex, Crockford) and Base58 (Bitcoin, Base58Check, Ripple, Flickr) purely in browser memory with UTF-8 text and raw Hex byte modes, leading-zero preservation, and constant-time double SHA-256 verification.",
+    categoryId: "encode-convert",
+    path: "/tools/base32-base58",
+    status: "available",
+    tags: [
+      "encoding",
+      "base32",
+      "base58",
+      "base58check",
+      "rfc4648",
+      "base32hex",
+      "crockford",
+      "bitcoin",
+      "ripple",
+      "flickr",
+      "totp",
+      "2fa",
+      "hex",
+      "Base32编解码",
+      "Base58编解码",
     ],
   },
   {
