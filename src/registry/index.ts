@@ -54,7 +54,8 @@ export type ToolIcon =
   | "table"
   | "csv-json"
   | "yaml-json"
-  | "xml";
+  | "xml"
+  | "jsonpath";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -655,6 +656,26 @@ export const tools: ToolDefinition[] = [
       "format",
       "json-pointer",
       "Schema校验",
+    ],
+  },
+  {
+    id: "jsonpath-query",
+    icon: "jsonpath",
+    name: "JSONPath Query",
+    description:
+      "Query JSON documents with RFC 9535 JSONPath expressions purely in browser memory using a zero-eval AST evaluator, normalized path extraction, and clickable source line/column jump.",
+    categoryId: "data-format",
+    path: "/tools/jsonpath-query",
+    status: "available",
+    tags: [
+      "json",
+      "jsonpath",
+      "rfc9535",
+      "query",
+      "filter",
+      "normalized-path",
+      "JSONPath查询",
+      "JSON查询",
     ],
   },
   {

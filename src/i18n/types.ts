@@ -24,6 +24,7 @@ declare module "i18next" {
       yamlJson: typeof import("../features/yaml-json/i18n").en;
       xmlFormatter: typeof import("../features/xml-formatter/i18n").en;
       jsonSchemaValidator: typeof import("../features/json-schema-validator/i18n").en;
+      jsonPathQuery: typeof import("../features/jsonpath-query/i18n").en;
       textStatisticsTool: typeof import("../features/text-statistics/i18n").en;
       markdownPreview: typeof import("../features/markdown-preview/i18n").en;
       markdownTableToc: typeof import("../features/markdown-table-toc/i18n").en;

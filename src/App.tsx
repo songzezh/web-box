@@ -69,9 +69,7 @@ const TextStatisticsPage = lazy(
 const MarkdownPreviewPage = lazy(
   () => import("./features/markdown-preview/MarkdownPreviewPage"),
 );
-const TextDiffPage = lazy(
-  () => import("./features/text-diff/TextDiffPage"),
-);
+const TextDiffPage = lazy(() => import("./features/text-diff/TextDiffPage"));
 const LineDedupeSortPage = lazy(
   () => import("./features/line-dedupe-sort/LineDedupeSortPage"),
 );
@@ -101,6 +99,9 @@ const XmlFormatterPage = lazy(
 );
 const JsonSchemaValidatorPage = lazy(
   () => import("./features/json-schema-validator/JsonSchemaValidatorPage"),
+);
+const JsonPathQueryPage = lazy(
+  () => import("./features/jsonpath-query/JsonPathQueryPage"),
 );
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
@@ -165,6 +166,7 @@ function ToolPage() {
   if (tool.id === "yaml-json") return <YamlJsonConverterPage />;
   if (tool.id === "xml-formatter") return <XmlFormatterPage />;
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
+  if (tool.id === "jsonpath-query") return <JsonPathQueryPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "base-converter") return <BaseConverterPage />;
@@ -290,7 +292,9 @@ export default function App() {
         onClick={(e) => {
           e.preventDefault();
           window.scrollTo(0, 0);
-          document.getElementById("main-content")?.focus({ preventScroll: true });
+          document
+            .getElementById("main-content")
+            ?.focus({ preventScroll: true });
         }}
       >
         {t("common:skipContent")}

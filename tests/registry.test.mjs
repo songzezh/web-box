@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 34);
+  assert.equal(statistics.available, 35);
   assert.equal(statistics.resources, resources.length);
   assert.deepEqual(
     categories.map((c) => c.order),
@@ -121,6 +121,9 @@ test("catalog counts reflect actual metadata and availability", () => {
     "data-format",
   );
   assert.equal(getToolById("json-schema-validator")?.status, "available");
+  assert.equal(getToolById("jsonpath-query")?.path, "/tools/jsonpath-query");
+  assert.equal(getToolById("jsonpath-query")?.categoryId, "data-format");
+  assert.equal(getToolById("jsonpath-query")?.status, "available");
   assert.equal(getToolById("base64")?.path, "/tools/base64");
   assert.equal(getToolById("base64")?.categoryId, "encode-convert");
   assert.equal(getToolById("base64")?.status, "available");

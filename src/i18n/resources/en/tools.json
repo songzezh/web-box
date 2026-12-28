@@ -25,6 +25,8 @@
   "xml-formatter.description": "Format, minify, and validate XML 1.0 purely in browser memory with hard XXE/external-entity blocking, mixed-content whitespace preservation, and clickable line/column error navigation.",
   "json-schema-validator.name": "JSON Schema Validator",
   "json-schema-validator.description": "Validate JSON Schema definitions (Draft 2020-12 / 2019-09 / Draft-07) and JSON instances purely in browser memory with remote $ref blocking, format checks, and clickable line/column error navigation.",
+  "jsonpath-query.name": "JSONPath Query",
+  "jsonpath-query.description": "Query JSON documents with RFC 9535 JSONPath expressions purely in browser memory using a zero-eval AST evaluator, normalized path extraction, and clickable source line/column jump.",
   "base64.name": "Base64 encode / decode",
   "base64.description": "Encode and decode UTF-8 text, Standard/Base64URL variants, Data URIs, and local files purely in browser memory.",
   "url-codec.name": "URL Encode / Decode & Parser",
