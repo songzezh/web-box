@@ -51,7 +51,8 @@ export type ToolIcon =
   | "qr-code"
   | "whitespace"
   | "markdown"
-  | "table";
+  | "table"
+  | "csv-json";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -563,6 +564,29 @@ export const tools: ToolDefinition[] = [
     path: "/tools/json-formatter",
     status: "available",
     tags: ["json", "format", "validate", "minify", "rfc8259"],
+  },
+  {
+    id: "csv-json",
+    icon: "csv-json",
+    name: "CSV / JSON Converter",
+    description:
+      "Convert bidirectionally between RFC 4180 CSV/TSV and JSON purely in browser memory with delimiter auto-detection, type inference control, nested object flattening, Excel UTF-8 BOM export, and table preview.",
+    categoryId: "data-format",
+    path: "/tools/csv-json",
+    status: "available",
+    tags: [
+      "csv",
+      "tsv",
+      "json",
+      "convert",
+      "rfc4180",
+      "flatten",
+      "table",
+      "excel",
+      "bom",
+      "CSV转换",
+      "JSON转换",
+    ],
   },
   {
     id: "json-schema-validator",

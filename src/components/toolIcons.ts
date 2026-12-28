@@ -32,6 +32,7 @@ import {
   RemoveFormatting,
   FileText,
   Table2,
+  FileSpreadsheet,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -66,4 +67,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   whitespace: RemoveFormatting,
   markdown: FileText,
   table: Table2,
+  "csv-json": FileSpreadsheet,
 };

@@ -90,6 +90,9 @@ const FindReplacePage = lazy(
 const JsonFormatterPage = lazy(
   () => import("./features/json-formatter/JsonFormatterPage"),
 );
+const CsvJsonConverterPage = lazy(
+  () => import("./features/csv-json/CsvJsonConverterPage"),
+);
 const JsonSchemaValidatorPage = lazy(
   () => import("./features/json-schema-validator/JsonSchemaValidatorPage"),
 );
@@ -152,6 +155,7 @@ function ToolPage() {
   if (tool.id === "markdown-table-toc") return <MarkdownTableTocPage />;
   if (tool.id === "find-replace") return <FindReplacePage />;
   if (tool.id === "json-formatter") return <JsonFormatterPage />;
+  if (tool.id === "csv-json") return <CsvJsonConverterPage />;
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
