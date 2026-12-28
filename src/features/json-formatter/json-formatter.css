@@ -6,26 +6,16 @@
  */
 
 :root {
-  --jf-success-bg: #eef8f2;
-  --jf-success-border: #a7d9ba;
-  --jf-error-bg: #fef2f2;
-  --jf-error-border: #f3b5b9;
-  --jf-warn-bg: #fef8e7;
-  --jf-warn-border: #edd080;
-  --jf-info-bg: #eff6ff;
-  --jf-info-border: #b6d0f4;
+  --jf-success-bg: var(--color-success-bg);
+  --jf-success-border: var(--color-success-border);
+  --jf-error-bg: var(--color-error-bg);
+  --jf-error-border: var(--color-error-border);
+  --jf-warn-bg: var(--color-warning-bg);
+  --jf-warn-border: var(--color-warning-border);
+  --jf-info-bg: var(--color-info-bg);
+  --jf-info-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --jf-success-bg: rgba(37, 115, 71, 0.16);
-  --jf-success-border: rgba(134, 201, 156, 0.4);
-  --jf-error-bg: rgba(180, 35, 45, 0.18);
-  --jf-error-border: rgba(255, 148, 155, 0.42);
-  --jf-warn-bg: rgba(134, 88, 0, 0.22);
-  --jf-warn-border: rgba(228, 188, 112, 0.42);
-  --jf-info-bg: rgba(52, 94, 145, 0.2);
-  --jf-info-border: rgba(156, 190, 231, 0.4);
-}
 
 .jf-page {
   padding-top: 8px;
@@ -174,7 +164,7 @@
   height: 26px;
   padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 12.5px;

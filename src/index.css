@@ -41,10 +41,48 @@
   /* Semantic Status - Light (Muted) */
   --color-success: #2e6b4e;
   --color-success-bg: #eef5f1;
+  --color-success-border: color-mix(in srgb, var(--color-success) 32%, transparent);
   --color-error: #a63a33;
   --color-error-bg: #faf0ef;
+  --color-error-border: color-mix(in srgb, var(--color-error) 32%, transparent);
   --color-warning: #8f650b;
   --color-warning-bg: #f9f5e8;
+  --color-warning-border: color-mix(in srgb, var(--color-warning) 35%, transparent);
+  --color-info: var(--color-primary);
+  --color-info-bg: var(--color-accent-subtle);
+  --color-info-border: color-mix(in srgb, var(--color-info) 32%, transparent);
+
+  /* Global Structural Shell & Subtle Neutral Tokens - Light */
+  --color-footer-bg: #000000;
+  --color-footer-text: #ffffff;
+  --color-footer-muted: #999999;
+  --color-on-badge: #ffffff;
+  --color-drop-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --color-subtle-bg: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --color-subtle-bg-hover: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --color-subtle-border: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --color-subtle-border-strong: color-mix(in srgb, var(--color-text) 24%, transparent);
+
+  /* Code Syntax & HTTP Method Tokens - Light */
+  --color-syntax-key: #8f4a16;
+  --color-syntax-string: #2e6b4e;
+  --color-syntax-number: #2c5b8c;
+  --color-syntax-boolean: #6d4685;
+  --color-syntax-null: var(--color-text-muted);
+  --color-method-get: #2e6b4e;
+  --color-method-get-bg: #eef5f1;
+  --color-method-post: #9a4b1a;
+  --color-method-post-bg: #fdf1e8;
+  --color-method-put: #2c5b8c;
+  --color-method-put-bg: #eef4fa;
+  --color-method-patch: #6d4685;
+  --color-method-patch-bg: #f5eff9;
+  --color-method-delete: #a63a33;
+  --color-method-delete-bg: #faf0ef;
+  --color-method-head: #246662;
+  --color-method-head-bg: #ecf6f5;
+  --color-method-options: var(--color-text-muted);
+  --color-method-options-bg: var(--color-surface);
 
   /* Typography - Noto Font Family (Latin Noto first, CJK Noto fallback) */
   --font-serif: "Noto Serif", "Noto Serif SC", "Noto Serif JP", "Songti SC", "Hiragino Mincho ProN", serif;
@@ -98,7 +136,6 @@
   --color-input-border: var(--color-border-strong);
   --color-focus-ring: var(--color-primary);
   --color-danger: var(--color-error);
-  --color-info: var(--color-primary);
   --color-overlay: var(--overlay-dark);
 
   /* Legacy Palette Aliases */
@@ -182,10 +219,38 @@
   /* Semantic Status - Dark (Muted) */
   --color-success: #5ca682;
   --color-success-bg: rgba(92, 166, 130, 0.14);
+  --color-success-border: color-mix(in srgb, var(--color-success) 38%, transparent);
   --color-error: #d96b64;
   --color-error-bg: rgba(217, 107, 100, 0.14);
+  --color-error-border: color-mix(in srgb, var(--color-error) 38%, transparent);
   --color-warning: #d4a820;
   --color-warning-bg: rgba(212, 168, 32, 0.14);
+  --color-warning-border: color-mix(in srgb, var(--color-warning) 40%, transparent);
+  --color-info: var(--color-primary);
+  --color-info-bg: var(--color-accent-subtle);
+  --color-info-border: color-mix(in srgb, var(--color-info) 38%, transparent);
+  --color-drop-bg: color-mix(in srgb, var(--color-primary) 14%, transparent);
+
+  /* Code Syntax & HTTP Method Tokens - Dark */
+  --color-syntax-key: #e0a370;
+  --color-syntax-string: #6cc298;
+  --color-syntax-number: #7db0e0;
+  --color-syntax-boolean: #c299db;
+  --color-syntax-null: var(--color-text-muted);
+  --color-method-get: #6cc298;
+  --color-method-get-bg: rgba(92, 166, 130, 0.16);
+  --color-method-post: #e0a370;
+  --color-method-post-bg: rgba(224, 163, 112, 0.16);
+  --color-method-put: #7db0e0;
+  --color-method-put-bg: rgba(125, 176, 224, 0.16);
+  --color-method-patch: #c299db;
+  --color-method-patch-bg: rgba(194, 153, 219, 0.16);
+  --color-method-delete: #d96b64;
+  --color-method-delete-bg: rgba(217, 107, 100, 0.16);
+  --color-method-head: #66b8b3;
+  --color-method-head-bg: rgba(102, 184, 179, 0.16);
+  --color-method-options: var(--color-text-muted);
+  --color-method-options-bg: var(--color-surface-muted);
 
   /* Elevation & Shadows - Dark */
   --shadow-none: none;

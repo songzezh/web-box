@@ -6,18 +6,12 @@
  */
 
 :root {
-  --nc-error-bg: #fef2f2;
-  --nc-error-border: #f3b5b9;
-  --nc-token-bg: #edf5ff;
-  --nc-token-border: #b6d0f4;
+  --nc-error-bg: var(--color-error-bg);
+  --nc-error-border: var(--color-error-border);
+  --nc-token-bg: var(--color-info-bg);
+  --nc-token-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --nc-error-bg: rgba(180, 35, 45, 0.18);
-  --nc-error-border: rgba(255, 148, 155, 0.42);
-  --nc-token-bg: rgba(15, 98, 254, 0.18);
-  --nc-token-border: rgba(120, 169, 255, 0.36);
-}
 
 .nc-page {
   padding-top: 8px;
@@ -84,7 +78,7 @@
   height: 30px;
   padding: 0 12px;
   border: 0;
-  border-radius: 0 !important;
+  border-radius: var(--radius-none) !important;
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 13px;

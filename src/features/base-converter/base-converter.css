@@ -6,22 +6,14 @@
  */
 
 :root {
-  --bc-success-bg: #eef8f2;
-  --bc-success-border: #a7d9ba;
-  --bc-error-bg: #fef2f2;
-  --bc-error-border: #f3b5b9;
-  --bc-info-bg: #eff6ff;
-  --bc-info-border: #b6d0f4;
+  --bc-success-bg: var(--color-success-bg);
+  --bc-success-border: var(--color-success-border);
+  --bc-error-bg: var(--color-error-bg);
+  --bc-error-border: var(--color-error-border);
+  --bc-info-bg: var(--color-info-bg);
+  --bc-info-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --bc-success-bg: rgba(37, 115, 71, 0.16);
-  --bc-success-border: rgba(134, 201, 156, 0.4);
-  --bc-error-bg: rgba(180, 35, 45, 0.18);
-  --bc-error-border: rgba(255, 148, 155, 0.42);
-  --bc-info-bg: rgba(52, 94, 145, 0.2);
-  --bc-info-border: rgba(156, 190, 231, 0.4);
-}
 
 .bc-page {
   padding-top: 8px;
@@ -130,7 +122,7 @@
   height: 26px;
   padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 12.5px;
@@ -417,7 +409,7 @@
   min-width: 58px;
   height: 24px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-muted);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
@@ -487,7 +479,7 @@
   height: 24px;
   padding: 0 6px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 

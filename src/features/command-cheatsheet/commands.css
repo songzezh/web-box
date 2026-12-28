@@ -217,7 +217,7 @@
 }
 
 .command-parameters code {
-    font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     letter-spacing: .16px;
 }

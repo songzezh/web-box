@@ -334,7 +334,7 @@ export default function ImagePaletteExtractorModal({
           {error && (
             <div
               role="alert"
-              style={{ fontSize: 12.5, color: "var(--color-danger, #da1e28)" }}
+              style={{ fontSize: 12.5, color: "var(--color-error)" }}
             >
               {error}
             </div>

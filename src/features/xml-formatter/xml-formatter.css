@@ -6,18 +6,12 @@
  */
 
 :root {
-  --xf-success-bg: #eef5f1;
-  --xf-error-bg: #faf0ef;
-  --xf-warn-bg: #f9f5e8;
-  --xf-info-bg: #eff6ff;
+  --xf-success-bg: var(--color-success-bg);
+  --xf-error-bg: var(--color-error-bg);
+  --xf-warn-bg: var(--color-warning-bg);
+  --xf-info-bg: var(--color-info-bg);
 }
 
-:root[data-theme="dark"] {
-  --xf-success-bg: rgba(92, 166, 130, 0.14);
-  --xf-error-bg: rgba(217, 107, 100, 0.14);
-  --xf-warn-bg: rgba(212, 168, 32, 0.14);
-  --xf-info-bg: rgba(52, 94, 145, 0.2);
-}
 
 .xf-page {
   padding-top: 8px;

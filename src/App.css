@@ -262,7 +262,7 @@
   font-weight:400;
   line-height:1.2;
   white-space:nowrap;
-  color:#ffffff
+  color:var(--color-on-badge)
 }
 .resource-card h3{
   font-family:var(--font-serif);
@@ -490,9 +490,9 @@
   margin-bottom:12px
 }
 footer{
-  background:#000000;
+  background:var(--color-footer-bg);
   border-top:0;
-  color:#ffffff;
+  color:var(--color-footer-text);
   font-size:12px;
 }
 .footer-inner{
@@ -504,14 +504,14 @@ footer{
 }
 .footer-brand{
   font-family:var(--font-serif);
-  color:#ffffff;
+  color:var(--color-footer-text);
   font-size:18px;
   font-weight:200;
   letter-spacing:0.04em
 }
 .footer-inner p,.footer-caption{
   font-size:12px;
-  color:#999999;
+  color:var(--color-footer-muted);
   margin-top:6px
 }
 .footer-inner nav{
@@ -526,7 +526,7 @@ footer{
   gap:4px;
   font-size:12px;
   font-weight:200;
-  color:#ffffff
+  color:var(--color-footer-text)
 }
 .footer-inner nav a:hover{
   color:var(--color-primary)
@@ -926,7 +926,7 @@ footer{
   padding:2px 8px;
   border-radius:var(--radius-xs);
   background:var(--color-text-muted);
-  color:#ffffff;
+  color:var(--color-on-badge);
 }
 .mobile-nav {
   display:flex;

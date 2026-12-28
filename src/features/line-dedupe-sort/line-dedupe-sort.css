@@ -7,20 +7,13 @@
  */
 
 :root {
-  --lds-error-bg: #fef2f2;
-  --lds-error-border: #f3b5b9;
-  --lds-info-bg: #eff6ff;
-  --lds-info-border: #b6d0f4;
-  --lds-drop-bg: rgba(15, 98, 254, 0.06);
+  --lds-error-bg: var(--color-error-bg);
+  --lds-error-border: var(--color-error-border);
+  --lds-info-bg: var(--color-info-bg);
+  --lds-info-border: var(--color-info-border);
+  --lds-drop-bg: var(--color-drop-bg);
 }
 
-:root[data-theme="dark"] {
-  --lds-error-bg: rgba(180, 35, 45, 0.18);
-  --lds-error-border: rgba(255, 148, 155, 0.42);
-  --lds-info-bg: rgba(52, 94, 145, 0.2);
-  --lds-info-border: rgba(156, 190, 231, 0.4);
-  --lds-drop-bg: rgba(120, 169, 255, 0.1);
-}
 
 .lds-page {
   padding-top: 8px;

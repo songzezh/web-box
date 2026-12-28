@@ -6,26 +6,16 @@
  */
 
 :root {
-  --jsv-success-bg: #eef8f2;
-  --jsv-success-border: #a7d9ba;
-  --jsv-error-bg: #fef2f2;
-  --jsv-error-border: #f3b5b9;
-  --jsv-warn-bg: #fef8e7;
-  --jsv-warn-border: #edd080;
-  --jsv-info-bg: #eff6ff;
-  --jsv-info-border: #b6d0f4;
+  --jsv-success-bg: var(--color-success-bg);
+  --jsv-success-border: var(--color-success-border);
+  --jsv-error-bg: var(--color-error-bg);
+  --jsv-error-border: var(--color-error-border);
+  --jsv-warn-bg: var(--color-warning-bg);
+  --jsv-warn-border: var(--color-warning-border);
+  --jsv-info-bg: var(--color-info-bg);
+  --jsv-info-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --jsv-success-bg: rgba(37, 115, 71, 0.16);
-  --jsv-success-border: rgba(134, 201, 156, 0.4);
-  --jsv-error-bg: rgba(180, 35, 45, 0.18);
-  --jsv-error-border: rgba(255, 148, 155, 0.42);
-  --jsv-warn-bg: rgba(134, 88, 0, 0.22);
-  --jsv-warn-border: rgba(228, 188, 112, 0.42);
-  --jsv-info-bg: rgba(52, 94, 145, 0.2);
-  --jsv-info-border: rgba(156, 190, 231, 0.4);
-}
 
 .jsv-page {
   padding-top: 8px;

@@ -103,7 +103,7 @@
   height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--prompt-card-muted);
   background: transparent;
 }

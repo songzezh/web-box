@@ -7,22 +7,14 @@
  */
 
 :root {
-  --wc-error-bg: #fef2f2;
-  --wc-error-border: #f3b5b9;
-  --wc-info-bg: #eff6ff;
-  --wc-info-border: #b6d0f4;
-  --wc-drop-bg: rgba(15, 98, 254, 0.06);
-  --wc-popover-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  --wc-error-bg: var(--color-error-bg);
+  --wc-error-border: var(--color-error-border);
+  --wc-info-bg: var(--color-info-bg);
+  --wc-info-border: var(--color-info-border);
+  --wc-drop-bg: var(--color-drop-bg);
+  --wc-popover-shadow: var(--shadow-floating);
 }
 
-:root[data-theme="dark"] {
-  --wc-error-bg: rgba(180, 35, 45, 0.18);
-  --wc-error-border: rgba(255, 148, 155, 0.42);
-  --wc-info-bg: rgba(52, 94, 145, 0.2);
-  --wc-info-border: rgba(156, 190, 231, 0.4);
-  --wc-drop-bg: rgba(120, 169, 255, 0.1);
-  --wc-popover-shadow: 0 4px 12px rgba(0, 0, 0, 0.52);
-}
 
 .wc-page {
   padding-top: 8px;

@@ -7,18 +7,12 @@
  */
 
 :root {
-  --yj-success-bg: var(--color-success-bg, #eef5f1);
-  --yj-error-bg: var(--color-error-bg, #faf0ef);
-  --yj-warn-bg: var(--color-warning-bg, #f9f5e8);
-  --yj-info-bg: #eff6ff;
+  --yj-success-bg: var(--color-success-bg);
+  --yj-error-bg: var(--color-error-bg);
+  --yj-warn-bg: var(--color-warning-bg);
+  --yj-info-bg: var(--color-info-bg);
 }
 
-:root[data-theme="dark"] {
-  --yj-success-bg: var(--color-success-bg, rgba(92, 166, 130, 0.14));
-  --yj-error-bg: var(--color-error-bg, rgba(217, 107, 100, 0.14));
-  --yj-warn-bg: var(--color-warning-bg, rgba(212, 168, 32, 0.14));
-  --yj-info-bg: rgba(52, 94, 145, 0.2);
-}
 
 .yj-page {
   padding-top: 8px;

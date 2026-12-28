@@ -429,7 +429,7 @@ export default function ColorSwatchRail({
               })}
             </span>
             {collisions > 0 && (
-              <strong style={{ color: "var(--color-warning, #b45309)" }}>
+              <strong style={{ color: "var(--color-warning)" }}>
                 {label("visionCollisionWarning", { count: collisions })}
               </strong>
             )}

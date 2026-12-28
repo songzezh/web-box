@@ -33,7 +33,7 @@
 .application-list button[aria-current="true"] svg { color: inherit; }
 .application-trigger { display: none; }
 .application-drawer { position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0; width: min(300px, 85vw); max-width: none; height: 100dvh; max-height: none; border: 0; color: var(--cds-text-primary); background: var(--cds-background); }
-.application-drawer::backdrop { background: rgb(0 0 0 / 40%); }
+.application-drawer::backdrop { background: var(--overlay-dark); }
 .application-drawer-panel { display: flex; flex-direction: column; height: 100%; padding: 16px; box-sizing: border-box; }
 .application-drawer header { display: flex; align-items: center; justify-content: space-between; }
 .application-drawer header button, .application-trigger { align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px; border: 0; background: var(--cds-layer-01); color: var(--cds-text-primary); cursor: pointer; }

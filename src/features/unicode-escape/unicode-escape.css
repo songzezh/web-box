@@ -6,26 +6,16 @@
  */
 
 :root {
-  --ue-success-bg: #eef8f2;
-  --ue-success-border: #a7d9ba;
-  --ue-error-bg: #fef2f2;
-  --ue-error-border: #f3b5b9;
-  --ue-warn-bg: #fef8e7;
-  --ue-warn-border: #edd080;
-  --ue-info-bg: #eff6ff;
-  --ue-info-border: #b6d0f4;
+  --ue-success-bg: var(--color-success-bg);
+  --ue-success-border: var(--color-success-border);
+  --ue-error-bg: var(--color-error-bg);
+  --ue-error-border: var(--color-error-border);
+  --ue-warn-bg: var(--color-warning-bg);
+  --ue-warn-border: var(--color-warning-border);
+  --ue-info-bg: var(--color-info-bg);
+  --ue-info-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --ue-success-bg: rgba(37, 115, 71, 0.16);
-  --ue-success-border: rgba(134, 201, 156, 0.4);
-  --ue-error-bg: rgba(180, 35, 45, 0.18);
-  --ue-error-border: rgba(255, 148, 155, 0.42);
-  --ue-warn-bg: rgba(134, 88, 0, 0.22);
-  --ue-warn-border: rgba(228, 188, 112, 0.42);
-  --ue-info-bg: rgba(52, 94, 145, 0.2);
-  --ue-info-border: rgba(156, 190, 231, 0.4);
-}
 
 .ue-page {
   padding-top: 8px;
@@ -181,7 +171,7 @@
   height: 26px;
   padding: 0 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-text-secondary);
   font-size: 12px;
@@ -340,7 +330,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 98, 254, 0.1);
+  background: var(--color-drop-bg);
   color: var(--color-primary);
   font-size: 14px;
   font-weight: 400;

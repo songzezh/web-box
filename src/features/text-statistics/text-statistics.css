@@ -7,22 +7,14 @@
  */
 
 :root {
-  --ts-success-bg: #eef8f2;
-  --ts-success-border: #a7d9ba;
-  --ts-error-bg: #fef2f2;
-  --ts-error-border: #f3b5b9;
-  --ts-info-bg: #eff6ff;
-  --ts-info-border: #b6d0f4;
+  --ts-success-bg: var(--color-success-bg);
+  --ts-success-border: var(--color-success-border);
+  --ts-error-bg: var(--color-error-bg);
+  --ts-error-border: var(--color-error-border);
+  --ts-info-bg: var(--color-info-bg);
+  --ts-info-border: var(--color-info-border);
 }
 
-:root[data-theme="dark"] {
-  --ts-success-bg: rgba(37, 115, 71, 0.16);
-  --ts-success-border: rgba(134, 201, 156, 0.4);
-  --ts-error-bg: rgba(180, 35, 45, 0.18);
-  --ts-error-border: rgba(255, 148, 155, 0.42);
-  --ts-info-bg: rgba(52, 94, 145, 0.2);
-  --ts-info-border: rgba(156, 190, 231, 0.4);
-}
 
 .ts-page {
   padding-top: 8px;

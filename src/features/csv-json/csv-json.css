@@ -7,18 +7,12 @@
  */
 
 :root {
-  --cj-success-bg: var(--color-success-bg, #eef5f1);
-  --cj-error-bg: var(--color-error-bg, #faf0ef);
-  --cj-warn-bg: var(--color-warning-bg, #f9f5e8);
-  --cj-info-bg: #eff6ff;
+  --cj-success-bg: var(--color-success-bg);
+  --cj-error-bg: var(--color-error-bg);
+  --cj-warn-bg: var(--color-warning-bg);
+  --cj-info-bg: var(--color-info-bg);
 }
 
-:root[data-theme="dark"] {
-  --cj-success-bg: var(--color-success-bg, rgba(92, 166, 130, 0.14));
-  --cj-error-bg: var(--color-error-bg, rgba(217, 107, 100, 0.14));
-  --cj-warn-bg: var(--color-warning-bg, rgba(212, 168, 32, 0.14));
-  --cj-info-bg: rgba(52, 94, 145, 0.2);
-}
 
 .cj-page {
   padding-top: 8px;
@@ -331,7 +325,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(180, 140, 15, 0.12);
+  background: var(--color-drop-bg);
   color: var(--color-primary);
   font-size: 14px;
   font-weight: 500;
