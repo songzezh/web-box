@@ -18,10 +18,18 @@ import {
   ChevronsUpDown,
   Copy,
   Download,
+  FolderMinus,
   Globe,
+  Loader2,
+  LogOut,
   Menu,
+  RotateCcw,
+  Save,
   Search,
+  Trash2,
+  Undo2,
   Upload,
+  Wrench,
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -43,6 +51,13 @@ import {
   searchDeduplicatedScopes,
 } from "./workbenchDomain.ts";
 import { BookmarkImportModal } from "./BookmarkImportModal.tsx";
+import {
+  countEmptyCategoriesInScope,
+  isCategoryEmpty,
+  isSubCategoryEmpty,
+  type LinkDeleteTarget,
+} from "./resourceMaintenanceDomain.ts";
+import { useResourceMaintenance } from "./useResourceMaintenance.ts";
 import "./resource-workbench.css";
 
 /** Map legacy external resource category routes smoothly onto the corresponding usage scope. */
@@ -111,7 +126,14 @@ export default function ResourceWorkbench({
   );
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
-  const [toastMessage, setToastMessage] = useState<string>("");
+  const [toastState, setToastState] = useState<{
+    message: string;
+    actionLabel?: string;
+    onAction?: () => void;
+  } | null>(null);
+
+  const maintenance = useResourceMaintenance(RESOURCE_SCOPES);
+  const activeScopes = maintenance.scopes;
 
   const toastTimerRef = useRef<number | undefined>(undefined);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -154,14 +176,32 @@ export default function ResourceWorkbench({
     return () => observer.disconnect();
   }, []);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMessage(msg);
+  const showToast = useCallback(
+    (
+      msg: string,
+      options?: { actionLabel?: string; onAction?: () => void; durationMs?: number },
+    ) => {
+      setToastState({
+        message: msg,
+        actionLabel: options?.actionLabel,
+        onAction: options?.onAction,
+      });
+      if (toastTimerRef.current !== undefined) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => {
+        setToastState(null);
+      }, options?.durationMs ?? (options?.actionLabel ? 4500 : 2800));
+    },
+    [],
+  );
+
+  const dismissToast = useCallback(() => {
     if (toastTimerRef.current !== undefined) {
       window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = undefined;
     }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage("");
-    }, 2800);
+    setToastState(null);
   }, []);
 
   useEffect(() => {
@@ -174,9 +214,14 @@ export default function ResourceWorkbench({
 
   const activeScope = useMemo(
     () =>
-      RESOURCE_SCOPES.find((s) => s.id === activeScopeId) ?? RESOURCE_SCOPES[0],
-    [activeScopeId],
+      activeScopes.find((s) => s.id === activeScopeId) ?? activeScopes[0],
+    [activeScopes, activeScopeId],
   );
+
+  const emptyCategoryCount = useMemo(() => {
+    if (!maintenance.isMaintenanceMode) return 0;
+    return countEmptyCategoriesInScope(activeScope);
+  }, [maintenance.isMaintenanceMode, activeScope]);
 
   const isSearching = query.trim().length > 0;
   const showCrossScopeGrid = crossScopeSearch && isSearching;
@@ -237,8 +282,8 @@ export default function ResourceWorkbench({
   // Cross-scope deduplicated search results with multi-scope provenance path badges
   const crossScopeResults = useMemo(() => {
     if (!showCrossScopeGrid) return [];
-    return searchDeduplicatedScopes(RESOURCE_SCOPES, query);
-  }, [showCrossScopeGrid, query]);
+    return searchDeduplicatedScopes(activeScopes, query);
+  }, [showCrossScopeGrid, activeScopes, query]);
 
   const handleQueryChange = (nextQuery: string) => {
     const wasSearching = query.trim().length > 0;
@@ -266,7 +311,7 @@ export default function ResourceWorkbench({
     setSelectedTechStack("");
     setSelectedToolType("");
     setMobileNavOpen(false);
-    const nextScope = RESOURCE_SCOPES.find((s) => s.id === scopeId);
+    const nextScope = activeScopes.find((s) => s.id === scopeId);
     if (nextScope?.categories[0]) {
       setExpandedCatIds(new Set([nextScope.categories[0].id]));
     }
@@ -352,10 +397,128 @@ export default function ResourceWorkbench({
     showToast(t("wb.exportSuccess", { links: stats.links }));
   };
 
+  const handleUndo = useCallback(() => {
+    const entry = maintenance.undo();
+    if (entry) {
+      showToast(t("wb.maintainUndone"));
+    }
+  }, [maintenance, showToast, t]);
+
+  const handleRevertAll = useCallback(() => {
+    maintenance.revertAll();
+    showToast(t("wb.maintainRevertedAll"));
+  }, [maintenance, showToast, t]);
+
+  const handleDeleteLink = useCallback(
+    (target: LinkDeleteTarget, title: string) => {
+      const res = maintenance.deleteLinks([target], title);
+      if (res.removedCount > 0) {
+        showToast(t("wb.maintainRemovedItem", { title }), {
+          actionLabel: t("wb.maintainUndo"),
+          onAction: () => {
+            const undone = maintenance.undo();
+            if (undone) {
+              showToast(t("wb.maintainUndone"));
+            }
+          },
+        });
+      }
+    },
+    [maintenance, showToast, t],
+  );
+
+  const handleRemoveEmptyCategory = useCallback(
+    (target: {
+      scopeId: string;
+      categoryId: string;
+      subCategoryId?: string;
+      tertiaryCategoryId?: string;
+    }) => {
+      const res = maintenance.removeEmptyCategory(target);
+      if (res.changed) {
+        if (target.tertiaryCategoryId && selectedTertiaryCategoryId === target.tertiaryCategoryId) {
+          setSelectedTertiaryCategoryId(null);
+        } else if (target.subCategoryId && selectedSubCategoryId === target.subCategoryId) {
+          setSelectedSubCategoryId(null);
+          setSelectedTertiaryCategoryId(null);
+        } else if (!target.subCategoryId && selectedCategoryId === target.categoryId) {
+          setSelectedCategoryId(null);
+          setSelectedSubCategoryId(null);
+          setSelectedTertiaryCategoryId(null);
+        }
+        showToast(t("wb.maintainRemovedEmptyCat", { name: res.removedName }), {
+          actionLabel: t("wb.maintainUndo"),
+          onAction: () => {
+            const undone = maintenance.undo();
+            if (undone) {
+              showToast(t("wb.maintainUndone"));
+            }
+          },
+        });
+      }
+    },
+    [
+      maintenance,
+      selectedCategoryId,
+      selectedSubCategoryId,
+      selectedTertiaryCategoryId,
+      showToast,
+      t,
+    ],
+  );
+
+  const handlePruneEmptyCategories = useCallback(() => {
+    const res = maintenance.pruneEmptyCategories(activeScope.id, activeScope.name);
+    if (res.removedCount > 0) {
+      setSelectedCategoryId(null);
+      setSelectedSubCategoryId(null);
+      setSelectedTertiaryCategoryId(null);
+      showToast(t("wb.maintainPrunedEmptyCats", { count: res.removedCount }), {
+        actionLabel: t("wb.maintainUndo"),
+        onAction: () => {
+          const undone = maintenance.undo();
+          if (undone) {
+            showToast(t("wb.maintainUndone"));
+          }
+        },
+      });
+    }
+  }, [activeScope.id, activeScope.name, maintenance, showToast, t]);
+
+  const handleSaveMaintenance = useCallback(
+    async (exitAfterSave = false) => {
+      const result = await maintenance.saveChanges();
+      if (result.ok) {
+        showToast(t("wb.maintainSaveSuccess", { count: result.updatedCount }));
+        if (exitAfterSave) {
+          maintenance.discardAndExit();
+        }
+      } else {
+        showToast(
+          t("wb.maintainSaveError", { error: result.error ?? "Unknown error" }),
+          { durationMs: 5000 },
+        );
+      }
+    },
+    [maintenance, showToast, t],
+  );
+
+  useEffect(() => {
+    if (!maintenance.exitConfirmOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        maintenance.cancelExitConfirm();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [maintenance]);
+
   const renderCard = (
     link: ResourceLink,
     keyPrefix: string,
     pathBadges?: { key: string; label: string }[],
+    deleteTarget?: LinkDeleteTarget,
   ) => {
     const badge = getSiteBadge(link.title, link.url);
     const colors = getBadgeColors(badge.colorIndex);
@@ -414,6 +577,20 @@ export default function ResourceWorkbench({
             >
               <Copy size={13} />
             </button>
+            {import.meta.env.DEV && maintenance.isMaintenanceMode && deleteTarget && (
+              <button
+                type="button"
+                className="rw-card-icon-btn rw-card-delete-btn"
+                aria-label={t("wb.maintainDeleteAria", { title: link.title })}
+                title={t("wb.maintainDeleteTitle")}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDeleteLink(deleteTarget, link.title);
+                }}
+              >
+                <Trash2 size={13} aria-hidden="true" />
+              </button>
+            )}
             <span className="rw-card-dots" aria-hidden="true">
               <span className="rw-card-dot rw-card-dot-1" />
               <span className="rw-card-dot rw-card-dot-2" />
@@ -480,106 +657,210 @@ export default function ResourceWorkbench({
       {/* Accessible sr-only h1 per DESIGN.md Content-First rule */}
       <h1 className="sr-only">{t("lib.title")}</h1>
 
-      {/* Compact single-row top toolbar */}
-      <div
-        className="rw-toolbar"
-        ref={toolbarRef}
-        role="toolbar"
-        aria-label={t("lib.toolbar")}
-      >
-        <button
-          type="button"
-          className="rw-mobile-nav-btn"
-          aria-label={t("wb.toggleCategories")}
-          aria-expanded={mobileNavOpen}
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          <Menu size={16} />
-        </button>
-
-        {/* Usage Scope Tabs (dynamically driven by src/data/resources/) */}
+      {/* Compact single-row top toolbar + optional DEV-only maintenance bar */}
+      <div className="rw-sticky-top" ref={toolbarRef}>
         <div
-          className="rw-scene-tabs"
-          role="tablist"
-          aria-label={t("wb.scopes")}
+          className="rw-toolbar"
+          role="toolbar"
+          aria-label={t("lib.toolbar")}
         >
-          {RESOURCE_SCOPES.map((scope) => {
-            const count = countScopeStats([scope]).links;
-            const label = formatBilingualLabel(scope.name, isZh);
-            return (
-              <button
-                key={scope.id}
-                type="button"
-                role="tab"
-                className="rw-scene-tab"
-                aria-selected={activeScope.id === scope.id}
-                onClick={() => handleSwitchScope(scope.id)}
-              >
-                <span>{label}</span>
-                <span className="rw-scene-tab-count">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+          <button
+            type="button"
+            className="rw-mobile-nav-btn"
+            aria-label={t("wb.toggleCategories")}
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            <Menu size={16} />
+          </button>
 
-        {/* Search box + lightweight cross-scope toggle */}
-        <div className="rw-search-group">
-          <div className="rw-search-box">
-            <Search size={14} className="rw-search-icon" aria-hidden="true" />
-            <input
-              type="search"
-              className="rw-search-input"
-              value={query}
-              onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder={t("wb.searchPlaceholder")}
-              aria-label={t("wb.searchPlaceholder")}
-            />
-            {query && (
-              <button
-                type="button"
-                className="rw-search-clear"
-                aria-label={t("lib.clearSearch")}
-                onClick={() => handleQueryChange("")}
-              >
-                <X size={13} />
-              </button>
-            )}
+          {/* Usage Scope Tabs (dynamically driven by src/data/resources/) */}
+          <div
+            className="rw-scene-tabs"
+            role="tablist"
+            aria-label={t("wb.scopes")}
+          >
+            {activeScopes.map((scope) => {
+              const count = countScopeStats([scope]).links;
+              const label = formatBilingualLabel(scope.name, isZh);
+              return (
+                <button
+                  key={scope.id}
+                  type="button"
+                  role="tab"
+                  className="rw-scene-tab"
+                  aria-selected={activeScope.id === scope.id}
+                  onClick={() => handleSwitchScope(scope.id)}
+                >
+                  <span>{label}</span>
+                  <span className="rw-scene-tab-count">{count}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <button
-            type="button"
-            className="rw-scope-toggle-btn"
-            aria-pressed={crossScopeSearch}
-            title={t("wb.crossScopeHint")}
-            onClick={() => setCrossScopeSearch((prev) => !prev)}
-          >
-            <Globe size={13} aria-hidden="true" />
-            <span>{t("wb.crossScope")}</span>
-          </button>
+          {/* Search box + lightweight cross-scope toggle */}
+          <div className="rw-search-group">
+            <div className="rw-search-box">
+              <Search size={14} className="rw-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                className="rw-search-input"
+                value={query}
+                onChange={(e) => handleQueryChange(e.target.value)}
+                placeholder={t("wb.searchPlaceholder")}
+                aria-label={t("wb.searchPlaceholder")}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="rw-search-clear"
+                  aria-label={t("lib.clearSearch")}
+                  onClick={() => handleQueryChange("")}
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              className="rw-scope-toggle-btn"
+              aria-pressed={crossScopeSearch}
+              title={t("wb.crossScopeHint")}
+              onClick={() => setCrossScopeSearch((prev) => !prev)}
+            >
+              <Globe size={13} aria-hidden="true" />
+              <span>{t("wb.crossScope")}</span>
+            </button>
+          </div>
+
+          {/* Right Actions */}
+          <div className="rw-toolbar-actions">
+            <button
+              type="button"
+              className="rw-btn rw-btn-primary"
+              onClick={() => setImportModalOpen(true)}
+            >
+              <Upload size={14} aria-hidden="true" />
+              <span>{t("wb.importParseHtml")}</span>
+            </button>
+
+            <button
+              type="button"
+              className="rw-btn"
+              onClick={handleExportChromeHtml}
+            >
+              <Download size={14} aria-hidden="true" />
+              <span>{t("wb.exportChromeHtml")}</span>
+            </button>
+
+            {import.meta.env.DEV && maintenance.isDevAvailable && (
+              <button
+                type="button"
+                className={`rw-btn rw-maintain-toggle-btn${
+                  maintenance.isMaintenanceMode ? " rw-maintain-toggle-active" : ""
+                }`}
+                aria-pressed={maintenance.isMaintenanceMode}
+                title={t("wb.maintainToggleHint")}
+                onClick={maintenance.toggleMaintenance}
+              >
+                <Wrench size={14} aria-hidden="true" />
+                <span>{t("wb.maintainToggle")}</span>
+              </button>
+            )}
+
+            <ToolHelpButton toolId="resources" />
+          </div>
         </div>
 
-        {/* Right Actions */}
-        <div className="rw-toolbar-actions">
-          <button
-            type="button"
-            className="rw-btn rw-btn-primary"
-            onClick={() => setImportModalOpen(true)}
+        {/* DEV-Only Maintenance Status Bar (never rendered when idle or in production) */}
+        {import.meta.env.DEV && maintenance.isMaintenanceMode && (
+          <div
+            className="rw-maintain-bar"
+            role="region"
+            aria-label={t("wb.maintainBadge")}
           >
-            <Upload size={14} aria-hidden="true" />
-            <span>{t("wb.importParseHtml")}</span>
-          </button>
+            <div className="rw-maintain-bar-left">
+              <span className="rw-maintain-badge">{t("wb.maintainBadge")}</span>
+              <span className="rw-maintain-stat">
+                {t("wb.maintainDeletedCount", {
+                  count: maintenance.deletedCount,
+                })}
+              </span>
+              {maintenance.dirtyScopeIds.length > 0 && (
+                <span className="rw-maintain-stat rw-maintain-stat-muted">
+                  {t("wb.maintainDirtyFiles", {
+                    count: maintenance.dirtyScopeIds.length,
+                  })}
+                </span>
+              )}
+              {emptyCategoryCount > 0 && (
+                <button
+                  type="button"
+                  className="rw-maintain-chip-btn"
+                  disabled={maintenance.isSaving}
+                  onClick={handlePruneEmptyCategories}
+                >
+                  <FolderMinus size={13} aria-hidden="true" />
+                  <span>
+                    {t("wb.maintainPruneEmpty", { count: emptyCategoryCount })}
+                  </span>
+                </button>
+              )}
+            </div>
 
-          <button
-            type="button"
-            className="rw-btn"
-            onClick={handleExportChromeHtml}
-          >
-            <Download size={14} aria-hidden="true" />
-            <span>{t("wb.exportChromeHtml")}</span>
-          </button>
+            <div className="rw-maintain-bar-right">
+              <button
+                type="button"
+                className="rw-btn rw-maintain-action-btn"
+                disabled={!maintenance.canUndo || maintenance.isSaving}
+                onClick={handleUndo}
+              >
+                <Undo2 size={13} aria-hidden="true" />
+                <span>{t("wb.maintainUndo")}</span>
+              </button>
 
-          <ToolHelpButton toolId="resources" />
-        </div>
+              <button
+                type="button"
+                className="rw-btn rw-maintain-action-btn"
+                disabled={!maintenance.hasUnsavedChanges || maintenance.isSaving}
+                onClick={handleRevertAll}
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>{t("wb.maintainRevertAll")}</span>
+              </button>
+
+              <button
+                type="button"
+                className="rw-btn rw-btn-primary rw-maintain-action-btn"
+                disabled={!maintenance.hasUnsavedChanges || maintenance.isSaving}
+                onClick={() => void handleSaveMaintenance(false)}
+              >
+                {maintenance.isSaving ? (
+                  <Loader2 size={13} className="rw-spin" aria-hidden="true" />
+                ) : (
+                  <Save size={13} aria-hidden="true" />
+                )}
+                <span>
+                  {maintenance.isSaving
+                    ? t("wb.maintainSaving")
+                    : t("wb.maintainSave")}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="rw-btn rw-maintain-action-btn"
+                disabled={maintenance.isSaving}
+                onClick={maintenance.requestExitMaintenance}
+              >
+                <LogOut size={13} aria-hidden="true" />
+                <span>{t("wb.maintainExit")}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Two-Column Body */}
@@ -907,6 +1188,13 @@ export default function ResourceWorkbench({
                           ? `${formatBilingualLabel(p.scopeName, isZh)} · ${p.subCategoryName} / ${p.tertiaryCategoryName}`
                           : `${formatBilingualLabel(p.scopeName, isZh)} · ${p.subCategoryName}`,
                       })),
+                      {
+                        scopeId: item.scopeId,
+                        categoryId: item.categoryId,
+                        subCategoryId: item.subCategoryId,
+                        tertiaryCategoryId: item.tertiaryCategoryId,
+                        linkId: item.link.id,
+                      },
                     ),
                   )}
                 </div>
@@ -924,7 +1212,24 @@ export default function ResourceWorkbench({
                 id={`rw-cat-${cat.id}`}
                 className="rw-category-block"
               >
-                <h2 className="rw-category-heading">{cat.name}</h2>
+                <h2 className="rw-category-heading">
+                  <span>{cat.name}</span>
+                  {import.meta.env.DEV && maintenance.isMaintenanceMode && isCategoryEmpty(cat) && (
+                    <button
+                      type="button"
+                      className="rw-empty-cat-remove-btn"
+                      onClick={() =>
+                        handleRemoveEmptyCategory({
+                          scopeId: activeScope.id,
+                          categoryId: cat.id,
+                        })
+                      }
+                    >
+                      <FolderMinus size={12} aria-hidden="true" />
+                      <span>{t("wb.maintainRemoveEmptyCat")}</span>
+                    </button>
+                  )}
+                </h2>
 
                 {cat.subCategories.map((sub) => (
                   <div
@@ -937,11 +1242,34 @@ export default function ResourceWorkbench({
                       <span className="rw-tree-count">
                         ({countSubCategoryLinks(sub)})
                       </span>
+                      {import.meta.env.DEV && maintenance.isMaintenanceMode && isSubCategoryEmpty(sub) && (
+                        <button
+                          type="button"
+                          className="rw-empty-cat-remove-btn"
+                          onClick={() =>
+                            handleRemoveEmptyCategory({
+                              scopeId: activeScope.id,
+                              categoryId: cat.id,
+                              subCategoryId: sub.id,
+                            })
+                          }
+                        >
+                          <FolderMinus size={12} aria-hidden="true" />
+                          <span>{t("wb.maintainRemoveEmptyCat")}</span>
+                        </button>
+                      )}
                     </h3>
 
                     {sub.links && sub.links.length > 0 && (
                       <div className="rw-card-grid">
-                        {sub.links.map((link) => renderCard(link, sub.id))}
+                        {sub.links.map((link) =>
+                          renderCard(link, sub.id, undefined, {
+                            scopeId: activeScope.id,
+                            categoryId: cat.id,
+                            subCategoryId: sub.id,
+                            linkId: link.id,
+                          }),
+                        )}
                       </div>
                     )}
 
@@ -958,12 +1286,39 @@ export default function ResourceWorkbench({
                             <span className="rw-tree-count">
                               ({tert.links.length})
                             </span>
+                            {import.meta.env.DEV &&
+                              maintenance.isMaintenanceMode &&
+                              tert.links.length === 0 && (
+                                <button
+                                  type="button"
+                                  className="rw-empty-cat-remove-btn"
+                                  onClick={() =>
+                                    handleRemoveEmptyCategory({
+                                      scopeId: activeScope.id,
+                                      categoryId: cat.id,
+                                      subCategoryId: sub.id,
+                                      tertiaryCategoryId: tert.id,
+                                    })
+                                  }
+                                >
+                                  <FolderMinus size={12} aria-hidden="true" />
+                                  <span>{t("wb.maintainRemoveEmptyCat")}</span>
+                                </button>
+                              )}
                           </h4>
-                          <div className="rw-card-grid">
-                            {tert.links.map((link) =>
-                              renderCard(link, tert.id),
-                            )}
-                          </div>
+                          {tert.links.length > 0 && (
+                            <div className="rw-card-grid">
+                              {tert.links.map((link) =>
+                                renderCard(link, tert.id, undefined, {
+                                  scopeId: activeScope.id,
+                                  categoryId: cat.id,
+                                  subCategoryId: sub.id,
+                                  tertiaryCategoryId: tert.id,
+                                  linkId: link.id,
+                                }),
+                              )}
+                            </div>
+                          )}
                         </div>
                       ))}
                   </div>
@@ -977,17 +1332,85 @@ export default function ResourceWorkbench({
       {/* Fixed-Dimension Chrome Bookmarks Import, Merge & System Format Modal */}
       {importModalOpen && (
         <BookmarkImportModal
-          existingScopes={RESOURCE_SCOPES}
+          existingScopes={activeScopes}
           defaultTargetScopeId={activeScope.id}
           onNotify={showToast}
           onClose={() => setImportModalOpen(false)}
         />
       )}
 
-      {/* Lightweight Toast */}
-      {toastMessage && (
+      {/* DEV-Only Unsaved Maintenance Exit Confirmation Dialog */}
+      {import.meta.env.DEV && maintenance.exitConfirmOpen && (
+        <div
+          className="rw-modal-backdrop"
+          role="presentation"
+          onClick={maintenance.cancelExitConfirm}
+        >
+          <div
+            className="rw-confirm-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rw-maintain-exit-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="rw-maintain-exit-title" className="rw-confirm-title">
+              {t("wb.maintainExitTitle")}
+            </h2>
+            <p className="rw-confirm-desc">
+              {t("wb.maintainExitDesc", {
+                deleted: maintenance.deletedCount,
+                files: maintenance.dirtyScopeIds.length,
+              })}
+            </p>
+            <div className="rw-confirm-actions">
+              <button
+                type="button"
+                className="rw-btn"
+                disabled={maintenance.isSaving}
+                onClick={maintenance.cancelExitConfirm}
+              >
+                {t("lib.cancel")}
+              </button>
+              <button
+                type="button"
+                className="rw-btn rw-btn-danger"
+                disabled={maintenance.isSaving}
+                onClick={maintenance.discardAndExit}
+              >
+                {t("wb.maintainDiscardAndExit")}
+              </button>
+              <button
+                type="button"
+                className="rw-btn rw-btn-primary"
+                disabled={maintenance.isSaving}
+                onClick={() => void handleSaveMaintenance(true)}
+              >
+                {maintenance.isSaving
+                  ? t("wb.maintainSaving")
+                  : t("wb.maintainSaveAndExit")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightweight Toast (supports optional Undo action) */}
+      {toastState && (
         <div className="rw-toast" role="status" aria-live="polite">
-          {toastMessage}
+          <span className="rw-toast-message">{toastState.message}</span>
+          {toastState.actionLabel && toastState.onAction && (
+            <button
+              type="button"
+              className="rw-toast-action"
+              onClick={() => {
+                const action = toastState.onAction;
+                dismissToast();
+                action?.();
+              }}
+            >
+              {toastState.actionLabel}
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -10,6 +10,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { resourceDevWriterPlugin } from "./scripts/viteResourceDevWriter.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -130,6 +131,9 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    resourceDevWriterPlugin({
+      resourcesDir: path.resolve(__dirname, "./src/data/resources"),
+    }),
     antiIndexingBuildPlugin(),
     // Opt-in module attribution stays outside dist. / 按需生成模块归属报告，不进入部署目录。
     process.env.ANALYZE_BUILD === "1" && {

@@ -40,10 +40,16 @@ export const resourcesGuide: LocalizedToolGuide = {
         description:
           "Every card uses a locally derived deterministic color monogram instead of external favicon requests, opens links safely in a new tab, and offers one-click URL copy.",
       },
+      {
+        title: "Dev-Only Maintenance Mode (Local Development Only)",
+        description:
+          "When running locally via Vite dev (`import.meta.env.DEV`), maintainers can toggle Maintenance Mode via the toolbar button, `Ctrl/Cmd + Shift + E`, or `?maintain=1` to delete obsolete links or empty categories in memory with single-step Undo / Revert All, then overwrite local `src/data/resources/*.json` files via the dev-only `/__dev/resource-save` middleware. Production builds strip all maintenance UI and endpoints, remaining strictly read-only.",
+      },
     ],
     tipsOrLimits: [
       "Pure in-memory & zero persistence: no localStorage, sessionStorage, or IndexedDB writes occur, and no third-party favicon requests are issued.",
       "Manual data maintenance workflow: imported Chrome bookmarks are parsed and merged purely in memory into standard JSON/TS output; copy or download the generated file and place it into src/data/resources/ (registered in index.ts) to persist changes in the repository.",
+      "Dev-only editing boundary: Maintenance Mode and local JSON overwriting only exist in local Vite development (`npm run dev`); production deployments are strictly read-only.",
       "Only http:// and https:// URLs without embedded credentials are accepted; javascript:, chrome://, and data: schemes are automatically filtered out.",
     ],
     faq: [
@@ -91,10 +97,16 @@ export const resourcesGuide: LocalizedToolGuide = {
         description:
           "卡片图标由域名在本地确定性生成配色字母徽标（零第三方 Favicon 请求），点击安全新标签打开，悬停提供一键复制 URL。",
       },
+      {
+        title: "仅限本地开发环境的受限维护模式（Dev-Only）",
+        description:
+          "本地 `npm run dev` 下默认保持只读浏览态；可通过工具栏「维护」按钮、快捷键 `Ctrl/Cmd + Shift + E` 或 URL 参数 `?maintain=1` 进入维护模式，在内存中批量移除失效资源或空分类（支持单步撤销与全部还原），确认后点击「保存并覆盖文件」经由仅限 Vite 开发态的 `/__dev/resource-save` 中间件直接覆写对应 `src/data/resources/*.json` 源文件以便 `git diff` / `git commit`。生产构建自动剔除所有维护入口与接口，线上绝对只读。",
+      },
     ],
     tipsOrLimits: [
       "纯内存零持久化：绝不读写 localStorage、sessionStorage 或 IndexedDB，也不请求任何第三方 Favicon 接口。",
       "手动合入数据维护流程：导入 HTML 仅在内存中完成解析与合并去重，不直接写入浏览器存储；请复制或下载生成的 <scope-id>.json 文件手动放入 src/data/resources/ 并在 index.ts 注册。",
+      "本地开发编辑边界：受限维护模式与本地源文件覆写仅在本地开发环境（`import.meta.env.DEV`）生效，线上生产环境绝对只读。",
       "协议安全过滤：仅保留无凭据的 http:// 与 https:// 链接，自动过滤 javascript:、chrome://、data: 等非安全协议。",
     ],
     faq: [

@@ -223,74 +223,22 @@
         {
           "id": "daily-life-sub-生活百货-home-living",
           "name": "生活百货 Home & Living",
-          "links": [
-            {
-              "id": "daily-life-link-ikea-uk",
-              "title": "IKEA UK",
-              "url": "https://www.ikea.com/gb/en/",
-              "addedAt": 1795338735
-            },
-            {
-              "id": "daily-life-link-john-lewis",
-              "title": "John Lewis",
-              "url": "https://www.johnlewis.com/",
-              "addedAt": 1795338735
-            }
-          ]
+          "links": []
         },
         {
           "id": "daily-life-sub-数码电器-electronics",
           "name": "数码电器 Electronics",
-          "links": [
-            {
-              "id": "daily-life-link-currys",
-              "title": "Currys",
-              "url": "https://www.currys.co.uk/",
-              "addedAt": 1795338735
-            },
-            {
-              "id": "daily-life-link-argos",
-              "title": "Argos",
-              "url": "https://www.argos.co.uk/",
-              "addedAt": 1795338735
-            }
-          ]
+          "links": []
         },
         {
           "id": "daily-life-sub-比价与优惠-deals",
           "name": "比价与优惠 Deals",
-          "links": [
-            {
-              "id": "daily-life-link-pricerunner-uk",
-              "title": "PriceRunner UK",
-              "url": "https://www.pricerunner.com/",
-              "addedAt": 1795338735
-            },
-            {
-              "id": "daily-life-link-hotukdeals",
-              "title": "HotUKDeals",
-              "url": "https://www.hotukdeals.com/",
-              "addedAt": 1795338735
-            }
-          ]
+          "links": []
         },
         {
           "id": "daily-life-sub-二手与闲置-secondhand",
           "name": "二手与闲置 Secondhand",
-          "links": [
-            {
-              "id": "daily-life-link-vinted",
-              "title": "Vinted",
-              "url": "https://www.vinted.co.uk/",
-              "addedAt": 1795338735
-            },
-            {
-              "id": "daily-life-link-gumtree",
-              "title": "Gumtree",
-              "url": "https://www.gumtree.com/",
-              "addedAt": 1795338735
-            }
-          ]
+          "links": []
         }
       ]
     },
@@ -418,12 +366,6 @@
           "id": "daily-life-sub-公共交通-transit",
           "name": "公共交通 Transit",
           "links": [
-            {
-              "id": "daily-life-link-national-rail",
-              "title": "National Rail",
-              "url": "https://www.nationalrail.co.uk/",
-              "addedAt": 1795338735
-            },
             {
               "id": "daily-life-link-citymapper",
               "title": "Citymapper",
