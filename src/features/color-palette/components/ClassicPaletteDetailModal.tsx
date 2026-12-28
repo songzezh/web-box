@@ -97,12 +97,15 @@ export default function ClassicPaletteDetailModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) dialog.showModal();
     } else {
       dialog.setAttribute("open", "");
     }
+    document.body.style.overflow = "hidden";
     return () => {
+      document.body.style.overflow = previousOverflow;
       if (typeof dialog.close === "function" && dialog.open) {
         dialog.close();
       } else {
@@ -141,7 +144,14 @@ export default function ClassicPaletteDetailModal({
         onClose();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
+        if (e.target !== e.currentTarget) return;
+        const bounds = e.currentTarget.getBoundingClientRect();
+        if (
+          e.clientX < bounds.left ||
+          e.clientX > bounds.right ||
+          e.clientY < bounds.top ||
+          e.clientY > bounds.bottom
+        ) {
           onClose();
         }
       }}
@@ -212,8 +222,13 @@ export default function ClassicPaletteDetailModal({
       </div>
 
       <div ref={bodyRef} className="modal-window-body cp-detail-body">
-        {activeTab === "swatches" && (
-          <>
+        {activeTab === "swatches" &&
+          (palette.colors.length === 0 ? (
+            <p className="cp-detail-desc">
+              {isZh ? "暂无色卡详情数据" : "No swatch details available."}
+            </p>
+          ) : (
+            <>
             <div className="cp-detail-hero-strip">
               {palette.colors.map((swatch, idx) => {
                 const ink = getReadableTextColor(swatch.hex);
@@ -313,7 +328,7 @@ export default function ClassicPaletteDetailModal({
               </ul>
             </div>
           </>
-        )}
+        ))}
 
         {activeTab === "gradients" && (
           <PaletteGradientsTab

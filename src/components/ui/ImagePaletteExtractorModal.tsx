@@ -51,12 +51,15 @@ export default function ImagePaletteExtractorModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) dialog.showModal();
     } else {
       dialog.setAttribute("open", "");
     }
+    document.body.style.overflow = "hidden";
     return () => {
+      document.body.style.overflow = previousOverflow;
       if (typeof dialog.close === "function" && dialog.open) {
         dialog.close();
       } else {
@@ -206,6 +209,7 @@ export default function ImagePaletteExtractorModal({
             flex: "1 1 0",
             minHeight: 0,
             overflowY: "auto",
+            scrollbarGutter: "stable",
             padding: "16px 18px",
             display: "flex",
             flexDirection: "column",
@@ -414,7 +418,7 @@ export default function ImagePaletteExtractorModal({
               borderRadius: 8,
               border: "none",
               background: "var(--color-accent)",
-              color: "var(--color-accent-foreground)",
+              color: "var(--color-on-cta)",
               fontSize: 13,
               fontWeight: 600,
               cursor: colors.length < 2 || busy ? "not-allowed" : "pointer",

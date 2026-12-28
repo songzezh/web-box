@@ -153,13 +153,17 @@ dialog.modal-window::backdrop {
 .modal-window>.modal-window-body {
   min-width: 0;
   min-height: 0;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   padding: 0;
+}
+
+dialog.modal-window.modal-window-fixed>.modal-window-body {
+  flex: 1 1 0;
 }
 
 .modal-window>.modal-window-body>* {

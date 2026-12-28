@@ -53,13 +53,22 @@ export function Modal({
    * 每次对话框挂载仅捕获一次原触发元素和 body overflow；父级卸载时执行清理。
    */
   useEffect(() => {
-    const trigger = document.activeElement as HTMLElement;
-    const dialog = ref.current!;
+    const trigger = document.activeElement as HTMLElement | null;
+    const dialog = ref.current;
+    if (!dialog) return;
     const overflow = document.body.style.overflow;
-    dialog.showModal();
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
     document.body.style.overflow = "hidden";
     return () => {
-      dialog.close();
+      if (typeof dialog.close === "function" && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
       document.body.style.overflow = overflow;
       if (trigger?.isConnected) trigger.focus();
     };
@@ -86,6 +95,18 @@ export function Modal({
       onCancel={(e) => {
         e.preventDefault();
         close();
+      }}
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return;
+        const bounds = e.currentTarget.getBoundingClientRect();
+        if (
+          e.clientX < bounds.left ||
+          e.clientX > bounds.right ||
+          e.clientY < bounds.top ||
+          e.clientY > bounds.bottom
+        ) {
+          close();
+        }
       }}
     >
       <header className="modal-window-header">

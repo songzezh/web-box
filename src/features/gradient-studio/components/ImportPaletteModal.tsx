@@ -53,12 +53,15 @@ export default function ImportPaletteModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) dialog.showModal();
     } else {
       dialog.setAttribute("open", "");
     }
+    document.body.style.overflow = "hidden";
     return () => {
+      document.body.style.overflow = previousOverflow;
       if (typeof dialog.close === "function" && dialog.open) {
         dialog.close();
       } else {
@@ -103,7 +106,14 @@ export default function ImportPaletteModal({
         onClose();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
+        if (e.target !== e.currentTarget) return;
+        const bounds = e.currentTarget.getBoundingClientRect();
+        if (
+          e.clientX < bounds.left ||
+          e.clientX > bounds.right ||
+          e.clientY < bounds.top ||
+          e.clientY > bounds.bottom
+        ) {
           onClose();
         }
       }}
@@ -194,8 +204,15 @@ export default function ImportPaletteModal({
       </div>
 
       <div ref={bodyRef} className="modal-window-body gs-import-body">
-        {activeTab === "classics" && (
-          <div className="gs-palette-grid">
+        {activeTab === "classics" &&
+          (filteredClassics.length === 0 ? (
+            <div className="gs-empty-box">
+              <p className="gs-muted-note">
+                {isZh ? "未找到匹配的经典色卡" : "No matching palettes found."}
+              </p>
+            </div>
+          ) : (
+            <div className="gs-palette-grid">
             {filteredClassics.map((palette) => {
               const name = resolveLocalizedText(palette.name, isZh);
               const isStarred = favoriteIdSet.has(palette.id);
@@ -252,7 +269,7 @@ export default function ImportPaletteModal({
               );
             })}
           </div>
-        )}
+        ))}
 
         {activeTab === "favorites" && (
           <div className="gs-favorites-stack">

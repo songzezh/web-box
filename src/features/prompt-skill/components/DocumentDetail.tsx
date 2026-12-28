@@ -162,7 +162,11 @@ export function DocumentDetail({
             </div>
           </div>
           <div className="ip-document-viewer">
-            {raw ? (
+            {!content?.trim() ? (
+              <p className="ip-document-description">
+                {zh ? "暂无文档内容" : "No document content available."}
+              </p>
+            ) : raw ? (
               <pre className="ip-document-raw" tabIndex={0}>
                 <code>{content}</code>
               </pre>
