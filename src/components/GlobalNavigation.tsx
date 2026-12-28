@@ -3,7 +3,7 @@
  * central tool registry.
  *
  * 规范路由匹配与中心注册表驱动的桌面与移动端共享导航：
- * 桌面端点击模块展开悬浮工具菜单，移动端渲染为手风琴分组。
+ * 桌面端悬停模块弹出纯工具下拉菜单、单击直达模块页；移动端保持点击展开手风琴分组。
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,6 +27,7 @@ const TWO_COLUMN_THRESHOLD = 5;
 const SINGLE_COL_PANEL_WIDTH = 320;
 const TWO_COL_PANEL_WIDTH = 560;
 const VIEWPORT_EDGE_MARGIN = 16;
+const HOVER_CLOSE_DELAY_MS = 140;
 
 interface DesktopMenuState {
   categoryId: string;
@@ -37,14 +38,16 @@ interface DesktopMenuState {
 
 /**
  * Path- and registry-driven navigation:
- * - Expandable categories (with registered tools) use a two-step click flow: first click
- *   opens a pure tool dropdown (desktop) or accordion group (mobile); second click on the
- *   already-expanded module trigger navigates directly to that module page and closes it.
+ * - Desktop expandable categories (with registered tools) open a pure tool dropdown on
+ *   hover/focus with a seamless hover bridge and debounced close; clicking the module
+ *   trigger navigates directly to that module page and closes the dropdown.
+ * - Mobile drawer keeps click-based two-step accordion interaction for touch devices.
  * - Single-page entries (Resources, or categories without tools) navigate directly.
  *
  * 受路径与注册表驱动的共享导航：
- * 包含子工具的模块采用两段式点击交互：首次点击展开纯工具菜单（桌面端悬浮下拉 / 移动端手风琴），
- * 展开状态下再次点击同一模块标题则直达该模块主页并自动收起；独立单页入口或暂无子工具的模块保持单次直达。
+ * 桌面端含子工具模块采用悬停/聚焦展开纯工具下拉面板（含无缝桥接热区与防抖关闭），
+ * 单击模块项直接跳转至对应模块页并收起面板；移动端保持触屏点击展开交互；
+ * 独立单页入口或暂无子工具的模块保持单次直达。
  */
 export default function GlobalNavigation({
   className,
@@ -89,6 +92,21 @@ export default function GlobalNavigation({
 
   const navRef = useRef<HTMLElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressNextFocusOpenRef = useRef(false);
+
+  function clearCloseTimer() {
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  /*
+   * Always clear pending hover-close timers on unmount to avoid stray state updates.
+   * 组件卸载时清理未执行的悬停关闭定时器，防止残留回调。
+   */
+  useEffect(() => () => clearCloseTimer(), []);
 
   /*
    * Tie desktop dropdown state to pathname so route transitions automatically close it
@@ -129,7 +147,9 @@ export default function GlobalNavigation({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        clearCloseTimer();
         const trigger = triggerRefs.current[openDesktopCategoryId];
+        suppressNextFocusOpenRef.current = true;
         setDesktopMenu(null);
         trigger?.focus();
       }
@@ -140,6 +160,7 @@ export default function GlobalNavigation({
         event.target instanceof Node &&
         !navRef.current?.contains(event.target)
       ) {
+        clearCloseTimer();
         setDesktopMenu(null);
       }
     };
@@ -152,17 +173,28 @@ export default function GlobalNavigation({
     };
   }, [resolvedVariant, openDesktopCategoryId]);
 
-  function handleDesktopCategoryClick(
+  function closeDesktopMenu() {
+    clearCloseTimer();
+    setDesktopMenu(null);
+  }
+
+  function scheduleDesktopClose() {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      setDesktopMenu(null);
+    }, HOVER_CLOSE_DELAY_MS);
+  }
+
+  function openDesktopCategory(
     categoryId: string,
-    categoryPath: string,
     toolCount: number,
     index: number,
     total: number,
     triggerEl: HTMLButtonElement | null,
   ) {
+    clearCloseTimer();
     if (openDesktopCategoryId === categoryId) {
-      setDesktopMenu(null);
-      navigate(categoryPath);
       return;
     }
 
@@ -190,26 +222,27 @@ export default function GlobalNavigation({
     setDesktopMenu({ categoryId, pathname, closeNonce, alignEnd });
   }
 
+  function handleDesktopCategoryClick(categoryPath: string) {
+    closeDesktopMenu();
+    navigate(categoryPath);
+  }
+
   function handleDesktopTriggerKeyDown(
     event: React.KeyboardEvent<HTMLButtonElement>,
     categoryId: string,
-    categoryPath: string,
     toolCount: number,
     index: number,
     total: number,
   ) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      if (openDesktopCategoryId !== categoryId) {
-        handleDesktopCategoryClick(
-          categoryId,
-          categoryPath,
-          toolCount,
-          index,
-          total,
-          event.currentTarget,
-        );
-      }
+      openDesktopCategory(
+        categoryId,
+        toolCount,
+        index,
+        total,
+        event.currentTarget,
+      );
       requestAnimationFrame(() => {
         const panel = document.getElementById(`nav-menu-${categoryId}`);
         const firstLink = panel?.querySelector<HTMLAnchorElement>("a");
@@ -219,7 +252,7 @@ export default function GlobalNavigation({
   }
 
   function handleToolSelect() {
-    setDesktopMenu(null);
+    closeDesktopMenu();
     onNavigate?.();
   }
 
@@ -279,6 +312,9 @@ export default function GlobalNavigation({
               key={item.path}
               to={item.path}
               onClick={handleToolSelect}
+              onMouseEnter={
+                resolvedVariant === "desktop" ? closeDesktopMenu : undefined
+              }
               className={active ? "nav-item active" : "nav-item"}
               aria-current={
                 active
@@ -388,7 +424,42 @@ export default function GlobalNavigation({
           isOpen && desktopMenu ? desktopMenu.alignEnd : index >= Math.floor(entries.length / 2);
 
         return (
-          <div key={item.path} className="nav-dropdown">
+          <div
+            key={item.path}
+            className="nav-dropdown"
+            onMouseEnter={() =>
+              openDesktopCategory(
+                category.id,
+                categoryTools.length,
+                index,
+                entries.length,
+                triggerRefs.current[category.id],
+              )
+            }
+            onMouseLeave={scheduleDesktopClose}
+            onFocus={() => {
+              if (suppressNextFocusOpenRef.current) {
+                suppressNextFocusOpenRef.current = false;
+                return;
+              }
+              openDesktopCategory(
+                category.id,
+                categoryTools.length,
+                index,
+                entries.length,
+                triggerRefs.current[category.id],
+              );
+            }}
+            onBlur={(event) => {
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget as Node | null,
+                )
+              ) {
+                closeDesktopMenu();
+              }
+            }}
+          >
             <button
               ref={(el) => {
                 triggerRefs.current[category.id] = el;
@@ -408,21 +479,11 @@ export default function GlobalNavigation({
               aria-current={
                 active ? (isToolRoute ? "location" : "page") : undefined
               }
-              onClick={(event) =>
-                handleDesktopCategoryClick(
-                  category.id,
-                  item.path,
-                  categoryTools.length,
-                  index,
-                  entries.length,
-                  event.currentTarget,
-                )
-              }
+              onClick={() => handleDesktopCategoryClick(item.path)}
               onKeyDown={(event) =>
                 handleDesktopTriggerKeyDown(
                   event,
                   category.id,
-                  item.path,
                   categoryTools.length,
                   index,
                   entries.length,
@@ -433,67 +494,76 @@ export default function GlobalNavigation({
             </button>
             {isOpen && (
               <div
-                id={panelId}
-                role="menu"
-                aria-label={t("navigation:moduleMenuLabel", {
-                  name: categoryFullName,
-                })}
                 className={[
-                  "nav-dropdown-panel",
-                  useTwoColumns ? "nav-dropdown-panel--wide" : "",
-                  alignEnd ? "nav-dropdown-panel--end" : "",
+                  "nav-dropdown-popover",
+                  alignEnd ? "nav-dropdown-popover--end" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
                 <div
-                  className={
-                    useTwoColumns
-                      ? "nav-dropdown-list nav-dropdown-list--two-col"
-                      : "nav-dropdown-list"
-                  }
-                >
-                  {categoryTools.map((tool) => {
-                    const ToolIconComponent = toolIcons[tool.icon];
-                    const isCurrentTool = activeTool?.id === tool.id;
-                    return (
-                      <Link
-                        key={tool.id}
-                        to={tool.path}
-                        role="menuitem"
-                        onClick={handleToolSelect}
-                        className={
-                          isCurrentTool
-                            ? "nav-dropdown-item active"
-                            : "nav-dropdown-item"
-                        }
-                        aria-current={isCurrentTool ? "page" : undefined}
-                      >
-                        <span className="nav-dropdown-item-icon">
-                          <ToolIconComponent
-                            size={16}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </span>
-                        <span className="nav-dropdown-item-body">
-                          <span className="nav-dropdown-item-title-row">
-                            <span className="nav-dropdown-item-title">
-                              {copy.tool(tool.id, "name")}
-                            </span>
-                            {tool.status === "coming-soon" && (
-                              <span className="nav-tool-badge">
-                                {t("common:comingSoon")}
-                              </span>
-                            )}
-                          </span>
-                          <span className="nav-dropdown-item-desc">
-                            {copy.tool(tool.id, "description")}
-                          </span>
-                        </span>
-                      </Link>
-                    );
+                  id={panelId}
+                  role="menu"
+                  aria-label={t("navigation:moduleMenuLabel", {
+                    name: categoryFullName,
                   })}
+                  className={[
+                    "nav-dropdown-panel",
+                    useTwoColumns ? "nav-dropdown-panel--wide" : "",
+                    alignEnd ? "nav-dropdown-panel--end" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                >
+                  <div
+                    className={
+                      useTwoColumns
+                        ? "nav-dropdown-list nav-dropdown-list--two-col"
+                        : "nav-dropdown-list"
+                    }
+                  >
+                    {categoryTools.map((tool) => {
+                      const ToolIconComponent = toolIcons[tool.icon];
+                      const isCurrentTool = activeTool?.id === tool.id;
+                      return (
+                        <Link
+                          key={tool.id}
+                          to={tool.path}
+                          role="menuitem"
+                          onClick={handleToolSelect}
+                          className={
+                            isCurrentTool
+                              ? "nav-dropdown-item active"
+                              : "nav-dropdown-item"
+                          }
+                          aria-current={isCurrentTool ? "page" : undefined}
+                        >
+                          <span className="nav-dropdown-item-icon">
+                            <ToolIconComponent
+                              size={16}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="nav-dropdown-item-body">
+                            <span className="nav-dropdown-item-title-row">
+                              <span className="nav-dropdown-item-title">
+                                {copy.tool(tool.id, "name")}
+                              </span>
+                              {tool.status === "coming-soon" && (
+                                <span className="nav-tool-badge">
+                                  {t("common:comingSoon")}
+                                </span>
+                              )}
+                            </span>
+                            <span className="nav-dropdown-item-desc">
+                              {copy.tool(tool.id, "description")}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}

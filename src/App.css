@@ -810,11 +810,18 @@ footer{
   align-items:center;
   height:100%;
 }
-.nav-dropdown-panel {
+.nav-dropdown-popover {
   position:absolute;
-  top:calc(100% + 4px);
+  top:100%;
   left:0;
   z-index:40;
+  padding-top:4px;
+}
+.nav-dropdown-popover--end {
+  left:auto;
+  right:0;
+}
+.nav-dropdown-panel {
   width:min(320px, calc(100vw - 32px));
   max-height:min(460px, calc(100dvh - var(--app-header-height) - 24px));
   display:flex;
@@ -828,10 +835,6 @@ footer{
 }
 .nav-dropdown-panel--wide {
   width:min(560px, calc(100vw - 32px));
-}
-.nav-dropdown-panel--end {
-  left:auto;
-  right:0;
 }
 .nav-dropdown-list {
   flex:1 1 auto;

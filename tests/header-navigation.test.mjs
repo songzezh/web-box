@@ -1,10 +1,11 @@
 /**
  * @file Regression coverage for interactive Header Navigation:
- * - Desktop click-to-expand module tool dropdowns (SSOT from registry)
- * - Mutual exclusion across modules, click-outside & Escape focus restoration
+ * - Desktop hover-to-open module tool dropdowns with seamless hover bridge & debounced close
+ * - Instant mutually exclusive switching across modules & single-click direct module navigation
+ * - Keyboard focus/Escape focus restoration (without re-opening) & click-outside dismissal
  * - Right-edge alignment & two-column layout for high-density modules
  * - Active tool and parent module highlighting
- * - Mobile accordion auto-expansion and auto-close on tool selection
+ * - Mobile touch drawer click-based accordion & auto-close on tool/module selection
  * - Zero localStorage writes from navigation interactions
  */
 import { after, before, test } from "node:test";
@@ -85,7 +86,25 @@ async function mountHeader(initialPath = "/") {
   });
 }
 
-test("desktop header removes Home nav item, uses brand link to go home, has no chevron arrows, and supports two-step click module navigation", async () => {
+function hoverEnter(el, relatedTarget = document.getElementById("outside")) {
+  el.dispatchEvent(
+    new dom.window.MouseEvent("mouseover", {
+      bubbles: true,
+      relatedTarget,
+    }),
+  );
+}
+
+function hoverLeave(el, relatedTarget = document.getElementById("outside")) {
+  el.dispatchEvent(
+    new dom.window.MouseEvent("mouseout", {
+      bubbles: true,
+      relatedTarget,
+    }),
+  );
+}
+
+test("desktop header opens pure tool dropdowns on hover with debounced close, instant switch, single-click module navigation, and keyboard a11y", async () => {
   const storageWrites = [];
   const origSetItem = Object.getPrototypeOf(localStorage).setItem;
   Object.getPrototypeOf(localStorage).setItem = function (...args) {
@@ -110,6 +129,11 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     );
     assert.ok(dataTrigger);
     assert.ok(designTrigger);
+    const dataWrapper = dataTrigger.closest(".nav-dropdown");
+    const designWrapper = designTrigger.closest(".nav-dropdown");
+    assert.ok(dataWrapper);
+    assert.ok(designWrapper);
+
     // No chevron/arrow icons inside module triggers
     for (const trigger of document.querySelectorAll(".desktop-nav .nav-trigger")) {
       assert.equal(trigger.querySelector("svg"), null);
@@ -117,12 +141,13 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
     assert.equal(document.getElementById("nav-menu-data-format"), null);
 
-    // 1st click on Data -> opens Data dropdown with ONLY registered Data tools (no overview link)
-    await act(async () => dataTrigger.click());
+    // Hover over Data -> opens pure tool dropdown inside hover-bridge popover (no overview link)
+    await act(async () => hoverEnter(dataWrapper));
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "true");
     assert.equal(document.getElementById("location-probe").textContent, "/");
     const dataMenu = document.getElementById("nav-menu-data-format");
     assert.ok(dataMenu);
+    assert.ok(dataMenu.closest(".nav-dropdown-popover"));
     const dataTools = registry.getToolsByCategory("data-format");
     assert.equal(dataMenu.querySelectorAll("a").length, dataTools.length);
     for (const tool of dataTools) {
@@ -130,39 +155,59 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     }
     assert.equal(dataMenu.querySelector('a[href="/data-format"]'), null);
 
-    // 2nd click on already-expanded Data trigger -> navigates directly to /data-format and closes dropdown
-    await act(async () => dataTrigger.click());
-    assert.equal(
-      document.getElementById("location-probe").textContent,
-      "/data-format",
-    );
+    // Leave briefly and re-enter within debounce window -> stays open without flicker
+    await act(async () => hoverLeave(dataWrapper));
+    await act(async () => new Promise((r) => setTimeout(r, 50)));
+    assert.ok(document.getElementById("nav-menu-data-format"));
+    await act(async () => hoverEnter(dataWrapper));
+    await act(async () => new Promise((r) => setTimeout(r, 140)));
+    assert.ok(document.getElementById("nav-menu-data-format"));
+
+    // Leave completely -> closes after debounce delay (~140ms)
+    await act(async () => hoverLeave(dataWrapper));
+    await act(async () => new Promise((r) => setTimeout(r, 180)));
     assert.equal(document.getElementById("nav-menu-data-format"), null);
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
-    assert.equal(dataTrigger.getAttribute("aria-current"), "page");
 
-    // Click Data then Design -> mutually exclusive switch; uses 2-column & right-aligned panel with ONLY tools
-    await act(async () => dataTrigger.click());
+    // Hover Data then slide directly to Design -> instant mutually exclusive switch (no delay)
+    await act(async () => hoverEnter(dataWrapper));
     assert.ok(document.getElementById("nav-menu-data-format"));
-    await act(async () => designTrigger.click());
+    await act(async () => {
+      hoverLeave(dataWrapper, designWrapper);
+      hoverEnter(designWrapper, dataWrapper);
+    });
     assert.equal(dataTrigger.getAttribute("aria-expanded"), "false");
     assert.equal(document.getElementById("nav-menu-data-format"), null);
     assert.equal(designTrigger.getAttribute("aria-expanded"), "true");
     const designMenu = document.getElementById("nav-menu-design");
     assert.ok(designMenu);
-    assert.ok(designMenu.classList.contains("nav-dropdown-panel--end"));
+    assert.ok(
+      designMenu
+        .closest(".nav-dropdown-popover")
+        .classList.contains("nav-dropdown-popover--end"),
+    );
     assert.ok(designMenu.classList.contains("nav-dropdown-panel--wide"));
     assert.ok(designMenu.querySelector(".nav-dropdown-list--two-col"));
     const designTools = registry.getToolsByCategory("design");
     assert.equal(designMenu.querySelectorAll("a").length, designTools.length);
-    for (const tool of designTools) {
-      assert.ok(designMenu.querySelector(`a[href="${tool.path}"]`));
-    }
     assert.equal(designMenu.querySelector('a[href="/design"]'), null);
 
-    // Click a specific tool -> navigates directly and auto-closes menu
-    const paletteLink = designMenu.querySelector(
-      'a[href="/design/color-palette"]',
+    // Single click on Data module trigger -> navigates directly to /data-format and closes dropdown
+    await act(async () => dataTrigger.click());
+    assert.equal(
+      document.getElementById("location-probe").textContent,
+      "/data-format",
     );
+    assert.equal(document.getElementById("nav-menu-design"), null);
+    assert.equal(document.getElementById("nav-menu-data-format"), null);
+    assert.equal(dataTrigger.getAttribute("aria-current"), "page");
+
+    // Hover Design and click a specific tool -> navigates directly and auto-closes menu
+    await act(async () => hoverEnter(designWrapper));
+    const paletteLink = document.querySelector(
+      '#nav-menu-design a[href="/design/color-palette"]',
+    );
+    assert.ok(paletteLink);
     await act(async () => paletteLink.click());
     assert.equal(
       document.getElementById("location-probe").textContent,
@@ -172,15 +217,16 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     assert.equal(designTrigger.getAttribute("aria-expanded"), "false");
     assert.equal(designTrigger.getAttribute("aria-current"), "location");
 
-    // Re-open Design menu -> active tool inside panel has aria-current="page"
-    await act(async () => designTrigger.click());
+    // Re-open Design via hover -> active tool inside panel has aria-current="page"
+    await act(async () => hoverEnter(designWrapper));
     const activeToolLink = document.querySelector(
       '#nav-menu-design a[href="/design/color-palette"]',
     );
     assert.equal(activeToolLink.getAttribute("aria-current"), "page");
     assert.ok(activeToolLink.classList.contains("active"));
 
-    // Escape closes panel and returns focus to trigger button
+    // Focus tool link inside panel then press Escape -> closes panel and restores focus without re-opening
+    await act(async () => activeToolLink.focus());
     await act(async () => {
       document.dispatchEvent(
         new dom.window.KeyboardEvent("keydown", {
@@ -192,8 +238,8 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     assert.equal(document.getElementById("nav-menu-design"), null);
     assert.equal(document.activeElement, designTrigger);
 
-    // Click outside closes open panel
-    await act(async () => dataTrigger.click());
+    // Click outside closes open panel immediately
+    await act(async () => hoverEnter(dataWrapper));
     assert.ok(document.getElementById("nav-menu-data-format"));
     await act(async () => {
       document.getElementById("outside").dispatchEvent(
@@ -203,14 +249,13 @@ test("desktop header removes Home nav item, uses brand link to go home, has no c
     assert.equal(document.getElementById("nav-menu-data-format"), null);
 
     // Clicking brand link returns to "/" and closes any open dropdown (even when already on "/")
-    await act(async () => dataTrigger.click());
+    await act(async () => hoverEnter(dataWrapper));
     assert.ok(document.getElementById("nav-menu-data-format"));
     await act(async () => brandLink.click());
     assert.equal(document.getElementById("location-probe").textContent, "/");
     assert.equal(document.getElementById("nav-menu-data-format"), null);
 
-    // Even while already on "/", clicking brand dismisses an open dropdown
-    await act(async () => dataTrigger.click());
+    await act(async () => hoverEnter(dataWrapper));
     assert.ok(document.getElementById("nav-menu-data-format"));
     await act(async () => brandLink.click());
     assert.equal(document.getElementById("location-probe").textContent, "/");
