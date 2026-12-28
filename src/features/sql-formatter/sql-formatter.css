@@ -1,0 +1,638 @@
+/*
+ * Scoped stylesheet for T-30 SQL Formatter / Minifier / Validator.
+ * Strictly adheres to DESIGN.md: Borderless Tonal Surface, small radius scale,
+ * Content-First single-row compact toolbar (<= 44px), scrollbar-gutter: stable,
+ * tabular-nums, full light/dark theme support, and 0px layout shift.
+ */
+
+.sf-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.sf-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sf-shell button {
+  border-radius: var(--radius-control);
+}
+
+/* Single-row compact toolbar (<= 44px on desktop, flex-shrink: 0) */
+.sf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+}
+
+.sf-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sf-toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sf-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.sf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sf-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.sf-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.sf-btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.sf-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.sf-btn--sm {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.sf-btn--toggle.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+}
+
+/* Dialect select */
+.sf-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf-select:focus {
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+/* Segmented radiogroups (Indent & Keyword Case) */
+.sf-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.sf-segmented-btn {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sf-segmented-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.sf-segmented-btn.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-accent-foreground);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Popover / Dropdown anchors */
+.sf-popover-anchor {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.sf-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 268px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf-popover--left {
+  right: auto;
+  left: 0;
+}
+
+.sf-popover-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.sf-popover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sf-popover-label {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.sf-popover-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.sf-popover-check input {
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.sf-popover-hint {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--color-text-tertiary);
+}
+
+.sf-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 260px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sf-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sf-menu-item:hover {
+  background: var(--color-surface);
+}
+
+/* Compact top status / error banner (zero height when idle) */
+.sf-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-background-subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.sf-feedback-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sf-feedback-icon {
+  flex-shrink: 0;
+}
+
+.sf-feedback-title {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-feedback-message {
+  color: inherit;
+  min-width: 0;
+}
+
+.sf-feedback-aside {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.sf-feedback-bar--success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.sf-feedback-bar--success .sf-feedback-title {
+  color: var(--color-success);
+}
+
+.sf-feedback-bar--error {
+  background: var(--color-error-bg);
+  color: var(--color-danger);
+}
+
+.sf-feedback-bar--error .sf-feedback-title {
+  color: var(--color-danger);
+}
+
+.sf-feedback-bar--warn {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.sf-feedback-bar--warn .sf-feedback-title {
+  color: var(--color-warning);
+}
+
+.sf-notice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-control);
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sf-shell .sf-pos-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-surface);
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sf-pos-btn:hover {
+  background: var(--color-danger);
+  color: var(--color-on-cta);
+}
+
+/* Dual-pane workspace */
+.sf-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: clamp(380px, calc(100dvh - var(--app-header-height) - 210px), 680px);
+  width: 100%;
+  min-width: 0;
+}
+
+.sf-pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 360px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: background-color 0.12s ease;
+}
+
+.sf-pane--dragover {
+  background: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.sf-pane:focus-within {
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.sf-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 38px;
+  padding: 5px 12px;
+  background: var(--color-background-subtle);
+  flex-shrink: 0;
+}
+
+.sf-pane-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sf-pane-title {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.sf-pane-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-chip);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.sf-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.sf-pane-cursor {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-chip);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sf-pane-meta {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sf-editor {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 290px;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  resize: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.sf-editor:focus {
+  outline: none;
+}
+
+.sf-editor--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Read-only syntax-highlighted output viewer */
+.sf-output-viewer {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 290px;
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--color-background-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  user-select: text;
+}
+
+.sf-output-viewer--wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sf-output-placeholder {
+  color: var(--color-text-tertiary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+/* Pure React Token SQL syntax colors mapped to DESIGN.md semantic tokens */
+.sf-tok-keyword {
+  color: var(--color-syntax-key);
+  font-weight: 500;
+}
+
+.sf-tok-string {
+  color: var(--color-syntax-string);
+}
+
+.sf-tok-number {
+  color: var(--color-syntax-number);
+}
+
+.sf-tok-comment {
+  color: var(--color-syntax-null);
+  font-style: italic;
+}
+
+.sf-tok-identifier {
+  color: var(--color-syntax-boolean);
+}
+
+.sf-tok-placeholder {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.sf-tok-operator {
+  color: var(--color-text-secondary);
+}
+
+.sf-pane-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 12px;
+  background: var(--color-background-subtle);
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.sf-file-input {
+  display: none;
+}
+
+/* Responsive collapse */
+@media (max-width: 1120px) {
+  .sf-toolbar {
+    flex-wrap: wrap;
+    max-height: none;
+  }
+
+  .sf-toolbar-group {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 960px) {
+  .sf-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .sf-pane {
+    min-height: 260px;
+  }
+
+  .sf-editor,
+  .sf-output-viewer {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 671px) {
+  .sf-toolbar {
+    padding: 8px 10px;
+  }
+
+  .sf-toolbar-divider {
+    display: none;
+  }
+
+  .sf-btn {
+    min-height: 36px;
+  }
+}

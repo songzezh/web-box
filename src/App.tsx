@@ -103,6 +103,9 @@ const JsonSchemaValidatorPage = lazy(
 const JsonPathQueryPage = lazy(
   () => import("./features/jsonpath-query/JsonPathQueryPage"),
 );
+const SqlFormatterPage = lazy(
+  () => import("./features/sql-formatter/SqlFormatterPage"),
+);
 const Base64Page = lazy(() => import("./features/base64/Base64Page"));
 const UrlCodecPage = lazy(() => import("./features/url-codec/UrlCodecPage"));
 const BaseConverterPage = lazy(
@@ -167,6 +170,7 @@ function ToolPage() {
   if (tool.id === "xml-formatter") return <XmlFormatterPage />;
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "jsonpath-query") return <JsonPathQueryPage />;
+  if (tool.id === "sql-formatter") return <SqlFormatterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
   if (tool.id === "base-converter") return <BaseConverterPage />;

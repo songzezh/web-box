@@ -36,6 +36,7 @@ import {
   FileCode2,
   CodeXml,
   FileSearch,
+  Database,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -74,4 +75,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "yaml-json": FileCode2,
   xml: CodeXml,
   jsonpath: FileSearch,
+  sql: Database,
 };

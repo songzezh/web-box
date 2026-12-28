@@ -55,7 +55,8 @@ export type ToolIcon =
   | "csv-json"
   | "yaml-json"
   | "xml"
-  | "jsonpath";
+  | "jsonpath"
+  | "sql";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -676,6 +677,31 @@ export const tools: ToolDefinition[] = [
       "normalized-path",
       "JSONPath查询",
       "JSON查询",
+    ],
+  },
+  {
+    id: "sql-formatter",
+    icon: "sql",
+    name: "SQL Formatter & Minifier",
+    description:
+      "Format, safely minify, and lexically validate SQL across 6 dialects purely in browser memory without executing SQL, with literal/comment protection and clickable line/column error navigation.",
+    categoryId: "data-format",
+    path: "/tools/sql-formatter",
+    status: "available",
+    tags: [
+      "sql",
+      "format",
+      "minify",
+      "validate",
+      "ansi",
+      "mysql",
+      "postgresql",
+      "sqlite",
+      "sqlserver",
+      "oracle",
+      "SQL格式化",
+      "SQL压缩",
+      "SQL校验",
     ],
   },
   {
