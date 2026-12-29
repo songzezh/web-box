@@ -6,12 +6,12 @@ export const dateDiffGuide: LocalizedToolGuide = {
     module: "time-schedule",
     name: "Date Diff & Workday Calculator",
     summary:
-      "Calculate exact DST-free calendar day differences, week/month/year decompositions, weekday distributions, and workdays with configurable weekends and pure-local custom holidays/makeup workdays, plus business-day date offsetting and in-memory linking to Timestamp & World Clock.",
+      "Calculate exact DST-free calendar day differences, week/month/year decompositions, weekday distributions, and workdays with configurable weekends and pure-local custom holidays/makeup workdays, plus business-day date offsetting, stateless target-date countdowns, and in-memory linking to Timestamp & World Clock.",
     quickStart: [
-      "Choose 'Date Diff / Workdays' (default) or 'Date Offset' in the top toolbar.",
-      "Enter Start and End dates in YYYY-MM-DD format (or pick via the calendar icon), and select whether the end date is excluded [start, end) or included [start, end].",
+      "Choose 'Date Diff / Workdays' (default), 'Date Offset', or 'Target Countdown' in the top toolbar.",
+      "Enter Start and End dates (or Target Date & optional HH:mm:ss time in Local/UTC for Target Countdown) in YYYY-MM-DD format, and select boundary mode [start, end) or [start, end].",
       "Choose a weekend preset (Sat & Sun, Sunday only, Fri & Sat, or Custom 7-day toggle) and optionally expand 'Custom Holidays & Makeup Workdays' to paste or import .txt/.csv rules.",
-      "Inspect the KPI summary, Y/M/D span, ISO week metadata, and weekday distribution; click ↗ to inspect any date in Unix Timestamp (T-05) or World Clock (T-46), or export JSON/CSV.",
+      "Inspect the KPI summary, live countdown & remaining workdays, Y/M/D span, ISO week metadata, and weekday distribution; click ↗ to inspect any date in Unix Timestamp (T-05) or World Clock (T-46), or export JSON/CSV.",
     ],
     features: [
       {
@@ -33,6 +33,11 @@ export const dateDiffGuide: LocalizedToolGuide = {
         title: "Business-Day Date Offset & Cross-Tool In-Memory Linking",
         description:
           "Add or subtract up to ±1,000,000 calendar or business days with infinite-loop protection when all 7 weekdays are off, and send any start, end, or target date directly to T-05 (Unix Timestamp) or T-46 (World Clock) via one-time in-memory route state.",
+      },
+      {
+        title: "Stateless Target-Date Countdown & Remaining Workdays",
+        description:
+          "Compute live remaining (or elapsed) days, hours, minutes, and seconds to any target date/time in Local or UTC directly from the wall clock (recalibrated on tab visibility change, zero drift, no background notifications, resets on refresh), paired with remaining workdays under your custom weekend/holiday rules.",
       },
     ],
     shortcuts: [
@@ -71,12 +76,12 @@ export const dateDiffGuide: LocalizedToolGuide = {
     module: "time-schedule",
     name: "日期差 / 工作日计算",
     summary:
-      "纯浏览器本地精确计算起止日期自然日差（含年/月/日跨度、ISO 周数与星期分布）、工作日数量（支持含头含尾口径、可配置周末及纯本地自定义节假日与调休补班冲突校验），并支持基准日期加减自然日/工作日推算、摘要导出及与时间戳/世界时钟纯内存联动。",
+      "纯浏览器本地精确计算起止日期自然日差（含年/月/日跨度、ISO 周数与星期分布）、工作日数量（支持含头含尾口径、可配置周末及纯本地自定义节假日与调休补班冲突校验），并支持基准日期加减自然日/工作日推算、无状态目标日期实时倒计时（含剩余工作日）、摘要导出及与时间戳/世界时钟纯内存联动。",
     quickStart: [
-      "在顶部工具栏选择模式：「日期差 / 工作日」（默认）或「日期推算」。",
-      "输入或选择 YYYY-MM-DD 格式的开始与结束日期，并切换区间口径：「排除结束日 [start, end)」或「含起止日 [start, end]」。",
+      "在顶部工具栏选择模式：「日期差 / 工作日」（默认）、「日期推算」或「目标倒计时」。",
+      "输入或选择 YYYY-MM-DD 格式日期（目标倒计时模式还支持可选 24 小时制 HH:mm:ss 时刻与本地/UTC 基准），并按需切换区间口径。",
       "按需选择周末休息规则（双休 / 单休 / 中东五六 / 自定义星期），展开「自定义节假日与调休补班」可粘贴或导入本地 .txt/.csv 规则清单。",
-      "在右侧查看自然日、工作日、非工作日拆解、星期分布与 ISO 周数元信息；点击 ↗ 可一键跳转至 T-05（时间戳）或 T-46（世界时钟），或复制摘要 / 导出 JSON、CSV。",
+      "在右侧查看自然日、工作日、实时倒计时与剩余工作日、星期分布与 ISO 周数元信息；点击 ↗ 可一键跳转至 T-05（时间戳）或 T-46（世界时钟），或复制摘要 / 导出 JSON、CSV。",
     ],
     features: [
       {
@@ -98,6 +103,11 @@ export const dateDiffGuide: LocalizedToolGuide = {
         title: "工作日日期推算与纯内存跨工具联动",
         description:
           "支持对基准日期加减最多 ±1,000,000 个自然日或工作日，7 天全休无可用工作日时自动拦截防死循环；可将起止日期或推算目标日期通过一次性内存路由态带入 T-05（时间戳转换）或 T-46（世界时钟）。",
+      },
+      {
+        title: "无状态目标日期倒计时与剩余工作日（承接原 T-49 部分能力）",
+        description:
+          "基于墙上时钟差（target − now）实时计算距离目标日期/时刻的剩余（或已过去）天、时、分、秒，切回标签页自动校准、不发后台通知、刷新重置；同时联动当前周末与自定义假日/补班规则核算剩余工作日。",
       },
     ],
     shortcuts: [

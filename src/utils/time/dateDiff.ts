@@ -40,11 +40,24 @@ export type InclusiveMode = "exclusive" | "inclusive";
 export type DiffDirection = "forward" | "same" | "backward";
 export type OffsetUnitMode = "workday" | "calendar";
 export type ExceptionListKind = "holiday" | "makeup";
+export type CountdownZone = "local" | "utc";
+export type CountdownStatus = "upcoming" | "reached" | "elapsed";
+
+export interface WallTimeOfDay {
+  hour: number; // 0..23
+  minute: number; // 0..59
+  second: number; // 0..59
+}
+
+export type ParseWallTimeResult =
+  | { ok: true; time: WallTimeOfDay; normalized: string }
+  | { ok: false; code: "INVALID_TIME_FORMAT" };
 
 export type DateDiffErrorCode =
   | "EMPTY_INPUT"
   | "INVALID_FORMAT"
   | "INVALID_CALENDAR_DATE"
+  | "INVALID_TIME_FORMAT"
   | "YEAR_OUT_OF_RANGE"
   | "INPUT_TOO_LARGE"
   | "INVALID_RAW_SURROGATE"
@@ -57,7 +70,15 @@ export type DateDiffErrorCode =
 
 export interface DateDiffError {
   code: DateDiffErrorCode;
-  field?: "start" | "end" | "base" | "offset" | "holiday" | "makeup";
+  field?:
+    | "start"
+    | "end"
+    | "base"
+    | "offset"
+    | "target"
+    | "targetTime"
+    | "holiday"
+    | "makeup";
   line?: number;
   maxBytes?: number;
   actualBytes?: number;
@@ -200,6 +221,44 @@ export interface DateOffsetResult {
 export type DateOffsetOutcome =
   | { ok: true; value: DateOffsetResult }
   | { ok: false; error: DateDiffError };
+
+export interface CountdownInput {
+  targetDate: CivilDate;
+  targetTime?: WallTimeOfDay;
+  zone: CountdownZone;
+  nowMs: number;
+  inclusiveMode?: InclusiveMode;
+  /** Optional civil date override for "today" in deterministic tests. */
+  todayDate?: CivilDate;
+  weekendDays: ReadonlySet<number>;
+  holidays?: ReadonlyMap<number, ExceptionDateEntry> | ReadonlySet<number>;
+  makeupWorkdays?:
+    | ReadonlyMap<number, ExceptionDateEntry>
+    | ReadonlySet<number>;
+}
+
+export interface CountdownResult {
+  target: CivilDateMeta;
+  targetTimeNormalized: string; // "HH:mm:ss"
+  zone: CountdownZone;
+  targetInstantMs: number;
+  nowMs: number;
+  /** Signed milliseconds: targetInstantMs - nowMs */
+  signedDeltaMs: number;
+  /** Non-negative milliseconds */
+  absDeltaMs: number;
+  status: CountdownStatus;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  totalHours: number;
+  totalMinutes: number;
+  totalSeconds: number;
+  today: CivilDateMeta;
+  calendarDaysDelta: number;
+  diffSummary: DateDiffResult;
+}
 
 /** Candidate A-013 boundary constants (explicit, inspectable, testable). */
 export const MIN_YEAR = 1;
@@ -355,6 +414,183 @@ export function getTodayLocalCivilDate(now: Date = new Date()): CivilDate {
     month: now.getMonth() + 1,
     day: now.getDate(),
   };
+}
+
+export function getTodayUtcCivilDate(now: Date = new Date()): CivilDate {
+  return {
+    year: now.getUTCFullYear(),
+    month: now.getUTCMonth() + 1,
+    day: now.getUTCDate(),
+  };
+}
+
+const WALL_TIME_REGEX = /^(\d{2}):(\d{2})(?::(\d{2}))?$/;
+
+/**
+ * Strictly parse optional 24-hour wall time (`HH:mm` or `HH:mm:ss`).
+ * Empty/whitespace defaults to `00:00:00`. Rejects `24:00:00` and `:60`.
+ */
+export function parseWallTimeOfDay(raw: string): ParseWallTimeResult {
+  const trimmed = raw.trim();
+  if (trimmed === "") {
+    return {
+      ok: true,
+      time: { hour: 0, minute: 0, second: 0 },
+      normalized: "00:00:00",
+    };
+  }
+  const match = WALL_TIME_REGEX.exec(trimmed);
+  if (!match) {
+    return { ok: false, code: "INVALID_TIME_FORMAT" };
+  }
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const second = match[3] !== undefined ? Number(match[3]) : 0;
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
+    return { ok: false, code: "INVALID_TIME_FORMAT" };
+  }
+  return {
+    ok: true,
+    time: { hour, minute, second },
+    normalized: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`,
+  };
+}
+
+/**
+ * Resolve a target CivilDate + WallTimeOfDay to epoch milliseconds in UTC or Local time.
+ * Uses `toEpochDay` (UTC) or `Date#setFullYear` (Local) to avoid JS 0..99 +1900 bugs.
+ */
+export function resolveCountdownTargetMs(
+  date: CivilDate,
+  time: WallTimeOfDay,
+  zone: CountdownZone,
+): number {
+  const timeOffsetMs =
+    (time.hour * 3600 + time.minute * 60 + time.second) * 1000;
+  if (zone === "utc") {
+    return epochDayToUtcMidnightMs(toEpochDay(date)) + timeOffsetMs;
+  }
+  const local = new Date(0);
+  local.setFullYear(date.year, date.month - 1, date.day);
+  local.setHours(time.hour, time.minute, time.second, 0);
+  return local.getTime();
+}
+
+/**
+ * Compute a stateless wall-clock target-date countdown (or elapsed duration if past)
+ * paired with T-45 workday & calendar-day accounting.
+ * Pure function: recalculates directly from `targetInstantMs - nowMs` with zero drift.
+ */
+export function calculateTargetCountdown(
+  input: CountdownInput,
+): CountdownResult {
+  const targetTime: WallTimeOfDay = input.targetTime ?? {
+    hour: 0,
+    minute: 0,
+    second: 0,
+  };
+  const targetTimeNormalized = `${String(targetTime.hour).padStart(2, "0")}:${String(targetTime.minute).padStart(2, "0")}:${String(targetTime.second).padStart(2, "0")}`;
+  const targetInstantMs = resolveCountdownTargetMs(
+    input.targetDate,
+    targetTime,
+    input.zone,
+  );
+  const signedDeltaMs = targetInstantMs - input.nowMs;
+  const absDeltaMs = Math.abs(signedDeltaMs);
+
+  let status: CountdownStatus;
+  if (absDeltaMs < 1000) {
+    status = "reached";
+  } else if (signedDeltaMs > 0) {
+    status = "upcoming";
+  } else {
+    status = "elapsed";
+  }
+
+  const totalSeconds = status === "reached" ? 0 : Math.floor(absDeltaMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const totalHours = Math.floor(totalSeconds / 3600);
+  const totalMinutes = Math.floor(totalSeconds / 60);
+
+  const nowDateObj = new Date(input.nowMs);
+  const todayCivil =
+    input.todayDate ??
+    (input.zone === "utc"
+      ? getTodayUtcCivilDate(nowDateObj)
+      : getTodayLocalCivilDate(nowDateObj));
+
+  const diffSummary = calculateDateDiff({
+    startDate: todayCivil,
+    endDate: input.targetDate,
+    inclusiveMode: input.inclusiveMode ?? "exclusive",
+    weekendDays: input.weekendDays,
+    holidays: input.holidays,
+    makeupWorkdays: input.makeupWorkdays,
+  });
+
+  return {
+    target: diffSummary.end,
+    targetTimeNormalized,
+    zone: input.zone,
+    targetInstantMs,
+    nowMs: input.nowMs,
+    signedDeltaMs,
+    absDeltaMs,
+    status,
+    days,
+    hours,
+    minutes,
+    seconds,
+    totalHours,
+    totalMinutes,
+    totalSeconds,
+    today: diffSummary.start,
+    calendarDaysDelta: diffSummary.end.epochDay - diffSummary.start.epochDay,
+    diffSummary,
+  };
+}
+
+/**
+ * Format a human-readable bilingual plain-text summary for Target Countdown mode.
+ */
+export function formatCountdownSummary(
+  result: CountdownResult,
+  locale: "en" | "zh-CN",
+): string {
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+  const hms = `${pad2(result.hours)}:${pad2(result.minutes)}:${pad2(result.seconds)}`;
+  const zoneLabel = result.zone === "utc" ? "UTC" : locale === "zh-CN" ? "本地时区" : "Local";
+
+  if (locale === "zh-CN") {
+    const statusText =
+      result.status === "upcoming"
+        ? `距离目标还有 ${result.days} 天 ${hms}`
+        : result.status === "reached"
+          ? "已到达目标时刻"
+          : `已过去 ${result.days} 天 ${hms}`;
+    return [
+      `目标时刻：${result.target.formatted} ${result.targetTimeNormalized}（${zoneLabel}）`,
+      `实时状态：${statusText}`,
+      `总计等价：${result.totalHours} 小时 / ${result.totalMinutes} 分钟 / ${result.totalSeconds} 秒`,
+      `日期与工作日（${result.today.formatted} → ${result.target.formatted}）：自然日 ${result.diffSummary.signedDays} 天，工作日 ${result.diffSummary.workdays} 天，非工作日 ${result.diffSummary.nonWorkdays} 天`,
+    ].join("\n");
+  }
+
+  const statusText =
+    result.status === "upcoming"
+      ? `Remaining: ${result.days}d ${hms}`
+      : result.status === "reached"
+        ? "Target reached"
+        : `Elapsed: ${result.days}d ${hms}`;
+  return [
+    `Target: ${result.target.formatted} ${result.targetTimeNormalized} (${zoneLabel})`,
+    `Status: ${statusText}`,
+    `Total Equivalent: ${result.totalHours} h / ${result.totalMinutes} min / ${result.totalSeconds} s`,
+    `Calendar & Workdays (${result.today.formatted} -> ${result.target.formatted}): ${result.diffSummary.signedDays} calendar days, ${result.diffSummary.workdays} workdays, ${result.diffSummary.nonWorkdays} non-workdays`,
+  ].join("\n");
 }
 
 export type ParseCivilDateResult =

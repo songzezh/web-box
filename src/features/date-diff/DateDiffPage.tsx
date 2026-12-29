@@ -28,9 +28,12 @@ import {
   Calendar,
   ChevronDown,
   ChevronRight,
+  Clock,
   Copy,
   Download,
   Info,
+  Pause,
+  Play,
   RotateCcw,
   Sparkles,
   Upload,
@@ -52,18 +55,25 @@ import {
   MAX_EXCEPTION_RULES,
   addBusinessOrCalendarDays,
   calculateDateDiff,
+  calculateTargetCountdown,
   createTimeToolLinkState,
   detectExceptionConflicts,
   formatCivilDate,
+  formatCountdownSummary,
   formatDateDiffSummary,
+  fromEpochDay,
   getDaysInMonth,
   getTodayLocalCivilDate,
   isValidTimeToolLinkState,
   parseCivilDate,
   parseExceptionDates,
+  parseWallTimeOfDay,
   serializeDateDiffCsv,
   serializeDateDiffJson,
+  toEpochDay,
   type CivilDateMeta,
+  type CountdownResult,
+  type CountdownZone,
   type DateDiffError,
   type DateDiffResult,
   type DateOffsetResult,
@@ -75,7 +85,7 @@ import {
 import { useDateDiffTranslation, type DateDiffMessageKey } from "./i18n";
 import "./date-diff.css";
 
-type WorkbenchMode = "diff" | "offset";
+type WorkbenchMode = "diff" | "offset" | "countdown";
 type WeekendPreset = "sat-sun" | "sun-only" | "fri-sat" | "custom";
 
 const UNIX_TIMESTAMP_PATH = "/tools/unix-timestamp";
@@ -86,7 +96,15 @@ const DISPLAY_WEEKDAYS = [1, 2, 3, 4, 5, 6, 0] as const;
 
 const WEEKDAY_SHORT_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const WEEKDAY_SHORT_ZH = ["日", "一", "二", "三", "四", "五", "六"];
-const WEEKDAY_FULL_ZH = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+const WEEKDAY_FULL_ZH = [
+  "周日",
+  "周一",
+  "周二",
+  "周三",
+  "周四",
+  "周五",
+  "周六",
+];
 
 function getWeekendSetForPreset(
   preset: WeekendPreset,
@@ -110,6 +128,9 @@ interface ExamplePreset {
   mode: WorkbenchMode;
   start: string;
   end: string;
+  targetDate?: string;
+  targetTime?: string;
+  countdownZone?: CountdownZone;
   inclusiveMode: InclusiveMode;
   weekendPreset: WeekendPreset;
   holidays: string;
@@ -156,6 +177,20 @@ const EXAMPLE_PRESETS: readonly ExamplePreset[] = [
     makeups: "",
     expandExceptions: false,
   },
+  {
+    id: "year-end-countdown",
+    labelKey: "exYearEndCountdown",
+    mode: "countdown",
+    start: "",
+    end: "",
+    targetTime: "23:59:59",
+    countdownZone: "local",
+    inclusiveMode: "exclusive",
+    weekendPreset: "sat-sun",
+    holidays: "",
+    makeups: "",
+    expandExceptions: false,
+  },
 ];
 
 export default function DateDiffPage() {
@@ -174,7 +209,8 @@ export default function DateDiffPage() {
 
   // Pure in-memory state — clean empty initial state, zero persistence
   const [mode, setMode] = useState<WorkbenchMode>("diff");
-  const [inclusiveMode, setInclusiveMode] = useState<InclusiveMode>("exclusive");
+  const [inclusiveMode, setInclusiveMode] =
+    useState<InclusiveMode>("exclusive");
   const [weekendPreset, setWeekendPreset] = useState<WeekendPreset>("sat-sun");
   const [customWeekendDays, setCustomWeekendDays] = useState<Set<number>>(
     () => new Set([0, 6]),
@@ -204,22 +240,59 @@ export default function DateDiffPage() {
   const [offsetAmountInput, setOffsetAmountInput] = useState<string>("10");
   const [offsetUnit, setOffsetUnit] = useState<OffsetUnitMode>("workday");
 
+  // Target countdown inputs (stateless wall-clock countdown, pure in-memory)
+  const [targetDateInput, setTargetDateInput] = useState<string>("");
+  const [targetTimeInput, setTargetTimeInput] = useState<string>("");
+  const [countdownZone, setCountdownZone] = useState<CountdownZone>("local");
+  const [countdownPaused, setCountdownPaused] = useState<boolean>(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  // Live 1s wall-clock tick & visibilitychange recalibration ONLY while countdown is active
+  useEffect(() => {
+    if (
+      mode !== "countdown" ||
+      countdownPaused ||
+      targetDateInput.trim() === ""
+    ) {
+      return;
+    }
+    const tick = () => setNowMs(Date.now());
+    const intervalId = window.setInterval(tick, 1000);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        tick();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [mode, countdownPaused, targetDateInput]);
+
   // Custom local exceptions (collapsed by default)
   const [exceptionsOpen, setExceptionsOpen] = useState<boolean>(false);
   const [holidaysText, setHolidaysText] = useState<string>("");
   const [makeupsText, setMakeupsText] = useState<string>("");
-  const [holidayCursor, setHolidayCursor] = useState<{ line: number; col: number }>({
+  const [holidayCursor, setHolidayCursor] = useState<{
+    line: number;
+    col: number;
+  }>({
     line: 1,
     col: 1,
   });
-  const [makeupCursor, setMakeupCursor] = useState<{ line: number; col: number }>({
+  const [makeupCursor, setMakeupCursor] = useState<{
+    line: number;
+    col: number;
+  }>({
     line: 1,
     col: 1,
   });
   const [dragTarget, setDragTarget] = useState<ExceptionListKind | null>(null);
 
   // Explicit submit flag (used when user clicks Calculate or presses Ctrl+Enter on empty input)
-  const [showEmptyValidation, setShowEmptyValidation] = useState<boolean>(false);
+  const [showEmptyValidation, setShowEmptyValidation] =
+    useState<boolean>(false);
   const [examplesOpen, setExamplesOpen] = useState<boolean>(false);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -283,6 +356,7 @@ export default function DateDiffPage() {
     error: DateDiffError | null;
     diffResult: DateDiffResult | null;
     offsetResult: DateOffsetResult | null;
+    countdownResult: CountdownResult | null;
     bomIgnored: boolean;
     duplicateCount: number;
   }>(() => {
@@ -293,6 +367,7 @@ export default function DateDiffPage() {
         error: parsedHolidays.error,
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount: 0,
       };
@@ -302,6 +377,7 @@ export default function DateDiffPage() {
         error: parsedMakeups.error,
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount: 0,
       };
@@ -319,6 +395,7 @@ export default function DateDiffPage() {
         },
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount:
           parsedHolidays.duplicateCount + parsedMakeups.duplicateCount,
@@ -336,6 +413,7 @@ export default function DateDiffPage() {
             : null,
           diffResult: null,
           offsetResult: null,
+          countdownResult: null,
           bomIgnored,
           duplicateCount,
         };
@@ -347,6 +425,7 @@ export default function DateDiffPage() {
             : null,
           diffResult: null,
           offsetResult: null,
+          countdownResult: null,
           bomIgnored,
           duplicateCount,
         };
@@ -358,6 +437,7 @@ export default function DateDiffPage() {
             : null,
           diffResult: null,
           offsetResult: null,
+          countdownResult: null,
           bomIgnored,
           duplicateCount,
         };
@@ -369,6 +449,7 @@ export default function DateDiffPage() {
           error: { code: startParsed.code, field: "start" },
           diffResult: null,
           offsetResult: null,
+          countdownResult: null,
           bomIgnored,
           duplicateCount,
         };
@@ -379,6 +460,7 @@ export default function DateDiffPage() {
           error: { code: endParsed.code, field: "end" },
           diffResult: null,
           offsetResult: null,
+          countdownResult: null,
           bomIgnored,
           duplicateCount,
         };
@@ -397,6 +479,64 @@ export default function DateDiffPage() {
         error: null,
         diffResult,
         offsetResult: null,
+        countdownResult: null,
+        bomIgnored,
+        duplicateCount,
+      };
+    }
+
+    if (mode === "countdown") {
+      if (targetDateInput.trim() === "") {
+        return {
+          error: showEmptyValidation
+            ? { code: "EMPTY_INPUT", field: "target" }
+            : null,
+          diffResult: null,
+          offsetResult: null,
+          countdownResult: null,
+          bomIgnored,
+          duplicateCount,
+        };
+      }
+      const targetParsed = parseCivilDate(targetDateInput);
+      if (!targetParsed.ok) {
+        return {
+          error: { code: targetParsed.code, field: "target" },
+          diffResult: null,
+          offsetResult: null,
+          countdownResult: null,
+          bomIgnored,
+          duplicateCount,
+        };
+      }
+      const timeParsed = parseWallTimeOfDay(targetTimeInput);
+      if (!timeParsed.ok) {
+        return {
+          error: { code: timeParsed.code, field: "targetTime" },
+          diffResult: null,
+          offsetResult: null,
+          countdownResult: null,
+          bomIgnored,
+          duplicateCount,
+        };
+      }
+
+      const countdownResult = calculateTargetCountdown({
+        targetDate: targetParsed.date,
+        targetTime: timeParsed.time,
+        zone: countdownZone,
+        nowMs,
+        inclusiveMode,
+        weekendDays: activeWeekendSet,
+        holidays: parsedHolidays.entries,
+        makeupWorkdays: parsedMakeups.entries,
+      });
+
+      return {
+        error: null,
+        diffResult: null,
+        offsetResult: null,
+        countdownResult,
         bomIgnored,
         duplicateCount,
       };
@@ -410,6 +550,7 @@ export default function DateDiffPage() {
           : null,
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount,
       };
@@ -420,6 +561,7 @@ export default function DateDiffPage() {
         error: { code: baseParsed.code, field: "base" },
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount,
       };
@@ -431,6 +573,7 @@ export default function DateDiffPage() {
         error: { code: "INVALID_OFFSET", field: "offset" },
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount,
       };
@@ -445,6 +588,7 @@ export default function DateDiffPage() {
         },
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount,
       };
@@ -465,6 +609,7 @@ export default function DateDiffPage() {
         error: outcome.error,
         diffResult: null,
         offsetResult: null,
+        countdownResult: null,
         bomIgnored,
         duplicateCount,
       };
@@ -474,6 +619,7 @@ export default function DateDiffPage() {
       error: null,
       diffResult: null,
       offsetResult: outcome.value,
+      countdownResult: null,
       bomIgnored,
       duplicateCount,
     };
@@ -485,6 +631,10 @@ export default function DateDiffPage() {
     offsetSign,
     offsetAmountInput,
     offsetUnit,
+    targetDateInput,
+    targetTimeInput,
+    countdownZone,
+    nowMs,
     inclusiveMode,
     activeWeekendSet,
     parsedHolidays,
@@ -520,6 +670,10 @@ export default function DateDiffPage() {
     offsetSign === 1 &&
     offsetAmountInput === "10" &&
     offsetUnit === "workday" &&
+    targetDateInput === "" &&
+    targetTimeInput === "" &&
+    countdownZone === "local" &&
+    !countdownPaused &&
     holidaysText === "" &&
     makeupsText === "" &&
     !showEmptyValidation &&
@@ -536,6 +690,10 @@ export default function DateDiffPage() {
     setOffsetSign(1);
     setOffsetAmountInput("10");
     setOffsetUnit("workday");
+    setTargetDateInput("");
+    setTargetTimeInput("");
+    setCountdownZone("local");
+    setCountdownPaused(false);
     setHolidaysText("");
     setMakeupsText("");
     setHolidayCursor({ line: 1, col: 1 });
@@ -553,8 +711,22 @@ export default function DateDiffPage() {
   const handleLoadExample = useCallback(
     (preset: ExamplePreset) => {
       setMode(preset.mode);
-      setStartInput(preset.start);
-      setEndInput(preset.end);
+      if (preset.mode === "countdown") {
+        const today = getTodayLocalCivilDate();
+        const yearEnd = formatCivilDate({
+          year: today.year,
+          month: 12,
+          day: 31,
+        });
+        setTargetDateInput(preset.targetDate ?? yearEnd);
+        setTargetTimeInput(preset.targetTime ?? "23:59:59");
+        setCountdownZone(preset.countdownZone ?? "local");
+        setCountdownPaused(false);
+        setNowMs(Date.now());
+      } else {
+        setStartInput(preset.start);
+        setEndInput(preset.end);
+      }
       setInclusiveMode(preset.inclusiveMode);
       setWeekendPreset(preset.weekendPreset);
       setHolidaysText(preset.holidays);
@@ -568,10 +740,15 @@ export default function DateDiffPage() {
   );
 
   const setQuickDate = useCallback(
-    (target: "start" | "end" | "base", kind: "today" | "monthStart" | "monthEnd") => {
+    (
+      target: "start" | "end" | "base" | "target",
+      kind: "today" | "tomorrow" | "monthStart" | "monthEnd" | "yearEnd",
+    ) => {
       const today = getTodayLocalCivilDate();
       let next = today;
-      if (kind === "monthStart") {
+      if (kind === "tomorrow") {
+        next = fromEpochDay(toEpochDay(today) + 1);
+      } else if (kind === "monthStart") {
         next = { year: today.year, month: today.month, day: 1 };
       } else if (kind === "monthEnd") {
         next = {
@@ -579,11 +756,17 @@ export default function DateDiffPage() {
           month: today.month,
           day: getDaysInMonth(today.year, today.month),
         };
+      } else if (kind === "yearEnd") {
+        next = { year: today.year, month: 12, day: 31 };
       }
       const formatted = formatCivilDate(next);
       if (target === "start") setStartInput(formatted);
       else if (target === "end") setEndInput(formatted);
-      else setBaseInput(formatted);
+      else if (target === "base") setBaseInput(formatted);
+      else {
+        setTargetDateInput(formatted);
+        setNowMs(Date.now());
+      }
     },
     [],
   );
@@ -632,7 +815,10 @@ export default function DateDiffPage() {
           column: 1,
         });
         textarea.focus();
-        textarea.setSelectionRange(startOffset, Math.max(startOffset, nextLineOffset - 1));
+        textarea.setSelectionRange(
+          startOffset,
+          Math.max(startOffset, nextLineOffset - 1),
+        );
         if (kind === "holiday") setHolidayCursor({ line, col: 1 });
         else setMakeupCursor({ line, col: 1 });
       }, 20);
@@ -674,30 +860,36 @@ export default function DateDiffPage() {
     [importLocalExceptionFile],
   );
 
-  const openDateInTimestamp = useCallback(
-    (meta: CivilDateMeta) => {
+  const openInstantInTimestamp = useCallback(
+    (instantMs: number, sourceLabel: string) => {
       navigate(UNIX_TIMESTAMP_PATH, {
-        state: createTimeToolLinkState(
-          meta.utcMidnightMs,
-          "date-diff",
-          meta.formatted,
-        ),
+        state: createTimeToolLinkState(instantMs, "date-diff", sourceLabel),
       });
     },
     [navigate],
   );
 
-  const openDateInWorldClock = useCallback(
-    (meta: CivilDateMeta) => {
+  const openInstantInWorldClock = useCallback(
+    (instantMs: number, sourceLabel: string) => {
       navigate(WORLD_CLOCK_PATH, {
-        state: createTimeToolLinkState(
-          meta.utcMidnightMs,
-          "date-diff",
-          meta.formatted,
-        ),
+        state: createTimeToolLinkState(instantMs, "date-diff", sourceLabel),
       });
     },
     [navigate],
+  );
+
+  const openDateInTimestamp = useCallback(
+    (meta: CivilDateMeta) => {
+      openInstantInTimestamp(meta.utcMidnightMs, meta.formatted);
+    },
+    [openInstantInTimestamp],
+  );
+
+  const openDateInWorldClock = useCallback(
+    (meta: CivilDateMeta) => {
+      openInstantInWorldClock(meta.utcMidnightMs, meta.formatted);
+    },
+    [openInstantInWorldClock],
   );
 
   const handleCopySummary = useCallback(async () => {
@@ -711,18 +903,29 @@ export default function DateDiffPage() {
         locale === "zh-CN"
           ? `基准日期：${r.base.formatted}\n偏移：${sign}${r.offset} ${r.mode === "workday" ? "工作日" : "自然日"}\n目标日期：${r.target.formatted}（${WEEKDAY_FULL_ZH[r.target.weekday]}，${r.target.isoWeek.formatted}）\n跨越自然日：${r.calendarSpanDays} 天`
           : `Base Date: ${r.base.formatted}\nOffset: ${sign}${r.offset} ${r.mode === "workday" ? "workdays" : "calendar days"}\nTarget Date: ${r.target.formatted} (${WEEKDAY_SHORT_EN[r.target.weekday]}, ${r.target.isoWeek.formatted})\nCalendar Span: ${r.calendarSpanDays} days`;
+    } else if (evaluation.countdownResult) {
+      text = formatCountdownSummary(evaluation.countdownResult, locale);
     }
     if (!text) return;
     const ok = await copyTextToClipboard(text);
     if (ok) toast.success(label("toastCopied"));
     else toast.error(label("toastCopyFailed"));
-  }, [evaluation.diffResult, evaluation.offsetResult, locale, label]);
+  }, [
+    evaluation.diffResult,
+    evaluation.offsetResult,
+    evaluation.countdownResult,
+    locale,
+    label,
+  ]);
 
   const handleExportJson = useCallback(() => {
     if (!evaluation.diffResult) return;
     const json = serializeDateDiffJson(evaluation.diffResult);
     const fileName = `date-diff-${evaluation.diffResult.start.formatted}-to-${evaluation.diffResult.end.formatted}.json`;
-    downloadBlob(new Blob([json], { type: "application/json;charset=utf-8" }), fileName);
+    downloadBlob(
+      new Blob([json], { type: "application/json;charset=utf-8" }),
+      fileName,
+    );
     toast.success(label("toastExported", { file: fileName }));
   }, [evaluation.diffResult, label]);
 
@@ -755,7 +958,10 @@ export default function DateDiffPage() {
       case "EMPTY_INPUT":
         if (err.field === "end") return label("errEmptyEnd");
         if (err.field === "base") return label("errEmptyBase");
+        if (err.field === "target") return label("errEmptyTarget");
         return label("errEmptyStart");
+      case "INVALID_TIME_FORMAT":
+        return label("errInvalidTimeFormat");
       case "INVALID_FORMAT":
         if (err.field === "holiday" || err.field === "makeup") {
           return label("errExceptionFormat", {
@@ -878,7 +1084,7 @@ export default function DateDiffPage() {
               role="radiogroup"
               aria-label={label("modeGroupLabel")}
             >
-              {(["diff", "offset"] as const).map((m) => (
+              {(["diff", "offset", "countdown"] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -889,15 +1095,26 @@ export default function DateDiffPage() {
                   onClick={() => {
                     setMode(m);
                     setShowEmptyValidation(false);
+                    if (m === "countdown") setNowMs(Date.now());
                   }}
                   onKeyDown={(e) =>
-                    handleRadioKeyDown(e, ["diff", "offset"] as const, mode, (next) => {
-                      setMode(next);
-                      setShowEmptyValidation(false);
-                    })
+                    handleRadioKeyDown(
+                      e,
+                      ["diff", "offset", "countdown"] as const,
+                      mode,
+                      (next) => {
+                        setMode(next);
+                        setShowEmptyValidation(false);
+                        if (next === "countdown") setNowMs(Date.now());
+                      },
+                    )
                   }
                 >
-                  {m === "diff" ? label("modeDiff") : label("modeOffset")}
+                  {m === "diff"
+                    ? label("modeDiff")
+                    : m === "offset"
+                      ? label("modeOffset")
+                      : label("modeCountdown")}
                 </button>
               ))}
             </div>
@@ -1072,7 +1289,9 @@ export default function DateDiffPage() {
                 </div>
               )}
           </div>
-        ) : evaluation.diffResult || evaluation.offsetResult ? (
+        ) : evaluation.diffResult ||
+          evaluation.offsetResult ||
+          evaluation.countdownResult ? (
           <div className="dd-banner dd-banner-status" role="status">
             <div className="dd-banner-main">
               <Info size={14} className="dd-banner-icon" aria-hidden="true" />
@@ -1096,6 +1315,30 @@ export default function DateDiffPage() {
                       ? label("boundaryInclusive")
                       : label("boundaryExclusive")}
                   </span>
+                </>
+              )}
+              {evaluation.countdownResult && (
+                <>
+                  <span
+                    className={`dd-badge ${
+                      evaluation.countdownResult.status === "upcoming"
+                        ? "dd-badge-accent"
+                        : evaluation.countdownResult.status === "reached"
+                          ? "dd-badge-success"
+                          : "dd-badge-warning"
+                    }`}
+                  >
+                    {evaluation.countdownResult.status === "upcoming"
+                      ? label("countdownStatusUpcoming")
+                      : evaluation.countdownResult.status === "reached"
+                        ? label("countdownStatusReached")
+                        : label("countdownStatusElapsed")}
+                  </span>
+                  {countdownPaused && (
+                    <span className="dd-badge dd-badge-neutral">
+                      {label("countdownPausedBadge")}
+                    </span>
+                  )}
                 </>
               )}
               <span>
@@ -1252,6 +1495,142 @@ export default function DateDiffPage() {
                   </div>
                 </div>
               </div>
+            ) : mode === "countdown" ? (
+              <>
+                <div className="dd-field">
+                  <div className="dd-field-header">
+                    <label
+                      className="dd-field-label"
+                      htmlFor="dd-target-date-input"
+                    >
+                      {label("targetDateLabel")}
+                    </label>
+                    <div className="dd-quick-row">
+                      <button
+                        type="button"
+                        className="dd-quick-btn"
+                        onClick={() => setQuickDate("target", "tomorrow")}
+                      >
+                        {label("quickTomorrow")}
+                      </button>
+                      <button
+                        type="button"
+                        className="dd-quick-btn"
+                        onClick={() => setQuickDate("target", "monthEnd")}
+                      >
+                        {label("quickMonthEnd")}
+                      </button>
+                      <button
+                        type="button"
+                        className="dd-quick-btn"
+                        onClick={() => setQuickDate("target", "yearEnd")}
+                      >
+                        {label("quickYearEnd")}
+                      </button>
+                    </div>
+                  </div>
+                  <div className="dd-date-combo">
+                    <input
+                      id="dd-target-date-input"
+                      type="text"
+                      className={`dd-input${
+                        evaluation.error?.field === "target" ? " has-error" : ""
+                      }`}
+                      value={targetDateInput}
+                      onChange={(e) => {
+                        setTargetDateInput(e.target.value);
+                        setNowMs(Date.now());
+                      }}
+                      placeholder={label("datePlaceholder")}
+                      autoComplete="off"
+                      spellCheck={false}
+                    />
+                    <input
+                      type="date"
+                      className="dd-native-picker"
+                      aria-label={label("targetDateLabel")}
+                      value={
+                        /^\d{4}-\d{2}-\d{2}$/.test(targetDateInput.trim())
+                          ? targetDateInput.trim()
+                          : ""
+                      }
+                      onChange={(e) => {
+                        if (e.target.value) {
+                          setTargetDateInput(e.target.value);
+                          setNowMs(Date.now());
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="dd-field">
+                  <label
+                    className="dd-field-label"
+                    htmlFor="dd-target-time-input"
+                  >
+                    {label("targetTimeLabel")}
+                  </label>
+                  <div className="dd-countdown-time-row">
+                    <input
+                      id="dd-target-time-input"
+                      type="text"
+                      className={`dd-input${
+                        evaluation.error?.field === "targetTime"
+                          ? " has-error"
+                          : ""
+                      }`}
+                      value={targetTimeInput}
+                      onChange={(e) => {
+                        setTargetTimeInput(e.target.value);
+                        setNowMs(Date.now());
+                      }}
+                      placeholder={label("targetTimePlaceholder")}
+                      autoComplete="off"
+                      spellCheck={false}
+                    />
+                    <div
+                      className="dd-segmented"
+                      role="radiogroup"
+                      aria-label={label("countdownZoneLabel")}
+                    >
+                      {(["local", "utc"] as const).map((z) => (
+                        <button
+                          key={z}
+                          type="button"
+                          role="radio"
+                          aria-checked={countdownZone === z}
+                          tabIndex={countdownZone === z ? 0 : -1}
+                          className={`dd-seg-btn${countdownZone === z ? " is-active" : ""}`}
+                          onClick={() => {
+                            setCountdownZone(z);
+                            setNowMs(Date.now());
+                          }}
+                          onKeyDown={(e) =>
+                            handleRadioKeyDown(
+                              e,
+                              ["local", "utc"] as const,
+                              countdownZone,
+                              (next) => {
+                                setCountdownZone(next);
+                                setNowMs(Date.now());
+                              },
+                            )
+                          }
+                        >
+                          {z === "local"
+                            ? label("countdownZoneLocal")
+                            : label("countdownZoneUtc")}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <p className="dd-countdown-notice">
+                  {label("countdownStatelessNotice")}
+                </p>
+              </>
             ) : (
               <>
                 <div className="dd-field">
@@ -1768,7 +2147,8 @@ export default function DateDiffPage() {
 
                     <div className="dd-kv-row">
                       <span className="dd-kv-key">
-                        {label("rowStartMeta")} ({evaluation.diffResult.start.formatted})
+                        {label("rowStartMeta")} (
+                        {evaluation.diffResult.start.formatted})
                       </span>
                       <span className="dd-kv-val-wrap">
                         <span className="dd-kv-val">
@@ -1801,7 +2181,8 @@ export default function DateDiffPage() {
 
                     <div className="dd-kv-row">
                       <span className="dd-kv-key">
-                        {label("rowEndMeta")} ({evaluation.diffResult.end.formatted})
+                        {label("rowEndMeta")} (
+                        {evaluation.diffResult.end.formatted})
                       </span>
                       <span className="dd-kv-val-wrap">
                         <span className="dd-kv-val">
@@ -1949,7 +2330,9 @@ export default function DateDiffPage() {
                       {evaluation.offsetResult.target.formatted}
                     </span>
                     <span className="dd-kpi-sub">
-                      {formatWeekdayName(evaluation.offsetResult.target.weekday)}{" "}
+                      {formatWeekdayName(
+                        evaluation.offsetResult.target.weekday,
+                      )}{" "}
                       · {evaluation.offsetResult.target.isoWeek.formatted}
                     </span>
                   </div>
@@ -1989,7 +2372,8 @@ export default function DateDiffPage() {
                   <div className="dd-kv-list">
                     <div className="dd-kv-row">
                       <span className="dd-kv-key">
-                        {label("rowBaseMeta")} ({evaluation.offsetResult.base.formatted})
+                        {label("rowBaseMeta")} (
+                        {evaluation.offsetResult.base.formatted})
                       </span>
                       <span className="dd-kv-val-wrap">
                         <span className="dd-kv-val">
@@ -2011,7 +2395,8 @@ export default function DateDiffPage() {
 
                     <div className="dd-kv-row">
                       <span className="dd-kv-key">
-                        {label("rowTargetMeta")} ({evaluation.offsetResult.target.formatted})
+                        {label("rowTargetMeta")} (
+                        {evaluation.offsetResult.target.formatted})
                       </span>
                       <span className="dd-kv-val-wrap">
                         <span className="dd-kv-val">
@@ -2068,6 +2453,288 @@ export default function DateDiffPage() {
                           {renderExceptionStatusBadge(item)}
                         </div>
                       ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="dd-export-bar">
+                  <button
+                    type="button"
+                    className="dd-btn"
+                    onClick={handleCopySummary}
+                  >
+                    <Copy size={13} aria-hidden="true" />
+                    <span>{label("btnCopySummary")}</span>
+                  </button>
+                </div>
+              </>
+            ) : evaluation.countdownResult ? (
+              <>
+                <div
+                  className="dd-countdown-hero"
+                  data-testid="dd-countdown-hero"
+                >
+                  <div className="dd-countdown-hero-head">
+                    <div className="dd-countdown-hero-badges">
+                      <Clock size={14} aria-hidden="true" />
+                      <span
+                        className={`dd-badge ${
+                          evaluation.countdownResult.status === "upcoming"
+                            ? "dd-badge-accent"
+                            : evaluation.countdownResult.status === "reached"
+                              ? "dd-badge-success"
+                              : "dd-badge-warning"
+                        }`}
+                        data-testid="dd-countdown-status"
+                      >
+                        {evaluation.countdownResult.status === "upcoming"
+                          ? label("countdownStatusUpcoming")
+                          : evaluation.countdownResult.status === "reached"
+                            ? label("countdownStatusReached")
+                            : label("countdownStatusElapsed")}
+                      </span>
+                      <span className="dd-badge dd-badge-neutral">
+                        {evaluation.countdownResult.target.formatted}{" "}
+                        {evaluation.countdownResult.targetTimeNormalized} (
+                        {evaluation.countdownResult.zone === "utc"
+                          ? label("countdownZoneUtc")
+                          : label("countdownZoneLocal")}
+                        )
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="dd-btn dd-btn-sm"
+                      onClick={() => {
+                        setCountdownPaused((prev) => {
+                          if (prev) setNowMs(Date.now());
+                          return !prev;
+                        });
+                      }}
+                    >
+                      {countdownPaused ? (
+                        <Play size={12} aria-hidden="true" />
+                      ) : (
+                        <Pause size={12} aria-hidden="true" />
+                      )}
+                      <span>
+                        {countdownPaused
+                          ? label("btnResumeLive")
+                          : label("btnPauseLive")}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="dd-countdown-digits">
+                    <div className="dd-countdown-cell">
+                      <span
+                        className="dd-countdown-num is-accent"
+                        data-testid="dd-countdown-days"
+                      >
+                        {evaluation.countdownResult.days.toLocaleString()}
+                      </span>
+                      <span className="dd-countdown-unit">
+                        {label("countdownUnitDays")}
+                      </span>
+                    </div>
+                    <div className="dd-countdown-cell">
+                      <span className="dd-countdown-num">
+                        {String(evaluation.countdownResult.hours).padStart(
+                          2,
+                          "0",
+                        )}
+                      </span>
+                      <span className="dd-countdown-unit">
+                        {label("countdownUnitHours")}
+                      </span>
+                    </div>
+                    <div className="dd-countdown-cell">
+                      <span className="dd-countdown-num">
+                        {String(evaluation.countdownResult.minutes).padStart(
+                          2,
+                          "0",
+                        )}
+                      </span>
+                      <span className="dd-countdown-unit">
+                        {label("countdownUnitMinutes")}
+                      </span>
+                    </div>
+                    <div className="dd-countdown-cell">
+                      <span className="dd-countdown-num">
+                        {String(evaluation.countdownResult.seconds).padStart(
+                          2,
+                          "0",
+                        )}
+                      </span>
+                      <span className="dd-countdown-unit">
+                        {label("countdownUnitSeconds")}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="dd-kpi-grid is-3">
+                  <div className="dd-kpi-card">
+                    <span className="dd-kpi-label">
+                      {label("kpiRemainingCalendar")}
+                    </span>
+                    <span className="dd-kpi-value">
+                      {evaluation.countdownResult.calendarDaysDelta >= 0
+                        ? `+${evaluation.countdownResult.calendarDaysDelta.toLocaleString()}`
+                        : evaluation.countdownResult.calendarDaysDelta.toLocaleString()}
+                    </span>
+                    <span className="dd-kpi-sub">
+                      {evaluation.countdownResult.today.formatted} →{" "}
+                      {evaluation.countdownResult.target.formatted}
+                    </span>
+                  </div>
+
+                  <div className="dd-kpi-card">
+                    <span className="dd-kpi-label">
+                      {label("kpiRemainingWorkdays")}
+                    </span>
+                    <span
+                      className="dd-kpi-value is-accent"
+                      data-testid="dd-countdown-workdays"
+                    >
+                      {evaluation.countdownResult.diffSummary.workdays.toLocaleString()}
+                    </span>
+                    <span className="dd-kpi-sub">
+                      {label("workdayRatioFmt", {
+                        ratio:
+                          evaluation.countdownResult.diffSummary.workdayRatio.toFixed(
+                            2,
+                          ),
+                      })}
+                    </span>
+                  </div>
+
+                  <div className="dd-kpi-card">
+                    <span className="dd-kpi-label">
+                      {label("kpiRemainingNonWorkdays")}
+                    </span>
+                    <span className="dd-kpi-value">
+                      {evaluation.countdownResult.diffSummary.nonWorkdays.toLocaleString()}
+                    </span>
+                    <span className="dd-kpi-sub">
+                      {label("nonWorkdaySub", {
+                        weekend:
+                          evaluation.countdownResult.diffSummary
+                            .baseWeekendDays,
+                        holiday:
+                          evaluation.countdownResult.diffSummary
+                            .effectiveHolidaysDeducted,
+                        makeup:
+                          evaluation.countdownResult.diffSummary
+                            .effectiveMakeupsAdded,
+                      })}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="dd-section">
+                  <div className="dd-section-head">
+                    <h3 className="dd-section-title">
+                      {label("sectionBreakdown")}
+                    </h3>
+                  </div>
+                  <div className="dd-kv-list">
+                    <div className="dd-kv-row">
+                      <span className="dd-kv-key">
+                        {label("countdownTotalEquiv")}
+                      </span>
+                      <span className="dd-kv-val">
+                        {evaluation.countdownResult.totalHours.toLocaleString()}{" "}
+                        h /{" "}
+                        {evaluation.countdownResult.totalMinutes.toLocaleString()}{" "}
+                        min /{" "}
+                        {evaluation.countdownResult.totalSeconds.toLocaleString()}{" "}
+                        s
+                      </span>
+                    </div>
+
+                    <div className="dd-kv-row">
+                      <span className="dd-kv-key">
+                        {label("countdownTargetInstant")}
+                      </span>
+                      <span className="dd-kv-val">
+                        {Math.floor(
+                          evaluation.countdownResult.targetInstantMs / 1000,
+                        )}
+                      </span>
+                    </div>
+
+                    <div className="dd-kv-row">
+                      <span className="dd-kv-key">
+                        {label("rowTargetMeta")} (
+                        {evaluation.countdownResult.target.formatted})
+                      </span>
+                      <span className="dd-kv-val-wrap">
+                        <span className="dd-kv-val">
+                          {formatMetaLine(evaluation.countdownResult.target)}
+                        </span>
+                        <button
+                          type="button"
+                          className="dd-link-btn"
+                          title={label("openInTimestamp")}
+                          onClick={() =>
+                            openInstantInTimestamp(
+                              evaluation.countdownResult!.targetInstantMs,
+                              `${evaluation.countdownResult!.target.formatted} ${evaluation.countdownResult!.targetTimeNormalized}`,
+                            )
+                          }
+                        >
+                          <span>T-05</span>
+                          <ArrowUpRight size={11} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          className="dd-link-btn"
+                          title={label("openInWorldClock")}
+                          onClick={() =>
+                            openInstantInWorldClock(
+                              evaluation.countdownResult!.targetInstantMs,
+                              `${evaluation.countdownResult!.target.formatted} ${evaluation.countdownResult!.targetTimeNormalized}`,
+                            )
+                          }
+                        >
+                          <span>T-46</span>
+                          <ArrowUpRight size={11} aria-hidden="true" />
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {evaluation.countdownResult.diffSummary.matchedExceptions
+                  .length > 0 && (
+                  <div className="dd-section">
+                    <div className="dd-section-head">
+                      <h3 className="dd-section-title">
+                        {label("sectionExceptions")}
+                      </h3>
+                      <span className="dd-badge dd-badge-neutral">
+                        {
+                          evaluation.countdownResult.diffSummary
+                            .totalMatchedExceptions
+                        }
+                      </span>
+                    </div>
+                    <div className="dd-hits-list">
+                      {evaluation.countdownResult.diffSummary.matchedExceptions.map(
+                        (item) => (
+                          <div
+                            key={`${item.kind}-${item.epochDay}`}
+                            className="dd-hit-row"
+                          >
+                            <span className="dd-hit-date">
+                              {item.date} ({formatWeekdayName(item.weekday)})
+                            </span>
+                            {renderExceptionStatusBadge(item)}
+                          </div>
+                        ),
+                      )}
                     </div>
                   </div>
                 )}

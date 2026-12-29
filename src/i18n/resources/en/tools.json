@@ -167,7 +167,7 @@
   "random-string.name": "Random String Generator",
   "random-string.description": "Generate cryptographically secure random strings, pattern-masked codes, and exact byte-width secret tokens in batch purely in browser memory using Web Crypto CSPRNG, Unicode code-point deduplication, transparent theoretical entropy assessment, and multi-format export.",
   "date-diff.name": "Date Diff & Workday Calculator",
-  "date-diff.description": "Calculate exact DST-free calendar day spans, week/month/year decompositions, weekday distributions, and workdays with configurable weekends, pure-local custom holidays/makeup workdays with conflict detection, business-day date offsetting, and JSON/CSV export.",
+  "date-diff.description": "Calculate exact DST-free calendar day spans, week/month/year decompositions, weekday distributions, workdays with custom local holidays/makeup rules, business-day date offsetting, and stateless target-date countdowns with JSON/CSV export.",
   "iso8601-parser.name": "ISO 8601 Parser",
   "iso8601-parser.description": "Strictly parse and diagnose ISO 8601 & RFC 3339 strings purely in browser memory (zero Date.parse) with token anatomy, calendar/week/ordinal dates, sub-millisecond precision, floating-time IANA/DST resolution, Duration/Interval support, and batch JSON/CSV reports."
 }

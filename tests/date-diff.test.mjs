@@ -31,10 +31,12 @@ import {
   MIN_SAFE_TIME_INSTANT_MS,
   addBusinessOrCalendarDays,
   calculateDateDiff,
+  calculateTargetCountdown,
   decomposeYMD,
   detectExceptionConflicts,
   epochDayToUtcMidnightMs,
   formatCivilDate,
+  formatCountdownSummary,
   formatDateDiffSummary,
   fromEpochDay,
   getIsoWeek,
@@ -42,6 +44,8 @@ import {
   isValidTimeToolLinkState,
   parseCivilDate,
   parseExceptionDates,
+  parseWallTimeOfDay,
+  resolveCountdownTargetMs,
   serializeDateDiffCsv,
   serializeDateDiffJson,
   toEpochDay,
@@ -409,6 +413,75 @@ test("Export accuracy: RFC 4180 CSV (LF only, no BOM), JSON, and bilingual summa
   );
 });
 
+test("Target countdown (migrated from T-49): strict wall-time parsing, upcoming/reached/elapsed states, workday synergy", () => {
+  // Empty defaults to 00:00:00; HH:mm and HH:mm:ss supported; 24:00:00 and :60 rejected
+  const emptyTime = parseWallTimeOfDay("  ");
+  assert.equal(emptyTime.ok, true);
+  if (emptyTime.ok) assert.equal(emptyTime.normalized, "00:00:00");
+
+  const shortTime = parseWallTimeOfDay("09:30");
+  assert.equal(shortTime.ok, true);
+  if (shortTime.ok) assert.equal(shortTime.normalized, "09:30:00");
+
+  for (const bad of ["24:00:00", "12:60:00", "12:00:60", "9:30", "abc"]) {
+    const parsed = parseWallTimeOfDay(bad);
+    assert.equal(parsed.ok, false);
+  }
+
+  // UTC target 2026-01-11T12:00:00Z from now = 2026-01-01T10:30:15Z
+  // Delta: 10 days, 1 hour, 29 minutes, 45 seconds
+  const nowMs = Date.UTC(2026, 0, 1, 10, 30, 15);
+  const targetMs = resolveCountdownTargetMs(
+    { year: 2026, month: 1, day: 11 },
+    { hour: 12, minute: 0, second: 0 },
+    "utc",
+  );
+  assert.equal(targetMs, Date.UTC(2026, 0, 11, 12, 0, 0));
+
+  const upcoming = calculateTargetCountdown({
+    targetDate: { year: 2026, month: 1, day: 11 },
+    targetTime: { hour: 12, minute: 0, second: 0 },
+    zone: "utc",
+    nowMs,
+    weekendDays: new Set([0, 6]),
+  });
+  assert.equal(upcoming.status, "upcoming");
+  assert.equal(upcoming.days, 10);
+  assert.equal(upcoming.hours, 1);
+  assert.equal(upcoming.minutes, 29);
+  assert.equal(upcoming.seconds, 45);
+  assert.equal(upcoming.calendarDaysDelta, 10);
+  assert.equal(upcoming.diffSummary.workdays, 7); // Jan 1(Thu),2(Fri),5..9(Mon-Fri) = 7 workdays in [Jan 1, Jan 11)
+  assert.ok(formatCountdownSummary(upcoming, "en").includes("Remaining: 10d 01:29:45"));
+  assert.ok(formatCountdownSummary(upcoming, "zh-CN").includes("距离目标还有 10 天 01:29:45"));
+
+  // Reached (within < 1000ms)
+  const reached = calculateTargetCountdown({
+    targetDate: { year: 2026, month: 1, day: 11 },
+    targetTime: { hour: 12, minute: 0, second: 0 },
+    zone: "utc",
+    nowMs: targetMs - 400,
+    weekendDays: new Set([0, 6]),
+  });
+  assert.equal(reached.status, "reached");
+  assert.equal(reached.totalSeconds, 0);
+
+  // Elapsed (target in the past by 3 days, 2 hours, 5 minutes, 10 seconds)
+  const elapsed = calculateTargetCountdown({
+    targetDate: { year: 2026, month: 1, day: 11 },
+    targetTime: { hour: 12, minute: 0, second: 0 },
+    zone: "utc",
+    nowMs: targetMs + ((3 * 86400 + 2 * 3600 + 5 * 60 + 10) * 1000),
+    weekendDays: new Set([0, 6]),
+  });
+  assert.equal(elapsed.status, "elapsed");
+  assert.equal(elapsed.days, 3);
+  assert.equal(elapsed.hours, 2);
+  assert.equal(elapsed.minutes, 5);
+  assert.equal(elapsed.seconds, 10);
+  assert.ok(formatCountdownSummary(elapsed, "zh-CN").includes("已过去 3 天 02:05:10"));
+});
+
 test("UI workbench: empty initial state, Clear guard, conflict blocking, cross-tool linking, zero persistence", async () => {
   const dom = new JSDOM(
     "<!doctype html><html><body><div id='root'></div></body></html>",
@@ -509,9 +582,36 @@ test("UI workbench: empty initial state, Clear guard, conflict blocking, cross-t
     assert.equal(container.querySelector('[data-testid="dd-kpi-calendar-days"]'), null);
     assert.ok(container.querySelector('[role="alert"]'));
 
-    // 4. Restore valid date and navigate to T-05 via in-memory link
+    // 4. Switch to Target Countdown mode, enter target date & invalid/valid time
+    const countdownRadio = Array.from(
+      container.querySelectorAll('[role="radio"]'),
+    ).find((b) => b.textContent?.includes("Countdown") || b.textContent?.includes("倒计时"));
+    assert.ok(countdownRadio);
     await act(async () => {
-      setInputValue(endInput, "2026-01-02");
+      countdownRadio.click();
+    });
+    const targetDateEl = container.querySelector("#dd-target-date-input");
+    const targetTimeEl = container.querySelector("#dd-target-time-input");
+    assert.ok(targetDateEl);
+    assert.ok(targetTimeEl);
+    assert.equal(targetDateEl.value, "");
+    await act(async () => {
+      setInputValue(targetDateEl, "2099-12-31");
+      setInputValue(targetTimeEl, "23:59:59");
+    });
+    assert.ok(container.querySelector('[data-testid="dd-countdown-hero"]'));
+    assert.ok(container.querySelector('[data-testid="dd-countdown-workdays"]'));
+
+    // Invalid time clears stale countdown hero and displays alert
+    await act(async () => {
+      setInputValue(targetTimeEl, "25:00:00");
+    });
+    assert.equal(container.querySelector('[data-testid="dd-countdown-hero"]'), null);
+    assert.ok(container.querySelector('[role="alert"]'));
+
+    // Restore valid time and navigate to T-05 via in-memory link
+    await act(async () => {
+      setInputValue(targetTimeEl, "09:00:00");
     });
     const t05Btn = Array.from(container.querySelectorAll(".dd-link-btn")).find(
       (b) => b.textContent?.includes("T-05"),
