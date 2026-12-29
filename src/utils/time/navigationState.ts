@@ -17,7 +17,8 @@ export type TimeToolSourceId =
   | "world-clock"
   | "cron-parser"
   | "date-diff"
-  | "iso8601-parser";
+  | "iso8601-parser"
+  | "date-formatter";
 
 export interface TimeToolLinkState {
   /** Unix timestamp in milliseconds (finite number within JS Date & 0001–9999 safe range). */
@@ -38,6 +39,7 @@ const VALID_SOURCE_TOOLS = new Set<string>([
   "cron-parser",
   "date-diff",
   "iso8601-parser",
+  "date-formatter",
 ]);
 
 const ISO_CIVIL_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

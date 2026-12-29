@@ -169,5 +169,7 @@
   "date-diff.name": "Date Diff & Workday Calculator",
   "date-diff.description": "Calculate exact DST-free calendar day spans, week/month/year decompositions, weekday distributions, workdays with custom local holidays/makeup rules, business-day date offsetting, and stateless target-date countdowns with JSON/CSV export.",
   "iso8601-parser.name": "ISO 8601 Parser",
-  "iso8601-parser.description": "Strictly parse and diagnose ISO 8601 & RFC 3339 strings purely in browser memory (zero Date.parse) with token anatomy, calendar/week/ordinal dates, sub-millisecond precision, floating-time IANA/DST resolution, Duration/Interval support, and batch JSON/CSV reports."
+  "iso8601-parser.description": "Strictly parse and diagnose ISO 8601 & RFC 3339 strings purely in browser memory (zero Date.parse) with token anatomy, calendar/week/ordinal dates, sub-millisecond precision, floating-time IANA/DST resolution, Duration/Interval support, and batch JSON/CSV reports.",
+  "date-formatter.name": "Date Formatter",
+  "date-formatter.description": "Format dates locally across Day.js/Moment, Unicode UTS #35, and strftime dialects with single-pass token anatomy, click-to-insert tokens, IANA timezone & multi-locale rendering, standard formats matrix (ISO/RFC/HTTP-date), native Intl builder & snippet generator, and batch JSON/CSV export."
 }

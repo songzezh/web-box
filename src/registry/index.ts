@@ -68,7 +68,8 @@ export type ToolIcon =
   | "hash-compare"
   | "random-string"
   | "calendar-range"
-  | "calendar-clock";
+  | "calendar-clock"
+  | "calendar-check";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1290,6 +1291,36 @@ export const tools: ToolDefinition[] = [
       "时间解析",
       "持续时间",
       "时间间隔",
+    ],
+  },
+  {
+    id: "date-formatter",
+    icon: "calendar-check",
+    name: "Date Formatter",
+    description:
+      "Format dates locally across Day.js/Moment, Unicode UTS #35, and strftime dialects with single-pass token anatomy, click-to-insert tokens, IANA timezone & multi-locale rendering, standard formats matrix (ISO/RFC/HTTP-date), native Intl builder & snippet generator, and batch JSON/CSV export.",
+    categoryId: "time-schedule",
+    path: "/tools/date-formatter",
+    status: "available",
+    tags: [
+      "time",
+      "date",
+      "formatter",
+      "format",
+      "dayjs",
+      "moment",
+      "uts35",
+      "strftime",
+      "intl",
+      "iso8601",
+      "rfc2822",
+      "http-date",
+      "timezone",
+      "locale",
+      "batch",
+      "日期格式化",
+      "时间模板",
+      "多语言",
     ],
   },
   {

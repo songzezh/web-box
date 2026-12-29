@@ -54,6 +54,7 @@ import { unixTimestampGuide } from "./guides/unixTimestamp";
 import { cronParserGuide } from "./guides/cronParser";
 import { dateDiffGuide } from "./guides/dateDiff";
 import { iso8601ParserGuide } from "./guides/iso8601Parser";
+import { dateFormatterGuide } from "./guides/dateFormatter";
 import {
   designPromptSkillGuide,
   developmentPromptSkillGuide,
@@ -110,6 +111,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   cronParserGuide,
   dateDiffGuide,
   iso8601ParserGuide,
+  dateFormatterGuide,
   keyboardShortcutsGuide,
   commandCheatsheetGuide,
   developmentPromptSkillGuide,
