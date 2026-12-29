@@ -64,7 +64,7 @@
   "cron-parser.name": "Cron 表达式解析",
   "cron-parser.description": "纯本地解析 5 位标准与 6 位含秒 Cron 表达式及常用预设宏，提供逐字段拆解、中英双语自然语言说明、时区与夏令时感知的未来触发时间推演，并支持纯内存联动至时间戳与世界时钟。",
   "regex-tester.name": "正则表达式测试",
-  "regex-tester.description": "探索表达式并测试文本匹配。",
+  "regex-tester.description": "纯浏览器本地内存调试 ECMAScript 正则表达式，提供 Web Worker 级 ReDoS 超时熔断保护、零 XSS 实时高亮、命名/编号捕获组解剖、替换预览、文本切分、纯本地语法解释与交互式速查。",
   "color-converter.name": "颜色转换",
   "color-converter.description": "在常见颜色格式之间转换。",
   "command-cheatsheet.name": "常用命令速查",

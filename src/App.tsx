@@ -177,6 +177,9 @@ const DateFormatterPage = lazy(
 const QrCodeGeneratorPage = lazy(
   () => import("./features/qr-code/QrCodeGeneratorPage"),
 );
+const RegexTesterPage = lazy(
+  () => import("./features/regex-tester/RegexTesterPage"),
+);
 const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 
 /**
@@ -240,6 +243,7 @@ function ToolPage() {
   if (tool.id === "iso8601-parser") return <Iso8601ParserPage />;
   if (tool.id === "date-formatter") return <DateFormatterPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
+  if (tool.id === "regex-tester") return <RegexTesterPage />;
   return (
     <ToolPageLayout
       title={copy.tool(tool.id, "name")}
