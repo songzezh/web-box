@@ -86,4 +86,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "base32-base58": KeyRound,
   ndjson: Rows3,
   dices: Dices,
+  hmac: KeyRound,
 };

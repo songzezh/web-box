@@ -53,6 +53,8 @@
   "password-generator.description": "Generate cryptographically secure random passwords, Diceware-style passphrases, and numeric PINs in batch purely in browser memory using Web Crypto CSPRNG, unbiased rejection sampling, Fisher-Yates shuffling, privacy masking, and local theoretical entropy estimation.",
   "random-data.name": "Random Data Generator",
   "random-data.description": "Generate structured synthetic mock datasets purely in browser memory with Web Crypto CSPRNG or reproducible deterministic Seed PRNG, interactive table preview, and JSON / JSONL / RFC 4180 CSV / SQL INSERT export.",
+  "hmac-calculator.name": "HMAC Calculator",
+  "hmac-calculator.description": "Compute multi-algorithm HMAC signatures (HMAC-SHA256/384/512 and legacy SHA-1/MD5) for multi-encoding keys, UTF-8/Hex/Base64 messages, or local files with LF/CRLF control, Base64URL output, CSPRNG key generation, and constant-time verification purely in browser memory.",
   "world-clock.name": "World Clock & Timezone",
   "world-clock.description": "Live global city clock board, day/night & working hours badges, automatic DST detection, 24h timeline scrubber, exact IANA conversion with DST gap/overlap handling, and one-click local/ISO-8601/Unix copy.",
   "unix-timestamp.name": "Unix Timestamp Converter",

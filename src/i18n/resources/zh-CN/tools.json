@@ -53,6 +53,8 @@
   "password-generator.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 无模偏差采样与 Fisher-Yates 洗牌批量生成随机密码、口令短语与数字 PIN，支持防窥掩码、字符高亮与纯本地理论熵值评估。",
   "random-data.name": "随机数据生成",
   "random-data.description": "纯浏览器本地内存批量生成结构化无害 Mock 测试数据，支持 Web Crypto CSPRNG 真随机与确定性 Seed 可复现模式、表格直观预览及 JSON / JSONL / CSV / SQL 多格式导出。",
+  "hmac-calculator.name": "HMAC 计算",
+  "hmac-calculator.description": "纯浏览器本地内存执行多算法 HMAC 签名计算（HMAC-SHA256/384/512 及遗留兼容 SHA-1/MD5）与恒定时间验签，支持 UTF-8/Hex/Base64 密钥与消息、本地文件分片、LF/CRLF 换行口径、Base64URL 输出及 CSPRNG 随机密钥生成。",
   "world-clock.name": "世界时钟与时区",
   "world-clock.description": "全球主要城市实时看板、昼夜与工作时段标识、夏令时自动检测、24 小时时间轴拖拽换算、支持 DST 缺口/歧义处理的精确 IANA 时区转换及一键复制本地/ISO-8601/Unix 时间。",
   "unix-timestamp.name": "Unix 时间戳转换",

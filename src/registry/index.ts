@@ -61,7 +61,8 @@ export type ToolIcon =
   | "html-entity"
   | "base32-base58"
   | "ndjson"
-  | "dices";
+  | "dices"
+  | "hmac";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -992,6 +993,36 @@ export const tools: ToolDefinition[] = [
       "随机数据",
       "测试数据",
       "Mock数据",
+    ],
+  },
+  {
+    id: "hmac-calculator",
+    icon: "hmac",
+    name: "HMAC Calculator",
+    description:
+      "Compute multi-algorithm HMAC signatures (HMAC-SHA256/384/512 and legacy SHA-1/MD5) for multi-encoding keys, UTF-8/Hex/Base64 messages, or local files with LF/CRLF control, Base64URL output, CSPRNG key generation, and constant-time verification purely in browser memory.",
+    categoryId: "security-random",
+    path: "/tools/hmac-calculator",
+    status: "available",
+    tags: [
+      "security",
+      "hmac",
+      "sha256",
+      "sha384",
+      "sha512",
+      "sha1",
+      "md5",
+      "webhook",
+      "jwt",
+      "hs256",
+      "base64url",
+      "signature",
+      "verify",
+      "rfc2104",
+      "rfc4231",
+      "HMAC计算",
+      "消息认证码",
+      "签名验签",
     ],
   },
   {
