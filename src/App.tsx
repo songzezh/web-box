@@ -141,6 +141,9 @@ const RandomDataGeneratorPage = lazy(
 const HmacCalculatorPage = lazy(
   () => import("./features/hmac-calculator/HmacCalculatorPage"),
 );
+const FileChecksumPage = lazy(
+  () => import("./features/file-checksum/FileChecksumPage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -205,6 +208,7 @@ function ToolPage() {
   if (tool.id === "password-generator") return <PasswordGeneratorPage />;
   if (tool.id === "random-data") return <RandomDataGeneratorPage />;
   if (tool.id === "hmac-calculator") return <HmacCalculatorPage />;
+  if (tool.id === "file-checksum") return <FileChecksumPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;

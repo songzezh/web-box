@@ -55,6 +55,8 @@
   "random-data.description": "Generate structured synthetic mock datasets purely in browser memory with Web Crypto CSPRNG or reproducible deterministic Seed PRNG, interactive table preview, and JSON / JSONL / RFC 4180 CSV / SQL INSERT export.",
   "hmac-calculator.name": "HMAC Calculator",
   "hmac-calculator.description": "Compute multi-algorithm HMAC signatures (HMAC-SHA256/384/512 and legacy SHA-1/MD5) for multi-encoding keys, UTF-8/Hex/Base64 messages, or local files with LF/CRLF control, Base64URL output, CSPRNG key generation, and constant-time verification purely in browser memory.",
+  "file-checksum.name": "File Checksum Verification",
+  "file-checksum.description": "Compute streaming multi-algorithm local file checksums (SHA-256/384/512, SHA-1, MD5, CRC32) via Web Worker, compare expected digests or two local files in constant time, and batch-verify GNU SHA256SUMS / BSD / SFV manifests purely in browser memory.",
   "world-clock.name": "World Clock & Timezone",
   "world-clock.description": "Live global city clock board, day/night & working hours badges, automatic DST detection, 24h timeline scrubber, exact IANA conversion with DST gap/overlap handling, and one-click local/ISO-8601/Unix copy.",
   "unix-timestamp.name": "Unix Timestamp Converter",

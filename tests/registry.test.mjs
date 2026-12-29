@@ -20,7 +20,10 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 43);
+  assert.equal(statistics.available, 44);
+  assert.equal(getToolById("file-checksum")?.path, "/tools/file-checksum");
+  assert.equal(getToolById("file-checksum")?.categoryId, "security-random");
+  assert.equal(getToolById("file-checksum")?.status, "available");
   assert.equal(getToolById("hmac-calculator")?.path, "/tools/hmac-calculator");
   assert.equal(getToolById("hmac-calculator")?.categoryId, "security-random");
   assert.equal(getToolById("hmac-calculator")?.status, "available");
