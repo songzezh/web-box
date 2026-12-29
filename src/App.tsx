@@ -159,6 +159,9 @@ const RandomStringGeneratorPage = lazy(
 const LoremIpsumPage = lazy(
   () => import("./features/lorem-ipsum/LoremIpsumPage"),
 );
+const UserAgentParserPage = lazy(
+  () => import("./features/user-agent-parser/UserAgentParserPage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -248,6 +251,7 @@ function ToolPage() {
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
   if (tool.id === "regex-tester") return <RegexTesterPage />;
   if (tool.id === "lorem-ipsum") return <LoremIpsumPage />;
+  if (tool.id === "user-agent-parser") return <UserAgentParserPage />;
   return (
     <ToolPageLayout
       title={copy.tool(tool.id, "name")}

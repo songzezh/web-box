@@ -173,5 +173,7 @@
   "date-formatter.name": "日期格式化",
   "date-formatter.description": "纯浏览器本地零依赖多方言自定义日期格式化工具（Day.js/Moment、Unicode UTS #35、strftime），提供单趟防污染词元解剖、点击插入令牌、多 Locale 与任意 IANA 时区实时渲染、标准格式速查矩阵、原生 Intl.DateTimeFormat 构造器与代码生成及批量报告导出。",
   "lorem-ipsum.name": "Lorem Ipsum 生成",
-  "lorem-ipsum.description": "基于浏览器本地自托管静态语料，按段落、句子或精确单词数极速生成经典拉丁文、中文或英文排版占位文本，支持纯文本、HTML <p> 与 Markdown 格式一键复制与导出。"
+  "lorem-ipsum.description": "基于浏览器本地自托管静态语料，按段落、句子或精确单词数极速生成经典拉丁文、中文或英文排版占位文本，支持纯文本、HTML <p> 与 Markdown 格式一键复制与导出。",
+  "user-agent-parser.name": "User-Agent 解析",
+  "user-agent-parser.description": "基于浏览器本地自托管版本化规则引擎，纯内存解析 HTTP User-Agent 字符串中的浏览器、渲染内核、操作系统、设备、CPU 架构、爬虫/CLI 特征及 Chromium UA 降熵提示，支持 RFC 9110 词元解剖与批量日志导出。"
 }

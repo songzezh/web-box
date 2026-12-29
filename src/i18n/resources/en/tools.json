@@ -173,5 +173,7 @@
   "date-formatter.name": "Date Formatter",
   "date-formatter.description": "Format dates locally across Day.js/Moment, Unicode UTS #35, and strftime dialects with single-pass token anatomy, click-to-insert tokens, IANA timezone & multi-locale rendering, standard formats matrix (ISO/RFC/HTTP-date), native Intl builder & snippet generator, and batch JSON/CSV export.",
   "lorem-ipsum.name": "Lorem Ipsum Generator",
-  "lorem-ipsum.description": "Generate classic Latin, Chinese, or English placeholder text by paragraphs, sentences, or exact word counts purely in browser memory using self-hosted static corpora, with Plain Text, HTML <p>, and Markdown export."
+  "lorem-ipsum.description": "Generate classic Latin, Chinese, or English placeholder text by paragraphs, sentences, or exact word counts purely in browser memory using self-hosted static corpora, with Plain Text, HTML <p>, and Markdown export.",
+  "user-agent-parser.name": "User-Agent Parser",
+  "user-agent-parser.description": "Parse HTTP User-Agent strings purely in browser memory using a self-hosted versioned rule engine to infer browser, rendering engine, OS, device, CPU architecture, bot/CLI signatures, and Chromium UA-Reduction caveats, with RFC 9110 token anatomy and batch log export."
 }

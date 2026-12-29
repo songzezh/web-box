@@ -9,6 +9,7 @@ import type { LocalizedToolGuide, ToolGuide } from "./types";
 import { apiClientGuide } from "./guides/apiClient";
 import { regexTesterGuide } from "./guides/regexTester";
 import { loremIpsumGuide } from "./guides/loremIpsum";
+import { userAgentParserGuide } from "./guides/userAgentParser";
 import { frontendSpecsGuide } from "./guides/frontendSpecs";
 import { colorPaletteGuide } from "./guides/colorPalette";
 import { commandCheatsheetGuide } from "./guides/commandCheatsheet";
@@ -118,6 +119,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   commandCheatsheetGuide,
   regexTesterGuide,
   loremIpsumGuide,
+  userAgentParserGuide,
   developmentPromptSkillGuide,
   apiClientGuide,
   frontendSpecsGuide,

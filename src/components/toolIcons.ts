@@ -50,6 +50,7 @@ import {
   CalendarClock,
   CalendarCheck2,
   AlignLeft,
+  MonitorSmartphone,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -103,4 +104,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "calendar-clock": CalendarClock,
   "calendar-check": CalendarCheck2,
   "lorem-ipsum": AlignLeft,
+  "user-agent": MonitorSmartphone,
 };

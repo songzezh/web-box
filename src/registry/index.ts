@@ -70,7 +70,8 @@ export type ToolIcon =
   | "calendar-range"
   | "calendar-clock"
   | "calendar-check"
-  | "lorem-ipsum";
+  | "lorem-ipsum"
+  | "user-agent";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1382,6 +1383,32 @@ export const tools: ToolDefinition[] = [
       "占位文本",
       "假文",
       "排版",
+    ],
+  },
+  {
+    id: "user-agent-parser",
+    icon: "user-agent",
+    name: "User-Agent Parser",
+    description:
+      "Parse HTTP User-Agent strings purely in browser memory using a self-hosted versioned rule engine to infer browser, rendering engine, OS, device, CPU architecture, bot/CLI signatures, and Chromium UA-Reduction caveats, with RFC 9110 token anatomy and batch log export.",
+    categoryId: "dev-test",
+    path: "/tools/user-agent-parser",
+    status: "available",
+    tags: [
+      "development",
+      "user-agent",
+      "ua",
+      "browser",
+      "os",
+      "device",
+      "bot",
+      "crawler",
+      "client-hints",
+      "http",
+      "header",
+      "User-Agent解析",
+      "浏览器识别",
+      "设备检测",
     ],
   },
   {
