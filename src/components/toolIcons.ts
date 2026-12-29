@@ -45,6 +45,7 @@ import {
   BookKey,
   Gauge,
   GitCompareArrows,
+  Shuffle,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -93,4 +94,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   passphrase: BookKey,
   "password-strength": Gauge,
   "hash-compare": GitCompareArrows,
+  "random-string": Shuffle,
 };

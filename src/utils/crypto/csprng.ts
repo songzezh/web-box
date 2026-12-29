@@ -12,6 +12,15 @@ export interface CryptoProvider {
   getRandomValues(array: Uint32Array<ArrayBuffer>): Uint32Array<ArrayBuffer>;
 }
 
+export interface ByteCryptoProvider {
+  getRandomValues(array: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
+}
+
+export interface RandomCryptoProvider {
+  getRandomValues(array: Uint32Array<ArrayBuffer>): Uint32Array<ArrayBuffer>;
+  getRandomValues(array: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
+}
+
 export interface CsprngCapability {
   available: boolean;
 }
@@ -32,9 +41,9 @@ export class CsprngRuntimeError extends Error {
   }
 }
 
-function resolveCryptoProvider(
-  provider?: CryptoProvider | null,
-): CryptoProvider | null {
+function resolveCryptoProvider<T extends { getRandomValues: unknown }>(
+  provider?: T | null,
+): T | null {
   if (provider !== undefined) {
     return provider;
   }
@@ -43,7 +52,7 @@ function resolveCryptoProvider(
     globalThis.crypto &&
     typeof globalThis.crypto.getRandomValues === "function"
   ) {
-    return globalThis.crypto;
+    return globalThis.crypto as unknown as T;
   }
   return null;
 }
@@ -52,7 +61,7 @@ function resolveCryptoProvider(
  * Probe whether browser Web Crypto CSPRNG (`crypto.getRandomValues`) is available.
  */
 export function checkCsprngCapability(
-  provider?: CryptoProvider | null,
+  provider?: CryptoProvider | ByteCryptoProvider | RandomCryptoProvider | null,
 ): CsprngCapability {
   const target = resolveCryptoProvider(provider);
   return {
@@ -168,4 +177,37 @@ export function csprngSampleUniqueIndices(
   }
 
   return sampled;
+}
+
+/**
+ * Fill a fresh `Uint8Array` of `byteLength` cryptographically secure random bytes.
+ * Chunks requests to stay strictly within the Web Crypto 65,536-byte per-call quota.
+ */
+export function csprngRandomBytes(
+  byteLength: number,
+  provider?: ByteCryptoProvider | RandomCryptoProvider | null,
+): Uint8Array {
+  if (!Number.isInteger(byteLength) || byteLength < 0) {
+    throw new RangeError("byteLength must be a non-negative integer");
+  }
+  const target = resolveCryptoProvider<ByteCryptoProvider>(provider);
+  if (!target || typeof target.getRandomValues !== "function") {
+    throw new CsprngUnavailableError();
+  }
+  const out = new Uint8Array(byteLength);
+  if (byteLength === 0) {
+    return out;
+  }
+
+  const MAX_CHUNK = 65_536;
+  for (let offset = 0; offset < byteLength; offset += MAX_CHUNK) {
+    const end = Math.min(offset + MAX_CHUNK, byteLength);
+    const slice = out.subarray(offset, end);
+    try {
+      target.getRandomValues(slice);
+    } catch {
+      throw new CsprngRuntimeError();
+    }
+  }
+  return out;
 }

@@ -65,7 +65,8 @@ export type ToolIcon =
   | "hmac"
   | "passphrase"
   | "password-strength"
-  | "hash-compare";
+  | "hash-compare"
+  | "random-string";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1130,6 +1131,37 @@ export const tools: ToolDefinition[] = [
       "哈希比较",
       "摘要对比",
       "校验和比对",
+    ],
+  },
+  {
+    id: "random-string",
+    icon: "random-string",
+    name: "Random String Generator",
+    description:
+      "Generate cryptographically secure random strings, pattern-masked codes, and exact byte-width secret tokens in batch purely in browser memory using Web Crypto CSPRNG, Unicode code-point deduplication, transparent theoretical entropy assessment, and multi-format export.",
+    categoryId: "security-random",
+    path: "/tools/random-string",
+    status: "available",
+    tags: [
+      "security",
+      "random",
+      "string",
+      "token",
+      "api-key",
+      "secret",
+      "salt",
+      "nonce",
+      "pattern",
+      "mask",
+      "csprng",
+      "base62",
+      "base64url",
+      "hex",
+      "entropy",
+      "随机字符串",
+      "随机令牌",
+      "掩码模板",
+      "密钥生成",
     ],
   },
   {

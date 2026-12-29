@@ -47,6 +47,7 @@ import { fileChecksumGuide } from "./guides/fileChecksum";
 import { passphraseGeneratorGuide } from "./guides/passphraseGenerator";
 import { passwordStrengthGuide } from "./guides/passwordStrength";
 import { hashCompareGuide } from "./guides/hashCompare";
+import { randomStringGuide } from "./guides/randomString";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -101,6 +102,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   passphraseGeneratorGuide,
   passwordStrengthGuide,
   hashCompareGuide,
+  randomStringGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,
