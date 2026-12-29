@@ -84,12 +84,13 @@ export default function WorldClockPage() {
     [],
   );
 
-  // One-time pure in-memory route state from T-05 Unix Timestamp Converter, T-18 Cron Parser, or T-45 Date Diff
+  // One-time pure in-memory route state from T-05, T-18, T-45, or T-47
   const initialIncomingLink =
     isValidTimeToolLinkState(location.state) &&
     (location.state.sourceTool === "unix-timestamp" ||
       location.state.sourceTool === "cron-parser" ||
-      location.state.sourceTool === "date-diff")
+      location.state.sourceTool === "date-diff" ||
+      location.state.sourceTool === "iso8601-parser")
       ? location.state
       : null;
 
@@ -114,12 +115,13 @@ export default function WorldClockPage() {
   const [isScrubbing, setIsScrubbing] = useState<boolean>(false);
   const [openCopyCardId, setOpenCopyCardId] = useState<string | null>(null);
   const [linkedSourceTool, setLinkedSourceTool] = useState<
-    "unix-timestamp" | "cron-parser" | "date-diff" | null
+    "unix-timestamp" | "cron-parser" | "date-diff" | "iso8601-parser" | null
   >(() =>
     initialIncomingLink &&
     (initialIncomingLink.sourceTool === "unix-timestamp" ||
       initialIncomingLink.sourceTool === "cron-parser" ||
-      initialIncomingLink.sourceTool === "date-diff")
+      initialIncomingLink.sourceTool === "date-diff" ||
+      initialIncomingLink.sourceTool === "iso8601-parser")
       ? initialIncomingLink.sourceTool
       : null,
   );
@@ -154,7 +156,8 @@ export default function WorldClockPage() {
       isValidTimeToolLinkState(location.state) &&
       (location.state.sourceTool === "unix-timestamp" ||
         location.state.sourceTool === "cron-parser" ||
-        location.state.sourceTool === "date-diff")
+        location.state.sourceTool === "date-diff" ||
+        location.state.sourceTool === "iso8601-parser")
     ) {
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -677,7 +680,9 @@ export default function WorldClockPage() {
                       ? label("fromCronTool")
                       : linkedSourceTool === "date-diff"
                         ? label("fromDateDiffTool")
-                        : label("fromTimestampTool")}
+                        : linkedSourceTool === "iso8601-parser"
+                          ? label("fromIso8601Tool")
+                          : label("fromTimestampTool")}
                   </span>
                 )}
               </div>

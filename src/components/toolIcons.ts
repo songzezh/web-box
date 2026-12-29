@@ -47,6 +47,7 @@ import {
   GitCompareArrows,
   Shuffle,
   CalendarRange,
+  CalendarClock,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -97,4 +98,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "hash-compare": GitCompareArrows,
   "random-string": Shuffle,
   "calendar-range": CalendarRange,
+  "calendar-clock": CalendarClock,
 };

@@ -67,7 +67,8 @@ export type ToolIcon =
   | "password-strength"
   | "hash-compare"
   | "random-string"
-  | "calendar-range";
+  | "calendar-range"
+  | "calendar-clock";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1255,6 +1256,34 @@ export const tools: ToolDefinition[] = [
       "节假日",
       "调休",
       "日期推算",
+    ],
+  },
+  {
+    id: "iso8601-parser",
+    icon: "calendar-clock",
+    name: "ISO 8601 Parser",
+    description:
+      "Strictly parse and diagnose ISO 8601 & RFC 3339 strings purely in browser memory (zero Date.parse) with token anatomy, calendar/week/ordinal dates, sub-millisecond precision, floating-time IANA/DST resolution, Duration/Interval support, and batch JSON/CSV reports.",
+    categoryId: "time-schedule",
+    path: "/tools/iso8601-parser",
+    status: "available",
+    tags: [
+      "time",
+      "iso8601",
+      "rfc3339",
+      "date",
+      "datetime",
+      "duration",
+      "interval",
+      "week-date",
+      "ordinal-date",
+      "timezone",
+      "dst",
+      "batch",
+      "ISO8601解析",
+      "时间解析",
+      "持续时间",
+      "时间间隔",
     ],
   },
   {

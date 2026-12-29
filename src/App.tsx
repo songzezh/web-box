@@ -168,6 +168,9 @@ const CronParserPage = lazy(
 const DateDiffPage = lazy(
   () => import("./features/date-diff/DateDiffPage"),
 );
+const Iso8601ParserPage = lazy(
+  () => import("./features/iso8601-parser/Iso8601ParserPage"),
+);
 const QrCodeGeneratorPage = lazy(
   () => import("./features/qr-code/QrCodeGeneratorPage"),
 );
@@ -231,6 +234,7 @@ function ToolPage() {
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   if (tool.id === "date-diff") return <DateDiffPage />;
+  if (tool.id === "iso8601-parser") return <Iso8601ParserPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
   return (
     <ToolPageLayout

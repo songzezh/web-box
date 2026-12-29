@@ -58,12 +58,13 @@ export default function UnixTimestampPage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // One-time pure in-memory route state from T-46 World Clock, T-18 Cron Parser, or T-45 Date Diff
+  // One-time pure in-memory route state from T-46 World Clock, T-18 Cron Parser, T-45 Date Diff, or T-47 ISO 8601 Parser
   const initialIncomingLink =
     isValidTimeToolLinkState(location.state) &&
     (location.state.sourceTool === "world-clock" ||
       location.state.sourceTool === "cron-parser" ||
-      location.state.sourceTool === "date-diff")
+      location.state.sourceTool === "date-diff" ||
+      location.state.sourceTool === "iso8601-parser")
       ? location.state
       : null;
 
@@ -78,13 +79,14 @@ export default function UnixTimestampPage() {
   );
   const [tsZone, setTsZone] = useState<TimestampZone>("UTC");
   const [linkedSource, setLinkedSource] = useState<{
-    tool: "world-clock" | "cron-parser" | "date-diff";
+    tool: "world-clock" | "cron-parser" | "date-diff" | "iso8601-parser";
     label: string;
   } | null>(() =>
     initialIncomingLink &&
     (initialIncomingLink.sourceTool === "world-clock" ||
       initialIncomingLink.sourceTool === "cron-parser" ||
-      initialIncomingLink.sourceTool === "date-diff")
+      initialIncomingLink.sourceTool === "date-diff" ||
+      initialIncomingLink.sourceTool === "iso8601-parser")
       ? {
           tool: initialIncomingLink.sourceTool,
           label: initialIncomingLink.sourceLabel ?? "",
@@ -106,7 +108,8 @@ export default function UnixTimestampPage() {
       isValidTimeToolLinkState(location.state) &&
       (location.state.sourceTool === "world-clock" ||
         location.state.sourceTool === "cron-parser" ||
-        location.state.sourceTool === "date-diff")
+        location.state.sourceTool === "date-diff" ||
+        location.state.sourceTool === "iso8601-parser")
     ) {
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -342,11 +345,17 @@ export default function UnixTimestampPage() {
                               label: linkedSource.label,
                             })
                           : label("fromDateDiff")
-                        : linkedSource.label
-                          ? label("fromWorldClockWithLabel", {
-                              label: linkedSource.label,
-                            })
-                          : label("fromWorldClock")}
+                        : linkedSource.tool === "iso8601-parser"
+                          ? linkedSource.label
+                            ? label("fromIso8601WithLabel", {
+                                label: linkedSource.label,
+                              })
+                            : label("fromIso8601")
+                          : linkedSource.label
+                            ? label("fromWorldClockWithLabel", {
+                                label: linkedSource.label,
+                              })
+                            : label("fromWorldClock")}
                   </span>
                 )}
               </div>

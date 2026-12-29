@@ -16,7 +16,8 @@ export type TimeToolSourceId =
   | "unix-timestamp"
   | "world-clock"
   | "cron-parser"
-  | "date-diff";
+  | "date-diff"
+  | "iso8601-parser";
 
 export interface TimeToolLinkState {
   /** Unix timestamp in milliseconds (finite number within JS Date & 0001–9999 safe range). */
@@ -25,6 +26,10 @@ export interface TimeToolLinkState {
   sourceTool: TimeToolSourceId;
   /** Optional human-readable source label (e.g. city/timezone name or "UTC"). */
   sourceLabel?: string;
+  /** Optional civil start date (YYYY-MM-DD) for linking into T-45 Date Diff. */
+  startDate?: string;
+  /** Optional civil end date (YYYY-MM-DD) for linking into T-45 Date Diff. */
+  endDate?: string;
 }
 
 const VALID_SOURCE_TOOLS = new Set<string>([
@@ -32,7 +37,10 @@ const VALID_SOURCE_TOOLS = new Set<string>([
   "world-clock",
   "cron-parser",
   "date-diff",
+  "iso8601-parser",
 ]);
+
+const ISO_CIVIL_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Validate whether an unknown route location.state value conforms to TimeToolLinkState.
@@ -46,7 +54,7 @@ export function isValidTimeToolLinkState(
   }
 
   const candidate = state as Record<string, unknown>;
-  const { instantMs, sourceTool, sourceLabel } = candidate;
+  const { instantMs, sourceTool, sourceLabel, startDate, endDate } = candidate;
 
   if (
     typeof instantMs !== "number" ||
@@ -68,6 +76,20 @@ export function isValidTimeToolLinkState(
     return false;
   }
 
+  if (
+    startDate !== undefined &&
+    (typeof startDate !== "string" || !ISO_CIVIL_DATE_RE.test(startDate))
+  ) {
+    return false;
+  }
+
+  if (
+    endDate !== undefined &&
+    (typeof endDate !== "string" || !ISO_CIVIL_DATE_RE.test(endDate))
+  ) {
+    return false;
+  }
+
   return true;
 }
 
@@ -78,12 +100,23 @@ export function createTimeToolLinkState(
   instantMs: number,
   sourceTool: TimeToolSourceId,
   sourceLabel?: string,
+  extra?: { startDate?: string; endDate?: string },
 ): TimeToolLinkState {
   const normalizedMs = Math.trunc(instantMs);
   const trimmedLabel = sourceLabel?.trim();
+  const startDate =
+    extra?.startDate && ISO_CIVIL_DATE_RE.test(extra.startDate)
+      ? extra.startDate
+      : undefined;
+  const endDate =
+    extra?.endDate && ISO_CIVIL_DATE_RE.test(extra.endDate)
+      ? extra.endDate
+      : undefined;
   return {
     instantMs: normalizedMs,
     sourceTool,
     ...(trimmedLabel ? { sourceLabel: trimmedLabel.slice(0, 120) } : {}),
+    ...(startDate ? { startDate } : {}),
+    ...(endDate ? { endDate } : {}),
   };
 }

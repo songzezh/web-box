@@ -20,7 +20,7 @@ import {
   type DragEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -58,6 +58,7 @@ import {
   formatDateDiffSummary,
   getDaysInMonth,
   getTodayLocalCivilDate,
+  isValidTimeToolLinkState,
   parseCivilDate,
   parseExceptionDates,
   serializeDateDiffCsv,
@@ -161,7 +162,15 @@ export default function DateDiffPage() {
   const { resolvedTheme } = useTheme();
   const copy = useCatalogTranslation();
   const { locale, label } = useDateDiffTranslation();
+  const location = useLocation();
   const navigate = useNavigate();
+
+  // One-time pure in-memory route state from T-47 ISO 8601 Parser
+  const initialIncomingLink =
+    isValidTimeToolLinkState(location.state) &&
+    location.state.sourceTool === "iso8601-parser"
+      ? location.state
+      : null;
 
   // Pure in-memory state — clean empty initial state, zero persistence
   const [mode, setMode] = useState<WorkbenchMode>("diff");
@@ -172,8 +181,22 @@ export default function DateDiffPage() {
   );
 
   // Date diff inputs
-  const [startInput, setStartInput] = useState<string>("");
-  const [endInput, setEndInput] = useState<string>("");
+  const [startInput, setStartInput] = useState<string>(
+    () => initialIncomingLink?.startDate ?? "",
+  );
+  const [endInput, setEndInput] = useState<string>(
+    () => initialIncomingLink?.endDate ?? "",
+  );
+
+  // Clear one-time route state after consumption so refreshing restores clean empty state
+  useEffect(() => {
+    if (
+      isValidTimeToolLinkState(location.state) &&
+      location.state.sourceTool === "iso8601-parser"
+    ) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
 
   // Date offset inputs
   const [baseInput, setBaseInput] = useState<string>("");

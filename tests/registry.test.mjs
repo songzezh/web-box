@@ -20,7 +20,10 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 49);
+  assert.equal(statistics.available, 50);
+  assert.equal(getToolById("iso8601-parser")?.path, "/tools/iso8601-parser");
+  assert.equal(getToolById("iso8601-parser")?.categoryId, "time-schedule");
+  assert.equal(getToolById("iso8601-parser")?.status, "available");
   assert.equal(getToolById("random-string")?.path, "/tools/random-string");
   assert.equal(
     getToolById("random-string")?.categoryId,

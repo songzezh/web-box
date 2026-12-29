@@ -74,6 +74,7 @@ const EN_MESSAGES = {
   fromTimestampTool: "From Unix Timestamp",
   fromCronTool: "From Cron Parser",
   fromDateDiffTool: "From Date Diff",
+  fromIso8601Tool: "From ISO 8601 Parser",
   openInTimestamp: "Open in Unix Timestamp",
 } as const;
 
@@ -147,6 +148,7 @@ const ZH_MESSAGES: Record<WorldClockMessageKey, string> = {
   fromTimestampTool: "来自时间戳工具",
   fromCronTool: "来自 Cron 解析",
   fromDateDiffTool: "来自日期差计算",
+  fromIso8601Tool: "来自 ISO 8601 解析",
   openInTimestamp: "在时间戳工具打开",
 };
 
