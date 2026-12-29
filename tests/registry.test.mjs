@@ -20,7 +20,16 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 45);
+  assert.equal(statistics.available, 46);
+  assert.equal(
+    getToolById("password-strength")?.path,
+    "/tools/password-strength",
+  );
+  assert.equal(
+    getToolById("password-strength")?.categoryId,
+    "security-random",
+  );
+  assert.equal(getToolById("password-strength")?.status, "available");
   assert.equal(
     getToolById("passphrase-generator")?.path,
     "/tools/passphrase-generator",

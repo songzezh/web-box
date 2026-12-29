@@ -45,6 +45,7 @@ import { randomDataGuide } from "./guides/randomData";
 import { hmacCalculatorGuide } from "./guides/hmacCalculator";
 import { fileChecksumGuide } from "./guides/fileChecksum";
 import { passphraseGeneratorGuide } from "./guides/passphraseGenerator";
+import { passwordStrengthGuide } from "./guides/passwordStrength";
 import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
@@ -97,6 +98,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   hmacCalculatorGuide,
   fileChecksumGuide,
   passphraseGeneratorGuide,
+  passwordStrengthGuide,
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,

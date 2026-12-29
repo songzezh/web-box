@@ -63,7 +63,8 @@ export type ToolIcon =
   | "ndjson"
   | "dices"
   | "hmac"
-  | "passphrase";
+  | "passphrase"
+  | "password-strength";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1079,6 +1080,30 @@ export const tools: ToolDefinition[] = [
       "密码短语",
       "口令短语",
       "骰子查词",
+    ],
+  },
+  {
+    id: "password-strength",
+    icon: "password-strength",
+    name: "Password Strength Evaluator",
+    description:
+      "Diagnose real-world password strength purely in browser memory with pattern-aware DP partitioning (leaked dictionary, L33tspeak, keyboard walks, repeats, sequences, dates, and context words), effective vs. theoretical entropy comparison, 4-scenario crack-time estimates, NIST SP 800-63B / enterprise compliance checks, and privacy-masked breakdown.",
+    categoryId: "security-random",
+    path: "/tools/password-strength",
+    status: "available",
+    tags: [
+      "security",
+      "password",
+      "strength",
+      "entropy",
+      "nist",
+      "l33tspeak",
+      "keyboard-walk",
+      "audit",
+      "crack-time",
+      "密码强度",
+      "密码评估",
+      "口令体检",
     ],
   },
   {

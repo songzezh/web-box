@@ -159,5 +159,7 @@
   "qr-code.name": "二维码生成（本地）",
   "qr-code.description": "纯浏览器本地内存生成 ISO/IEC 18004 文本、URL 与 Wi-Fi 二维码，支持 L/M/Q/H 容错等级、静区与对比度可扫性检测，以及本地 PNG / SVG 高清导出。",
   "passphrase-generator.name": "密码短语生成",
-  "passphrase-generator.description": "基于自托管按需懒加载标准 EFF 词表（7,776 / 1,296 词）与 Web Crypto CSPRNG 无模偏差采样，纯本地内存批量生成易记忆高熵 Diceware 密码短语，支持自定义词表、分项理论熵值与离线物理骰子查词。"
+  "passphrase-generator.description": "基于自托管按需懒加载标准 EFF 词表（7,776 / 1,296 词）与 Web Crypto CSPRNG 无模偏差采样，纯本地内存批量生成易记忆高熵 Diceware 密码短语，支持自定义词表、分项理论熵值与离线物理骰子查词。",
+  "password-strength.name": "密码强度评估",
+  "password-strength.description": "纯浏览器本地内存运行模式感知密码强度深度体检：通过动态规划最优拆解识别弱口令词典、L33tspeak、键盘路径、重复、序列、日期与关联词，输出有效猜测熵与理论池熵双口径对比、4 档破解耗时推演及 NIST SP 800-63B 合规核查。"
 }

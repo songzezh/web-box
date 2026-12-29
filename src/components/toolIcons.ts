@@ -43,6 +43,7 @@ import {
   Rows3,
   Dices,
   BookKey,
+  Gauge,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -89,4 +90,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   dices: Dices,
   hmac: KeyRound,
   passphrase: BookKey,
+  "password-strength": Gauge,
 };

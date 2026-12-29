@@ -159,5 +159,7 @@
   "qr-code.name": "QR Code Generator (Local)",
   "qr-code.description": "Generate ISO/IEC 18004 QR codes for text, URLs, and Wi-Fi networks purely in browser memory with L/M/Q/H error correction, scanability contrast & quiet-zone checks, and local PNG/SVG export.",
   "passphrase-generator.name": "Passphrase Generator",
-  "passphrase-generator.description": "Generate cryptographically secure Diceware passphrases purely in browser memory with self-hosted lazy-loaded EFF Large (7,776) & Short (1,296) wordlists, custom wordlists, unbiased CSPRNG sampling, itemised theoretical entropy breakdown, and offline physical dice lookup."
+  "passphrase-generator.description": "Generate cryptographically secure Diceware passphrases purely in browser memory with self-hosted lazy-loaded EFF Large (7,776) & Short (1,296) wordlists, custom wordlists, unbiased CSPRNG sampling, itemised theoretical entropy breakdown, and offline physical dice lookup.",
+  "password-strength.name": "Password Strength Evaluator",
+  "password-strength.description": "Diagnose real-world password strength purely in browser memory with pattern-aware DP partitioning (leaked dictionary, L33tspeak, keyboard walks, repeats, sequences, dates, and context words), effective vs. theoretical entropy comparison, 4-scenario crack-time estimates, and NIST SP 800-63B compliance checks."
 }
