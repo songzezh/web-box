@@ -58,7 +58,7 @@ Web Box 是一个轻量、开源、隐私优先的在线工具箱，集成开发
 ### 环境要求
 
 - Node.js 22 或兼容当前 Vite 版本的更新版本
-- npm
+- pnpm
 - Git
 
 ### 克隆仓库
@@ -73,13 +73,13 @@ cd web-box
 ### 安装依赖
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 启动开发服务器
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 浏览器访问：
@@ -89,7 +89,7 @@ npm run dev
 ### 生产构建
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 构建产物默认输出到 `dist/` 目录。
@@ -97,7 +97,7 @@ npm run build
 ### 本地预览
 
 ```bash
-npm run preview
+pnpm run preview
 ```
 
 ## 项目结构
