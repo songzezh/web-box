@@ -78,9 +78,10 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("base32-base58")?.path, "/tools/base32-base58");
   assert.equal(getToolById("base32-base58")?.categoryId, "encode-convert");
   assert.equal(getToolById("base32-base58")?.status, "available");
-  assert.equal(getToolById("html-formatter")?.path, "/tools/html-formatter");
-  assert.equal(getToolById("html-formatter")?.categoryId, "data-format");
-  assert.equal(getToolById("html-formatter")?.status, "available");
+  assert.equal(getToolById("code-formatter")?.path, "/tools/code-formatter");
+  assert.equal(getToolById("code-formatter")?.categoryId, "data-format");
+  assert.equal(getToolById("code-formatter")?.status, "available");
+  assert.equal(getToolById("html-formatter")?.id, "code-formatter");
   assert.equal(
     getToolById("ndjson-converter")?.path,
     "/tools/ndjson-converter",

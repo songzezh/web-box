@@ -576,7 +576,7 @@
   font-size: 13px;
 }
 
-/* Pure React Token HTML syntax colors mapped to DESIGN.md semantic tokens */
+/* Pure React Token HTML / CSS / JS syntax colors mapped to DESIGN.md semantic tokens */
 .hf-tok-tag {
   color: var(--color-syntax-key);
 }
@@ -604,6 +604,34 @@
 
 .hf-tok-punctuation {
   color: var(--color-text-secondary);
+}
+
+.hf-tok-keyword {
+  color: var(--color-syntax-key);
+}
+
+.hf-tok-string {
+  color: var(--color-syntax-string);
+}
+
+.hf-tok-number {
+  color: var(--color-syntax-number);
+}
+
+.hf-tok-property {
+  color: var(--color-syntax-boolean);
+}
+
+.hf-tok-selector {
+  color: var(--color-syntax-key);
+}
+
+.hf-tok-operator {
+  color: var(--color-text-secondary);
+}
+
+.hf-tok-regex {
+  color: var(--color-primary);
 }
 
 .hf-pane-footer {

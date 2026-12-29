@@ -225,7 +225,7 @@ function ToolPage() {
   if (tool.id === "json-schema-validator") return <JsonSchemaValidatorPage />;
   if (tool.id === "jsonpath-query") return <JsonPathQueryPage />;
   if (tool.id === "sql-formatter") return <SqlFormatterPage />;
-  if (tool.id === "html-formatter") return <HtmlFormatterPage />;
+  if (tool.id === "code-formatter") return <HtmlFormatterPage />;
   if (tool.id === "ndjson-converter") return <NdjsonConverterPage />;
   if (tool.id === "base64") return <Base64Page />;
   if (tool.id === "url-codec") return <UrlCodecPage />;
@@ -430,6 +430,10 @@ export default function App() {
             <Route path="/dev/api-client" element={<ApiClientPage />} />
             <Route path="/dev/frontend-specs" element={<FrontendSpecsPage />} />
             <Route path="/time/world-clock" element={<WorldClockPage />} />
+            <Route
+              path="/tools/html-formatter"
+              element={<Navigate to="/tools/code-formatter" replace />}
+            />
             <Route
               path="/tools/prompt-skill"
               element={<Navigate to="/design/prompt-skill" replace />}

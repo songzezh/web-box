@@ -1,10 +1,12 @@
 /**
- * @file T-31 HTML Formatter / Minifier / Validator tool page (FEAT-T-31).
+ * @file Unified T-31 + T-55 HTML / CSS / JS Formatter & Minifier tool page
+ * (`code-formatter`, `/tools/code-formatter`).
  *
  * Architecture & compliance:
- * - Pure local browser memory execution via self-hosted HTML5 engine (`src/utils/htmlTool/`).
- * - NEVER parses via DOMParser or innerHTML, NEVER mounts live HTML preview, NEVER
- *   executes scripts or loads external resources, zero logging, zero browser persistence.
+ * - Pure local browser memory execution via self-hosted engines (`src/utils/codeFormatter/`
+ *   and `src/utils/htmlTool/`).
+ * - NEVER parses via DOMParser or innerHTML, NEVER executes code via eval / new Function,
+ *   NEVER mounts live HTML/JS preview, zero logging, zero browser persistence, zero network I/O.
  * - Pure React Token <span> syntax highlighting (zero dangerouslySetInnerHTML) with
  *   automatic plain-text degradation above 256 KiB or 10,000 lines.
  * - Content-First layout: no large visible title, single-row compact toolbar (<= 44px),
@@ -47,27 +49,32 @@ import { ToolPageLayout } from "../../components/Tools";
 import { useTheme } from "../../hooks/useTheme";
 import { useCatalogTranslation } from "../../i18n/useCatalogTranslation";
 import {
+  CODE_CANDIDATE_WHITELIST,
+  CODE_TOOL_LIMITS,
   HTML_CANDIDATE_WHITELIST,
-  HTML_TOOL_LIMITS,
   getCodePointSelectionEnd,
   positionToUtf16Offset,
   shouldDegradeHighlight,
-  tokenizeHtmlForHighlight,
+  tokenizeCodeForHighlight,
   utf16OffsetToPosition,
-  type HtmlAttributeQuoteMode,
-  type HtmlAttributeWrapMode,
-  type HtmlHighlightKind,
-  type HtmlIndent,
-  type HtmlMinifyCommentMode,
-  type HtmlOperation,
-  type HtmlOptionalClosingMode,
-  type HtmlPosition,
-  type HtmlProcessResult,
-  type HtmlVoidSlashMode,
+  type CodeCommentMinifyMode,
+  type CodeHighlightKind,
+  type CodeIndent,
+  type CodeLanguage,
+  type CodeOperation,
+  type CodePosition,
+  type CodeProcessResult,
+  type CodeWarning,
+} from "../../utils/codeFormatter/index.ts";
+import type {
+  HtmlAttributeQuoteMode,
+  HtmlAttributeWrapMode,
+  HtmlOptionalClosingMode,
+  HtmlVoidSlashMode,
 } from "../../utils/htmlTool/index.ts";
-import { htmlErrorCodeToI18nKey, useHtmlFormatterTranslation } from "./i18n";
-import { HTML_TOOL_SAMPLES, type HtmlSampleItem } from "./samples";
-import { HtmlTaskController } from "./taskController";
+import { codeErrorCodeToI18nKey, useHtmlFormatterTranslation } from "./i18n";
+import { getSamplesForLanguage, type CodeSampleItem } from "./samples";
+import { CodeTaskController } from "./taskController";
 import "./html-formatter.css";
 
 function formatByteSize(bytes: number): string {
@@ -134,7 +141,7 @@ function formatByteDelta(inputBytes: number, outputBytes: number): string {
   return `${from} → ${to} (${sign}${deltaPct}%)`;
 }
 
-function highlightClassForKind(kind: HtmlHighlightKind): string | undefined {
+function highlightClassForKind(kind: CodeHighlightKind): string | undefined {
   switch (kind) {
     case "tag":
       return "hf-tok-tag";
@@ -150,9 +157,49 @@ function highlightClassForKind(kind: HtmlHighlightKind): string | undefined {
       return "hf-tok-entity";
     case "punctuation":
       return "hf-tok-punctuation";
+    case "keyword":
+      return "hf-tok-keyword";
+    case "string":
+      return "hf-tok-string";
+    case "number":
+      return "hf-tok-number";
+    case "property":
+      return "hf-tok-property";
+    case "selector":
+      return "hf-tok-selector";
+    case "operator":
+      return "hf-tok-operator";
+    case "regex":
+      return "hf-tok-regex";
     default:
       return undefined;
   }
+}
+
+function detectLanguageFromFilename(filename: string): CodeLanguage | null {
+  const lower = filename.toLowerCase();
+  if (lower.endsWith(".html") || lower.endsWith(".htm")) return "html";
+  if (lower.endsWith(".css")) return "css";
+  if (
+    lower.endsWith(".js") ||
+    lower.endsWith(".mjs") ||
+    lower.endsWith(".cjs")
+  ) {
+    return "js";
+  }
+  return null;
+}
+
+function languageExtension(language: CodeLanguage): string {
+  if (language === "css") return "css";
+  if (language === "js") return "js";
+  return "html";
+}
+
+function languageMimeType(language: CodeLanguage): string {
+  if (language === "css") return "text/css;charset=utf-8";
+  if (language === "js") return "text/javascript;charset=utf-8";
+  return "text/html;charset=utf-8";
 }
 
 export default function HtmlFormatterPage() {
@@ -161,10 +208,17 @@ export default function HtmlFormatterPage() {
   const { resolvedTheme } = useTheme();
 
   // Primary workbench state (pure memory, zero persistence, starts clean)
-  const [input, setInput] = useState("");
-  const [indent, setIndent] = useState<HtmlIndent>(
-    HTML_CANDIDATE_WHITELIST.defaultIndent,
+  const [language, setLanguage] = useState<CodeLanguage>(
+    CODE_CANDIDATE_WHITELIST.defaultLanguage,
   );
+  const [input, setInput] = useState("");
+  const [indent, setIndent] = useState<CodeIndent>(
+    CODE_CANDIDATE_WHITELIST.defaultIndent,
+  );
+  const [minifyComments, setMinifyComments] = useState<CodeCommentMinifyMode>(
+    CODE_CANDIDATE_WHITELIST.defaultMinifyComments,
+  );
+  // HTML-specific options
   const [voidSlash, setVoidSlash] = useState<HtmlVoidSlashMode>(
     HTML_CANDIDATE_WHITELIST.defaultVoidSlash,
   );
@@ -175,13 +229,14 @@ export default function HtmlFormatterPage() {
     useState<HtmlAttributeQuoteMode>(
       HTML_CANDIDATE_WHITELIST.defaultAttributeQuote,
     );
-  const [minifyComments, setMinifyComments] = useState<HtmlMinifyCommentMode>(
-    HTML_CANDIDATE_WHITELIST.defaultMinifyComments,
-  );
   const [optionalClosingTags, setOptionalClosingTags] =
     useState<HtmlOptionalClosingMode>(
       HTML_CANDIDATE_WHITELIST.defaultOptionalClosing,
     );
+  // JS-specific options
+  const [jsPreserveAsiNewlines, setJsPreserveAsiNewlines] = useState<boolean>(
+    CODE_CANDIDATE_WHITELIST.defaultJsPreserveAsiNewlines,
+  );
 
   // View-only toggles (never mutate output or copy/download bytes)
   const [inputWrap, setInputWrap] = useState(false);
@@ -192,25 +247,26 @@ export default function HtmlFormatterPage() {
 
   // Execution & feedback state
   const [isProcessing, setIsProcessing] = useState(false);
-  const [result, setResult] = useState<HtmlProcessResult | null>(null);
+  const [result, setResult] = useState<CodeProcessResult | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
-  const [cursorPos, setCursorPos] = useState<HtmlPosition>({
+  const [cursorPos, setCursorPos] = useState<CodePosition>({
     line: 1,
     column: 1,
   });
 
-  const controllerRef = useRef<HtmlTaskController | null>(null);
+  const controllerRef = useRef<CodeTaskController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const langBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const indentBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const advancedWrapRef = useRef<HTMLDivElement | null>(null);
   const samplesWrapRef = useRef<HTMLDivElement | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   if (controllerRef.current === null) {
-    controllerRef.current = new HtmlTaskController();
+    controllerRef.current = new CodeTaskController();
   }
 
   useEffect(() => {
@@ -255,6 +311,13 @@ export default function HtmlFormatterPage() {
     };
   }, [advancedOpen, samplesOpen]);
 
+  const langDisplay =
+    language === "css"
+      ? t("langCss")
+      : language === "js"
+        ? t("langJs")
+        : t("langHtml");
+
   const deferredInput = useDeferredValue(input);
   const inputStats = useMemo(
     () => measureTextStats(deferredInput),
@@ -271,8 +334,14 @@ export default function HtmlFormatterPage() {
 
   const highlightedTokens = useMemo(() => {
     if (!outputText || highlightDegraded) return null;
-    return tokenizeHtmlForHighlight(outputText);
-  }, [outputText, highlightDegraded]);
+    const outLang = result && result.ok ? result.language : language;
+    return tokenizeCodeForHighlight(outLang, outputText);
+  }, [outputText, highlightDegraded, result, language]);
+
+  const currentSamples = useMemo(
+    () => getSamplesForLanguage(language),
+    [language],
+  );
 
   const invalidateState = useCallback(() => {
     controllerRef.current?.invalidate();
@@ -284,7 +353,7 @@ export default function HtmlFormatterPage() {
   }, []);
 
   const runOperation = useCallback(
-    (operation: HtmlOperation, sourceOverride?: string) => {
+    (operation: CodeOperation, sourceOverride?: string) => {
       const textToRun = sourceOverride !== undefined ? sourceOverride : input;
       setFileError(null);
       setCopied(false);
@@ -292,13 +361,15 @@ export default function HtmlFormatterPage() {
       controllerRef.current?.submit(
         textToRun,
         {
+          language,
           operation,
           indent,
+          minifyComments,
           voidSlash,
           attributeWrap,
           attributeQuotes,
-          minifyComments,
           optionalClosingTags,
+          jsPreserveAsiNewlines,
         },
         {
           onStart: () => {
@@ -314,13 +385,44 @@ export default function HtmlFormatterPage() {
     },
     [
       input,
+      language,
       indent,
+      minifyComments,
       voidSlash,
       attributeWrap,
       attributeQuotes,
-      minifyComments,
       optionalClosingTags,
+      jsPreserveAsiNewlines,
     ],
+  );
+
+  const handleLanguageSelect = useCallback(
+    (next: CodeLanguage) => {
+      if (next === language) return;
+      setLanguage(next);
+      setAdvancedOpen(false);
+      setSamplesOpen(false);
+      invalidateState();
+    },
+    [language, invalidateState],
+  );
+
+  const handleLanguageKeyDown = useCallback(
+    (e: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      const langs = CODE_CANDIDATE_WHITELIST.languages;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        nextIdx = (currentIndex + 1) % langs.length;
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        nextIdx = (currentIndex - 1 + langs.length) % langs.length;
+      }
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        handleLanguageSelect(langs[nextIdx]);
+        langBtnRefs.current[nextIdx]?.focus();
+      }
+    },
+    [handleLanguageSelect],
   );
 
   const handleInputChange = useCallback(
@@ -344,7 +446,7 @@ export default function HtmlFormatterPage() {
   );
 
   const handleIndentSelect = useCallback(
-    (next: HtmlIndent) => {
+    (next: CodeIndent) => {
       if (next === indent) return;
       setIndent(next);
       invalidateState();
@@ -354,7 +456,7 @@ export default function HtmlFormatterPage() {
 
   const handleIndentKeyDown = useCallback(
     (e: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-      const options = HTML_CANDIDATE_WHITELIST.indentOptions;
+      const options = CODE_CANDIDATE_WHITELIST.indentOptions;
       let nextIdx = -1;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         nextIdx = (currentIndex + 1) % options.length;
@@ -371,23 +473,25 @@ export default function HtmlFormatterPage() {
   );
 
   const handleLoadSample = useCallback(
-    (sample: HtmlSampleItem) => {
+    (sample: CodeSampleItem) => {
       setInput(sample.content);
       setSamplesOpen(false);
       invalidateState();
       setCursorPos({ line: 1, column: 1 });
-      toast.success(t("toastSampleLoaded"));
+      toast.success(t("toastSampleLoaded", { lang: langDisplay }));
     },
-    [invalidateState, t],
+    [invalidateState, langDisplay, t],
   );
 
   const isDefaultConfig =
-    indent === HTML_CANDIDATE_WHITELIST.defaultIndent &&
+    indent === CODE_CANDIDATE_WHITELIST.defaultIndent &&
+    minifyComments === CODE_CANDIDATE_WHITELIST.defaultMinifyComments &&
     voidSlash === HTML_CANDIDATE_WHITELIST.defaultVoidSlash &&
     attributeWrap === HTML_CANDIDATE_WHITELIST.defaultAttributeWrap &&
     attributeQuotes === HTML_CANDIDATE_WHITELIST.defaultAttributeQuote &&
-    minifyComments === HTML_CANDIDATE_WHITELIST.defaultMinifyComments &&
-    optionalClosingTags === HTML_CANDIDATE_WHITELIST.defaultOptionalClosing;
+    optionalClosingTags === HTML_CANDIDATE_WHITELIST.defaultOptionalClosing &&
+    jsPreserveAsiNewlines ===
+      CODE_CANDIDATE_WHITELIST.defaultJsPreserveAsiNewlines;
 
   const isInitialClean =
     input.length === 0 &&
@@ -399,12 +503,15 @@ export default function HtmlFormatterPage() {
   const handleClear = useCallback(() => {
     controllerRef.current?.invalidate();
     setInput("");
-    setIndent(HTML_CANDIDATE_WHITELIST.defaultIndent);
+    setIndent(CODE_CANDIDATE_WHITELIST.defaultIndent);
+    setMinifyComments(CODE_CANDIDATE_WHITELIST.defaultMinifyComments);
     setVoidSlash(HTML_CANDIDATE_WHITELIST.defaultVoidSlash);
     setAttributeWrap(HTML_CANDIDATE_WHITELIST.defaultAttributeWrap);
     setAttributeQuotes(HTML_CANDIDATE_WHITELIST.defaultAttributeQuote);
-    setMinifyComments(HTML_CANDIDATE_WHITELIST.defaultMinifyComments);
     setOptionalClosingTags(HTML_CANDIDATE_WHITELIST.defaultOptionalClosing);
+    setJsPreserveAsiNewlines(
+      CODE_CANDIDATE_WHITELIST.defaultJsPreserveAsiNewlines,
+    );
     setIsProcessing(false);
     setResult(null);
     setFileError(null);
@@ -417,7 +524,7 @@ export default function HtmlFormatterPage() {
   }, [t]);
 
   const jumpToPosition = useCallback(
-    (pos: HtmlPosition) => {
+    (pos: CodePosition) => {
       const textarea = inputRef.current;
       if (!textarea) return;
       const start = positionToUtf16Offset(input, pos);
@@ -437,22 +544,36 @@ export default function HtmlFormatterPage() {
 
   const loadLocalFile = useCallback(
     (file: File) => {
-      if (file.size > HTML_TOOL_LIMITS.maxInputBytes) {
+      if (file.size > CODE_TOOL_LIMITS.maxInputBytes) {
         invalidateState();
         setFileError(
           t("errFileTooLarge", {
-            maxSize: formatByteSize(HTML_TOOL_LIMITS.maxInputBytes),
+            maxSize: formatByteSize(CODE_TOOL_LIMITS.maxInputBytes),
           }),
         );
         return;
       }
+      const detected = detectLanguageFromFilename(file.name);
       const reader = new FileReader();
       reader.onload = () => {
         if (typeof reader.result === "string") {
           setInput(reader.result);
           invalidateState();
           setCursorPos({ line: 1, column: 1 });
-          toast.success(t("toastFileLoaded"));
+          if (detected && detected !== language) {
+            setLanguage(detected);
+            const nextLangLabel =
+              detected === "css"
+                ? t("langCss")
+                : detected === "js"
+                  ? t("langJs")
+                  : t("langHtml");
+            toast.success(
+              t("toastFileLoadedSwitched", { lang: nextLangLabel }),
+            );
+          } else {
+            toast.success(t("toastFileLoaded"));
+          }
         } else {
           invalidateState();
           setFileError(t("errFileReadFailed"));
@@ -464,7 +585,7 @@ export default function HtmlFormatterPage() {
       };
       reader.readAsText(file, "utf-8");
     },
-    [invalidateState, t],
+    [invalidateState, language, t],
   );
 
   const handleFileChange = useCallback(
@@ -504,21 +625,24 @@ export default function HtmlFormatterPage() {
     try {
       await navigator.clipboard.writeText(outputText);
       setCopied(true);
-      toast.success(t("toastCopied"));
+      toast.success(t("toastCopied", { lang: langDisplay }));
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopied(false), 1800);
     } catch {
       toast.error(t("toastCopyFailed"));
     }
-  }, [outputText, t]);
+  }, [langDisplay, outputText, t]);
 
   const handleDownload = useCallback(() => {
     if (!outputText || !result || !result.ok) return;
+    const ext = languageExtension(result.language);
     const filename =
-      result.operation === "minify" ? "minified.html" : "formatted.html";
+      result.operation === "minify" ? `minified.${ext}` : `formatted.${ext}`;
     let url: string | null = null;
     try {
-      const blob = new Blob([outputText], { type: "text/html;charset=utf-8" });
+      const blob = new Blob([outputText], {
+        type: languageMimeType(result.language),
+      });
       url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -559,30 +683,32 @@ export default function HtmlFormatterPage() {
     [runOperation],
   );
 
-  // Error message builder (never exposes raw HTML input)
+  // Error message builder (never exposes raw code input)
   const errorBanner = useMemo(() => {
     if (fileError) {
       return {
         title: t("statusFileError"),
         message: fileError,
-        position: undefined as HtmlPosition | undefined,
+        position: undefined as CodePosition | undefined,
       };
     }
     if (!result || result.ok) return null;
     const err = result.error;
-    let title: string = t("statusErrorSyntax");
+    let title: string = t("statusErrorSyntax", { lang: langDisplay });
     if (err.category === "limit") title = t("statusErrorLimit");
     else if (err.category === "empty") title = t("statusErrorEmpty");
     else if (err.category === "capability") title = t("statusErrorCapability");
     else if (err.category === "runtime") title = t("statusErrorRuntime");
 
-    const key = htmlErrorCodeToI18nKey(err.code);
+    const key = codeErrorCodeToI18nKey(err.code);
     const message = t(key, {
       actualSize:
         err.actualBytes !== undefined ? formatByteSize(err.actualBytes) : "",
       maxSize: err.maxBytes !== undefined ? formatByteSize(err.maxBytes) : "",
-      maxDepth: err.maxDepth ?? HTML_TOOL_LIMITS.maxDepth,
-      maxNodes: err.maxNodes ?? HTML_TOOL_LIMITS.maxNodes,
+      maxDepth: err.maxDepth ?? CODE_TOOL_LIMITS.maxDepth,
+      maxNodes: err.maxNodes ?? CODE_TOOL_LIMITS.maxNodes,
+      maxTokens: err.maxTokens ?? CODE_TOOL_LIMITS.maxTokens,
+      delimiter: err.delimiter ?? "",
     });
 
     return {
@@ -590,42 +716,96 @@ export default function HtmlFormatterPage() {
       message,
       position: err.position,
     };
-  }, [fileError, result, t]);
+  }, [fileError, langDisplay, result, t]);
 
-  const kindLabel =
-    result && result.ok
-      ? result.stats.documentKind === "document"
+  const kindLabel = useMemo(() => {
+    if (!result || !result.ok) return "";
+    if (result.language === "html") {
+      return result.stats.documentKind === "document"
         ? t("kindDocument")
-        : t("kindFragment")
-      : "";
+        : t("kindFragment");
+    }
+    return result.language === "css" ? t("kindCss") : t("kindJs");
+  }, [result, t]);
 
-  const elemLabel =
-    result && result.ok
-      ? t(
-          result.stats.elementCount === 1
-            ? "statsElements"
-            : "statsElementsPlural",
-          { count: result.stats.elementCount },
-        )
-      : "";
+  const unitsLabel = useMemo(() => {
+    if (!result || !result.ok) return "";
+    const count = result.stats.unitCount;
+    if (result.language === "html") {
+      return t(count === 1 ? "statsElements" : "statsElementsPlural", {
+        count,
+      });
+    }
+    if (result.language === "css") {
+      return t(count === 1 ? "statsRules" : "statsRulesPlural", { count });
+    }
+    return t(count === 1 ? "statsStatements" : "statsStatementsPlural", {
+      count,
+    });
+  }, [result, t]);
 
-  const nonDefaultAdvancedCount =
-    (voidSlash !== HTML_CANDIDATE_WHITELIST.defaultVoidSlash ? 1 : 0) +
-    (attributeWrap !== HTML_CANDIDATE_WHITELIST.defaultAttributeWrap ? 1 : 0) +
-    (attributeQuotes !== HTML_CANDIDATE_WHITELIST.defaultAttributeQuote
-      ? 1
-      : 0) +
-    (minifyComments !== HTML_CANDIDATE_WHITELIST.defaultMinifyComments
-      ? 1
-      : 0) +
-    (optionalClosingTags !== HTML_CANDIDATE_WHITELIST.defaultOptionalClosing
-      ? 1
-      : 0);
+  const nonDefaultAdvancedCount = useMemo(() => {
+    let count = 0;
+    if (minifyComments !== CODE_CANDIDATE_WHITELIST.defaultMinifyComments) {
+      count += 1;
+    }
+    if (language === "html") {
+      if (voidSlash !== HTML_CANDIDATE_WHITELIST.defaultVoidSlash) count += 1;
+      if (attributeWrap !== HTML_CANDIDATE_WHITELIST.defaultAttributeWrap)
+        count += 1;
+      if (attributeQuotes !== HTML_CANDIDATE_WHITELIST.defaultAttributeQuote)
+        count += 1;
+      if (
+        optionalClosingTags !== HTML_CANDIDATE_WHITELIST.defaultOptionalClosing
+      ) {
+        count += 1;
+      }
+    } else if (language === "js") {
+      if (
+        jsPreserveAsiNewlines !==
+        CODE_CANDIDATE_WHITELIST.defaultJsPreserveAsiNewlines
+      ) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [
+    language,
+    minifyComments,
+    voidSlash,
+    attributeWrap,
+    attributeQuotes,
+    optionalClosingTags,
+    jsPreserveAsiNewlines,
+  ]);
+
+  const renderWarningText = useCallback(
+    (w: CodeWarning) => {
+      if (w.code === "OPTIONAL_CLOSING_TAG_OMITTED") {
+        return t("warningOptionalClosing", { tag: w.tagName ?? "" });
+      }
+      if (w.code === "JS_CONSERVATIVE_MINIFY") {
+        return t("warningJsConservativeMinify");
+      }
+      if (w.code === "JS_ASI_NEWLINE_PRESERVED") {
+        return t("warningJsAsiNewlinePreserved", { count: w.count ?? 0 });
+      }
+      return t("warningCssCalcSpacesPreserved", { count: w.count ?? 0 });
+    },
+    [t],
+  );
+
+  const advDialogTitle =
+    language === "css"
+      ? t("advTitleCss")
+      : language === "js"
+        ? t("advTitleJs")
+        : t("advTitleHtml");
 
   return (
     <ToolPageLayout
-      title={copy.tool("html-formatter", "name")}
-      description={copy.tool("html-formatter", "description")}
+      title={copy.tool("code-formatter", "name")}
+      description={copy.tool("code-formatter", "description")}
       className="hf-page"
     >
       <Toaster
@@ -641,6 +821,42 @@ export default function HtmlFormatterPage() {
           aria-label={t("toolLabel")}
         >
           <div className="hf-toolbar-group">
+            {/* Language radiogroup: HTML | CSS | JS */}
+            <div
+              className="hf-segmented"
+              role="radiogroup"
+              aria-label={t("languageLabel")}
+            >
+              {CODE_CANDIDATE_WHITELIST.languages.map((langOpt, idx) => {
+                const active = language === langOpt;
+                const label =
+                  langOpt === "css"
+                    ? t("langCss")
+                    : langOpt === "js"
+                      ? t("langJs")
+                      : t("langHtml");
+                return (
+                  <button
+                    key={langOpt}
+                    ref={(el) => {
+                      langBtnRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    tabIndex={active ? 0 : -1}
+                    className={`hf-segmented-btn${active ? " is-active" : ""}`}
+                    onClick={() => handleLanguageSelect(langOpt)}
+                    onKeyDown={(e) => handleLanguageKeyDown(e, idx)}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="hf-toolbar-divider" aria-hidden="true" />
+
             <button
               type="button"
               className="hf-btn hf-btn--primary"
@@ -689,7 +905,7 @@ export default function HtmlFormatterPage() {
               aria-label={t("indentLabel")}
               title={t("indentTooltip")}
             >
-              {HTML_CANDIDATE_WHITELIST.indentOptions.map((opt, idx) => {
+              {CODE_CANDIDATE_WHITELIST.indentOptions.map((opt, idx) => {
                 const active = indent === opt;
                 const label =
                   opt === "2spaces"
@@ -717,7 +933,7 @@ export default function HtmlFormatterPage() {
               })}
             </div>
 
-            {/* Advanced Options Popover */}
+            {/* Per-language Advanced Options Popover */}
             <div className="hf-popover-anchor" ref={advancedWrapRef}>
               <button
                 type="button"
@@ -746,68 +962,82 @@ export default function HtmlFormatterPage() {
                 <div
                   className="hf-popover hf-popover--left"
                   role="dialog"
-                  aria-label={t("advTitle")}
+                  aria-label={advDialogTitle}
                 >
-                  <div className="hf-popover-title">{t("advTitle")}</div>
+                  <div className="hf-popover-title">{advDialogTitle}</div>
 
-                  <label className="hf-popover-field">
-                    <span className="hf-popover-label">
-                      {t("advVoidSlashLabel")}
-                    </span>
-                    <select
-                      className="hf-select"
-                      value={voidSlash}
-                      onChange={(e) => {
-                        setVoidSlash(e.target.value as HtmlVoidSlashMode);
-                        invalidateState();
-                      }}
-                    >
-                      <option value="preserve">{t("advVoidPreserve")}</option>
-                      <option value="html5">{t("advVoidHtml5")}</option>
-                      <option value="xhtml">{t("advVoidXhtml")}</option>
-                    </select>
-                    <span className="hf-popover-hint">{t("advVoidHint")}</span>
-                  </label>
+                  {language === "html" && (
+                    <>
+                      <label className="hf-popover-field">
+                        <span className="hf-popover-label">
+                          {t("advVoidSlashLabel")}
+                        </span>
+                        <select
+                          className="hf-select"
+                          value={voidSlash}
+                          onChange={(e) => {
+                            setVoidSlash(e.target.value as HtmlVoidSlashMode);
+                            invalidateState();
+                          }}
+                        >
+                          <option value="preserve">
+                            {t("advVoidPreserve")}
+                          </option>
+                          <option value="html5">{t("advVoidHtml5")}</option>
+                          <option value="xhtml">{t("advVoidXhtml")}</option>
+                        </select>
+                        <span className="hf-popover-hint">
+                          {t("advVoidHint")}
+                        </span>
+                      </label>
 
-                  <label className="hf-popover-field">
-                    <span className="hf-popover-label">
-                      {t("advAttrWrapLabel")}
-                    </span>
-                    <select
-                      className="hf-select"
-                      value={attributeWrap}
-                      onChange={(e) => {
-                        setAttributeWrap(
-                          e.target.value as HtmlAttributeWrapMode,
-                        );
-                        invalidateState();
-                      }}
-                    >
-                      <option value="single-line">{t("advAttrSingle")}</option>
-                      <option value="multi-line">{t("advAttrMulti")}</option>
-                    </select>
-                  </label>
+                      <label className="hf-popover-field">
+                        <span className="hf-popover-label">
+                          {t("advAttrWrapLabel")}
+                        </span>
+                        <select
+                          className="hf-select"
+                          value={attributeWrap}
+                          onChange={(e) => {
+                            setAttributeWrap(
+                              e.target.value as HtmlAttributeWrapMode,
+                            );
+                            invalidateState();
+                          }}
+                        >
+                          <option value="single-line">
+                            {t("advAttrSingle")}
+                          </option>
+                          <option value="multi-line">
+                            {t("advAttrMulti")}
+                          </option>
+                        </select>
+                      </label>
 
-                  <label className="hf-popover-field">
-                    <span className="hf-popover-label">
-                      {t("advAttrQuoteLabel")}
-                    </span>
-                    <select
-                      className="hf-select"
-                      value={attributeQuotes}
-                      onChange={(e) => {
-                        setAttributeQuotes(
-                          e.target.value as HtmlAttributeQuoteMode,
-                        );
-                        invalidateState();
-                      }}
-                    >
-                      <option value="preserve">
-                        {t("advAttrQuotePreserve")}
-                      </option>
-                      <option value="double">{t("advAttrQuoteDouble")}</option>
-                    </select>
-                  </label>
+                      <label className="hf-popover-field">
+                        <span className="hf-popover-label">
+                          {t("advAttrQuoteLabel")}
+                        </span>
+                        <select
+                          className="hf-select"
+                          value={attributeQuotes}
+                          onChange={(e) => {
+                            setAttributeQuotes(
+                              e.target.value as HtmlAttributeQuoteMode,
+                            );
+                            invalidateState();
+                          }}
+                        >
+                          <option value="preserve">
+                            {t("advAttrQuotePreserve")}
+                          </option>
+                          <option value="double">
+                            {t("advAttrQuoteDouble")}
+                          </option>
+                        </select>
+                      </label>
+                    </>
+                  )}
 
                   <label className="hf-popover-field">
                     <span className="hf-popover-label">
@@ -818,47 +1048,88 @@ export default function HtmlFormatterPage() {
                       value={minifyComments}
                       onChange={(e) => {
                         setMinifyComments(
-                          e.target.value as HtmlMinifyCommentMode,
+                          e.target.value as CodeCommentMinifyMode,
                         );
                         invalidateState();
                       }}
                     >
                       <option value="remove">
-                        {t("advMinifyCommentsRemove")}
+                        {language === "html"
+                          ? t("advMinifyCommentsRemove")
+                          : t("advMinifyCommentsCodeRemove")}
                       </option>
-                      <option value="keep">{t("advMinifyCommentsKeep")}</option>
+                      <option value="keep">
+                        {t("advMinifyCommentsKeep")}
+                      </option>
                     </select>
                   </label>
 
-                  <label className="hf-popover-field">
-                    <span className="hf-popover-label">
-                      {t("advOptionalClosingLabel")}
-                    </span>
-                    <select
-                      className="hf-select"
-                      value={optionalClosingTags}
-                      onChange={(e) => {
-                        setOptionalClosingTags(
-                          e.target.value as HtmlOptionalClosingMode,
-                        );
-                        invalidateState();
-                      }}
-                    >
-                      <option value="warn">{t("advOptionalWarn")}</option>
-                      <option value="error">{t("advOptionalError")}</option>
-                    </select>
-                  </label>
+                  {language === "html" && (
+                    <>
+                      <label className="hf-popover-field">
+                        <span className="hf-popover-label">
+                          {t("advOptionalClosingLabel")}
+                        </span>
+                        <select
+                          className="hf-select"
+                          value={optionalClosingTags}
+                          onChange={(e) => {
+                            setOptionalClosingTags(
+                              e.target.value as HtmlOptionalClosingMode,
+                            );
+                            invalidateState();
+                          }}
+                        >
+                          <option value="warn">{t("advOptionalWarn")}</option>
+                          <option value="error">{t("advOptionalError")}</option>
+                        </select>
+                      </label>
+                      <div className="hf-popover-hint">
+                        {t("advInlineScriptHint")}
+                      </div>
+                    </>
+                  )}
 
-                  <div className="hf-popover-hint">
-                    {t("advInlineScriptHint")}
-                  </div>
+                  {language === "css" && (
+                    <div className="hf-popover-hint">{t("advCssSafeHint")}</div>
+                  )}
+
+                  {language === "js" && (
+                    <>
+                      <label className="hf-popover-field">
+                        <span className="hf-popover-label">
+                          {t("advJsAsiLabel")}
+                        </span>
+                        <select
+                          className="hf-select"
+                          value={jsPreserveAsiNewlines ? "preserve" : "compact"}
+                          onChange={(e) => {
+                            setJsPreserveAsiNewlines(
+                              e.target.value === "preserve",
+                            );
+                            invalidateState();
+                          }}
+                        >
+                          <option value="preserve">
+                            {t("advJsAsiPreserve")}
+                          </option>
+                          <option value="compact">
+                            {t("advJsAsiCompact")}
+                          </option>
+                        </select>
+                      </label>
+                      <div className="hf-popover-hint">
+                        {t("advJsSafeHint")}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
             </div>
           </div>
 
           <div className="hf-toolbar-group">
-            {/* Samples dropdown (never auto-loaded) */}
+            {/* Per-language Samples dropdown (never auto-loaded) */}
             <div className="hf-popover-anchor" ref={samplesWrapRef}>
               <button
                 type="button"
@@ -876,7 +1147,7 @@ export default function HtmlFormatterPage() {
               </button>
               {samplesOpen && (
                 <div className="hf-menu" role="menu">
-                  {HTML_TOOL_SAMPLES.map((sample) => (
+                  {currentSamples.map((sample) => (
                     <button
                       key={sample.id}
                       type="button"
@@ -891,7 +1162,7 @@ export default function HtmlFormatterPage() {
               )}
             </div>
 
-            <ToolHelpButton toolId="html-formatter" />
+            <ToolHelpButton toolId="code-formatter" />
           </div>
         </div>
 
@@ -906,7 +1177,7 @@ export default function HtmlFormatterPage() {
                   aria-hidden="true"
                 />
                 <span className="hf-feedback-message">
-                  {t("statusProcessing")}
+                  {t("statusProcessing", { lang: langDisplay })}
                 </span>
               </div>
             </div>
@@ -977,18 +1248,18 @@ export default function HtmlFormatterPage() {
                   {result.operation === "format"
                     ? t("statusValidFormat", {
                         kind: kindLabel,
-                        elems: elemLabel,
+                        units: unitsLabel,
                         ms: result.stats.durationMs,
                       })
                     : result.operation === "minify"
                       ? t("statusValidMinify", {
                           kind: kindLabel,
-                          elems: elemLabel,
+                          units: unitsLabel,
                           ms: result.stats.durationMs,
                         })
                       : t("statusValidValidate", {
                           kind: kindLabel,
-                          elems: elemLabel,
+                          units: unitsLabel,
                           depth: result.stats.maxDepth,
                           ms: result.stats.durationMs,
                         })}
@@ -1041,33 +1312,33 @@ export default function HtmlFormatterPage() {
               <div className="hf-warnings-list">
                 {result.warnings.map((w, idx) => (
                   <div
-                    key={`${w.tagName}-${w.position.line}-${w.position.column}-${idx}`}
+                    key={`${w.code}-${w.tagName ?? ""}-${w.position?.line ?? 0}-${idx}`}
                     className="hf-warning-item"
                   >
-                    <button
-                      type="button"
-                      className="hf-pos-btn"
-                      title={t("jumpToPositionTitle", {
-                        line: w.position.line,
-                        column: w.position.column,
-                      })}
-                      aria-label={t("jumpToPositionAria", {
-                        line: w.position.line,
-                        column: w.position.column,
-                      })}
-                      onClick={() => jumpToPosition(w.position)}
-                    >
-                      <Crosshair size={11} aria-hidden="true" />
-                      <span>
-                        {t("positionLabel", {
+                    {w.position && (
+                      <button
+                        type="button"
+                        className="hf-pos-btn"
+                        title={t("jumpToPositionTitle", {
                           line: w.position.line,
                           column: w.position.column,
                         })}
-                      </span>
-                    </button>
-                    <span>
-                      {t("warningOptionalClosing", { tag: w.tagName })}
-                    </span>
+                        aria-label={t("jumpToPositionAria", {
+                          line: w.position.line,
+                          column: w.position.column,
+                        })}
+                        onClick={() => jumpToPosition(w.position!)}
+                      >
+                        <Crosshair size={11} aria-hidden="true" />
+                        <span>
+                          {t("positionLabel", {
+                            line: w.position.line,
+                            column: w.position.column,
+                          })}
+                        </span>
+                      </button>
+                    )}
+                    <span>{renderWarningText(w)}</span>
                   </div>
                 ))}
               </div>
@@ -1077,7 +1348,7 @@ export default function HtmlFormatterPage() {
 
         {/* Dual-pane workspace (Zero Layout Shift) */}
         <div className="hf-workspace">
-          {/* Left pane: Raw HTML Input */}
+          {/* Left pane: Raw Code Input */}
           <div
             className={`hf-pane${isDragOver ? " hf-pane--dragover" : ""}`}
             onDragOver={handleDragOver}
@@ -1086,7 +1357,9 @@ export default function HtmlFormatterPage() {
           >
             <div className="hf-pane-header">
               <div className="hf-pane-heading">
-                <span className="hf-pane-title">{t("inputTitle")}</span>
+                <span className="hf-pane-title">
+                  {t("inputTitle", { lang: langDisplay })}
+                </span>
                 <span className="hf-pane-cursor">
                   {t("cursorPosition", {
                     line: cursorPos.line,
@@ -1098,7 +1371,7 @@ export default function HtmlFormatterPage() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".html,.htm,.txt,text/html,text/plain"
+                  accept=".html,.htm,.css,.js,.mjs,.cjs,.txt,text/html,text/css,text/javascript,text/plain"
                   className="hf-file-input"
                   onChange={handleFileChange}
                 />
@@ -1139,7 +1412,7 @@ export default function HtmlFormatterPage() {
               autoCapitalize="off"
               autoComplete="off"
               autoCorrect="off"
-              aria-label={t("inputTitle")}
+              aria-label={t("inputTitle", { lang: langDisplay })}
             />
 
             <div className="hf-pane-footer">
@@ -1149,16 +1422,18 @@ export default function HtmlFormatterPage() {
                 {t("statsLines", { count: inputStats.lines })}
               </span>
               <span>
-                {formatByteSize(HTML_TOOL_LIMITS.maxInputBytes)} max
+                {formatByteSize(CODE_TOOL_LIMITS.maxInputBytes)} max
               </span>
             </div>
           </div>
 
-          {/* Right pane: Read-only HTML Output */}
+          {/* Right pane: Read-only Output */}
           <div className="hf-pane">
             <div className="hf-pane-header">
               <div className="hf-pane-heading">
-                <span className="hf-pane-title">{t("outputTitle")}</span>
+                <span className="hf-pane-title">
+                  {t("outputTitle", { lang: langDisplay })}
+                </span>
                 {result && result.ok && (
                   <span className="hf-pane-badge">
                     {result.operation === "format"
@@ -1217,7 +1492,13 @@ export default function HtmlFormatterPage() {
                   onClick={handleDownload}
                 >
                   <Download size={13} aria-hidden="true" />
-                  <span>{t("actionDownload")}</span>
+                  <span>
+                    {t("actionDownload", {
+                      ext: languageExtension(
+                        result && result.ok ? result.language : language,
+                      ),
+                    })}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1226,7 +1507,7 @@ export default function HtmlFormatterPage() {
               className={`hf-output-viewer${
                 outputWrap ? " hf-output-viewer--wrap" : ""
               }`}
-              aria-label={t("outputTitle")}
+              aria-label={t("outputTitle", { lang: langDisplay })}
               aria-readonly="true"
               tabIndex={0}
             >
@@ -1252,7 +1533,7 @@ export default function HtmlFormatterPage() {
                   {errorBanner
                     ? t("outputErrorPlaceholder")
                     : result && result.ok && result.operation === "validate"
-                      ? t("outputValidatedPlaceholder")
+                      ? t("outputValidatedPlaceholder", { lang: langDisplay })
                       : t("outputEmptyPlaceholder")}
                 </span>
               )}

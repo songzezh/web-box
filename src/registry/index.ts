@@ -732,26 +732,32 @@ export const tools: ToolDefinition[] = [
     ],
   },
   {
-    id: "html-formatter",
+    id: "code-formatter",
     icon: "html",
-    name: "HTML Formatter & Minifier",
+    name: "HTML / CSS / JS Formatter & Minifier",
     description:
-      "Format, safely minify, and structurally validate HTML5 documents or fragments purely in browser memory without DOMParser, innerHTML, script execution, or external requests.",
+      "Format, safely minify, and validate HTML5, CSS, and JavaScript purely in browser memory without DOMParser, innerHTML, eval, code execution, or external requests.",
     categoryId: "data-format",
-    path: "/tools/html-formatter",
+    path: "/tools/code-formatter",
     status: "available",
     tags: [
       "html",
       "html5",
+      "css",
+      "js",
+      "javascript",
       "format",
+      "beautify",
       "minify",
       "validate",
       "svg",
       "fragment",
       "doctype",
       "HTML格式化",
-      "HTML压缩",
-      "HTML校验",
+      "CSS格式化",
+      "JS格式化",
+      "代码压缩美化",
+      "前端代码",
     ],
   },
   {
@@ -1802,7 +1808,9 @@ export const getToolById = (id: string) =>
           ? "color-palette"
           : id === "timezone-converter"
             ? "world-clock"
-            : id),
+            : id === "html-formatter"
+              ? "code-formatter"
+              : id),
   );
 /**
  * Find an internal category; absent IDs yield undefined.
