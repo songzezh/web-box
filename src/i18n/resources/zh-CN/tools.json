@@ -51,6 +51,8 @@
   "uuid-generator.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 批量生成 UUID v4、时间有序 UUID v7、ULID、NanoID 与自定义随机 ID，支持多格式导出与 UUID/ULID 校验解析。",
   "password-generator.name": "密码生成器",
   "password-generator.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 无模偏差采样与 Fisher-Yates 洗牌批量生成随机密码、口令短语与数字 PIN，支持防窥掩码、字符高亮与纯本地理论熵值评估。",
+  "random-data.name": "随机数据生成",
+  "random-data.description": "纯浏览器本地内存批量生成结构化无害 Mock 测试数据，支持 Web Crypto CSPRNG 真随机与确定性 Seed 可复现模式、表格直观预览及 JSON / JSONL / CSV / SQL 多格式导出。",
   "world-clock.name": "世界时钟与时区",
   "world-clock.description": "全球主要城市实时看板、昼夜与工作时段标识、夏令时自动检测、24 小时时间轴拖拽换算、支持 DST 缺口/歧义处理的精确 IANA 时区转换及一键复制本地/ISO-8601/Unix 时间。",
   "unix-timestamp.name": "Unix 时间戳转换",

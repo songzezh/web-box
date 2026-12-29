@@ -41,6 +41,7 @@ import {
   Ampersand,
   KeyRound,
   Rows3,
+  Dices,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -84,4 +85,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "html-entity": Ampersand,
   "base32-base58": KeyRound,
   ndjson: Rows3,
+  dices: Dices,
 };

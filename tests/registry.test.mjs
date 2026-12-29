@@ -20,7 +20,10 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 41);
+  assert.equal(statistics.available, 42);
+  assert.equal(getToolById("random-data")?.path, "/tools/random-data");
+  assert.equal(getToolById("random-data")?.categoryId, "security-random");
+  assert.equal(getToolById("random-data")?.status, "available");
   assert.equal(getToolById("base32-base58")?.path, "/tools/base32-base58");
   assert.equal(getToolById("base32-base58")?.categoryId, "encode-convert");
   assert.equal(getToolById("base32-base58")?.status, "available");

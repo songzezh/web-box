@@ -60,7 +60,8 @@ export type ToolIcon =
   | "html"
   | "html-entity"
   | "base32-base58"
-  | "ndjson";
+  | "ndjson"
+  | "dices";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -965,6 +966,32 @@ export const tools: ToolDefinition[] = [
       "密码生成",
       "随机密码",
       "口令短语",
+    ],
+  },
+  {
+    id: "random-data",
+    icon: "dices",
+    name: "Random Data Generator",
+    description:
+      "Generate structured synthetic mock datasets purely in browser memory with Web Crypto CSPRNG or reproducible deterministic Seed PRNG, interactive table preview, and JSON / JSONL / RFC 4180 CSV / SQL INSERT export.",
+    categoryId: "security-random",
+    path: "/tools/random-data",
+    status: "available",
+    tags: [
+      "security",
+      "random",
+      "mock",
+      "fixture",
+      "synthetic",
+      "seed",
+      "json",
+      "jsonl",
+      "csv",
+      "sql",
+      "csprng",
+      "随机数据",
+      "测试数据",
+      "Mock数据",
     ],
   },
   {

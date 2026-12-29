@@ -135,6 +135,9 @@ const IdGeneratorPage = lazy(
 const PasswordGeneratorPage = lazy(
   () => import("./features/password-generator/PasswordGeneratorPage"),
 );
+const RandomDataGeneratorPage = lazy(
+  () => import("./features/random-data/RandomDataGeneratorPage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -197,6 +200,7 @@ function ToolPage() {
   if (tool.id === "hash-calculator") return <HashCalculatorPage />;
   if (tool.id === "uuid-generator") return <IdGeneratorPage />;
   if (tool.id === "password-generator") return <PasswordGeneratorPage />;
+  if (tool.id === "random-data") return <RandomDataGeneratorPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
