@@ -165,5 +165,7 @@
   "hash-compare.name": "哈希结果比较",
   "hash-compare.description": "纯浏览器本地内存执行双哈希摘要恒定时间比对与批量校验清单（GNU SHA256SUMS / BSD）差异对比，支持 Hex / 冒号指纹 / Base64 / Base64URL / SRI 跨编码自动归一化等价识别、字节/比特级差异定位、汉明距离诊断及 JSON/CSV 报告导出。",
   "random-string.name": "随机字符串生成",
-  "random-string.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 批量生成密码学安全随机字符串、模板掩码串与精确位宽字节令牌，支持按 Unicode 码点自动去重的自定义字符集、前后缀分段包裹、透明理论熵值评估、防窥掩码与多格式导出。"
+  "random-string.description": "纯浏览器本地内存基于 Web Crypto CSPRNG 批量生成密码学安全随机字符串、模板掩码串与精确位宽字节令牌，支持按 Unicode 码点自动去重的自定义字符集、前后缀分段包裹、透明理论熵值评估、防窥掩码与多格式导出。",
+  "date-diff.name": "日期差 / 工作日计算",
+  "date-diff.description": "纯浏览器本地计算起止日期自然日差（含年/月/日跨度、ISO 周数与星期分布）、工作日数量（支持含头含尾口径、可配置周末及纯本地自定义节假日与调休补班冲突校验）、基准日期加减工作日推算，以及摘要复制与 JSON/CSV 导出。"
 }

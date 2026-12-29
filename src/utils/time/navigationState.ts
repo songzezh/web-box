@@ -12,7 +12,11 @@ export const MIN_SAFE_TIME_INSTANT_MS = -62_135_596_800_000;
 /** 9999-12-31T23:59:59.999Z */
 export const MAX_SAFE_TIME_INSTANT_MS = 253_402_300_799_999;
 
-export type TimeToolSourceId = "unix-timestamp" | "world-clock" | "cron-parser";
+export type TimeToolSourceId =
+  | "unix-timestamp"
+  | "world-clock"
+  | "cron-parser"
+  | "date-diff";
 
 export interface TimeToolLinkState {
   /** Unix timestamp in milliseconds (finite number within JS Date & 0001–9999 safe range). */
@@ -27,6 +31,7 @@ const VALID_SOURCE_TOOLS = new Set<string>([
   "unix-timestamp",
   "world-clock",
   "cron-parser",
+  "date-diff",
 ]);
 
 /**

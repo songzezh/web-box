@@ -20,7 +20,7 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 48);
+  assert.equal(statistics.available, 49);
   assert.equal(getToolById("random-string")?.path, "/tools/random-string");
   assert.equal(
     getToolById("random-string")?.categoryId,
@@ -212,6 +212,9 @@ test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(getToolById("cron-parser")?.path, "/tools/cron-parser");
   assert.equal(getToolById("cron-parser")?.categoryId, "time-schedule");
   assert.equal(getToolById("cron-parser")?.status, "available");
+  assert.equal(getToolById("date-diff")?.path, "/tools/date-diff");
+  assert.equal(getToolById("date-diff")?.categoryId, "time-schedule");
+  assert.equal(getToolById("date-diff")?.status, "available");
   assert.equal(getToolById("qr-code")?.path, "/tools/qr-code");
   assert.equal(getToolById("qr-code")?.categoryId, "design");
   assert.equal(getToolById("qr-code")?.status, "available");

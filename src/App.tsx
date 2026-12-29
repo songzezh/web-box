@@ -165,6 +165,9 @@ const UnixTimestampPage = lazy(
 const CronParserPage = lazy(
   () => import("./features/cron-parser/CronParserPage"),
 );
+const DateDiffPage = lazy(
+  () => import("./features/date-diff/DateDiffPage"),
+);
 const QrCodeGeneratorPage = lazy(
   () => import("./features/qr-code/QrCodeGeneratorPage"),
 );
@@ -227,6 +230,7 @@ function ToolPage() {
   if (tool.id === "random-string") return <RandomStringGeneratorPage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
+  if (tool.id === "date-diff") return <DateDiffPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;
   return (
     <ToolPageLayout

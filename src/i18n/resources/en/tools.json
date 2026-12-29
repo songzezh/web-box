@@ -165,5 +165,7 @@
   "hash-compare.name": "Hash Result Comparison",
   "hash-compare.description": "Compare two hash digests or batch checksum manifests (GNU SHA256SUMS / BSD) purely in browser memory using constant-time byte comparison, cross-encoding normalization (Hex, colon fingerprint, Base64, Base64URL, W3C SRI), byte/bit-level mismatch diagnostics with Hamming distance, and JSON/CSV diff export.",
   "random-string.name": "Random String Generator",
-  "random-string.description": "Generate cryptographically secure random strings, pattern-masked codes, and exact byte-width secret tokens in batch purely in browser memory using Web Crypto CSPRNG, Unicode code-point deduplication, transparent theoretical entropy assessment, and multi-format export."
+  "random-string.description": "Generate cryptographically secure random strings, pattern-masked codes, and exact byte-width secret tokens in batch purely in browser memory using Web Crypto CSPRNG, Unicode code-point deduplication, transparent theoretical entropy assessment, and multi-format export.",
+  "date-diff.name": "Date Diff & Workday Calculator",
+  "date-diff.description": "Calculate exact DST-free calendar day spans, week/month/year decompositions, weekday distributions, and workdays with configurable weekends, pure-local custom holidays/makeup workdays with conflict detection, business-day date offsetting, and JSON/CSV export."
 }

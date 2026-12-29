@@ -58,11 +58,12 @@ export default function UnixTimestampPage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // One-time pure in-memory route state from T-46 World Clock or T-18 Cron Parser (initialized synchronously on mount)
+  // One-time pure in-memory route state from T-46 World Clock, T-18 Cron Parser, or T-45 Date Diff
   const initialIncomingLink =
     isValidTimeToolLinkState(location.state) &&
     (location.state.sourceTool === "world-clock" ||
-      location.state.sourceTool === "cron-parser")
+      location.state.sourceTool === "cron-parser" ||
+      location.state.sourceTool === "date-diff")
       ? location.state
       : null;
 
@@ -77,12 +78,13 @@ export default function UnixTimestampPage() {
   );
   const [tsZone, setTsZone] = useState<TimestampZone>("UTC");
   const [linkedSource, setLinkedSource] = useState<{
-    tool: "world-clock" | "cron-parser";
+    tool: "world-clock" | "cron-parser" | "date-diff";
     label: string;
   } | null>(() =>
     initialIncomingLink &&
     (initialIncomingLink.sourceTool === "world-clock" ||
-      initialIncomingLink.sourceTool === "cron-parser")
+      initialIncomingLink.sourceTool === "cron-parser" ||
+      initialIncomingLink.sourceTool === "date-diff")
       ? {
           tool: initialIncomingLink.sourceTool,
           label: initialIncomingLink.sourceLabel ?? "",
@@ -103,7 +105,8 @@ export default function UnixTimestampPage() {
     if (
       isValidTimeToolLinkState(location.state) &&
       (location.state.sourceTool === "world-clock" ||
-        location.state.sourceTool === "cron-parser")
+        location.state.sourceTool === "cron-parser" ||
+        location.state.sourceTool === "date-diff")
     ) {
       navigate(location.pathname, { replace: true, state: null });
     }
@@ -333,11 +336,17 @@ export default function UnixTimestampPage() {
                             label: linkedSource.label,
                           })
                         : label("fromCronParser")
-                      : linkedSource.label
-                        ? label("fromWorldClockWithLabel", {
-                            label: linkedSource.label,
-                          })
-                        : label("fromWorldClock")}
+                      : linkedSource.tool === "date-diff"
+                        ? linkedSource.label
+                          ? label("fromDateDiffWithLabel", {
+                              label: linkedSource.label,
+                            })
+                          : label("fromDateDiff")
+                        : linkedSource.label
+                          ? label("fromWorldClockWithLabel", {
+                              label: linkedSource.label,
+                            })
+                          : label("fromWorldClock")}
                   </span>
                 )}
               </div>

@@ -66,7 +66,8 @@ export type ToolIcon =
   | "passphrase"
   | "password-strength"
   | "hash-compare"
-  | "random-string";
+  | "random-string"
+  | "calendar-range";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1227,6 +1228,33 @@ export const tools: ToolDefinition[] = [
       "dst",
       "定时任务",
       "表达式解析",
+    ],
+  },
+  {
+    id: "date-diff",
+    icon: "calendar-range",
+    name: "Date Diff & Workday Calculator",
+    description:
+      "Calculate exact DST-free calendar day spans, week/month/year decompositions, weekday distributions, and workdays with configurable weekends, pure-local custom holidays/makeup workdays with conflict detection, business-day date offsetting, and JSON/CSV export.",
+    categoryId: "time-schedule",
+    path: "/tools/date-diff",
+    status: "available",
+    tags: [
+      "time",
+      "date",
+      "date-diff",
+      "workday",
+      "business-days",
+      "calendar",
+      "holiday",
+      "makeup",
+      "iso-week",
+      "dst",
+      "日期差",
+      "工作日计算",
+      "节假日",
+      "调休",
+      "日期推算",
     ],
   },
   {

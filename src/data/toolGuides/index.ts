@@ -52,6 +52,7 @@ import { keyboardShortcutsGuide } from "./guides/keyboardShortcuts";
 import { worldClockGuide } from "./guides/worldClock";
 import { unixTimestampGuide } from "./guides/unixTimestamp";
 import { cronParserGuide } from "./guides/cronParser";
+import { dateDiffGuide } from "./guides/dateDiff";
 import {
   designPromptSkillGuide,
   developmentPromptSkillGuide,
@@ -106,6 +107,7 @@ export const toolGuideEntries: readonly LocalizedToolGuide[] = [
   worldClockGuide,
   unixTimestampGuide,
   cronParserGuide,
+  dateDiffGuide,
   keyboardShortcutsGuide,
   commandCheatsheetGuide,
   developmentPromptSkillGuide,

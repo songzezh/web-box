@@ -46,6 +46,7 @@ import {
   Gauge,
   GitCompareArrows,
   Shuffle,
+  CalendarRange,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -95,4 +96,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   "password-strength": Gauge,
   "hash-compare": GitCompareArrows,
   "random-string": Shuffle,
+  "calendar-range": CalendarRange,
 };

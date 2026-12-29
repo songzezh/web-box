@@ -1,0 +1,944 @@
+/*
+ * Date Diff & Workday Calculator (T-45) — DESIGN.md (NOUSAKU Borderless Tonal Edition)
+ * Single-row compact toolbar (<= 44px), fixed font-weight on segmented controls,
+ * tabular-nums monospace metrics, scrollbar-gutter: stable, zero layout jitter.
+ */
+
+.dd-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  scrollbar-gutter: stable;
+}
+
+/* Compact single-row toolbar (<= 44px on desktop) */
+.dd-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  max-height: 44px;
+  padding: 2px 0 6px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dd-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.dd-toolbar-left,
+.dd-toolbar-center,
+.dd-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Segmented controls (outer --radius-md, inner --radius-sm, fixed font-weight) */
+.dd-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  height: 30px;
+  gap: 2px;
+}
+
+.dd-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.dd-seg-btn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.dd-seg-btn.is-active {
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.dd-seg-btn:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+/* Compact selects & buttons */
+.dd-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dd-select-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.dd-select {
+  height: 30px;
+  padding: 0 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  outline: none;
+}
+
+.dd-select:focus {
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.dd-btn:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.dd-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.dd-btn:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.dd-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-cta);
+}
+
+.dd-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.dd-btn-sm {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.dd-btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.dd-btn-ghost:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Examples Dropdown */
+.dd-dropdown {
+  position: relative;
+}
+
+.dd-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 45;
+  min-width: 280px;
+  padding: 4px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dd-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dd-dropdown-item:hover {
+  background: var(--color-surface);
+}
+
+/* Status & Error Banners */
+.dd-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+
+.dd-banner-status {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dd-banner-error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.dd-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dd-banner-icon {
+  flex-shrink: 0;
+}
+
+.dd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dd-badge-neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.dd-badge-accent {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: var(--color-primary);
+}
+
+.dd-badge-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.dd-badge-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.dd-badge-error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.dd-conflict-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.dd-conflict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-error);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+
+.dd-jump-btn {
+  border: none;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-error);
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dd-jump-btn:hover {
+  background: var(--color-surface);
+}
+
+/* Main two-column grid */
+.dd-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .dd-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dd-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  min-width: 0;
+  width: 100%;
+  scrollbar-gutter: stable;
+}
+
+/* Date input groups */
+.dd-date-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .dd-date-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dd-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dd-field-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.dd-quick-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dd-quick-btn {
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.dd-quick-btn:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.dd-date-combo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dd-input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13.5px;
+  font-weight: 400;
+  outline: none;
+}
+
+.dd-input:focus {
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.dd-input.has-error {
+  box-shadow: inset 0 -1px 0 0 var(--color-error);
+}
+
+.dd-native-picker {
+  width: 36px;
+  height: 36px;
+  padding: 0 4px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.dd-native-picker:focus {
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+/* Offset controls */
+.dd-offset-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 520px) {
+  .dd-offset-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Custom Weekend 7-day bar */
+.dd-weekend-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.dd-weekend-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dd-weekend-bar-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.dd-weekend-bar-hint {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.dd-weekday-toggles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.dd-day-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.dd-day-toggle:hover {
+  background: var(--color-surface-muted);
+}
+
+.dd-day-toggle.is-rest {
+  background: color-mix(in srgb, var(--color-primary) 16%, var(--color-bg));
+  color: var(--color-primary);
+}
+
+.dd-day-toggle-role {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+/* Collapsible Custom Exceptions Section */
+.dd-exceptions-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.dd-exceptions-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dd-exceptions-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dd-exceptions-notice {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.dd-exceptions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .dd-exceptions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dd-exception-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dd-exception-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dd-exception-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.dd-textarea-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  transition: background-color 120ms ease;
+}
+
+.dd-textarea-wrap.is-dragover {
+  background: var(--color-drop-bg);
+}
+
+.dd-textarea {
+  width: 100%;
+  min-width: 0;
+  height: 132px;
+  padding: 8px 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  scrollbar-gutter: stable;
+}
+
+.dd-textarea:focus {
+  box-shadow: inset 0 -1px 0 0 var(--color-primary);
+}
+
+.dd-textarea.has-error {
+  box-shadow: inset 0 -1px 0 0 var(--color-error);
+}
+
+.dd-exception-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* Right Column: Results */
+.dd-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  min-height: 220px;
+}
+
+.dd-empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.dd-empty-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* KPI Row */
+.dd-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dd-kpi-grid.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .dd-kpi-grid,
+  .dd-kpi-grid.is-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dd-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.dd-kpi-label {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-kpi-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-kpi-value.is-accent {
+  color: var(--color-primary);
+}
+
+.dd-kpi-sub {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+/* Detail Sections */
+.dd-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.dd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dd-section-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.dd-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dd-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius-xs);
+  flex-wrap: wrap;
+}
+
+.dd-kv-key {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.dd-kv-val-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dd-kv-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--color-text);
+}
+
+.dd-dst-note {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.dd-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dd-link-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-surface-muted);
+}
+
+/* Weekday Distribution Grid */
+.dd-weekday-dist {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .dd-weekday-dist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dd-weekday-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  background: var(--color-surface);
+  border-radius: var(--radius-xs);
+}
+
+.dd-weekday-cell.is-rest {
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+.dd-weekday-name {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.dd-weekday-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.dd-weekday-role {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+/* Exception Hits Table */
+.dd-hits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.dd-hit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.dd-hit-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.dd-hit-note {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+/* Export Footer Bar */
+.dd-export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Mobile touch-target accessibility */
+@media (max-width: 768px) {
+  .dd-toolbar {
+    max-height: none;
+  }
+
+  .dd-btn,
+  .dd-select,
+  .dd-seg-btn {
+    min-height: 40px;
+  }
+
+  .dd-segmented {
+    height: auto;
+  }
+}

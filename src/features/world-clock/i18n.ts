@@ -73,6 +73,7 @@ const EN_MESSAGES = {
   workingHoursLabel: "09:00–18:00",
   fromTimestampTool: "From Unix Timestamp",
   fromCronTool: "From Cron Parser",
+  fromDateDiffTool: "From Date Diff",
   openInTimestamp: "Open in Unix Timestamp",
 } as const;
 
@@ -145,6 +146,7 @@ const ZH_MESSAGES: Record<WorldClockMessageKey, string> = {
   workingHoursLabel: "09:00–18:00",
   fromTimestampTool: "来自时间戳工具",
   fromCronTool: "来自 Cron 解析",
+  fromDateDiffTool: "来自日期差计算",
   openInTimestamp: "在时间戳工具打开",
 };
 
