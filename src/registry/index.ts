@@ -62,7 +62,8 @@ export type ToolIcon =
   | "base32-base58"
   | "ndjson"
   | "dices"
-  | "hmac";
+  | "hmac"
+  | "passphrase";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1054,6 +1055,30 @@ export const tools: ToolDefinition[] = [
       "文件校验",
       "校验和",
       "完整性验证",
+    ],
+  },
+  {
+    id: "passphrase-generator",
+    icon: "passphrase",
+    name: "Passphrase Generator",
+    description:
+      "Generate cryptographically secure Diceware passphrases purely in browser memory with self-hosted lazy-loaded EFF Large (7,776) & Short (1,296) wordlists, custom wordlists, unbiased CSPRNG sampling, itemised theoretical entropy breakdown, and offline physical dice lookup.",
+    categoryId: "security-random",
+    path: "/tools/passphrase-generator",
+    status: "available",
+    tags: [
+      "security",
+      "random",
+      "passphrase",
+      "diceware",
+      "eff",
+      "wordlist",
+      "csprng",
+      "entropy",
+      "dice",
+      "密码短语",
+      "口令短语",
+      "骰子查词",
     ],
   },
   {

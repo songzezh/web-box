@@ -42,6 +42,7 @@ declare module "i18next" {
       hashTool: typeof import("../features/hash-calculator/i18n").en;
       uuidGenerator: typeof import("../features/uuid-generator/i18n").en;
       passwordGenerator: typeof import("../features/password-generator/i18n").en;
+      passphraseGenerator: typeof import("../features/passphrase-generator/i18n").en;
       randomData: typeof import("../features/random-data/i18n").en;
       frontendSpecs: typeof import("../features/frontend-specs/i18n").en;
       typography: typeof import("../features/typography/i18n").en;

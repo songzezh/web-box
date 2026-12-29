@@ -157,5 +157,7 @@
   "frontend-specs.name": "Frontend Specs",
   "frontend-specs.description": "Living native HTML/CSS/JS interaction specs, UI components, and engineering mechanisms with isolated iframe theming and Design.md bridge.",
   "qr-code.name": "QR Code Generator (Local)",
-  "qr-code.description": "Generate ISO/IEC 18004 QR codes for text, URLs, and Wi-Fi networks purely in browser memory with L/M/Q/H error correction, scanability contrast & quiet-zone checks, and local PNG/SVG export."
+  "qr-code.description": "Generate ISO/IEC 18004 QR codes for text, URLs, and Wi-Fi networks purely in browser memory with L/M/Q/H error correction, scanability contrast & quiet-zone checks, and local PNG/SVG export.",
+  "passphrase-generator.name": "Passphrase Generator",
+  "passphrase-generator.description": "Generate cryptographically secure Diceware passphrases purely in browser memory with self-hosted lazy-loaded EFF Large (7,776) & Short (1,296) wordlists, custom wordlists, unbiased CSPRNG sampling, itemised theoretical entropy breakdown, and offline physical dice lookup."
 }

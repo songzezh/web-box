@@ -42,6 +42,7 @@ import {
   KeyRound,
   Rows3,
   Dices,
+  BookKey,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -87,4 +88,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   ndjson: Rows3,
   dices: Dices,
   hmac: KeyRound,
+  passphrase: BookKey,
 };
