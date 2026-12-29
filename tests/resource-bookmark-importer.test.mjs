@@ -38,7 +38,7 @@ test("built-in usage scope JSON files preserve complete hierarchy and all links 
   assert.equal(RESOURCE_SCOPES.length, 4);
   assert.deepEqual(
     RESOURCE_SCOPES.map((s) => s.id),
-    ["daily-life", "software-engineer", "photographer", "video-editing"],
+    ["daily-life", "software-engineering", "photographer", "video-editing"],
   );
 
   const daily = countScopeStats([dailyLifeScope]);
@@ -283,10 +283,10 @@ test("4-level Chrome Bookmarks HTML round-trips optional level-3 categories and 
     // while preserving existing techStack, toolType, description, and axis metadata
     const dupMerge = mergeResourceScopes(RESOURCE_SCOPES, reparsed, {
       mode: "merge-into-existing",
-      targetScopeId: "software-engineer",
+      targetScopeId: "software-engineering",
     });
     assert.equal(dupMerge.stats.addedLinks, 0);
-    assert.equal(dupMerge.stats.skippedDuplicates, 331);
+    assert.equal(dupMerge.stats.skippedDuplicates, 422);
     const viteLink = dupMerge.outputScope.categories
       .find((c) => c.order === "02")
       ?.subCategories.find((s) => s.name === "前端技术栈 Frontend")
@@ -316,7 +316,7 @@ test("4-level Chrome Bookmarks HTML round-trips optional level-3 categories and 
     const parsed4 = parseChromeBookmarksHtml(level4Delta, { DOMParserCtor });
     const merged4 = mergeResourceScopes(RESOURCE_SCOPES, parsed4, {
       mode: "merge-into-existing",
-      targetScopeId: "software-engineer",
+      targetScopeId: "software-engineering",
     });
     assert.equal(merged4.stats.addedLinks, 1);
     assert.equal(merged4.stats.skippedDuplicates, 1);

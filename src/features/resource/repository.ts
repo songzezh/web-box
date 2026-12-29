@@ -42,10 +42,15 @@ export async function upgradeResourceLibrary() {
     if (getLibrary().seedVersion !== 3 || failure) return;
     updateLibrary(applyTaxonomyRevision);
   }
-  if (getLibrary().seedVersion !== 4 || failure) return;
-  const { addGradientTools } = await import("./gradientTools.ts");
-  if (getLibrary().seedVersion !== 4 || failure) return;
-  updateLibrary(addGradientTools);
+  if (getLibrary().seedVersion === 4 && !failure) {
+    const { addGradientTools } = await import("./gradientTools.ts");
+    if (getLibrary().seedVersion !== 4 || failure) return;
+    updateLibrary(addGradientTools);
+  }
+  if (getLibrary().seedVersion >= 8 || failure) return;
+  const { addComponentGallery } = await import("./componentGallery.ts");
+  if (getLibrary().seedVersion >= 8 || failure) return;
+  updateLibrary(addComponentGallery);
 }
 /**
  * Build a fresh library from bundled bookmarks, legacy links, font references and

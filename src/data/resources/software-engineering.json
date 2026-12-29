@@ -1,6 +1,6 @@
 {
-  "id": "software-engineer",
-  "name": "软件开发 Software Engineer",
+  "id": "software-engineering",
+  "name": "软件开发 Software Engineering",
   "description": "按技术栈与工具类型双维度组织的软件工程全栈导航：覆盖主流编程语言、应用开发、数据库、开发工具、云原生运维、架构设计、AI & LLM、测试质量、学习成长与工程效率。",
   "categories": [
     {
@@ -885,6 +885,1905 @@
                     "TypeScript"
                   ],
                   "toolType": "包管理工具"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swe-sub-设计系统与组件库-design-systems",
+          "name": "设计系统与组件库 Design Systems",
+          "axis": "tech-stack",
+          "subCategories": [
+            {
+              "id": "swe-tert-design-systems-react",
+              "name": "React 设计系统 React",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-ds-green-design-system",
+                  "title": "Green Design System",
+                  "url": "https://seb.io/",
+                  "description": "Skandinaviska Enskilda Banken 出品 · 47 组件 · Storybook · Code examples、Usage guidelines",
+                  "techStack": [
+                    "React",
+                    "Angular",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Angular",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-elastic-ui-framework",
+                  "title": "Elastic UI framework",
+                  "url": "https://eui.elastic.co/",
+                  "description": "Elastic 出品 · 77 组件 · GitHub / Figma · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ariakit",
+                  "title": "Ariakit",
+                  "url": "https://ariakit.org/",
+                  "description": "18 组件 · GitHub · Code examples、Open source、Accessibility",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Open source",
+                    "Accessibility",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-heroui",
+                  "title": "HeroUI",
+                  "url": "https://www.heroui.com/",
+                  "description": "51 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "Tailwind CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Tailwind CSS",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-visa-product-design-system",
+                  "title": "Visa Product Design System",
+                  "url": "https://design.visa.com/welcome/",
+                  "description": "41 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source",
+                  "techStack": [
+                    "Angular",
+                    "React",
+                    "CSS",
+                    "Mobile"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Angular",
+                    "React",
+                    "CSS",
+                    "Mobile",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-elisa-design-system",
+                  "title": "Elisa Design System",
+                  "url": "https://designsystem.elisa.fi/9b207b2c3/p/155e65-elisa-design-system",
+                  "description": "54 组件 · Storybook · Usage guidelines、Code examples、Accessibility",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Accessibility",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-newskit",
+                  "title": "NewsKit",
+                  "url": "https://www.newskit.co.uk/",
+                  "description": "News Corp 出品 · 51 组件 · GitHub · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-momentum-design",
+                  "title": "Momentum Design",
+                  "url": "https://momentum.design/",
+                  "description": "Cisco 出品 · 12 组件 · GitHub / Storybook · Usage guidelines、Open source",
+                  "techStack": [
+                    "React",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Web Components",
+                    "Usage guidelines",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-chakra-ui",
+                  "title": "Chakra UI",
+                  "url": "https://chakra-ui.com/",
+                  "description": "73 组件 · GitHub / Figma / Storybook · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-blueprint",
+                  "title": "Blueprint",
+                  "url": "https://blueprintjs.com/",
+                  "description": "Palantir 出品 · 50 组件 · GitHub · Open source",
+                  "techStack": [
+                    "React",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Sass",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ebay-playbook",
+                  "title": "eBay Playbook",
+                  "url": "https://playbook.ebay.com/",
+                  "description": "47 组件 · Code examples",
+                  "techStack": [
+                    "HTML",
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "HTML",
+                    "React",
+                    "Code examples"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-cauldron",
+                  "title": "Cauldron",
+                  "url": "https://cauldron.dequelabs.com/",
+                  "description": "Deque 出品 · 53 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-patternfly",
+                  "title": "PatternFly",
+                  "url": "https://www.patternfly.org/",
+                  "description": "Red Hat 出品 · 81 组件 · GitHub / Figma · Tone of voice、Open source、Usage guidelines",
+                  "techStack": [
+                    "React",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Sass",
+                    "Tone of voice",
+                    "Open source",
+                    "Usage guidelines",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-headless-ui",
+                  "title": "Headless UI",
+                  "url": "https://headlessui.com/",
+                  "description": "Tailwind Labs 出品 · 16 组件 · GitHub · Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "Vue"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Vue",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-gestalt",
+                  "title": "Gestalt",
+                  "url": "https://gestalt.pinterest.systems/",
+                  "description": "Pinterest 出品 · 75 组件 · GitHub · Code examples、Open source、Usage guidelines",
+                  "techStack": [
+                    "React",
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS",
+                    "Code examples",
+                    "Open source",
+                    "Usage guidelines",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-geist-design-system",
+                  "title": "Geist Design System",
+                  "url": "https://vercel.com/geist",
+                  "description": "Vercel 出品 · 44 组件 · Code examples",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-base-web",
+                  "title": "Base Web",
+                  "url": "https://baseweb.design/",
+                  "description": "Uber 出品 · 64 组件 · GitHub / Figma · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-porsche-design-system",
+                  "title": "Porsche Design System",
+                  "url": "https://designsystem.porsche.com/v3/",
+                  "description": "43 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "Web Components",
+                    "Angular",
+                    "React",
+                    "Vue"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Angular",
+                    "React",
+                    "Vue",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-shadcn-ui",
+                  "title": "shadcn/ui",
+                  "url": "https://ui.shadcn.com/",
+                  "description": "46 组件 · GitHub / Figma · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "Tailwind CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Tailwind CSS",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-wanda",
+                  "title": "Wanda",
+                  "url": "https://design.wonderflow.ai/",
+                  "description": "Wonderflow 出品 · 45 组件 · GitHub / Storybook · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS Modules"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS Modules",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-coral",
+                  "title": "Coral",
+                  "url": "https://design.talend.com/",
+                  "description": "Talend 出品 · 56 组件 · GitHub / Storybook · Code examples、Tone of voice、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Tone of voice",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-backpack",
+                  "title": "Backpack",
+                  "url": "https://www.skyscanner.design/",
+                  "description": "Skyscanner 出品 · 80 组件 · GitHub / Storybook · Code examples、Usage guidelines、Open source、Tone of voice",
+                  "techStack": [
+                    "Mobile",
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Mobile",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "Tone of voice",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-primer",
+                  "title": "Primer",
+                  "url": "https://primer.style/design/",
+                  "description": "GitHub 出品 · 63 组件 · GitHub / Figma / Storybook · Code examples、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-carbon-design-system",
+                  "title": "Carbon Design System",
+                  "url": "https://www.carbondesignsystem.com/",
+                  "description": "IBM 出品 · 37 组件 · GitHub / Figma / Storybook · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "React",
+                    "Vanilla JS",
+                    "Angular",
+                    "Vue",
+                    "Svelte",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Vanilla JS",
+                    "Angular",
+                    "Vue",
+                    "Svelte",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ant-design",
+                  "title": "Ant Design",
+                  "url": "https://ant.design/",
+                  "description": "Ant Financial 出品 · 67 组件 · GitHub / Figma · Code examples、Accessibility issues、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Accessibility issues",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-decathlon-design-system",
+                  "title": "Decathlon Design System",
+                  "url": "https://www.decathlon.design/",
+                  "description": "32 组件 · GitHub / Figma · Usage guidelines、Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "CSS",
+                    "React",
+                    "Svelte",
+                    "Vue",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "React",
+                    "Svelte",
+                    "Vue",
+                    "Web Components",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-workday-canvas-design-system",
+                  "title": "Workday Canvas Design System",
+                  "url": "https://design.workday.com/",
+                  "description": "26 组件 · GitHub / Storybook · Usage guidelines、Accessibility、Tone of voice、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Tone of voice",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-evergreen",
+                  "title": "Evergreen",
+                  "url": "https://evergreen.segment.com/",
+                  "description": "Segment 出品 · 31 组件 · GitHub / Figma · Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-fluent-ui",
+                  "title": "Fluent UI",
+                  "url": "https://developer.microsoft.com/en-us/fluentui#/",
+                  "description": "Microsoft 出品 · 50 组件 · GitHub / Figma / Storybook · Usage guidelines、Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "Web Components",
+                    "Mobile"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Web Components",
+                    "Mobile",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-j-kul-designsystem",
+                  "title": "Jøkul Designsystem",
+                  "url": "https://jokul.fremtind.no/",
+                  "description": "Fremtind Forsikring 出品 · 32 组件 · GitHub · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "React",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-atlassian-design-system",
+                  "title": "Atlassian Design System",
+                  "url": "https://atlassian.design/",
+                  "description": "49 组件 · Figma · Code examples、Usage guidelines、Tone of voice、Accessibility",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Tone of voice",
+                    "Accessibility",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-forma-36",
+                  "title": "Forma 36",
+                  "url": "https://f36.contentful.com/",
+                  "description": "Contentful 出品 · 58 组件 · GitHub / Figma · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-source",
+                  "title": "Source",
+                  "url": "https://theguardian.design/2a1e5182b/p/300696-",
+                  "description": "The Guardian 出品 · 8 组件 · GitHub / Storybook · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-spectrum",
+                  "title": "Spectrum",
+                  "url": "https://spectrum.adobe.com/",
+                  "description": "Adobe 出品 · 59 组件 · GitHub / Storybook · Code examples、Usage guidelines、Tone of voice、Open source",
+                  "techStack": [
+                    "CSS",
+                    "Web Components",
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "Web Components",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Tone of voice",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-helsinki-design-system",
+                  "title": "Helsinki Design System",
+                  "url": "https://hds.hel.fi/",
+                  "description": "City of Helsinki 出品 · 21 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-radix-primitives",
+                  "title": "Radix Primitives",
+                  "url": "https://radix-ui.com/",
+                  "description": "WorkOS 出品 · 20 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-instructure-ui",
+                  "title": "Instructure-UI",
+                  "url": "https://instructure.design/",
+                  "description": "Instructure 出品 · 72 组件 · GitHub · Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-paste",
+                  "title": "Paste",
+                  "url": "https://paste.twilio.design/",
+                  "description": "Twilio 出品 · 18 组件 · GitHub / Figma / Storybook · Usage guidelines、Code examples、Tone of voice、Accessibility、Open source",
+                  "techStack": [
+                    "React",
+                    "CSS-in-JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "CSS-in-JS",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Tone of voice",
+                    "Accessibility",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-seeds",
+                  "title": "Seeds",
+                  "url": "https://sproutsocial.com/seeds/",
+                  "description": "Sprout Social 出品 · 34 组件 · Code examples、Usage guidelines、Tone of voice",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Tone of voice"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-thumbprint",
+                  "title": "Thumbprint",
+                  "url": "https://thumbprint.design/",
+                  "description": "Thumbtack 出品 · 19 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "React",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Sass",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-duet-design-system",
+                  "title": "Duet Design System",
+                  "url": "https://www.duetds.com/",
+                  "description": "LocalTapiola 出品 · 26 组件 · Code examples",
+                  "techStack": [
+                    "Angular",
+                    "Vue",
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Angular",
+                    "Vue",
+                    "React",
+                    "Code examples"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-grommet",
+                  "title": "Grommet",
+                  "url": "https://v2.grommet.io/",
+                  "description": "19 组件 · GitHub / Storybook · Code examples、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Open source",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-lightning-design-system",
+                  "title": "Lightning Design System",
+                  "url": "https://www.lightningdesignsystem.com/",
+                  "description": "Salesforce 出品 · 54 组件 · GitHub / Figma / Storybook · Code examples、Usage guidelines、Tone of voice、Open source",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Tone of voice",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-futurelearn-design-system",
+                  "title": "FutureLearn design system",
+                  "url": "https://design-system.futurelearn.com/",
+                  "description": "FutureLearn 出品 · 0 组件 · GitHub · Usage guidelines、Tone of voice",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Usage guidelines",
+                    "Tone of voice",
+                    "github"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-design-systems-web-components",
+              "name": "Web Components 设计系统 Web Components",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-ds-polaris",
+                  "title": "Polaris",
+                  "url": "https://shopify.dev/docs/api/app-home/web-components",
+                  "description": "Shopify 出品 · 47 组件 · Figma · Code examples、Usage guidelines、Accessibility、Tone of voice",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Tone of voice",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-web-awesome",
+                  "title": "Web Awesome",
+                  "url": "https://webawesome.com/",
+                  "description": "48 组件 · GitHub · Open source、Code examples",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Open source",
+                    "Code examples",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-red-hat-design-system",
+                  "title": "Red Hat design system",
+                  "url": "https://ux.redhat.com/",
+                  "description": "41 组件 · GitHub · Code examples、Usage guidelines",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-nessie",
+                  "title": "Nessie",
+                  "url": "https://design.ns.nl/4a05a30ad/p/04b3ac-nessie--ns-design-system",
+                  "description": "Nederlandse Spoorwegen 出品 · 70 组件 · Storybook · Usage guidelines、Code examples",
+                  "techStack": [
+                    "Web Components",
+                    "Tailwind CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Tailwind CSS",
+                    "Usage guidelines",
+                    "Code examples",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-clarity-design-system",
+                  "title": "Clarity Design System",
+                  "url": "https://clarity.design/",
+                  "description": "VMware 出品 · 37 组件 · GitHub / Figma · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "CSS",
+                    "Angular",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "Angular",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-nord-design-system",
+                  "title": "Nord Design System",
+                  "url": "https://nordhealth.design/",
+                  "description": "Nordhealth 出品 · 49 组件 · Code examples、Usage guidelines",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Usage guidelines"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-material-design",
+                  "title": "Material Design",
+                  "url": "https://m3.material.io/",
+                  "description": "Google 出品 · 28 组件 · GitHub / Figma · Usage guidelines、Open source、Accessibility",
+                  "techStack": [
+                    "Mobile",
+                    "Web Components",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Mobile",
+                    "Web Components",
+                    "Sass",
+                    "Usage guidelines",
+                    "Open source",
+                    "Accessibility",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-crayons",
+                  "title": "Crayons",
+                  "url": "https://crayons.freshworks.com/",
+                  "description": "Freshworks 出品 · 43 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-auro",
+                  "title": "Auro",
+                  "url": "https://auro.alaskaair.com/",
+                  "description": "Alaska Airlines 出品 · 24 组件 · GitHub · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "Web Components",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-pharos",
+                  "title": "Pharos",
+                  "url": "https://pharos.jstor.org/",
+                  "description": "JSTOR 出品 · 28 组件 · GitHub / Storybook · Usage guidelines、Open source、Code examples、Accessibility、Tone of voice",
+                  "techStack": [
+                    "Web Components",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Sass",
+                    "Usage guidelines",
+                    "Open source",
+                    "Code examples",
+                    "Accessibility",
+                    "Tone of voice",
+                    "github",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-bolt-design-system",
+                  "title": "Bolt Design System",
+                  "url": "https://boltdesignsystem.com/",
+                  "description": "Pegasystems 出品 · 51 组件 · GitHub · Code examples、Tone of voice、Open source",
+                  "techStack": [
+                    "Sass",
+                    "Twig",
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "Twig",
+                    "Web Components",
+                    "Code examples",
+                    "Tone of voice",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-nucleus-design-system",
+                  "title": "Nucleus Design System",
+                  "url": "https://britishgas.design/",
+                  "description": "British Gas 出品 · 46 组件 · Storybook · Usage guidelines",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Usage guidelines",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-shoelace",
+                  "title": "Shoelace",
+                  "url": "https://shoelace.style/",
+                  "description": "36 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-generic-components",
+                  "title": "generic-components",
+                  "url": "https://genericcomponents.netlify.app/index.html",
+                  "description": "10 组件 · GitHub · Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "Web Components"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Web Components",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-design-systems-other-frameworks",
+              "name": "Vue / Angular 及其他框架 Vue & Angular & Others",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-ds-morningstar-product-system",
+                  "title": "Morningstar Product System",
+                  "url": "https://design.morningstar.com/systems/product",
+                  "description": "41 组件 · Usage guidelines",
+                  "techStack": [
+                    "Vue"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Vue",
+                    "Usage guidelines"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-cedar",
+                  "title": "Cedar",
+                  "url": "https://cedar.rei.com/",
+                  "description": "Recreational Equipment, Inc. 出品 · 36 组件 · GitHub · Usage guidelines、Code examples、Open source",
+                  "techStack": [
+                    "Vue",
+                    "Sass",
+                    "CSS Modules"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Vue",
+                    "Sass",
+                    "CSS Modules",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-pajamas",
+                  "title": "Pajamas",
+                  "url": "https://design.gitlab.com/",
+                  "description": "GitLab 出品 · 42 组件 · GitLab / Figma / Storybook · Usage guidelines、Code examples、Open source",
+                  "techStack": [
+                    "Vue"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Vue",
+                    "Usage guidelines",
+                    "Code examples",
+                    "Open source",
+                    "gitlab",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-helios",
+                  "title": "Helios",
+                  "url": "https://helios.hashicorp.design/",
+                  "description": "Hashicorp 出品 · 24 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source",
+                  "techStack": [
+                    "Ember",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Ember",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-quasar-framework",
+                  "title": "Quasar Framework",
+                  "url": "https://quasar.dev/",
+                  "description": "72 组件 · GitHub · Accessibility issues、Code examples、Open source",
+                  "techStack": [
+                    "Vue"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Vue",
+                    "Accessibility issues",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-stacks",
+                  "title": "Stacks",
+                  "url": "https://stackoverflow.design/",
+                  "description": "Stack Overflow 出品 · 24 组件 · GitHub · Code examples、Usage guidelines、Tone of voice、Open source",
+                  "techStack": [
+                    "Stimulus"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Stimulus",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Tone of voice",
+                    "Open source",
+                    "github"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-design-systems-css-agnostic",
+              "name": "CSS 与框架无关设计系统 CSS & Framework-Agnostic",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-ds-subzero",
+                  "title": "SubZero",
+                  "url": "https://www.subzero.axis.bank.in/",
+                  "description": "Axis Bank 出品 · 34 组件 · Figma / Storybook · Accessibility issues",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Accessibility issues",
+                    "figma",
+                    "storybook"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-flowbite",
+                  "title": "Flowbite",
+                  "url": "https://flowbite.com/",
+                  "description": "65 组件 · GitHub / Figma · Open source、Code examples",
+                  "techStack": [
+                    "Tailwind CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Tailwind CSS",
+                    "Open source",
+                    "Code examples",
+                    "github",
+                    "figma"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-wise-design",
+                  "title": "Wise Design",
+                  "url": "https://wise.design/",
+                  "description": "29 组件 · Usage guidelines、Tone of voice",
+                  "techStack": [
+                    "Mobile"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Mobile",
+                    "Usage guidelines",
+                    "Tone of voice"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-mozilla-protocol",
+                  "title": "Mozilla Protocol",
+                  "url": "https://protocol.mozilla.org/",
+                  "description": "61 组件 · GitHub · Usage guidelines、Open source",
+                  "techStack": [
+                    "Handlebars",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Handlebars",
+                    "Sass",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ons-design-system",
+                  "title": "ONS Design System",
+                  "url": "https://ons-design-system.netlify.app/",
+                  "description": "Office for National Statistics 出品 · 40 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source",
+                  "techStack": [
+                    "HTML",
+                    "Nunjucks",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "HTML",
+                    "Nunjucks",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-giffgaff-design-system",
+                  "title": "giffgaff design system",
+                  "url": "https://www.giffgaff.design/",
+                  "description": "42 组件 · Usage guidelines、Code examples",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Usage guidelines",
+                    "Code examples"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-dell-design-system",
+                  "title": "Dell Design System",
+                  "url": "https://www.delldesignsystem.com/",
+                  "description": "35 组件 · Code examples、Usage guidelines",
+                  "techStack": [
+                    "Vanilla JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Vanilla JS",
+                    "Code examples",
+                    "Usage guidelines"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-w3c-design-system",
+                  "title": "W3C design system",
+                  "url": "https://design-system.w3.org/",
+                  "description": "40 组件 · GitHub · Code examples、Usage guidelines、Open source、Accessibility",
+                  "techStack": [
+                    "Sass",
+                    "Vanilla JS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "Vanilla JS",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "Accessibility",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ontario-design-system",
+                  "title": "Ontario Design System",
+                  "url": "https://designsystem.ontario.ca/",
+                  "description": "Ontario Government 出品 · 36 组件 · Code examples、Usage guidelines、Accessibility",
+                  "techStack": [
+                    "HTML",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "HTML",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-west-midlands-network-design-system",
+                  "title": "West Midlands Network Design System",
+                  "url": "https://designsystem.tfwm.org.uk/",
+                  "description": "28 组件 · GitHub · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "HTML",
+                    "Nunjucks",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "HTML",
+                    "Nunjucks",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-nhs-digital-service-manual",
+                  "title": "NHS Digital service manual",
+                  "url": "https://service-manual.nhs.uk/",
+                  "description": "29 组件 · GitHub · Code examples、Usage guidelines、Research、Tone of voice、Open source",
+                  "techStack": [
+                    "Nunjucks"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Nunjucks",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Research",
+                    "Tone of voice",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-98-css",
+                  "title": "98.css",
+                  "url": "https://jdan.github.io/98.css/",
+                  "description": "8 组件 · GitHub · Code examples、Open source",
+                  "techStack": [
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "Code examples",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ebay-mind-patterns",
+                  "title": "eBay MIND Patterns",
+                  "url": "https://ebay.gitbook.io/mindpatterns/",
+                  "description": "42 组件 · GitHub · Accessibility、Usage guidelines、Open source",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Accessibility",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-bulma",
+                  "title": "Bulma",
+                  "url": "https://bulma.io/",
+                  "description": "19 组件 · GitHub · Code examples、Accessibility issues、Open source",
+                  "techStack": [
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "Code examples",
+                    "Accessibility issues",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-bootstrap",
+                  "title": "Bootstrap",
+                  "url": "https://getbootstrap.com/",
+                  "description": "24 组件 · GitHub · Code examples、Accessibility、Open source",
+                  "techStack": [
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "Code examples",
+                    "Accessibility",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-united-states-web-design-system",
+                  "title": "United States Web Design System",
+                  "url": "https://designsystem.digital.gov/",
+                  "description": "United States government 出品 · 13 组件 · GitHub · Code examples、Usage guidelines、Open source",
+                  "techStack": [
+                    "Nunjucks"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Nunjucks",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-gov-uk-design-system",
+                  "title": "GOV.UK Design System",
+                  "url": "https://design-system.service.gov.uk/",
+                  "description": "19 组件 · GitHub / Figma / Storybook · Code examples、Usage guidelines、Research、Open source",
+                  "techStack": [
+                    "Nunjucks"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Nunjucks",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Research",
+                    "Open source",
+                    "github",
+                    "figma",
+                    "storybook"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "swe-tert-design-systems-archived",
+              "name": "已停更与归档设计系统 Archived & Unmaintained",
+              "axis": "tech-stack",
+              "links": [
+                {
+                  "id": "swe-link-ds-gold-design-system",
+                  "title": "GOLD Design System",
+                  "url": "https://gold.designsystemau.org/",
+                  "description": "Design System AU 出品 · 31 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Open source、Unmaintained",
+                  "techStack": [
+                    "React",
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Sass",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Open source",
+                    "Unmaintained",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-no-style-design-system",
+                  "title": "No Style Design System",
+                  "url": "https://nostyle.onrender.com/",
+                  "description": "15 组件 · GitHub · Open source、Unmaintained",
+                  "techStack": [
+                    "Sass",
+                    "jQuery"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "jQuery",
+                    "Open source",
+                    "Unmaintained",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-purple3",
+                  "title": "Purple3",
+                  "url": "https://design.herokai.com/purple3",
+                  "description": "Heroku 出品 · 13 组件 · Code examples、Unmaintained",
+                  "techStack": [
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "Code examples",
+                    "Unmaintained"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-aurora",
+                  "title": "Aurora",
+                  "url": "https://design.gccollab.ca/",
+                  "description": "Government of Canada 出品 · 19 组件 · GitHub · Code examples、Tone of voice、Open source、Unmaintained",
+                  "techStack": [
+                    "CSS"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "CSS",
+                    "Code examples",
+                    "Tone of voice",
+                    "Open source",
+                    "Unmaintained",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-ustyle",
+                  "title": "uStyle",
+                  "url": "https://ustyle.guide/",
+                  "description": "uSwitch 出品 · 37 组件 · GitHub · Tone of voice、Code examples、Usage guidelines、Open source、Unmaintained",
+                  "techStack": [
+                    "Sass"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Sass",
+                    "Tone of voice",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Open source",
+                    "Unmaintained",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-bbc-global-experience-language",
+                  "title": "BBC Global Experience Language",
+                  "url": "https://www.bbc.co.uk/gel/guidelines/category/design-patterns",
+                  "description": "22 组件 · Accessibility、Usage guidelines、Unmaintained",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Accessibility",
+                    "Usage guidelines",
+                    "Unmaintained"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-seek-style-guide",
+                  "title": "Seek style guide",
+                  "url": "https://seek-oss.github.io/seek-style-guide/",
+                  "description": "23 组件 · Code examples、Unmaintained",
+                  "techStack": [
+                    "React"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "React",
+                    "Code examples",
+                    "Unmaintained"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-brighton-and-hove-city-council-website-pattern-library",
+                  "title": "Brighton & Hove City Council Website pattern library",
+                  "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=service-icons",
+                  "description": "20 组件 · Unmaintained",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Unmaintained"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-a11y-style-guide",
+                  "title": "A11Y Style Guide",
+                  "url": "https://a11y-style-guide.com/style-guide/",
+                  "description": "21 组件 · GitHub · Code examples、Usage guidelines、Accessibility、Unmaintained、Open source",
+                  "techStack": [
+                    "jQuery"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "jQuery",
+                    "Code examples",
+                    "Usage guidelines",
+                    "Accessibility",
+                    "Unmaintained",
+                    "Open source",
+                    "github"
+                  ]
+                },
+                {
+                  "id": "swe-link-ds-inclusive-components",
+                  "title": "Inclusive Components",
+                  "url": "https://inclusive-components.design/",
+                  "description": "9 组件 · Code examples、Accessibility、Unmaintained",
+                  "techStack": [
+                    "Design System"
+                  ],
+                  "toolType": "设计系统 / 组件库",
+                  "tags": [
+                    "Design Systems",
+                    "设计系统",
+                    "Code examples",
+                    "Accessibility",
+                    "Unmaintained"
+                  ]
                 }
               ]
             }

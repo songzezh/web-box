@@ -36,7 +36,7 @@ import { toolIcons } from "./toolIcons";
 
 const resourceScopeIcons: Record<ResourceScopeId, LucideIcon> = {
   "daily-life": Compass,
-  "software-engineer": Code2,
+  "software-engineering": Code2,
   photographer: Camera,
   "video-editing": Film,
 };
@@ -114,7 +114,11 @@ export default function GlobalNavigation({
   const activeResourceScopeId =
     activePath === "/resources"
       ? (() => {
-          const param = new URLSearchParams(search).get("scope");
+          const rawParam = new URLSearchParams(search).get("scope");
+          const param =
+            rawParam === "software-engineer"
+              ? "software-engineering"
+              : rawParam;
           if (
             param &&
             RESOURCE_SCOPE_NAV_ITEMS.some((scope) => scope.id === param)

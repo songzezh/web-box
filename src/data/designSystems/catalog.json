@@ -1,0 +1,2031 @@
+[
+  {
+    "id": "green-design-system",
+    "name": "Green Design System",
+    "organization": "Skandinaviska Enskilda Banken",
+    "links": {
+      "website": "https://seb.io/",
+      "storybook": "https://storybook.seb.io/latest/core/?path=/docs/get-started--docs"
+    },
+    "platforms": [
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "Angular",
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines"
+    ],
+    "componentCount": 47,
+    "updatedAt": "2026-12-21"
+  },
+  {
+    "id": "polaris",
+    "name": "Polaris",
+    "organization": "Shopify",
+    "links": {
+      "website": "https://shopify.dev/docs/api/app-home/web-components",
+      "figma": "https://figma.com/@shopify"
+    },
+    "platforms": [
+      "figma"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Tone of voice"
+    ],
+    "componentCount": 47,
+    "updatedAt": "2026-04-27"
+  },
+  {
+    "id": "elastic-ui-framework",
+    "name": "Elastic UI framework",
+    "organization": "Elastic",
+    "links": {
+      "website": "https://eui.elastic.co/",
+      "figma": "https://www.figma.com/@elastic",
+      "github": "https://github.com/elastic/eui"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 77,
+    "updatedAt": "2026-01-02"
+  },
+  {
+    "id": "ariakit",
+    "name": "Ariakit",
+    "links": {
+      "website": "https://ariakit.org/",
+      "github": "https://github.com/ariakit/ariakit"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Open source",
+      "Accessibility"
+    ],
+    "componentCount": 18,
+    "updatedAt": "2025-12-30"
+  },
+  {
+    "id": "subzero",
+    "name": "SubZero",
+    "organization": "Axis Bank",
+    "links": {
+      "website": "https://www.subzero.axis.bank.in/",
+      "figma": "https://www.figma.com/community/file/1192421151297647833/subzero-v-2-0-design-system",
+      "storybook": "https://storybook.axis.bank.in/v2/"
+    },
+    "platforms": [
+      "figma",
+      "storybook"
+    ],
+    "tech": [],
+    "features": [
+      "Accessibility issues"
+    ],
+    "componentCount": 34,
+    "updatedAt": "2025-12-30"
+  },
+  {
+    "id": "web-awesome",
+    "name": "Web Awesome",
+    "links": {
+      "website": "https://webawesome.com/",
+      "github": "https://github.com/shoelace-style/webawesome"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Open source",
+      "Code examples"
+    ],
+    "componentCount": 48,
+    "updatedAt": "2025-12-29"
+  },
+  {
+    "id": "red-hat-design-system",
+    "name": "Red Hat design system",
+    "links": {
+      "website": "https://ux.redhat.com/",
+      "github": "https://github.com/RedHat-UX/red-hat-design-system/"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines"
+    ],
+    "componentCount": 41,
+    "updatedAt": "2025-09-13"
+  },
+  {
+    "id": "heroui",
+    "name": "HeroUI",
+    "links": {
+      "website": "https://www.heroui.com/",
+      "github": "https://github.com/heroui-inc/heroui"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Tailwind CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 51,
+    "updatedAt": "2025-07-09"
+  },
+  {
+    "id": "morningstar-product-system",
+    "name": "Morningstar Product System",
+    "links": {
+      "website": "https://design.morningstar.com/systems/product"
+    },
+    "platforms": [],
+    "tech": [
+      "Vue"
+    ],
+    "features": [
+      "Usage guidelines"
+    ],
+    "componentCount": 41,
+    "updatedAt": "2025-07-09"
+  },
+  {
+    "id": "visa-product-design-system",
+    "name": "Visa Product Design System",
+    "links": {
+      "website": "https://design.visa.com/welcome/",
+      "github": "https://github.com/visa"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Angular",
+      "React",
+      "CSS",
+      "Mobile"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 41,
+    "updatedAt": "2025-04-29"
+  },
+  {
+    "id": "elisa-design-system",
+    "name": "Elisa Design System",
+    "links": {
+      "website": "https://designsystem.elisa.fi/9b207b2c3/p/155e65-elisa-design-system",
+      "storybook": "https://storybook.elisa.fi/?path=/docs/about--documentation"
+    },
+    "platforms": [
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Accessibility"
+    ],
+    "componentCount": 54,
+    "updatedAt": "2025-03-31"
+  },
+  {
+    "id": "newskit",
+    "name": "NewsKit",
+    "organization": "News Corp",
+    "links": {
+      "website": "https://www.newskit.co.uk/",
+      "github": "https://github.com/newscorp-ghfb/newskit"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 51,
+    "updatedAt": "2025-03-31"
+  },
+  {
+    "id": "momentum-design",
+    "name": "Momentum Design",
+    "organization": "Cisco",
+    "links": {
+      "website": "https://momentum.design/",
+      "github": "https://github.com/momentum-design",
+      "storybook": "https://momentum-design.github.io/momentum-design/en/components/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "Web Components"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 12,
+    "updatedAt": "2025-03-30"
+  },
+  {
+    "id": "chakra-ui",
+    "name": "Chakra UI",
+    "links": {
+      "website": "https://chakra-ui.com/",
+      "figma": "https://www.figma.com/community/file/971408767069651759/Chakra-Figma-UI-Kit",
+      "github": "https://github.com/chakra-ui/chakra-ui",
+      "storybook": "https://chakra-ui.netlify.app/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 73,
+    "updatedAt": "2025-03-30"
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint",
+    "organization": "Palantir",
+    "links": {
+      "website": "https://blueprintjs.com/",
+      "github": "https://github.com/palantir/blueprint"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Sass"
+    ],
+    "features": [
+      "Open source"
+    ],
+    "componentCount": 50,
+    "updatedAt": "2025-03-11"
+  },
+  {
+    "id": "ebay-playbook",
+    "name": "eBay Playbook",
+    "links": {
+      "website": "https://playbook.ebay.com/"
+    },
+    "platforms": [],
+    "tech": [
+      "HTML",
+      "React"
+    ],
+    "features": [
+      "Code examples"
+    ],
+    "componentCount": 47,
+    "updatedAt": "2024-11-19"
+  },
+  {
+    "id": "flowbite",
+    "name": "Flowbite",
+    "links": {
+      "website": "https://flowbite.com/",
+      "figma": "https://www.figma.com/design/BwJpLnMEFPsqLDaSgylB0V/flowbite-pro-figma-v2.10.0?node-id=18-0&node-type=canvas&t=dvpyXN5deopbkCyE-0",
+      "github": "https://github.com/themesberg/flowbite"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "Tailwind CSS"
+    ],
+    "features": [
+      "Open source",
+      "Code examples"
+    ],
+    "componentCount": 65,
+    "updatedAt": "2024-11-12"
+  },
+  {
+    "id": "cauldron",
+    "name": "Cauldron",
+    "organization": "Deque",
+    "links": {
+      "website": "https://cauldron.dequelabs.com/",
+      "github": "https://github.com/dequelabs/cauldron"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 53,
+    "updatedAt": "2024-10-23"
+  },
+  {
+    "id": "nessie",
+    "name": "Nessie",
+    "organization": "Nederlandse Spoorwegen",
+    "links": {
+      "website": "https://design.ns.nl/4a05a30ad/p/04b3ac-nessie--ns-design-system",
+      "storybook": "https://nessie-storybook.netlify.app/"
+    },
+    "platforms": [
+      "storybook"
+    ],
+    "tech": [
+      "Web Components",
+      "Tailwind CSS"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples"
+    ],
+    "componentCount": 70,
+    "updatedAt": "2024-10-12"
+  },
+  {
+    "id": "patternfly",
+    "name": "PatternFly",
+    "organization": "Red Hat",
+    "links": {
+      "website": "https://www.patternfly.org/",
+      "figma": "https://www.figma.com/@patternfly",
+      "github": "https://github.com/patternfly"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React",
+      "Sass"
+    ],
+    "features": [
+      "Tone of voice",
+      "Open source",
+      "Usage guidelines"
+    ],
+    "componentCount": 81,
+    "updatedAt": "2024-09-16"
+  },
+  {
+    "id": "cedar",
+    "name": "Cedar",
+    "organization": "Recreational Equipment, Inc.",
+    "links": {
+      "website": "https://cedar.rei.com/",
+      "github": "https://github.com/rei/rei-cedar"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Vue",
+      "Sass",
+      "CSS Modules"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 36,
+    "updatedAt": "2024-09-06"
+  },
+  {
+    "id": "headless-ui",
+    "name": "Headless UI",
+    "organization": "Tailwind Labs",
+    "links": {
+      "website": "https://headlessui.com/",
+      "github": "https://github.com/tailwindlabs/headlessui"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Vue"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 16,
+    "updatedAt": "2024-09-06"
+  },
+  {
+    "id": "gestalt",
+    "name": "Gestalt",
+    "organization": "Pinterest",
+    "links": {
+      "website": "https://gestalt.pinterest.systems/",
+      "github": "https://github.com/pinterest/gestalt/"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source",
+      "Usage guidelines"
+    ],
+    "componentCount": 75,
+    "updatedAt": "2024-05-16"
+  },
+  {
+    "id": "geist-design-system",
+    "name": "Geist Design System",
+    "organization": "Vercel",
+    "links": {
+      "website": "https://vercel.com/geist"
+    },
+    "platforms": [],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples"
+    ],
+    "componentCount": 44,
+    "updatedAt": "2024-05-15"
+  },
+  {
+    "id": "pajamas",
+    "name": "Pajamas",
+    "organization": "GitLab",
+    "links": {
+      "website": "https://design.gitlab.com/",
+      "figma": "https://www.figma.com/file/qEddyqCrI7kPSBjGmwkZzQ/",
+      "gitlab": "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
+      "storybook": "https://gitlab-org.gitlab.io/gitlab-ui/"
+    },
+    "platforms": [
+      "gitlab",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "Vue"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 42,
+    "updatedAt": "2024-02-16"
+  },
+  {
+    "id": "base-web",
+    "name": "Base Web",
+    "organization": "Uber",
+    "links": {
+      "website": "https://baseweb.design/",
+      "figma": "https://www.figma.com/@uber",
+      "github": "https://github.com/uber/baseweb"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 64,
+    "updatedAt": "2024-02-16"
+  },
+  {
+    "id": "porsche-design-system",
+    "name": "Porsche Design System",
+    "links": {
+      "website": "https://designsystem.porsche.com/v3/",
+      "github": "https://github.com/porsche-design-system/porsche-design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components",
+      "Angular",
+      "React",
+      "Vue"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 43,
+    "updatedAt": "2024-02-11"
+  },
+  {
+    "id": "shadcn-ui",
+    "name": "shadcn/ui",
+    "links": {
+      "website": "https://ui.shadcn.com/",
+      "figma": "https://www.figma.com/community/file/1203061493325953101",
+      "github": "https://github.com/shadcn-ui/ui"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React",
+      "Tailwind CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 46,
+    "updatedAt": "2024-02-11"
+  },
+  {
+    "id": "clarity-design-system",
+    "name": "Clarity Design System",
+    "organization": "VMware",
+    "links": {
+      "website": "https://clarity.design/",
+      "figma": "https://www.figma.com/@vmware",
+      "github": "https://github.com/vmware-clarity/ng-clarity"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "CSS",
+      "Angular",
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 37,
+    "updatedAt": "2023-12-11"
+  },
+  {
+    "id": "wanda",
+    "name": "Wanda",
+    "organization": "Wonderflow",
+    "links": {
+      "website": "https://design.wonderflow.ai/",
+      "github": "https://github.com/wonderflow-bv/wanda",
+      "storybook": "https://wonderflow-bv.github.io/wanda/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "CSS Modules"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 45,
+    "updatedAt": "2023-12-11"
+  },
+  {
+    "id": "coral",
+    "name": "Coral",
+    "organization": "Talend",
+    "links": {
+      "website": "https://design.talend.com/",
+      "github": "https://github.com/Talend/ui/tree/master/packages/design-system",
+      "storybook": "https://design.talend.com/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 56,
+    "updatedAt": "2023-12-11"
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "organization": "Skyscanner",
+    "links": {
+      "website": "https://www.skyscanner.design/",
+      "github": "https://github.com/Skyscanner/backpack",
+      "storybook": "https://backpack.github.io/storybook/index.html"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "Mobile",
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source",
+      "Tone of voice"
+    ],
+    "componentCount": 80,
+    "updatedAt": "2023-08-13"
+  },
+  {
+    "id": "primer",
+    "name": "Primer",
+    "organization": "GitHub",
+    "links": {
+      "website": "https://primer.style/design/",
+      "figma": "https://www.figma.com/@primer",
+      "github": "https://github.com/primer",
+      "storybook": "https://main--61a90feace7802003a4d9c45.chromatic.com/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 63,
+    "updatedAt": "2023-08-12"
+  },
+  {
+    "id": "nord-design-system",
+    "name": "Nord Design System",
+    "organization": "Nordhealth",
+    "links": {
+      "website": "https://nordhealth.design/"
+    },
+    "platforms": [],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines"
+    ],
+    "componentCount": 49,
+    "updatedAt": "2023-08-12"
+  },
+  {
+    "id": "material-design",
+    "name": "Material Design",
+    "organization": "Google",
+    "links": {
+      "website": "https://m3.material.io/",
+      "figma": "https://www.figma.com/community/file/1035203688168086460",
+      "github": "https://github.com/material-components"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "Mobile",
+      "Web Components",
+      "Sass"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Open source",
+      "Accessibility"
+    ],
+    "componentCount": 28,
+    "updatedAt": "2023-04-15"
+  },
+  {
+    "id": "carbon-design-system",
+    "name": "Carbon Design System",
+    "organization": "IBM",
+    "links": {
+      "website": "https://www.carbondesignsystem.com/",
+      "figma": "https://www.figma.com/@ibmorg",
+      "github": "https://github.com/carbon-design-system/carbon",
+      "storybook": "https://react.carbondesignsystem.com/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "Vanilla JS",
+      "Angular",
+      "Vue",
+      "Svelte",
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 37,
+    "updatedAt": "2023-03-29"
+  },
+  {
+    "id": "wise-design",
+    "name": "Wise Design",
+    "links": {
+      "website": "https://wise.design/"
+    },
+    "platforms": [],
+    "tech": [
+      "Mobile"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Tone of voice"
+    ],
+    "componentCount": 29,
+    "updatedAt": "2023-03-04"
+  },
+  {
+    "id": "ant-design",
+    "name": "Ant Design",
+    "organization": "Ant Financial",
+    "links": {
+      "website": "https://ant.design/",
+      "figma": "https://www.figma.com/community/file/1574139834768289607/ant-design-system-v6",
+      "github": "https://github.com/ant-design/ant-design/"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility issues",
+      "Open source"
+    ],
+    "componentCount": 67,
+    "updatedAt": "2023-02-26"
+  },
+  {
+    "id": "decathlon-design-system",
+    "name": "Decathlon Design System",
+    "links": {
+      "website": "https://www.decathlon.design/",
+      "figma": "https://www.figma.com/@decathlon",
+      "github": "https://github.com/Decathlon/vitamin-web"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "CSS",
+      "React",
+      "Svelte",
+      "Vue",
+      "Web Components"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 32,
+    "updatedAt": "2023-02-26"
+  },
+  {
+    "id": "helios",
+    "name": "Helios",
+    "organization": "Hashicorp",
+    "links": {
+      "website": "https://helios.hashicorp.design/",
+      "github": "https://github.com/hashicorp/design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Ember",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 24,
+    "updatedAt": "2023-02-14"
+  },
+  {
+    "id": "mozilla-protocol",
+    "name": "Mozilla Protocol",
+    "links": {
+      "website": "https://protocol.mozilla.org/",
+      "github": "https://github.com/mozilla/protocol"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Handlebars",
+      "Sass"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 61,
+    "updatedAt": "2023-01-07"
+  },
+  {
+    "id": "ons-design-system",
+    "name": "ONS Design System",
+    "organization": "Office for National Statistics",
+    "links": {
+      "website": "https://ons-design-system.netlify.app/",
+      "github": "https://github.com/ONSdigital/design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "HTML",
+      "Nunjucks",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 40,
+    "updatedAt": "2023-01-07"
+  },
+  {
+    "id": "giffgaff-design-system",
+    "name": "giffgaff design system",
+    "links": {
+      "website": "https://www.giffgaff.design/"
+    },
+    "platforms": [],
+    "tech": [],
+    "features": [
+      "Usage guidelines",
+      "Code examples"
+    ],
+    "componentCount": 42,
+    "updatedAt": "2022-12-27"
+  },
+  {
+    "id": "crayons",
+    "name": "Crayons",
+    "organization": "Freshworks",
+    "links": {
+      "website": "https://crayons.freshworks.com/",
+      "github": "https://github.com/freshworks/crayons"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 43,
+    "updatedAt": "2022-12-27"
+  },
+  {
+    "id": "workday-canvas-design-system",
+    "name": "Workday Canvas Design System",
+    "links": {
+      "website": "https://design.workday.com/",
+      "github": "https://github.com/Workday/canvas-kit",
+      "storybook": "https://workday.github.io/canvas-kit/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Accessibility",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 26,
+    "updatedAt": "2022-10-24"
+  },
+  {
+    "id": "gold-design-system",
+    "name": "GOLD Design System",
+    "organization": "Design System AU",
+    "links": {
+      "website": "https://gold.designsystemau.org/",
+      "github": "https://github.com/designsystemau/gold-design-system/"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source",
+      "Unmaintained"
+    ],
+    "componentCount": 31,
+    "updatedAt": "2022-10-24"
+  },
+  {
+    "id": "evergreen",
+    "name": "Evergreen",
+    "organization": "Segment",
+    "links": {
+      "website": "https://evergreen.segment.com/",
+      "figma": "https://www.figma.com/community/file/974362403539471944",
+      "github": "https://github.com/segmentio/evergreen"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Open source"
+    ],
+    "componentCount": 31,
+    "updatedAt": "2022-10-24"
+  },
+  {
+    "id": "dell-design-system",
+    "name": "Dell Design System",
+    "links": {
+      "website": "https://www.delldesignsystem.com/"
+    },
+    "platforms": [],
+    "tech": [
+      "Vanilla JS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines"
+    ],
+    "componentCount": 35,
+    "updatedAt": "2022-10-02"
+  },
+  {
+    "id": "fluent-ui",
+    "name": "Fluent UI",
+    "organization": "Microsoft",
+    "links": {
+      "website": "https://developer.microsoft.com/en-us/fluentui#/",
+      "figma": "https://www.figma.com/@microsoft",
+      "github": "https://github.com/microsoft/fluentui/",
+      "storybook": "https://master--628d031b55e942004ac95df1.chromatic.com/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "Web Components",
+      "Mobile"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 50,
+    "updatedAt": "2022-05-01"
+  },
+  {
+    "id": "quasar-framework",
+    "name": "Quasar Framework",
+    "links": {
+      "website": "https://quasar.dev/",
+      "github": "https://github.com/quasarframework/quasar"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Vue"
+    ],
+    "features": [
+      "Accessibility issues",
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 72,
+    "updatedAt": "2022-05-01"
+  },
+  {
+    "id": "j-kul-designsystem",
+    "name": "Jøkul Designsystem",
+    "organization": "Fremtind Forsikring",
+    "links": {
+      "website": "https://jokul.fremtind.no/",
+      "github": "https://github.com/fremtind/jokul"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 32,
+    "updatedAt": "2022-05-01"
+  },
+  {
+    "id": "atlassian-design-system",
+    "name": "Atlassian Design System",
+    "links": {
+      "website": "https://atlassian.design/",
+      "figma": "https://www.figma.com/@atlassian"
+    },
+    "platforms": [
+      "figma"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Tone of voice",
+      "Accessibility"
+    ],
+    "componentCount": 49,
+    "updatedAt": "2022-03-26"
+  },
+  {
+    "id": "forma-36",
+    "name": "Forma 36",
+    "organization": "Contentful",
+    "links": {
+      "website": "https://f36.contentful.com/",
+      "figma": "https://www.figma.com/@contentful",
+      "github": "https://github.com/contentful/forma-36"
+    },
+    "platforms": [
+      "github",
+      "figma"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 58,
+    "updatedAt": "2022-01-29"
+  },
+  {
+    "id": "auro",
+    "name": "Auro",
+    "organization": "Alaska Airlines",
+    "links": {
+      "website": "https://auro.alaskaair.com/",
+      "github": "https://github.com/AlaskaAirlines/auro"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 24,
+    "updatedAt": "2021-11-27"
+  },
+  {
+    "id": "source",
+    "name": "Source",
+    "organization": "The Guardian",
+    "links": {
+      "website": "https://theguardian.design/2a1e5182b/p/300696-",
+      "github": "https://github.com/guardian/source",
+      "storybook": "https://guardian.github.io/source/?path=/story/source--page"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 8,
+    "updatedAt": "2021-11-26"
+  },
+  {
+    "id": "spectrum",
+    "name": "Spectrum",
+    "organization": "Adobe",
+    "links": {
+      "website": "https://spectrum.adobe.com/",
+      "github": "https://github.com/adobe/spectrum-css",
+      "storybook": "https://opensource.adobe.com/spectrum-web-components/storybook/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "CSS",
+      "Web Components",
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 59,
+    "updatedAt": "2021-11-23"
+  },
+  {
+    "id": "w3c-design-system",
+    "name": "W3C design system",
+    "links": {
+      "website": "https://design-system.w3.org/",
+      "github": "https://github.com/w3c/w3c-website-templates-bundle/"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass",
+      "Vanilla JS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source",
+      "Accessibility"
+    ],
+    "componentCount": 40,
+    "updatedAt": "2021-09-11"
+  },
+  {
+    "id": "pharos",
+    "name": "Pharos",
+    "organization": "JSTOR",
+    "links": {
+      "website": "https://pharos.jstor.org/",
+      "github": "https://github.com/ithaka/pharos",
+      "storybook": "https://develop--60919c26122bd50039b34644.chromatic.com/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "Web Components",
+      "Sass"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Open source",
+      "Code examples",
+      "Accessibility",
+      "Tone of voice"
+    ],
+    "componentCount": 28,
+    "updatedAt": "2021-08-06"
+  },
+  {
+    "id": "bolt-design-system",
+    "name": "Bolt Design System",
+    "organization": "Pegasystems",
+    "links": {
+      "website": "https://boltdesignsystem.com/",
+      "github": "https://github.com/boltdesignsystem/bolt"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass",
+      "Twig",
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 51,
+    "updatedAt": "2021-07-30"
+  },
+  {
+    "id": "ontario-design-system",
+    "name": "Ontario Design System",
+    "organization": "Ontario Government",
+    "links": {
+      "website": "https://designsystem.ontario.ca/"
+    },
+    "platforms": [],
+    "tech": [
+      "HTML",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility"
+    ],
+    "componentCount": 36,
+    "updatedAt": "2021-07-25"
+  },
+  {
+    "id": "nucleus-design-system",
+    "name": "Nucleus Design System",
+    "organization": "British Gas",
+    "links": {
+      "website": "https://britishgas.design/",
+      "storybook": "https://library.britishgas.design/"
+    },
+    "platforms": [
+      "storybook"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Usage guidelines"
+    ],
+    "componentCount": 46,
+    "updatedAt": "2021-06-10"
+  },
+  {
+    "id": "west-midlands-network-design-system",
+    "name": "West Midlands Network Design System",
+    "links": {
+      "website": "https://designsystem.tfwm.org.uk/",
+      "github": "https://github.com/wmcadigital/wmn-design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "HTML",
+      "Nunjucks",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 28,
+    "updatedAt": "2021-05-29"
+  },
+  {
+    "id": "helsinki-design-system",
+    "name": "Helsinki Design System",
+    "organization": "City of Helsinki",
+    "links": {
+      "website": "https://hds.hel.fi/",
+      "github": "https://github.com/City-of-Helsinki/helsinki-design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 21,
+    "updatedAt": "2021-05-29"
+  },
+  {
+    "id": "radix-primitives",
+    "name": "Radix Primitives",
+    "organization": "WorkOS",
+    "links": {
+      "website": "https://radix-ui.com/",
+      "github": "https://github.com/radix-ui"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 20,
+    "updatedAt": "2021-04-17"
+  },
+  {
+    "id": "nhs-digital-service-manual",
+    "name": "NHS Digital service manual",
+    "links": {
+      "website": "https://service-manual.nhs.uk/",
+      "github": "https://github.com/nhsuk/nhsuk-service-manual"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Nunjucks"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Research",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 29,
+    "updatedAt": "2021-04-16"
+  },
+  {
+    "id": "no-style-design-system",
+    "name": "No Style Design System",
+    "links": {
+      "website": "https://nostyle.onrender.com/",
+      "github": "https://github.com/adamsilver/nostyle"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass",
+      "jQuery"
+    ],
+    "features": [
+      "Open source",
+      "Unmaintained"
+    ],
+    "componentCount": 15,
+    "updatedAt": "2021-03-12"
+  },
+  {
+    "id": "instructure-ui",
+    "name": "Instructure-UI",
+    "organization": "Instructure",
+    "links": {
+      "website": "https://instructure.design/",
+      "github": "https://github.com/instructure/instructure-ui"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 72,
+    "updatedAt": "2021-02-21"
+  },
+  {
+    "id": "shoelace",
+    "name": "Shoelace",
+    "links": {
+      "website": "https://shoelace.style/",
+      "github": "https://github.com/shoelace-style/shoelace"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 36,
+    "updatedAt": "2021-02-07"
+  },
+  {
+    "id": "generic-components",
+    "name": "generic-components",
+    "links": {
+      "website": "https://genericcomponents.netlify.app/index.html",
+      "github": "https://github.com/thepassle/generic-components"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Web Components"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 10,
+    "updatedAt": "2020-11-26"
+  },
+  {
+    "id": "purple3",
+    "name": "Purple3",
+    "organization": "Heroku",
+    "links": {
+      "website": "https://design.herokai.com/purple3"
+    },
+    "platforms": [],
+    "tech": [
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Unmaintained"
+    ],
+    "componentCount": 13,
+    "updatedAt": "2020-10-18"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "organization": "Government of Canada",
+    "links": {
+      "website": "https://design.gccollab.ca/",
+      "github": "https://github.com/gctools-outilsgc/aurora-design-system"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Tone of voice",
+      "Open source",
+      "Unmaintained"
+    ],
+    "componentCount": 19,
+    "updatedAt": "2020-07-04"
+  },
+  {
+    "id": "paste",
+    "name": "Paste",
+    "organization": "Twilio",
+    "links": {
+      "website": "https://paste.twilio.design/",
+      "figma": "https://www.figma.com/@twilio",
+      "github": "https://github.com/twilio-labs/paste/",
+      "storybook": "http://design-system-react-components.herokuapp.com/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React",
+      "CSS-in-JS"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Code examples",
+      "Tone of voice",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 18,
+    "updatedAt": "2020-07-04"
+  },
+  {
+    "id": "ustyle",
+    "name": "uStyle",
+    "organization": "uSwitch",
+    "links": {
+      "website": "https://ustyle.guide/",
+      "github": "https://github.com/uswitch/ustyle"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass"
+    ],
+    "features": [
+      "Tone of voice",
+      "Code examples",
+      "Usage guidelines",
+      "Open source",
+      "Unmaintained"
+    ],
+    "componentCount": 37,
+    "updatedAt": "2020-04-30"
+  },
+  {
+    "id": "98-css",
+    "name": "98.css",
+    "links": {
+      "website": "https://jdan.github.io/98.css/",
+      "github": "https://github.com/jdan/98.css"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "CSS"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 8,
+    "updatedAt": "2020-04-29"
+  },
+  {
+    "id": "ebay-mind-patterns",
+    "name": "eBay MIND Patterns",
+    "links": {
+      "website": "https://ebay.gitbook.io/mindpatterns/",
+      "github": "https://github.com/eBay/mindpatterns"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [],
+    "features": [
+      "Accessibility",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 42,
+    "updatedAt": "2020-03-29"
+  },
+  {
+    "id": "bbc-global-experience-language",
+    "name": "BBC Global Experience Language",
+    "links": {
+      "website": "https://www.bbc.co.uk/gel/guidelines/category/design-patterns"
+    },
+    "platforms": [],
+    "tech": [],
+    "features": [
+      "Accessibility",
+      "Usage guidelines",
+      "Unmaintained"
+    ],
+    "componentCount": 22,
+    "updatedAt": "2020-03-24"
+  },
+  {
+    "id": "seeds",
+    "name": "Seeds",
+    "organization": "Sprout Social",
+    "links": {
+      "website": "https://sproutsocial.com/seeds/"
+    },
+    "platforms": [],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Tone of voice"
+    ],
+    "componentCount": 34,
+    "updatedAt": "2019-12-06"
+  },
+  {
+    "id": "thumbprint",
+    "name": "Thumbprint",
+    "organization": "Thumbtack",
+    "links": {
+      "website": "https://thumbprint.design/",
+      "github": "https://github.com/thumbtack/thumbprint"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React",
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 19,
+    "updatedAt": "2019-11-24"
+  },
+  {
+    "id": "duet-design-system",
+    "name": "Duet Design System",
+    "organization": "LocalTapiola",
+    "links": {
+      "website": "https://www.duetds.com/"
+    },
+    "platforms": [],
+    "tech": [
+      "Angular",
+      "Vue",
+      "React"
+    ],
+    "features": [
+      "Code examples"
+    ],
+    "componentCount": 26,
+    "updatedAt": "2019-11-12"
+  },
+  {
+    "id": "bulma",
+    "name": "Bulma",
+    "links": {
+      "website": "https://bulma.io/",
+      "github": "https://github.com/jgthms/bulma"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility issues",
+      "Open source"
+    ],
+    "componentCount": 19,
+    "updatedAt": "2019-10-06"
+  },
+  {
+    "id": "bootstrap",
+    "name": "Bootstrap",
+    "links": {
+      "website": "https://getbootstrap.com/",
+      "github": "https://github.com/twbs"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Sass"
+    ],
+    "features": [
+      "Code examples",
+      "Accessibility",
+      "Open source"
+    ],
+    "componentCount": 24,
+    "updatedAt": "2019-09-23"
+  },
+  {
+    "id": "grommet",
+    "name": "Grommet",
+    "links": {
+      "website": "https://v2.grommet.io/",
+      "github": "https://github.com/grommet/grommet",
+      "storybook": "https://master--5d9774839a6eff00203f5cbf.chromatic.com/"
+    },
+    "platforms": [
+      "github",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Open source"
+    ],
+    "componentCount": 19,
+    "updatedAt": "2019-08-19"
+  },
+  {
+    "id": "seek-style-guide",
+    "name": "Seek style guide",
+    "links": {
+      "website": "https://seek-oss.github.io/seek-style-guide/"
+    },
+    "platforms": [],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Unmaintained"
+    ],
+    "componentCount": 23,
+    "updatedAt": "2019-08-19"
+  },
+  {
+    "id": "united-states-web-design-system",
+    "name": "United States Web Design System",
+    "organization": "United States government",
+    "links": {
+      "website": "https://designsystem.digital.gov/",
+      "github": "https://github.com/uswds/uswds"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Nunjucks"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Open source"
+    ],
+    "componentCount": 13,
+    "updatedAt": "2019-08-06"
+  },
+  {
+    "id": "stacks",
+    "name": "Stacks",
+    "organization": "Stack Overflow",
+    "links": {
+      "website": "https://stackoverflow.design/",
+      "github": "https://github.com/StackExchange/Stacks"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "Stimulus"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 24,
+    "updatedAt": "2019-03-27"
+  },
+  {
+    "id": "brighton-and-hove-city-council-website-pattern-library",
+    "name": "Brighton & Hove City Council Website pattern library",
+    "links": {
+      "website": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=service-icons"
+    },
+    "platforms": [],
+    "tech": [],
+    "features": [
+      "Unmaintained"
+    ],
+    "componentCount": 20,
+    "updatedAt": "2019-03-16"
+  },
+  {
+    "id": "lightning-design-system",
+    "name": "Lightning Design System",
+    "organization": "Salesforce",
+    "links": {
+      "website": "https://www.lightningdesignsystem.com/",
+      "figma": "https://www.figma.com/@salesforce",
+      "github": "https://github.com/salesforce-ux/design-system",
+      "storybook": "http://design-system-react-components.herokuapp.com/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Tone of voice",
+      "Open source"
+    ],
+    "componentCount": 54,
+    "updatedAt": "2019-03-16"
+  },
+  {
+    "id": "a11y-style-guide",
+    "name": "A11Y Style Guide",
+    "links": {
+      "website": "https://a11y-style-guide.com/style-guide/",
+      "github": "https://github.com/cehfisher/a11y-style-guide"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "jQuery"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Accessibility",
+      "Unmaintained",
+      "Open source"
+    ],
+    "componentCount": 21,
+    "updatedAt": "2019-02-28"
+  },
+  {
+    "id": "inclusive-components",
+    "name": "Inclusive Components",
+    "links": {
+      "website": "https://inclusive-components.design/"
+    },
+    "platforms": [],
+    "tech": [],
+    "features": [
+      "Code examples",
+      "Accessibility",
+      "Unmaintained"
+    ],
+    "componentCount": 9,
+    "updatedAt": "2019-02-25"
+  },
+  {
+    "id": "gov-uk-design-system",
+    "name": "GOV.UK Design System",
+    "links": {
+      "website": "https://design-system.service.gov.uk/",
+      "figma": "https://www.figma.com/community/file/946837271092540314",
+      "github": "https://github.com/alphagov/govuk-design-system",
+      "storybook": "https://govuk-react.github.io/govuk-react/"
+    },
+    "platforms": [
+      "github",
+      "figma",
+      "storybook"
+    ],
+    "tech": [
+      "Nunjucks"
+    ],
+    "features": [
+      "Code examples",
+      "Usage guidelines",
+      "Research",
+      "Open source"
+    ],
+    "componentCount": 19,
+    "updatedAt": "2019-02-25"
+  },
+  {
+    "id": "futurelearn-design-system",
+    "name": "FutureLearn design system",
+    "organization": "FutureLearn",
+    "links": {
+      "website": "https://design-system.futurelearn.com/",
+      "github": "https://github.com/inbn/screenshot-urls"
+    },
+    "platforms": [
+      "github"
+    ],
+    "tech": [
+      "React"
+    ],
+    "features": [
+      "Usage guidelines",
+      "Tone of voice"
+    ],
+    "componentCount": 0,
+    "updatedAt": "2019-02-20"
+  }
+]

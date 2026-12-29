@@ -1,0 +1,2958 @@
+{
+  "preserveProtocol": true,
+  "categoryPaths": [
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Design Systems",
+        "React"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ]
+    },
+    {
+      "id": "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D",
+      "spaceId": "software-engineering",
+      "path": [
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Green Design System",
+      "url": "https://seb.io/",
+      "description": "Green Design System by Skandinaviska Enskilda Banken.\n\nComponents: 47 | Tech: React, Angular, Web Components | Features: Code examples, Usage guidelines | Updated: 2026-12-21\n\nRelated links — Storybook: https://storybook.seb.io/latest/core/?path=/docs/get-started--docs.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Angular",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines",
+        "Storybook"
+      ],
+      "originalTitle": "Green Design System",
+      "originalUrl": "https://seb.io/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://seb.io/",
+        "https://storybook.seb.io/latest/core/?path=/docs/get-started--docs"
+      ]
+    },
+    {
+      "title": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components",
+      "description": "Polaris by Shopify.\n\nComponents: 47 | Tech: Web Components | Features: Code examples, Usage guidelines, Accessibility, Tone of voice | Updated: 2026-04-27\n\nRelated links — Figma: https://figma.com/@shopify.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Figma"
+      ],
+      "originalTitle": "Polaris",
+      "originalUrl": "https://shopify.dev/docs/api/app-home/web-components",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://shopify.dev/docs/api/app-home/web-components",
+        "https://figma.com/@shopify"
+      ]
+    },
+    {
+      "title": "Elastic UI framework",
+      "url": "https://eui.elastic.co/",
+      "description": "Elastic UI framework by Elastic.\n\nComponents: 77 | Tech: React, CSS-in-JS | Features: Code examples, Open source | Updated: 2026-01-02\n\nRelated links — GitHub: https://github.com/elastic/eui; Figma: https://www.figma.com/@elastic.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Elastic UI framework",
+      "originalUrl": "https://eui.elastic.co/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://eui.elastic.co/",
+        "https://github.com/elastic/eui",
+        "https://www.figma.com/@elastic"
+      ]
+    },
+    {
+      "title": "Ariakit",
+      "url": "https://ariakit.org/",
+      "description": "Ariakit design system / component library.\n\nComponents: 18 | Tech: React | Features: Code examples, Open source, Accessibility | Updated: 2025-12-30\n\nRelated links — GitHub: https://github.com/ariakit/ariakit.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Open source",
+        "Accessibility",
+        "GitHub"
+      ],
+      "originalTitle": "Ariakit",
+      "originalUrl": "https://ariakit.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://ariakit.org/",
+        "https://github.com/ariakit/ariakit"
+      ]
+    },
+    {
+      "title": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/",
+      "description": "SubZero by Axis Bank.\n\nComponents: 34 | Features: Accessibility issues | Updated: 2025-12-30\n\nRelated links — Figma: https://www.figma.com/community/file/1192421151297647833/subzero-v-2-0-design-system; Storybook: https://storybook.axis.bank.in/v2/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Accessibility issues",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "SubZero",
+      "originalUrl": "https://www.subzero.axis.bank.in/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://www.subzero.axis.bank.in/",
+        "https://www.figma.com/community/file/1192421151297647833/subzero-v-2-0-design-system",
+        "https://storybook.axis.bank.in/v2/"
+      ]
+    },
+    {
+      "title": "Web Awesome",
+      "url": "https://webawesome.com/",
+      "description": "Web Awesome design system / component library.\n\nComponents: 48 | Tech: Web Components | Features: Open source, Code examples | Updated: 2025-12-29\n\nRelated links — GitHub: https://github.com/shoelace-style/webawesome.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Open source",
+        "Code examples",
+        "GitHub"
+      ],
+      "originalTitle": "Web Awesome",
+      "originalUrl": "https://webawesome.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://webawesome.com/",
+        "https://github.com/shoelace-style/webawesome"
+      ]
+    },
+    {
+      "title": "Red Hat design system",
+      "url": "https://ux.redhat.com/",
+      "description": "Red Hat design system design system / component library.\n\nComponents: 41 | Tech: Web Components | Features: Code examples, Usage guidelines | Updated: 2025-09-13\n\nRelated links — GitHub: https://github.com/RedHat-UX/red-hat-design-system/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines",
+        "GitHub"
+      ],
+      "originalTitle": "Red Hat design system",
+      "originalUrl": "https://ux.redhat.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://ux.redhat.com/",
+        "https://github.com/RedHat-UX/red-hat-design-system/"
+      ]
+    },
+    {
+      "title": "HeroUI",
+      "url": "https://www.heroui.com/",
+      "description": "HeroUI design system / component library.\n\nComponents: 51 | Tech: React, Tailwind CSS | Features: Code examples, Open source | Updated: 2025-07-09\n\nRelated links — GitHub: https://github.com/heroui-inc/heroui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Tailwind CSS",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "HeroUI",
+      "originalUrl": "https://www.heroui.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.heroui.com/",
+        "https://github.com/heroui-inc/heroui"
+      ]
+    },
+    {
+      "title": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product",
+      "description": "Morningstar Product System design system / component library.\n\nComponents: 41 | Tech: Vue | Features: Usage guidelines | Updated: 2025-07-09",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Vue",
+        "Usage guidelines"
+      ],
+      "originalTitle": "Morningstar Product System",
+      "originalUrl": "https://design.morningstar.com/systems/product",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://design.morningstar.com/systems/product"
+      ]
+    },
+    {
+      "title": "Visa Product Design System",
+      "url": "https://design.visa.com/welcome/",
+      "description": "Visa Product Design System design system / component library.\n\nComponents: 41 | Tech: Angular, React, CSS, Mobile | Features: Code examples, Usage guidelines, Accessibility, Open source | Updated: 2025-04-29\n\nRelated links — GitHub: https://github.com/visa.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Visa Product Design System",
+      "originalUrl": "https://design.visa.com/welcome/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://design.visa.com/welcome/",
+        "https://github.com/visa"
+      ]
+    },
+    {
+      "title": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/155e65-elisa-design-system",
+      "description": "Elisa Design System design system / component library.\n\nComponents: 54 | Tech: React | Features: Usage guidelines, Code examples, Accessibility | Updated: 2025-03-31\n\nRelated links — Storybook: https://storybook.elisa.fi/?path=/docs/about--documentation.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Storybook"
+      ],
+      "originalTitle": "Elisa Design System",
+      "originalUrl": "https://designsystem.elisa.fi/9b207b2c3/p/155e65-elisa-design-system",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://designsystem.elisa.fi/9b207b2c3/p/155e65-elisa-design-system",
+        "https://storybook.elisa.fi/?path=/docs/about--documentation"
+      ]
+    },
+    {
+      "title": "NewsKit",
+      "url": "https://www.newskit.co.uk/",
+      "description": "NewsKit by News Corp.\n\nComponents: 51 | Tech: React, CSS-in-JS | Features: Code examples, Usage guidelines, Open source | Updated: 2025-03-31\n\nRelated links — GitHub: https://github.com/newscorp-ghfb/newskit.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "NewsKit",
+      "originalUrl": "https://www.newskit.co.uk/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.newskit.co.uk/",
+        "https://github.com/newscorp-ghfb/newskit"
+      ]
+    },
+    {
+      "title": "Momentum Design",
+      "url": "https://momentum.design/",
+      "description": "Momentum Design by Cisco.\n\nComponents: 12 | Tech: React, Web Components | Features: Usage guidelines, Open source | Updated: 2025-03-30\n\nRelated links — GitHub: https://github.com/momentum-design; Storybook: https://momentum-design.github.io/momentum-design/en/components/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Web Components",
+        "Usage guidelines",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Momentum Design",
+      "originalUrl": "https://momentum.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://momentum.design/",
+        "https://github.com/momentum-design",
+        "https://momentum-design.github.io/momentum-design/en/components/"
+      ]
+    },
+    {
+      "title": "Chakra UI",
+      "url": "https://chakra-ui.com/",
+      "description": "Chakra UI design system / component library.\n\nComponents: 73 | Tech: React, CSS-in-JS | Features: Code examples, Open source | Updated: 2025-03-30\n\nRelated links — GitHub: https://github.com/chakra-ui/chakra-ui; Figma: https://www.figma.com/community/file/971408767069651759/Chakra-Figma-UI-Kit; Storybook: https://chakra-ui.netlify.app/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Chakra UI",
+      "originalUrl": "https://chakra-ui.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://chakra-ui.com/",
+        "https://github.com/chakra-ui/chakra-ui",
+        "https://www.figma.com/community/file/971408767069651759/Chakra-Figma-UI-Kit",
+        "https://chakra-ui.netlify.app/"
+      ]
+    },
+    {
+      "title": "Blueprint",
+      "url": "https://blueprintjs.com/",
+      "description": "Blueprint by Palantir.\n\nComponents: 50 | Tech: React, Sass | Features: Open source | Updated: 2025-03-11\n\nRelated links — GitHub: https://github.com/palantir/blueprint.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Sass",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Blueprint",
+      "originalUrl": "https://blueprintjs.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://blueprintjs.com/",
+        "https://github.com/palantir/blueprint"
+      ]
+    },
+    {
+      "title": "eBay Playbook",
+      "url": "https://playbook.ebay.com/",
+      "description": "eBay Playbook design system / component library.\n\nComponents: 47 | Tech: HTML, React | Features: Code examples | Updated: 2024-11-19",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "HTML",
+        "React",
+        "Code examples"
+      ],
+      "originalTitle": "eBay Playbook",
+      "originalUrl": "https://playbook.ebay.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://playbook.ebay.com/"
+      ]
+    },
+    {
+      "title": "Flowbite",
+      "url": "https://flowbite.com/",
+      "description": "Flowbite design system / component library.\n\nComponents: 65 | Tech: Tailwind CSS | Features: Open source, Code examples | Updated: 2024-11-12\n\nRelated links — GitHub: https://github.com/themesberg/flowbite; Figma: https://www.figma.com/design/BwJpLnMEFPsqLDaSgylB0V/flowbite-pro-figma-v2.10.0?node-id=18-0&node-type=canvas&t=dvpyXN5deopbkCyE-0.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Tailwind CSS",
+        "Open source",
+        "Code examples",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Flowbite",
+      "originalUrl": "https://flowbite.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://flowbite.com/",
+        "https://github.com/themesberg/flowbite",
+        "https://www.figma.com/design/BwJpLnMEFPsqLDaSgylB0V/flowbite-pro-figma-v2.10.0?node-id=18-0&node-type=canvas&t=dvpyXN5deopbkCyE-0"
+      ]
+    },
+    {
+      "title": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/",
+      "description": "Cauldron by Deque.\n\nComponents: 53 | Tech: React, CSS | Features: Code examples, Usage guidelines, Accessibility, Open source | Updated: 2024-10-23\n\nRelated links — GitHub: https://github.com/dequelabs/cauldron.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Cauldron",
+      "originalUrl": "https://cauldron.dequelabs.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://cauldron.dequelabs.com/",
+        "https://github.com/dequelabs/cauldron"
+      ]
+    },
+    {
+      "title": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/04b3ac-nessie--ns-design-system",
+      "description": "Nessie by Nederlandse Spoorwegen.\n\nComponents: 70 | Tech: Web Components, Tailwind CSS | Features: Usage guidelines, Code examples | Updated: 2024-10-12\n\nRelated links — Storybook: https://nessie-storybook.netlify.app/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Tailwind CSS",
+        "Usage guidelines",
+        "Code examples",
+        "Storybook"
+      ],
+      "originalTitle": "Nessie",
+      "originalUrl": "https://design.ns.nl/4a05a30ad/p/04b3ac-nessie--ns-design-system",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://design.ns.nl/4a05a30ad/p/04b3ac-nessie--ns-design-system",
+        "https://nessie-storybook.netlify.app/"
+      ]
+    },
+    {
+      "title": "PatternFly",
+      "url": "https://www.patternfly.org/",
+      "description": "PatternFly by Red Hat.\n\nComponents: 81 | Tech: React, Sass | Features: Tone of voice, Open source, Usage guidelines | Updated: 2024-09-16\n\nRelated links — GitHub: https://github.com/patternfly; Figma: https://www.figma.com/@patternfly.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Sass",
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "PatternFly",
+      "originalUrl": "https://www.patternfly.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.patternfly.org/",
+        "https://github.com/patternfly",
+        "https://www.figma.com/@patternfly"
+      ]
+    },
+    {
+      "title": "Cedar",
+      "url": "https://cedar.rei.com/",
+      "description": "Cedar by Recreational Equipment, Inc..\n\nComponents: 36 | Tech: Vue, Sass, CSS Modules | Features: Usage guidelines, Code examples, Open source | Updated: 2024-09-06\n\nRelated links — GitHub: https://github.com/rei/rei-cedar.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Vue",
+        "Sass",
+        "CSS Modules",
+        "Usage guidelines",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Cedar",
+      "originalUrl": "https://cedar.rei.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://cedar.rei.com/",
+        "https://github.com/rei/rei-cedar"
+      ]
+    },
+    {
+      "title": "Headless UI",
+      "url": "https://headlessui.com/",
+      "description": "Headless UI by Tailwind Labs.\n\nComponents: 16 | Tech: React, Vue | Features: Code examples, Accessibility, Open source | Updated: 2024-09-06\n\nRelated links — GitHub: https://github.com/tailwindlabs/headlessui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Vue",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Headless UI",
+      "originalUrl": "https://headlessui.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://headlessui.com/",
+        "https://github.com/tailwindlabs/headlessui"
+      ]
+    },
+    {
+      "title": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/",
+      "description": "Gestalt by Pinterest.\n\nComponents: 75 | Tech: React, CSS | Features: Code examples, Open source, Usage guidelines | Updated: 2024-05-16\n\nRelated links — GitHub: https://github.com/pinterest/gestalt/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS",
+        "Code examples",
+        "Open source",
+        "Usage guidelines",
+        "GitHub"
+      ],
+      "originalTitle": "Gestalt",
+      "originalUrl": "https://gestalt.pinterest.systems/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://gestalt.pinterest.systems/",
+        "https://github.com/pinterest/gestalt/"
+      ]
+    },
+    {
+      "title": "Geist Design System",
+      "url": "https://vercel.com/geist",
+      "description": "Geist Design System by Vercel.\n\nComponents: 44 | Tech: React | Features: Code examples | Updated: 2024-05-15",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples"
+      ],
+      "originalTitle": "Geist Design System",
+      "originalUrl": "https://vercel.com/geist",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://vercel.com/geist"
+      ]
+    },
+    {
+      "title": "Pajamas",
+      "url": "https://design.gitlab.com/",
+      "description": "Pajamas by GitLab.\n\nComponents: 42 | Tech: Vue | Features: Usage guidelines, Code examples, Open source | Updated: 2024-02-16\n\nRelated links — GitLab: https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com; Figma: https://www.figma.com/file/qEddyqCrI7kPSBjGmwkZzQ/; Storybook: https://gitlab-org.gitlab.io/gitlab-ui/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Vue",
+        "Usage guidelines",
+        "Code examples",
+        "Open source",
+        "GitLab",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Pajamas",
+      "originalUrl": "https://design.gitlab.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://design.gitlab.com/",
+        "https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com",
+        "https://www.figma.com/file/qEddyqCrI7kPSBjGmwkZzQ/",
+        "https://gitlab-org.gitlab.io/gitlab-ui/"
+      ]
+    },
+    {
+      "title": "Base Web",
+      "url": "https://baseweb.design/",
+      "description": "Base Web by Uber.\n\nComponents: 64 | Tech: React, CSS-in-JS | Features: Code examples, Usage guidelines, Open source | Updated: 2024-02-16\n\nRelated links — GitHub: https://github.com/uber/baseweb; Figma: https://www.figma.com/@uber.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Base Web",
+      "originalUrl": "https://baseweb.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://baseweb.design/",
+        "https://github.com/uber/baseweb",
+        "https://www.figma.com/@uber"
+      ]
+    },
+    {
+      "title": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/",
+      "description": "Porsche Design System design system / component library.\n\nComponents: 43 | Tech: Web Components, Angular, React, Vue | Features: Code examples, Open source | Updated: 2024-02-11\n\nRelated links — GitHub: https://github.com/porsche-design-system/porsche-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Porsche Design System",
+      "originalUrl": "https://designsystem.porsche.com/v3/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://designsystem.porsche.com/v3/",
+        "https://github.com/porsche-design-system/porsche-design-system"
+      ]
+    },
+    {
+      "title": "shadcn/ui",
+      "url": "https://ui.shadcn.com/",
+      "description": "shadcn/ui design system / component library.\n\nComponents: 46 | Tech: React, Tailwind CSS | Features: Code examples, Open source | Updated: 2024-02-11\n\nRelated links — GitHub: https://github.com/shadcn-ui/ui; Figma: https://www.figma.com/community/file/1203061493325953101.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Tailwind CSS",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "shadcn/ui",
+      "originalUrl": "https://ui.shadcn.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://ui.shadcn.com/",
+        "https://github.com/shadcn-ui/ui",
+        "https://www.figma.com/community/file/1203061493325953101"
+      ]
+    },
+    {
+      "title": "Clarity Design System",
+      "url": "https://clarity.design/",
+      "description": "Clarity Design System by VMware.\n\nComponents: 37 | Tech: CSS, Angular, Web Components | Features: Code examples, Usage guidelines, Open source | Updated: 2023-12-11\n\nRelated links — GitHub: https://github.com/vmware-clarity/ng-clarity; Figma: https://www.figma.com/@vmware.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "Angular",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Clarity Design System",
+      "originalUrl": "https://clarity.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://clarity.design/",
+        "https://github.com/vmware-clarity/ng-clarity",
+        "https://www.figma.com/@vmware"
+      ]
+    },
+    {
+      "title": "Wanda",
+      "url": "https://design.wonderflow.ai/",
+      "description": "Wanda by Wonderflow.\n\nComponents: 45 | Tech: React, CSS Modules | Features: Code examples, Open source | Updated: 2023-12-11\n\nRelated links — GitHub: https://github.com/wonderflow-bv/wanda; Storybook: https://wonderflow-bv.github.io/wanda/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS Modules",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Wanda",
+      "originalUrl": "https://design.wonderflow.ai/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://design.wonderflow.ai/",
+        "https://github.com/wonderflow-bv/wanda",
+        "https://wonderflow-bv.github.io/wanda/"
+      ]
+    },
+    {
+      "title": "Coral",
+      "url": "https://design.talend.com/",
+      "description": "Coral by Talend.\n\nComponents: 56 | Tech: React | Features: Code examples, Tone of voice, Open source | Updated: 2023-12-11\n\nRelated links — GitHub: https://github.com/Talend/ui/tree/master/packages/design-system; Storybook: https://design.talend.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Coral",
+      "originalUrl": "https://design.talend.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://design.talend.com/",
+        "https://github.com/Talend/ui/tree/master/packages/design-system",
+        "https://design.talend.com/"
+      ]
+    },
+    {
+      "title": "Backpack",
+      "url": "https://www.skyscanner.design/",
+      "description": "Backpack by Skyscanner.\n\nComponents: 80 | Tech: Mobile, React | Features: Code examples, Usage guidelines, Open source, Tone of voice | Updated: 2023-08-13\n\nRelated links — GitHub: https://github.com/Skyscanner/backpack; Storybook: https://backpack.github.io/storybook/index.html.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Mobile",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Backpack",
+      "originalUrl": "https://www.skyscanner.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.skyscanner.design/",
+        "https://github.com/Skyscanner/backpack",
+        "https://backpack.github.io/storybook/index.html"
+      ]
+    },
+    {
+      "title": "Primer",
+      "url": "https://primer.style/design/",
+      "description": "Primer by GitHub.\n\nComponents: 63 | Tech: React | Features: Code examples, Open source | Updated: 2023-08-12\n\nRelated links — GitHub: https://github.com/primer; Figma: https://www.figma.com/@primer; Storybook: https://main--61a90feace7802003a4d9c45.chromatic.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Primer",
+      "originalUrl": "https://primer.style/design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://primer.style/design/",
+        "https://github.com/primer",
+        "https://www.figma.com/@primer",
+        "https://main--61a90feace7802003a4d9c45.chromatic.com/"
+      ]
+    },
+    {
+      "title": "Nord Design System",
+      "url": "https://nordhealth.design/",
+      "description": "Nord Design System by Nordhealth.\n\nComponents: 49 | Tech: Web Components | Features: Code examples, Usage guidelines | Updated: 2023-08-12",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "originalTitle": "Nord Design System",
+      "originalUrl": "https://nordhealth.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://nordhealth.design/"
+      ]
+    },
+    {
+      "title": "Material Design",
+      "url": "https://m3.material.io/",
+      "description": "Material Design by Google.\n\nComponents: 28 | Tech: Mobile, Web Components, Sass | Features: Usage guidelines, Open source, Accessibility | Updated: 2023-04-15\n\nRelated links — GitHub: https://github.com/material-components; Figma: https://www.figma.com/community/file/1035203688168086460.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Mobile",
+        "Web Components",
+        "Sass",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Material Design",
+      "originalUrl": "https://m3.material.io/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://m3.material.io/",
+        "https://github.com/material-components",
+        "https://www.figma.com/community/file/1035203688168086460"
+      ]
+    },
+    {
+      "title": "Carbon Design System",
+      "url": "https://www.carbondesignsystem.com/",
+      "description": "Carbon Design System by IBM.\n\nComponents: 37 | Tech: React, Vanilla JS, Angular, Vue, Svelte, Web Components | Features: Code examples, Usage guidelines, Open source | Updated: 2023-03-29\n\nRelated links — GitHub: https://github.com/carbon-design-system/carbon; Figma: https://www.figma.com/@ibmorg; Storybook: https://react.carbondesignsystem.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Carbon Design System",
+      "originalUrl": "https://www.carbondesignsystem.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.carbondesignsystem.com/",
+        "https://github.com/carbon-design-system/carbon",
+        "https://www.figma.com/@ibmorg",
+        "https://react.carbondesignsystem.com/"
+      ]
+    },
+    {
+      "title": "Wise Design",
+      "url": "https://wise.design/",
+      "description": "Wise Design design system / component library.\n\nComponents: 29 | Tech: Mobile | Features: Usage guidelines, Tone of voice | Updated: 2023-03-04",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Mobile",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "originalTitle": "Wise Design",
+      "originalUrl": "https://wise.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://wise.design/"
+      ]
+    },
+    {
+      "title": "Ant Design",
+      "url": "https://ant.design/",
+      "description": "Ant Design by Ant Financial.\n\nComponents: 67 | Tech: React | Features: Code examples, Accessibility issues, Open source | Updated: 2023-02-26\n\nRelated links — GitHub: https://github.com/ant-design/ant-design/; Figma: https://www.figma.com/community/file/1574139834768289607/ant-design-system-v6.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Accessibility issues",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Ant Design",
+      "originalUrl": "https://ant.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://ant.design/",
+        "https://github.com/ant-design/ant-design/",
+        "https://www.figma.com/community/file/1574139834768289607/ant-design-system-v6"
+      ]
+    },
+    {
+      "title": "Decathlon Design System",
+      "url": "https://www.decathlon.design/",
+      "description": "Decathlon Design System design system / component library.\n\nComponents: 32 | Tech: CSS, React, Svelte, Vue, Web Components | Features: Usage guidelines, Code examples, Accessibility, Open source | Updated: 2023-02-26\n\nRelated links — GitHub: https://github.com/Decathlon/vitamin-web; Figma: https://www.figma.com/@decathlon.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components",
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Decathlon Design System",
+      "originalUrl": "https://www.decathlon.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.decathlon.design/",
+        "https://github.com/Decathlon/vitamin-web",
+        "https://www.figma.com/@decathlon"
+      ]
+    },
+    {
+      "title": "Helios",
+      "url": "https://helios.hashicorp.design/",
+      "description": "Helios by Hashicorp.\n\nComponents: 24 | Tech: Ember, Sass | Features: Code examples, Usage guidelines, Accessibility, Open source | Updated: 2023-02-14\n\nRelated links — GitHub: https://github.com/hashicorp/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Ember",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Helios",
+      "originalUrl": "https://helios.hashicorp.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://helios.hashicorp.design/",
+        "https://github.com/hashicorp/design-system"
+      ]
+    },
+    {
+      "title": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/",
+      "description": "Mozilla Protocol design system / component library.\n\nComponents: 61 | Tech: Handlebars, Sass | Features: Usage guidelines, Open source | Updated: 2023-01-07\n\nRelated links — GitHub: https://github.com/mozilla/protocol.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Handlebars",
+        "Sass",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Mozilla Protocol",
+      "originalUrl": "https://protocol.mozilla.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://protocol.mozilla.org/",
+        "https://github.com/mozilla/protocol"
+      ]
+    },
+    {
+      "title": "ONS Design System",
+      "url": "https://ons-design-system.netlify.app/",
+      "description": "ONS Design System by Office for National Statistics.\n\nComponents: 40 | Tech: HTML, Nunjucks, Sass | Features: Code examples, Usage guidelines, Accessibility, Open source | Updated: 2023-01-07\n\nRelated links — GitHub: https://github.com/ONSdigital/design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "HTML",
+        "Nunjucks",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "ONS Design System",
+      "originalUrl": "https://ons-design-system.netlify.app/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://ons-design-system.netlify.app/",
+        "https://github.com/ONSdigital/design-system"
+      ]
+    },
+    {
+      "title": "giffgaff design system",
+      "url": "https://www.giffgaff.design/",
+      "description": "giffgaff design system design system / component library.\n\nComponents: 42 | Features: Usage guidelines, Code examples | Updated: 2022-12-27",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "originalTitle": "giffgaff design system",
+      "originalUrl": "https://www.giffgaff.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://www.giffgaff.design/"
+      ]
+    },
+    {
+      "title": "Crayons",
+      "url": "https://crayons.freshworks.com/",
+      "description": "Crayons by Freshworks.\n\nComponents: 43 | Tech: Web Components | Features: Code examples, Open source | Updated: 2022-12-27\n\nRelated links — GitHub: https://github.com/freshworks/crayons.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Crayons",
+      "originalUrl": "https://crayons.freshworks.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://crayons.freshworks.com/",
+        "https://github.com/freshworks/crayons"
+      ]
+    },
+    {
+      "title": "Workday Canvas Design System",
+      "url": "https://design.workday.com/",
+      "description": "Workday Canvas Design System design system / component library.\n\nComponents: 26 | Tech: React | Features: Usage guidelines, Accessibility, Tone of voice, Open source | Updated: 2022-10-24\n\nRelated links — GitHub: https://github.com/Workday/canvas-kit; Storybook: https://workday.github.io/canvas-kit/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Workday Canvas Design System",
+      "originalUrl": "https://design.workday.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://design.workday.com/",
+        "https://github.com/Workday/canvas-kit",
+        "https://workday.github.io/canvas-kit/"
+      ]
+    },
+    {
+      "title": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/",
+      "description": "GOLD Design System by Design System AU.\n\nComponents: 31 | Tech: React, Sass | Features: Code examples, Usage guidelines, Accessibility, Open source, Unmaintained | Updated: 2022-10-24\n\nRelated links — GitHub: https://github.com/designsystemau/gold-design-system/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained",
+        "GitHub"
+      ],
+      "originalTitle": "GOLD Design System",
+      "originalUrl": "https://gold.designsystemau.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://gold.designsystemau.org/",
+        "https://github.com/designsystemau/gold-design-system/"
+      ]
+    },
+    {
+      "title": "Evergreen",
+      "url": "https://evergreen.segment.com/",
+      "description": "Evergreen by Segment.\n\nComponents: 31 | Tech: React | Features: Open source | Updated: 2022-10-24\n\nRelated links — GitHub: https://github.com/segmentio/evergreen; Figma: https://www.figma.com/community/file/974362403539471944.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Evergreen",
+      "originalUrl": "https://evergreen.segment.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://evergreen.segment.com/",
+        "https://github.com/segmentio/evergreen",
+        "https://www.figma.com/community/file/974362403539471944"
+      ]
+    },
+    {
+      "title": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/",
+      "description": "Dell Design System design system / component library.\n\nComponents: 35 | Tech: Vanilla JS | Features: Code examples, Usage guidelines | Updated: 2022-10-02",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Vanilla JS",
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "originalTitle": "Dell Design System",
+      "originalUrl": "https://www.delldesignsystem.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://www.delldesignsystem.com/"
+      ]
+    },
+    {
+      "title": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/",
+      "description": "Fluent UI by Microsoft.\n\nComponents: 50 | Tech: React, Web Components, Mobile | Features: Usage guidelines, Code examples, Accessibility, Open source | Updated: 2022-05-01\n\nRelated links — GitHub: https://github.com/microsoft/fluentui/; Figma: https://www.figma.com/@microsoft; Storybook: https://master--628d031b55e942004ac95df1.chromatic.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Web Components",
+        "Mobile",
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Fluent UI",
+      "originalUrl": "https://developer.microsoft.com/en-us/fluentui#/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://developer.microsoft.com/en-us/fluentui#/",
+        "https://github.com/microsoft/fluentui/",
+        "https://www.figma.com/@microsoft",
+        "https://master--628d031b55e942004ac95df1.chromatic.com/"
+      ]
+    },
+    {
+      "title": "Quasar Framework",
+      "url": "https://quasar.dev/",
+      "description": "Quasar Framework design system / component library.\n\nComponents: 72 | Tech: Vue | Features: Accessibility issues, Code examples, Open source | Updated: 2022-05-01\n\nRelated links — GitHub: https://github.com/quasarframework/quasar.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Vue",
+        "Accessibility issues",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Quasar Framework",
+      "originalUrl": "https://quasar.dev/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://quasar.dev/",
+        "https://github.com/quasarframework/quasar"
+      ]
+    },
+    {
+      "title": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/",
+      "description": "Jøkul Designsystem by Fremtind Forsikring.\n\nComponents: 32 | Tech: React, Sass | Features: Code examples, Usage guidelines, Open source | Updated: 2022-05-01\n\nRelated links — GitHub: https://github.com/fremtind/jokul.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Jøkul Designsystem",
+      "originalUrl": "https://jokul.fremtind.no/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://jokul.fremtind.no/",
+        "https://github.com/fremtind/jokul"
+      ]
+    },
+    {
+      "title": "Atlassian Design System",
+      "url": "https://atlassian.design/",
+      "description": "Atlassian Design System design system / component library.\n\nComponents: 49 | Tech: React | Features: Code examples, Usage guidelines, Tone of voice, Accessibility | Updated: 2022-03-26\n\nRelated links — Figma: https://www.figma.com/@atlassian.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility",
+        "Figma"
+      ],
+      "originalTitle": "Atlassian Design System",
+      "originalUrl": "https://atlassian.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://atlassian.design/",
+        "https://www.figma.com/@atlassian"
+      ]
+    },
+    {
+      "title": "Forma 36",
+      "url": "https://f36.contentful.com/",
+      "description": "Forma 36 by Contentful.\n\nComponents: 58 | Tech: React, CSS-in-JS | Features: Code examples, Open source | Updated: 2022-01-29\n\nRelated links — GitHub: https://github.com/contentful/forma-36; Figma: https://www.figma.com/@contentful.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Figma"
+      ],
+      "originalTitle": "Forma 36",
+      "originalUrl": "https://f36.contentful.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://f36.contentful.com/",
+        "https://github.com/contentful/forma-36",
+        "https://www.figma.com/@contentful"
+      ]
+    },
+    {
+      "title": "Auro",
+      "url": "https://auro.alaskaair.com/",
+      "description": "Auro by Alaska Airlines.\n\nComponents: 24 | Tech: Web Components, Sass | Features: Code examples, Usage guidelines, Open source | Updated: 2021-11-27\n\nRelated links — GitHub: https://github.com/AlaskaAirlines/auro.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Auro",
+      "originalUrl": "https://auro.alaskaair.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://auro.alaskaair.com/",
+        "https://github.com/AlaskaAirlines/auro"
+      ]
+    },
+    {
+      "title": "Source",
+      "url": "https://theguardian.design/2a1e5182b/p/300696-",
+      "description": "Source by The Guardian.\n\nComponents: 8 | Tech: React | Features: Code examples, Usage guidelines, Open source | Updated: 2021-11-26\n\nRelated links — GitHub: https://github.com/guardian/source; Storybook: https://guardian.github.io/source/?path=/story/source--page.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Source",
+      "originalUrl": "https://theguardian.design/2a1e5182b/p/300696-",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://theguardian.design/2a1e5182b/p/300696-",
+        "https://github.com/guardian/source",
+        "https://guardian.github.io/source/?path=/story/source--page"
+      ]
+    },
+    {
+      "title": "Spectrum",
+      "url": "https://spectrum.adobe.com/",
+      "description": "Spectrum by Adobe.\n\nComponents: 59 | Tech: CSS, Web Components, React | Features: Code examples, Usage guidelines, Tone of voice, Open source | Updated: 2021-11-23\n\nRelated links — GitHub: https://github.com/adobe/spectrum-css; Storybook: https://opensource.adobe.com/spectrum-web-components/storybook/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "Web Components",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Spectrum",
+      "originalUrl": "https://spectrum.adobe.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://spectrum.adobe.com/",
+        "https://github.com/adobe/spectrum-css",
+        "https://opensource.adobe.com/spectrum-web-components/storybook/"
+      ]
+    },
+    {
+      "title": "W3C design system",
+      "url": "https://design-system.w3.org/",
+      "description": "W3C design system design system / component library.\n\nComponents: 40 | Tech: Sass, Vanilla JS | Features: Code examples, Usage guidelines, Open source, Accessibility | Updated: 2021-09-11\n\nRelated links — GitHub: https://github.com/w3c/w3c-website-templates-bundle/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "Vanilla JS",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility",
+        "GitHub"
+      ],
+      "originalTitle": "W3C design system",
+      "originalUrl": "https://design-system.w3.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://design-system.w3.org/",
+        "https://github.com/w3c/w3c-website-templates-bundle/"
+      ]
+    },
+    {
+      "title": "Pharos",
+      "url": "https://pharos.jstor.org/",
+      "description": "Pharos by JSTOR.\n\nComponents: 28 | Tech: Web Components, Sass | Features: Usage guidelines, Open source, Code examples, Accessibility, Tone of voice | Updated: 2021-08-06\n\nRelated links — GitHub: https://github.com/ithaka/pharos; Storybook: https://develop--60919c26122bd50039b34644.chromatic.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Sass",
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Pharos",
+      "originalUrl": "https://pharos.jstor.org/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://pharos.jstor.org/",
+        "https://github.com/ithaka/pharos",
+        "https://develop--60919c26122bd50039b34644.chromatic.com/"
+      ]
+    },
+    {
+      "title": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/",
+      "description": "Bolt Design System by Pegasystems.\n\nComponents: 51 | Tech: Sass, Twig, Web Components | Features: Code examples, Tone of voice, Open source | Updated: 2021-07-30\n\nRelated links — GitHub: https://github.com/boltdesignsystem/bolt.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "Twig",
+        "Web Components",
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Bolt Design System",
+      "originalUrl": "https://boltdesignsystem.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://boltdesignsystem.com/",
+        "https://github.com/boltdesignsystem/bolt"
+      ]
+    },
+    {
+      "title": "Ontario Design System",
+      "url": "https://designsystem.ontario.ca/",
+      "description": "Ontario Design System by Ontario Government.\n\nComponents: 36 | Tech: HTML, Sass | Features: Code examples, Usage guidelines, Accessibility | Updated: 2021-07-25",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "HTML",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility"
+      ],
+      "originalTitle": "Ontario Design System",
+      "originalUrl": "https://designsystem.ontario.ca/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://designsystem.ontario.ca/"
+      ]
+    },
+    {
+      "title": "Nucleus Design System",
+      "url": "https://britishgas.design/",
+      "description": "Nucleus Design System by British Gas.\n\nComponents: 46 | Tech: Web Components | Features: Usage guidelines | Updated: 2021-06-10\n\nRelated links — Storybook: https://library.britishgas.design/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Usage guidelines",
+        "Storybook"
+      ],
+      "originalTitle": "Nucleus Design System",
+      "originalUrl": "https://britishgas.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://britishgas.design/",
+        "https://library.britishgas.design/"
+      ]
+    },
+    {
+      "title": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/",
+      "description": "West Midlands Network Design System design system / component library.\n\nComponents: 28 | Tech: HTML, Nunjucks, Sass | Features: Code examples, Usage guidelines, Open source | Updated: 2021-05-29\n\nRelated links — GitHub: https://github.com/wmcadigital/wmn-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "HTML",
+        "Nunjucks",
+        "Sass",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "West Midlands Network Design System",
+      "originalUrl": "https://designsystem.tfwm.org.uk/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://designsystem.tfwm.org.uk/",
+        "https://github.com/wmcadigital/wmn-design-system"
+      ]
+    },
+    {
+      "title": "Helsinki Design System",
+      "url": "https://hds.hel.fi/",
+      "description": "Helsinki Design System by City of Helsinki.\n\nComponents: 21 | Tech: React, CSS | Features: Code examples, Usage guidelines, Accessibility, Open source | Updated: 2021-05-29\n\nRelated links — GitHub: https://github.com/City-of-Helsinki/helsinki-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Helsinki Design System",
+      "originalUrl": "https://hds.hel.fi/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://hds.hel.fi/",
+        "https://github.com/City-of-Helsinki/helsinki-design-system"
+      ]
+    },
+    {
+      "title": "Radix Primitives",
+      "url": "https://radix-ui.com/",
+      "description": "Radix Primitives by WorkOS.\n\nComponents: 20 | Tech: React | Features: Code examples, Open source | Updated: 2021-04-17\n\nRelated links — GitHub: https://github.com/radix-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Radix Primitives",
+      "originalUrl": "https://radix-ui.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://radix-ui.com/",
+        "https://github.com/radix-ui"
+      ]
+    },
+    {
+      "title": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/",
+      "description": "NHS Digital service manual design system / component library.\n\nComponents: 29 | Tech: Nunjucks | Features: Code examples, Usage guidelines, Research, Tone of voice, Open source | Updated: 2021-04-16\n\nRelated links — GitHub: https://github.com/nhsuk/nhsuk-service-manual.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Nunjucks",
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "NHS Digital service manual",
+      "originalUrl": "https://service-manual.nhs.uk/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://service-manual.nhs.uk/",
+        "https://github.com/nhsuk/nhsuk-service-manual"
+      ]
+    },
+    {
+      "title": "No Style Design System",
+      "url": "https://nostyle.onrender.com/",
+      "description": "No Style Design System design system / component library.\n\nComponents: 15 | Tech: Sass, jQuery | Features: Open source, Unmaintained | Updated: 2021-03-12\n\nRelated links — GitHub: https://github.com/adamsilver/nostyle.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "jQuery",
+        "Open source",
+        "Unmaintained",
+        "GitHub"
+      ],
+      "originalTitle": "No Style Design System",
+      "originalUrl": "https://nostyle.onrender.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://nostyle.onrender.com/",
+        "https://github.com/adamsilver/nostyle"
+      ]
+    },
+    {
+      "title": "Instructure-UI",
+      "url": "https://instructure.design/",
+      "description": "Instructure-UI by Instructure.\n\nComponents: 72 | Tech: React, CSS-in-JS | Features: Code examples, Accessibility, Open source | Updated: 2021-02-21\n\nRelated links — GitHub: https://github.com/instructure/instructure-ui.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Instructure-UI",
+      "originalUrl": "https://instructure.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://instructure.design/",
+        "https://github.com/instructure/instructure-ui"
+      ]
+    },
+    {
+      "title": "Shoelace",
+      "url": "https://shoelace.style/",
+      "description": "Shoelace design system / component library.\n\nComponents: 36 | Tech: Web Components | Features: Code examples, Open source | Updated: 2021-02-07\n\nRelated links — GitHub: https://github.com/shoelace-style/shoelace.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Shoelace",
+      "originalUrl": "https://shoelace.style/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://shoelace.style/",
+        "https://github.com/shoelace-style/shoelace"
+      ]
+    },
+    {
+      "title": "generic-components",
+      "url": "https://genericcomponents.netlify.app/index.html",
+      "description": "generic-components design system / component library.\n\nComponents: 10 | Tech: Web Components | Features: Code examples, Accessibility, Open source | Updated: 2020-11-26\n\nRelated links — GitHub: https://github.com/thepassle/generic-components.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Web%20Components%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Web Components",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "generic-components",
+      "originalUrl": "https://genericcomponents.netlify.app/index.html",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Web Components"
+      ],
+      "identityUrls": [
+        "https://genericcomponents.netlify.app/index.html",
+        "https://github.com/thepassle/generic-components"
+      ]
+    },
+    {
+      "title": "Purple3",
+      "url": "https://design.herokai.com/purple3",
+      "description": "Purple3 by Heroku.\n\nComponents: 13 | Tech: CSS | Features: Code examples, Unmaintained | Updated: 2020-10-18",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "Code examples",
+        "Unmaintained"
+      ],
+      "originalTitle": "Purple3",
+      "originalUrl": "https://design.herokai.com/purple3",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://design.herokai.com/purple3"
+      ]
+    },
+    {
+      "title": "Aurora",
+      "url": "https://design.gccollab.ca/",
+      "description": "Aurora by Government of Canada.\n\nComponents: 19 | Tech: CSS | Features: Code examples, Tone of voice, Open source, Unmaintained | Updated: 2020-07-04\n\nRelated links — GitHub: https://github.com/gctools-outilsgc/aurora-design-system.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "Unmaintained",
+        "GitHub"
+      ],
+      "originalTitle": "Aurora",
+      "originalUrl": "https://design.gccollab.ca/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://design.gccollab.ca/",
+        "https://github.com/gctools-outilsgc/aurora-design-system"
+      ]
+    },
+    {
+      "title": "Paste",
+      "url": "https://paste.twilio.design/",
+      "description": "Paste by Twilio.\n\nComponents: 18 | Tech: React, CSS-in-JS | Features: Usage guidelines, Code examples, Tone of voice, Accessibility, Open source | Updated: 2020-07-04\n\nRelated links — GitHub: https://github.com/twilio-labs/paste/; Figma: https://www.figma.com/@twilio; Storybook: http://design-system-react-components.herokuapp.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "CSS-in-JS",
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Paste",
+      "originalUrl": "https://paste.twilio.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://paste.twilio.design/",
+        "https://github.com/twilio-labs/paste/",
+        "https://www.figma.com/@twilio",
+        "http://design-system-react-components.herokuapp.com/"
+      ]
+    },
+    {
+      "title": "uStyle",
+      "url": "https://ustyle.guide/",
+      "description": "uStyle by uSwitch.\n\nComponents: 37 | Tech: Sass | Features: Tone of voice, Code examples, Usage guidelines, Open source, Unmaintained | Updated: 2020-04-30\n\nRelated links — GitHub: https://github.com/uswitch/ustyle.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained",
+        "GitHub"
+      ],
+      "originalTitle": "uStyle",
+      "originalUrl": "https://ustyle.guide/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://ustyle.guide/",
+        "https://github.com/uswitch/ustyle"
+      ]
+    },
+    {
+      "title": "98.css",
+      "url": "https://jdan.github.io/98.css/",
+      "description": "98.css design system / component library.\n\nComponents: 8 | Tech: CSS | Features: Code examples, Open source | Updated: 2020-04-29\n\nRelated links — GitHub: https://github.com/jdan/98.css.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "CSS",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "98.css",
+      "originalUrl": "https://jdan.github.io/98.css/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://jdan.github.io/98.css/",
+        "https://github.com/jdan/98.css"
+      ]
+    },
+    {
+      "title": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/",
+      "description": "eBay MIND Patterns design system / component library.\n\nComponents: 42 | Features: Accessibility, Usage guidelines, Open source | Updated: 2020-03-29\n\nRelated links — GitHub: https://github.com/eBay/mindpatterns.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Accessibility",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "eBay MIND Patterns",
+      "originalUrl": "https://ebay.gitbook.io/mindpatterns/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://ebay.gitbook.io/mindpatterns/",
+        "https://github.com/eBay/mindpatterns"
+      ]
+    },
+    {
+      "title": "BBC Global Experience Language",
+      "url": "https://www.bbc.co.uk/gel/guidelines/category/design-patterns",
+      "description": "BBC Global Experience Language design system / component library.\n\nComponents: 22 | Features: Accessibility, Usage guidelines, Unmaintained | Updated: 2020-03-24",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Accessibility",
+        "Usage guidelines",
+        "Unmaintained"
+      ],
+      "originalTitle": "BBC Global Experience Language",
+      "originalUrl": "https://www.bbc.co.uk/gel/guidelines/category/design-patterns",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://www.bbc.co.uk/gel/guidelines/category/design-patterns"
+      ]
+    },
+    {
+      "title": "Seeds",
+      "url": "https://sproutsocial.com/seeds/",
+      "description": "Seeds by Sprout Social.\n\nComponents: 34 | Tech: React | Features: Code examples, Usage guidelines, Tone of voice | Updated: 2019-12-06",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "originalTitle": "Seeds",
+      "originalUrl": "https://sproutsocial.com/seeds/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://sproutsocial.com/seeds/"
+      ]
+    },
+    {
+      "title": "Thumbprint",
+      "url": "https://thumbprint.design/",
+      "description": "Thumbprint by Thumbtack.\n\nComponents: 19 | Tech: React, Sass | Features: Code examples, Open source | Updated: 2019-11-24\n\nRelated links — GitHub: https://github.com/thumbtack/thumbprint.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Sass",
+        "Code examples",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Thumbprint",
+      "originalUrl": "https://thumbprint.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://thumbprint.design/",
+        "https://github.com/thumbtack/thumbprint"
+      ]
+    },
+    {
+      "title": "Duet Design System",
+      "url": "https://www.duetds.com/",
+      "description": "Duet Design System by LocalTapiola.\n\nComponents: 26 | Tech: Angular, Vue, React | Features: Code examples | Updated: 2019-11-12",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Angular",
+        "Vue",
+        "React",
+        "Code examples"
+      ],
+      "originalTitle": "Duet Design System",
+      "originalUrl": "https://www.duetds.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.duetds.com/"
+      ]
+    },
+    {
+      "title": "Bulma",
+      "url": "https://bulma.io/",
+      "description": "Bulma design system / component library.\n\nComponents: 19 | Tech: Sass | Features: Code examples, Accessibility issues, Open source | Updated: 2019-10-06\n\nRelated links — GitHub: https://github.com/jgthms/bulma.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "Code examples",
+        "Accessibility issues",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Bulma",
+      "originalUrl": "https://bulma.io/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://bulma.io/",
+        "https://github.com/jgthms/bulma"
+      ]
+    },
+    {
+      "title": "Bootstrap",
+      "url": "https://getbootstrap.com/",
+      "description": "Bootstrap design system / component library.\n\nComponents: 24 | Tech: Sass | Features: Code examples, Accessibility, Open source | Updated: 2019-09-23\n\nRelated links — GitHub: https://github.com/twbs.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Sass",
+        "Code examples",
+        "Accessibility",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Bootstrap",
+      "originalUrl": "https://getbootstrap.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://getbootstrap.com/",
+        "https://github.com/twbs"
+      ]
+    },
+    {
+      "title": "Grommet",
+      "url": "https://v2.grommet.io/",
+      "description": "Grommet design system / component library.\n\nComponents: 19 | Tech: React | Features: Code examples, Open source | Updated: 2019-08-19\n\nRelated links — GitHub: https://github.com/grommet/grommet; Storybook: https://master--5d9774839a6eff00203f5cbf.chromatic.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Open source",
+        "GitHub",
+        "Storybook"
+      ],
+      "originalTitle": "Grommet",
+      "originalUrl": "https://v2.grommet.io/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://v2.grommet.io/",
+        "https://github.com/grommet/grommet",
+        "https://master--5d9774839a6eff00203f5cbf.chromatic.com/"
+      ]
+    },
+    {
+      "title": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/",
+      "description": "Seek style guide design system / component library.\n\nComponents: 23 | Tech: React | Features: Code examples, Unmaintained | Updated: 2019-08-19",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Unmaintained"
+      ],
+      "originalTitle": "Seek style guide",
+      "originalUrl": "https://seek-oss.github.io/seek-style-guide/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://seek-oss.github.io/seek-style-guide/"
+      ]
+    },
+    {
+      "title": "United States Web Design System",
+      "url": "https://designsystem.digital.gov/",
+      "description": "United States Web Design System by United States government.\n\nComponents: 13 | Tech: Nunjucks | Features: Code examples, Usage guidelines, Open source | Updated: 2019-08-06\n\nRelated links — GitHub: https://github.com/uswds/uswds.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Nunjucks",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "United States Web Design System",
+      "originalUrl": "https://designsystem.digital.gov/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://designsystem.digital.gov/",
+        "https://github.com/uswds/uswds"
+      ]
+    },
+    {
+      "title": "Stacks",
+      "url": "https://stackoverflow.design/",
+      "description": "Stacks by Stack Overflow.\n\nComponents: 24 | Tech: Stimulus | Features: Code examples, Usage guidelines, Tone of voice, Open source | Updated: 2019-03-27\n\nRelated links — GitHub: https://github.com/StackExchange/Stacks.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Vue%20%26%20Angular%20%26%20Others%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Stimulus",
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "Stacks",
+      "originalUrl": "https://stackoverflow.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Vue & Angular & Others"
+      ],
+      "identityUrls": [
+        "https://stackoverflow.design/",
+        "https://github.com/StackExchange/Stacks"
+      ]
+    },
+    {
+      "title": "Brighton & Hove City Council Website pattern library",
+      "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=service-icons",
+      "description": "Brighton & Hove City Council Website pattern library design system / component library.\n\nComponents: 20 | Features: Unmaintained | Updated: 2019-03-16",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Unmaintained"
+      ],
+      "originalTitle": "Brighton & Hove City Council Website pattern library",
+      "originalUrl": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=service-icons",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=service-icons"
+      ]
+    },
+    {
+      "title": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/",
+      "description": "Lightning Design System by Salesforce.\n\nComponents: 54 | Tech: React | Features: Code examples, Usage guidelines, Tone of voice, Open source | Updated: 2019-03-16\n\nRelated links — GitHub: https://github.com/salesforce-ux/design-system; Figma: https://www.figma.com/@salesforce; Storybook: http://design-system-react-components.herokuapp.com/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "Lightning Design System",
+      "originalUrl": "https://www.lightningdesignsystem.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://www.lightningdesignsystem.com/",
+        "https://github.com/salesforce-ux/design-system",
+        "https://www.figma.com/@salesforce",
+        "http://design-system-react-components.herokuapp.com/"
+      ]
+    },
+    {
+      "title": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/",
+      "description": "A11Y Style Guide design system / component library.\n\nComponents: 21 | Tech: jQuery | Features: Code examples, Usage guidelines, Accessibility, Unmaintained, Open source | Updated: 2019-02-28\n\nRelated links — GitHub: https://github.com/cehfisher/a11y-style-guide.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "jQuery",
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source",
+        "GitHub"
+      ],
+      "originalTitle": "A11Y Style Guide",
+      "originalUrl": "https://a11y-style-guide.com/style-guide/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://a11y-style-guide.com/style-guide/",
+        "https://github.com/cehfisher/a11y-style-guide"
+      ]
+    },
+    {
+      "title": "Inclusive Components",
+      "url": "https://inclusive-components.design/",
+      "description": "Inclusive Components design system / component library.\n\nComponents: 9 | Features: Code examples, Accessibility, Unmaintained | Updated: 2019-02-25",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22Archived%20%26%20Unmaintained%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Code examples",
+        "Accessibility",
+        "Unmaintained"
+      ],
+      "originalTitle": "Inclusive Components",
+      "originalUrl": "https://inclusive-components.design/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "Archived & Unmaintained"
+      ],
+      "identityUrls": [
+        "https://inclusive-components.design/"
+      ]
+    },
+    {
+      "title": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/",
+      "description": "GOV.UK Design System design system / component library.\n\nComponents: 19 | Tech: Nunjucks | Features: Code examples, Usage guidelines, Research, Open source | Updated: 2019-02-25\n\nRelated links — GitHub: https://github.com/alphagov/govuk-design-system; Figma: https://www.figma.com/community/file/946837271092540314; Storybook: https://govuk-react.github.io/govuk-react/.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22CSS%20%26%20Framework-Agnostic%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "Nunjucks",
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Open source",
+        "GitHub",
+        "Figma",
+        "Storybook"
+      ],
+      "originalTitle": "GOV.UK Design System",
+      "originalUrl": "https://design-system.service.gov.uk/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "CSS & Framework-Agnostic"
+      ],
+      "identityUrls": [
+        "https://design-system.service.gov.uk/",
+        "https://github.com/alphagov/govuk-design-system",
+        "https://www.figma.com/community/file/946837271092540314",
+        "https://govuk-react.github.io/govuk-react/"
+      ]
+    },
+    {
+      "title": "FutureLearn design system",
+      "url": "https://design-system.futurelearn.com/",
+      "description": "FutureLearn design system by FutureLearn.\n\nComponents: 0 | Tech: React | Features: Usage guidelines, Tone of voice | Updated: 2019-02-20\n\nRelated links — GitHub: https://github.com/inbn/screenshot-urls.",
+      "type": "documentation",
+      "categoryIds": [
+        "cat:%5B%22software-engineering%22%2C%22Development%22%2C%22Design%20Systems%22%2C%22React%22%5D"
+      ],
+      "tags": [
+        "Design Systems",
+        "Components",
+        "Frontend",
+        "React",
+        "Usage guidelines",
+        "Tone of voice",
+        "GitHub"
+      ],
+      "originalTitle": "FutureLearn design system",
+      "originalUrl": "https://design-system.futurelearn.com/",
+      "originalPath": [
+        "The Component Gallery",
+        "Development",
+        "Design Systems",
+        "React"
+      ],
+      "identityUrls": [
+        "https://design-system.futurelearn.com/",
+        "https://github.com/inbn/screenshot-urls"
+      ]
+    }
+  ]
+}

@@ -82,7 +82,7 @@ function initialFromLegacyCategory(legacyCategory?: string): {
     case "ext-data":
     case "ext-design":
     case "ext-open-source":
-      return { scopeId: "software-engineer", query: "", crossScope: false };
+      return { scopeId: "software-engineering", query: "", crossScope: false };
     case "ext-security":
       return { scopeId: "daily-life", query: "security", crossScope: true };
     default:
@@ -107,7 +107,11 @@ export default function ResourceWorkbench({
   const maintenance = useResourceMaintenance(RESOURCE_SCOPES);
   const activeScopes = maintenance.scopes;
 
-  const urlScopeParam = searchParams.get("scope");
+  const rawUrlScopeParam = searchParams.get("scope");
+  const urlScopeParam =
+    rawUrlScopeParam === "software-engineer"
+      ? "software-engineering"
+      : rawUrlScopeParam;
   const validUrlScopeId =
     urlScopeParam && activeScopes.some((s) => s.id === urlScopeParam)
       ? urlScopeParam

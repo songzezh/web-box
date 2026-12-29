@@ -9,7 +9,7 @@
 
 export type ResourceScopeId =
   | "daily-life"
-  | "software-engineer"
+  | "software-engineering"
   | "photographer"
   | "video-editing";
 
@@ -20,7 +20,7 @@ export interface ResourceScopeNavItem {
 
 export const RESOURCE_SCOPE_NAV_ITEMS: readonly ResourceScopeNavItem[] = [
   { id: "daily-life", path: "/resources?scope=daily-life" },
-  { id: "software-engineer", path: "/resources?scope=software-engineer" },
+  { id: "software-engineering", path: "/resources?scope=software-engineering" },
   { id: "photographer", path: "/resources?scope=photographer" },
   { id: "video-editing", path: "/resources?scope=video-editing" },
 ];

@@ -192,10 +192,11 @@ test("ResourceWorkbench renders 4 usage scopes with no Pinned/Curated UI, zero p
     await act(async () => {
       appDevToggle.click();
     });
-    // Exactly 3 subcategories under 02 have expand toggles (Frontend, Backend, Mobile); flat ones have none
+    // Exactly 4 subcategories under 02 have expand toggles (Frontend, Design Systems, Backend, Mobile); flat ones have none
     const subToggles = [...container.querySelectorAll(".rw-tree-sub-toggle")];
-    assert.equal(subToggles.length, 3);
+    assert.equal(subToggles.length, 4);
     assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "前端技术栈 Frontend"));
+    assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "设计系统与组件库 Design Systems"));
     assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "后端技术栈 Backend"));
     assert.ok(subToggles.some((b) => b.getAttribute("aria-label") === "移动端开发 Mobile"));
 

@@ -175,5 +175,7 @@
   "lorem-ipsum.name": "Lorem Ipsum 生成",
   "lorem-ipsum.description": "基于浏览器本地自托管静态语料，按段落、句子或精确单词数极速生成经典拉丁文、中文或英文排版占位文本，支持纯文本、HTML <p> 与 Markdown 格式一键复制与导出。",
   "user-agent-parser.name": "User-Agent 解析",
-  "user-agent-parser.description": "基于浏览器本地自托管版本化规则引擎，纯内存解析 HTTP User-Agent 字符串中的浏览器、渲染内核、操作系统、设备、CPU 架构、爬虫/CLI 特征及 Chromium UA 降熵提示，支持 RFC 9110 词元解剖与批量日志导出。"
+  "user-agent-parser.description": "基于浏览器本地自托管版本化规则引擎，纯内存解析 HTTP User-Agent 字符串中的浏览器、渲染内核、操作系统、设备、CPU 架构、爬虫/CLI 特征及 Chromium UA 降熵提示，支持 RFC 9110 词元解剖与批量日志导出。",
+  "design-systems.name": "设计系统索引",
+  "design-systems.description": "面向设计师与前端工程师的本地化设计系统、UI 组件库与无样式原语选型索引（收录 91 个体系），支持按 Platform / Tech / Features 严格交集筛选、风险标签显式提醒及一键复制 Markdown 参考行。"
 }

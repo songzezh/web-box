@@ -7,13 +7,15 @@
  */
 import type { ResourceScope } from "../../types/resource.ts";
 import dailyLifeData from "./daily-life.json" with { type: "json" };
-import softwareEngineerData from "./software-engineer.json" with { type: "json" };
+import softwareEngineeringData from "./software-engineering.json" with { type: "json" };
 import photographerData from "./photographer.json" with { type: "json" };
 import videoEditingData from "./video-editing.json" with { type: "json" };
 
 export const dailyLifeScope: ResourceScope = dailyLifeData as ResourceScope;
-export const softwareEngineerScope: ResourceScope =
-  softwareEngineerData as ResourceScope;
+export const softwareEngineeringScope: ResourceScope =
+  softwareEngineeringData as ResourceScope;
+/** @deprecated Use softwareEngineeringScope */
+export const softwareEngineerScope: ResourceScope = softwareEngineeringScope;
 export const photographerScope: ResourceScope =
   photographerData as ResourceScope;
 export const videoEditingScope: ResourceScope =
@@ -21,7 +23,7 @@ export const videoEditingScope: ResourceScope =
 
 export const RESOURCE_SCOPES: readonly ResourceScope[] = [
   dailyLifeScope,
-  softwareEngineerScope,
+  softwareEngineeringScope,
   photographerScope,
   videoEditingScope,
 ];

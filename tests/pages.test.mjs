@@ -304,7 +304,7 @@ test("resource workbench renders four usage scopes with safe links and zero favi
   const html = renderPage(ResourcesPage, "/resources", "*");
   assert.ok(html.includes("Resource Library"));
   assert.ok(html.includes("Daily Life"));
-  assert.ok(html.includes("Software Engineer"));
+  assert.ok(html.includes("Software Engineering"));
   assert.ok(html.includes("Photographer"));
   assert.ok(html.includes("Video Editing"));
   assert.ok(!html.includes("Curated"));

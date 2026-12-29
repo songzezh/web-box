@@ -361,7 +361,7 @@ test("resources navigation shows usage-scope dropdown on desktop hover and click
     scopeLinks.map((a) => a.getAttribute("href")),
     [
       "/resources?scope=daily-life",
-      "/resources?scope=software-engineer",
+      "/resources?scope=software-engineering",
       "/resources?scope=photographer",
       "/resources?scope=video-editing",
     ],
@@ -406,12 +406,12 @@ test("resources navigation shows usage-scope dropdown on desktop hover and click
   );
   assert.equal(photoLink.getAttribute("aria-current"), "page");
   const sweLink = document.querySelector(
-    '#mobile-nav-group-resources a[href="/resources?scope=software-engineer"]',
+    '#mobile-nav-group-resources a[href="/resources?scope=software-engineering"]',
   );
   await act(async () => sweLink.click());
   assert.equal(
     document.getElementById("location-probe").textContent,
-    "/resources?scope=software-engineer",
+    "/resources?scope=software-engineering",
   );
   assert.equal(document.getElementById("mobile-navigation"), null);
   window.innerWidth = 1280;

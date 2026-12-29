@@ -175,5 +175,7 @@
   "lorem-ipsum.name": "Lorem Ipsum Generator",
   "lorem-ipsum.description": "Generate classic Latin, Chinese, or English placeholder text by paragraphs, sentences, or exact word counts purely in browser memory using self-hosted static corpora, with Plain Text, HTML <p>, and Markdown export.",
   "user-agent-parser.name": "User-Agent Parser",
-  "user-agent-parser.description": "Parse HTTP User-Agent strings purely in browser memory using a self-hosted versioned rule engine to infer browser, rendering engine, OS, device, CPU architecture, bot/CLI signatures, and Chromium UA-Reduction caveats, with RFC 9110 token anatomy and batch log export."
+  "user-agent-parser.description": "Parse HTTP User-Agent strings purely in browser memory using a self-hosted versioned rule engine to infer browser, rendering engine, OS, device, CPU architecture, bot/CLI signatures, and Chromium UA-Reduction caveats, with RFC 9110 token anatomy and batch log export.",
+  "design-systems.name": "Design Systems",
+  "design-systems.description": "Browse and filter 91 design systems, UI component libraries, and headless primitives locally by Platform, Tech, and Features with risk warnings and one-click Markdown reference copy."
 }

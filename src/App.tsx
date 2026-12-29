@@ -52,6 +52,9 @@ const TypographyPage = lazy(
 const FontStudioPage = lazy(
   () => import("./features/font-studio/FontStudioPage"),
 );
+const DesignSystemsPage = lazy(
+  () => import("./features/design-systems/DesignSystemsPage"),
+);
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const CommandCheatSheet = lazy(
   () => import("./features/command-cheatsheet/CommandCheatSheet"),
@@ -423,6 +426,10 @@ export default function App() {
             />
             <Route path="/design/typography" element={<TypographyPage />} />
             <Route path="/design/font-studio" element={<FontStudioPage />} />
+            <Route
+              path="/design/design-systems"
+              element={<DesignSystemsPage />}
+            />
             <Route
               path="/development/prompt-skill"
               element={<PromptSkill domain="development" />}
