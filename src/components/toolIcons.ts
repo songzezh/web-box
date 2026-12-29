@@ -44,6 +44,7 @@ import {
   Dices,
   BookKey,
   Gauge,
+  GitCompareArrows,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIcon } from "../registry";
@@ -91,4 +92,5 @@ export const toolIcons: Record<ToolIcon, LucideIcon> = {
   hmac: KeyRound,
   passphrase: BookKey,
   "password-strength": Gauge,
+  "hash-compare": GitCompareArrows,
 };

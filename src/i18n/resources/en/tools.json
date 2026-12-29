@@ -161,5 +161,7 @@
   "passphrase-generator.name": "Passphrase Generator",
   "passphrase-generator.description": "Generate cryptographically secure Diceware passphrases purely in browser memory with self-hosted lazy-loaded EFF Large (7,776) & Short (1,296) wordlists, custom wordlists, unbiased CSPRNG sampling, itemised theoretical entropy breakdown, and offline physical dice lookup.",
   "password-strength.name": "Password Strength Evaluator",
-  "password-strength.description": "Diagnose real-world password strength purely in browser memory with pattern-aware DP partitioning (leaked dictionary, L33tspeak, keyboard walks, repeats, sequences, dates, and context words), effective vs. theoretical entropy comparison, 4-scenario crack-time estimates, and NIST SP 800-63B compliance checks."
+  "password-strength.description": "Diagnose real-world password strength purely in browser memory with pattern-aware DP partitioning (leaked dictionary, L33tspeak, keyboard walks, repeats, sequences, dates, and context words), effective vs. theoretical entropy comparison, 4-scenario crack-time estimates, and NIST SP 800-63B compliance checks.",
+  "hash-compare.name": "Hash Result Comparison",
+  "hash-compare.description": "Compare two hash digests or batch checksum manifests (GNU SHA256SUMS / BSD) purely in browser memory using constant-time byte comparison, cross-encoding normalization (Hex, colon fingerprint, Base64, Base64URL, W3C SRI), byte/bit-level mismatch diagnostics with Hamming distance, and JSON/CSV diff export."
 }

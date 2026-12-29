@@ -64,7 +64,8 @@ export type ToolIcon =
   | "dices"
   | "hmac"
   | "passphrase"
-  | "password-strength";
+  | "password-strength"
+  | "hash-compare";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1104,6 +1105,31 @@ export const tools: ToolDefinition[] = [
       "密码强度",
       "密码评估",
       "口令体检",
+    ],
+  },
+  {
+    id: "hash-compare",
+    icon: "hash-compare",
+    name: "Hash Result Comparison",
+    description:
+      "Compare two hash digests or batch checksum manifests (GNU SHA256SUMS / BSD) purely in browser memory using constant-time byte comparison, cross-encoding normalization (Hex, colon fingerprint, Base64, Base64URL, W3C SRI), byte/bit-level mismatch diagnostics with Hamming distance, and JSON/CSV diff export.",
+    categoryId: "security-random",
+    path: "/tools/hash-compare",
+    status: "available",
+    tags: [
+      "security",
+      "hash",
+      "compare",
+      "diff",
+      "checksum",
+      "sha256",
+      "base64",
+      "sri",
+      "hamming",
+      "sha256sums",
+      "哈希比较",
+      "摘要对比",
+      "校验和比对",
     ],
   },
   {

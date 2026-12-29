@@ -150,6 +150,9 @@ const PassphraseGeneratorPage = lazy(
 const PasswordStrengthPage = lazy(
   () => import("./features/password-strength/PasswordStrengthPage"),
 );
+const HashComparePage = lazy(
+  () => import("./features/hash-compare/HashComparePage"),
+);
 const WorldClockPage = lazy(
   () => import("./features/world-clock/WorldClockPage"),
 );
@@ -217,6 +220,7 @@ function ToolPage() {
   if (tool.id === "file-checksum") return <FileChecksumPage />;
   if (tool.id === "passphrase-generator") return <PassphraseGeneratorPage />;
   if (tool.id === "password-strength") return <PasswordStrengthPage />;
+  if (tool.id === "hash-compare") return <HashComparePage />;
   if (tool.id === "unix-timestamp") return <UnixTimestampPage />;
   if (tool.id === "cron-parser") return <CronParserPage />;
   if (tool.id === "qr-code") return <QrCodeGeneratorPage />;

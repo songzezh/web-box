@@ -161,5 +161,7 @@
   "passphrase-generator.name": "密码短语生成",
   "passphrase-generator.description": "基于自托管按需懒加载标准 EFF 词表（7,776 / 1,296 词）与 Web Crypto CSPRNG 无模偏差采样，纯本地内存批量生成易记忆高熵 Diceware 密码短语，支持自定义词表、分项理论熵值与离线物理骰子查词。",
   "password-strength.name": "密码强度评估",
-  "password-strength.description": "纯浏览器本地内存运行模式感知密码强度深度体检：通过动态规划最优拆解识别弱口令词典、L33tspeak、键盘路径、重复、序列、日期与关联词，输出有效猜测熵与理论池熵双口径对比、4 档破解耗时推演及 NIST SP 800-63B 合规核查。"
+  "password-strength.description": "纯浏览器本地内存运行模式感知密码强度深度体检：通过动态规划最优拆解识别弱口令词典、L33tspeak、键盘路径、重复、序列、日期与关联词，输出有效猜测熵与理论池熵双口径对比、4 档破解耗时推演及 NIST SP 800-63B 合规核查。",
+  "hash-compare.name": "哈希结果比较",
+  "hash-compare.description": "纯浏览器本地内存执行双哈希摘要恒定时间比对与批量校验清单（GNU SHA256SUMS / BSD）差异对比，支持 Hex / 冒号指纹 / Base64 / Base64URL / SRI 跨编码自动归一化等价识别、字节/比特级差异定位、汉明距离诊断及 JSON/CSV 报告导出。"
 }
