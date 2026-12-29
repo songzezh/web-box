@@ -60,7 +60,7 @@
   "world-clock.name": "World Clock & Timezone",
   "world-clock.description": "Live global city clock board, day/night & working hours badges, automatic DST detection, 24h timeline scrubber, exact IANA conversion with DST gap/overlap handling, and one-click local/ISO-8601/Unix copy.",
   "unix-timestamp.name": "Unix Timestamp Converter",
-  "unix-timestamp.description": "Convert strictly between Unix timestamps (seconds/milliseconds) and UTC/local ISO-8601 dates with DST gap/overlap detection and World Clock bidirectional linking.",
+  "unix-timestamp.description": "Convert strictly between Unix timestamps (seconds/milliseconds) and UTC/local ISO-8601 dates in single or multiline batch mode, with DST gap/overlap detection, CSV/JSON export, and World Clock linking.",
   "cron-parser.name": "Cron Expression Parser",
   "cron-parser.description": "Parse and explain 5-field UNIX/Vixie and 6-field (seconds) Cron expressions locally with preset macros, bilingual natural-language summaries, timezone/DST-aware next-run previews, and in-memory linking to Timestamp & World Clock.",
   "regex-tester.name": "Regular expression tester",

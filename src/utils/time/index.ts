@@ -42,6 +42,15 @@ export {
 } from "./navigationState.ts";
 
 export type {
+  BatchTimestampFailure,
+  BatchTimestampFailureReason,
+  BatchTimestampOptions,
+  BatchTimestampResult,
+  BatchTimestampRow,
+  BatchTimestampRowStatus,
+  BatchTimestampSuccess,
+  BatchTimestampUnit,
+  BatchTimestampWarning,
   TimestampBreakdown,
   TimestampConvertInput,
   TimestampConvertResult,
@@ -52,10 +61,18 @@ export type {
 } from "./timestampEngine.ts";
 
 export {
+  AUTO_UNIT_MS_THRESHOLD,
+  MAX_BATCH_TIMESTAMP_BYTES,
+  MAX_BATCH_TIMESTAMP_LINES,
+  TIMESTAMP_BATCH_CANDIDATE_LIMITS,
   convertUnixTimestamp,
+  convertUnixTimestampBatch,
+  detectBatchTimestampUnit,
   formatExactSecondsFromMs,
   formatNowWallDateTime,
   formatUtcIsoWithMs,
+  serializeBatchTimestampCsv,
+  serializeBatchTimestampJson,
 } from "./timestampEngine.ts";
 
 export type {
