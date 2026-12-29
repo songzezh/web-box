@@ -68,7 +68,7 @@
   "color-converter.name": "Color converter",
   "color-converter.description": "Convert color values between common formats.",
   "command-cheatsheet.name": "Command Cheat Sheet",
-  "command-cheatsheet.description": "Quickly find, understand, and copy commonly used developer commands.",
+  "command-cheatsheet.description": "Quickly find, understand, and copy commonly used developer commands, HTTP status codes, and MIME types.",
   "cheatsheet.search": "Search commands…",
   "cheatsheet.all": "All",
   "cheatsheet.clear": "Clear search",

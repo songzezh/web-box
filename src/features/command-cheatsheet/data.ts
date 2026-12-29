@@ -9,6 +9,14 @@ import {
   powershellCommands,
   powershellSubcategories,
 } from "./powershell-commands.ts";
+import {
+  httpStatusEntries,
+  httpStatusSubcategories,
+} from "./http-status-entries.ts";
+import {
+  mimeTypeEntries,
+  mimeTypeSubcategories,
+} from "./mime-type-entries.ts";
 
 /**
  * Category order controls result grouping/sidebar order; names use bilingual text from
@@ -76,6 +84,14 @@ export const commandCategories = [
   { id: "openssl", name: { en: "OpenSSL", zh: "OpenSSL 证书运维" } },
   { id: "keytool", name: { en: "Java Keytool", zh: "Java Keytool 证书库" } },
   { id: "powershell", name: { en: "PowerShell", zh: "PowerShell" } },
+  {
+    id: "http-status",
+    name: { en: "HTTP Status Codes", zh: "HTTP 状态码" },
+  },
+  {
+    id: "mime-types",
+    name: { en: "MIME Types", zh: "MIME 类型" },
+  },
 ] as const;
 
 /**
@@ -87,17 +103,21 @@ export const commandSubcategoriesByCategory: Readonly<
   Record<string, readonly CommandSubcategory[]>
 > = {
   powershell: powershellSubcategories,
+  "http-status": httpStatusSubcategories,
+  "mime-types": mimeTypeSubcategories,
 };
 
 /**
- * Built-in entries link categories by ID; certificate and PowerShell entries share the
- * rendering/filtering pipeline.
+ * Built-in entries link categories by ID; certificate, PowerShell, HTTP status code,
+ * and MIME type entries share the rendering/filtering pipeline.
  *
- * 内置命令目录；category 关联分类 ID，证书与 PowerShell 命令共用同一展示与筛选链路。
+ * 内置命令与速查目录；category 关联分类 ID，证书、PowerShell、HTTP 状态码与 MIME 类型共用同一展示与筛选链路。
  */
 export const commands: CommandEntry[] = [
   ...certificateCommands,
   ...powershellCommands,
+  ...httpStatusEntries,
+  ...mimeTypeEntries,
   {
     id: "git-init",
     category: "git",

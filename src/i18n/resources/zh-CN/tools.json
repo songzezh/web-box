@@ -68,7 +68,7 @@
   "color-converter.name": "颜色转换",
   "color-converter.description": "在常见颜色格式之间转换。",
   "command-cheatsheet.name": "常用命令速查",
-  "command-cheatsheet.description": "快速查找、理解并复制常用开发命令",
+  "command-cheatsheet.description": "快速查找、理解并复制常用开发命令、HTTP 状态码与 MIME 类型。",
   "cheatsheet.search": "搜索命令…",
   "cheatsheet.all": "全部",
   "cheatsheet.clear": "清空搜索",

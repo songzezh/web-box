@@ -6,7 +6,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
     module: "dev-test",
     name: "Command Cheat Sheet",
     summary:
-      "Quickly search, understand, and copy commonly used developer CLI commands with syntax highlighting, parameter notes, and risk warnings.",
+      "Quickly search, understand, and copy commonly used developer CLI commands, HTTP status codes (1xx–5xx), and MIME types with syntax highlighting, parameter notes, and risk warnings.",
     quickStart: [
       "Press / (or click the search box) to filter commands locally by keyword, description, or command text.",
       "Choose a command category in the right sidebar (or the top category dropdown on mobile) to narrow the list.",
@@ -17,7 +17,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
       {
         title: "Local Real-Time Search & Category Browsing",
         description:
-          "Instantly filters built-in Git, Docker, Linux/Shell, npm, pnpm, Node.js, Networking, System, OpenSSL/Keytool, and PowerShell (8 functional subcategories with Windows PowerShell 5.1 & PowerShell 7+ coverage, plus Cmdlet/alias/bilingual keyword matching) locally without network calls.",
+          "Instantly filters built-in Git, Docker, Linux/Shell, npm, pnpm, Node.js, Networking, System, OpenSSL/Keytool, PowerShell (8 functional subcategories), HTTP Status Codes (1xx–5xx RFC 9110 reference), and MIME Types (6 media subcategories with bidirectional extension/MIME lookup) locally without network calls.",
       },
       {
         title: "Syntax-Highlighted Command Blocks & One-Click Copy",
@@ -53,7 +53,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
     module: "dev-test",
     name: "常用命令速查",
     summary:
-      "快速搜索、理解并复制常用开发命令行指令，提供语法高亮、参数解析、使用示例与风险等级提示。",
+      "快速搜索、理解并复制常用开发命令行指令、HTTP 状态码（1xx～5xx）与 MIME 类型，提供语法高亮、参数解析、使用示例与风险等级提示。",
     quickStart: [
       "按 / 键（或点击搜索框）按关键词、用途或命令片段进行本地实时筛选。",
       "在右侧分类栏（移动端为顶部下拉选择器）切换命令分类，快速定位目标领域。",
@@ -64,7 +64,7 @@ export const commandCheatsheetGuide: LocalizedToolGuide = {
       {
         title: "本地实时检索与分类浏览",
         description:
-          "内置 Git、Docker、Linux/Shell、npm、pnpm、Node.js、网络诊断、系统进程、OpenSSL/Keytool 证书及 PowerShell（兼容 Windows PowerShell 5.1 与 PowerShell 7+，涵盖 8 大功能类别并支持标准 Cmdlet、常见别名与中文关键词检索）等常用命令，所有筛选与匹配均在浏览器本地即时完成。",
+          "内置 Git、Docker、Linux/Shell、npm、pnpm、Node.js、网络诊断、系统进程、OpenSSL/Keytool 证书、PowerShell（8 大功能类别）、HTTP 状态码（1xx～5xx RFC 9110 静态速查）与 MIME 类型（6 大媒体类别，支持扩展名与 MIME 双向检索），所有筛选与匹配均在浏览器本地即时完成且绝不发起网络请求。",
       },
       {
         title: "命令语法高亮与一键复制",

@@ -60,11 +60,16 @@ function CommandRow({
         <CommandCode
           code={entry.command}
           size="md"
-          highlight
+          highlight={
+            entry.category !== "http-status" && entry.category !== "mime-types"
+          }
           language={
             entry.category === "powershell" || entry.id === "system-stop-win"
               ? "powershell"
-              : "bash"
+              : entry.category === "http-status" ||
+                  entry.category === "mime-types"
+                ? "plain"
+                : "bash"
           }
         />
         {entry.description[language] && (

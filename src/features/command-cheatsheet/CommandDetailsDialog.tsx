@@ -84,10 +84,14 @@ export default function CommandDetailsDialog({
         (item) => item.id === entry.subcategory,
       )
     : undefined;
+  const isPlainReference =
+    entry.category === "http-status" || entry.category === "mime-types";
   const codeLanguage =
     entry.category === "powershell" || entry.id === "system-stop-win"
       ? "powershell"
-      : "bash";
+      : isPlainReference
+        ? "plain"
+        : "bash";
   return (
     <dialog
       ref={dialog}
@@ -149,7 +153,11 @@ export default function CommandDetailsDialog({
             )
             .join(" / ")}
         </p>
-        <CommandCode code={entry.command} language={codeLanguage} />
+        <CommandCode
+          code={entry.command}
+          highlight={!isPlainReference}
+          language={codeLanguage}
+        />
         <p id="command-dialog-description" className="command-description">
           {entry.description[language]}
         </p>
@@ -182,7 +190,7 @@ export default function CommandDetailsDialog({
                 <CommandCode
                   code={example.command}
                   size="md"
-                  highlight
+                  highlight={!isPlainReference}
                   language={codeLanguage}
                 />
               </div>

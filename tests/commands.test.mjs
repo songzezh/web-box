@@ -169,3 +169,88 @@ test("PowerShell dataset covers 8 functional subcategories and supports Cmdlet, 
     ),
   );
 });
+
+test("HTTP status code dataset (merged T-51) covers 1xx-5xx subcategories and supports numeric, reason phrase, and Chinese search", () => {
+  const httpSubcategories = commandSubcategoriesByCategory["http-status"];
+  assert.equal(httpSubcategories.length, 5);
+  const httpEntries = commands.filter(
+    (entry) => entry.category === "http-status",
+  );
+  assert.ok(httpEntries.length >= 45);
+  for (const sub of httpSubcategories) {
+    assert.ok(
+      httpEntries.filter((entry) => entry.subcategory === sub.id).length >= 4,
+      `subcategory ${sub.id} should be populated`,
+    );
+  }
+  assert.ok(
+    filterCommands(commands, "404", "http-status").some(
+      (entry) => entry.id === "http-status-404",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "Too Many Requests", "http-status").some(
+      (entry) => entry.id === "http-status-429",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "限流", "http-status").some(
+      (entry) => entry.id === "http-status-429",
+    ),
+  );
+  assert.ok(
+    filterCommands(commands, "网关超时", "http-status").some(
+      (entry) => entry.id === "http-status-504",
+    ),
+  );
+  assert.deepEqual(filterCommands(commands, "999", "http-status"), []);
+});
+
+test("MIME type dataset (merged T-52) covers 6 subcategories and supports bidirectional extension/MIME and one-to-many search", () => {
+  const mimeSubcategories = commandSubcategoriesByCategory["mime-types"];
+  assert.equal(mimeSubcategories.length, 6);
+  const mimeEntries = commands.filter(
+    (entry) => entry.category === "mime-types",
+  );
+  assert.ok(mimeEntries.length >= 50);
+  for (const sub of mimeSubcategories) {
+    assert.ok(
+      mimeEntries.filter((entry) => entry.subcategory === sub.id).length >= 5,
+      `subcategory ${sub.id} should be populated`,
+    );
+  }
+  // Extension without leading dot & case-insensitive
+  assert.ok(
+    filterCommands(commands, "TXT", "mime-types").some(
+      (entry) => entry.command === "text/plain",
+    ),
+  );
+  // Extension with leading dot
+  assert.ok(
+    filterCommands(commands, ".json", "mime-types").some(
+      (entry) => entry.command === "application/json",
+    ),
+  );
+  // Reverse lookup by MIME type
+  assert.ok(
+    filterCommands(commands, "image/svg+xml", "mime-types").some(
+      (entry) => entry.id === "mime-image-svg-xml",
+    ),
+  );
+  // One-to-many extension mapping (.xml -> application/xml and text/xml)
+  const xmlMatches = filterCommands(commands, ".xml", "mime-types").map(
+    (entry) => entry.command,
+  );
+  assert.ok(xmlMatches.includes("application/xml"));
+  assert.ok(xmlMatches.includes("text/xml"));
+  // Chinese keyword search
+  assert.ok(
+    filterCommands(commands, "网页字体", "mime-types").some(
+      (entry) => entry.command === "font/woff2",
+    ),
+  );
+  assert.deepEqual(
+    filterCommands(commands, ".unknown-ext-xyz", "mime-types"),
+    [],
+  );
+});

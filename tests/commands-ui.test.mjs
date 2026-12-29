@@ -301,7 +301,7 @@ test("persistent categories filter without a drawer or background scroll lock", 
     sidebar.parentElement,
   );
   const buttons = sidebar.querySelectorAll("button");
-  assert.equal(buttons.length, 11);
+  assert.equal(buttons.length, 13);
   assert.equal(document.querySelector('option[value="all"]'), null);
   assert.doesNotMatch(sidebar.textContent, /All commands/);
   assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
@@ -369,6 +369,59 @@ test("PowerShell group renders 8 functional subcategories, filters chips, hides 
   });
   await click(document.querySelector(".command-code .command-copy"));
   assert.equal(copied, "Get-ExecutionPolicy -List");
+  // Reset back to default state for subsequent tests
+  await search("");
+  await chooseCategory(0);
+  await act(async () => i18n.changeLanguage("en"));
+});
+
+test("HTTP Status Codes and MIME Types groups render subcategories, filter locally, and copy exact values", async () => {
+  await act(async () => i18n.changeLanguage("zh-CN"));
+  await search("");
+  // HTTP Status Codes is index 11
+  await chooseCategory(11);
+  const httpChips = document.querySelectorAll(".command-subcategory-chip");
+  assert.equal(httpChips.length, 6);
+  assert.equal(
+    document.querySelectorAll(".command-group--subtitled").length,
+    5,
+  );
+  await search("404");
+  assert.equal(rows().length, 1);
+  assert.equal(
+    document.querySelector(".command-code code").textContent,
+    "404 Not Found",
+  );
+  let copied;
+  Object.defineProperty(navigator, "clipboard", {
+    value: {
+      writeText: async (value) => {
+        copied = value;
+      },
+    },
+    configurable: true,
+  });
+  await click(document.querySelector(".command-code .command-copy"));
+  assert.equal(copied, "404 Not Found");
+
+  // MIME Types is index 12
+  await search("");
+  await chooseCategory(12);
+  const mimeChips = document.querySelectorAll(".command-subcategory-chip");
+  assert.equal(mimeChips.length, 7);
+  assert.equal(
+    document.querySelectorAll(".command-group--subtitled").length,
+    6,
+  );
+  await search(".wasm");
+  assert.equal(rows().length, 1);
+  assert.equal(
+    document.querySelector(".command-code code").textContent,
+    "application/wasm",
+  );
+  await click(document.querySelector(".command-code .command-copy"));
+  assert.equal(copied, "application/wasm");
+
   // Reset back to default state for subsequent tests
   await search("");
   await chooseCategory(0);
