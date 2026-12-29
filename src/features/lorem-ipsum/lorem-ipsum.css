@@ -1,0 +1,417 @@
+/*
+ * Scoped stylesheet for T-53 Lorem Ipsum Generator (FEAT-T-53).
+ * Follows Web Box Content-First density (<= 44px single-row toolbar, no large visual
+ * hero heading), fixed font-weight 400 controls (0px layout shift), tabular-nums,
+ * and scrollbar-gutter: stable across Light/Dark themes.
+ */
+
+.li-page {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.li-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.li-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.li-mono {
+  font-family: var(--font-mono);
+}
+
+/* Primary single-row compact toolbar (<= 44px) */
+.li-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px 10px;
+  min-height: 42px;
+  max-height: 44px;
+  padding: 4px 10px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.li-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.li-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.li-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-subtle-border);
+  flex-shrink: 0;
+}
+
+/* Segmented radiogroup */
+.li-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  gap: 2px;
+}
+
+.li-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: calc(var(--radius-control) - 2px);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.li-seg-btn:hover {
+  color: var(--color-text);
+}
+
+.li-seg-btn[aria-checked="true"] {
+  background: var(--color-surface-elevated, var(--color-surface));
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Count input + preset chips */
+.li-field-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.li-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.li-number-input {
+  width: 68px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--color-subtle-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.li-number-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.li-number-input[aria-invalid="true"] {
+  border-color: var(--color-danger, #dc2626);
+}
+
+.li-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--color-subtle-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 11.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.li-chip:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.li-chip.is-active {
+  background: var(--color-accent-soft, rgba(59, 130, 246, 0.12));
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Action buttons */
+.li-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.li-btn:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.li-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.li-btn-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.li-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  background: var(--color-accent);
+}
+
+/* Secondary options bar */
+.li-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 7px 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.li-subbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.li-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.li-checkbox input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.li-seed-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.li-seed-input {
+  width: 132px;
+  height: 26px;
+  padding: 0 24px 0 8px;
+  border: 1px solid var(--color-subtle-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.li-seed-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.li-seed-clear {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.li-seed-clear:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+/* Error banner */
+.li-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--color-danger, #dc2626);
+  font-size: 13px;
+}
+
+/* Output card */
+.li-output-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+  min-height: 440px;
+}
+
+.li-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-subtle-border);
+}
+
+.li-output-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.li-output-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.li-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.li-output-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.li-output-area {
+  flex: 1;
+  width: 100%;
+  min-height: 390px;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14.5px;
+  line-height: 1.75;
+  resize: vertical;
+  scrollbar-gutter: stable;
+  box-sizing: border-box;
+}
+
+.li-output-area:focus {
+  outline: none;
+}
+
+.li-output-area.is-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.li-output-area.is-nowrap {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.li-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 48px 20px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.li-empty-title {
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.li-empty-hint {
+  font-size: 12.5px;
+}
+
+.li-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .li-output-card {
+    min-height: 340px;
+  }
+
+  .li-output-area {
+    min-height: 290px;
+    padding: 12px 14px;
+  }
+}

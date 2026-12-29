@@ -171,5 +171,7 @@
   "iso8601-parser.name": "ISO 8601 解析",
   "iso8601-parser.description": "纯浏览器本地零依赖严格解析与诊断 ISO 8601 / RFC 3339 字符串（禁用 Date.parse），提供词元结构解剖、日历/周/序数日期互转、亚毫秒精度保真、浮动时间 IANA/DST 解析、持续时间与时间间隔拆解及批量 JSON/CSV 报告导出。",
   "date-formatter.name": "日期格式化",
-  "date-formatter.description": "纯浏览器本地零依赖多方言自定义日期格式化工具（Day.js/Moment、Unicode UTS #35、strftime），提供单趟防污染词元解剖、点击插入令牌、多 Locale 与任意 IANA 时区实时渲染、标准格式速查矩阵、原生 Intl.DateTimeFormat 构造器与代码生成及批量报告导出。"
+  "date-formatter.description": "纯浏览器本地零依赖多方言自定义日期格式化工具（Day.js/Moment、Unicode UTS #35、strftime），提供单趟防污染词元解剖、点击插入令牌、多 Locale 与任意 IANA 时区实时渲染、标准格式速查矩阵、原生 Intl.DateTimeFormat 构造器与代码生成及批量报告导出。",
+  "lorem-ipsum.name": "Lorem Ipsum 生成",
+  "lorem-ipsum.description": "基于浏览器本地自托管静态语料，按段落、句子或精确单词数极速生成经典拉丁文、中文或英文排版占位文本，支持纯文本、HTML <p> 与 Markdown 格式一键复制与导出。"
 }

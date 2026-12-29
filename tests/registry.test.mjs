@@ -20,7 +20,10 @@ import {
 test("catalog counts reflect actual metadata and availability", () => {
   assert.equal(statistics.categories, 7);
   assert.equal(statistics.registered, tools.length);
-  assert.equal(statistics.available, 52);
+  assert.equal(statistics.available, 53);
+  assert.equal(getToolById("lorem-ipsum")?.path, "/tools/lorem-ipsum");
+  assert.equal(getToolById("lorem-ipsum")?.categoryId, "dev-test");
+  assert.equal(getToolById("lorem-ipsum")?.status, "available");
   assert.equal(getToolById("regex-tester")?.path, "/tools/regex-tester");
   assert.equal(getToolById("regex-tester")?.categoryId, "dev-test");
   assert.equal(getToolById("regex-tester")?.status, "available");

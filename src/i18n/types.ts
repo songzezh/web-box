@@ -46,6 +46,7 @@ declare module "i18next" {
       passwordStrength: typeof import("../features/password-strength/i18n").en;
       randomString: typeof import("../features/random-string/i18n").en;
       randomData: typeof import("../features/random-data/i18n").en;
+      loremIpsum: typeof import("../features/lorem-ipsum/i18n").en;
       frontendSpecs: typeof import("../features/frontend-specs/i18n").en;
       typography: typeof import("../features/typography/i18n").en;
       fontStudio: typeof import("../features/font-studio/i18n").en;

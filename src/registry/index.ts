@@ -69,7 +69,8 @@ export type ToolIcon =
   | "random-string"
   | "calendar-range"
   | "calendar-clock"
-  | "calendar-check";
+  | "calendar-check"
+  | "lorem-ipsum";
 /**
  * Availability distinguishes implemented tools from planned placeholders and drives
  * statistics.
@@ -1357,6 +1358,30 @@ export const tools: ToolDefinition[] = [
       "正则",
       "正则表达式",
       "捕获组",
+    ],
+  },
+  {
+    id: "lorem-ipsum",
+    icon: "lorem-ipsum",
+    name: "Lorem Ipsum Generator",
+    description:
+      "Generate classic Latin, Chinese, or English placeholder text by paragraphs, sentences, or exact word counts purely in browser memory using self-hosted static corpora, with Plain Text, HTML <p>, and Markdown export.",
+    categoryId: "dev-test",
+    path: "/tools/lorem-ipsum",
+    status: "available",
+    tags: [
+      "development",
+      "lorem",
+      "ipsum",
+      "placeholder",
+      "dummy-text",
+      "typography",
+      "paragraphs",
+      "sentences",
+      "words",
+      "占位文本",
+      "假文",
+      "排版",
     ],
   },
   {
