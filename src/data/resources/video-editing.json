@@ -68,14 +68,18 @@
               "id": "ve-plugin-lookae",
               "title": "LookAE",
               "url": "https://www.lookae.com/",
-              "description": "老牌中文影视后期资源站，覆盖 AE、PR、C4D 插件、脚本、工程模板与教程。",
+              "description": "老牌中文影视后期资源站，含免费 PR 模板/插件/预设与 AE/C4D 教程｜免费为主+部分付费 · 基础资源免登录网盘",
               "tags": [
                 "AE",
                 "PR",
+                "PR模板",
                 "C4D",
                 "插件",
                 "模板",
                 "后期特效",
+                "免费+付费",
+                "免登录",
+                "国内",
                 "plugins"
               ],
               "toolType": "插件与软件"
@@ -92,6 +96,652 @@
                 "software"
               ],
               "toolType": "插件与软件"
+            }
+          ]
+        },
+        {
+          "id": "premiere-pro-templates",
+          "name": "PR 模板与预设 Premiere Pro Templates & Presets",
+          "axis": "tool-type",
+          "subCategories": [
+            {
+              "id": "overseas-free-templates",
+              "name": "海外综合模板站 Overseas Free Templates",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "ve-pr-mixkit",
+                  "title": "Mixkit",
+                  "url": "https://mixkit.co/free-video-templates/premiere-pro/",
+                  "description": "Envato 旗下免费 PR 模板站（片头/字幕条/转场/竖屏）｜完全免费 · 免登录 · 可商用免署名",
+                  "tags": [
+                    "PR模板",
+                    "MOGRT",
+                    "完全免费",
+                    "免登录",
+                    "可商用",
+                    "免署名",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-videezy",
+                  "title": "Videezy",
+                  "url": "https://www.videezy.com/",
+                  "description": "PR 模板、转场与视频素材库（筛选 Free）｜免费+Pro付费 · 免登录（倒计时直下）· 免费版商用多需署名",
+                  "tags": [
+                    "PR模板",
+                    "免费+付费",
+                    "免登录",
+                    "需署名",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-enchanted-media",
+                  "title": "Enchanted Media",
+                  "url": "https://enchanted.media/free-premiere-pro-motion-graphics-templates/",
+                  "description": "无插件依赖的免费 PR 标题、转场与 Logo 片头｜完全免费 · 免登录 · 商用以单页说明为准",
+                  "tags": [
+                    "PR模板",
+                    "无插件",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-velosofy",
+                  "title": "Velosofy",
+                  "url": "https://velosofy.com/templates/premiere-pro",
+                  "description": "创作者社区 PR 模板（社媒风格片头/文字标题/竖屏）｜完全免费 · 免登录 · 商用需核对作者条款",
+                  "tags": [
+                    "PR模板",
+                    "片头",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-intro-hd",
+                  "title": "Intro-HD",
+                  "url": "https://intro-hd.net/",
+                  "description": "免费 PR/AE 工程模板（赛事包装/片头/字幕条/转场）｜完全免费 · 免登录（直链/网盘）· 商用需核对",
+                  "tags": [
+                    "PR模板",
+                    "AE模板",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-w4art",
+                  "title": "W4ART",
+                  "url": "https://w4art.com/",
+                  "description": "PR 转场预设（.prfpset）与文字标题（.mogrt）打包合集｜完全免费 · 免登录",
+                  "tags": [
+                    "PR预设",
+                    "MOGRT",
+                    "转场",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 预设站"
+                },
+                {
+                  "id": "ve-pr-freeforvideo",
+                  "title": "FreeForVideo",
+                  "url": "https://freeforvideo.com/",
+                  "description": "免费后期特效聚合站（故障风/失真/转场/叠加素材）｜免费聚合 · 大部分免登录（少数需邮箱）",
+                  "tags": [
+                    "PR模板",
+                    "特效",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-vfxnut",
+                  "title": "VFXNut",
+                  "url": "https://vfxnut.com/",
+                  "description": "PR/AE 片头动画、Logo 演绎、光效叠加与基础字幕条｜完全免费 · 免登录",
+                  "tags": [
+                    "PR模板",
+                    "片头",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-downloadkart",
+                  "title": "DownloadKart",
+                  "url": "https://downloadkart.com/blog/free-adobe-premiere-pro-templates-bundle-for-editors",
+                  "description": "面向剪辑师的 PR 打包合集（字幕条/转场/LUT/时间线工程）｜完全免费 · 免登录",
+                  "tags": [
+                    "PR模板",
+                    "MOGRT",
+                    "LUT",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 模板站"
+                },
+                {
+                  "id": "ve-pr-panzoid",
+                  "title": "Panzoid",
+                  "url": "https://panzoid.com/",
+                  "description": "在线编辑并导出 3D 片头、文字动画与转场素材｜完全免费 · 免登录 · 商用需核对作者声明",
+                  "tags": [
+                    "在线工具",
+                    "片头",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "在线模板工具"
+                }
+              ]
+            },
+            {
+              "id": "mogrt-and-captions",
+              "name": "动态图形与字幕专项 MOGRT & Captions",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "ve-pr-paredits",
+                  "title": "ParEdits (Sam Pareti)",
+                  "url": "https://sampareti.com/paredits/mogrts",
+                  "description": "剪辑师个人维护的实用型标题与标注动画 .mogrt 库｜完全免费 · 免登录",
+                  "tags": [
+                    "MOGRT",
+                    "标题",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "MOGRT 模板"
+                },
+                {
+                  "id": "ve-pr-motion-arts-media",
+                  "title": "Motion Arts Media",
+                  "url": "https://motionartsmedia.net/free-video-templates/category/Free+Premiere+Pro+MOGRT",
+                  "description": "Logo 片头、字幕条与宣传片标题 .mogrt 模板｜免费专区+付费商城 · 免登录",
+                  "tags": [
+                    "MOGRT",
+                    "字幕条",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "MOGRT 模板"
+                },
+                {
+                  "id": "ve-pr-edit-elements",
+                  "title": "Edit Elements",
+                  "url": "https://editelements.com/free-lower-thirds-titles/",
+                  "description": "极简/故障/社媒等 6 大类 .mogrt 字幕条与标题卡｜免费专区+付费包 · 免登录",
+                  "tags": [
+                    "MOGRT",
+                    "字幕条",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "MOGRT 模板"
+                },
+                {
+                  "id": "ve-pr-autoeditai-free-tools",
+                  "title": "AutoEditAI 免费工具专栏",
+                  "url": "https://autoeditai.net/blog/hub/free-tools",
+                  "description": "自媒体竖屏模板、动态字幕、发光文字与标注预设｜免费专栏（主站含付费工具）· 免登录",
+                  "tags": [
+                    "MOGRT",
+                    "动态字幕",
+                    "竖屏",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "MOGRT 模板"
+                },
+                {
+                  "id": "ve-pr-captionsgen",
+                  "title": "CaptionsGen 免费模板页",
+                  "url": "https://captionsgen.com/blog/free-caption-templates-premiere-pro.html",
+                  "description": "18+ 套口播与短视频节奏剪辑动态字幕 .mogrt 预设包｜完全免费 · 免登录免绑卡",
+                  "tags": [
+                    "MOGRT",
+                    "动态字幕",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "MOGRT 模板"
+                }
+              ]
+            },
+            {
+              "id": "blogs-and-creator-packs",
+              "name": "影视博客与独立创作者包 Blogs & Creator Packs",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "ve-pr-premiumbeat-blog",
+                  "title": "PremiumBeat 博客免费专区",
+                  "url": "https://www.premiumbeat.com/blog/",
+                  "description": "Shutterstock 旗下影视博客，定期发布免费 PR 模板、转场及 4K 胶片颗粒、漏光与镜头光晕合集｜博客免费（主站付费）· 免登录 · 可商用",
+                  "tags": [
+                    "PR模板",
+                    "转场",
+                    "胶片颗粒",
+                    "光效",
+                    "叠加素材",
+                    "免费专区",
+                    "免登录",
+                    "可商用",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-rocketstock-free",
+                  "title": "RocketStock 免费专区",
+                  "url": "https://www.rocketstock.com/free-after-effects-templates/",
+                  "description": "4K 胶片烧灼、漏光、镜头光晕、手绘笔触、烟雾叠加包与 PR 可用字幕条｜免费专区（主站付费）· 免登录 · 可商用",
+                  "tags": [
+                    "叠加素材",
+                    "胶片烧灼",
+                    "光效",
+                    "字幕条",
+                    "免费专区",
+                    "免登录",
+                    "可商用",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-shutterstock-blog",
+                  "title": "Shutterstock Blog 免费合集",
+                  "url": "https://www.shutterstock.com/blog/",
+                  "description": "官方博客免费剪辑大礼包（80+ 转场合集与叠加素材）｜博客免费（主站订阅付费）· 免登录",
+                  "tags": [
+                    "转场",
+                    "叠加素材",
+                    "免费专区",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-cinecom",
+                  "title": "Cinecom.net",
+                  "url": "https://www.cinecom.net/",
+                  "description": "影视教程团队自制 PR 预设包、分屏动画与故障特效｜免费专区+付费课程 · 免登录（部分需邮箱）",
+                  "tags": [
+                    "PR预设",
+                    "转场",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-orange83",
+                  "title": "Orange83",
+                  "url": "https://www.orange83.com/",
+                  "description": "轻量无插件平滑缩放转场、动态文字与 Vlog 常用预设｜免费专区+付费预设 · 免登录",
+                  "tags": [
+                    "PR预设",
+                    "转场",
+                    "Vlog",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 预设站"
+                },
+                {
+                  "id": "ve-pr-editingcorp",
+                  "title": "EditingCorp",
+                  "url": "https://editingcorp.com/",
+                  "description": "极简标题、Lower Thirds 字幕条、转场与调色 LUT 免费包｜完全免费 · 免登录",
+                  "tags": [
+                    "PR模板",
+                    "字幕条",
+                    "LUT",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-premierepro-net",
+                  "title": "PremierePro.net",
+                  "url": "https://premierepro.net/",
+                  "description": "老牌 PR 垂直站，收录实用工具预设、安全框参考与脚本清单｜免费资源聚合 · 免登录",
+                  "tags": [
+                    "PR预设",
+                    "脚本",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 预设站"
+                },
+                {
+                  "id": "ve-pr-vashivisuals",
+                  "title": "VashiVisuals",
+                  "url": "https://vashivisuals.com/vashi-visuals-free-filmmaking-assets/",
+                  "description": "335+ 影视后期免费资产（多时间线工程/宽银幕遮幅/剪辑预设）｜完全免费 · 免登录 · 可商用",
+                  "tags": [
+                    "PR工程",
+                    "遮幅",
+                    "完全免费",
+                    "免登录",
+                    "可商用",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-motionisland",
+                  "title": "MotionIsland",
+                  "url": "https://motionisland.com/",
+                  "description": "专注免费后期预设的独立博客（.prfpset 转场/动态文字/LUT）｜免费为主 · 免登录",
+                  "tags": [
+                    "PR预设",
+                    "转场",
+                    "LUT",
+                    "完全免费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "PR 预设站"
+                },
+                {
+                  "id": "ve-pr-filtergrade",
+                  "title": "FilterGrade 免费专区",
+                  "url": "https://filtergrade.com/",
+                  "description": "电影感与 Vlog 风格 PR 转场、标题模板与 LUT｜免费专区+付费商城 · 免登录（部分需邮箱）",
+                  "tags": [
+                    "PR模板",
+                    "LUT",
+                    "免费+付费",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                },
+                {
+                  "id": "ve-pr-fx-elements",
+                  "title": "FX Elements 免费包",
+                  "url": "https://www.fxelements.com/free",
+                  "description": "胶片烧灼、光斑、烟雾与粒子等混合叠加视频素材｜免费专区（主站订阅）· 免登录（部分需邮箱）",
+                  "tags": [
+                    "叠加素材",
+                    "光效",
+                    "免费专区",
+                    "免登录",
+                    "海外"
+                  ],
+                  "toolType": "叠加素材库"
+                },
+                {
+                  "id": "ve-pr-gumroad-free",
+                  "title": "Gumroad 免费区",
+                  "url": "https://gumroad.com/",
+                  "description": "独立剪辑师分享的社媒字幕条、订阅弹窗与转场（筛选 $0+）｜自由定价/免费 · 免注册（部分需填邮箱收链）",
+                  "tags": [
+                    "MOGRT",
+                    "PR预设",
+                    "免费+付费",
+                    "免注册",
+                    "海外"
+                  ],
+                  "toolType": "创作者资源包"
+                }
+              ]
+            },
+            {
+              "id": "domestic-resources",
+              "name": "国内后期模板站 Domestic Resources",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "ve-pr-gfxcamp",
+                  "title": "龋齿一号（GFXCamp）",
+                  "url": "https://www.gfxcamp.com/",
+                  "description": "海外精品 PR 模板、插件与预设搬运整理｜免费+部分付费/VIP · 部分免费资源免登录",
+                  "tags": [
+                    "PR模板",
+                    "插件",
+                    "免费+付费",
+                    "免登录",
+                    "国内"
+                  ],
+                  "toolType": "国内后期站"
+                },
+                {
+                  "id": "ve-pr-cgmuban",
+                  "title": "CG模板网",
+                  "url": "https://www.cgmuban.com/pr/?v=free",
+                  "description": "PR 免费专区（片头/转场/字幕/LUT）｜免费专区+付费资源 · 免费区多免登录",
+                  "tags": [
+                    "PR模板",
+                    "LUT",
+                    "免费+付费",
+                    "免登录",
+                    "国内"
+                  ],
+                  "toolType": "国内后期站"
+                }
+              ]
+            },
+            {
+              "id": "registration-required-hubs",
+              "name": "需注册的海外大型素材站 Registration-Required Hubs",
+              "axis": "tool-type",
+              "links": [
+                {
+                  "id": "ve-pr-motion-array",
+                  "title": "Motion Array",
+                  "url": "https://motionarray.com/",
+                  "description": "大型综合 PR 工程模板、转场与音效库｜免费专区+订阅付费 · 需注册免费账号",
+                  "tags": [
+                    "PR模板",
+                    "免费+付费",
+                    "需注册",
+                    "海外"
+                  ],
+                  "toolType": "综合素材站"
+                },
+                {
+                  "id": "ve-pr-motionelements",
+                  "title": "MotionElements",
+                  "url": "https://www.motionelements.com/",
+                  "description": "PR 模板与动态图形大站｜免费限额（每周 5 个）+ 付费 · 需注册免费账号 · 支持商用",
+                  "tags": [
+                    "PR模板",
+                    "MOGRT",
+                    "免费+付费",
+                    "需注册",
+                    "可商用",
+                    "海外"
+                  ],
+                  "toolType": "综合素材站"
+                },
+                {
+                  "id": "ve-pr-adobe-stock",
+                  "title": "Adobe Stock",
+                  "url": "https://stock.adobe.com/",
+                  "description": "Adobe 官方原生 .mogrt 与 PR 模板库｜免费专区+订阅付费 · 需登录 Adobe 账号 · 含标准商用许可",
+                  "tags": [
+                    "MOGRT",
+                    "PR模板",
+                    "官方",
+                    "免费+付费",
+                    "需注册",
+                    "可商用",
+                    "海外"
+                  ],
+                  "toolType": "官方素材站"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "film-overlays-light-leaks",
+          "name": "胶片叠加与光效 Film Overlays & Light Leaks",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "ve-overlay-daedal",
+              "title": "DAEDAL",
+              "url": "https://daedal.art/resources/light-leaks-and-burns-pack/",
+              "description": "4K 24fps 实拍光斑与胶片烧灼转场（纯黑底 MP4）｜完全免费 · 免登录 · CC0 可商用免署名",
+              "tags": [
+                "胶片烧灼",
+                "光效",
+                "叠加素材",
+                "4K",
+                "完全免费",
+                "免登录",
+                "CC0",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-createthat",
+              "title": "CreateThat",
+              "url": "https://www.createthat.ai/free-overlays",
+              "description": "35mm 胶片烧灼、16mm 灰尘划痕、颗粒循环、VHS 噪点与光斑（含 16:9/9:16）｜单项免费+打包付费 · 免登录 · 可商用免署名",
+              "tags": [
+                "胶片颗粒",
+                "胶片烧灼",
+                "光效",
+                "叠加素材",
+                "免费+付费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-free-creative-stuff",
+              "title": "Free Creative Stuff",
+              "url": "https://freecreativestuff.com/category/light-leaks/",
+              "description": "4K 与 Full HD 漏光（Light Leaks）及镜头光晕（Lens Flares）叠加视频｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "光效",
+                "漏光",
+                "叠加素材",
+                "4K",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-mixkit-stock-video",
+              "title": "Mixkit Stock Video",
+              "url": "https://mixkit.co/free-stock-video/",
+              "description": "Envato 旗下免费视频叠加库（搜 light leaks / film grain / bokeh）｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "光效",
+                "胶片颗粒",
+                "叠加素材",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-pixabay-video",
+              "title": "Pixabay Video",
+              "url": "https://pixabay.com/videos/",
+              "description": "实拍光效、胶片边框、灰尘粒子与老电影滤镜素材（搜 film burn / light leak / dust）｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "光效",
+                "胶片烧灼",
+                "叠加素材",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-pexels-video",
+              "title": "Pexels Video",
+              "url": "https://www.pexels.com/videos/",
+              "description": "4K 散景光斑、光影流动与烟雾背景叠加素材（搜 bokeh / light leak / smoke）｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "光效",
+                "烟雾",
+                "叠加素材",
+                "4K",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-vashivisuals-film-assets",
+              "title": "VashiVisuals 免费胶片与光效聚合",
+              "url": "https://vashivisuals.com/free-assets-for-film-and-video-editors/",
+              "description": "117 个 35mm 胶片颗粒、漏光、光晕、灰尘与烟墨后期素材聚合｜完全免费 · 免登录 · 商用前核对各分包许可",
+              "tags": [
+                "胶片颗粒",
+                "光效",
+                "叠加素材",
+                "完全免费",
+                "免登录"
+              ],
+              "toolType": "叠加素材库"
+            },
+            {
+              "id": "ve-overlay-resource-boy-light-leaks",
+              "title": "Resource Boy",
+              "url": "https://resourceboy.com/textures/light-leak-overlays/",
+              "description": "250 张 8K 静态漏光叠加纹理（适合平面与定格/慢动效叠加）｜完全免费 · 免登录 · 可免费商用",
+              "tags": [
+                "光效",
+                "漏光",
+                "纹理",
+                "8K",
+                "完全免费",
+                "免登录",
+                "可商用"
+              ],
+              "toolType": "叠加纹理库"
             }
           ]
         }
@@ -360,6 +1010,158 @@
                 "audio"
               ],
               "toolType": "音效库"
+            }
+          ]
+        },
+        {
+          "id": "royalty-free-sfx",
+          "name": "无版权音效库 Royalty-Free SFX",
+          "axis": "tool-type",
+          "links": [
+            {
+              "id": "ve-sfx-mixkit",
+              "title": "Mixkit SFX",
+              "url": "https://mixkit.co/free-sound-effects/",
+              "description": "转场呼啸（Whoosh）、点击、环境音与电影氛围音效（WAV/MP3）｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "转场音效",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-pixabay",
+              "title": "Pixabay SFX",
+              "url": "https://pixabay.com/sound-effects/",
+              "description": "9 万+ 免费音效，覆盖电影重击、上升音（Riser）、UI 交互与日常拟音｜完全免费 · 免登录 · 可商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "拟音",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-adobe-audition",
+              "title": "Adobe Audition 官方音效库",
+              "url": "https://www.adobe.com/products/audition/offers/AdobeAuditionDLCSFX.html",
+              "description": "Adobe 官方数千个无损 WAV 分类音效压缩包（Foley 拟音/重击/交通/科幻）｜完全免费 · 免登录直链 ZIP · 可商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "WAV",
+                "官方",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "官方音效库"
+            },
+            {
+              "id": "ve-sfx-sonniss-gdc",
+              "title": "Sonniss GDC 合集",
+              "url": "https://sonniss.com/gameaudiogdc",
+              "description": "GDC 年度专业级影视/游戏无损 WAV 音效大礼包（数十 GB）｜完全免费 · 免登录（直链/种子）· 无限次商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "WAV",
+                "完全免费",
+                "免登录",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-lots-of-sounds",
+              "title": "Lots of Sounds",
+              "url": "https://www.lotsofsounds.com/",
+              "description": "12,000+ 电影重击、转场、UI 与自然环境音效（MP3）｜免费限额（每日 10 个）+ 付费 · 免登录 · CC0 可商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "免费+付费",
+                "免登录",
+                "CC0",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-99sounds",
+              "title": "99Sounds",
+              "url": "https://99sounds.org/",
+              "description": "独立声音设计师制作的电影质感音效包（Risers/Impacts/胶片机械音）｜完全免费 · 免登录（部分 0 元获取）· 免版税可商用",
+              "tags": [
+                "SFX",
+                "音效",
+                "电影音效",
+                "完全免费",
+                "免登录",
+                "可商用"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-kenney-audio",
+              "title": "Kenney Audio",
+              "url": "https://kenney.nl/assets?q=audio",
+              "description": "清脆的 UI 点击、弹窗提示、复古与交互反馈音效包｜完全免费 · 免登录 · CC0 可商用免署名",
+              "tags": [
+                "SFX",
+                "音效",
+                "UI音效",
+                "完全免费",
+                "免登录",
+                "CC0",
+                "可商用",
+                "免署名"
+              ],
+              "toolType": "无版权音效库"
+            },
+            {
+              "id": "ve-sfx-freesound",
+              "title": "Freesound",
+              "url": "https://freesound.org/",
+              "description": "全球最大社区实录环境音与冷门拟音库（务必筛选 CC0 免署名商用，CC-BY 需署名）｜完全免费 · 需注册免费账号",
+              "tags": [
+                "SFX",
+                "音效",
+                "拟音",
+                "完全免费",
+                "需注册",
+                "CC0",
+                "可商用"
+              ],
+              "toolType": "社区音效库"
+            },
+            {
+              "id": "ve-sfx-zapsplat",
+              "title": "ZapSplat",
+              "url": "https://www.zapsplat.com/",
+              "description": "160,000+ 人工录制音效与 750+ 音效包｜免费+会员付费 · 需注册免费账号 · 免费版商用需署名（会员免署名）",
+              "tags": [
+                "SFX",
+                "音效",
+                "拟音",
+                "免费+付费",
+                "需注册",
+                "可商用",
+                "需署名"
+              ],
+              "toolType": "无版权音效库"
             }
           ]
         },

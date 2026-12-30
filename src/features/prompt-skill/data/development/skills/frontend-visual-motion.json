@@ -21,6 +21,27 @@
     "updatedAt": "2026-12-26T00:00:00.000Z"
   },
   {
+    "id": "impeccable",
+    "domain": "development",
+    "type": "skill",
+    "title": "Impeccable",
+    "titleZh": "Impeccable · 前端界面精修",
+    "description": "Agent skill and Node.js CLI for auditing and polishing Vite, Next.js, and Astro interfaces toward crisp typography, spacing, and visual craft.",
+    "descriptionZh": "面向前端工程的 Agent Skill 与 Node.js CLI（适配 Vite / Next / Astro 等），用于系统化审查与精修界面排版、间距、色彩层级与视觉细节。",
+    "task": "preparation",
+    "categoryId": "development/frontend-development",
+    "tags": ["UI 质感", "前端设计", "CLI"],
+    "useCases": [],
+    "styles": [],
+    "inputTypes": ["text", "image-and-text"],
+    "outputTypes": ["code", "text"],
+    "skillName": "impeccable",
+    "sourceUrl": "https://github.com/pbakaus/impeccable",
+    "content": "---\nname: impeccable\ndescription: Audit and polish frontend interfaces (Vite, Next.js, Astro) for crisp typography, spacing rhythm, visual hierarchy, and production craft.\n---\n\n# Impeccable — 前端界面精修\n\n## Core Goal\n系统化审查并打磨现代前端项目（Vite / Next.js / Astro 等）的界面视觉与交互细节，消除粗糙排版、失衡留白与不一致样式，提升整体产品质感。\n\n## Inputs\n- 目标页面或组件源码（HTML/CSS/JSX/TSX/Astro）与框架上下文\n- 现有设计令牌（Design Tokens）与亮/暗黑主题约束\n- 需重点优化的维度（排版层级、间距节奏、色彩对比、状态反馈）\n\n## Workflow\n1. **界面质量走查**：检视字阶、行高、字重、间距网格、边框圆角及色彩对比度，定位不一致与视觉噪音。\n2. **收敛视觉层级**：建立清晰的主次信息对比，统一表面层次（Surface）、边框与留白比例。\n3. **打磨交互细节**：补齐悬停、按压、禁用、加载及键盘焦点环（`:focus-visible`）状态，确保反馈克制流畅。\n4. **输出最小重构补丁**：在不破坏既有业务逻辑与路由结构的前提下完成样式与组件精修。\n\n## Constraints\n- 适配项目现有技术栈（Vite / Next.js / Astro 等），不引入冗余外部依赖。\n- 保持无障碍语义与 WCAG 对比度达标，兼顾亮色与暗黑模式。\n\n## Output\n1. 界面问题诊断与优化要点清单。\n2. 精修后的组件与样式补丁代码。\n\n## Quality Checklist\n- [ ] 排版字阶、间距与圆角遵循统一标尺\n- [ ] 亮/暗黑模式对比度与视觉层级清晰\n- [ ] 交互态与键盘焦点环完整可用\n- [ ] 变更精简且不破坏原有功能\n",
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "updatedAt": "2026-12-30T00:00:00.000Z"
+  },
+  {
     "id": "dimensional-drawing",
     "domain": "development",
     "type": "skill",
@@ -351,7 +372,7 @@
     "inputTypes": ["text"],
     "outputTypes": ["code", "text"],
     "skillName": "anatomy",
-    "sourceUrl": "https://github.com/wheresryan22/anatomy",
+    "sourceUrl": "https://github.com/annnguyentt/anatomy-reveal-skill",
     "content": "---\nname: anatomy\ndescription: Build interactive exploded or layered anatomy diagrams for components, systems, or products with hover highlighting, click-to-focus details, and leader-line callouts.\n---\n\n# Anatomy — 生成可交互的结构拆解图\n\n## Core Goal\n将复杂 UI 组件、技术架构或产品结构拆解为清晰的分层/爆炸视图（Exploded View），通过悬停高亮、点击聚焦、编号连线与详情面板直观呈现各部件职责。\n\n## Inputs\n- 待拆解的目标对象（UI 组件结构、系统分层、协议报文、硬件/页面模块）\n- 各部件清单（ID、名称、编号、职责说明、关键属性或代码片段）\n- 视图模式（平面标注拆解 / 等距分层爆炸视图）\n\n## Workflow\n1. **结构化建模数据**：以单一数据数组驱动图示与侧栏说明（`id`、`index`、`label`、`summary`、`anchor`），避免图形与文案脱节。\n2. **双向联动交互**：\n   - 悬停或键盘聚焦图中任一部件（或右侧列表项）时，高亮目标部件及其 SVG 引导线，同时降低其余部件不透明度以突出重点；\n   - 点击锁定聚焦状态，在固定区域展示该部件的详细规范、尺寸或源码说明，点击空白处或按 `Escape` 恢复总览。\n3. **清晰的视觉引导线**：使用正交折线或 45° 工程引导线配合圆形编号徽章连接部件与标签，确保不交叉混乱。\n4. **无障碍与响应式**：\n   - 每个交互部件均为原生 `<button>`（或具备 `tabIndex={0}`、`aria-pressed` 与 `aria-describedby`）；\n   - 窄屏下切换为「顶部拆解图 + 下方编号图例列表」流式布局，保持零水平溢出。\n\n## Constraints\n- 不得在悬停/切换部件说明时导致容器高度跳动（详情区应保持稳定布局）。\n- 所有编号、术语与连线方向必须与说明列表严格一一对应。\n- 支持 `prefers-reduced-motion`（关闭分层展开过渡动画）。\n\n## Output\n1. 数据驱动的交互式结构拆解图组件（SVG/HTML + CSS + 状态逻辑）。\n2. 部件数据 Schema 与扩展说明。\n\n## Quality Checklist\n- [ ] 图示部件与说明列表双向悬停/点击联动\n- [ ] 完整支持键盘 `Tab` 导航与 `Escape` 取消聚焦\n- [ ] 连线与编号清晰无重叠，亮/暗黑模式高对比度\n- [ ] 桌面端与移动端均无布局抖动与裁切\n",
     "createdAt": "2026-12-26T00:00:00.000Z",
     "updatedAt": "2026-12-26T00:00:00.000Z"

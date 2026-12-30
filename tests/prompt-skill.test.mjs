@@ -346,6 +346,7 @@ test("development built-in frontend visual and motion skills are valid, unique, 
   );
   const expectedIds = [
     "unslop",
+    "impeccable",
     "dimensional-drawing",
     "shadcn-ui",
     "canvas-ui",
@@ -364,7 +365,7 @@ test("development built-in frontend visual and motion skills are valid, unique, 
     "anatomy",
     "cloud-lab",
   ];
-  assert.equal(devSkills.length, 18);
+  assert.equal(devSkills.length, 19);
   assert.deepEqual(
     devSkills.map((item) => item.id),
     expectedIds,
@@ -408,6 +409,6 @@ test("development built-in frontend visual and motion skills are valid, unique, 
       task: "preparation",
       categoryId: "development/frontend-development",
     }).length,
-    18,
+    19,
   );
 });

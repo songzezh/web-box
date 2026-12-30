@@ -23,7 +23,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "Strict Usage Scope & Dual-Axis Taxonomy",
         description:
-          "Organizes all resources into a clean hierarchy (Usage Scope → Primary Category → SubCategory → optional Level-3 SubCategory → Link). Includes Daily Life (00–11), Software Engineer (00–11 with 331 full-stack resources and Tech Stack / Tool Type metadata), Photographer (00–11), and Video Editing (00–07 covering scenepacks, SFX/BGM, typography, downloaders, YouTube channels, Discord servers, and Instagram scenepacks).",
+          "Organizes all resources into a clean hierarchy (Usage Scope → Primary Category → SubCategory → optional Level-3 SubCategory → Link). Includes Daily Life (00–11), Software Engineer (00–11 with full-stack resources and Tech Stack / Tool Type metadata), Photographer (00–11), and Video Editing (00–07 covering Premiere Pro templates & presets, film overlays & light leaks, scenepacks, royalty-free SFX/BGM, typography, downloaders, YouTube channels, Discord servers, and Instagram scenepacks).",
       },
       {
         title: "Dual-Axis Filtering & Cross-Scope Deduplicated Search",
@@ -80,7 +80,7 @@ export const resourcesGuide: LocalizedToolGuide = {
       {
         title: "严格按使用范围组织与技术栈/工具类型双维度分类",
         description:
-          "遵循「使用范围 → 一级分类 → 二级分类 → 可选三级子类 → 资源链接」结构。内置日常生活（00～11）、软件开发（00～11，331 条全栈资源含 techStack 与 toolType 元数据）、摄影（00～11）及视频剪辑（00～07，涵盖影视动漫素材、音效与 TikTok BGM、字体美学、解析转换工具、YouTube/Discord 与 Instagram 素材包账号）。",
+          "遵循「使用范围 → 一级分类 → 二级分类 → 可选三级子类 → 资源链接」结构。内置日常生活（00～11）、软件开发（00～11，全栈资源含 techStack 与 toolType 元数据）、摄影（00～11）及视频剪辑（00～07，涵盖 PR 模板与预设、胶片叠加与光效、影视动漫素材、无版权音效与 TikTok BGM、字体美学、解析转换工具、YouTube/Discord 与 Instagram 素材包账号）。",
       },
       {
         title: "双维度筛选与跨范围去重模糊检索",

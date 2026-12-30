@@ -286,7 +286,7 @@ test("4-level Chrome Bookmarks HTML round-trips optional level-3 categories and 
       targetScopeId: "software-engineering",
     });
     assert.equal(dupMerge.stats.addedLinks, 0);
-    assert.equal(dupMerge.stats.skippedDuplicates, 422);
+    assert.equal(dupMerge.stats.skippedDuplicates, 434);
     const viteLink = dupMerge.outputScope.categories
       .find((c) => c.order === "02")
       ?.subCategories.find((s) => s.name === "前端技术栈 Frontend")

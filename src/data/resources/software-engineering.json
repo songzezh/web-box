@@ -4221,6 +4221,218 @@
                 "CSS"
               ],
               "toolType": "视觉生成工具"
+            },
+            {
+              "id": "swe-link-canvas-ui",
+              "title": "Canvas UI",
+              "url": "https://github.com/DavidHDev/canvas-ui",
+              "description": "基于 WebGL2 (GLSL) / WebGPU (WGSL) 的跨框架网页画布视觉特效库，支持 React / Vue / Svelte / Vanilla（MIT + Commons Clause）。",
+              "tags": [
+                "WebGL2",
+                "WebGPU",
+                "GLSL",
+                "WGSL",
+                "视觉特效"
+              ],
+              "techStack": [
+                "TypeScript",
+                "WebGL2",
+                "WebGPU"
+              ],
+              "toolType": "视觉特效库"
+            },
+            {
+              "id": "swe-link-liquid-glass",
+              "title": "Liquid Glass",
+              "url": "https://github.com/bilalgursen/liquid-glass",
+              "description": "基于 React、TypeScript 与 WebGL 实现的液态折射玻璃 UI 组件与光学效果库。",
+              "tags": [
+                "Liquid Glass",
+                "WebGL",
+                "玻璃质感",
+                "React"
+              ],
+              "techStack": [
+                "React",
+                "TypeScript",
+                "WebGL"
+              ],
+              "toolType": "UI 特效库"
+            },
+            {
+              "id": "swe-link-looseleaf",
+              "title": "Looseleaf",
+              "url": "https://github.com/kevintngo/looseleaf",
+              "description": "基于 TypeScript、React、shadcn Registry 与 SVG 手绘引擎打造的笔记本草图风格组件库（MIT）。",
+              "tags": [
+                "SVG",
+                "手绘风格",
+                "shadcn",
+                "React"
+              ],
+              "techStack": [
+                "TypeScript",
+                "React",
+                "SVG"
+              ],
+              "toolType": "UI 组件库"
+            },
+            {
+              "id": "swe-link-gsap",
+              "title": "GSAP",
+              "url": "https://github.com/greensock/gsap",
+              "description": "零依赖原生 JavaScript 专业级网页动画引擎，提供 @gsap/react 封装，支持时间轴编排与 ScrollTrigger（专有免费协议）。",
+              "tags": [
+                "动画",
+                "动效",
+                "Timeline",
+                "ScrollTrigger"
+              ],
+              "techStack": [
+                "JavaScript",
+                "React"
+              ],
+              "toolType": "动画库"
+            },
+            {
+              "id": "swe-link-tegaki",
+              "title": "Tegaki",
+              "url": "https://github.com/gkurt/tegaki",
+              "description": "基于 TypeScript 与 SVG 路径动画的手写笔迹动效库与 CLI，支持 React / Vue / Astro / Web Components。",
+              "tags": [
+                "SVG",
+                "手写动画",
+                "CLI",
+                "文字动效"
+              ],
+              "techStack": [
+                "TypeScript",
+                "SVG"
+              ],
+              "toolType": "动画库"
+            },
+            {
+              "id": "swe-link-hairline",
+              "title": "Hairline",
+              "url": "https://github.com/lucasmarkes/hairline",
+              "description": "基于 TypeScript、React 与原生 DOM 的轴测线稿与极细线条界面绘制库（MIT）。",
+              "tags": [
+                "线条",
+                "轴测图",
+                "React",
+                "极简界面"
+              ],
+              "techStack": [
+                "TypeScript",
+                "React"
+              ],
+              "toolType": "UI 组件库"
+            },
+            {
+              "id": "swe-link-css-doodle",
+              "title": "css-doodle",
+              "url": "https://github.com/css-doodle/css-doodle",
+              "description": "基于 Web Components、纯 CSS 与原生 JavaScript 的声明式几何图案与生成式艺术组件（MIT）。",
+              "tags": [
+                "CSS",
+                "Web Components",
+                "生成式艺术",
+                "图案"
+              ],
+              "techStack": [
+                "CSS",
+                "JavaScript",
+                "Web Components"
+              ],
+              "toolType": "视觉生成工具"
+            },
+            {
+              "id": "swe-link-spectral-js",
+              "title": "Spectral.js",
+              "url": "https://github.com/rvanwijnen/spectral.js",
+              "description": "基于 Kubelka-Munk / OKLab 光学模型的真实颜料混色库，提供 JavaScript 与 GLSL（ShaderToy/WebGL）实现。",
+              "tags": [
+                "色彩科学",
+                "混色",
+                "GLSL",
+                "OKLab"
+              ],
+              "techStack": [
+                "JavaScript",
+                "GLSL",
+                "WebGL"
+              ],
+              "toolType": "色彩工具库"
+            },
+            {
+              "id": "swe-link-glsl-studies",
+              "title": "GLSL Studies",
+              "url": "https://github.com/gokayfem/glsl-studies",
+              "description": "基于 GLSL ES 3.00 与 WebGL2 的 1000 个程序化图形与着色器材质研究合集（MIT）。",
+              "tags": [
+                "GLSL",
+                "WebGL2",
+                "着色器",
+                "程序化材质"
+              ],
+              "techStack": [
+                "GLSL",
+                "WebGL2"
+              ],
+              "toolType": "着色器资源"
+            },
+            {
+              "id": "swe-link-maptoposter",
+              "title": "MapToPoster",
+              "url": "https://github.com/originalankur/maptoposter",
+              "description": "城市路网数据提取与极简风格地图海报代码生成工具（MIT）。",
+              "tags": [
+                "地图",
+                "海报生成",
+                "路网可视化"
+              ],
+              "techStack": [
+                "Web",
+                "SVG"
+              ],
+              "toolType": "视觉生成工具"
+            },
+            {
+              "id": "swe-link-three-js",
+              "title": "Three.js",
+              "url": "https://github.com/mrdoob/three.js",
+              "description": "主流 JavaScript / TypeScript 网页 3D 图形库，支持 WebGL 与 WebGPU 渲染管线（MIT）。",
+              "tags": [
+                "3D",
+                "WebGL",
+                "WebGPU",
+                "图形引擎"
+              ],
+              "techStack": [
+                "JavaScript",
+                "TypeScript",
+                "WebGL",
+                "WebGPU"
+              ],
+              "toolType": "3D 图形库"
+            },
+            {
+              "id": "swe-link-cloud-lab",
+              "title": "Cloud Lab",
+              "url": "https://github.com/lovisdotio/cloud-lab",
+              "description": "基于 WebGL2、GLSL 与原生 JavaScript 实现的实时体积云光线步进（Raymarching）实验项目（MIT）。",
+              "tags": [
+                "WebGL2",
+                "GLSL",
+                "体积云",
+                "Raymarching"
+              ],
+              "techStack": [
+                "WebGL2",
+                "GLSL",
+                "JavaScript"
+              ],
+              "toolType": "着色器资源"
             }
           ]
         }
