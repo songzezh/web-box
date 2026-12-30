@@ -27,7 +27,8 @@
                 "视频压缩",
                 "editing"
               ],
-              "toolType": "综合剪辑站"
+              "toolType": "综合剪辑站",
+              "status": "deprecated"
             },
             {
               "id": "ve-hub-edit-portal",
@@ -399,22 +400,8 @@
                     "免登录",
                     "海外"
                   ],
-                  "toolType": "创作者资源包"
-                },
-                {
-                  "id": "ve-pr-orange83",
-                  "title": "Orange83",
-                  "url": "https://www.orange83.com/",
-                  "description": "轻量无插件平滑缩放转场、动态文字与 Vlog 常用预设｜免费专区+付费预设 · 免登录",
-                  "tags": [
-                    "PR预设",
-                    "转场",
-                    "Vlog",
-                    "免费+付费",
-                    "免登录",
-                    "海外"
-                  ],
-                  "toolType": "PR 预设站"
+                  "toolType": "创作者资源包",
+                  "status": "deprecated"
                 },
                 {
                   "id": "ve-pr-editingcorp",
@@ -429,7 +416,8 @@
                     "免登录",
                     "海外"
                   ],
-                  "toolType": "创作者资源包"
+                  "toolType": "创作者资源包",
+                  "status": "deprecated"
                 },
                 {
                   "id": "ve-pr-premierepro-net",
@@ -536,7 +524,8 @@
                     "免登录",
                     "国内"
                   ],
-                  "toolType": "国内后期站"
+                  "toolType": "国内后期站",
+                  "status": "deprecated"
                 },
                 {
                   "id": "ve-pr-cgmuban",
@@ -4214,4 +4203,3 @@
     }
   ]
 }
-

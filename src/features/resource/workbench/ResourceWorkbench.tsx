@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
+  Ban,
   ChevronDown,
   ChevronRight,
   ChevronsDownUp,
@@ -489,6 +490,34 @@ export default function ResourceWorkbench({
     [maintenance, showToast, t],
   );
 
+  const handleToggleLinkStatus = useCallback(
+    (target: LinkDeleteTarget, link: ResourceLink) => {
+      const nextStatus =
+        link.status === "deprecated" ? "active" : "deprecated";
+      const res = maintenance.setLinkStatus(target, nextStatus, link.title);
+      if (res.changed) {
+        showToast(
+          t(
+            nextStatus === "deprecated"
+              ? "wb.maintainDeprecatedItem"
+              : "wb.maintainRestoredItem",
+            { title: link.title },
+          ),
+          {
+            actionLabel: t("wb.maintainUndo"),
+            onAction: () => {
+              const undone = maintenance.undo();
+              if (undone) {
+                showToast(t("wb.maintainUndone"));
+              }
+            },
+          },
+        );
+      }
+    },
+    [maintenance, showToast, t],
+  );
+
   const handleRemoveEmptyCategory = useCallback(
     (target: {
       scopeId: string;
@@ -582,6 +611,7 @@ export default function ResourceWorkbench({
     pathBadges?: { key: string; label: string }[],
     deleteTarget?: LinkDeleteTarget,
   ) => {
+    const isDeprecated = link.status === "deprecated";
     const badge = getSiteBadge(link.title, link.url);
     const colors = getBadgeColors(badge.colorIndex);
     const stacks = (link.techStack ?? [])
@@ -593,10 +623,17 @@ export default function ResourceWorkbench({
         : [];
     const hasMicroTags =
       !pathBadges &&
-      (Boolean(link.toolType) || stacks.length > 0 || previewTags.length > 0);
+      (isDeprecated ||
+        Boolean(link.toolType) ||
+        stacks.length > 0 ||
+        previewTags.length > 0);
 
     return (
-      <article key={`${keyPrefix}-${link.id}`} className="rw-card">
+      <article
+        key={`${keyPrefix}-${link.id}`}
+        className={`rw-card${isDeprecated ? " rw-card-deprecated" : ""}`}
+        data-status={isDeprecated ? "deprecated" : "active"}
+      >
         {/* Subtle GPU-composited hover ambient layers (zero backdrop-blur / zero pulse) */}
         <span className="rw-card-glow-diag" aria-hidden="true" />
         <span className="rw-card-glow-radial" aria-hidden="true" />
@@ -640,18 +677,48 @@ export default function ResourceWorkbench({
               <Copy size={13} />
             </button>
             {import.meta.env.DEV && maintenance.isMaintenanceMode && deleteTarget && (
-              <button
-                type="button"
-                className="rw-card-icon-btn rw-card-delete-btn"
-                aria-label={t("wb.maintainDeleteAria", { title: link.title })}
-                title={t("wb.maintainDeleteTitle")}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleDeleteLink(deleteTarget, link.title);
-                }}
-              >
-                <Trash2 size={13} aria-hidden="true" />
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={`rw-card-icon-btn rw-card-status-btn${
+                    isDeprecated ? " rw-card-status-btn-deprecated" : ""
+                  }`}
+                  aria-pressed={isDeprecated}
+                  aria-label={t(
+                    isDeprecated
+                      ? "wb.maintainRestoreAria"
+                      : "wb.maintainDeprecateAria",
+                    { title: link.title },
+                  )}
+                  title={t(
+                    isDeprecated
+                      ? "wb.maintainRestoreTitle"
+                      : "wb.maintainDeprecateTitle",
+                  )}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleToggleLinkStatus(deleteTarget, link);
+                  }}
+                >
+                  {isDeprecated ? (
+                    <RotateCcw size={13} aria-hidden="true" />
+                  ) : (
+                    <Ban size={13} aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  className="rw-card-icon-btn rw-card-delete-btn"
+                  aria-label={t("wb.maintainDeleteAria", { title: link.title })}
+                  title={t("wb.maintainDeleteTitle")}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteLink(deleteTarget, link.title);
+                  }}
+                >
+                  <Trash2 size={13} aria-hidden="true" />
+                </button>
+              </>
             )}
             <span className="rw-card-dots" aria-hidden="true">
               <span className="rw-card-dot rw-card-dot-1" />
@@ -676,6 +743,14 @@ export default function ResourceWorkbench({
           <div className="rw-card-footer-tags">
             {hasMicroTags && (
               <div className="rw-micro-tags">
+                {isDeprecated && (
+                  <span
+                    className="rw-micro-tag rw-micro-tag-deprecated"
+                    title={t("wb.statusDeprecatedHint")}
+                  >
+                    {t("wb.statusDeprecated")}
+                  </span>
+                )}
                 {link.toolType && (
                   <span className="rw-micro-tag rw-micro-tag-type">
                     {link.toolType}
@@ -696,6 +771,14 @@ export default function ResourceWorkbench({
 
             {pathBadges && pathBadges.length > 0 && (
               <div className="rw-path-badges">
+                {isDeprecated && (
+                  <span
+                    className="rw-micro-tag rw-micro-tag-deprecated"
+                    title={t("wb.statusDeprecatedHint")}
+                  >
+                    {t("wb.statusDeprecated")}
+                  </span>
+                )}
                 {pathBadges.map((b) => (
                   <span key={b.key} className="rw-path-badge" title={b.label}>
                     {b.label}
@@ -848,6 +931,7 @@ export default function ResourceWorkbench({
               <span className="rw-maintain-stat">
                 {t("wb.maintainStatsSummary", {
                   added: maintenance.addedCount,
+                  updated: maintenance.updatedCount,
                   deleted: maintenance.deletedCount,
                 })}
               </span>
@@ -1491,6 +1575,7 @@ export default function ResourceWorkbench({
             <p className="rw-confirm-desc">
               {t("wb.maintainExitDesc", {
                 added: maintenance.addedCount,
+                updated: maintenance.updatedCount,
                 deleted: maintenance.deletedCount,
                 files: maintenance.dirtyScopeIds.length,
               })}

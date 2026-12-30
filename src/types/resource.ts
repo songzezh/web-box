@@ -8,6 +8,13 @@
 
 export type CategoryAxis = "tech-stack" | "tool-type";
 
+/**
+ * Lifecycle status of a resource link.
+ * Omitted or "active" means normal; "deprecated" marks a verified resource that
+ * does not meet usage expectations while temporarily retaining its entry.
+ */
+export type ResourceLinkStatus = "active" | "deprecated";
+
 export interface ResourceLink {
   id: string;
   /** Decoded plain-text site title (e.g., "API & SDK", "O’Reilly Learning"). */
@@ -22,6 +29,8 @@ export interface ResourceLink {
   techStack?: string[];
   /** Optional tool category label (e.g., "官方文档", "框架/库", "构建工具", "AI 编码"). */
   toolType?: string;
+  /** Optional lifecycle status; omitted or "active" for normal entries, "deprecated" for retained-entry deprecated items. */
+  status?: ResourceLinkStatus;
   /** Optional Unix timestamp in seconds (compatible with Chrome ADD_DATE). */
   addedAt?: number;
 }

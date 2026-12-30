@@ -35,7 +35,12 @@ import {
   pruneEmptyCategoriesInScope,
   removeEmptyCategoryNode,
   shouldEnableMaintainFromUrl,
+  updateLinkStatusInScopes,
 } from "../src/features/resource/workbench/resourceMaintenanceDomain.ts";
+import {
+  filterScopeCategories,
+  searchDeduplicatedScopes,
+} from "../src/features/resource/workbench/workbenchDomain.ts";
 
 function makeSampleScope(id = "sample-scope") {
   return {
@@ -130,6 +135,15 @@ test("viteResourceDevWriter validates ResourceScope schema and preserves JSON fo
     validateResourceScopeData({ id: "dev-scope", name: "X", categories: "bad" }, "dev-scope.json").ok,
     false,
   );
+
+  // ResourceLink status validation ("active" | "deprecated" | omitted)
+  const deprecatedScope = cloneScopes([scope])[0];
+  deprecatedScope.categories[0].subCategories[0].links[0].status = "deprecated";
+  assert.equal(validateResourceScopeData(deprecatedScope, "dev-scope.json").ok, true);
+  deprecatedScope.categories[0].subCategories[0].links[0].status = "active";
+  assert.equal(validateResourceScopeData(deprecatedScope, "dev-scope.json").ok, true);
+  deprecatedScope.categories[0].subCategories[0].links[0].status = "invalid-status";
+  assert.equal(validateResourceScopeData(deprecatedScope, "dev-scope.json").ok, false);
 
   // 2-space LF with trailing newline
   const lfOriginal = JSON.stringify(scope, null, 2) + "\n";
@@ -504,7 +518,7 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
     });
     assert.equal(container.querySelector('[role="dialog"].rw-add-modal'), null);
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount + 1);
-    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 1 项 · 已删除 0 项"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 1 项 · 已修改 0 项 · 已删除 0 项"));
 
     // Undo the added item via Toast action -> back to initial count
     const addUndoBtn = container.querySelector("button.rw-toast-action");
@@ -513,6 +527,32 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       addUndoBtn.click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount);
+
+    // Toggle deprecated status on first card -> verify it moves to the end of its sibling grid, shows badge, and Undo restores it
+    const firstCardGrid = container.querySelector(".rw-card-grid");
+    const firstCardTitle = firstCardGrid.querySelector("article.rw-card .rw-card-title")?.textContent;
+    const firstStatusBtn = firstCardGrid.querySelectorAll(".rw-card-status-btn")[0];
+    assert.ok(firstStatusBtn, "Status toggle button should appear in maintenance mode");
+    await act(async () => {
+      firstStatusBtn.click();
+    });
+    const gridCardsAfterDeprecate = container.querySelector(".rw-card-grid").querySelectorAll("article.rw-card");
+    const lastCardAfterDeprecate = gridCardsAfterDeprecate[gridCardsAfterDeprecate.length - 1];
+    assert.equal(lastCardAfterDeprecate.querySelector(".rw-card-title")?.textContent, firstCardTitle);
+    assert.ok(lastCardAfterDeprecate.classList.contains("rw-card-deprecated"));
+    assert.equal(lastCardAfterDeprecate.getAttribute("data-status"), "deprecated");
+    assert.ok(lastCardAfterDeprecate.querySelector(".rw-micro-tag-deprecated"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已修改 1 项 · 已删除 0 项"));
+
+    // Undo deprecated status via Toast action -> back to active at original first position
+    const statusUndoBtn = container.querySelector("button.rw-toast-action");
+    assert.ok(statusUndoBtn);
+    await act(async () => {
+      statusUndoBtn.click();
+    });
+    const restoredFirstCard = container.querySelector(".rw-card-grid").querySelectorAll("article.rw-card")[0];
+    assert.equal(restoredFirstCard.querySelector(".rw-card-title")?.textContent, firstCardTitle);
+    assert.equal(restoredFirstCard.getAttribute("data-status"), "active");
 
     // Delete 2 items in memory
     await act(async () => {
@@ -525,7 +565,7 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       container.querySelectorAll(".rw-card-delete-btn")[0].click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount - 2);
-    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已删除 2 项"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已修改 0 项 · 已删除 2 项"));
 
     // Undo via Toast action button -> restores 1 item
     const toastUndoBtn = container.querySelector("button.rw-toast-action");
@@ -534,7 +574,7 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       toastUndoBtn.click();
     });
     assert.equal(container.querySelectorAll("article.rw-card").length, initialCardCount - 1);
-    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已删除 1 项"));
+    assert.ok((container.querySelector(".rw-maintain-bar")?.textContent ?? "").includes("已新增 0 项 · 已修改 0 项 · 已删除 1 项"));
 
     // Click Revert All -> restores back to initial count
     const revertBtn = [...container.querySelectorAll(".rw-maintain-bar button")].find((b) =>
@@ -564,4 +604,79 @@ test("ResourceWorkbench DEV maintenance UI: default clean -> enter -> delete -> 
       root.unmount();
     });
   }
+});
+
+test("updateLinkStatusInScopes immutably toggles deprecated status on level-2 and level-3 links", () => {
+  const baseline = [makeSampleScope("daily-life")];
+
+  // Mark level-2 link as deprecated
+  const dep = updateLinkStatusInScopes(
+    baseline,
+    {
+      scopeId: "daily-life",
+      categoryId: "cat-1",
+      subCategoryId: "sub-1",
+      linkId: "link-1",
+    },
+    "deprecated",
+  );
+  assert.equal(dep.changed, true);
+  assert.equal(dep.updatedLink?.status, "deprecated");
+  assert.equal(baseline[0].categories[0].subCategories[0].links[0].status, undefined);
+  assert.deepEqual(getDirtyScopeIds(dep.nextScopes, baseline), ["daily-life"]);
+
+  // Idempotent when setting same status
+  const noop = updateLinkStatusInScopes(
+    dep.nextScopes,
+    {
+      scopeId: "daily-life",
+      categoryId: "cat-1",
+      subCategoryId: "sub-1",
+      linkId: "link-1",
+    },
+    "deprecated",
+  );
+  assert.equal(noop.changed, false);
+
+  // Restore to active omits `status` field for minimal JSON diff
+  const restored = updateLinkStatusInScopes(
+    dep.nextScopes,
+    {
+      scopeId: "daily-life",
+      categoryId: "cat-1",
+      subCategoryId: "sub-1",
+      linkId: "link-1",
+    },
+    "active",
+  );
+  assert.equal(restored.changed, true);
+  assert.equal("status" in (restored.updatedLink ?? {}), false);
+  assert.deepEqual(getDirtyScopeIds(restored.nextScopes, baseline), []);
+
+  // Mark level-3 link as deprecated
+  const depTert = updateLinkStatusInScopes(
+    baseline,
+    {
+      scopeId: "daily-life",
+      categoryId: "cat-1",
+      subCategoryId: "sub-2",
+      tertiaryCategoryId: "tert-1",
+      linkId: "link-3",
+    },
+    "deprecated",
+  );
+  assert.equal(depTert.changed, true);
+  assert.equal(
+    depTert.nextScopes[0].categories[0].subCategories[1].subCategories[0].links[0].status,
+    "deprecated",
+  );
+
+  // filterScopeCategories & searchDeduplicatedScopes place deprecated items at the end of their group
+  const filteredCats = filterScopeCategories(dep.nextScopes[0], { query: "" });
+  assert.deepEqual(
+    filteredCats[0].subCategories[0].links.map((l) => l.id),
+    ["link-2", "link-1"],
+  );
+  const crossResults = searchDeduplicatedScopes(dep.nextScopes, "Site");
+  assert.equal(crossResults[crossResults.length - 1].link.id, "link-1");
 });

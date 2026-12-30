@@ -144,6 +144,13 @@ export function resolveSafeResourceFilePath(
 
 function isValidResourceLink(value: unknown): boolean {
   if (!isPlainRecord(value)) return false;
+  if (
+    value.status !== undefined &&
+    value.status !== "active" &&
+    value.status !== "deprecated"
+  ) {
+    return false;
+  }
   return (
     typeof value.id === "string" &&
     value.id.length > 0 &&

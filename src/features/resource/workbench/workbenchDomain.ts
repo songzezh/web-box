@@ -82,6 +82,7 @@ export function matchesScopeQuery(
     ...(entry.link.tags ?? []),
     ...(entry.link.techStack ?? []),
     entry.link.toolType ?? "",
+    entry.link.status === "deprecated" ? "deprecated 废弃" : "",
     entry.scopeName,
     entry.categoryName,
     entry.subCategoryName,
@@ -190,7 +191,23 @@ export function searchDeduplicatedScopes(
     }
   }
 
-  return Array.from(map.values());
+  return Array.from(map.values()).sort(
+    (a, b) =>
+      Number(a.link.status === "deprecated") -
+      Number(b.link.status === "deprecated"),
+  );
+}
+
+/** Stably sort links so active entries appear first and deprecated entries appear last. */
+export function sortLinksWithDeprecatedLast(
+  links: readonly ResourceLink[],
+): ResourceLink[] {
+  return links
+    .slice()
+    .sort(
+      (a, b) =>
+        Number(a.status === "deprecated") - Number(b.status === "deprecated"),
+    );
 }
 
 /** Collect unique techStack & toolType facet options sorted by frequency descending. */
@@ -289,19 +306,21 @@ export function filterScopeCategories(
       const directLinks =
         selectedTertiaryCategoryId || !sub.links
           ? undefined
-          : sub.links.filter(
-              (link) =>
-                matchesFacets(link) &&
-                (!query.trim() ||
-                  matchesScopeQuery(
-                    {
-                      link,
-                      scopeName: scope.name,
-                      categoryName: cat.name,
-                      subCategoryName: sub.name,
-                    },
-                    query,
-                  )),
+          : sortLinksWithDeprecatedLast(
+              sub.links.filter(
+                (link) =>
+                  matchesFacets(link) &&
+                  (!query.trim() ||
+                    matchesScopeQuery(
+                      {
+                        link,
+                        scopeName: scope.name,
+                        categoryName: cat.name,
+                        subCategoryName: sub.name,
+                      },
+                      query,
+                    )),
+              ),
             );
 
       // Optional level-3 subcategories
@@ -312,20 +331,22 @@ export function filterScopeCategories(
           if (selectedTertiaryCategoryId && tert.id !== selectedTertiaryCategoryId) {
             continue;
           }
-          const nextTertLinks = tert.links.filter(
-            (link) =>
-              matchesFacets(link) &&
-              (!query.trim() ||
-                matchesScopeQuery(
-                  {
-                    link,
-                    scopeName: scope.name,
-                    categoryName: cat.name,
-                    subCategoryName: sub.name,
-                    tertiaryCategoryName: tert.name,
-                  },
-                  query,
-                )),
+          const nextTertLinks = sortLinksWithDeprecatedLast(
+            tert.links.filter(
+              (link) =>
+                matchesFacets(link) &&
+                (!query.trim() ||
+                  matchesScopeQuery(
+                    {
+                      link,
+                      scopeName: scope.name,
+                      categoryName: cat.name,
+                      subCategoryName: sub.name,
+                      tertiaryCategoryName: tert.name,
+                    },
+                    query,
+                  )),
+            ),
           );
           if (nextTertLinks.length > 0 || !hasFilter) {
             filteredTerts.push({ ...tert, links: nextTertLinks });

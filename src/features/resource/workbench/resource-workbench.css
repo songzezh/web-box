@@ -797,6 +797,32 @@
   outline-offset: 2px;
 }
 
+.rw-card-deprecated {
+  background: var(--color-surface-muted, var(--cds-layer-01));
+  opacity: 0.56;
+  filter: grayscale(1);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.rw-card-deprecated:hover,
+.rw-card-deprecated:focus-within {
+  opacity: 0.78;
+}
+
+.rw-card-deprecated .rw-card-title,
+.rw-card-deprecated .rw-card-desc,
+.rw-card-deprecated .rw-card-domain {
+  color: var(--cds-text-secondary);
+}
+
+.rw-card-deprecated .rw-card-badge {
+  opacity: 0.65;
+}
+
 /* Subtle GPU-composited hover ambient layers (light: 4%–8%, dark: 8%–15%) */
 .rw-card-glow-diag,
 .rw-card-glow-radial {
@@ -1000,6 +1026,27 @@
   opacity: 1;
 }
 
+.rw-card-status-btn {
+  opacity: 1;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.rw-card-status-btn:hover {
+  background: color-mix(in srgb, var(--color-warning, #d97706) 14%, transparent);
+  color: var(--color-warning, #b45309);
+}
+
+.rw-card-status-btn:focus-visible {
+  outline: 1.5px solid var(--color-warning, #d97706);
+  outline-offset: 1px;
+}
+
+.rw-card-status-btn-deprecated {
+  color: var(--color-warning, #b45309);
+  background: color-mix(in srgb, var(--color-warning, #d97706) 12%, transparent);
+}
+
 .rw-card-delete-btn {
   opacity: 1;
   flex-shrink: 0;
@@ -1059,6 +1106,17 @@
 .rw-micro-tag-type {
   background: var(--cds-selected);
   color: var(--cds-link-primary);
+}
+
+.rw-micro-tag-deprecated {
+  background: var(--color-surface-chip);
+  color: var(--cds-text-secondary);
+  font-weight: 500;
+}
+
+[data-theme="dark"] .rw-micro-tag-deprecated {
+  background: var(--color-surface-chip);
+  color: var(--cds-text-secondary);
 }
 
 /* Cross-scope provenance badges during deduplicated search */

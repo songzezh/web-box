@@ -6,6 +6,7 @@
 import type {
   ResourceCategory,
   ResourceLink,
+  ResourceLinkStatus,
   ResourceScope,
   ResourceSubCategory,
   ResourceTertiaryCategory,
@@ -24,6 +25,8 @@ export interface LinkDeleteTarget {
   tertiaryCategoryId?: string;
   linkId: string;
 }
+
+export type LinkStatusTarget = LinkDeleteTarget;
 
 export interface AddResourceTarget {
   scopeId: string;
@@ -58,6 +61,7 @@ export interface EmptyCategoryTarget {
 export type MaintenanceActionKind =
   | "add-link"
   | "delete-link"
+  | "update-link-status"
   | "remove-empty-category"
   | "prune-empty-categories";
 
@@ -67,6 +71,7 @@ export interface MaintenanceUndoEntry {
   label: string;
   addedLinksCount: number;
   removedLinksCount: number;
+  updatedLinksCount: number;
   previousScopes: ResourceScope[];
 }
 
@@ -199,6 +204,92 @@ export function deleteLinksFromScopes(
     removedLinks,
     affectedScopeIds: Array.from(affectedSet),
     changed: anyChanged,
+  };
+}
+
+/** Update a single link's lifecycle status immutably; omits `status` when restored to "active". */
+export function updateLinkStatusInScopes(
+  scopes: readonly ResourceScope[],
+  target: LinkStatusTarget,
+  nextStatus: ResourceLinkStatus,
+): {
+  nextScopes: ResourceScope[];
+  updatedLink: ResourceLink | null;
+  changed: boolean;
+} {
+  let updatedLink: ResourceLink | null = null;
+  let changed = false;
+
+  const applyStatus = (link: ResourceLink): ResourceLink => {
+    const currentStatus: ResourceLinkStatus =
+      link.status === "deprecated" ? "deprecated" : "active";
+    if (currentStatus === nextStatus) {
+      return link;
+    }
+    changed = true;
+    if (nextStatus === "deprecated") {
+      updatedLink = { ...link, status: "deprecated" };
+      return updatedLink;
+    }
+    const nextLink = { ...link };
+    delete nextLink.status;
+    updatedLink = nextLink;
+    return updatedLink;
+  };
+
+  const nextScopes = scopes.map((scope) => {
+    if (scope.id !== target.scopeId) return scope;
+    let scopeChanged = false;
+    const nextCategories = scope.categories.map((cat) => {
+      if (cat.id !== target.categoryId) return cat;
+      let catChanged = false;
+      const nextSubs = cat.subCategories.map((sub) => {
+        if (sub.id !== target.subCategoryId) return sub;
+        if (target.tertiaryCategoryId) {
+          if (!sub.subCategories) return sub;
+          let tertListChanged = false;
+          const nextTerts = sub.subCategories.map((tert) => {
+            if (tert.id !== target.tertiaryCategoryId) return tert;
+            let tertChanged = false;
+            const nextLinks = tert.links.map((link) => {
+              if (link.id !== target.linkId) return link;
+              const next = applyStatus(link);
+              if (next !== link) tertChanged = true;
+              return next;
+            });
+            if (!tertChanged) return tert;
+            tertListChanged = true;
+            return { ...tert, links: nextLinks };
+          });
+          if (!tertListChanged) return sub;
+          catChanged = true;
+          return { ...sub, subCategories: nextTerts };
+        }
+
+        if (!sub.links) return sub;
+        let subChanged = false;
+        const nextLinks = sub.links.map((link) => {
+          if (link.id !== target.linkId) return link;
+          const next = applyStatus(link);
+          if (next !== link) subChanged = true;
+          return next;
+        });
+        if (!subChanged) return sub;
+        catChanged = true;
+        return { ...sub, links: nextLinks };
+      });
+      if (!catChanged) return cat;
+      scopeChanged = true;
+      return { ...cat, subCategories: nextSubs };
+    });
+    if (!scopeChanged) return scope;
+    return { ...scope, categories: nextCategories };
+  });
+
+  return {
+    nextScopes: changed ? nextScopes : (scopes as ResourceScope[]),
+    updatedLink,
+    changed,
   };
 }
 
